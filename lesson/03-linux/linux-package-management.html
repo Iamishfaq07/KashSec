@@ -6,23 +6,23 @@
 <base href="/">
 <title>Linux Package Management — Path 03 · KashSec Academy</title>
 <meta name="description" content="The users-permissions lesson mentioned installing software &quot;with apt.&quot; This lesson explains what's actually happening underneath that command — and why…">
-<link rel="canonical" href="https://kashsec.vercel.app/lesson/03-linux/linux-package-management.html">
+<link rel="canonical" href="https://kashsec.com/lesson/03-linux/linux-package-management">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="Linux Package Management — Path 03 · KashSec Academy">
 <meta property="og:description" content="The users-permissions lesson mentioned installing software &quot;with apt.&quot; This lesson explains what's actually happening underneath that command — and why…">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://kashsec.vercel.app/lesson/03-linux/linux-package-management.html">
+<meta property="og:url" content="https://kashsec.com/lesson/03-linux/linux-package-management">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og/03-linux.jpg">
+<meta property="og:image" content="https://kashsec.com/og/03-linux.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy · Path 03: Operating Systems &amp; Linux">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Linux Package Management — Path 03 · KashSec Academy">
 <meta name="twitter:description" content="The users-permissions lesson mentioned installing software &quot;with apt.&quot; This lesson explains what's actually happening underneath that command — and why…">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og/03-linux.jpg">
+<meta name="twitter:image" content="https://kashsec.com/og/03-linux.jpg">
 <meta name="twitter:image:alt" content="KashSec Academy · Path 03: Operating Systems &amp; Linux">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,14 +38,14 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.vercel.app/lesson/"},{"@type":"ListItem","position":3,"name":"Path 03 — Operating Systems & Linux","item":"https://kashsec.vercel.app/lesson/03-linux/"},{"@type":"ListItem","position":4,"name":"Linux Package Management","item":"https://kashsec.vercel.app/lesson/03-linux/linux-package-management.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.com/lesson/"},{"@type":"ListItem","position":3,"name":"Path 03 — Operating Systems & Linux","item":"https://kashsec.com/lesson/03-linux/"},{"@type":"ListItem","position":4,"name":"Linux Package Management","item":"https://kashsec.com/lesson/03-linux/linux-package-management"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Linux Package Management","headline":"Linux Package Management","description":"The users-permissions lesson mentioned installing software \"with apt.\" This lesson explains what's actually happening underneath that command — and why package management is a genuinely security-relevant topic, not just a way to install software conveniently.","url":"https://kashsec.vercel.app/lesson/03-linux/linux-package-management.html","inLanguage":"en","dateModified":"2026-07-26","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.vercel.app/og/03-linux.jpg","educationalLevel":"Beginner","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"apt/dnf/pacman, repositories, and why package signing matters.","isPartOf":{"@type":"Course","name":"Path 03: Operating Systems & Linux","url":"https://kashsec.vercel.app/lesson/03-linux/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.vercel.app/","logo":"https://kashsec.vercel.app/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.vercel.app/","logo":"https://kashsec.vercel.app/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.vercel.app/lesson/03-linux/linux-package-management.html"}}
+{"@context":"https://schema.org","@type":"LearningResource","name":"Linux Package Management","headline":"Linux Package Management","description":"The users-permissions lesson mentioned installing software \"with apt.\" This lesson explains what's actually happening underneath that command — and why package management is a genuinely security-relevant topic, not just a way to install software conveniently.","url":"https://kashsec.com/lesson/03-linux/linux-package-management","inLanguage":"en","dateModified":"2026-07-26","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.com/og/03-linux.jpg","educationalLevel":"Beginner","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"apt/dnf/pacman, repositories, and why package signing matters.","isPartOf":{"@type":"Course","name":"Path 03: Operating Systems & Linux","url":"https://kashsec.com/lesson/03-linux/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.com/lesson/03-linux/linux-package-management"}}
 </script>
 </head>
 <body>
-<a class="skip" href="/lesson/03-linux/linux-package-management.html#app">Skip to content</a>
+<a class="skip" href="/lesson/03-linux/linux-package-management#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -93,7 +93,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/lesson/">Learning paths</a> · <a href="https://kashsec.vercel.app/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Linux Package Management</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Linux Package Management</nav>
     <div class="md" id="content"><article><h1>Linux Package Management</h1>
 <p>The users-permissions lesson mentioned installing software "with apt." This lesson explains what's actually happening underneath that command — and why package management is a genuinely security-relevant topic, not just a way to install software conveniently.</p>
 <h2>What a package manager actually does</h2>

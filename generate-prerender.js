@@ -12,8 +12,8 @@
  *   - the shared app shell and scripts, which hydrate the same URL for
  *     interactive reading without redirecting the visitor
  *
- * CANONICAL RULE — the one thing to not get wrong here: the canonical URL
- * must be the .html file itself, never a legacy hash route. The app router
+ * Canonical URLs match the public Cloudflare paths and have no .html suffix
+ * or legacy hash. The app router
  * reads the pathname directly, while old hash links are upgraded to that
  * same URL for compatibility.
  *
@@ -32,7 +32,7 @@ import sanitizeHtml from 'sanitize-html';
 import { publishStudio } from './generate-studio.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const SITE = 'https://kashsec.vercel.app';
+const SITE = 'https://kashsec.com';
 const indexShell = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const shellHeader = indexShell.match(/<header\b[\s\S]*?<\/header>/)?.[0];
 const shellFooter = indexShell.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
@@ -347,7 +347,7 @@ for (const p of PATHS) {
     // Git checkouts may use CRLF on Windows and LF in CI. Normalize before
     // Markdown parsing so committed HTML is byte-identical on both.
     const md = fs.readFileSync(src, 'utf8').replace(/\r\n?/g, '\n');
-    const canonical = `${SITE}/lesson/${p.id}/${s.id}.html`;
+    const canonical = `${SITE}/lesson/${p.id}/${s.id}`;
     const spaPath = `/#/lesson/${p.id}/${s.id}`;
     const title = fitTitle(`${s.title} — Path ${p.n} · KashSec Academy`, `${s.title} · KashSec Academy`, `${s.title} · KashSec`);
     const desc = firstPara(md) || `${s.title}: ${s.desc || ''}`;
@@ -479,11 +479,11 @@ for (const p of PATHS) {
     },
     syllabusSections: p.subs.map((s, i) => ({
       '@type': 'Syllabus', name: s.title, description: s.desc || '',
-      url: `${SITE}/lesson/${p.id}/${s.id}.html`, position: i + 1,
+      url: `${SITE}/lesson/${p.id}/${s.id}`, position: i + 1,
     })),
     hasPart: p.subs.map(s => ({
       '@type': 'LearningResource', name: s.title,
-      url: `${SITE}/lesson/${p.id}/${s.id}.html`,
+      url: `${SITE}/lesson/${p.id}/${s.id}`,
     })),
   };
   const outDir = path.join(ROOT, 'lesson', p.id);
@@ -550,7 +550,7 @@ function writeStubSet(items, urlPrefix, dirName, kindLabel, indexTitle, indexDes
   const plural = kindLabel[0].toUpperCase() + kindLabel.slice(1) + 's';
   fs.mkdirSync(outDir, { recursive: true });
   for (const it of items) {
-    const canonical = `${SITE}/${dirName}/${it.id}.html`;
+    const canonical = `${SITE}/${dirName}/${it.id}`;
     const spaPath = `/#/${urlPrefix}/${it.id}`;
     const c = content[it.id];
     if (!c) throw new Error(`No prerender content for ${dirName}/${it.id} — add it to prerender-content.js`);
@@ -637,7 +637,7 @@ function writeStubSet(items, urlPrefix, dirName, kindLabel, indexTitle, indexDes
       name: indexTitle, numberOfItems: items.length,
       itemListElement: items.map((o, i) => ({
         '@type': 'ListItem', position: i + 1, name: o.title,
-        url: `${SITE}/${dirName}/${o.id}.html`,
+        url: `${SITE}/${dirName}/${o.id}`,
       })),
     }],
   }));
@@ -668,7 +668,7 @@ const labsWritten = writeStubSet(
   const dir=path.join(ROOT,'expert-labs');fs.mkdirSync(dir,{recursive:true});
   for(const lab of [null,...EXPERT_LABS]){
     const relative=lab?`expert-labs/${lab.id}.html`:'expert-labs/index.html';
-    const canonical=SITE+(lab?`/expert-labs/${lab.id}.html`:'/expert-labs/');
+    const canonical=SITE+(lab?`/expert-labs/${lab.id}`:'/expert-labs/');
     const title=lab?`${lab.title} · KashSec`:'Expert Labs · KashSec Academy';
     const desc=lab?.summary||'Advanced AppSec, cloud and AI security cases: inspect evidence, fix a local implementation, verify tests, and write a reproducible report.';
     const body=lab?`<h1>${escapeAttr(lab.title)}</h1><p>${escapeAttr(lab.mission)}</p><p>${lab.track} · about ${lab.minutes} minutes. Fictional evidence; Python 3.10+ for local coding.</p><h2>Prerequisites</h2><ul>${lab.prerequisites.map(p=>`<li><a href="/lesson/${p.key}.html">${escapeAttr(p.label)}</a></li>`).join('')}</ul><h2>Evidence</h2>${lab.evidence.map(file=>`<h3>${escapeAttr(file.name)}</h3><pre><code>${escapeAttr(file.body)}</code></pre>`).join('')}<h2>Tasks and expected evidence</h2><ol>${lab.tasks.map(task=>`<li>${escapeAttr(task)}</li>`).join('')}</ol><h2>Run the coding exercise</h2><p><a href="/downloads/expert_security_lab.py" download>Download the Python exercise</a>. It uses only the standard library and no network.</p><pre><code>python expert_security_lab.py --lab ${lab.suite}\npython expert_security_lab.py --lab ${lab.suite} --reference</code></pre><p>Starter mode initially fails. Edit the matching function and rerun without --reference. Reference mode tests supplied code, not your own fix.</p><h2>Limits</h2><p>${escapeAttr(lab.limits)}</p><p><a href="/expert-labs/">All expert cases</a></p>`:`<h1>Expert Labs</h1><p>${desc}</p><p>${EXPERT_LABS.length} fictional cases with browser review and local Python exercises. Each report should include allowed and denied behavior, test results from your own implementation, and remaining risks.</p><ul>${EXPERT_LABS.map(item=>`<li><a href="/expert-labs/${item.id}.html">${escapeAttr(item.title)}</a> — ${escapeAttr(item.summary)}</li>`).join('')}</ul><p><a href="/labs/">All browser labs</a></p>`;
@@ -680,7 +680,7 @@ const labsWritten = writeStubSet(
 /* FAQ stub with FAQPage schema. The answers were already written and
    already public — they just had no URL a crawler could reach. */
 {
-  const canonical = `${SITE}/faq.html`;
+  const canonical = `${SITE}/faq`;
   const title = 'Cybersecurity course FAQ — Is it free? · KashSec Academy';
   const desc = 'Answers to the questions beginners ask before starting: whether the course is really free, whether you need experience or a powerful computer, whether any of it is illegal, and how long it takes.';
   const contentHtml = `<h1>Frequently asked questions</h1>` +
@@ -715,7 +715,7 @@ const labsWritten = writeStubSet(
    has no content of its own to offer. It stays reachable and linkable for
    people; it just does not belong in a sitemap. */
 {
-  const canonical = `${SITE}/practice.html`;
+  const canonical = `${SITE}/practice`;
   const total = TASKS_META.total;
   const title = fitTitle(`${total} free cybersecurity practice questions with answers · KashSec Academy`,
     `${total} free cybersecurity practice questions · KashSec Academy`, `${total} free cybersecurity practice questions · KashSec`);
@@ -766,7 +766,7 @@ const labsWritten = writeStubSet(
 }
 
 {
-  const canonical = `${SITE}/exam.html`;
+  const canonical = `${SITE}/exam`;
   const title = 'Free timed cybersecurity practice exam · KashSec Academy';
   const desc = `A timed mock exam drawn across all ${PATHS.length} paths, weighted by path size. Nothing is graded until you submit, the clock runs, and the score report breaks results down by path. Free, no account.`;
   const contentHtml =
@@ -833,7 +833,7 @@ const labsWritten = writeStubSet(
   for (const [kind, meta] of Object.entries(LEGAL_META)) {
     const page = LEGAL[kind];
     if (!page) throw new Error(`LEGAL is missing "${kind}" — prerender and app.js disagree`);
-    const canonical = `${SITE}/${meta.file}`;
+    const canonical = `${SITE}/${kind}`;
     const title = `${page.title} · KashSec Academy`;
     const desc = page.lead;
     const contentHtml =

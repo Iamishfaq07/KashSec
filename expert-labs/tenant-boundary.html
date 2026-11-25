@@ -6,23 +6,23 @@
 <base href="/">
 <title>Tenant isolation under pressure · KashSec</title>
 <meta name="description" content="Review an invoice API where a valid session, a support role, and a client-supplied tenant create three different trust boundaries.">
-<link rel="canonical" href="https://kashsec.vercel.app/expert-labs/tenant-boundary.html">
+<link rel="canonical" href="https://kashsec.com/expert-labs/tenant-boundary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="Tenant isolation under pressure · KashSec">
 <meta property="og:description" content="Review an invoice API where a valid session, a support role, and a client-supplied tenant create three different trust boundaries.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kashsec.vercel.app/expert-labs/tenant-boundary.html">
+<meta property="og:url" content="https://kashsec.com/expert-labs/tenant-boundary">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og-image.png">
+<meta property="og:image" content="https://kashsec.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy — free cybersecurity course from absolute zero">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tenant isolation under pressure · KashSec">
 <meta name="twitter:description" content="Review an invoice API where a valid session, a support role, and a client-supplied tenant create three different trust boundaries.">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og-image.png">
+<meta name="twitter:image" content="https://kashsec.com/og-image.png">
 <meta name="twitter:image:alt" content="KashSec Academy — free cybersecurity course from absolute zero">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,14 +38,14 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Expert Labs","item":"https://kashsec.vercel.app/expert-labs/"},{"@type":"ListItem","position":3,"name":"Tenant isolation under pressure","item":"https://kashsec.vercel.app/expert-labs/tenant-boundary.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Expert Labs","item":"https://kashsec.com/expert-labs/"},{"@type":"ListItem","position":3,"name":"Tenant isolation under pressure","item":"https://kashsec.com/expert-labs/tenant-boundary"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Tenant isolation under pressure","description":"Review an invoice API where a valid session, a support role, and a client-supplied tenant create three different trust boundaries.","url":"https://kashsec.vercel.app/expert-labs/tenant-boundary.html","isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"LearningResource","name":"Tenant isolation under pressure","description":"Review an invoice API where a valid session, a support role, and a client-supplied tenant create three different trust boundaries.","url":"https://kashsec.com/expert-labs/tenant-boundary","isAccessibleForFree":true}
 </script>
 </head>
 <body>
-<a class="skip" href="/expert-labs/tenant-boundary.html#app">Skip to content</a>
+<a class="skip" href="/expert-labs/tenant-boundary#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -93,7 +93,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/expert-labs/">Expert Labs</a> · Tenant isolation under pressure</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/expert-labs/">Expert Labs</a> · Tenant isolation under pressure</nav>
     <div class="md" id="content"><article><section data-expert-static><h1>Tenant isolation under pressure</h1><p>A customer can fetch an invoice from another account. Keep legitimate customer and support access working while closing the cross-account and cross-tenant paths.</p><p>AppSec · about 60 minutes. Fictional evidence; Python 3.10+ for local coding.</p><h2>Prerequisites</h2><ul><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">Secure code review</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">Object and function authorization</a></li></ul><h2>Evidence</h2><h3>request-and-identity.txt</h3><pre><code>Trusted session: user=bob tenant=acme role=customer active=true
 GET /invoices/42?tenant=birch&amp;owner=alice
 Invoice 42: tenant=birch owner=alice amount=45

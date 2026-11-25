@@ -71,11 +71,16 @@ const SupabaseSync = (function(){
     }
   }
 
+  function signInRedirectUrl(){
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    return local ? location.origin + '/' : 'https://kashsec.com/';
+  }
+
   async function signInWithEmail(email){
     const sb = await loadClientLib();
     const { error } = await sb.auth.signInWithOtp({
       email,
-      options:{ emailRedirectTo: location.origin + location.pathname }
+      options:{ emailRedirectTo: signInRedirectUrl() }
     });
     if(error) throw error;
   }
@@ -84,7 +89,7 @@ const SupabaseSync = (function(){
     const sb = await loadClientLib();
     const { error } = await sb.auth.signInWithOAuth({
       provider:'google',
-      options:{ redirectTo: location.origin + location.pathname }
+      options:{ redirectTo: signInRedirectUrl() }
     });
     if(error) throw error;
   }

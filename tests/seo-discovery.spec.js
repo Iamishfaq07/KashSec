@@ -4,14 +4,14 @@ import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 const root=new URL('..',import.meta.url);
 const read=file=>fs.readFile(new URL(file,root),'utf8');
-const SITE='https://kashsec.vercel.app';
+const SITE='https://kashsec.com';
 const locs=[...(await read('sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(locs).size,locs.length);
 const titles=new Set(),descriptions=new Set();
 for(const loc of locs){
   assert.ok(loc.startsWith(SITE+'/')&&!loc.includes('#')&&!loc.includes('?'));
   const pathname=new URL(loc).pathname;
-  const file=pathname==='/'?'index.html':pathname.endsWith('/')?pathname.slice(1)+'index.html':pathname.slice(1);
+  const file=pathname==='/'?'index.html':pathname.endsWith('/')?pathname.slice(1)+'index.html':pathname.slice(1)+'.html';
   const html=await read(file);
   assert.ok(html.includes(`<link rel="canonical" href="${loc}">`),file+': self canonical');
   assert.ok(html.includes(`<meta property="og:url" content="${loc}">`),file+': consistent social URL');

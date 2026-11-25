@@ -4,6 +4,14 @@
   "buildCommand": null,
   "installCommand": null,
   "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/:path((?!sw\\.js$).*)",
+      "has": [{ "type": "host", "value": "kashsec.vercel.app" }],
+      "destination": "https://kashsec.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -46,7 +46,7 @@ try {
   await expectSingleNavigation(()=>click('#/lesson/03-linux/terminal-basics'), '/lesson/03-linux/terminal-basics.html');
   await page.locator('#content .code-win').first().waitFor();
   check(/terminal/i.test(await page.title()), 'lesson title follows soft navigation');
-  check(await page.locator('link[rel="canonical"]').getAttribute('href') === BASE + '/lesson/03-linux/terminal-basics.html',
+  check(await page.locator('link[rel="canonical"]').getAttribute('href') === 'https://kashsec.com/lesson/03-linux/terminal-basics',
     'canonical metadata follows soft navigation');
   await expectSingleNavigation(()=>click('#/labs'), '/labs/');
   await expectSingleNavigation(async()=>{

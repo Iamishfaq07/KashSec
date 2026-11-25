@@ -6,23 +6,23 @@
 <base href="/">
 <title>Signed once, processed twice · KashSec</title>
 <meta name="description" content="Separate message integrity, freshness, and idempotency in a payment webhook. A valid signature is only one of the three checks.">
-<link rel="canonical" href="https://kashsec.vercel.app/expert-labs/webhook-replay.html">
+<link rel="canonical" href="https://kashsec.com/expert-labs/webhook-replay">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="Signed once, processed twice · KashSec">
 <meta property="og:description" content="Separate message integrity, freshness, and idempotency in a payment webhook. A valid signature is only one of the three checks.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kashsec.vercel.app/expert-labs/webhook-replay.html">
+<meta property="og:url" content="https://kashsec.com/expert-labs/webhook-replay">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og-image.png">
+<meta property="og:image" content="https://kashsec.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy — free cybersecurity course from absolute zero">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Signed once, processed twice · KashSec">
 <meta name="twitter:description" content="Separate message integrity, freshness, and idempotency in a payment webhook. A valid signature is only one of the three checks.">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og-image.png">
+<meta name="twitter:image" content="https://kashsec.com/og-image.png">
 <meta name="twitter:image:alt" content="KashSec Academy — free cybersecurity course from absolute zero">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,14 +38,14 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Expert Labs","item":"https://kashsec.vercel.app/expert-labs/"},{"@type":"ListItem","position":3,"name":"Signed once, processed twice","item":"https://kashsec.vercel.app/expert-labs/webhook-replay.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Expert Labs","item":"https://kashsec.com/expert-labs/"},{"@type":"ListItem","position":3,"name":"Signed once, processed twice","item":"https://kashsec.com/expert-labs/webhook-replay"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Signed once, processed twice","description":"Separate message integrity, freshness, and idempotency in a payment webhook. A valid signature is only one of the three checks.","url":"https://kashsec.vercel.app/expert-labs/webhook-replay.html","isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"LearningResource","name":"Signed once, processed twice","description":"Separate message integrity, freshness, and idempotency in a payment webhook. A valid signature is only one of the three checks.","url":"https://kashsec.com/expert-labs/webhook-replay","isAccessibleForFree":true}
 </script>
 </head>
 <body>
-<a class="skip" href="/expert-labs/webhook-replay.html#app">Skip to content</a>
+<a class="skip" href="/expert-labs/webhook-replay#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -93,7 +93,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/expert-labs/">Expert Labs</a> · Signed once, processed twice</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/expert-labs/">Expert Labs</a> · Signed once, processed twice</nav>
     <div class="md" id="content"><article><section data-expert-static><h1>Signed once, processed twice</h1><p>A fictional billing webhook accepts a tampered payload and applies a valid event twice. Repair the verification contract and explain how durable processing would differ.</p><p>AppSec · about 75 minutes. Fictional evidence; Python 3.10+ for local coding.</p><h2>Prerequisites</h2><ul><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">Follow data through a review</a></li><li><a href="/lesson/21-api-security/webhook-security.html">Webhook security</a></li></ul><h2>Evidence</h2><h3>delivery.log</h3><pre><code>10:00:00 event=evt-42 signature=valid decision=accepted credits=1
 10:00:03 event=evt-42 signature=valid decision=accepted credits=2
 10:00:05 event=evt-43 body_changed=true signature=unchecked decision=accepted

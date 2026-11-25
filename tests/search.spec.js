@@ -90,7 +90,7 @@ const target = await p.evaluate(() => {
 });
 t('WebSite declares a SearchAction', !!target, target || 'missing');
 if (target) {
-  await p.goto(target.replace('https://kashsec.vercel.app/', `${BASE}/index.html`).replace('{search_term_string}', 'linux'),
+  await p.goto(target.replace('https://kashsec.com/', `${BASE}/index.html`).replace('{search_term_string}', 'linux'),
     { waitUntil: 'load' });
   await p.waitForTimeout(2500);
   t('the declared SearchAction URL really returns results',

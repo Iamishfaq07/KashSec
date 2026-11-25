@@ -6,23 +6,23 @@
 <base href="/">
 <title>Rate Limiting, Injection &amp; Resource Abuse · KashSec Academy</title>
 <meta name="description" content="Even a correctly authorized API can be abused if it has no limits or if it trusts input too much. Authorization answers &quot;should this specific request…">
-<link rel="canonical" href="https://kashsec.vercel.app/lesson/21-api-security/rate-limiting-injection.html">
+<link rel="canonical" href="https://kashsec.com/lesson/21-api-security/rate-limiting-injection">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="Rate Limiting, Injection &amp; Resource Abuse · KashSec Academy">
 <meta property="og:description" content="Even a correctly authorized API can be abused if it has no limits or if it trusts input too much. Authorization answers &quot;should this specific request…">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://kashsec.vercel.app/lesson/21-api-security/rate-limiting-injection.html">
+<meta property="og:url" content="https://kashsec.com/lesson/21-api-security/rate-limiting-injection">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og/21-api-security.jpg">
+<meta property="og:image" content="https://kashsec.com/og/21-api-security.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy · Path 21: API Security">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rate Limiting, Injection &amp; Resource Abuse · KashSec Academy">
 <meta name="twitter:description" content="Even a correctly authorized API can be abused if it has no limits or if it trusts input too much. Authorization answers &quot;should this specific request…">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og/21-api-security.jpg">
+<meta name="twitter:image" content="https://kashsec.com/og/21-api-security.jpg">
 <meta name="twitter:image:alt" content="KashSec Academy · Path 21: API Security">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,14 +38,14 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.vercel.app/lesson/"},{"@type":"ListItem","position":3,"name":"Path 21 — API Security","item":"https://kashsec.vercel.app/lesson/21-api-security/"},{"@type":"ListItem","position":4,"name":"Rate Limiting, Injection & Resource Abuse","item":"https://kashsec.vercel.app/lesson/21-api-security/rate-limiting-injection.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.com/lesson/"},{"@type":"ListItem","position":3,"name":"Path 21 — API Security","item":"https://kashsec.com/lesson/21-api-security/"},{"@type":"ListItem","position":4,"name":"Rate Limiting, Injection & Resource Abuse","item":"https://kashsec.com/lesson/21-api-security/rate-limiting-injection"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Rate Limiting, Injection & Resource Abuse","headline":"Rate Limiting, Injection & Resource Abuse","description":"Even a correctly authorized API can be abused if it has no limits or if it trusts input too much. Authorization answers \"should this specific request succeed,\" but says nothing about \"what happens if this exact same, individually-valid request arrives ten thousand times a second.\"","url":"https://kashsec.vercel.app/lesson/21-api-security/rate-limiting-injection.html","inLanguage":"en","dateModified":"2026-07-25","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.vercel.app/og/21-api-security.jpg","educationalLevel":"Advanced","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"SSRF, classic injection, and business-logic abuse when limits are missing.","isPartOf":{"@type":"Course","name":"Path 21: API Security","url":"https://kashsec.vercel.app/lesson/21-api-security/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.vercel.app/","logo":"https://kashsec.vercel.app/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.vercel.app/","logo":"https://kashsec.vercel.app/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.vercel.app/lesson/21-api-security/rate-limiting-injection.html"}}
+{"@context":"https://schema.org","@type":"LearningResource","name":"Rate Limiting, Injection & Resource Abuse","headline":"Rate Limiting, Injection & Resource Abuse","description":"Even a correctly authorized API can be abused if it has no limits or if it trusts input too much. Authorization answers \"should this specific request succeed,\" but says nothing about \"what happens if this exact same, individually-valid request arrives ten thousand times a second.\"","url":"https://kashsec.com/lesson/21-api-security/rate-limiting-injection","inLanguage":"en","dateModified":"2026-07-25","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.com/og/21-api-security.jpg","educationalLevel":"Advanced","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"SSRF, classic injection, and business-logic abuse when limits are missing.","isPartOf":{"@type":"Course","name":"Path 21: API Security","url":"https://kashsec.com/lesson/21-api-security/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.com/lesson/21-api-security/rate-limiting-injection"}}
 </script>
 </head>
 <body>
-<a class="skip" href="/lesson/21-api-security/rate-limiting-injection.html#app">Skip to content</a>
+<a class="skip" href="/lesson/21-api-security/rate-limiting-injection#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -93,7 +93,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/lesson/">Learning paths</a> · <a href="https://kashsec.vercel.app/lesson/21-api-security/">Path 21 — API Security</a> · Rate Limiting, Injection &amp; Resource Abuse</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · Rate Limiting, Injection &amp; Resource Abuse</nav>
     <div class="md" id="content"><article><h1>Rate Limiting, Injection &amp; Resource Abuse</h1>
 <p>Even a correctly authorized API can be abused if it has no limits or if it trusts input too much. Authorization answers "should this specific request succeed," but says nothing about "what happens if this exact same, individually-valid request arrives ten thousand times a second."</p>
 <p>:::</p>

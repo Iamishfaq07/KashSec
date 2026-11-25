@@ -363,7 +363,7 @@ function LessonPage() {
           <p role="status" className="mt-2 text-sm text-muted">{storageStatus === "error" ? "Could not save in this browser. Download your notes before leaving." : storageStatus === "saved" ? "Saved in this browser." : "Notes save automatically in this browser."}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button tone="ghost" disabled={!note.length} onClick={() => {
-              const text = `Lesson: ${lesson.title}\nSource: https://kashsec.vercel.app/lesson/${pathId}/${lessonId}.html\n\n${note}`;
+              const text = `Lesson: ${lesson.title}\nSource: https://kashsec.com/lesson/${pathId}/${lessonId}\n\n${note}`;
               const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
               const link = document.createElement("a");
               link.href = url; link.download = `kashsec-${pathId}--${lessonId}-notes.txt`;

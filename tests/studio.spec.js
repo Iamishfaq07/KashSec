@@ -137,7 +137,7 @@ const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const page of studioPages()) {
   const html = fs.readFileSync(path.join(root, page.file), 'utf8');
   const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
-  assert.equal(canonical, `https://kashsec.vercel.app${page.path}`, page.file);
+  assert.equal(canonical, `https://kashsec.com${page.path}`, page.file);
   assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), page.file);
   assert.equal((html.match(/<main\b[\s\S]*?<\/main>/)[0].match(/<h1\b/g) || []).length, 1, page.file);
   assert.ok(html.includes('ca-pub-7042949574293510'), page.file);

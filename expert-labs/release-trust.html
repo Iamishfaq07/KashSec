@@ -6,23 +6,23 @@
 <base href="/">
 <title>The signed artifact from the wrong build · KashSec</title>
 <meta name="description" content="Review a release gate that accepts any signed artifact. Bind trust to the expected repository, workflow, source ref, environment, and artifact digest.">
-<link rel="canonical" href="https://kashsec.vercel.app/expert-labs/release-trust.html">
+<link rel="canonical" href="https://kashsec.com/expert-labs/release-trust">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="The signed artifact from the wrong build · KashSec">
 <meta property="og:description" content="Review a release gate that accepts any signed artifact. Bind trust to the expected repository, workflow, source ref, environment, and artifact digest.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kashsec.vercel.app/expert-labs/release-trust.html">
+<meta property="og:url" content="https://kashsec.com/expert-labs/release-trust">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og-image.png">
+<meta property="og:image" content="https://kashsec.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy — free cybersecurity course from absolute zero">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The signed artifact from the wrong build · KashSec">
 <meta name="twitter:description" content="Review a release gate that accepts any signed artifact. Bind trust to the expected repository, workflow, source ref, environment, and artifact digest.">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og-image.png">
+<meta name="twitter:image" content="https://kashsec.com/og-image.png">
 <meta name="twitter:image:alt" content="KashSec Academy — free cybersecurity course from absolute zero">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,14 +38,14 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Expert Labs","item":"https://kashsec.vercel.app/expert-labs/"},{"@type":"ListItem","position":3,"name":"The signed artifact from the wrong build","item":"https://kashsec.vercel.app/expert-labs/release-trust.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Expert Labs","item":"https://kashsec.com/expert-labs/"},{"@type":"ListItem","position":3,"name":"The signed artifact from the wrong build","item":"https://kashsec.com/expert-labs/release-trust"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"The signed artifact from the wrong build","description":"Review a release gate that accepts any signed artifact. Bind trust to the expected repository, workflow, source ref, environment, and artifact digest.","url":"https://kashsec.vercel.app/expert-labs/release-trust.html","isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"LearningResource","name":"The signed artifact from the wrong build","description":"Review a release gate that accepts any signed artifact. Bind trust to the expected repository, workflow, source ref, environment, and artifact digest.","url":"https://kashsec.com/expert-labs/release-trust","isAccessibleForFree":true}
 </script>
 </head>
 <body>
-<a class="skip" href="/expert-labs/release-trust.html#app">Skip to content</a>
+<a class="skip" href="/expert-labs/release-trust#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -93,7 +93,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/expert-labs/">Expert Labs</a> · The signed artifact from the wrong build</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/expert-labs/">Expert Labs</a> · The signed artifact from the wrong build</nav>
     <div class="md" id="content"><article><section data-expert-static><h1>The signed artifact from the wrong build</h1><p>A fork-produced artifact has a valid signature and reaches a production approval queue. Define which build context is trusted, then enforce that policy on verified metadata.</p><p>AppSec · about 60 minutes. Fictional evidence; Python 3.10+ for local coding.</p><h2>Prerequisites</h2><ul><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">CI/CD trust boundaries</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">Software supply chain</a></li></ul><h2>Evidence</h2><h3>candidate.json</h3><pre><code>{
   "signature_verified": true,
   "issuer": "https://token.actions.githubusercontent.com",
