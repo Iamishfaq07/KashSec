@@ -3065,6 +3065,9 @@ function updateActiveNav(){
     a.classList.toggle('active', active);
     if(active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
+  document.querySelectorAll('#navLinks .nav-group').forEach(g=>{
+    g.querySelector('.nav-group-btn')?.classList.toggle('active', !!g.querySelector('a.active'));
+  });
 }
 
 let revealObserver;
@@ -16017,6 +16020,67 @@ document.addEventListener('keydown', e=>{
     setMobileMenuOpen(false, true);
   }
 });
+
+/* Desktop menus (Learn, Practice, Career). Click or Enter opens one; arrow
+   keys move through its links; Escape, a click elsewhere, or focus leaving
+   closes it. Mouse users also get hover with a short close delay so moving
+   diagonally into the menu doesn't snap it shut. When the bar is collapsed
+   the groups are shown open in the mobile menu and these do nothing. */
+(()=>{
+  const groups = [...navLinks.querySelectorAll('.nav-group')];
+  const isCollapsed = ()=> document.getElementById('siteNav').classList.contains('nav-collapsed');
+  const setOpen = (group, open, focusFirst = false)=>{
+    if(open) groups.forEach(g=>{ if(g !== group) setOpen(g, false); });
+    group.classList.toggle('open', open);
+    group.querySelector('.nav-group-btn').setAttribute('aria-expanded', String(open));
+    if(open && focusFirst) group.querySelector('.nav-menu a')?.focus();
+  };
+  const closeAll = ()=> groups.forEach(g=> setOpen(g, false));
+  const hoverable = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+  groups.forEach(group=>{
+    const btn = group.querySelector('.nav-group-btn');
+    const items = ()=> [...group.querySelectorAll('.nav-menu a')];
+    let closeTimer, hoverOpenedAt = 0;
+    // A click straight after hover opened the menu should keep it open, not toggle it shut.
+    btn.addEventListener('click', ()=>{
+      if(isCollapsed()) return;
+      const open = group.classList.contains('open');
+      setOpen(group, !open || Date.now() - hoverOpenedAt < 400);
+    });
+    btn.addEventListener('keydown', e=>{
+      if(isCollapsed()) return;
+      if(e.key === 'ArrowDown'){ e.preventDefault(); setOpen(group, true, true); }
+    });
+    group.querySelector('.nav-menu').addEventListener('keydown', e=>{
+      if(isCollapsed()) return;
+      const list = items(), i = list.indexOf(document.activeElement);
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        e.preventDefault();
+        const next = e.key === 'ArrowDown' ? (i + 1) % list.length : (i - 1 + list.length) % list.length;
+        list[next]?.focus();
+      } else if(e.key === 'Home'){ e.preventDefault(); list[0]?.focus(); }
+      else if(e.key === 'End'){ e.preventDefault(); list.at(-1)?.focus(); }
+    });
+    group.addEventListener('keydown', e=>{
+      if(e.key === 'Escape' && group.classList.contains('open')){ setOpen(group, false); btn.focus(); }
+    });
+    group.addEventListener('focusout', e=>{
+      if(!group.contains(e.relatedTarget)) setOpen(group, false);
+    });
+    if(hoverable){
+      group.addEventListener('mouseenter', ()=>{
+        if(isCollapsed()) return;
+        clearTimeout(closeTimer);
+        if(!group.classList.contains('open')){ hoverOpenedAt = Date.now(); setOpen(group, true); }
+      });
+      group.addEventListener('mouseleave', ()=>{ if(isCollapsed()) return; closeTimer = setTimeout(()=> setOpen(group, false), 180); });
+    }
+    items().forEach(a=> a.addEventListener('click', ()=> setOpen(group, false)));
+  });
+  document.addEventListener('click', e=>{ if(!e.target.closest('.nav-group')) closeAll(); });
+  document.getElementById('siteNav').addEventListener('navlayoutchange', closeAll);
+  window.addEventListener('hashchange', closeAll);
+})();
 
 /* Sticky-nav shadow on scroll */
 const siteNav = document.getElementById('siteNav');
