@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+// Orbit links: only free pages that work without an account, opened safely,
+// tagged with where they sit, and nothing from KashSec in the URL.
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+
+const BASE = process.env.BASE || 'http://127.0.0.1:8000';
+const FREE_PATHS = [/^\/roles\/(cybersecurity-analyst|devops-engineer)$/, /^\/warmup$/, /^\/resume-ai$/, /^\/interview-questions$/];
+const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined});
+let checks = 0;
+try {
+  const context = await browser.newContext({viewport: {width: 1280, height: 900}, serviceWorkers: 'block'});
+  await context.route('**/*', route => new URL(route.request().url()).origin === new URL(BASE).origin ? route.continue() : route.abort());
+  await context.addInitScript(() => localStorage.setItem('kashsec_state_v1', JSON.stringify({tourSeen: true, completed: {'01-introduction/what-is-cybersecurity': true}})));
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const roles = await (async () => { await page.goto(BASE + '/index.html#/roadmap'); await page.waitForTimeout(600); return page.evaluate(() => CAREER_ROADMAPS.map(r => r.id)); })();
+  const routes = [...roles.map(id => `#/roadmap/${id}`), '#/interview'];
+  for (const r of routes) {
+    await page.goto(BASE + '/index.html' + r);
+    await page.locator('.orbit-prep').first().waitFor();
+    const links = await page.$$eval('a[href*="orbitanswer.com"]', as => as.map(a => ({href: a.href, target: a.target, rel: a.rel})));
+    assert.ok(links.length >= 4, `${r}: Orbit prep links shown`);
+    for (const l of links) {
+      const u = new URL(l.href);
+      assert.equal(u.origin, 'https://orbitanswer.com', `${r}: Orbit over HTTPS`);
+      assert.ok(FREE_PATHS.some(p => p.test(u.pathname)), `${r}: free, no-account page only (${u.pathname})`);
+      assert.equal(u.searchParams.get('utm_source'), 'kashsec', `${r}: campaign source`);
+      assert.ok(u.searchParams.get('utm_campaign'), `${r}: campaign names the placement`);
+      const allowed = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'track']);
+      assert.ok([...u.searchParams.keys()].every(k => allowed.has(k)), `${r}: no other data in the URL`);
+      assert.equal(l.target, '_blank', `${r}: opens in a new tab`);
+      assert.ok(l.rel.split(/\s+/).includes('noopener'), `${r}: no opener access`);
+      checks += 6;
+    }
+  }
+  const cloud = await (async () => { await page.goto(BASE + '/index.html#/roadmap/cloud'); await page.locator('.orbit-prep').waitFor(); return page.$eval('.orbit-prep a', a => new URL(a.href).pathname); })();
+  assert.equal(cloud, '/roles/devops-engineer', 'cloud roles use the DevOps interview guide'); checks++;
+  await page.goto(BASE + '/index.html#/privacy');
+  assert.ok((await page.locator('#app').innerText()).includes('orbitanswer.com'), 'privacy policy names Orbit links'); checks++;
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log(`Orbit links: ${checks} checks across ${routes.length} pages passed.`);
+} finally { await browser.close(); }

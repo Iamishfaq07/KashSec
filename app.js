@@ -1944,6 +1944,57 @@ const ROADMAP_STAGES = [
   {key:'job',         label:'Job ready',   time:'Start alongside Stage 3, around month 6, and keep going', blurb:'Turn what you know into evidence: a portfolio, a CV that shows it, and interview practice.',
     check:'Could a stranger look at your GitHub, blog or LinkedIn and see proof of every skill on your CV?'}
 ];
+/* ============================================================
+   Orbit: the KashSec team's job-search site (orbitanswer.com). Only its free
+   features are linked, and only the ones that work without an account: the
+   role interview guides, the out-loud warm-up, the ATS resume score and the
+   company interview guides (Interview Atlas). Links are plain links with a
+   campaign tag naming where they sit; nothing from KashSec is sent.
+   No counts or ratings are claimed, because Orbit's catalogue changes.
+   ============================================================ */
+const ORBIT_SITE = 'https://orbitanswer.com';
+/* The Orbit role guide that best matches each roadmap role. Cloud and
+   DevSecOps interviews lean on infrastructure, which Orbit's DevOps guide
+   covers; every other security role uses its cybersecurity analyst guide,
+   which spans SOC, testing and incident questions. */
+const ORBIT_ROLE_GUIDES = {
+  'cybersecurity-analyst': 'Cybersecurity analyst',
+  'devops-engineer': 'DevOps engineer'
+};
+const ORBIT_ROLE_FOR_ROADMAP = { cloud:'devops-engineer', devsecops:'devops-engineer' };
+function orbitUrl(path, campaign){
+  const u = new URL(path, ORBIT_SITE);
+  u.searchParams.set('utm_source', 'kashsec');
+  u.searchParams.set('utm_medium', 'referral');
+  u.searchParams.set('utm_campaign', campaign);
+  return u.href;
+}
+function orbitPrepHTML(campaign, roleSlug = 'cybersecurity-analyst', heading = 'Get interview-ready, free'){
+  const slug = ORBIT_ROLE_GUIDES[roleSlug] ? roleSlug : 'cybersecurity-analyst';
+  const name = ORBIT_ROLE_GUIDES[slug];
+  const items = [
+    {href: orbitUrl(`/roles/${slug}`, campaign), name: `${name} interview guide`, what: 'The usual interview stages and practice questions, each with what a good answer covers.'},
+    {href: orbitUrl(`/warmup?track=role:${slug}`, campaign), name: 'Practise out loud', what: 'Answer five of those questions aloud and get them checked as you speak. No account.'},
+    {href: orbitUrl('/resume-ai', campaign), name: 'ATS resume score', what: 'A score out of 100 and the keywords a job post wants that your resume is missing. No sign-up for the score.'},
+    {href: orbitUrl('/interview-questions', campaign), name: 'Company interview guides', what: 'Search a company to see its interview rounds and what interviewers listen for.'}
+  ];
+  return `
+    <section class="orbit-prep" aria-labelledby="orbitPrep-${escapeHtml(campaign)}">
+      <div class="orbit-prep-head">
+        <h3 id="orbitPrep-${escapeHtml(campaign)}">${cardIco('idcard')}${escapeHtml(heading)}</h3>
+        <p>From Orbit, the job-search site made by the KashSec team. These open in a new tab; nothing from KashSec is shared.</p>
+      </div>
+      <div class="cr-res-grid">
+        ${items.map(x => `
+          <a class="cr-res orbit-res" href="${escapeHtml(x.href)}" target="_blank" rel="noopener">
+            <span class="cr-res-name">${escapeHtml(x.name)} <span aria-hidden="true">↗</span></span>
+            <span class="cr-res-what">${escapeHtml(x.what)}</span>
+            <span class="sr-only">(opens Orbit in a new tab)</span>
+          </a>`).join('')}
+      </div>
+    </section>`;
+}
+
 const SHARED_FOUNDATION_PATHS = ['00-fresher-basics','01-introduction','02-networking','03-linux'];
 /* Free resources outside KashSec, chosen because they are reputable, free (or
    free to start) and widely used by people hiring in each field. */
@@ -6115,6 +6166,9 @@ const LEGAL = {
       {h:'What this site does not do', p:[
         'There is no tracking pixel, no session recording, no heatmap tool, no fingerprinting script, and no advertising network other than the one named above. Your notes, your answers and your search queries are never transmitted to the author. Nothing is sold or licensed to a data broker.',
         'The security tools on this site process everything in your browser. Text you paste into an encoder, a hash identifier or a header analyser is not uploaded anywhere.'
+      ]},
+      {h:'Links to other sites', p:[
+        'Lessons and career pages link to outside sites, including Orbit (orbitanswer.com), the job-search site made by the same team. These are ordinary links that open in a new tab. Links to Orbit carry a campaign tag (utm_source=kashsec and the page the link was on) so Orbit can count visits from KashSec; nothing else about you, your progress or your account is passed on. Each site you visit has its own privacy policy.'
       ]},
       {h:'Children', p:[
         'This site is not directed at children under 13 and no account should be created by one. Nothing here is knowingly collected from a child.'
@@ -11344,6 +11398,7 @@ function renderMockInterview(){
           <a class="btn-amber" href="#/interview/mock" id="mockRetry">Run another round →</a>
           <a class="btn-ghost" href="#/interview">Back to the full bank</a>
         </div>
+        <div data-reveal style="--i:2">${orbitPrepHTML('mock-interview', 'cybersecurity-analyst', 'Next: answer out loud and get feedback')}</div>
       </section>
     `;
     document.getElementById('mockRetry').addEventListener('click', (e)=>{
@@ -11368,6 +11423,7 @@ function renderInterview(){
           <a class="btn-amber" href="#/interview/mock">⏱ Start a timed mock interview →</a>
         </div>
       </div>
+      <div data-reveal>${orbitPrepHTML('interview-bank', 'cybersecurity-analyst', 'Practise out loud and prepare your resume')}</div>
       ${INTERVIEW.map((g,gi)=>`
         <div class="hub-section" data-reveal style="--i:${gi+1}">
           <div class="hub-section-head"><h2 class="hub-h">${escapeHtml(g.cat)}</h2></div>
@@ -14836,6 +14892,7 @@ function roadmapRoleHTML(r){
           </a>`).join('')}
       </div>
     </div>
+    ${orbitPrepHTML(`roadmap-${r.id}`, ORBIT_ROLE_FOR_ROADMAP[r.id], `Interviewing for ${r.role} roles`)}
     <div class="cr-cta">
       ${track ? `<a class="btn-amber" href="#/track/${track.id}">Follow the guided ${escapeHtml(r.role)} track →</a>` : ''}
       <a class="btn-ghost" href="#/certs">Track your certifications</a>

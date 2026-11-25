@@ -2902,3 +2902,13 @@ label.tool-note{display:block}
    through the open phone menu. A solid surface keeps every item readable. */
 .nav.nav-collapsed .nav-links.open{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
 .nav.nav-collapsed #navLinks.open .nav-menu .nav-item-ext{border-top:0;margin-top:0;border-radius:9px}
+
+/* Orbit interview-prep block (roadmap roles, interview bank, mock results). */
+.orbit-prep{margin:1.6rem 0 0;padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--border);border-radius:var(--r-lg,16px);background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 7%,var(--surface)),var(--surface));position:relative;overflow:hidden}
+.orbit-prep::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--teal)}
+.cr-page .orbit-prep{margin-left:72px}
+.orbit-prep-head h3{display:flex;align-items:center;gap:.5rem;font-size:1rem;margin:0 0 .25rem}
+.orbit-prep-head h3 .kico{width:17px;height:17px;color:var(--teal-ink)}
+.orbit-prep-head p{margin:0 0 .85rem;font-size:.84rem;color:var(--muted);max-width:62ch}
+.orbit-res .cr-res-name{color:var(--text)}
+@media(max-width:760px){.cr-page .orbit-prep{margin-left:0}}

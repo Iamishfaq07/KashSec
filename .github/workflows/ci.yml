@@ -174,3 +174,8 @@ jobs:
         run: npm run test:web-labs
         env:
           BASE: http://127.0.0.1:8000
+
+      - name: Orbit links (free pages only, opened safely)
+        run: npm run test:orbit
+        env:
+          BASE: http://127.0.0.1:8000
