@@ -18,7 +18,7 @@ marked.use({
     },
     heading({ tokens, depth }) {
       const text = this.parser.parseInline(tokens);
-      const plain = text.replace(/<[^>]+>/g, "");
+      const plain = text.replace(/<[^>]*>/g, "").replace(/[<>]/g, "");
       const base = slug(plain) || "section";
       const count = (headingIds.get(base) ?? 0) + 1;
       headingIds.set(base, count);
@@ -49,10 +49,12 @@ function rewriteLinks(markdown: string) {
 }
 
 function sanitizeSvg(source: string) {
-  return source
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, "")
-    .replace(/javascript:/gi, "");
+  // Regex stripping misses nested or malformed markup; use a real sanitizer.
+  return DOMPurify.sanitize(source, {
+    USE_PROFILES: { svg: true, svgFilters: true },
+    FORBID_TAGS: ["script", "style", "foreignObject"],
+    FORBID_ATTR: ["style"],
+  });
 }
 
 function liftSvg(markdown: string) {

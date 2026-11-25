@@ -195,7 +195,8 @@ function firstPara(md){
     const plain = p
       .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-      .replace(/<[^>]+>/g, '')
+      .replace(/<[^>]*>/g, '')
+      .replace(/[<>]/g, '')
       .replace(/[*_`]/g, '');
     if (plain.trim()) return clampText(lead + plain, 300);
   }
