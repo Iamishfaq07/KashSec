@@ -2026,7 +2026,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'07-windows-security'], skills:['TCP/IP, ports and common protocols','Linux and Windows command line','How Windows logs events','The CIA triad and common attack types'], certs:['google-cyber','isc2-cc','network-plus'], practice:['terminal','phishing']},
       core:{paths:['10-fundamentals','12-network-security'], skills:['Alert triage and false-positive tuning','Log analysis and SIEM-style queries','Packet capture reading','Mapping activity to MITRE ATT&CK'], certs:['security-plus','sal1','btl1'], practice:['loganalysis','pcap','logparser','emailheaders','attckmap']},
-      specialise:{paths:['16-advanced','17-malware-re'], skills:['Incident response process','Threat hunting with hypotheses','Basic malware triage','Writing detection rules (Sigma, YARA, KQL)'], certs:['cysa-plus','sc-200','gcih'], practice:['irtabletop','malwarestrings','yarabuilder','yaratester']},
+      specialise:{paths:['16-advanced','17-malware-re'], skills:['Incident response process','Threat hunting with hypotheses','Basic malware triage','Writing detection rules (Sigma, YARA, KQL)'], certs:['cysa-plus','sc-200','htb-cdsa','gcih'], practice:['irtabletop','malwarestrings','yarabuilder','yaratester']},
       job:{paths:['20-career-prep'], skills:['Write an incident report','Build a home SOC lab with a free SIEM','Talk through an investigation in interviews'], certs:[], practice:['vulnreport','resumehelper','portfoliogen']}
     }
   },
@@ -2039,8 +2039,8 @@ const CAREER_ROADMAPS = [
     resources:['thm','htb','otw','pswa','attack'],
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'04-python','05-web-basics'], skills:['Networking and subnetting','Linux fluency','Reading and writing small scripts','How HTTP and web apps work'], certs:['isc2-cc','network-plus'], practice:['terminal','subnet','httpbuilder']},
-      core:{paths:['10-fundamentals','11-web-security','14-ethical-hacking'], skills:['Recon and enumeration','Web vulnerabilities (OWASP Top 10)','Exploitation basics','Rules of engagement and scope'], certs:['ejpt','pt1','security-plus'], practice:['sqli','webapp','dnsrecon','osint','hashid']},
-      specialise:{paths:['07-windows-security','12-network-security','19-ctf-challenges'], skills:['Active Directory attacks','Linux and Windows privilege escalation','Pivoting through networks','Password attacks'], certs:['pnpt','crtp','oscp'], practice:['ad-attack','kerberoast','linuxprivesc','winprivesc','passwordcrack']},
+      core:{paths:['10-fundamentals','11-web-security','14-ethical-hacking'], skills:['Recon and enumeration','Web vulnerabilities (OWASP Top 10)','Exploitation basics','Rules of engagement and scope'], certs:['ejpt','pt1','security-plus','pentest-plus'], practice:['sqli','webapp','dnsrecon','osint','hashid']},
+      specialise:{paths:['07-windows-security','12-network-security','19-ctf-challenges'], skills:['Active Directory attacks','Linux and Windows privilege escalation','Pivoting through networks','Password attacks'], certs:['pnpt','htb-cpts','crtp','oscp','crto'], practice:['ad-attack','kerberoast','linuxprivesc','winprivesc','passwordcrack']},
       job:{paths:['20-career-prep'], skills:['Write a professional pentest report','Score findings with CVSS','Publish CTF and lab write-ups'], certs:[], practice:['vulnreport','cvss','portfoliogen']}
     }
   },
@@ -2082,7 +2082,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'08-cloud-basics'], skills:['Linux and networking','Virtualisation and containers','How cloud services and regions work','Shared-responsibility model'], certs:['network-plus','security-plus'], practice:['terminal','subnet','cidroverlap']},
       core:{paths:['10-fundamentals','24-zero-trust'], skills:['Identity and access management','Network segmentation and zero trust','Logging and monitoring in the cloud','Encryption and key management'], certs:['ccsk','sc-300'], practice:['iammisconfig','ssrf','controlmapper']},
-      specialise:{paths:['16-advanced','22-devsecops-appsec'], skills:['Container and Kubernetes security','Infrastructure as code scanning','Cloud incident response','Automating security checks'], certs:['aws-security','cks','ccsp'], practice:['dockerescape','clouddockersecrets','sbomcheck']},
+      specialise:{paths:['16-advanced','22-devsecops-appsec'], skills:['Container and Kubernetes security','Infrastructure as code scanning','Cloud incident response','Automating security checks'], certs:['aws-security','sc-500','cks','ccsp'], practice:['dockerescape','clouddockersecrets','sbomcheck']},
       job:{paths:['20-career-prep'], skills:['Document a secure reference architecture','Show IaC you hardened','Explain a cloud breach and its fix'], certs:[], practice:['portfoliogen','resumehelper']}
     }
   },
@@ -2096,7 +2096,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'07-windows-security'], skills:['File systems and operating systems','Windows internals and event logs','Networking basics','Hashing and evidence integrity'], certs:['isc2-cc','google-cyber'], practice:['terminal','hash']},
       core:{paths:['10-fundamentals','12-network-security'], skills:['Log and timeline analysis','Network forensics','Email and phishing investigation','Incident response lifecycle'], certs:['security-plus','btl1'], practice:['loganalysis','pcap','logparser','emailheaders']},
-      specialise:{paths:['16-advanced','17-malware-re'], skills:['Memory and disk forensics','Malware static and dynamic analysis','YARA and indicator writing','Threat intelligence'], certs:['cysa-plus','gcih','grem'], practice:['malwarestrings','yarabuilder','yaratester','irtabletop','entropy']},
+      specialise:{paths:['16-advanced','17-malware-re'], skills:['Memory and disk forensics','Malware static and dynamic analysis','YARA and indicator writing','Threat intelligence'], certs:['cysa-plus','htb-cdsa','gcih','grem'], practice:['malwarestrings','yarabuilder','yaratester','irtabletop','entropy']},
       job:{paths:['20-career-prep'], skills:['Publish an investigation write-up','Run a tabletop exercise','Explain chain of custody'], certs:[], practice:['vulnreport','portfoliogen']}
     }
   },
@@ -5188,9 +5188,12 @@ const CERTS = [
     "name": "CompTIA CySA+",
     "org": "CompTIA",
     "level": "Entry-Intermediate",
-    "desc": "Blue-team focused: SOC analysis, threat detection, incident response fundamentals.",
+    "desc": "Blue-team focused: SOC analysis, threat detection, vulnerability management and incident response. Up to 85 questions in 165 minutes, including performance-based tasks.",
     "format": "Multiple choice + performance-based",
-    "prep": "Paths 12–15, 22",
+    "prep": "Paths 10, 12, 16–17",
+    "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/",
+    "reviewed": "2026-11-26",
+    "note": "The current exam is CS0-004 (V4), launched 23 June 2026. The English CS0-003 exam retires on 22 December 2026, so new candidates should study for V4.",
     "priceUSD": [
       392,
       439
@@ -5412,6 +5415,78 @@ const CERTS = [
     "reviewed": "2026-11-15"
   },
   {
+    "id": "pentest-plus",
+    "name": "CompTIA PenTest+",
+    "org": "CompTIA",
+    "level": "Intermediate",
+    "desc": "Vendor-neutral penetration testing across the whole engagement: planning and scoping, recon, attacks on networks, web apps, cloud and AI systems, and reporting. Up to 90 questions in 165 minutes.",
+    "format": "Multiple choice + performance-based",
+    "prep": "Paths 11, 12, 14, 16",
+    "url": "https://www.comptia.org/en-us/certifications/pentest/",
+    "readiness": "Pair the exam objectives with hands-on practice; the performance-based items expect you to read tool output and choose the next step.",
+    "reviewed": "2026-11-26",
+    "note": "The current exam is PT0-003 (V3), launched December 2024.",
+    "priceUSD": [
+      404,
+      439
+    ],
+    "priceNote": "Exam voucher",
+    "cost": "Mid"
+  },
+  {
+    "id": "htb-cpts",
+    "name": "HTB CPTS (Certified Penetration Testing Specialist)",
+    "org": "Hack The Box",
+    "level": "Intermediate",
+    "desc": "A demanding practical exam: ten days against a corporate network with Linux, Windows and Active Directory hosts, then a commercial-grade penetration test report. Widely respected for its depth.",
+    "format": "10-day practical exam + professional report",
+    "prep": "Paths 03, 07, 11, 14, 16",
+    "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
+    "readiness": "Finish HTB Academy's Penetration Tester job-role path (required before the exam) and practise writing full reports, not just collecting flags.",
+    "reviewed": "2026-11-26",
+    "note": "Each voucher includes two attempts and expires a year after purchase.",
+    "priceUSD": [
+      210
+    ],
+    "priceNote": "Exam voucher (Academy training sold separately)",
+    "cost": "Low"
+  },
+  {
+    "id": "htb-cdsa",
+    "name": "HTB CDSA (Certified Defensive Security Analyst)",
+    "org": "Hack The Box",
+    "level": "Intermediate",
+    "desc": "A practical blue-team exam: investigate security incidents with SIEM and forensic evidence, assess the risk, and submit a professional incident report.",
+    "format": "7-day practical investigation + incident report",
+    "prep": "Paths 10, 12, 16–17",
+    "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst",
+    "readiness": "Complete HTB Academy's SOC Analyst job-role path and practise writing timelines and incident reports from raw logs.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      210
+    ],
+    "priceNote": "Exam voucher (Academy training sold separately)",
+    "cost": "Low"
+  },
+  {
+    "id": "sc-500",
+    "name": "Microsoft Cloud and AI Security Engineer Associate (SC-500)",
+    "org": "Microsoft",
+    "level": "Intermediate",
+    "desc": "Securing Azure, hybrid and AI workloads: Entra ID and access governance, storage, database and network security, compute and AI protections, and posture management with Defender for Cloud and Sentinel.",
+    "format": "Proctored exam; see current Microsoft study guide",
+    "prep": "Paths 08, 16, 18, 24",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/",
+    "readiness": "Practise in an Azure trial subscription: conditional access, Key Vault, network security groups and Defender for Cloud recommendations.",
+    "reviewed": "2026-11-26",
+    "note": "SC-500 replaced the Azure Security Engineer Associate (AZ-500), which retired on 31 August 2026.",
+    "priceUSD": [
+      165
+    ],
+    "priceNote": "Exam",
+    "cost": "Low"
+  },
+  {
     "id": "secai-plus",
     "name": "CompTIA SecAI+",
     "org": "CompTIA",
@@ -5539,6 +5614,20 @@ const CERTS = [
     ],
     "priceNote": "Exam attempt; SANS course extra",
     "cost": "High"
+  },
+  {
+    "id": "crto",
+    "name": "CRTO (Certified Red Team Operator)",
+    "org": "Zero-Point Security",
+    "level": "Intermediate-Advanced",
+    "desc": "Adversary simulation with a command-and-control framework: initial access, privilege escalation, lateral movement and Active Directory abuse while staying quiet. The course labs include a licensed copy of Cobalt Strike.",
+    "format": "Practical exam: 48 hours of lab time within a 4-day window",
+    "prep": "Paths 07, 14, 16",
+    "url": "https://training.zeropointsecurity.co.uk/courses/red-team-ops",
+    "readiness": "Be comfortable with Active Directory attacks and Windows internals first; OSCP-level or CRTP-level experience is a good base.",
+    "reviewed": "2026-11-26",
+    "priceNote": "Course with an included exam attempt; priced in GBP",
+    "cost": "Mid"
   },
   {
     "id": "osai",
