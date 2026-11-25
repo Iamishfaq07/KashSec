@@ -4,7 +4,7 @@
 
 26 learning paths · 491 sub-lessons · 104 typed-answer practice tasks · 42 interactive labs · 32 browser-based tools · timed mock exams · always free
 
-[![Live Site](https://img.shields.io/badge/live-kashsec.vercel.app-EFA43A?style=for-the-badge)](https://kashsec.com/)
+[![Live Site](https://img.shields.io/badge/live-kashsec.com-EFA43A?style=for-the-badge)](https://kashsec.com/)
 
 ## What's new
 
