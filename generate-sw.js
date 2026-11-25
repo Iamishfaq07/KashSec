@@ -129,8 +129,14 @@ RESOURCE_PATHS.set('/downloads/expert_security_lab.py',{startsWith:'#!/usr/bin/e
 
 const RUNTIME_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 const NEVER_CACHE_HOSTS = ['supabase.co'];
+const LEGACY_HOST = self.location.hostname === 'kashsec.vercel.app';
 
 self.addEventListener('install', event => {
+  // Retire old Vercel workers so their cached pages stop masking the redirect.
+  if (LEGACY_HOST) {
+    event.waitUntil(self.skipWaiting());
+    return;
+  }
   event.waitUntil((async () => {
     const shellCache = await caches.open(SHELL_CACHE);
     await shellCache.addAll(SHELL_URLS);
@@ -141,6 +147,10 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
+  if (LEGACY_HOST) {
+    event.waitUntil(self.clients.claim().then(() => self.registration.unregister()));
+    return;
+  }
   event.waitUntil((async () => {
     const keep = new Set([SHELL_CACHE, CONTENT_CACHE, RUNTIME_CACHE]);
     const names = await caches.keys();
@@ -262,6 +272,7 @@ async function canonicalNavigation(request, event) {
 }
 
 self.addEventListener('fetch', event => {
+  if (LEGACY_HOST) return;
   const { request } = event;
   if (request.method !== 'GET') return;
 
@@ -276,13 +287,10 @@ self.addEventListener('fetch', event => {
     const resource = RESOURCE_PATHS.get(url.pathname);
     const isStudioPage = ['/certlab/','/research/','/skills/','/fix-verify/','/cybercity/','/passport/','/coach/','/practice/','/foundations/','/shift/','/start/']
       .some(prefix => url.pathname === prefix || url.pathname.startsWith(prefix));
-    const isCanonicalPage = request.mode === 'navigate' &&
-      (isStudioPage ||
-      ((url.pathname.endsWith('.html') &&
-        (['/lesson/', '/labs/', '/tools/', '/expert-labs/'].some(prefix => url.pathname.startsWith(prefix)) ||
-         ['/faq.html', '/practice.html', '/exam.html'].includes(url.pathname))) ||
-       ['/lesson/', '/labs/', '/tools/', '/expert-labs/', '/start/'].includes(url.pathname) ||
-       (url.pathname.startsWith('/lesson/') && url.pathname.endsWith('/'))));
+    const isCoursePage = ['/lesson/', '/labs/', '/tools/', '/expert-labs/'].some(prefix => url.pathname.startsWith(prefix));
+    const pagePath = url.pathname.endsWith('.html') ? url.pathname.slice(0, -5) : url.pathname;
+    const isStandalonePage = ['/about', '/contact', '/privacy', '/terms', '/faq', '/practice', '/exam'].includes(pagePath);
+    const isCanonicalPage = request.mode === 'navigate' && (isStudioPage || isCoursePage || isStandalonePage);
     event.respondWith(isCanonicalPage ? canonicalNavigation(request, event) :
       staleWhileRevalidate(request, isLesson || resource ? CONTENT_CACHE : SHELL_CACHE, event, isLesson ? {lesson:true} : resource));
     return;

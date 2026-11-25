@@ -13,6 +13,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import sanitizeHtml from 'sanitize-html';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -219,7 +220,7 @@ check('every TOOLS entry is wired into renderTool dispatch', unwiredTools.length
    `#`, so all 587 content pages declared themselves duplicates of the
    homepage — none of them could rank. The rule is simple enough to assert:
    a page's canonical is its own crawlable URL, and never contains a '#'. */
-const SITE = 'https://kashsec.vercel.app';
+const SITE = 'https://kashsec.com';
 const prerendered = [];
 (function walk(dir) {
   if (!fs.existsSync(path.join(ROOT, dir))) return;
@@ -245,8 +246,8 @@ for (const rel of prerendered) {
   const html = read(rel);
   const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
   // The URL this file is actually served at: index.html files answer to
-  // their directory, everything else to its own .html path.
-  const expected = SITE + '/' + rel.replace(/(^|\/)index\.html$/, '$1');
+  // their directory, and single-file pages have an extensionless URL.
+  const expected = SITE + '/' + rel.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
   if (!canon) badCanonical.push(`${rel}: no canonical`);
   else if (canon.includes('#')) badCanonical.push(`${rel}: canonical has a fragment — ${canon}`);
   else if (canon !== expected) badCanonical.push(`${rel}: canonical is ${canon}, expected ${expected}`);
@@ -281,7 +282,7 @@ if (fs.existsSync(path.join(ROOT, 'sitemap.xml'))) {
   check('every sitemap URL has a <lastmod>',
     (sm.match(/<url>/g) || []).length === (sm.match(/<lastmod>/g) || []).length);
   const notListed = prerendered
-    .map(rel => SITE + '/' + rel.replace(/(^|\/)index\.html$/, '$1'))
+    .map(rel => SITE + '/' + rel.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, ''))
     .filter(u => !locSet.has(u));
   check('every prerendered page is listed in sitemap.xml', notListed.length === 0,
     `${notListed.length} missing, e.g. ${notListed.slice(0, 3).join(', ')}`);
@@ -295,17 +296,11 @@ if (fs.existsSync(path.join(ROOT, 'sitemap.xml'))) {
    The generator throws if an item has no entry in prerender-content.js;
    this catches the subtler regression where an entry exists but is a stub. */
 const MIN_UNIQUE_WORDS = 180;
-// Repeat until stable and match tags in any case, so nested or oddly cased
-// script/style blocks can't leave fragments behind (CodeQL: incomplete
-// multi-character sanitization). Only counts words; never renders HTML.
-const stripTags = h => {
-  let prev;
-  do {
-    prev = h;
-    h = h.replace(/<script\b[\s\S]*?<\/script\s*>/gi, '').replace(/<style\b[\s\S]*?<\/style\s*>/gi, '');
-  } while (h !== prev);
-  return h.replace(/<[^>]*>/g, ' ').replace(/</g, ' ');
-};
+const articleText = html => sanitizeHtml(html, {
+  allowedTags: [],
+  allowedAttributes: {},
+  textFilter: text => ` ${text} `,
+});
 const thinPages = [];
 for (const dir of ['tools', 'labs']) {
   if (!fs.existsSync(path.join(ROOT, dir))) continue;
@@ -314,7 +309,7 @@ for (const dir of ['tools', 'labs']) {
     const article = (read(`${dir}/${f}`).match(/<article>([\s\S]*?)<\/article>/) || [])[1] || '';
     // Discount the shared "Related" list — it is navigation, not content.
     const withoutNav = article.replace(/<h2>Related<\/h2><ul>[\s\S]*?<\/ul>/, '');
-    const words = (stripTags(withoutNav).match(/\S+/g) || []).length;
+    const words = (articleText(withoutNav).match(/\S+/g) || []).length;
     if (words < MIN_UNIQUE_WORDS) thinPages.push(`${dir}/${f} (${words} words)`);
   }
 }
@@ -379,7 +374,7 @@ const smText = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? read('sitemap.xml
 for (const [route, file] of CRAWLABLE_SECTIONS) {
   if (!appJs.includes(`'${route}'`)) { uncrawlable.push(`${route}: route no longer exists`); continue; }
   if (!fs.existsSync(path.join(ROOT, file))) { uncrawlable.push(`${route}: no stub at ${file}`); continue; }
-  const url = SITE + '/' + file.replace(/(^|\/)index\.html$/, '$1');
+  const url = SITE + '/' + file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
   if (!smText.includes(`<loc>${url}</loc>`)) uncrawlable.push(`${route}: ${url} missing from sitemap`);
 }
 check('every content section has a crawlable stub in the sitemap',
@@ -452,7 +447,7 @@ check('about, contact, privacy and terms all exist and are prerendered',
   missingLegal.length === 0, missingLegal.map(([k]) => k).join(', '));
 
 const sitemapXml = read('sitemap.xml');
-const legalNotInSitemap = Object.values(LEGAL_FILES).filter(f => !sitemapXml.includes(`/${f}<`));
+const legalNotInSitemap = Object.values(LEGAL_FILES).filter(f => !sitemapXml.includes(`/${f.replace(/\.html$/, '')}<`));
 check('the legal pages are in the sitemap',
   legalNotInSitemap.length === 0, legalNotInSitemap.join(', '));
 
@@ -591,8 +586,11 @@ check('the major AI crawlers are named explicitly in robots.txt',
    that do not exist is worse than no map: it looks authoritative while
    sending every reader to a 404. Every link is resolved against disk. */
 const llms = read('llms.txt');
-const llmsLinks = [...llms.matchAll(/\]\(https:\/\/kashsec\.vercel\.app([^)]*)\)/g)].map(m => m[1]);
-const llmsDead = llmsLinks.filter(u => !fs.existsSync(path.join(ROOT, u)));
+const llmsLinks = [...llms.matchAll(/\]\(https:\/\/kashsec\.com([^)]*)\)/g)].map(m => m[1]);
+const llmsDead = llmsLinks.filter(url => {
+  if (url.endsWith('/')) return !fs.existsSync(path.join(ROOT, url, 'index.html'));
+  return !fs.existsSync(path.join(ROOT, url)) && !fs.existsSync(path.join(ROOT, url + '.html'));
+});
 check('every llms.txt link resolves to a real file',
   llmsDead.length === 0, llmsDead.slice(0, 5).join(', '));
 

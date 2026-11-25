@@ -6,23 +6,23 @@
 <base href="/">
 <title>YARA Rule Builder Challenge — free hands-on practice · KashSec</title>
 <meta name="description" content="Three malware samples, one clean file. Write a YARA rule that matches every sample and nothing else. Three malware samples and one clean file.">
-<link rel="canonical" href="https://kashsec.vercel.app/labs/yarabuilder.html">
+<link rel="canonical" href="https://kashsec.com/labs/yarabuilder">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="YARA Rule Builder Challenge — free hands-on practice · KashSec">
 <meta property="og:description" content="Three malware samples, one clean file. Write a YARA rule that matches every sample and nothing else. Three malware samples and one clean file.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://kashsec.vercel.app/labs/yarabuilder.html">
+<meta property="og:url" content="https://kashsec.com/labs/yarabuilder">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og/labs.jpg">
+<meta property="og:image" content="https://kashsec.com/og/labs.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy · YARA Rule Builder Challenge">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="YARA Rule Builder Challenge — free hands-on practice · KashSec">
 <meta name="twitter:description" content="Three malware samples, one clean file. Write a YARA rule that matches every sample and nothing else. Three malware samples and one clean file.">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og/labs.jpg">
+<meta name="twitter:image" content="https://kashsec.com/og/labs.jpg">
 <meta name="twitter:image:alt" content="KashSec Academy · YARA Rule Builder Challenge">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,17 +38,17 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Security labs","item":"https://kashsec.vercel.app/labs/"},{"@type":"ListItem","position":3,"name":"YARA Rule Builder Challenge","item":"https://kashsec.vercel.app/labs/yarabuilder.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Security labs","item":"https://kashsec.com/labs/"},{"@type":"ListItem","position":3,"name":"YARA Rule Builder Challenge","item":"https://kashsec.com/labs/yarabuilder"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"YARA Rule Builder Challenge","description":"Three malware samples, one clean file. Write a YARA rule that matches every sample and nothing else.","url":"https://kashsec.vercel.app/labs/yarabuilder.html","applicationCategory":"SecurityApplication","applicationSubCategory":"security lab","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","dateModified":"2026-11-18","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.vercel.app/","logo":"https://kashsec.vercel.app/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"YARA Rule Builder Challenge","description":"Three malware samples, one clean file. Write a YARA rule that matches every sample and nothing else.","url":"https://kashsec.com/labs/yarabuilder","applicationCategory":"SecurityApplication","applicationSubCategory":"security lab","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","dateModified":"2026-11-25","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What makes a YARA rule production-ready?","acceptedAnswer":{"@type":"Answer","text":"Coverage of the family including variants, no benign matches, metadata identifying author and purpose, and testing against a large clean corpus before deployment."}},{"@type":"Question","name":"How specific is too specific?","acceptedAnswer":{"@type":"Answer","text":"If a recompile evades it, it is too specific. Hashing a single sample is the extreme case — perfectly precise and useless against the next build."}}]}
 </script>
 </head>
 <body>
-<a class="skip" href="/labs/yarabuilder.html#app">Skip to content</a>
+<a class="skip" href="/labs/yarabuilder#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -96,7 +96,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/labs/">Security labs</a> · YARA Rule Builder Challenge</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/labs/">Security labs</a> · YARA Rule Builder Challenge</nav>
     <div class="md" id="content"><article><h1>YARA Rule Builder Challenge</h1><p><strong>Three malware samples, one clean file. Write a YARA rule that matches every sample and nothing else.</strong></p><p>Three malware samples and one clean file. Write a rule that catches all three and none of the clean one — which is the entire craft of detection engineering compressed into one exercise.</p><h2>How to use it</h2><ol><li>Find strings common to all three samples.</li><li>Check none of them appear in the clean file.</li><li>Tighten until you have full coverage and no false positive.</li></ol><h2>What to take away</h2><h3>The false positive is the hard constraint</h3><p>A rule that catches everything is easy. A rule that catches everything and nothing else is detection engineering.</p><h3>Choose durable strings</h3><p>Pick what the author cannot casually change — protocol constants, unusual error text, a hardcoded mutex — not a filename.</p><h2>Frequently asked questions</h2><h3>What makes a YARA rule production-ready?</h3><p>Coverage of the family including variants, no benign matches, metadata identifying author and purpose, and testing against a large clean corpus before deployment.</p><h3>How specific is too specific?</h3><p>If a recompile evades it, it is too specific. Hashing a single sample is the extreme case — perfectly precise and useless against the next build.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 17 — Malware &amp; RE</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/tools/yaratester.html">Simplified YARA Rule Tester</a> — Test a small set of required strings against sample content and see whether your rule matches.</li><li><a href="/labs/malwarestrings.html">Malware Strings Triage Lab</a> — A raw strings dump from a suspicious binary. Spot the IOCs — a C2 domain, a mutex, a registry key — before touching a disassembler.</li><li><a href="/tools/regex.html">Regex Tester</a> — Test a regular expression against sample text with live match highlighting and capture groups.</li><li><a href="/tools/attckmap.html">MITRE ATT&amp;CK Mapper</a> — A searchable reference of real ATT&amp;CK tactics and techniques, tied back to where this course covers each one.</li></ul><p><a href="/labs/">Browse all 42 security labs →</a></p></article></div>
   </div></div>
 </main>

@@ -11,9 +11,9 @@ async function makeContext(serviceWorkers = 'block') {
   context.setDefaultTimeout(10000);
   await context.route('**/*', r=>new URL(r.request().url()).origin === new URL(BASE).origin ? r.continue() : r.abort());
   await context.addInitScript(()=>{
-    const state = JSON.parse(localStorage.getItem('kashsec_state_v1') || '{}');
-    state.tourSeen = true;
-    localStorage.setItem('kashsec_state_v1', JSON.stringify(state));
+    if (localStorage.getItem('kashsec_state_v1') === null) {
+      localStorage.setItem('kashsec_state_v1', JSON.stringify({tourSeen: true}));
+    }
     window.__documentToken = Math.random();
   });
   return context;
@@ -46,7 +46,7 @@ try {
   await expectSingleNavigation(()=>click('#/lesson/03-linux/terminal-basics'), '/lesson/03-linux/terminal-basics.html');
   await page.locator('#content .code-win').first().waitFor();
   check(/terminal/i.test(await page.title()), 'lesson title follows soft navigation');
-  check(await page.locator('link[rel="canonical"]').getAttribute('href') === BASE + '/lesson/03-linux/terminal-basics.html',
+  check(await page.locator('link[rel="canonical"]').getAttribute('href') === 'https://kashsec.com/lesson/03-linux/terminal-basics',
     'canonical metadata follows soft navigation');
   await expectSingleNavigation(()=>click('#/labs'), '/labs/');
   await expectSingleNavigation(async()=>{

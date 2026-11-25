@@ -6,23 +6,23 @@
 <base href="/">
 <title>Timing Attack Visualizer — free online tool · KashSec</title>
 <meta name="description" content="See exactly why a naive string comparison leaks how many leading characters were correct — and why constant-time comparison fixes it. A timing attack…">
-<link rel="canonical" href="https://kashsec.vercel.app/tools/timingviz.html">
+<link rel="canonical" href="https://kashsec.com/tools/timingviz">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="Timing Attack Visualizer — free online tool · KashSec">
 <meta property="og:description" content="See exactly why a naive string comparison leaks how many leading characters were correct — and why constant-time comparison fixes it. A timing attack…">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://kashsec.vercel.app/tools/timingviz.html">
+<meta property="og:url" content="https://kashsec.com/tools/timingviz">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og/tools.jpg">
+<meta property="og:image" content="https://kashsec.com/og/tools.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy · Timing Attack Visualizer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Timing Attack Visualizer — free online tool · KashSec">
 <meta name="twitter:description" content="See exactly why a naive string comparison leaks how many leading characters were correct — and why constant-time comparison fixes it. A timing attack…">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og/tools.jpg">
+<meta name="twitter:image" content="https://kashsec.com/og/tools.jpg">
 <meta name="twitter:image:alt" content="KashSec Academy · Timing Attack Visualizer">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,17 +38,17 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Security tools","item":"https://kashsec.vercel.app/tools/"},{"@type":"ListItem","position":3,"name":"Timing Attack Visualizer","item":"https://kashsec.vercel.app/tools/timingviz.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Security tools","item":"https://kashsec.com/tools/"},{"@type":"ListItem","position":3,"name":"Timing Attack Visualizer","item":"https://kashsec.com/tools/timingviz"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Timing Attack Visualizer","description":"See exactly why a naive string comparison leaks how many leading characters were correct — and why constant-time comparison fixes it.","url":"https://kashsec.vercel.app/tools/timingviz.html","applicationCategory":"SecurityApplication","applicationSubCategory":"security tool","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","dateModified":"2026-11-18","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.vercel.app/","logo":"https://kashsec.vercel.app/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Timing Attack Visualizer","description":"See exactly why a naive string comparison leaks how many leading characters were correct — and why constant-time comparison fixes it.","url":"https://kashsec.com/tools/timingviz","applicationCategory":"SecurityApplication","applicationSubCategory":"security tool","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","dateModified":"2026-11-25","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a side-channel attack?","acceptedAnswer":{"@type":"Answer","text":"One that reads something other than the intended output — time taken, power drawn, cache state, sound. The algorithm can be perfect and still leak through how it runs."}},{"@type":"Question","name":"Where does this matter in practice?","acceptedAnswer":{"@type":"Answer","text":"Anywhere a secret is compared: API keys, HMAC signatures, password reset tokens, session identifiers. Signature verification is the most commonly affected."}},{"@type":"Question","name":"How do I fix it in my own code?","acceptedAnswer":{"@type":"Answer","text":"Never compare secrets with == or a loop that breaks early. Use the constant-time comparison your standard library already provides."}}]}
 </script>
 </head>
 <body>
-<a class="skip" href="/tools/timingviz.html#app">Skip to content</a>
+<a class="skip" href="/tools/timingviz#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -96,7 +96,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/tools/">Security tools</a> · Timing Attack Visualizer</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/tools/">Security tools</a> · Timing Attack Visualizer</nav>
     <div class="md" id="content"><article><h1>Timing Attack Visualizer</h1><p><strong>See exactly why a naive string comparison leaks how many leading characters were correct — and why constant-time comparison fixes it.</strong></p><p>A timing attack extracts secrets from how long a computation takes rather than what it returns. The classic case is string comparison that stops at the first wrong character — it leaks, one character at a time, how much of your guess was right. This page shows that leak happening.</p><h2>How to use it</h2><ol><li>Watch the secret being guessed against your guess.</li><li>Compare the naive comparison against the constant-time comparison.</li><li>Observe how the matched prefix grows under the naive version and does not under the other.</li></ol><h2>What to take away</h2><h3>Early exit is the whole bug</h3><p>A comparison that returns as soon as it finds a mismatch takes longer for a more correct guess. That turns an exponential search into a linear one — character by character rather than all at once.</p><h3>Constant-time means always the same work</h3><p>A safe comparison examines every byte regardless, accumulating differences and checking once at the end. Use your language's provided function — hmac.compare_digest, crypto.timingSafeEqual — rather than writing one.</p><h3>Network noise raises the cost, not the impossibility</h3><p>Real timing attacks average many requests to pull the signal out of jitter. Remote timing attacks against real services have been demonstrated repeatedly; "it is over the network" is not a defence.</p><h2>Frequently asked questions</h2><h3>What is a side-channel attack?</h3><p>One that reads something other than the intended output — time taken, power drawn, cache state, sound. The algorithm can be perfect and still leak through how it runs.</p><h3>Where does this matter in practice?</h3><p>Anywhere a secret is compared: API keys, HMAC signatures, password reset tokens, session identifiers. Signature verification is the most commonly affected.</p><h3>How do I fix it in my own code?</h3><p>Never compare secrets with == or a loop that breaks early. Use the constant-time comparison your standard library already provides.</p><h2>Where this fits in the course</h2><p>This security tool pairs with <strong>Path 06 — Cryptography</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/tools/dhvisualizer.html">Diffie-Hellman Key Exchange Visualizer</a> — Watch two sides land on the same shared secret without ever transmitting it, with small real numbers.</li><li><a href="/labs/webhookforge.html">Webhook Signature Forgery Lab</a> — Forge an HMAC-signed webhook without the secret, then flip on signature verification and watch it get rejected.</li><li><a href="/labs/racecondition.html">Race Condition Lab</a> — A one-time coupon, redeemed with a check-then-act flaw. Fire requests fast enough and redeem it far more than once.</li><li><a href="/tools/entropy.html">Entropy Calculator</a> — Shannon entropy of any text — a genuine static-analysis signal for spotting packed or encrypted data.</li></ul><p><a href="/tools/">Browse all 32 security tools →</a></p></article></div>
   </div></div>
 </main>

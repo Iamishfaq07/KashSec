@@ -6,23 +6,23 @@
 <base href="/">
 <title>Secure Code Review Toy — free online tool · KashSec</title>
 <meta name="description" content="Paste a code snippet and get flagged patterns — eval, string-built SQL, hardcoded secrets. Not a real SAST tool, but trains the eye. Secure code review is…">
-<link rel="canonical" href="https://kashsec.vercel.app/tools/codereview.html">
+<link rel="canonical" href="https://kashsec.com/tools/codereview">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="Secure Code Review Toy — free online tool · KashSec">
 <meta property="og:description" content="Paste a code snippet and get flagged patterns — eval, string-built SQL, hardcoded secrets. Not a real SAST tool, but trains the eye. Secure code review is…">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://kashsec.vercel.app/tools/codereview.html">
+<meta property="og:url" content="https://kashsec.com/tools/codereview">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og/tools.jpg">
+<meta property="og:image" content="https://kashsec.com/og/tools.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy · Secure Code Review Toy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Secure Code Review Toy — free online tool · KashSec">
 <meta name="twitter:description" content="Paste a code snippet and get flagged patterns — eval, string-built SQL, hardcoded secrets. Not a real SAST tool, but trains the eye. Secure code review is…">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og/tools.jpg">
+<meta name="twitter:image" content="https://kashsec.com/og/tools.jpg">
 <meta name="twitter:image:alt" content="KashSec Academy · Secure Code Review Toy">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,17 +38,17 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Security tools","item":"https://kashsec.vercel.app/tools/"},{"@type":"ListItem","position":3,"name":"Secure Code Review Toy","item":"https://kashsec.vercel.app/tools/codereview.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Security tools","item":"https://kashsec.com/tools/"},{"@type":"ListItem","position":3,"name":"Secure Code Review Toy","item":"https://kashsec.com/tools/codereview"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Secure Code Review Toy","description":"Paste a code snippet and get flagged patterns — eval, string-built SQL, hardcoded secrets. Not a real SAST tool, but trains the eye.","url":"https://kashsec.vercel.app/tools/codereview.html","applicationCategory":"SecurityApplication","applicationSubCategory":"security tool","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","dateModified":"2026-11-18","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.vercel.app/","logo":"https://kashsec.vercel.app/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Secure Code Review Toy","description":"Paste a code snippet and get flagged patterns — eval, string-built SQL, hardcoded secrets. Not a real SAST tool, but trains the eye.","url":"https://kashsec.com/tools/codereview","applicationCategory":"SecurityApplication","applicationSubCategory":"security tool","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","dateModified":"2026-11-25","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can this replace a real SAST tool?","acceptedAnswer":{"@type":"Answer","text":"No. It has no parser, no data-flow analysis and no rule set worth the name. It exists to train your eye for the patterns that deserve attention."}},{"@type":"Question","name":"What should I look for first in unfamiliar code?","acceptedAnswer":{"@type":"Answer","text":"Where input arrives, where queries are built, where files and URLs are opened, where authorisation is checked — and whether that last one happens at all."}},{"@type":"Question","name":"Is my code sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The scan runs in your browser and nothing is uploaded."}}]}
 </script>
 </head>
 <body>
-<a class="skip" href="/tools/codereview.html#app">Skip to content</a>
+<a class="skip" href="/tools/codereview#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -96,7 +96,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/tools/">Security tools</a> · Secure Code Review Toy</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/tools/">Security tools</a> · Secure Code Review Toy</nav>
     <div class="md" id="content"><article><h1>Secure Code Review Toy</h1><p><strong>Paste a code snippet and get flagged patterns — eval, string-built SQL, hardcoded secrets. Not a real SAST tool, but trains the eye.</strong></p><p>Secure code review is pattern recognition before it is anything else. Certain shapes — string-built queries, unvalidated redirects, hardcoded secrets — are worth a second look every time. This page flags a set of them in whatever you paste, so you can practise spotting the shapes.</p><h2>How to use it</h2><ol><li>Paste a code snippet in any language.</li><li>Press Scan.</li><li>Read each flagged pattern and why it is risky.</li></ol><h2>What to take away</h2><h3>Follow the untrusted input</h3><p>Real review is a data-flow question: where does user input enter, and what does it reach? A dangerous function fed only by constants is not a bug.</p><h3>Pattern matching finds shapes, not bugs</h3><p>This is a teaching toy, not a static analyser. It will miss real flaws and flag safe code — which is also true of expensive commercial scanners, just less obviously.</p><h3>Hardcoded secrets are the highest-value find</h3><p>They are common, unambiguous, and immediately exploitable. The Leaked Secret Hunt lab is built entirely around this one class.</p><h2>Frequently asked questions</h2><h3>Can this replace a real SAST tool?</h3><p>No. It has no parser, no data-flow analysis and no rule set worth the name. It exists to train your eye for the patterns that deserve attention.</p><h3>What should I look for first in unfamiliar code?</h3><p>Where input arrives, where queries are built, where files and URLs are opened, where authorisation is checked — and whether that last one happens at all.</p><h3>Is my code sent anywhere?</h3><p>No. The scan runs in your browser and nothing is uploaded.</p><h2>Where this fits in the course</h2><p>This security tool pairs with <strong>Path 22 — DevSecOps &amp; AppSec</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/tools/sbomcheck.html">Dependency / SBOM Risk Checker</a> — Paste a dependency list and flag ones matching a known-vulnerable version range.</li><li><a href="/labs/clouddockersecrets.html">Leaked Secret Hunt</a> — A public GitHub repo dump. Find the hardcoded API key an automated scanner would catch in minutes — before an attacker does.</li><li><a href="/tools/regex.html">Regex Tester</a> — Test a regular expression against sample text with live match highlighting and capture groups.</li><li><a href="/tools/stride.html">STRIDE Threat-Model Worksheet</a> — A guided Spoofing/Tampering/Repudiation/Info-Disclosure/DoS/Elevation worksheet, exportable as Markdown.</li></ul><p><a href="/tools/">Browse all 32 security tools →</a></p></article></div>
   </div></div>
 </main>

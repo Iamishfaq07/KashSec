@@ -6,23 +6,23 @@
 <base href="/">
 <title>Cloud permissions with a tenant boundary · KashSec</title>
 <meta name="description" content="Reduce an over-broad object-store grant and prove the intended action, principal, bucket, and tenant prefix. Separate a small contract test from real IAM…">
-<link rel="canonical" href="https://kashsec.vercel.app/expert-labs/cloud-scope.html">
+<link rel="canonical" href="https://kashsec.com/expert-labs/cloud-scope">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="Cloud permissions with a tenant boundary · KashSec">
 <meta property="og:description" content="Reduce an over-broad object-store grant and prove the intended action, principal, bucket, and tenant prefix. Separate a small contract test from real IAM…">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kashsec.vercel.app/expert-labs/cloud-scope.html">
+<meta property="og:url" content="https://kashsec.com/expert-labs/cloud-scope">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og-image.png">
+<meta property="og:image" content="https://kashsec.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy — free cybersecurity course from absolute zero">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cloud permissions with a tenant boundary · KashSec">
 <meta name="twitter:description" content="Reduce an over-broad object-store grant and prove the intended action, principal, bucket, and tenant prefix. Separate a small contract test from real IAM…">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og-image.png">
+<meta name="twitter:image" content="https://kashsec.com/og-image.png">
 <meta name="twitter:image:alt" content="KashSec Academy — free cybersecurity course from absolute zero">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,14 +38,14 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Expert Labs","item":"https://kashsec.vercel.app/expert-labs/"},{"@type":"ListItem","position":3,"name":"Cloud permissions with a tenant boundary","item":"https://kashsec.vercel.app/expert-labs/cloud-scope.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Expert Labs","item":"https://kashsec.com/expert-labs/"},{"@type":"ListItem","position":3,"name":"Cloud permissions with a tenant boundary","item":"https://kashsec.com/expert-labs/cloud-scope"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Cloud permissions with a tenant boundary","description":"Reduce an over-broad object-store grant and prove the intended action, principal, bucket, and tenant prefix. Separate a small contract test from real IAM evaluation.","url":"https://kashsec.vercel.app/expert-labs/cloud-scope.html","isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"LearningResource","name":"Cloud permissions with a tenant boundary","description":"Reduce an over-broad object-store grant and prove the intended action, principal, bucket, and tenant prefix. Separate a small contract test from real IAM evaluation.","url":"https://kashsec.com/expert-labs/cloud-scope","isAccessibleForFree":true}
 </script>
 </head>
 <body>
-<a class="skip" href="/expert-labs/cloud-scope.html#app">Skip to content</a>
+<a class="skip" href="/expert-labs/cloud-scope#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -93,7 +93,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/expert-labs/">Expert Labs</a> · Cloud permissions with a tenant boundary</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/expert-labs/">Expert Labs</a> · Cloud permissions with a tenant boundary</nav>
     <div class="md" id="content"><article><section data-expert-static><h1>Cloud permissions with a tenant boundary</h1><p>The billing service needs to download only Acme invoice objects. Its current role can read another tenant and write objects. Produce a narrower policy and an evidence-based verification plan.</p><p>Cloud · about 60 minutes. Fictional evidence; Python 3.10+ for local coding.</p><h2>Prerequisites</h2><ul><li><a href="/lesson/16-advanced/cloud-security.html">Cloud security</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">Infrastructure as code review</a></li></ul><h2>Evidence</h2><h3>current-policy.json</h3><pre><code>{
   "Version": "2012-10-17",
   "Statement": [{

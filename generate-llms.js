@@ -34,7 +34,7 @@ import { fileURLToPath } from 'url';
 import { EXPERT_LABS } from './expert-labs.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const SITE = 'https://kashsec.vercel.app';
+const SITE = 'https://kashsec.com';
 
 const appJs = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 const arrayFromApp = name => {
@@ -87,7 +87,7 @@ out.push(`The ${PATHS.length} paths in teaching order. Each links to an overview
 out.push('');
 PATHS.forEach(p => {
   out.push(link(`Path ${p.n} — ${p.title} (${p.level})`,
-    `${SITE}/lesson/${p.id}/index.html`, p.desc));
+    `${SITE}/lesson/${p.id}/`, p.desc));
 });
 out.push('');
 
@@ -100,7 +100,7 @@ PATHS.forEach(p => {
   out.push(`### Path ${p.n} — ${p.title}`);
   out.push('');
   p.subs.forEach(s => {
-    out.push(link(s.title, `${SITE}/lesson/${p.id}/${s.id}.html`, s.desc));
+    out.push(link(s.title, `${SITE}/lesson/${p.id}/${s.id}`, s.desc));
   });
   out.push('');
 });
@@ -109,13 +109,13 @@ out.push('## Interactive labs');
 out.push('');
 out.push('### Expert Labs');
 out.push(link('Expert Labs',`${SITE}/expert-labs/`,'Evidence-led AppSec and cloud cases, local Python exercises, and reproducible reports. Python 3.10+ for coding.'));
-EXPERT_LABS.forEach(lab=>out.push(link(lab.title,`${SITE}/expert-labs/${lab.id}.html`,lab.summary)));
+EXPERT_LABS.forEach(lab=>out.push(link(lab.title,`${SITE}/expert-labs/${lab.id}`,lab.summary)));
 out.push('');
 out.push(`${LABS.length} hands-on exercises that run in the browser — simulated terminals,`);
 out.push('deliberately vulnerable apps, packet captures, attack chains. Each lab page');
 out.push('describes what it teaches and how to work through it.');
 out.push('');
-LABS.forEach(l => out.push(link(l.title, `${SITE}/labs/${l.id}.html`, l.desc)));
+LABS.forEach(l => out.push(link(l.title, `${SITE}/labs/${l.id}`, l.desc)));
 out.push('');
 
 out.push('## Security tools');
@@ -123,25 +123,25 @@ out.push('');
 out.push(`${TOOLS.length} working utilities — encoders, analysers, calculators and generators. All`);
 out.push('client-side; input never leaves the browser.');
 out.push('');
-TOOLS.forEach(t => out.push(link(t.title, `${SITE}/tools/${t.id}.html`, t.desc)));
+TOOLS.forEach(t => out.push(link(t.title, `${SITE}/tools/${t.id}`, t.desc)));
 out.push('');
 
 out.push('## Practice and assessment');
 out.push('');
-out.push(link('Practice tasks', `${SITE}/practice.html`,
+out.push(link('Practice tasks', `${SITE}/practice`,
   '104 typed-answer tasks across every path — compute a subnet, write a find command, read a phishing URL. Answers are hashed and explanations encrypted, so the questions are listed but the answers are not.'));
-out.push(link('Timed mock exams', `${SITE}/exam.html`,
+out.push(link('Timed mock exams', `${SITE}/exam`,
   'Three papers (90/40/20 questions) under a clock, scored with a per-path breakdown.'));
 out.push('');
 
 out.push('## Reference');
 out.push('');
-out.push(link('Frequently asked questions', `${SITE}/faq.html`,
+out.push(link('Frequently asked questions', `${SITE}/faq`,
   'What the site is, who it is for, what it costs, and what it does not do.'));
-out.push(link('All paths overview', `${SITE}/lesson/index.html`,
+out.push(link('All paths overview', `${SITE}/lesson/`,
   'The full course structure on one page.'));
-out.push(link('Labs index', `${SITE}/labs/index.html`, 'All labs with descriptions.'));
-out.push(link('Tools index', `${SITE}/tools/index.html`, 'All tools with descriptions.'));
+out.push(link('Labs index', `${SITE}/labs/`, 'All labs with descriptions.'));
+out.push(link('Tools index', `${SITE}/tools/`, 'All tools with descriptions.'));
 out.push('');
 
 out.push('## Optional');

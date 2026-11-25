@@ -9,7 +9,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const SITE = 'https://kashsec.vercel.app';
+const SITE = 'https://kashsec.com';
 
 const appJs = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 const m = appJs.match(/const CHANGELOG = \[[\s\S]*?\n\];/);

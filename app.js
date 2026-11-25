@@ -2536,17 +2536,27 @@ function canonicalPathForHash(hash){
   return null;
 }
 
+function navigationPath(hash){
+  const path = canonicalPathForHash(hash);
+  return location.hostname === 'kashsec.com' ? path?.replace(/\.html$/, '') : path;
+}
+
+function publicCanonicalUrl(hash){
+  const path = canonicalPathForHash(hash) || '/';
+  return 'https://kashsec.com' + path.replace(/\.html$/, '');
+}
+
 function hashRouteForPath(pathname){
   if(pathname === '/' || pathname === '/index.html') return '#/';
   if(pathname === '/lesson/') return '#/course';
   if(pathname === '/labs/') return '#/labs';
   if(pathname === '/expert-labs/' || pathname === '/expert-labs/index.html') return '#/expert-labs';
-  const expert = pathname.match(/^\/expert-labs\/([a-z0-9-]+)\.html$/);
+  const expert = pathname.match(/^\/expert-labs\/([a-z0-9-]+)(?:\.html)?$/);
   if(expert) return `#/expert-labs/${expert[1]}`;
   if(pathname === '/tools/') return '#/tools';
-  if(pathname === '/faq.html') return '#/faq';
-  if(pathname === '/practice.html') return '#/tasks';
-  if(pathname === '/exam.html') return '#/exam';
+  if(pathname === '/faq.html' || pathname === '/faq') return '#/faq';
+  if(pathname === '/practice.html' || pathname === '/practice') return '#/tasks';
+  if(pathname === '/exam.html' || pathname === '/exam') return '#/exam';
   if(pathname === '/certlab/' || pathname === '/certlab/index.html') return '#/certlab';
   if(pathname === '/research/' || pathname === '/research/index.html') return '#/research';
   if(pathname === '/skills/' || pathname === '/skills/index.html') return '#/skills';
@@ -2562,11 +2572,11 @@ function hashRouteForPath(pathname){
   if(skillPath) return `#/skills/${skillPath[1]}`;
   const studioPath = pathname.match(/^\/(certlab|research|practice|cybercity|coach)\/([a-z0-9-]+)\/(?:index\.html)?$/);
   if(studioPath) return `#/${studioPath[1]}/${studioPath[2]}`;
-  const legal = pathname.match(/^\/(about|contact|privacy|terms)\.html$/);
+  const legal = pathname.match(/^\/(about|contact|privacy|terms)(?:\.html)?$/);
   if(legal) return `#/${legal[1]}`;
-  const lesson = pathname.match(/^\/lesson\/([a-z0-9-]+)\/(?:([a-z0-9-]+)\.html)?$/);
+  const lesson = pathname.match(/^\/lesson\/([a-z0-9-]+)\/(?:([a-z0-9-]+)(?:\.html)?)?$/);
   if(lesson) return lesson[2] ? `#/lesson/${lesson[1]}/${lesson[2]}` : `#/lesson/${lesson[1]}`;
-  const item = pathname.match(/^\/(labs|tools)\/([a-z0-9-]+)\.html$/);
+  const item = pathname.match(/^\/(labs|tools)\/([a-z0-9-]+)(?:\.html)?$/);
   if(item) return `#/${item[1]}/${item[2]}`;
   return null;
 }
@@ -2578,7 +2588,7 @@ try { if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }
 const activeRoute = ()=>location.hash.startsWith('#/') ? location.hash : (hashRouteForPath(location.pathname) || '#/');
 
 function navigateTo(hash, {replace = false} = {}){
-  const url = canonicalPathForHash(hash) || '/' + hash;
+  const url = navigationPath(hash) || '/' + hash;
   if(location.pathname + location.search + location.hash !== url){
     history[replace ? 'replaceState' : 'pushState'](null, '', url);
   }
@@ -2641,7 +2651,7 @@ function renderStudio(hash){
   import('/studio/ui.js').then(mod=>{
     if(generation !== renderGeneration) return;
     mod.renderStudio(app, hash);
-    const canonical = new URL(canonicalPathForHash(activeRoute()) || '/', location.origin).href;
+    const canonical = publicCanonicalUrl(activeRoute());
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
     syncDocTitle();
@@ -2697,7 +2707,7 @@ function route(){
   }
   const hash = activeRoute();
   if(location.hash.startsWith('#/')){
-    history.replaceState(null, '', canonicalPathForHash(hash) || '/' + hash);
+    history.replaceState(null, '', navigationPath(hash) || '/' + hash);
   }
   renderedRoute = hash;
   // Explicit 'instant' bypasses the site-wide CSS scroll-behavior:smooth —
@@ -2887,7 +2897,7 @@ function syncDocTitle(){
 }
 
 function afterRender(){
-  const canonical = new URL(canonicalPathForHash(activeRoute()) || '/', location.origin).href;
+  const canonical = publicCanonicalUrl(activeRoute());
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
   document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
   decorateLabHeading();
@@ -6544,7 +6554,7 @@ async function renderSubLesson(pathId, subId){
   notesRetry.addEventListener('click', ()=>{ notesPending = true; flushNotes(); });
   notesDownload.addEventListener('click', ()=>{
     flushNotes();
-    const text = `Lesson: ${ctx.sub.title}\nSource: https://kashsec.vercel.app/lesson/${pathId}/${subId}.html\n\n${notesEl.value}`;
+    const text = `Lesson: ${ctx.sub.title}\nSource: https://kashsec.com/lesson/${pathId}/${subId}\n\n${notesEl.value}`;
     const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
     const link = document.createElement('a');
     link.href = url; link.download = `kashsec-${pathId}--${subId}-notes.txt`;
@@ -13767,7 +13777,7 @@ function drawShareCard(canvas){
 
   // footer url
   ctx.fillStyle = '#5FE0CF'; ctx.font = '600 22px "JetBrains Mono", monospace';
-  ctx.fillText('kashsec.vercel.app', 60, 480);
+  ctx.fillText('kashsec.com', 60, 480);
   ctx.fillStyle = '#5D6E7D'; ctx.font = '400 20px Inter, system-ui, sans-serif'; ctx.textAlign='right';
   ctx.fillText('Start from zero · always free', W-60, 480); ctx.textAlign='left';
 }
@@ -13886,7 +13896,7 @@ function buildCertificatePdf(name){
 
   const issued = new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
   doc.text(`Issued ${issued}`, mid, H-96, {size:10, align:'center', color:PDF_MUTED});
-  doc.text('kashsec.vercel.app', mid, H-78, {size:10, bold:true, align:'center', color:PDF_TEAL});
+  doc.text('kashsec.com', mid, H-78, {size:10, bold:true, align:'center', color:PDF_TEAL});
   // Said plainly on the artefact itself. A self-issued certificate that
   // implies accreditation would be worse than no certificate at all.
   doc.paragraph(
@@ -13913,7 +13923,7 @@ function buildTranscriptPdf(name){
   }
   function footer(){
     doc.line(L, BOTTOM+14, R, BOTTOM+14, PDF_RULE, 0.6);
-    doc.text('kashsec.vercel.app', L, BOTTOM+30, {size:8, color:PDF_MUTED});
+    doc.text('kashsec.com', L, BOTTOM+30, {size:8, color:PDF_MUTED});
     doc.text(`Page ${page}`, R, BOTTOM+30, {size:8, align:'right', color:PDF_MUTED});
   }
   // Reserve space before writing rather than discovering the overflow after
@@ -14125,7 +14135,7 @@ function paintCertOutput(name){
   });
 
   document.getElementById('copyCaptionBtn').addEventListener('click', async ()=>{
-    const caption = `I just completed the KashSec Academy cybersecurity course — ${PATHS.length} paths and ${totalSubLessons()} lessons, capped off with the Final Exam. 🎓🛡️\n\nFree, self-paced, and open to anyone starting from zero: https://kashsec.vercel.app/\n\n#CyberSecurity #KashSecAcademy #LearningInPublic`;
+    const caption = `I just completed the KashSec Academy cybersecurity course — ${PATHS.length} paths and ${totalSubLessons()} lessons, capped off with the Final Exam. 🎓🛡️\n\nFree, self-paced, and open to anyone starting from zero: https://kashsec.com/\n\n#CyberSecurity #KashSecAcademy #LearningInPublic`;
     try{
       await navigator.clipboard.writeText(caption);
       const btn = document.getElementById('copyCaptionBtn');
@@ -14764,7 +14774,7 @@ function renderTranscript(){
 
         <div class="tr-foot">
           This transcript reflects self-directed progress recorded in the learner's own browser on KashSec Academy
-          (kashsec.vercel.app), a free, open cybersecurity course. It is a record of study, not a proctored qualification.
+          (kashsec.com), a free, open cybersecurity course. It is a record of study, not a proctored qualification.
         </div>
       </div>
     </section>
@@ -15388,7 +15398,7 @@ function renderProgressHub(){
           if(!blob) return;
           const file = new File([blob], 'kashsec-progress.png', {type:'image/png'});
           if(navigator.canShare({files:[file]})){
-            try{ await navigator.share({files:[file], title:'My KashSec progress', text:'Learning cybersecurity for free at KashSec Academy — kashsec.vercel.app'}); }catch(e){}
+            try{ await navigator.share({files:[file], title:'My KashSec progress', text:'Learning cybersecurity for free at KashSec Academy — kashsec.com'}); }catch(e){}
           }
         }, 'image/png');
       });

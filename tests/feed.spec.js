@@ -43,7 +43,7 @@ try{
       title:test.querySelector('item title').textContent,body:html.body.textContent,images:html.querySelectorAll('img').length};
   },{actual:xml,sample:buildFeed([sample])});
   assert.equal(parsed.errors,0);assert.equal(parsed.count,entries.length);
-  assert.deepEqual(parsed.guids,originalIds);assert.equal(parsed.self,'https://kashsec.vercel.app/feed.xml');
+  assert.deepEqual(parsed.guids,originalIds);assert.equal(parsed.self,'https://kashsec.com/feed.xml');
   assert.equal(parsed.title,sample.title);assert.equal(parsed.body,sample.items[0]);assert.equal(parsed.images,0);
   console.log('PASS: actual RSS parses as XML, self link resolves, and reserved characters remain literal safe text.');
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

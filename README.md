@@ -120,7 +120,7 @@ KashSec Academy is built and maintained by **Ishfaq** — connect or send feedba
 
 ## 🌐 Deployment
 
-The site auto-deploys to **Vercel** from the `main` branch. Generated pages are committed and served as static files. Live at [kashsec.vercel.app](https://kashsec.vercel.app/). Lesson, lab, and tool links use canonical paths such as `/lesson/03-linux/terminal-basics.html`; older `#/lesson/...` links redirect to them.
+The site auto-deploys to **Cloudflare Workers** from `main`. Generated pages are committed and served as static files at [kashsec.com](https://kashsec.com/). Lesson, lab, and tool links use canonical paths such as `/lesson/03-linux/terminal-basics`. Existing Vercel URLs redirect to their corresponding pages, and the app resolves older `#/lesson/...` links.
 
 ## ☁️ Optional cloud sync
 

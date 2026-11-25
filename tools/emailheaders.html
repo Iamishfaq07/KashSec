@@ -6,23 +6,23 @@
 <base href="/">
 <title>Email Header Analyzer — free online tool · KashSec</title>
 <meta name="description" content="Paste raw email headers and get flagged for From/Return-Path mismatches, SPF failures, and missing DKIM. The From address in an email is decoration — it is…">
-<link rel="canonical" href="https://kashsec.vercel.app/tools/emailheaders.html">
+<link rel="canonical" href="https://kashsec.com/tools/emailheaders">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="Email Header Analyzer — free online tool · KashSec">
 <meta property="og:description" content="Paste raw email headers and get flagged for From/Return-Path mismatches, SPF failures, and missing DKIM. The From address in an email is decoration — it is…">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://kashsec.vercel.app/tools/emailheaders.html">
+<meta property="og:url" content="https://kashsec.com/tools/emailheaders">
 <meta property="og:site_name" content="KashSec Academy">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://kashsec.vercel.app/og/tools.jpg">
+<meta property="og:image" content="https://kashsec.com/og/tools.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KashSec Academy · Email Header Analyzer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Email Header Analyzer — free online tool · KashSec">
 <meta name="twitter:description" content="Paste raw email headers and get flagged for From/Return-Path mismatches, SPF failures, and missing DKIM. The From address in an email is decoration — it is…">
-<meta name="twitter:image" content="https://kashsec.vercel.app/og/tools.jpg">
+<meta name="twitter:image" content="https://kashsec.com/og/tools.jpg">
 <meta name="twitter:image:alt" content="KashSec Academy · Email Header Analyzer">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
@@ -38,17 +38,17 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.vercel.app/"},{"@type":"ListItem","position":2,"name":"Security tools","item":"https://kashsec.vercel.app/tools/"},{"@type":"ListItem","position":3,"name":"Email Header Analyzer","item":"https://kashsec.vercel.app/tools/emailheaders.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Security tools","item":"https://kashsec.com/tools/"},{"@type":"ListItem","position":3,"name":"Email Header Analyzer","item":"https://kashsec.com/tools/emailheaders"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Email Header Analyzer","description":"Paste raw email headers and get flagged for From/Return-Path mismatches, SPF failures, and missing DKIM.","url":"https://kashsec.vercel.app/tools/emailheaders.html","applicationCategory":"SecurityApplication","applicationSubCategory":"security tool","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","dateModified":"2026-11-18","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.vercel.app/","logo":"https://kashsec.vercel.app/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Email Header Analyzer","description":"Paste raw email headers and get flagged for From/Return-Path mismatches, SPF failures, and missing DKIM.","url":"https://kashsec.com/tools/emailheaders","applicationCategory":"SecurityApplication","applicationSubCategory":"security tool","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","dateModified":"2026-11-25","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I tell if an email was spoofed?","acceptedAnswer":{"@type":"Answer","text":"Check whether DMARC passed and whether it aligned with the visible From domain. SPF or DKIM passing for some other domain is exactly what a spoofed message looks like."}},{"@type":"Question","name":"Where do I find the raw headers?","acceptedAnswer":{"@type":"Answer","text":"In Gmail, \"Show original\". In Outlook, \"View message source\" or message properties. Most clients hide it deliberately, because it is noise to almost everyone."}},{"@type":"Question","name":"Does a passing SPF mean the email is safe?","acceptedAnswer":{"@type":"Answer","text":"No. It means the sending server was authorised by some domain. Attackers register their own domains and pass SPF perfectly — authentication proves origin, never intent."}}]}
 </script>
 </head>
 <body>
-<a class="skip" href="/tools/emailheaders.html#app">Skip to content</a>
+<a class="skip" href="/tools/emailheaders#app">Skip to content</a>
 <header class="nav" id="siteNav">
   <a class="brand" href="/" aria-label="KashSec Academy — home">
     <span class="brand-mark">
@@ -96,7 +96,7 @@
 </header>
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.vercel.app/">KashSec Academy</a> · <a href="https://kashsec.vercel.app/tools/">Security tools</a> · Email Header Analyzer</nav>
+    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/tools/">Security tools</a> · Email Header Analyzer</nav>
     <div class="md" id="content"><article><h1>Email Header Analyzer</h1><p><strong>Paste raw email headers and get flagged for From/Return-Path mismatches, SPF failures, and missing DKIM.</strong></p><p>The From address in an email is decoration — it is typed by whoever sent the message. What actually establishes origin is the header chain: the Received lines recording each hop, and the SPF, DKIM and DMARC results recording whether the sending domain authorised it.</p><h2>How to use it</h2><ol><li>Paste raw email headers.</li><li>Read the parsed hops and authentication results.</li><li>Compare the visible From against the envelope sender and the authenticated domain.</li></ol><h2>What to take away</h2><h3>Read Received headers bottom-up</h3><p>The oldest hop is at the bottom. Everything above it was added later — and anything below the first server you trust could have been forged by the sender.</p><h3>SPF, DKIM and DMARC answer different questions</h3><p>SPF asks whether that server was allowed to send for the domain. DKIM asks whether the message was signed and unaltered. DMARC ties either result to the From address the human actually sees, which is the only one that matters for phishing.</p><h3>Display name spoofing beats all three</h3><p>A message from a genuine Gmail account with the display name "IT Helpdesk" passes every check, because nothing about it is technically forged. This is why most real phishing does not bother with spoofing at all.</p><h2>Frequently asked questions</h2><h3>How can I tell if an email was spoofed?</h3><p>Check whether DMARC passed and whether it aligned with the visible From domain. SPF or DKIM passing for some other domain is exactly what a spoofed message looks like.</p><h3>Where do I find the raw headers?</h3><p>In Gmail, "Show original". In Outlook, "View message source" or message properties. Most clients hide it deliberately, because it is noise to almost everyone.</p><h3>Does a passing SPF mean the email is safe?</h3><p>No. It means the sending server was authorised by some domain. Attackers register their own domains and pass SPF perfectly — authentication proves origin, never intent.</p><h2>Where this fits in the course</h2><p>This security tool pairs with <strong>Path 09 — Digital Privacy</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/phishing.html">Phishing Spotter</a> — Real email or phish? Call each one, then see the exact red flags you spotted (or missed). Trains the instinct that stops most attacks.</li><li><a href="/tools/useragent.html">User-Agent String Parser</a> — Break down a User-Agent string into OS, browser, and version — and flag common automated-client patterns.</li><li><a href="/tools/logparser.html">Log Grep / Filter Playground</a> — Filter a block of log lines with a regex — the exact "find the signal in the noise" skill IR work depends on.</li><li><a href="/tools/headers.html">Security Header Analyzer</a> — Paste HTTP response headers and get a graded report on the security headers present and missing.</li></ul><p><a href="/tools/">Browse all 32 security tools →</a></p></article></div>
   </div></div>
 </main>

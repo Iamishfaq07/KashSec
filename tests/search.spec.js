@@ -19,8 +19,9 @@ const t = (name, pass, detail) => (pass ? ok : bad).push(`${name}${detail ? ` â€
 const br = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ctx = await br.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
 await ctx.addInitScript(() => {
-  try { const k = 'kashsec_state_v1'; const s = JSON.parse(localStorage.getItem(k) || '{}');
-    s.tourDone = true; s.tourSeen = true; localStorage.setItem(k, JSON.stringify(s)); } catch (e) {}
+  if (localStorage.getItem('kashsec_state_v1') === null) {
+    localStorage.setItem('kashsec_state_v1', JSON.stringify({tourDone: true, tourSeen: true}));
+  }
 });
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -90,7 +91,7 @@ const target = await p.evaluate(() => {
 });
 t('WebSite declares a SearchAction', !!target, target || 'missing');
 if (target) {
-  await p.goto(target.replace('https://kashsec.vercel.app/', `${BASE}/index.html`).replace('{search_term_string}', 'linux'),
+  await p.goto(target.replace('https://kashsec.com/', `${BASE}/index.html`).replace('{search_term_string}', 'linux'),
     { waitUntil: 'load' });
   await p.waitForTimeout(2500);
   t('the declared SearchAction URL really returns results',
