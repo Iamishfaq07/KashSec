@@ -11,7 +11,7 @@
 Your captured token:
 
 ```
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiZ3Vlc3QiLCJyb2xlIjoidXNlciJ9.dHcJv0Y5rN2fXhL8mQ4wZ1kP3jT6sB9c
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiZ3Vlc3QiLCJyb2xlIjoidXNlciJ9.DPA_ipfNHoJ-7CGcw43IsjaJ6mNE2n1WGVOqP4zduhw
 ```
 
 A short wordlist of common weekend-project HMAC secrets to try:

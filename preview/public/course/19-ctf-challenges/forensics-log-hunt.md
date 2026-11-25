@@ -10,17 +10,17 @@ A small company's SSH server has been acting strangely — higher-than-normal lo
 
 ```
 Mar 14 02:14:01 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51223 ssh2
-Mar 14 02:14:03 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51224 ssh2
-Mar 14 02:14:05 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51225 ssh2
-Mar 14 02:14:07 web01 sshd[1122]: Failed password for root from 203.0.113.77 port 51226 ssh2
-Mar 14 02:14:09 web01 sshd[1122]: Failed password for root from 203.0.113.77 port 51227 ssh2
-Mar 14 02:19:44 web01 sshd[1130]: Failed password for deploy from 198.51.100.14 port 40011 ssh2
-Mar 14 02:31:18 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51298 ssh2
-Mar 14 02:31:20 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51299 ssh2
-Mar 14 02:31:22 web01 sshd[1122]: Accepted password for admin from 203.0.113.77 port 51300 ssh2
-Mar 14 02:31:22 web01 sshd[1122]: pam_unix(sshd:session): session opened for user admin
-Mar 14 02:45:09 web01 sshd[1130]: Failed password for deploy from 198.51.100.14 port 40099 ssh2
-Mar 14 09:02:11 web01 sshd[1140]: Accepted publickey for deploy from 198.51.100.14 port 40501 ssh2
+Mar 14 02:14:03 web01 sshd[1124]: Failed password for admin from 203.0.113.77 port 51224 ssh2
+Mar 14 02:14:05 web01 sshd[1126]: Failed password for admin from 203.0.113.77 port 51225 ssh2
+Mar 14 02:14:07 web01 sshd[1128]: Failed password for root from 203.0.113.77 port 51226 ssh2
+Mar 14 02:14:09 web01 sshd[1130]: Failed password for root from 203.0.113.77 port 51227 ssh2
+Mar 14 02:19:44 web01 sshd[1131]: Failed password for deploy from 198.51.100.14 port 40011 ssh2
+Mar 14 02:31:18 web01 sshd[1187]: Failed password for admin from 203.0.113.77 port 51298 ssh2
+Mar 14 02:31:20 web01 sshd[1189]: Failed password for admin from 203.0.113.77 port 51299 ssh2
+Mar 14 02:31:22 web01 sshd[1191]: Accepted password for admin from 203.0.113.77 port 51300 ssh2
+Mar 14 02:31:22 web01 sshd[1191]: pam_unix(sshd:session): session opened for user admin
+Mar 14 02:45:09 web01 sshd[1203]: Failed password for deploy from 198.51.100.14 port 40099 ssh2
+Mar 14 09:02:11 web01 sshd[1388]: Accepted publickey for deploy from 198.51.100.14 port 40501 ssh2
 ```
 
 ## Your task

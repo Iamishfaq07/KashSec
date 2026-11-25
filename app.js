@@ -1558,7 +1558,8 @@ const PATHS = [
      {n:"21", id:"crypto-weak-rsa",          title:"Crypto — Small Primes, Big Problem", desc:"Factor an undersized RSA modulus by hand and recover the private key. Hard."},
      {n:"22", id:"forensics-exif-trail",     title:"Forensics — The EXIF Trail", desc:"A leaked photo's metadata reveals more than a flag. Easy."},
      {n:"23", id:"linux-gtfobins",           title:"Linux — The Binary That Betrayed Root", desc:"A SUID-root Python interpreter is a root shell in disguise. Medium."},
-     {n:"24", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."}
+     {n:"24", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."},
+     {n:"25", id:"model-writeups",           title:"Model Write-ups: Three Complete Solutions", desc:"Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun."}
    ]},
   {n:"20", id:"20-career-prep", title:"Career Prep", level:"All levels",
    desc:"Resume, portfolio, interviews, and the job search — turn your skills into an offer.",
@@ -4490,7 +4491,7 @@ const PATH_GUIDES = [
       },
       {
         "title": "Write it up",
-        "through": "ctf-writeup-template",
+        "through": "model-writeups",
         "outcome": "Explain evidence, limitations, and the defensive takeaway."
       }
     ],
