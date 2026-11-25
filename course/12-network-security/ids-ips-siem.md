@@ -160,7 +160,7 @@ An organisation's IDS alerts on 200 failed login attempts from a single IP withi
 - [Snort official site](https://www.snort.org/) — the classic open-source IDS/IPS.
 - [Wazuh documentation](https://documentation.wazuh.com/) — free, open-source SIEM/HIDS, excellent for hands-on learning.
 - [MITRE ATT&CK — Detections](https://attack.mitre.org/) — mapping detection coverage to real techniques.
-- [SANS — What is a SOC?](https://www.sans.org/blog/what-is-a-security-operations-center-soc/) — accessible overview of SOC structure and operations.
+- [SANS — What is a SOC?](https://www.ibm.com/think/topics/security-operations-center) — accessible overview of SOC structure and operations.
 ???
 
 **Next up →** [Network Security Monitoring Tools](#/lesson/12-network-security/network-security-monitoring-tools)

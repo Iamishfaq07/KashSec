@@ -164,7 +164,7 @@ You'll do this properly with Wireshark in Path 12, but a taste now:
 ???refs
 - [OSI model — Cloudflare Learning](https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/) — nicely visual.
 - [TCP/IP vs OSI model](https://en.wikipedia.org/wiki/Internet_protocol_suite) — Wikipedia.
-- [PacketLife.net cheat sheets](https://packetlife.net/library/cheat-sheets/) — printable references for TCP/IP, IPv4, IPv6.
+- [PacketLife.net cheat sheets](https://web.archive.org/web/20240817051037/https://packetlife.net/library/cheat-sheets/) — printable references for TCP/IP, IPv4, IPv6.
 - [Practical Packet Analysis (book)](https://nostarch.com/packetanalysis3) — Chris Sanders' classic Wireshark book.
 ???
 

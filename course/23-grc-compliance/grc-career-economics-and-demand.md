@@ -37,6 +37,6 @@ Why does compliance certification directly affect revenue for many B2B software 
 GRC hiring demand has grown because compliance certification directly gates enterprise sales revenue for many companies, not just because it reduces abstract risk. Compliance automation platforms expanded the market of companies that can pursue certification at all, and growing regulatory pressure adds further structural demand. GRC roles are genuinely more accessible to non-CS-background career changers than many technical security roles, and while entry-level compensation can lag technical roles, the senior career ceiling — including a real pathway toward CISO-level positions — is genuinely high.
 
 ???refs
-- [(ISC)² Cybersecurity Workforce Study](https://www.isc2.org/Insights/2023/10/ISC2-Cybersecurity-Workforce-Study) — industry hiring demand data.
+- [(ISC)² Cybersecurity Workforce Study](https://www.isc2.org/research) — industry hiring demand data.
 - [Vanta — State of Trust Report](https://www.vanta.com/resources) — practical data on compliance's business impact.
 ???

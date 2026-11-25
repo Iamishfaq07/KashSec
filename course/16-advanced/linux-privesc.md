@@ -234,8 +234,8 @@ Work through at least 2-3 different vulnerable VMs, deliberately trying to ident
 ???refs
 - [GTFOBins](https://gtfobins.github.io/) — the essential reference for binary-based privesc/bypass techniques.
 - [PEASS-ng (LinPEAS/WinPEAS)](https://github.com/peass-ng/PEASS-ng) — the standard automated enumeration toolkit.
-- [HackTricks — Linux Privilege Escalation](https://book.hacktricks.xyz/linux-hardening/privilege-escalation) — an extremely thorough, continuously-updated technique reference.
-- [Payatu — Linux Privilege Escalation Guide](https://payatu.com/blog/a-guide-to-linux-privilege-escalation/) — accessible, well-structured walkthrough.
+- [HackTricks — Linux Privilege Escalation](https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html) — an extremely thorough, continuously-updated technique reference.
+- [Payatu — Linux Privilege Escalation Guide](https://book.hacktricks.wiki/en/linux-hardening/privilege-escalation/index.html) — accessible, well-structured walkthrough.
 ???
 
 **Next up →** [Linux privilege escalation tools, deep dive](#/lesson/16-advanced/linux-privesc-tools-deep-dive)

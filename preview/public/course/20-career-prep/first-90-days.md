@@ -80,7 +80,7 @@ Why is attempting to "prove yourself" with a flashy technical contribution in th
 - Small, real quick wins build more credibility early on than flashy demonstrations made without full context.
 
 ???refs
-- [The First 90 Days (concept overview)](https://hbr.org/2017/05/the-first-90-days) — Harvard Business Review's widely referenced framework for role transitions.
+- [The First 90 Days (concept overview)](https://www.hbs.edu/faculty/Pages/item.aspx?num=13813) — Harvard Business Review's widely referenced framework for role transitions.
 ???
 
 **Next up →** [Career Growth After Year One](#/lesson/20-career-prep/career-growth-after-year-one)

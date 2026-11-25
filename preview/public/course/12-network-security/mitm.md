@@ -132,7 +132,7 @@ A victim's browser displays a certificate warning while connecting to their bank
 - VPNs protect traffic confidentiality specifically on untrusted networks where an MITM position may already exist.
 
 ???refs
-- [OWASP — Man-in-the-middle attack](https://owasp.org/www-community/attacks/Man-in-the-middle_attack)
+- [OWASP — Man-in-the-middle attack](https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack)
 - [MDN — Strict-Transport-Security (HSTS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security)
 - [HSTS Preload List — hstspreload.org](https://hstspreload.org/) — the official browser-maintained preload list submission site.
 - [dsniff/arpspoof documentation](https://www.kali.org/tools/dsniff/) — Kali tool reference.

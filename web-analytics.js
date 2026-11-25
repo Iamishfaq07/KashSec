@@ -6,6 +6,8 @@
  */
 
 (async function() {
+  // Vercel endpoints exist only on Vercel deployments; kashsec.com is served by Cloudflare.
+  if (!location.hostname.endsWith(".vercel.app")) return;
   try {
     // Import from CDN (works in production) or fallback to local module
     const { inject } = await import('https://cdn.jsdelivr.net/npm/@vercel/analytics@1/+esm');

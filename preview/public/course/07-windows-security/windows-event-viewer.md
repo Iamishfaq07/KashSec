@@ -81,7 +81,7 @@ Open Event Viewer on your own machine, navigate to the Security log, and filter 
 - Sysmon dramatically expands default logging detail and is standard in real, security-mature Windows environments.
 
 ???refs
-- [Microsoft: Windows Security Event IDs reference](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/) — the official, comprehensive event ID reference.
+- [Microsoft: Windows Security Event IDs reference](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/security-auditing-overview) — the official, comprehensive event ID reference.
 - [Sysmon documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) — official docs for the free, widely-used detailed logging tool.
 ???
 

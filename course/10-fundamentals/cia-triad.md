@@ -142,7 +142,7 @@ An attacker doesn't steal or change any data — they simply flood a company's s
 - This model is your fastest tool for quickly classifying any security event.
 
 ???refs
-- [NIST — Glossary: CIA Triad](https://csrc.nist.gov/glossary/term/cia_triad) — the official US government definition.
+- [NIST — Glossary: CIA Triad](https://csrc.nist.gov/glossary/term/information_security) — the official US government definition.
 - [Kaspersky — The CIA Triad explained](https://www.kaspersky.com/resource-center/definitions/the-cia-triad)
 - [Parkerian Hexad — overview](https://en.wikipedia.org/wiki/Parkerian_Hexad)
 ???

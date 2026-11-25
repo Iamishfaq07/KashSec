@@ -97,5 +97,5 @@ NIST CSF gives organisations a shared, non-certifiable vocabulary for describing
 
 ???refs
 - [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework) — the official framework site
-- [NIST CSF 2.0 Quick Start Guide](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-20/final) — a practical implementation reference
+- [NIST CSF 2.0 Quick Start Guide](https://www.nist.gov/cyberframework) — a practical implementation reference
 ???

@@ -148,7 +148,7 @@ An app shows only your own orders in its UI, and the "Order ID" is never visible
 
 ???refs
 - [PortSwigger — Access control vulnerabilities](https://portswigger.net/web-security/access-control) — the definitive free hands-on resource.
-- [OWASP — Insecure Direct Object References](https://owasp.org/www-community/attacks/Insecure_Direct_Object_Reference) — the classic writeup.
+- [OWASP — Insecure Direct Object References](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html) — the classic writeup.
 - [OWASP API Security Top 10 — BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
 - [HackerOne — IDOR reports (Hacktivity)](https://hackerone.com/hacktivity?querystring=IDOR) — real, disclosed IDOR bug bounty reports for study.
 ???

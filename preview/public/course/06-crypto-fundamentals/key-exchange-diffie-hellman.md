@@ -56,7 +56,7 @@ Using small numbers you can compute by hand (public base = 5, public modulus = 2
 Diffie-Hellman solves the key-distribution problem symmetric encryption alone can't: letting two parties compute an identical shared secret over a public, potentially-watched channel, without that secret ever being transmitted directly. Its ephemeral variant, used throughout modern HTTPS, provides forward secrecy — meaning a stolen long-term key can't be used to retroactively decrypt past traffic, since each past session's actual encryption key was freshly negotiated and never stored anywhere.
 
 ???refs
-- [Cloudflare — What is Diffie-Hellman key exchange?](https://www.cloudflare.com/learning/ssl/what-is-diffie-hellman-key-exchange/) — a clear, visual explanation of the underlying math
+- [Cloudflare — What is Diffie-Hellman key exchange?](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) — a clear, visual explanation of the underlying math
 ???
 
 **Next up →** [Elliptic Curve Cryptography](#/lesson/06-crypto-fundamentals/elliptic-curve-cryptography)

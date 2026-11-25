@@ -59,7 +59,7 @@ On your own phone, review the location permission granted to your five most-used
 Your device reveals location through far more channels than GPS alone — Wi-Fi/Bluetooth scanning, cell tower proximity, and IP geolocation all contribute, largely invisibly. App-level location permissions are the most practical control point, and reviewing which apps have "Always" access (versus the more privacy-respecting "While using the app") against their actual functional need is a genuinely high-value, low-effort habit — directly extending this path's ongoing theme of understanding exactly what's being collected so you can make that choice deliberately.
 
 ???refs
-- [EFF — Location Data and Privacy](https://www.eff.org/issues/location-tracking) — deeper coverage of location tracking mechanisms and mitigations
+- [EFF — Location Data and Privacy](https://www.eff.org/issues/location-privacy) — deeper coverage of location tracking mechanisms and mitigations
 ???
 
 **Next up →** [Data Broker Opt-Outs](#/lesson/09-digital-privacy/data-broker-opt-outs)

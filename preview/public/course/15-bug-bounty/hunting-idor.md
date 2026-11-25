@@ -154,7 +154,7 @@ While testing an IDOR pattern on a real bug bounty program, you successfully acc
 
 ???refs
 - [PortSwigger — Access control vulnerabilities](https://portswigger.net/web-security/access-control) — the definitive free hands-on labs (Path 11.4).
-- [OWASP — Insecure Direct Object References](https://owasp.org/www-community/attacks/Insecure_Direct_Object_Reference)
+- [OWASP — Insecure Direct Object References](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html)
 - [HackerOne Hacktivity — IDOR reports](https://hackerone.com/hacktivity?querystring=IDOR) — real, disclosed examples for study.
 - [OWASP API Security Top 10 — BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) — the API-specific parallel.
 ???

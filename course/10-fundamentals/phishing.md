@@ -134,7 +134,7 @@ An email claims to be from your CEO, asks you to urgently buy $2,000 in gift car
 ???refs
 - [CISA — Avoiding Social Engineering and Phishing Attacks](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks) — official US guidance.
 - [Verizon DBIR](https://www.verizon.com/business/resources/reports/dbir/) — annual data on the human element in breaches.
-- [FBI IC3 — Business Email Compromise](https://www.ic3.gov/Media/Y2023/PSA230609) — real BEC loss statistics.
+- [FBI IC3 — Business Email Compromise](https://www.ic3.gov/PSA/2023/PSA230609) — real BEC loss statistics.
 - [Google/Jigsaw — Phishing Quiz](https://phishingquiz.withgoogle.com/) — free, excellent hands-on practice spotting real vs fake emails.
 ???
 

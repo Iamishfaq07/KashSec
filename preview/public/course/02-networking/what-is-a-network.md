@@ -150,7 +150,7 @@ Do this on your own home network only.
 
 ???refs
 - [How the Internet works — Mozilla MDN](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/How_does_the_Internet_work) — an excellent beginner explainer.
-- [Cloudflare Learning: What is the Internet?](https://www.cloudflare.com/learning/network-layer/what-is-the-internet/) — short and clear.
+- [Cloudflare Learning: What is the Internet?](https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/) — short and clear.
 - [Practical Networking: Fundamentals series](https://www.practicalnetworking.net/) — free deeper tutorials once you're ready.
 - [Networking Basics — Cisco](https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/networking-basics.html)
 ???

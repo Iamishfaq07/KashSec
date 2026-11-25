@@ -141,7 +141,7 @@ When you type `example.com` in your browser, roughly what's the **first network 
 
 ???refs
 - [High Performance Browser Networking (free online book)](https://hpbn.co/) — Ilya Grigorik's masterwork; every chapter is gold.
-- [MDN: How the web works](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/How_does_the_Web_work)
+- [MDN: How the web works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
 - [Web cache deception — James Kettle](https://portswigger.net/research/practical-web-cache-poisoning) — the classic research paper.
 - [What happens when you type a URL — GitHub gist collection](https://github.com/alex/what-happens-when) — deep dive.
 ???

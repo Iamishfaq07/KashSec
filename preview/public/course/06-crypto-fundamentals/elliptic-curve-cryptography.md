@@ -57,7 +57,7 @@ Using a browser's developer tools (or an online SSL checker), inspect the certif
 ECC provides equivalent security to RSA using dramatically smaller keys, built on a completely different hard math problem (the elliptic curve discrete logarithm problem, rather than factoring). That efficiency is exactly why it's become the modern default across TLS, SSH, passkeys, and cryptocurrency — but, as with all cryptography, curve choice matters: well-vetted, standard curves like Curve25519 are the safe default, and rolling your own curve parameters is squarely in "don't do this yourself" territory.
 
 ???refs
-- [Cloudflare — A (Relatively Easy To Understand) Primer on Elliptic Curve Cryptography](https://www.cloudflare.com/learning/ssl/how-does-public-key-cryptography-work/) — an accessible deeper dive into the underlying math
+- [Cloudflare — A (Relatively Easy To Understand) Primer on Elliptic Curve Cryptography](https://www.cloudflare.com/learning/ssl/how-does-public-key-encryption-work/) — an accessible deeper dive into the underlying math
 ???
 
 **Next up →** [Hashing Explained](#/lesson/06-crypto-fundamentals/hashing-explained)

@@ -91,5 +91,5 @@ SOC 2 is a report, not a certificate, and its real value lies in the evidence tr
 
 ???refs
 - [AICPA SOC 2 overview](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2) — the official source for the Trust Services Criteria
-- [Vanta's SOC 2 guide](https://www.vanta.com/resources/soc-2) — a practical, vendor-written but widely referenced explainer
+- [Vanta's SOC 2 guide](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2) — a practical, vendor-written but widely referenced explainer
 ???

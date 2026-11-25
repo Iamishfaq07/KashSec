@@ -51,5 +51,5 @@ Sketch a plan for deploying passive asset discovery across a hypothetical three-
 Every OT security control covered in this path — segmentation, monitoring, vulnerability triage — is only as effective as the asset inventory underneath it, and OT's scanning constraints mean that inventory has to be built passively, from observed traffic, rather than through the active discovery techniques IT security takes for granted. Undocumented "shadow" devices are the norm in real facilities, not the exception, which is exactly why asset visibility is treated as foundational rather than optional.
 
 ???refs
-- [CISA — Guidance on OT Asset Inventory](https://www.cisa.gov/resources-tools/resources/layering-network-security-through-segmentation) — asset visibility as a segmentation prerequisite
+- [CISA — Guidance on OT Asset Inventory](https://www.cisa.gov/resources-tools/resources/layering-network-security-through-segmentation-infographic) — asset visibility as a segmentation prerequisite
 ???
