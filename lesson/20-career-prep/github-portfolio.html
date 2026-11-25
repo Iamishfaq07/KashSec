@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/20-career-prep/">Path 20 — Career Prep</a> · Building projects &amp; GitHub portfolio</nav>
-    <div class="md" id="content"><article><h1>Building projects &amp; GitHub portfolio</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 20: Career Prep</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/20-career-prep/building-resume.html">20.1 Building your security resume</a></li><li><a href="/lesson/20-career-prep/linkedin-optimization.html">20.2 LinkedIn Optimization for Security Roles</a></li><li><a href="/lesson/20-career-prep/certifications-roadmap.html">20.3 Certifications that actually help</a></li><li><a href="/lesson/20-career-prep/entry-level-vs-experienced-paths.html">20.4 Entry-Level vs. Experienced Career Paths</a></li><li><a href="/lesson/20-career-prep/github-portfolio.html" aria-current="page">20.5 Building projects &amp; GitHub portfolio</a></li><li><a href="/lesson/20-career-prep/writing-technical-blog-posts.html">20.6 Writing Technical Blog Posts</a></li><li><a href="/lesson/20-career-prep/job-search.html">20.7 Job search strategy</a></li><li><a href="/lesson/20-career-prep/navigating-recruiters-and-referrals.html">20.8 Navigating Recruiters &amp; Referrals</a></li><li><a href="/lesson/20-career-prep/interview-prep.html">20.9 Interview preparation</a></li><li><a href="/lesson/20-career-prep/salary-negotiation.html">20.10 Salary Negotiation</a></li><li><a href="/lesson/20-career-prep/networking-community.html">20.11 Networking &amp; community</a></li><li><a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">20.12 Mentorship &amp; Imposter Syndrome</a></li><li><a href="/lesson/20-career-prep/first-90-days.html">20.13 Your first 90 days in a security job</a></li><li><a href="/lesson/20-career-prep/career-growth-after-year-one.html">20.14 Career Growth After Year One</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/20-career-prep/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 20: Career Prep</a> &nbsp;·&nbsp; Sub-lesson 20.5 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Building projects &amp; GitHub portfolio</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-projects-beat-certificates-alone">Why projects beat certificates alone</a></li><li><a href="#good-project-ideas-for-a-security-portfolio">Good project ideas for a security portfolio</a></li><li><a href="#what-makes-a-github-repo-actually-good">What makes a GitHub repo actually good</a></li><li><a href="#github-habits-that-build-credibility-over-time">GitHub habits that build credibility over time</a></li><li><a href="#beyond-github-a-personal-blog-as-a-durable-second-portfolio-channel">Beyond GitHub — a personal blog as a durable second portfolio channel</a></li><li><a href="#contributing-to-existing-open-source-projects">Contributing to existing open-source projects</a></li><li><a href="#hands-on-lab-ship-one-real-project-this-week">🧪 Hands-on lab — ship one real project this week</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>For freshers without formal work experience, a strong portfolio of projects is often the single most persuasive thing on your entire application — it's proof, not a claim. A resume says "I know Python and enjoy security"; a well-documented GitHub repo <em>shows</em> it. This lesson covers what to build and how to present it so it actually gets noticed.</p>
-<h2>Why projects beat certificates alone</h2>
+<h2 id="why-projects-beat-certificates-alone">Why projects beat certificates alone</h2>
 <p>A hiring manager reading "OSCP certified" knows you passed an exam. A hiring manager looking at a well-documented recon automation tool you built, with a clear README, sees exactly how you think, how you structure code, and how you communicate — all in one artifact, all verifiable, with zero claims to just take on faith.</p>
-<h2>Good project ideas for a security portfolio</h2>
+<h2 id="good-project-ideas-for-a-security-portfolio">Good project ideas for a security portfolio</h2>
 <ul>
 <li><strong>A custom recon or automation tool</strong> — even something modest, like a script that automates subdomain enumeration or checks a list of URLs for common misconfigurations, demonstrates real applied skill.</li>
 <li><strong>A deliberately vulnerable app you built</strong> — build a small app with an intentional flaw (e.g., SQL injection), document the vulnerability, and show the fix. This proves you understand <em>both</em> the offense and the defense.</li>
@@ -134,7 +148,7 @@
 <li><strong>A home lab setup guide</strong> — documenting how you built a practice lab (e.g., Kali Linux + vulnerable VMs on VirtualBox) is genuinely useful to other learners and shows initiative.</li>
 <li><strong>A tool or script solving a small, real annoyance</strong> — a password-strength checker, a simple port scanner, a log-parsing script — polish matters more than ambition here.</li>
 </ul>
-<h2>What makes a GitHub repo actually good</h2>
+<h2 id="what-makes-a-github-repo-actually-good">What makes a GitHub repo actually good</h2>
 <p>Most beginner repos fail not because the code is bad, but because there's no context — a stranger lands on the page and has no idea what it does, why it exists, or how to run it. Fix that with a strong README:</p>
 <ol>
 <li><strong>What it does</strong> — one or two sentences, no jargon.</li>
@@ -143,7 +157,7 @@
 <li><strong>A screenshot or short GIF</strong> of it in action — this alone dramatically increases how seriously people take the repo.</li>
 <li><strong>What you'd improve next</strong> — shows self-awareness and growth mindset, both genuinely valued traits.</li>
 </ol>
-<pre><code class="language-markdown"># Subdomain Recon Tool
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">markdown</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-markdown"># Subdomain Recon Tool
 
 A lightweight Python script that automates subdomain enumeration
 using crt.sh and DNS resolution, exporting live results to CSV.
@@ -161,8 +175,8 @@ recon was slow and repetitive — this automates the first pass.
 ## Roadmap
 - [ ] Add Shodan integration
 - [ ] Multi-threaded resolution
-</code></pre>
-<h2>GitHub habits that build credibility over time</h2>
+</code></pre></div>
+<h2 id="github-habits-that-build-credibility-over-time">GitHub habits that build credibility over time</h2>
 <ul>
 <li><strong>Commit regularly, in small logical chunks</strong> — a history of <code>fix typo</code>, <code>add error handling</code>, <code>implement CSV export</code> reads as real engineering process; one giant <code>initial commit</code> with everything at once does not.</li>
 <li><strong>Use meaningful commit messages</strong> — describe <em>why</em>, not just <em>what</em>, when it isn't obvious.</li>
@@ -171,11 +185,11 @@ recon was slow and repetitive — this automates the first pass.
 <li><strong>Open-source what you reasonably can</strong> — it costs you little and gives others (and future employers) something concrete to explore.</li>
 </ul>
 <p>API keys, credentials, and <code>.env</code> files should never be committed — use a <code>.gitignore</code> from day one, and if you accidentally commit a secret, rotate it immediately (removing it from history alone is not sufficient once it's been pushed publicly). This habit matters doubly in security roles, where this exact mistake is something you'll be expected to catch in <em>other people's</em> code.</p>
-<h2>Beyond GitHub — a personal blog as a durable second portfolio channel</h2>
+<h2 id="beyond-github-a-personal-blog-as-a-durable-second-portfolio-channel">Beyond GitHub — a personal blog as a durable second portfolio channel</h2>
 <p>A GitHub profile shows <em>what</em> you built; a short technical blog post shows <em>how you think</em> — a distinct, complementary signal worth building alongside your repos, not instead of them. A single well-written post walking through a CTF challenge's solution, explaining a security concept you recently understood deeply for the first time, or documenting a home-lab project's setup process demonstrates the exact communication skill covered in Path 14.7's reporting lesson — a genuinely underrated differentiator, since most junior candidates can point to code but far fewer can clearly explain their own reasoning in writing. Free platforms (a GitHub Pages site, Dev.to, a simple Markdown-based static site) remove any excuse around cost or setup complexity; the actual bar is just finishing and publishing one piece, however short, rather than waiting for a topic that feels impressive enough.</p>
-<h2>Contributing to existing open-source projects</h2>
+<h2 id="contributing-to-existing-open-source-projects">Contributing to existing open-source projects</h2>
 <p>Building your own projects from scratch isn't the only path to a credible portfolio — <strong>contributing to existing open-source security tools</strong> (a Nuclei template, a small bug fix in a tool you use regularly, improved documentation for a project that helped you learn) is often faster to start than a solo project and comes with a built-in credibility signal: a merged pull request into a project real practitioners actually use is objectively verifiable, timestamped, and often more impressive to an experienced interviewer than another isolated portfolio piece, precisely because it required your contribution to meet an existing maintainer's real quality bar rather than just your own. Starting small — fixing a typo in documentation, adding a missing test case — is a completely legitimate first contribution; the goal early on is building the habit and understanding the contribution workflow (forking, branching, PR review) rather than making an immediately dramatic impact.</p>
-<h2>🧪 Hands-on lab — ship one real project this week</h2>
+<h2 id="hands-on-lab-ship-one-real-project-this-week">🧪 Hands-on lab — ship one real project this week</h2>
 <ol>
 <li>Pick one idea from the list above that genuinely interests you — motivation matters more than ambition for a first portfolio piece.</li>
 <li>Build a small, working version — resist scope creep; a tiny tool that works beats an ambitious one that's half-finished.</li>
@@ -184,14 +198,14 @@ recon was slow and repetitive — this automates the first pass.
 <li>Push it to GitHub with a clean, incremental commit history, then pin it to your profile.</li>
 </ol>
 <p>Why does a stranger landing on a GitHub repo with no README typically dismiss it within seconds, even if the underlying code is genuinely good?</p>
-<details><summary>Show answer</summary>Without a README, a visitor has no context for what problem the project solves, why it exists, or how to even run it — they'd have to read and mentally execute the raw code just to understand its purpose, which almost nobody will do for an unfamiliar repo in the few seconds they're willing to spend. A clear README front-loads exactly that context, letting a recruiter or hiring manager understand the project's value and your thinking in seconds rather than requiring them to reverse-engineer it from source code alone — which is precisely why README quality often has more influence on a repo's perceived value than the code's actual sophistication.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Without a README, a visitor has no context for what problem the project solves, why it exists, or how to even run it — they'd have to read and mentally execute the raw code just to understand its purpose, which almost nobody will do for an unfamiliar repo in the few seconds they're willing to spend. A clear README front-loads exactly that context, letting a recruiter or hiring manager understand the project's value and your thinking in seconds rather than requiring them to reverse-engineer it from source code alone — which is precisely why README quality often has more influence on a repo's perceived value than the code's actual sophistication.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>README</strong> — the landing document explaining what a repo does, why, and how to use it.</li>
 <li><strong>Profile README</strong> — a special GitHub repo (named after your username) that renders on your profile page.</li>
 <li><strong><code>.gitignore</code></strong> — a file listing paths Git should never track (secrets, build artifacts, local config).</li>
 <li><strong>Write-up</strong> — a structured walkthrough of how a CTF challenge or bug bounty finding was solved/discovered.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A well-documented project is verifiable proof of skill in a way a resume claim alone can't be.</li>
 <li>A strong README (what, why, how to run, screenshot, roadmap) is often more important to a project's perceived value than raw code sophistication.</li>
@@ -206,7 +220,8 @@ recon was slow and repetitive — this automates the first pass.
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/20-career-prep/writing-technical-blog-posts.html">Writing Technical Blog Posts</a></p>
 <nav class="pager"><a href="/lesson/20-career-prep/entry-level-vs-experienced-paths.html">← Entry-Level vs. Experienced Career Paths</a><a href="/lesson/20-career-prep/writing-technical-blog-posts.html">Writing Technical Blog Posts →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

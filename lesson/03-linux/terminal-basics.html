@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,61 +119,75 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Meet the terminal</nav>
-    <div class="md" id="content"><article><h1>Meet the terminal</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html" aria-current="page">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.9 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Meet the terminal</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-the-terminal-actually-is">What the terminal actually is</a></li><li><a href="#your-first-command">Your first command</a></li><li><a href="#anatomy-of-a-command">Anatomy of a command</a></li><li><a href="#environment-variables-and-path-how-the-shell-finds-commands">Environment variables and PATH — how the shell finds commands</a></li><li><a href="#which-shell-am-i-even-using">Which shell am I even using?</a></li><li><a href="#getting-help-the-two-most-important-commands">Getting help — the two most important commands</a></li><li><a href="#command-history-you-type-less-than-you-think">Command history — you type less than you think</a></li><li><a href="#tab-completion-your-best-friend">Tab completion — your best friend</a></li><li><a href="#changing-password-do-this-now">Changing password (do this now)</a></li><li><a href="#editing-text-pick-your-poison">Editing text — pick your poison</a></li><li><a href="#the-three-streams">The three streams</a></li><li><a href="#comfort-keys">Comfort keys</a></li><li><a href="#lab-warm-up-in-the-terminal">🧪 Lab — Warm up in the terminal</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Time to demystify the black window with green text. The <strong>terminal</strong> is where the real power lives, and after this lesson you'll be unafraid of it.</p>
-<h2>What the terminal actually is</h2>
+<h2 id="what-the-terminal-actually-is">What the terminal actually is</h2>
 <p>A terminal is a program that takes typed commands, sends them to the OS, and shows you the result. That's it. Every hacking tool you'll ever use is either a terminal command or a program controlled from one.</p>
 <p>When you open a terminal, you meet a <strong>prompt</strong> — a short bit of text telling you <em>who you are and where you are</em>:</p>
-<pre><code>kali@kali:~$
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>kali@kali:~$
+</code></pre></div>
 <ul>
 <li><strong><code>kali</code></strong> (before <code>@</code>) — your username.</li>
 <li><strong><code>kali</code></strong> (after <code>@</code>) — the computer's name (hostname).</li>
 <li><strong><code>~</code></strong> — where you are (<code>~</code> is shorthand for your home folder).</li>
 <li><strong><code>$</code></strong> — you're a normal user. (<code>#</code> means you're <strong>root</strong>, the admin.)</li>
 </ul>
-<h2>Your first command</h2>
+<h2 id="your-first-command">Your first command</h2>
 <p>Type this and press Enter:</p>
-<pre><code class="language-bash">whoami
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">whoami
+</code></pre></div>
 <p>The terminal replies with your username. You just ran a command and got a result. That's the whole rhythm.</p>
 <p>Try a few more:</p>
-<pre><code class="language-bash">pwd     # "print working directory" — shows where you are
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">pwd     # "print working directory" — shows where you are
 ls      # "list" — shows files here
 date    # today's date and time
 uname -a  # full info about the OS you're on
-</code></pre>
-<h2>Anatomy of a command</h2>
+</code></pre></div>
+<h2 id="anatomy-of-a-command">Anatomy of a command</h2>
 <p>Every command follows the same shape:</p>
-<pre><code>command  option(s)  argument(s)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>command  option(s)  argument(s)
    ↑         ↑           ↑
 what to do   how          on what
-</code></pre>
+</code></pre></div>
 <p>Example:</p>
-<pre><code class="language-bash">ls -l /etc
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">ls -l /etc
 #  |   |    |
 #  |   |    +-- the folder to list (argument)
 #  |   +------- long format (option / flag)
 #  +----------- the command itself
-</code></pre>
-<h2>Environment variables and PATH — how the shell finds commands</h2>
+</code></pre></div>
+<h2 id="environment-variables-and-path-how-the-shell-finds-commands">Environment variables and PATH — how the shell finds commands</h2>
 <p>When you type <code>ls</code>, the shell doesn't magically know where the <code>ls</code> program lives on disk — it searches a specific list of folders stored in an <strong>environment variable</strong> called <code>PATH</code>:</p>
-<pre><code class="language-bash">echo $PATH
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">echo $PATH
 # /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-</code></pre>
+</code></pre></div>
 <p>The shell checks each folder in that list, in order, until it finds a program matching what you typed. This matters for security in a genuinely concrete way: <strong>PATH hijacking</strong> (referenced in Path 16's Windows privesc lab, and its Linux equivalent) exploits exactly this lookup mechanism — if an attacker can place a malicious file with the same name as a legitimate command somewhere earlier in the PATH search order, the shell runs the attacker's version instead, without you or the calling program necessarily noticing. Environment variables generally (viewable with <code>env</code> or <code>printenv</code>) store all kinds of configuration the shell and programs read — your default text editor, your home directory location, and dozens of other settings.</p>
-<h2>Which shell am I even using?</h2>
+<h2 id="which-shell-am-i-even-using">Which shell am I even using?</h2>
 <p><code>bash</code> is this course's default assumption, but you'll also encounter <code>zsh</code> (macOS's modern default), <code>sh</code> (a minimal, older shell many scripts target for maximum compatibility), and others. Check which one you're currently in with <code>echo $SHELL</code> or <code>ps -p $$</code>. The core commands in this lesson work identically across nearly all of them — the differences mostly show up in scripting syntax and interactive features (autocompletion styles, prompt customization), which won't trip you up at this stage.</p>
-<h2>Getting help — the two most important commands</h2>
+<h2 id="getting-help-the-two-most-important-commands">Getting help — the two most important commands</h2>
 <p>You will forget things. Every professional does. There are two universal ways to look things up:</p>
-<pre><code class="language-bash">man ls        # the full manual for ls (press q to quit)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">man ls        # the full manual for ls (press q to quit)
 ls --help     # a shorter usage summary
-</code></pre>
+</code></pre></div>
 <p><code>man</code> (short for "manual") is a mini book on every command. Use it constantly. When you finish this lesson, <code>man man</code> gets meta and reads you the manual on the manual system.</p>
 <p>Real hackers spend a huge amount of time reading <code>man</code> pages and searching. Being lost is normal — being able to find the answer efficiently is the skill.</p>
-<h2>Command history — you type less than you think</h2>
+<h2 id="command-history-you-type-less-than-you-think">Command history — you type less than you think</h2>
 <ul>
 <li><strong>↑ and ↓ arrow keys</strong> — cycle through previous commands.</li>
 <li><strong>Ctrl+R</strong> then type a few characters — search backwards through history.</li>
@@ -181,18 +195,18 @@ ls --help     # a shorter usage summary
 <li><code>!42</code> — re-run command #42 from history.</li>
 <li><code>!!</code> — re-run the previous command (great with <code>sudo</code>: <code>sudo !!</code> re-runs the last one as root).</li>
 </ul>
-<h2>Tab completion — your best friend</h2>
+<h2 id="tab-completion-your-best-friend">Tab completion — your best friend</h2>
 <p>Press <strong>Tab</strong> while typing a command or filename and the terminal completes it for you. Press Tab twice to see all matches. This saves enormous amounts of typing and prevents typos.</p>
 <p>Try:</p>
-<pre><code class="language-bash">cd /et&lt;Tab&gt;       # completes to /etc/
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cd /et&lt;Tab&gt;       # completes to /etc/
 ls /us&lt;Tab&gt;/bin/ba&lt;Tab&gt;   # completes to /usr/bin/bash
-</code></pre>
-<h2>Changing password (do this now)</h2>
+</code></pre></div>
+<h2 id="changing-password-do-this-now">Changing password (do this now)</h2>
 <p>Remember the default Kali password? Change it:</p>
-<pre><code class="language-bash">passwd
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">passwd
+</code></pre></div>
 <p>You'll be asked for the current password, then a new one twice. Choose something strong — this VM will hold your notes, tools, and eventually possibly bug bounty info.</p>
-<h2>Editing text — pick your poison</h2>
+<h2 id="editing-text-pick-your-poison">Editing text — pick your poison</h2>
 <p>You'll edit files constantly. Pick one editor now and get comfortable:</p>
 <ul>
 <li><strong><code>nano</code></strong> — friendliest for beginners. Commands shown at the bottom of the screen. Save with <strong>Ctrl+O</strong>, quit with <strong>Ctrl+X</strong>.</li>
@@ -200,11 +214,11 @@ ls /us&lt;Tab&gt;/bin/ba&lt;Tab&gt;   # completes to /usr/bin/bash
 <li><strong>VS Code</strong> — graphical, if you install it later.</li>
 </ul>
 <p>Try nano now:</p>
-<pre><code class="language-bash">nano hello.txt
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nano hello.txt
 # Type something, then Ctrl+O to save, Enter to confirm, Ctrl+X to quit.
 cat hello.txt   # show its contents
-</code></pre>
-<h2>The three streams</h2>
+</code></pre></div>
+<h2 id="the-three-streams">The three streams</h2>
 <p>Every command has three "streams":</p>
 <ul>
 <li><strong>stdin</strong> (0) — input, usually from the keyboard.</li>
@@ -212,7 +226,7 @@ cat hello.txt   # show its contents
 <li><strong>stderr</strong> (2) — errors, usually also to the screen.</li>
 </ul>
 <p>You'll redirect these in the next lesson to build pipelines. For now, know they exist.</p>
-<h2>Comfort keys</h2>
+<h2 id="comfort-keys">Comfort keys</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -254,9 +268,9 @@ cat hello.txt   # show its contents
 </tr>
 </tbody></table></div>
 <p>Memorise these five: <strong>Ctrl+C, Ctrl+L, Ctrl+A, Ctrl+E, Ctrl+R</strong>. They're used constantly.</p>
-<h2>🧪 Lab — Warm up in the terminal</h2>
+<h2 id="lab-warm-up-in-the-terminal">🧪 Lab — Warm up in the terminal</h2>
 <p>Open a terminal in Kali and run each of these. Read what happens.</p>
-<pre><code class="language-bash">whoami
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">whoami
 pwd
 ls
 ls -la
@@ -267,18 +281,18 @@ echo "Hello from Kali"
 history
 man ls
 # (press q to quit man)
-</code></pre>
+</code></pre></div>
 <p>Then try:</p>
-<pre><code class="language-bash">mkdir kashsec-notes    # make a folder
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">mkdir kashsec-notes    # make a folder
 cd kashsec-notes       # move into it
 touch first-note.txt   # create an empty file
 nano first-note.txt    # write something, save with Ctrl+O, exit with Ctrl+X
 cat first-note.txt     # print its contents
 cd ..                  # go back up
-</code></pre>
+</code></pre></div>
 <p>You've just navigated, created, edited, and read a file entirely from the keyboard. This is how everything in this course now works.</p>
 <p>Which command shows the full manual for another command? And how do you exit it?</p>
-<details><summary>Show answer</summary><code>man &lt;command&gt;</code>. Exit by pressing <strong>q</strong>.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>man &lt;command&gt;</code>. Exit by pressing <strong>q</strong>.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Terminal / shell</strong> — the text interface for typing commands.</li>
 <li><strong>Prompt</strong> — the <code>user@host:path$</code> line waiting for input.</li>
@@ -287,7 +301,7 @@ cd ..                  # go back up
 <li><strong>stdin / stdout / stderr</strong> — the three input/output streams.</li>
 <li><strong>Tab completion / history</strong> — the two habits that make the terminal fast.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The terminal is just a place to type commands and see results.</li>
 <li>Every command has a shape: <code>command options arguments</code>.</li>
@@ -304,7 +318,8 @@ cd ..                  # go back up
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/linux-filesystem-hierarchy.html">The Linux Filesystem Hierarchy</a></p>
 <nav class="pager"><a href="/lesson/03-linux/snapshots-safety.html">← Snapshots &amp; safety</a><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">The Linux Filesystem Hierarchy →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

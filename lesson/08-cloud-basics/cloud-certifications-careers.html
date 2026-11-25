@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · Cloud Security Careers &amp; Certifications</nav>
-    <div class="md" id="content"><article><h1>Cloud Security Careers &amp; Certifications</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html" aria-current="page">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.13 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cloud Security Careers &amp; Certifications</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-cloud-security-specifically-is-in-such-high-demand">Why cloud security specifically is in such high demand</a></li><li><a href="#the-major-cloud-certifications-worth-knowing-about">The major cloud certifications worth knowing about</a></li><li><a href="#provider-specific-vs-vendor-neutral-which-to-prioritize">Provider-specific vs. vendor-neutral: which to prioritize</a></li><li><a href="#building-demonstrable-cloud-security-experience">Building demonstrable cloud security experience</a></li><li><a href="#hands-on-lab-plan-your-own-path">🧪 Hands-on lab — plan your own path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now covered the technical foundation of cloud computing end to end — compute, storage, databases, networking, identity, logging, cost, and governance. This closing lesson covers how that foundation translates into a career, since cloud security is currently one of the highest-demand specializations in the entire security industry.</p>
 <p>:::</p>
-<h2>Why cloud security specifically is in such high demand</h2>
+<h2 id="why-cloud-security-specifically-is-in-such-high-demand">Why cloud security specifically is in such high demand</h2>
 <p>Cloud environments change the security model in ways this entire path has covered — the shared responsibility model shifts specific duties onto the customer, misconfiguration (not sophisticated exploitation) is the dominant real-world breach cause, and the sheer speed at which cloud resources can be created means security teams need to keep pace with infrastructure that can change in seconds rather than the weeks or months traditional on-premises change management assumed. Professionals who understand both security fundamentals <em>and</em> how a specific cloud provider's services actually work are genuinely scarce relative to demand.</p>
-<h2>The major cloud certifications worth knowing about</h2>
+<h2 id="the-major-cloud-certifications-worth-knowing-about">The major cloud certifications worth knowing about</h2>
 <ul>
 <li><strong>AWS Certified Security – Specialty</strong> — AWS's dedicated security certification, covering IAM, logging, incident response, and data protection specifically within AWS's ecosystem</li>
 <li><strong>Cloud and AI Security Engineer Associate (SC-500)</strong> — Microsoft's equivalent, which replaced the retired Azure Security Engineer Associate (AZ-500) in August 2026, focused on securing Azure workloads, identity</li>
@@ -134,9 +148,9 @@
 <li><strong>Cloud provider foundational certifications</strong> (AWS Cloud Practitioner, Azure Fundamentals, Google Cloud Digital Leader) — a genuinely reasonable starting point for someone newer to cloud specifically, before attempting a security-specialty exam</li>
 <li><strong>CCSK (Certificate of Cloud Security Knowledge)</strong> — a vendor-neutral cloud security certification from the Cloud Security Alliance, valuable specifically because it isn't tied to any one provider's ecosystem</li>
 </ul>
-<h2>Provider-specific vs. vendor-neutral: which to prioritize</h2>
+<h2 id="provider-specific-vs-vendor-neutral-which-to-prioritize">Provider-specific vs. vendor-neutral: which to prioritize</h2>
 <p>A practical rule of thumb: if you already know (or are targeting a job at) an organization using a specific provider, that provider's certification carries more direct, immediately relevant weight. If you're earlier in your career and don't yet know which provider you'll end up working with, a vendor-neutral option like CCSK — or simply deep, demonstrable hands-on familiarity with core concepts (the shared responsibility model, IAM least privilege, common misconfiguration patterns) that transfer across every provider — is the more resilient investment.</p>
-<h2>Building demonstrable cloud security experience</h2>
+<h2 id="building-demonstrable-cloud-security-experience">Building demonstrable cloud security experience</h2>
 <ul>
 <li><strong>Free-tier hands-on practice</strong> — every major provider offers a genuinely free tier sufficient to practice the concepts from this entire path (the upcoming hands-on lab is your first structured version of this) without any real financial risk</li>
 <li><strong>Deliberately vulnerable cloud labs</strong> — platforms modeling real-world cloud misconfigurations for hands-on practice (Path 16's flAWS lab, which this path has referenced throughout, is exactly this kind of resource) provide legal, structured practice against realistic scenarios</li>
@@ -145,19 +159,19 @@
 <p>:::challenge Build a study plan
 Someone with solid general security fundamentals (having completed Path 00 through Path 05 of this course) wants to build genuine cloud security competency over the next few months, without yet knowing which specific cloud provider a future employer might use.</p>
 <details><summary>Hint</summary>Given the provider-specific vs. vendor-neutral tradeoff this lesson covered, what sequence of study and hands-on practice would build the most broadly transferable competency first?</details>
-<details><summary>Show answer</summary>A sound sequence: start with hands-on, free-tier practice on one major provider (which one matters less than actually getting hands-on) to build concrete, practical familiarity with concepts like IAM, storage, and networking as this path covered them — abstract knowledge of "least privilege" only becomes real once you've actually configured an overly-permissive IAM policy and then had to fix it yourself. From there, pursue a vendor-neutral credential like CCSK to formalize and broaden that hands-on experience into concepts that transfer across providers, before eventually specializing in a specific provider's security certification once a particular job or provider ecosystem becomes clearer. This order — hands-on practice first, then broad certification, then provider-specific depth — builds a foundation that stays useful regardless of which specific provider an eventual employer turns out to use.</details><h2>🧪 Hands-on lab — plan your own path</h2>
+<details><summary>Show answer</summary>A sound sequence: start with hands-on, free-tier practice on one major provider (which one matters less than actually getting hands-on) to build concrete, practical familiarity with concepts like IAM, storage, and networking as this path covered them — abstract knowledge of "least privilege" only becomes real once you've actually configured an overly-permissive IAM policy and then had to fix it yourself. From there, pursue a vendor-neutral credential like CCSK to formalize and broaden that hands-on experience into concepts that transfer across providers, before eventually specializing in a specific provider's security certification once a particular job or provider ecosystem becomes clearer. This order — hands-on practice first, then broad certification, then provider-specific depth — builds a foundation that stays useful regardless of which specific provider an eventual employer turns out to use.</details><h2 id="hands-on-lab-plan-your-own-path">🧪 Hands-on lab — plan your own path</h2>
 <p>Using the certifications and resources named in this lesson, write yourself a three-step plan (hands-on practice, a certification target, and one specific resource to study) for building cloud security competency over the next few months, tailored to whichever provider (or provider-neutral approach) makes the most sense given your own current situation.</p>
 <ol>
 <li>Why has cloud security fluency shifted from a niche specialization to close to a baseline security expectation?</li>
 <li>What's the practical tradeoff between pursuing a provider-specific certification versus a vendor-neutral one like CCSK?</li>
 <li>Why does hands-on practice matter more than certification study alone for building genuine cloud security competency?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>CCSK (Certificate of Cloud Security Knowledge)</strong> — a vendor-neutral cloud security certification from the Cloud Security Alliance.</li>
 <li><strong>Vendor-neutral certification</strong> — a credential covering concepts that transfer across cloud providers, rather than one specific provider's ecosystem.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Cloud security expertise has moved from a specialized niche to close to a baseline expectation across the security industry, driven by how widely cloud infrastructure is now used and how directly it changes the security model this entire path has covered — shared responsibility, misconfiguration as the dominant breach cause, and infrastructure that changes in seconds rather than months. Building real competency means combining genuine hands-on practice (free-tier accounts, deliberately vulnerable labs like Path 16's flAWS) with either a provider-specific certification or a vendor-neutral one like CCSK, chosen based on how clearly your career direction already points toward a specific provider's ecosystem.</p>
 <h3>References</h3>
 <ul>
@@ -165,7 +179,8 @@ Someone with solid general security fundamentals (having completed Path 00 throu
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/08-cloud-basics/cloud-basics-lab.html">Cloud Basics Hands-On Lab</a></p>
 <nav class="pager"><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">← The Shared Responsibility Model</a><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">Cloud Basics Hands-On Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,45 +119,60 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/19-ctf-challenges/">Path 19 — CTF Challenges</a> · Misc — Hidden in Plain Sight</nav>
-    <div class="md" id="content"><article><h1>Misc — Hidden in Plain Sight</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 19: CTF Challenges</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/19-ctf-challenges/ctf-briefing.html">19.1 Welcome to the CTF Zone</a></li><li><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">19.2 Web — The IDOR Hunt</a></li><li><a href="/lesson/19-ctf-challenges/crypto-layered-cipher.html">19.3 Crypto — The Layered Cipher</a></li><li><a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">19.4 Forensics — The Log Hunt</a></li><li><a href="/lesson/19-ctf-challenges/web-jwt-forge.html">19.5 Web — Forge the Token</a></li><li><a href="/lesson/19-ctf-challenges/misc-hidden-headers.html" aria-current="page">19.6 Misc — Hidden in Plain Sight</a></li><li><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">19.7 Crypto — Break the XOR Cipher</a></li><li><a href="/lesson/19-ctf-challenges/linux-privesc-challenge.html">19.8 Linux — The Privesc Puzzle</a></li><li><a href="/lesson/19-ctf-challenges/api-bola-hunt.html">19.9 API — The Order Number That Wasn't Yours</a></li><li><a href="/lesson/19-ctf-challenges/api-mass-assignment.html">19.10 API — The Profile Update That Went Too Far</a></li><li><a href="/lesson/19-ctf-challenges/api-rate-limit-bypass.html">19.11 API — Locked Out, Sort Of</a></li><li><a href="/lesson/19-ctf-challenges/jwt-weak-secret.html">19.12 Web — Crack the Secret</a></li><li><a href="/lesson/19-ctf-challenges/jwt-algorithm-confusion.html">19.13 Web — The Wrong Kind of Trust</a></li><li><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">19.14 Web — A Key of Your Choosing</a></li><li><a href="/lesson/19-ctf-challenges/logic-price-tamper.html">19.15 Web — Name Your Own Price</a></li><li><a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">19.16 Web — The Coupon That Wouldn't Quit</a></li><li><a href="/lesson/19-ctf-challenges/logic-skip-a-step.html">19.17 Web — Two Steps Forward, Zero Back</a></li><li><a href="/lesson/19-ctf-challenges/ai-prompt-leak.html">19.18 AI — Leak the System Prompt</a></li><li><a href="/lesson/19-ctf-challenges/ai-indirect-injection.html">19.19 AI — The Ambush in the Article</a></li><li><a href="/lesson/19-ctf-challenges/ai-jailbreak-judge.html">19.20 AI — Jailbreak the Judge</a></li><li><a href="/lesson/19-ctf-challenges/crypto-weak-rsa.html">19.21 Crypto — Small Primes, Big Problem</a></li><li><a href="/lesson/19-ctf-challenges/forensics-exif-trail.html">19.22 Forensics — The EXIF Trail</a></li><li><a href="/lesson/19-ctf-challenges/linux-gtfobins.html">19.23 Linux — The Binary That Betrayed Root</a></li><li><a href="/lesson/19-ctf-challenges/ctf-writeup-template.html">19.24 Solution Write-ups: The Template Every Good CTF Player Uses</a></li><li><a href="/lesson/19-ctf-challenges/model-writeups.html">19.25 Model Write-ups: Three Complete Solutions</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/19-ctf-challenges/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 19: CTF Challenges</a> &nbsp;·&nbsp; Sub-lesson 19.6 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 25</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Misc — Hidden in Plain Sight</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#scenario">Scenario</a></li><li><a href="#provided-data">Provided data</a></li><li><a href="#your-task">Your task</a></li><li><a href="#the-flag">The flag</a></li><li><a href="#bonus-round-a-second-data-point-from-a-different-response">Bonus round — a second data point, from a different response</a></li><li><a href="#why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Category:</strong> Misc · <strong>Difficulty:</strong> Medium</p>
-<h2>Scenario</h2>
+<h2 id="scenario">Scenario</h2>
 <p>While inspecting network traffic in your browser's DevTools (Path 05's <strong>Browser DevTools Lab</strong> should feel very relevant right about now), you notice <code>api.kashsec-labs.test</code> returns a few nonstandard response headers on every request — the kind most people scroll straight past without a second look.</p>
-<h2>Provided data</h2>
+<h2 id="provided-data">Provided data</h2>
 <p>Full response headers captured from a single request:</p>
-<pre><code>HTTP/1.1 200 OK
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>HTTP/1.1 200 OK
 Content-Type: application/json
 Cache-Control: no-store
 X-Request-Id: 8f2c1a90-44b1
 X-Debug-Trace-A: S0FTSFNFQ3toMzRkZXJzX2M0bl9oMW
 X-Debug-Trace-B: RlX3NlY3JldHN9
 Server: nginx
-</code></pre>
+</code></pre></div>
 <p>Something about those two <code>X-Debug-Trace</code> headers seems out of place compared to the routine ones around them.</p>
-<h2>Your task</h2>
+<h2 id="your-task">Your task</h2>
 <p>Find the flag hidden across these headers.</p>
 <details><summary>Hint 1</summary>Standard headers like <code>Content-Type</code>, <code>Cache-Control</code>, and <code>Server</code> follow well-known, documented formats. <code>X-Debug-Trace-A</code> and <code>X-Debug-Trace-B</code> aren't real standard headers at all — the <code>X-</code> prefix is a longstanding (if deprecated) convention for custom, non-standard headers, often left behind by developers during debugging and forgotten before shipping to production.</details>
 <details><summary>Hint 2</summary>Look closely at the character set inside both values — letters, numbers, no spaces or unusual symbols. That's the same encoding signature from the earlier Crypto challenge in this section. Try concatenating the two values together, in header order (A then B), before decoding anything.</details>
-<details><summary>Show full answer</summary>The two nonstandard <code>X-Debug-Trace</code> headers each hold one half of a Base64-encoded string, split across two headers specifically to make it slightly less obvious at a glance than a single long value would be. Concatenating <code>X-Debug-Trace-A</code> directly followed by <code>X-Debug-Trace-B</code> gives the full Base64 string <code>S0FTSFNFQ3toMzRkZXJzX2M0bl9oMWRlX3NlY3JldHN9</code>, which decodes directly to the flag.</details><h2>The flag</h2>
-<pre><code>KASHSEC{h34ders_c4n_h1de_secrets}
-</code></pre>
-<h2>Bonus round — a second data point, from a different response</h2>
+<details><summary>Show full answer</summary>The two nonstandard <code>X-Debug-Trace</code> headers each hold one half of a Base64-encoded string, split across two headers specifically to make it slightly less obvious at a glance than a single long value would be. Concatenating <code>X-Debug-Trace-A</code> directly followed by <code>X-Debug-Trace-B</code> gives the full Base64 string <code>S0FTSFNFQ3toMzRkZXJzX2M0bl9oMWRlX3NlY3JldHN9</code>, which decodes directly to the flag.</details><h2 id="the-flag">The flag</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>KASHSEC{h34ders_c4n_h1de_secrets}
+</code></pre></div>
+<h2 id="bonus-round-a-second-data-point-from-a-different-response">Bonus round — a second data point, from a different response</h2>
 <p>You capture headers from a completely different endpoint on the same target, this time on a request that errored out:</p>
-<pre><code>HTTP/1.1 500 Internal Server Error
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 X-Powered-By: Express/4.18.2
 X-Internal-Host: prod-api-worker-07.internal.kashsec-labs.local
 Set-Cookie: debug_session=eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYWRtaW4ifQ.abc123signature; HttpOnly
-</code></pre>
+</code></pre></div>
 <details><summary>Hint</summary>Compare what a "normal," properly-behaving production server should reveal to an outside client versus what these specific header values actually disclose about the server's internals — and consider why an error response, specifically, is a common place for this kind of unintentional leak.</details>
-<details><summary>Show answer</summary>Three separate disclosures here, each worth flagging as a distinct finding in a real report: <code>X-Powered-By</code> reveals the exact backend framework and version (Express/4.18.2) — directly useful to an attacker for searching known CVEs, exactly the technology-fingerprinting risk from Path 11.1's tech-fingerprinting lesson. <code>X-Internal-Host</code> leaks an <strong>internal-only hostname</strong> (<code>prod-api-worker-07.internal...</code>) that should never be visible outside the company's own network — a classic sign of a load balancer or internal service passing through headers it should have stripped before the response reaches the public internet. And the <code>debug_session</code> cookie contains what looks like a JWT with a suspiciously named <code>debug_session</code> — worth decoding with the same technique from this section's JWT challenge, since a debug-labeled auth cookie left active in production is exactly the kind of forgotten artifact that becomes a serious vulnerability. Error responses (like this <code>500</code>) are a classic place for exactly this kind of leak, since they're generated by less-tested code paths than the application's normal happy path, and developers debugging a crash often add verbose internal detail they forget to strip before shipping.</details><h2>Why this matters beyond the CTF</h2>
+<details><summary>Show answer</summary>Three separate disclosures here, each worth flagging as a distinct finding in a real report: <code>X-Powered-By</code> reveals the exact backend framework and version (Express/4.18.2) — directly useful to an attacker for searching known CVEs, exactly the technology-fingerprinting risk from Path 11.1's tech-fingerprinting lesson. <code>X-Internal-Host</code> leaks an <strong>internal-only hostname</strong> (<code>prod-api-worker-07.internal...</code>) that should never be visible outside the company's own network — a classic sign of a load balancer or internal service passing through headers it should have stripped before the response reaches the public internet. And the <code>debug_session</code> cookie contains what looks like a JWT with a suspiciously named <code>debug_session</code> — worth decoding with the same technique from this section's JWT challenge, since a debug-labeled auth cookie left active in production is exactly the kind of forgotten artifact that becomes a serious vulnerability. Error responses (like this <code>500</code>) are a classic place for exactly this kind of leak, since they're generated by less-tested code paths than the application's normal happy path, and developers debugging a crash often add verbose internal detail they forget to strip before shipping.</details><h2 id="why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</h2>
 <p>Debug headers, verbose error responses, and forgotten <code>X-</code> prefixed headers are a genuinely common real-world information disclosure vector — internal hostnames, framework versions, stack traces, and even authentication debug tokens have all shown up in production response headers left over from a development or QA build. Path 11's <strong>web recon</strong> lesson specifically calls out checking every response header during reconnaissance, not just the body — this challenge is a compressed illustration of exactly why that habit pays off. Tools like Burp Suite's Proxy history (Path 11) make scanning every header across an entire session dramatically faster than manually inspecting each response in DevTools one at a time.</p>
 <p>When testing any web application (with proper authorization), get in the habit of reviewing full raw HTTP responses — not just what renders on the page — for every request type: normal pages, API calls, error responses, and redirects. Debug artifacts like this challenge's headers tend to survive precisely because they're invisible unless someone deliberately looks.</p>
 <p><strong>Next up →</strong> <a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">Crypto — Break the XOR Cipher</a></p>
 <nav class="pager"><a href="/lesson/19-ctf-challenges/web-jwt-forge.html">← Web — Forge the Token</a><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">Crypto — Break the XOR Cipher →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

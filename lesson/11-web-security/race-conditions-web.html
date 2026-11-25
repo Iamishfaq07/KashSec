@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,39 +119,53 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · Race Conditions in Web Applications</nav>
-    <div class="md" id="content"><article><h1>Race Conditions in Web Applications</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html" aria-current="page">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.12 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Race Conditions in Web Applications</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-race-condition-actually-is">What a race condition actually is</a></li><li><a href="#the-classic-check-then-act-flaw">The classic check-then-act flaw</a></li><li><a href="#where-race-conditions-show-up-in-the-real-world">Where race conditions show up in the real world</a></li><li><a href="#the-defense-atomic-operations-and-proper-locking">The defense: atomic operations and proper locking</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The business-logic lesson mentioned coupon replay as a race-condition-driven example. This lesson explains exactly what a race condition actually is, and why timing itself — not any malicious input — is the entire attack.</p>
-<h2>What a race condition actually is</h2>
+<h2 id="what-a-race-condition-actually-is">What a race condition actually is</h2>
 <p>A <strong>race condition</strong> occurs when an application's correctness depends on operations happening in a specific order, but the application doesn't actually enforce that order — creating a window where two things can happen "at the same time" in a way the developer never intended.</p>
-<h2>The classic check-then-act flaw</h2>
+<h2 id="the-classic-check-then-act-flaw">The classic check-then-act flaw</h2>
 <p>Most web race conditions follow the same underlying pattern: <strong>check</strong>, then <strong>act</strong>, with a gap between the two steps:</p>
-<pre><code>1. CHECK: "Has this coupon already been used?" → No
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>1. CHECK: "Has this coupon already been used?" → No
 2. ACT: "Redeem the coupon, mark it as used"
-</code></pre>
+</code></pre></div>
 <p>If an attacker sends many identical requests simultaneously, several of them can pass step 1 (the check) <em>before any of them completes step 2</em> (marking it as used) — each request independently sees "not yet used" during its own check, and all of them proceed to redeem the coupon, even though it should only have been usable once.</p>
-<h2>Where race conditions show up in the real world</h2>
+<h2 id="where-race-conditions-show-up-in-the-real-world">Where race conditions show up in the real world</h2>
 <ul>
 <li><strong>Coupon/discount redemption</strong> — exactly the Path 19 example, redeeming a single-use code multiple times</li>
 <li><strong>Financial transactions</strong> — a withdrawal or transfer where the balance check and the balance deduction aren't handled atomically, potentially allowing a withdrawal beyond the actual available balance</li>
 <li><strong>Rate limiting bypass</strong> — Path 21's rate-limit-bypass lab and Path 19's own rate-limit CTF challenge both touch on timing-related bypass techniques, closely related to this same underlying category</li>
 <li><strong>Account creation abuse</strong> — creating multiple accounts that should be limited to one per email, if the uniqueness check and the account-creation step aren't handled atomically</li>
 </ul>
-<h2>The defense: atomic operations and proper locking</h2>
+<h2 id="the-defense-atomic-operations-and-proper-locking">The defense: atomic operations and proper locking</h2>
 <ul>
 <li><strong>Database-level atomicity</strong> — using a single atomic operation (a database transaction, or an atomic "decrement if greater than zero" operation) instead of a separate check followed by a separate act, eliminating the gap entirely</li>
 <li><strong>Locking</strong> — explicitly locking a resource during the check-and-act sequence, preventing a second concurrent request from reading a stale, pre-update state</li>
 <li><strong>Idempotency keys</strong> — a unique identifier for a specific intended action, letting the server recognize and reject a duplicate, simultaneously-submitted request as the same action already being processed rather than a legitimately separate one</li>
 </ul>
 <p>Why doesn't simply adding a "has this coupon been used?" check prevent the race-condition vulnerability described in this lesson, if that check already exists?</p>
-<details><summary>Show answer</summary>The check itself isn't the problem — the problem is the <em>gap in time</em> between the check completing and the corresponding update (marking the coupon as used) actually being committed. If multiple identical requests arrive within that gap, each one independently performs its own check <em>before</em> any of them has finished updating the database, meaning each check genuinely, correctly returns "not yet used" at the moment it runs — the check isn't lying, it's just running against stale information because the update from a concurrent, simultaneous request hasn't landed yet. The fix isn't a better or more frequent check — it's eliminating the gap entirely, by making the check-and-update a single atomic operation that no other concurrent request can interleave with, which is exactly what database transactions and proper locking are designed to guarantee.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The check itself isn't the problem — the problem is the <em>gap in time</em> between the check completing and the corresponding update (marking the coupon as used) actually being committed. If multiple identical requests arrive within that gap, each one independently performs its own check <em>before</em> any of them has finished updating the database, meaning each check genuinely, correctly returns "not yet used" at the moment it runs — the check isn't lying, it's just running against stale information because the update from a concurrent, simultaneous request hasn't landed yet. The fix isn't a better or more frequent check — it's eliminating the gap entirely, by making the check-and-update a single atomic operation that no other concurrent request can interleave with, which is exactly what database transactions and proper locking are designed to guarantee.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Race condition</strong> — a flaw where correctness depends on operation ordering the application doesn't actually enforce.</li>
 <li><strong>Check-then-act flaw</strong> — the classic race-condition pattern, where a gap between a check and its corresponding action allows concurrent requests to both pass the check before either completes the action.</li>
 <li><strong>Atomic operation</strong> — an operation guaranteed to complete as a single, indivisible unit, with no possibility of another operation interleaving partway through.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Race conditions exploit the timing gap in a check-then-act pattern, letting concurrent requests each pass a check before any of them completes the corresponding update.</li>
 <li>Coupon redemption, financial transactions, rate limiting, and account creation are all real-world areas where this pattern commonly appears.</li>
@@ -159,7 +173,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/cmd-and-upload.html">Command injection &amp; file upload flaws</a></p>
 <nav class="pager"><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">← Business Logic Vulnerabilities</a><a href="/lesson/11-web-security/cmd-and-upload.html">Command inj. &amp; uploads →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

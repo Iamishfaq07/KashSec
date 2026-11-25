@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/20-career-prep/">Path 20 — Career Prep</a> · Job search strategy</nav>
-    <div class="md" id="content"><article><h1>Job search strategy</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 20: Career Prep</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/20-career-prep/building-resume.html">20.1 Building your security resume</a></li><li><a href="/lesson/20-career-prep/linkedin-optimization.html">20.2 LinkedIn Optimization for Security Roles</a></li><li><a href="/lesson/20-career-prep/certifications-roadmap.html">20.3 Certifications that actually help</a></li><li><a href="/lesson/20-career-prep/entry-level-vs-experienced-paths.html">20.4 Entry-Level vs. Experienced Career Paths</a></li><li><a href="/lesson/20-career-prep/github-portfolio.html">20.5 Building projects &amp; GitHub portfolio</a></li><li><a href="/lesson/20-career-prep/writing-technical-blog-posts.html">20.6 Writing Technical Blog Posts</a></li><li><a href="/lesson/20-career-prep/job-search.html" aria-current="page">20.7 Job search strategy</a></li><li><a href="/lesson/20-career-prep/navigating-recruiters-and-referrals.html">20.8 Navigating Recruiters &amp; Referrals</a></li><li><a href="/lesson/20-career-prep/interview-prep.html">20.9 Interview preparation</a></li><li><a href="/lesson/20-career-prep/salary-negotiation.html">20.10 Salary Negotiation</a></li><li><a href="/lesson/20-career-prep/networking-community.html">20.11 Networking &amp; community</a></li><li><a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">20.12 Mentorship &amp; Imposter Syndrome</a></li><li><a href="/lesson/20-career-prep/first-90-days.html">20.13 Your first 90 days in a security job</a></li><li><a href="/lesson/20-career-prep/career-growth-after-year-one.html">20.14 Career Growth After Year One</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/20-career-prep/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 20: Career Prep</a> &nbsp;·&nbsp; Sub-lesson 20.7 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Job search strategy</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#where-security-jobs-actually-live">Where security jobs actually live</a></li><li><a href="#applying-effectively-quality-over-blind-volume">Applying effectively — quality over blind volume</a></li><li><a href="#following-up-without-being-annoying">Following up without being annoying</a></li><li><a href="#entry-level-titles-worth-targeting-beyond-penetration-tester">Entry-level titles worth targeting, beyond &quot;penetration tester&quot;</a></li><li><a href="#working-with-recruiters-internal-vs-agency">Working with recruiters — internal vs. agency</a></li><li><a href="#handling-rejection-a-real-expected-part-of-the-process">Handling rejection — a real, expected part of the process</a></li><li><a href="#hands-on-lab-build-your-search-system">🧪 Hands-on lab — build your search system</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>With a solid resume and portfolio in place, the next challenge is finding and winning the right opportunities. Security hiring is a genuinely competitive, sometimes confusing market — this lesson covers where to actually look, how to apply effectively, and how to avoid the two most common traps: applying nowhere seriously, and applying everywhere carelessly.</p>
-<h2>Where security jobs actually live</h2>
+<h2 id="where-security-jobs-actually-live">Where security jobs actually live</h2>
 <ul>
 <li><strong>LinkedIn</strong> — the dominant platform for security roles. An optimized profile (matching resume terminology, an actual headshot, a headline stating your focus area) gets found by recruiters actively searching, not just by applications you submit.</li>
 <li><strong>Indeed, Glassdoor, and region-specific boards</strong> (e.g., Naukri in India) — high volume, useful for casting a wide net, though also the most competitive channel since anyone can apply with one click.</li>
@@ -132,23 +146,23 @@
 <li><strong>Security communities and referrals</strong> — Discord servers, local meetups, and conferences are where a surprising number of junior security hires actually happen, because a referral or a recognized community presence bypasses the anonymous-resume-pile problem entirely.</li>
 </ul>
 <p>Across tech hiring broadly, referred candidates are interviewed and hired at meaningfully higher rates than cold applicants — a referral doesn't guarantee a job, but it reliably gets a resume in front of an actual human instead of only an ATS filter. This is exactly why the networking habits in the next lesson matter for your job search, not just your career long-term.</p>
-<h2>Applying effectively — quality over blind volume</h2>
+<h2 id="applying-effectively-quality-over-blind-volume">Applying effectively — quality over blind volume</h2>
 <ul>
 <li><strong>Tailor your resume for every application</strong> — even 15 minutes of adjusting keywords and emphasis to match a specific posting measurably outperforms a single generic resume blasted everywhere.</li>
 <li><strong>Apply even if you don't meet 100% of the requirements.</strong> Job postings are frequently a wishlist, not a strict bar — research consistently shows candidates (especially from underrepresented groups) tend to under-apply relative to their actual qualification, while others apply confidently at 60–70% match. If you meet most of the core requirements, apply.</li>
 <li><strong>Write a short, specific cover letter or note when possible</strong> — even two or three genuine sentences about why this specific role/company interests you outperforms a generic template, and takes little extra time once you have a solid base to adapt.</li>
 <li><strong>Track every application</strong> — a simple spreadsheet (company, role, date applied, status, follow-up date) prevents both duplicate applications and forgotten follow-ups, and helps you notice patterns (which types of roles are actually responding).</li>
 </ul>
-<h2>Following up without being annoying</h2>
+<h2 id="following-up-without-being-annoying">Following up without being annoying</h2>
 <p>A polite follow-up 7–10 days after applying, if you haven't heard back, is normal and generally well-received — not pushy. Keep it short: reaffirm interest, briefly mention one specific reason you're a good fit, and ask about timeline. If you land an initial interview, a brief thank-you note within 24 hours referencing something specific from the conversation is a small habit that measurably helps you stand out.</p>
-<h2>Entry-level titles worth targeting, beyond "penetration tester"</h2>
+<h2 id="entry-level-titles-worth-targeting-beyond-penetration-tester">Entry-level titles worth targeting, beyond "penetration tester"</h2>
 <p>A common mistake among freshers is fixating narrowly on "penetration tester" job titles specifically, when the actual entry points into security are considerably broader and often easier to land first. <strong>SOC Analyst (Tier 1)</strong> roles, referenced back in Path 12.5, are consistently one of the highest-volume, most accessible entry points, requiring solid fundamentals rather than deep offensive specialisation. <strong>Security Analyst</strong>, <strong>IT Security Support</strong>, <strong>GRC (Governance, Risk, and Compliance) Analyst</strong>, and even general <strong>IT/helpdesk roles at security-focused companies</strong> all provide genuine industry entry and exposure, often with a clearer path to more specialised roles once you've built internal credibility and a track record. Searching only for your dream title from day one artificially shrinks the pool of realistic opportunities — a first role doesn't have to be the final destination, and internal transfers within a company are often easier to land than an external application to the exact specialised role you actually want.</p>
-<h2>Working with recruiters — internal vs. agency</h2>
+<h2 id="working-with-recruiters-internal-vs-agency">Working with recruiters — internal vs. agency</h2>
 <p>It's worth understanding the two distinct types of recruiters you'll encounter, since they serve different purposes. <strong>Internal (in-house) recruiters</strong> work directly for the hiring company and represent its interests specifically — building a relationship with one at a company you're genuinely interested in can lead to being considered for future openings even beyond the role you originally applied for. <strong>Agency/external recruiters</strong> work across multiple client companies simultaneously and are typically compensated per successful placement — they can be genuinely useful for surfacing opportunities you wouldn't find yourself, but it's worth remembering their incentive is closing a placement, not necessarily finding your ideal long-term fit, so maintain your own judgment about whether a role a recruiter pushes is actually right for you rather than deferring entirely to their enthusiasm.</p>
-<h2>Handling rejection — a real, expected part of the process</h2>
+<h2 id="handling-rejection-a-real-expected-part-of-the-process">Handling rejection — a real, expected part of the process</h2>
 <p>Rejection, including silence with no response at all, is extremely common in this market and rarely reflects your actual worth as a candidate — it often comes down to internal headcount changes, a slightly closer-matching candidate, or factors entirely outside your control. Track rejections without over-analyzing each one individually; instead, look for <em>patterns</em> across many applications (e.g., "I keep getting rejected after the technical interview stage specifically") — that's genuinely useful signal for what to improve next.</p>
 <p>Security's popularity has unfortunately attracted job scams — postings requesting payment for "training materials," offers with no interview process at all, or requests for sensitive personal/financial information very early on are red flags. Legitimate employers never ask you to pay them for the opportunity to work.</p>
-<h2>🧪 Hands-on lab — build your search system</h2>
+<h2 id="hands-on-lab-build-your-search-system">🧪 Hands-on lab — build your search system</h2>
 <ol>
 <li>Set up a simple application tracker (a spreadsheet is enough): columns for company, role, date applied, source, status, and next follow-up date.</li>
 <li>Optimize your LinkedIn profile: a clear headline stating your focus area (e.g., "Aspiring Penetration Tester | CTF Player | KashSec Academy"), a summary matching your resume's key terms, and your best project or two pinned/featured.</li>
@@ -156,13 +170,13 @@
 <li>Set a calendar reminder to follow up on each application after 7–10 days if you haven't heard back.</li>
 </ol>
 <p>Why does applying only to roles where you meet 100% of the listed requirements often work against candidates, especially freshers?</p>
-<details><summary>Show answer</summary>Job postings frequently describe an idealized "wishlist" candidate rather than a strict minimum bar, and many of the listed requirements are negotiable, trainable on the job, or simply aspirational on the recruiter's part. Waiting to apply only when every single requirement is met means missing a large number of roles you'd realistically be competitive for — and research on application behavior consistently shows this self-filtering disproportionately causes qualified candidates to apply to far fewer roles than they're actually capable of getting. Applying at roughly 60–70% match on core requirements, while being honest about what you don't yet know in the actual interview, is a far more effective strategy than waiting for a "perfect" match that rarely exists.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Job postings frequently describe an idealized "wishlist" candidate rather than a strict minimum bar, and many of the listed requirements are negotiable, trainable on the job, or simply aspirational on the recruiter's part. Waiting to apply only when every single requirement is met means missing a large number of roles you'd realistically be competitive for — and research on application behavior consistently shows this self-filtering disproportionately causes qualified candidates to apply to far fewer roles than they're actually capable of getting. Applying at roughly 60–70% match on core requirements, while being honest about what you don't yet know in the actual interview, is a far more effective strategy than waiting for a "perfect" match that rarely exists.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>ATS</strong> — Applicant Tracking System, software that filters/ranks applications (see the resume lesson for detail).</li>
 <li><strong>Referral</strong> — an internal employee vouching for or forwarding a candidate, which meaningfully increases interview odds.</li>
 <li><strong>Application tracker</strong> — a simple log of every job applied to, its status, and follow-up dates.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Security jobs live across general boards, company career pages, bug bounty platforms, and — most powerfully — community/referral channels.</li>
 <li>Tailor every application, apply even without a perfect requirements match, and track everything.</li>
@@ -176,7 +190,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/20-career-prep/navigating-recruiters-and-referrals.html">Navigating Recruiters &amp; Referrals</a></p>
 <nav class="pager"><a href="/lesson/20-career-prep/writing-technical-blog-posts.html">← Writing Technical Blog Posts</a><a href="/lesson/20-career-prep/navigating-recruiters-and-referrals.html">Navigating Recruiters &amp; Referrals →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

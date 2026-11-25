@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a> · Reporting Lab</nav>
-    <div class="md" id="content"><article><h1>Reporting Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 14: Ethical Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/14-ethical-hacking/what-is-eh.html">14.1 What ethical hacking really is</a></li><li><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">14.2 Rules of Engagement, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/the-5-phases.html">14.3 The 5 phases</a></li><li><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">14.4 Pentest Methodologies &amp; Standards</a></li><li><a href="/lesson/14-ethical-hacking/recon.html">14.5 Phase 1: Reconnaissance</a></li><li><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">14.6 OSINT Tools, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/scan-enumerate.html">14.7 Phase 2: Scan &amp; enumerate</a></li><li><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">14.8 Vulnerability Scanning Tools</a></li><li><a href="/lesson/14-ethical-hacking/exploitation.html">14.9 Phase 3: Exploitation</a></li><li><a href="/lesson/14-ethical-hacking/exploit-development-basics.html">14.10 Exploit Development Basics</a></li><li><a href="/lesson/14-ethical-hacking/post-exploitation.html">14.11 Phase 4: Post-exploitation</a></li><li><a href="/lesson/14-ethical-hacking/privilege-escalation-methodology.html">14.12 Privilege Escalation Methodology</a></li><li><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">14.13 Lateral Movement Techniques</a></li><li><a href="/lesson/14-ethical-hacking/pivoting-and-tunneling.html">14.14 Pivoting &amp; Tunneling</a></li><li><a href="/lesson/14-ethical-hacking/reporting.html">14.15 Phase 5: Reporting</a></li><li><a href="/lesson/14-ethical-hacking/red-team-vs-pentest.html">14.16 Red Team vs. Penetration Testing</a></li><li><a href="/lesson/14-ethical-hacking/social-engineering-in-pentests.html">14.17 Social Engineering in Pentests</a></li><li><a href="/lesson/14-ethical-hacking/wireless-pentesting-basics.html">14.18 Wireless Pentesting Basics</a></li><li><a href="/lesson/14-ethical-hacking/purple-teaming-basics.html">14.19 Purple Teaming Basics</a></li><li><a href="/lesson/14-ethical-hacking/eh-roadmap.html">14.20 Your ethical-hacking path</a></li><li><a href="/lesson/14-ethical-hacking/advanced-exploitation-lab.html">14.21 Advanced Exploitation Lab</a></li><li><a href="/lesson/14-ethical-hacking/metasploit-lab.html">14.22 Metasploit Practical Lab</a></li><li><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">14.23 Practical Reconnaissance Lab</a></li><li><a href="/lesson/14-ethical-hacking/reporting-lab.html" aria-current="page">14.24 Reporting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/14-ethical-hacking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 14: Ethical Hacking</a> &nbsp;·&nbsp; Sub-lesson 14.24 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 24 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Reporting Lab</h1>
 <p>This is the final lab in Path 14, and arguably covers the single most underrated skill in offensive security: <strong>writing the report.</strong> A brilliant finding that's poorly communicated often gets deprioritized or ignored entirely — the report is the actual deliverable a client pays for, not the exploitation itself.</p>
-<h2>Tasks</h2>
+<h2 id="tasks">Tasks</h2>
 <ol>
 <li><p><strong>Take notes during exploitation, as you go.</strong> Revisit one of your earlier labs (the Metasploit lab or the practical recon lab are good candidates) and, if you didn't already, reconstruct your process from memory and any screenshots you have: what you tried, what worked, what didn't. Real testers take notes continuously during an engagement — reconstructing everything from memory afterward, as you're doing here, is exactly the painful lesson that teaches why.</p>
 </li>
@@ -140,11 +154,12 @@
 </ol>
 <p>Every real pentest report needs to work for both a non-technical executive (who reads only the executive summary and cares about business risk) and a technical engineer (who reads the detailed findings and needs exact reproduction steps to fix the issue). Writing with both audiences in mind — plain language up top, precise technical detail below — is a skill worth deliberately practicing, not an afterthought.</p>
 <p>Choose any lab you've completed earlier in this course (Metasploit, XSS, SQLi, or any other) and write a complete report using the structure above: executive summary, at least two findings with full detail and CVSS-based severity, and specific remediation for each. If possible, get feedback from a peer or mentor — Path 20's networking lesson covers exactly where to find people willing to review this kind of work.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Technical skill finds the vulnerability; clear reporting is what actually gets it fixed. A finding that never gets communicated in a way stakeholders can act on has essentially zero real-world impact, no matter how impressive the exploit behind it was — which is exactly why reporting is treated as a core skill throughout this entire path, not an afterthought tacked onto the end.</p>
 <p><strong>Explore more →</strong> <a href="/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a></p>
 <nav class="pager"><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">← Practical Reconnaissance Lab</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

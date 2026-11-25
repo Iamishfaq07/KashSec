@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/25-ot-ics-security/">Path 25 — OT/ICS &amp; Critical Infrastructure Security</a> · The Purdue Model: Segmenting IT from OT</nav>
-    <div class="md" id="content"><article><h1>The Purdue Model: Segmenting IT from OT</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 25: OT/ICS &amp; Critical Infrastructure Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/25-ot-ics-security/what-is-ot-ics.html">25.1 What is OT/ICS Security?</a></li><li><a href="/lesson/25-ot-ics-security/scada-ics-fundamentals.html">25.2 SCADA &amp; ICS Architecture Fundamentals</a></li><li><a href="/lesson/25-ot-ics-security/industrial-protocols.html">25.3 Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</a></li><li><a href="/lesson/25-ot-ics-security/purdue-model.html" aria-current="page">25.4 The Purdue Model: Segmenting IT from OT</a></li><li><a href="/lesson/25-ot-ics-security/real-world-ics-attacks.html">25.5 Real-World ICS Attacks: What They Actually Teach Us</a></li><li><a href="/lesson/25-ot-ics-security/practical-ot-security-controls.html">25.6 Practical OT Security Controls</a></li><li><a href="/lesson/25-ot-ics-security/ot-asset-inventory.html">25.7 OT Asset Inventory &amp; Visibility</a></li><li><a href="/lesson/25-ot-ics-security/ics-vulnerability-management.html">25.8 ICS Vulnerability Management</a></li><li><a href="/lesson/25-ot-ics-security/safety-instrumented-systems.html">25.9 Safety Instrumented Systems</a></li><li><a href="/lesson/25-ot-ics-security/ics-incident-response.html">25.10 ICS Incident Response</a></li><li><a href="/lesson/25-ot-ics-security/ics-supply-chain-risk.html">25.11 ICS Supply Chain Risk</a></li><li><a href="/lesson/25-ot-ics-security/iiot-cloud-convergence.html">25.12 IIoT &amp; Cloud Convergence</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-careers-and-certifications.html">25.13 OT/ICS Careers &amp; Certifications</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-capstone-lab.html">25.14 Capstone: Secure a Realistic Industrial Network</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/25-ot-ics-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 25: OT/ICS &amp; Critical Infrastructure Security</a> &nbsp;·&nbsp; Sub-lesson 25.4 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>The Purdue Model: Segmenting IT from OT</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-levels-from-physical-process-to-business-systems">The levels, from physical process to business systems</a></li><li><a href="#the-dmz-is-the-whole-point">The DMZ is the whole point</a></li><li><a href="#a-worked-example-patching-a-historian-done-right-vs-done-wrong">A worked example: patching a historian, done right vs. done wrong</a></li><li><a href="#why-this-model-is-old-and-still-the-standard">Why this model is old and still the standard</a></li><li><a href="#practical-segmentation-guidance">Practical segmentation guidance</a></li><li><a href="#hands-on-lab-map-a-facility-onto-the-purdue-model">🧪 Hands-on lab — map a facility onto the Purdue Model</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The previous lesson ended on a clear conclusion: since industrial protocols often can't be secured at the protocol level, network segmentation carries most of the real defensive weight in OT environments. The <strong>Purdue Model</strong> (formally, the Purdue Enterprise Reference Architecture) is the standard reference framework the entire industry uses to structure that segmentation.</p>
 <p>:::</p>
-<h2>The levels, from physical process to business systems</h2>
+<h2 id="the-levels-from-physical-process-to-business-systems">The levels, from physical process to business systems</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -170,26 +184,26 @@
 </tr>
 </tbody></table></div>
 <p>The levels map directly onto the layered architecture from the fundamentals lesson — Level 0/1 is the fast, physical, safety-critical layer; Level 4/5 is ordinary IT. Everything about the model exists to control exactly how (and whether) traffic is allowed to move between them.</p>
-<h2>The DMZ is the whole point</h2>
+<h2 id="the-dmz-is-the-whole-point">The DMZ is the whole point</h2>
 <p><strong>Level 3.5</strong>, the Industrial DMZ, is arguably the single most important concept in this entire lesson. The model's core rule: <strong>IT systems at Level 4/5 should never talk directly to OT systems at Level 0-3.</strong> Instead, anything that genuinely needs to cross that boundary — a historian replicating data for business reporting, a remote-support connection, a patch being staged — passes through the DMZ, where it can be inspected, controlled, and limited to exactly the specific, necessary traffic, with nothing else allowed through.</p>
 <p>This is the practical embodiment of the "air gap isn't real anymore, so build a real boundary instead" lesson from the very first lesson in this path. The DMZ doesn't pretend IT and OT never need to connect — it accepts that they do, and makes that connection a single, tightly controlled, monitored chokepoint instead of an unmanaged sprawl of ad-hoc connections.</p>
 <p>:::danger
 The most common real-world Purdue Model failure isn't "we never built a DMZ" — it's <strong>DMZ bypass</strong>: a well-intentioned engineer sets up a "temporary" direct connection from an OT historian straight to a Level 4 business system, skipping the DMZ entirely, because it's faster and the DMZ rules are inconvenient for their specific need. That temporary connection often quietly becomes permanent, and it's exactly the kind of undocumented bridge that turns an assumed air gap into a real, exploitable path. This is the OT equivalent of the shadow API problem from the API Security path — an unmanaged, undocumented connection nobody remembers exists until it's the reason for a breach.</p>
-<h2>A worked example: patching a historian, done right vs. done wrong</h2>
+<h2 id="a-worked-example-patching-a-historian-done-right-vs-done-wrong">A worked example: patching a historian, done right vs. done wrong</h2>
 <p>A historian at Level 3 needs a security patch. The patch file exists on a Level 4 business network.</p>
 <p><strong>Done wrong</strong>: An engineer copies the patch directly from a Level 4 machine onto a USB drive, or opens a direct network share straight from Level 4 to the Level 3 historian, bypassing the DMZ because "it's just this once." That direct pathway — even if used only once — is a potential foothold: if the Level 4 machine is compromised at the moment of that connection, the OT environment is now directly exposed.</p>
 <p><strong>Done right</strong>: The patch is staged in the Level 3.5 DMZ — perhaps scanned there, verified, and made available only to systems at Level 3 through a controlled, monitored connection that only allows this specific kind of traffic (patch file transfer to a specific historian), not general network reachability. The historian pulls the patch from the DMZ; Level 4 and Level 3 never talk directly at all.</p>
 <p>Same outcome (the historian gets patched), fundamentally different risk — because in the second version, even a fully compromised Level 4 system has no direct path to reach anything below the DMZ.</p>
-<h2>Why this model is old and still the standard</h2>
+<h2 id="why-this-model-is-old-and-still-the-standard">Why this model is old and still the standard</h2>
 <p>The Purdue Model dates to the 1990s and it still dominates OT security guidance today — not because nothing better has been proposed, but because it correctly identifies the <em>shape</em> of the real problem (many layers with wildly different speed, safety, and update-tolerance requirements, needing a hard boundary between the "can be patched Tuesday night" world and the "cannot be casually touched" world). Newer frameworks (including OT-specific applications of Zero Trust principles) build on top of this same layered thinking rather than replacing it outright.</p>
-<h2>Practical segmentation guidance</h2>
+<h2 id="practical-segmentation-guidance">Practical segmentation guidance</h2>
 <ul>
 <li><strong>Enforce, don't just diagram.</strong> A Purdue Model diagram that isn't backed by actual firewall rules and monitored traffic flows is decoration, not security — the same "governance without enforcement is paperwork" lesson from the GRC path applies directly here.</li>
 <li><strong>Every DMZ crossing should be the minimum necessary, explicitly justified.</strong> Not "let's open this port just in case" — a specific, documented, narrowly-scoped exception for a specific, necessary business need.</li>
 <li><strong>Monitor the DMZ closely.</strong> It's the one place all legitimate IT/OT traffic is <em>supposed</em> to converge — which also makes it the highest-value place to detect anything abnormal.</li>
 <li><strong>Assume someone, eventually, will try to bypass it for convenience.</strong> Plan detection for unauthorized direct connections, not just prevention — because prevention alone, as the DMZ-bypass failure mode shows, tends to erode over time without active monitoring.</li>
 </ul>
-<h2>🧪 Hands-on lab — map a facility onto the Purdue Model</h2>
+<h2 id="hands-on-lab-map-a-facility-onto-the-purdue-model">🧪 Hands-on lab — map a facility onto the Purdue Model</h2>
 <p>Pick a hypothetical (or research a real, publicly documented) industrial facility — a water treatment plant is a good, well-documented default.</p>
 <ol>
 <li><p>List the systems you'd expect to find at each Purdue level, from physical sensors up through enterprise IT.</p>
@@ -207,13 +221,13 @@ The most common real-world Purdue Model failure isn't "we never built a DMZ" —
 <li><p>In the historian-patching example, what specifically made the "done right" version safer, even though the end result (a patched historian) was identical?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Purdue Model (Purdue Enterprise Reference Architecture)</strong> — the standard layered reference architecture for segmenting IT and OT environments</li>
 <li><strong>Industrial DMZ (Level 3.5)</strong> — a dedicated buffer zone controlling and monitoring all traffic between OT and IT</li>
 <li><strong>DMZ bypass</strong> — an unauthorized or undocumented direct connection that skips the DMZ, defeating the segmentation the model relies on</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>The Purdue Model gives OT environments a standard, layered structure with one non-negotiable rule at its center: IT and OT should never talk directly, only through a tightly controlled, monitored DMZ. The model is old, but the underlying problem it solves — many layers with wildly different tolerance for disruption, needing a real enforced boundary rather than an assumed air gap — hasn't gone away, which is exactly why it's still the reference every modern OT security control ultimately builds on.</p>
 <h3>References</h3>
 <ul>
@@ -221,7 +235,8 @@ The most common real-world Purdue Model failure isn't "we never built a DMZ" —
 <li><a href="https://www.cisa.gov/topics/industrial-control-systems">CISA — Industrial Control Systems</a> — practical segmentation and DMZ guidance for real deployments</li>
 </ul>
 <nav class="pager"><a href="/lesson/25-ot-ics-security/industrial-protocols.html">← Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</a><a href="/lesson/25-ot-ics-security/real-world-ics-attacks.html">Real-World ICS Attacks: What They Actually Teach Us →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

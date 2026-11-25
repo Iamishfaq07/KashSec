@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,26 +119,40 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · What is an operating system?</nav>
-    <div class="md" id="content"><article><h1>What is an operating system?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html" aria-current="page">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.1 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is an operating system?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-definition">The definition</a></li><li><a href="#what-the-manager-actually-manages">What the manager actually manages</a></li><li><a href="#why-security-people-care-so-deeply">Why security people care so deeply</a></li><li><a href="#what-s-inside-an-os-a-first-look">What's inside an OS (a first look)</a></li><li><a href="#kernel-mode-vs-user-mode-the-privilege-boundary-that-protects-everything">Kernel mode vs. user mode — the privilege boundary that protects everything</a></li><li><a href="#the-boot-process-briefly">The boot process, briefly</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You'll spend your whole career working <em>on top of</em> operating systems, and many attacks target them directly. If you don't know what an OS actually does, a lot of security will feel like guesswork.</p>
-<h2>The definition</h2>
+<h2 id="the-definition">The definition</h2>
 <p>An <strong>operating system</strong> (OS) is the main software that runs a computer. It's the <strong>manager</strong> sitting between you and the physical hardware, quietly making everything work together.</p>
 <p>When you click an icon, type a key, or save a file, the OS is what actually makes it happen. Without it, a computer is just a lifeless box of parts.</p>
 <p><em>[The OS sits between you and the hardware]</em></p>
-<h2>What the manager actually manages</h2>
+<h2 id="what-the-manager-actually-manages">What the manager actually manages</h2>
 <ul>
 <li><strong>The hardware</strong> — the screen, keyboard, storage, memory, and processor. The OS translates your clicks and keystrokes into instructions the hardware understands.</li>
 <li><strong>Your programs</strong> — it launches your apps, gives each a slice of memory and processor time, and stops them crashing into each other.</li>
 <li><strong>Files</strong> — it organises everything into folders and tracks where each file lives on disk.</li>
 <li><strong>Access and permissions</strong> — the big one for us: the OS decides <strong>who is allowed to do what.</strong> Which user can read which file, who can install software, who has full control. This is a security system built into the very heart of every computer.</li>
 </ul>
-<h2>Why security people care so deeply</h2>
+<h2 id="why-security-people-care-so-deeply">Why security people care so deeply</h2>
 <p>Because the OS controls access, <strong>taking control of the OS usually means taking control of everything on the machine</strong> — files, data, network connections. A giant portion of hacking is about escalating from limited access to full control.</p>
 <p>When you later hear the phrases "<strong>getting root</strong>" (Linux) or "<strong>getting SYSTEM</strong>" (Windows), it means becoming the all-powerful user the OS answers to.</p>
 <p>Think of the OS as the <strong>building manager who holds every key.</strong> Convince or trick the manager, and every door in the building opens. That's why attackers target it.</p>
-<h2>What's inside an OS (a first look)</h2>
+<h2 id="what-s-inside-an-os-a-first-look">What's inside an OS (a first look)</h2>
 <p>Without going deep, an OS has a few big pieces:</p>
 <ul>
 <li><strong>Kernel</strong> — the innermost, most trusted code. Talks to hardware directly. When you hear "kernel exploit," it means someone found a bug there → total control.</li>
@@ -148,12 +162,12 @@
 <li><strong>Drivers</strong> — small programs that let the kernel talk to specific hardware (Wi-Fi card, GPU).</li>
 </ul>
 <p>You'll meet all of these more concretely as you go through this path.</p>
-<h2>Kernel mode vs. user mode — the privilege boundary that protects everything</h2>
+<h2 id="kernel-mode-vs-user-mode-the-privilege-boundary-that-protects-everything">Kernel mode vs. user mode — the privilege boundary that protects everything</h2>
 <p>Modern CPUs support different privilege levels, often called <strong>rings</strong> — <strong>ring 0</strong> (kernel mode) has unrestricted access to hardware and memory, while <strong>ring 3</strong> (user mode) is deliberately restricted, unable to directly touch hardware or another program's memory. Your normal applications — a browser, a game, a word processor — all run in user mode; only the kernel itself runs in ring 0. When a user-mode program needs something only the kernel can do (open a file, send network data, allocate memory), it makes a <strong>system call</strong> — a tightly controlled, well-defined request to the kernel, which validates it before acting. This boundary is exactly what a <strong>kernel exploit</strong> breaks through: a bug allowing user-mode code to somehow execute with kernel-mode privileges, instantly escalating from "one restricted program" to "total control of the machine" — precisely the escalation Path 16's privilege escalation lessons study in depth.</p>
-<h2>The boot process, briefly</h2>
+<h2 id="the-boot-process-briefly">The boot process, briefly</h2>
 <p>When you power on a computer, the OS doesn't appear instantly — it loads through a specific sequence: firmware (BIOS or the more modern UEFI) initializes basic hardware and locates a <strong>bootloader</strong> (GRUB on most Linux systems), which then loads the kernel into memory and hands off control to it. The kernel initializes drivers and core services, then starts the first user-space process, which cascades into starting every other background service and eventually your login screen. This sequence matters for security because it's a common <strong>persistence</strong> target — malware (or a legitimate but malicious modification) that hooks into an early stage of this boot sequence can potentially load before most security software even starts running, referenced again in Path 17's rootkit/bootkit discussion.</p>
 <p>Name the OS's job that is essentially a built-in security system.</p>
-<details><summary>Show answer</summary>Managing <strong>access and permissions</strong> — deciding who is allowed to do what.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Managing <strong>access and permissions</strong> — deciding who is allowed to do what.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Operating system (OS)</strong> — the manager software running a computer.</li>
 <li><strong>Kernel</strong> — the innermost, most trusted part of the OS.</li>
@@ -161,7 +175,7 @@
 <li><strong>User space</strong> — where normal programs run.</li>
 <li><strong>Root / SYSTEM</strong> — the all-powerful user (Linux / Windows).</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The OS is the manager between you and the hardware.</li>
 <li>It runs programs, organises files, controls hardware, and enforces permissions.</li>
@@ -176,7 +190,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/windows-linux-mac.html">Windows vs Linux vs macOS</a></p>
 <nav class="pager"><span></span><a href="/lesson/03-linux/windows-linux-mac.html">Windows vs Linux vs macOS →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

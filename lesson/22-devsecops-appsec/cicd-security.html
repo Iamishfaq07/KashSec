@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,20 +119,34 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · Securing the CI/CD Pipeline</nav>
-    <div class="md" id="content"><article><h1>Securing the CI/CD Pipeline</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html" aria-current="page">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.8 &nbsp;·&nbsp; <time datetime="2026-10-29">Updated Oct 29, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Securing the CI/CD Pipeline</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-pipelines-matter">Why pipelines matter</a></li><li><a href="#the-2021-codecov-incident-briefly">The 2021 Codecov incident, briefly</a></li><li><a href="#common-ci-cd-risks">Common CI/CD risks</a></li><li><a href="#hardening-checklist">Hardening checklist</a></li><li><a href="#worked-example-a-permissions-review">Worked example: a permissions review</a></li><li><a href="#hands-on-lab-audit-a-real-workflow">🧪 Hands-on lab — audit a real workflow</a></li><li><a href="#practice-turn-artifact-trust-into-a-release-rule">Practice: turn artifact trust into a release rule</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The pipeline that builds and deploys your software is itself a high-value target. If an attacker can run code in CI, they don't need to find a bug in your app at all — they can often reach secrets, production, or every developer who pushes code, in one move.</p>
 <p>:::</p>
-<h2>Why pipelines matter</h2>
+<h2 id="why-pipelines-matter">Why pipelines matter</h2>
 <ul>
 <li>They hold cloud credentials, API keys, and signing keys — often with broad scope, because "just make the build work" is a powerful incentive to over-grant permissions</li>
 <li>They can push code or artifacts straight to production, frequently with no human in the loop</li>
 <li>A compromised pipeline is a <strong>supply-chain attack</strong>: instead of attacking one company, an attacker who compromises a popular CI action or a widely-used base image attacks every downstream user at once</li>
 </ul>
-<h2>The 2021 Codecov incident, briefly</h2>
+<h2 id="the-2021-codecov-incident-briefly">The 2021 Codecov incident, briefly</h2>
 <p>A real example worth knowing: attackers modified Codecov's bash uploader script, used by thousands of CI pipelines to send test coverage data. The modified script quietly exfiltrated environment variables — which is exactly where CI secrets live — from every pipeline that ran it, for months, before anyone noticed. The incident illustrates how a compromised pipeline dependency can expose credentials even without exploiting the application itself.</p>
-<h2>Common CI/CD risks</h2>
+<h2 id="common-ci-cd-risks">Common CI/CD risks</h2>
 <ol>
 <li><strong>Secrets in plaintext</strong> in pipeline YAML or environment variables visible in logs</li>
 <li><strong>Over-privileged tokens</strong> (e.g. GitHub <code>write</code> on all repos, or a cloud key with account-admin scope for a job that only needs to write to one S3 bucket)</li>
@@ -143,7 +157,7 @@
 </ol>
 <p>:::warn
 <code>pull_request_target</code> runs in the base-repository context and may have access to privileged tokens and secrets. Do not combine that context with checkout or execution of untrusted pull-request code. Inspect the actual permissions, environments, and code executed; the trigger name alone does not describe the entire trust boundary.</p>
-<h2>Hardening checklist</h2>
+<h2 id="hardening-checklist">Hardening checklist</h2>
 <h3>Secrets</h3>
 <ul>
 <li>Store secrets in a proper secret manager (GitHub Secrets, Vault, cloud secret managers) — never in the YAML file itself, never in a <code>.env</code> committed "just for now"</li>
@@ -173,17 +187,17 @@
 <li>Alert on unusual workflow changes or secret access, especially edits to <code>.github/workflows/</code> from unexpected authors</li>
 </ul>
 <p>:::</p>
-<h2>Worked example: a permissions review</h2>
+<h2 id="worked-example-a-permissions-review">Worked example: a permissions review</h2>
 <p>Say a workflow has this at the top:</p>
-<pre><code class="language-yaml">permissions: write-all
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">yaml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-yaml">permissions: write-all
+</code></pre></div>
 <p>That single line grants the job the ability to write to repo contents, issues, pull requests, packages, deployments, and more — for a job that, on inspection, only builds a Docker image and pushes it to a registry. The fix:</p>
-<pre><code class="language-yaml">permissions:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">yaml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-yaml">permissions:
   contents: read
   packages: write
-</code></pre>
+</code></pre></div>
 <p>Now, if this workflow is ever compromised (a malicious dependency in the build step, for example), the blast radius is "can push a bad package" instead of "can rewrite any issue, merge any PR, and delete any release." Same build, radically different worst case.</p>
-<h2>🧪 Hands-on lab — audit a real workflow</h2>
+<h2 id="hands-on-lab-audit-a-real-workflow">🧪 Hands-on lab — audit a real workflow</h2>
 <ol>
 <li>Pick any GitHub repository you maintain (or fork a public one) with a <code>.github/workflows/</code> directory.</li>
 <li>Open each workflow file and answer, for every job: what permissions does it declare? If none are declared, inspect the effective organization/repository defaults and any job-level overrides. Defaults can be restricted; do not assume missing YAML automatically grants write access. Recommend an explicit minimum permission set.</li>
@@ -197,7 +211,7 @@
 <li>Your team pins actions to version tags like <code>@v3</code> for readability. What's the actual risk of doing that, and what's the trade-off if you switch to pinning by SHA?</li>
 <li>Explain, in one sentence, why a build job and a deploy job should generally hold different credentials even if the same team owns both.</li>
 </ol>
-<h2>Practice: turn artifact trust into a release rule</h2>
+<h2 id="practice-turn-artifact-trust-into-a-release-rule">Practice: turn artifact trust into a release rule</h2>
 <p>“The image is signed” leaves two questions unanswered: <strong>do we trust this build context, and are these the exact bytes we approved?</strong></p>
 <p>Write down the trusted repository, workflow identity, source ref, event, and release environment for your system. Use claims authenticated by the actual verifier. A JSON field named <code>signature_verified</code> from an uploaded file is not verification evidence.</p>
 <p>Then bind deployment to the approved immutable digest. If verification checks one image but deployment later pulls <code>latest</code>, the tag can point to different bytes. The digest in the approval record must come from a trusted decision, not from the same untrusted candidate that asks for approval.</p>
@@ -209,7 +223,7 @@
 <li>Missing claims or a mismatch between approved and deployed bytes: deny.</li>
 </ol>
 <p>Work through <a href="/expert-labs/release-trust.html">The signed artifact from the wrong build</a>. Its Python exercise evaluates a simplified policy on already-verified metadata. It does not perform cryptographic verification or deploy anything. For production, use your verifier's documented schema and verify that the deployment consumes the selected digest.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>OIDC federation</strong> — exchanging a short-lived pipeline identity for cloud credentials, without ever storing a long-lived key</li>
 <li><strong>Pinned action</strong> — referencing a GitHub Action by commit SHA, not a moving tag, so the code that runs can't change out from under you</li>
@@ -217,7 +231,7 @@
 <li><strong><code>pull_request_target</code></strong> — a GitHub Actions trigger that uses the base-repository context; combining its privileges with untrusted code can expose credentials</li>
 <li><strong>Blast radius</strong> — the scope of damage possible if a given credential or system is fully compromised</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Secure pipelines are a prerequisite for secure software delivery — a perfectly secure application deployed through a compromised pipeline is not secure at all. Apply least privilege, pin dependencies, keep secrets out of logs, sign and verify artifacts, and monitor the pipeline itself as the production system it actually is.</p>
 <h3>References</h3>
 <ul>
@@ -226,7 +240,8 @@
 <li><a href="https://about.codecov.io/security-update/">Codecov bash uploader incident writeup</a> — the real-world case referenced above</li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">← Infrastructure as Code (IaC) Security Scanning</a><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">Container Image &amp; Registry Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

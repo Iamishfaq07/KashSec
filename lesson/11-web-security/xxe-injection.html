@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,46 +119,60 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · XXE — XML External Entity Injection</nav>
-    <div class="md" id="content"><article><h1>XXE — XML External Entity Injection</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html" aria-current="page">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.14 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>XXE — XML External Entity Injection</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-xxe-actually-exploits">What XXE actually exploits</a></li><li><a href="#where-xxe-actually-shows-up">Where XXE actually shows up</a></li><li><a href="#what-an-attacker-can-actually-achieve-with-xxe">What an attacker can actually achieve with XXE</a></li><li><a href="#the-defense-disable-external-entity-processing-entirely">The defense: disable external entity processing entirely</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Command injection and file uploads gave you two paths to server compromise through user-supplied data. This lesson covers a third, specifically tied to a data format many applications process without a second thought: <strong>XML</strong>.</p>
-<h2>What XXE actually exploits</h2>
+<h2 id="what-xxe-actually-exploits">What XXE actually exploits</h2>
 <p>XML supports a feature called <strong>entities</strong> — reusable, named references, somewhat like a variable — including <strong>external entities</strong>, which can reference content from outside the XML document itself, including local files or network resources:</p>
-<pre><code class="language-xml">&lt;?xml version="1.0"?&gt;
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">xml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-xml">&lt;?xml version="1.0"?&gt;
 &lt;!DOCTYPE foo [
   &lt;!ENTITY xxe SYSTEM "file:///etc/passwd"&gt;
 ]&gt;
 &lt;user&gt;
   &lt;name&gt;&amp;xxe;&lt;/name&gt;
 &lt;/user&gt;
-</code></pre>
+</code></pre></div>
 <p>If an application parses this XML and doesn't disable external entity processing, the <code>&amp;xxe;</code> reference gets resolved to the actual contents of <code>/etc/passwd</code> — directly connecting to Path 03's filesystem-hierarchy lesson — and that file content potentially gets reflected back in the application's response.</p>
-<h2>Where XXE actually shows up</h2>
+<h2 id="where-xxe-actually-shows-up">Where XXE actually shows up</h2>
 <p>XXE requires an application to parse XML input somewhere — genuinely common in SOAP APIs, file upload processing (some file formats, like <code>.docx</code> and <code>.svg</code>, are actually XML underneath), and legacy integrations still using XML rather than the JSON most modern APIs (Path 05) prefer.</p>
-<h2>What an attacker can actually achieve with XXE</h2>
+<h2 id="what-an-attacker-can-actually-achieve-with-xxe">What an attacker can actually achieve with XXE</h2>
 <ul>
 <li><strong>Local file disclosure</strong> — reading arbitrary files the web server process has access to, exactly the path-traversal lesson's target files, reached through a completely different mechanism</li>
 <li><strong>SSRF</strong> — an external entity referencing an internal-only URL (<code>http://169.254.169.254/...</code>, the cloud metadata endpoint from Path 08 and Path 02's networking material) can turn XXE into full server-side request forgery, covered fully in the next lesson</li>
 <li><strong>Denial of service</strong> — the "billion laughs" attack, where nested entity references each expand exponentially, can exhaust server memory with a tiny XML payload</li>
 </ul>
-<h2>The defense: disable external entity processing entirely</h2>
-<pre><code class="language-python"># Vulnerable: default XML parser configuration in many languages/libraries
+<h2 id="the-defense-disable-external-entity-processing-entirely">The defense: disable external entity processing entirely</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># Vulnerable: default XML parser configuration in many languages/libraries
 import xml.etree.ElementTree as ET
 tree = ET.parse(untrusted_xml_file)
 
 # Safer: explicitly disable external entity resolution
 from defusedxml.ElementTree import parse
 tree = parse(untrusted_xml_file)
-</code></pre>
+</code></pre></div>
 <p>The most reliable fix is disabling external entity processing at the parser configuration level entirely — most modern XML libraries default to this safer configuration today, but plenty of legacy code and older library defaults still process external entities unless explicitly told not to, which is exactly why XXE remains a genuinely real, recurring finding in security assessments of older applications.</p>
 <p>Why does the "billion laughs" attack cause a denial of service using such a small XML payload?</p>
-<details><summary>Show answer</summary>The "billion laughs" attack defines a small set of nested entities, where each entity references multiple copies of the entity defined just before it — so a handful of short definition lines can expand, once the parser actually resolves every nested reference, into an astronomically large amount of data in memory, far beyond what the tiny original payload size would suggest. This exploits the same entity-expansion mechanism XXE relies on generally, just aimed at exhausting server memory or CPU rather than reading a specific file — which is exactly why disabling (or strictly limiting) entity expansion at the parser level is such an effective, broad defense: it closes off file disclosure, SSRF, <em>and</em> this denial-of-service variant simultaneously, since all three exploit the same underlying entity-processing feature.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The "billion laughs" attack defines a small set of nested entities, where each entity references multiple copies of the entity defined just before it — so a handful of short definition lines can expand, once the parser actually resolves every nested reference, into an astronomically large amount of data in memory, far beyond what the tiny original payload size would suggest. This exploits the same entity-expansion mechanism XXE relies on generally, just aimed at exhausting server memory or CPU rather than reading a specific file — which is exactly why disabling (or strictly limiting) entity expansion at the parser level is such an effective, broad defense: it closes off file disclosure, SSRF, <em>and</em> this denial-of-service variant simultaneously, since all three exploit the same underlying entity-processing feature.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>XXE (XML External Entity) injection</strong> — exploiting an XML parser's external entity processing to read files, trigger SSRF, or cause denial of service.</li>
 <li><strong>Billion laughs attack</strong> — an XXE-adjacent denial-of-service technique using nested entity expansion to exhaust server resources.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>XXE exploits XML's external entity feature to read local files, trigger SSRF, or exhaust server resources, wherever an application parses untrusted XML input.</li>
 <li>SOAP APIs, file uploads (docx, svg), and legacy XML-based integrations are the most common places this vulnerability actually appears.</li>
@@ -166,7 +180,8 @@ tree = parse(untrusted_xml_file)
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">Local &amp; Remote File Inclusion</a></p>
 <nav class="pager"><a href="/lesson/11-web-security/cmd-and-upload.html">← Command inj. &amp; uploads</a><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">Local &amp; Remote File Inclusion (LFI/RFI) →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,22 +119,36 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Supply Chain Security Basics</nav>
-    <div class="md" id="content"><article><h1>Supply Chain Security Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html" aria-current="page">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.9 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Supply Chain Security Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-supply-chain-means-in-a-security-context">What &quot;supply chain&quot; means in a security context</a></li><li><a href="#why-this-attack-pattern-is-so-effective">Why this attack pattern is so effective</a></li><li><a href="#real-categories-of-supply-chain-risk">Real categories of supply chain risk</a></li><li><a href="#practical-mitigations">Practical mitigations</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The malware lesson covered how malicious software actually behaves. This lesson covers a specific, increasingly significant way malware (and other compromise) actually reaches an organization in the first place: through the <strong>supply chain</strong> — the vendors, software, and third parties an organization depends on and implicitly trusts.</p>
-<h2>What "supply chain" means in a security context</h2>
+<h2 id="what-supply-chain-means-in-a-security-context">What "supply chain" means in a security context</h2>
 <p>A <strong>supply chain attack</strong> compromises an organization not by attacking it directly, but by attacking something it <em>depends on</em> — a software vendor, an open-source library, a hardware component, a managed service provider — and using that trusted relationship as the actual delivery mechanism. This is directly analogous to Path 03's coverage of package repositories: when you <code>apt install</code> a package, you're extending trust to that repository's entire chain of maintainers and infrastructure, not just the specific software you asked for.</p>
-<h2>Why this attack pattern is so effective</h2>
+<h2 id="why-this-attack-pattern-is-so-effective">Why this attack pattern is so effective</h2>
 <p>Organizations invest heavily in defending their own perimeter and internal systems, but a supply chain attack sidesteps all of that by compromising something already <em>inside</em> the trust boundary before the attack even begins — a legitimate software update, signed with a legitimate vendor's genuine credentials, delivered through the organization's own normal, trusted update process. Path 25's OT/ICS supply-chain lesson covered this exact pattern (Stuxnet's reported USB delivery vector); this lesson generalizes it to IT environments broadly.</p>
-<h2>Real categories of supply chain risk</h2>
+<h2 id="real-categories-of-supply-chain-risk">Real categories of supply chain risk</h2>
 <ul>
 <li><strong>Compromised software updates</strong> — an attacker compromises a vendor's build or distribution system, and the malicious code rides along in an otherwise-legitimate, properly-signed update (the SolarWinds incident is a widely-cited real-world example)</li>
 <li><strong>Vulnerable open-source dependencies</strong> — modern software commonly depends on dozens or hundreds of open-source libraries, any one of which could contain a vulnerability (or, less commonly, be deliberately compromised by a malicious contributor) — directly connecting to Path 22's DevSecOps material on software composition analysis</li>
 <li><strong>Third-party service providers</strong> — a managed IT provider, a cloud service, or a contractor with access to an organization's systems represents an extension of that organization's own attack surface, not a separate concern</li>
 <li><strong>Hardware supply chain risk</strong> — less common but genuinely real, involving compromised components introduced somewhere in the manufacturing or distribution process before hardware ever reaches its final owner</li>
 </ul>
-<h2>Practical mitigations</h2>
+<h2 id="practical-mitigations">Practical mitigations</h2>
 <ul>
 <li><strong>Vendor security assessment</strong> — evaluating a vendor's own security practices before extending trust to them, exactly the practice Path 25's OT/ICS lesson recommended for industrial equipment vendors</li>
 <li><strong>Software Bill of Materials (SBOM)</strong> — a detailed inventory of every component and dependency within a piece of software, letting an organization quickly determine whether a newly disclosed vulnerability in a specific library actually affects them</li>
@@ -142,12 +156,12 @@
 <li><strong>Monitoring vendor and dependency updates</strong> — treating a third-party update with the same scrutiny (where feasible) as internally-developed code, rather than assuming "it came from a trusted vendor" is sufficient on its own</li>
 </ul>
 <p>Why does a supply chain attack often succeed even against organizations with genuinely strong perimeter defenses?</p>
-<details><summary>Show answer</summary>Perimeter defenses (firewalls, network segmentation, access controls) are built to stop <em>unauthorized</em> traffic and actors from getting in — but a supply chain attack arrives disguised as something the organization already trusts and has explicitly permitted: a legitimate, properly-signed software update from a vendor relationship that predates the attack entirely. The malicious code doesn't need to breach the perimeter at all, because it's delivered through a channel (the vendor's own update mechanism) that the organization's own defenses were specifically configured to allow. This is exactly why supply chain security requires a fundamentally different set of controls — vendor assessment, SBOMs, monitoring dependencies — rather than simply strengthening the same perimeter defenses that were never actually positioned to catch this specific attack pattern in the first place.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Perimeter defenses (firewalls, network segmentation, access controls) are built to stop <em>unauthorized</em> traffic and actors from getting in — but a supply chain attack arrives disguised as something the organization already trusts and has explicitly permitted: a legitimate, properly-signed software update from a vendor relationship that predates the attack entirely. The malicious code doesn't need to breach the perimeter at all, because it's delivered through a channel (the vendor's own update mechanism) that the organization's own defenses were specifically configured to allow. This is exactly why supply chain security requires a fundamentally different set of controls — vendor assessment, SBOMs, monitoring dependencies — rather than simply strengthening the same perimeter defenses that were never actually positioned to catch this specific attack pattern in the first place.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Supply chain attack</strong> — compromising an organization by attacking a trusted vendor, dependency, or third party it relies on.</li>
 <li><strong>Software Bill of Materials (SBOM)</strong> — a detailed inventory of a software product's components and dependencies.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Supply chain attacks compromise a trusted vendor, dependency, or third party rather than attacking an organization directly, sidestepping perimeter defenses entirely by riding in through an already-trusted channel.</li>
 <li>Real risk categories include compromised software updates, vulnerable open-source dependencies, third-party service providers, and (less commonly) hardware.</li>
@@ -155,7 +169,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/passwords-hashing.html">Passwords &amp; hashing</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/malware.html">← Malware families</a><a href="/lesson/10-fundamentals/passwords-hashing.html">Passwords &amp; hashing →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

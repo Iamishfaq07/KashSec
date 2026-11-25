@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Automation for Security</nav>
-    <div class="md" id="content"><article><h1>Automation for Security</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html" aria-current="page">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.20 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 20 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Automation for Security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-scale-problem-automation-solves">The scale problem automation solves</a></li><li><a href="#where-automation-earns-its-keep-in-security">Where automation earns its keep in security</a></li><li><a href="#rate-limiting-automation-s-most-common-real-world-mistake">Rate limiting — automation's most common real-world mistake</a></li><li><a href="#automation-doesn-t-replace-judgment-it-multiplies-it">Automation doesn't replace judgment — it multiplies it</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now built real Python skills — variables, loops, functions, and a working password checker. This lesson makes the case for <em>why</em> automation specifically matters so much in security work, before the next lesson has you build several real automation scripts hands-on.</p>
-<h2>The scale problem automation solves</h2>
+<h2 id="the-scale-problem-automation-solves">The scale problem automation solves</h2>
 <p>A single security analyst or tester simply cannot manually check thousands of subdomains, scan every port on a large network, or review every line of a sprawling log file in a reasonable amount of time — but a script can do exactly that in minutes, tirelessly, without getting bored or making the small copy-paste errors humans reliably make on repetitive tasks. This isn't a minor convenience; it's the difference between what's practically possible and impossible at real-world scale.</p>
-<h2>Where automation earns its keep in security</h2>
+<h2 id="where-automation-earns-its-keep-in-security">Where automation earns its keep in security</h2>
 <ul>
 <li><strong>Reconnaissance automation</strong> — the recon pipeline referenced throughout this course (Path 14's reconnaissance lesson, Path 15's dedicated pipeline lab) chains subdomain enumeration, live-host probing, and URL gathering into a single script — turning what would be hours of manual tool-switching into one command.</li>
 <li><strong>Vulnerability scanning automation</strong> — tools like Nmap's NSE scripts (Path 12) and Nuclei (Path 15) run hundreds of known-vulnerability checks automatically, something no analyst could realistically replicate by hand across a large scope.</li>
@@ -133,26 +147,26 @@
 <li><strong>Report generation</strong> — automatically formatting scan results, findings, and evidence into a consistent report structure (Path 14's reporting lesson) saves substantial time on the tedious, error-prone parts of report writing, freeing attention for the analysis itself.</li>
 <li><strong>Continuous monitoring</strong> — a one-time manual scan only tells you about right now; a scheduled script re-running your recon/scan pipeline daily or weekly (Path 15's automation &amp; nuclei lesson covers exactly this pattern) catches new exposures — a newly deployed subdomain, a newly disclosed vulnerability affecting a service you already found — that a single point-in-time check would completely miss.</li>
 </ul>
-<h2>Rate limiting — automation's most common real-world mistake</h2>
+<h2 id="rate-limiting-automation-s-most-common-real-world-mistake">Rate limiting — automation's most common real-world mistake</h2>
 <p>A genuinely important caveat, easy to overlook when you're excited about your first working automation script: hitting a target with hundreds or thousands of requests per second, simply because your script <em>can</em> run that fast, can crash the target's server, trigger its defensive rate-limiting or IP-blocking systems, or — in an authorized test — violate the explicit Rules of Engagement (Path 01's golden rule lesson) if the client specified acceptable request rates. Responsible automation deliberately throttles itself:</p>
-<pre><code class="language-python">import time
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import time
 
 for target in targets:
     scan(target)
     time.sleep(0.5)   # a small, deliberate pause between requests
-</code></pre>
+</code></pre></div>
 <p>This single <code>time.sleep()</code> call is often the difference between a scan that runs invisibly in the background and one that sets off every alarm on the target's network (Path 12's IDS/IPS lesson) — or, worse, one that actually causes a denial of service you never intended. Building rate-limiting into your automation from the start is a genuinely important professional habit, not an afterthought.</p>
-<h2>Automation doesn't replace judgment — it multiplies it</h2>
+<h2 id="automation-doesn-t-replace-judgment-it-multiplies-it">Automation doesn't replace judgment — it multiplies it</h2>
 <p>A critically important nuance: automation handles the <em>repetitive, well-defined</em> parts of security work extremely well, but it doesn't replace the human judgment needed to interpret results, investigate genuinely novel findings, or make the kind of nuanced business-logic assessment covered in Path 15's logic bug hunting lab. The realistic goal is automating away the tedious 80% so your limited attention concentrates on the interesting 20% that actually requires a human — exactly the same principle behind Path 11's discussion of <code>sqlmap</code> versus manual SQLi testing.</p>
 <p>The single best way to build real automation skill is picking one specific, repetitive task you already do manually and scripting just that one thing — checking a list of subdomains for which ones are alive, for instance. A working 15-line script beats an ambitious, half-finished framework every time, and this exact "small, working, then extend" approach is what the next lesson's hands-on labs build on directly.</p>
 <p>Think back through any manual security task you've done in this course so far (checking multiple subdomains, testing several URLs, reviewing a log file line by line) and write down, in plain language, exactly what a script automating that task would need to do — the inputs it takes, the steps it performs, and what output it produces. You'll build this in Python directly in the next lesson.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Recon pipeline</strong> — a chained sequence of automated reconnaissance tools, covered in depth in Path 15.</li>
 <li><strong>NSE (Nmap Scripting Engine)</strong> — Nmap's built-in automated vulnerability/detection scripting system, covered in Path 12.</li>
 <li><strong>Continuous monitoring</strong> — automation that re-runs periodically to catch new exposures over time, not just a single point-in-time check.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Automation solves a genuine scale problem — checking thousands of targets manually simply isn't practical, while a script handles it in minutes.</li>
 <li>Recon, vulnerability scanning, log analysis, reporting, and continuous monitoring are the core areas where automation delivers the most value in security work.</li>
@@ -165,7 +179,8 @@ for target in targets:
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/python-careers-next-steps.html">Python Careers &amp; Next Steps</a></p>
 <nav class="pager"><a href="/lesson/04-python/python-security-libraries-overview.html">← Python Security Libraries: An Overview</a><a href="/lesson/04-python/python-careers-next-steps.html">Python Careers &amp; Next Steps →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

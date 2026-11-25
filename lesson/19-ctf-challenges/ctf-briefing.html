@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,15 +119,29 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/19-ctf-challenges/">Path 19 — CTF Challenges</a> · Welcome to the CTF Zone</nav>
-    <div class="md" id="content"><article><h1>Welcome to the CTF Zone</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 19: CTF Challenges</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/19-ctf-challenges/ctf-briefing.html" aria-current="page">19.1 Welcome to the CTF Zone</a></li><li><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">19.2 Web — The IDOR Hunt</a></li><li><a href="/lesson/19-ctf-challenges/crypto-layered-cipher.html">19.3 Crypto — The Layered Cipher</a></li><li><a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">19.4 Forensics — The Log Hunt</a></li><li><a href="/lesson/19-ctf-challenges/web-jwt-forge.html">19.5 Web — Forge the Token</a></li><li><a href="/lesson/19-ctf-challenges/misc-hidden-headers.html">19.6 Misc — Hidden in Plain Sight</a></li><li><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">19.7 Crypto — Break the XOR Cipher</a></li><li><a href="/lesson/19-ctf-challenges/linux-privesc-challenge.html">19.8 Linux — The Privesc Puzzle</a></li><li><a href="/lesson/19-ctf-challenges/api-bola-hunt.html">19.9 API — The Order Number That Wasn't Yours</a></li><li><a href="/lesson/19-ctf-challenges/api-mass-assignment.html">19.10 API — The Profile Update That Went Too Far</a></li><li><a href="/lesson/19-ctf-challenges/api-rate-limit-bypass.html">19.11 API — Locked Out, Sort Of</a></li><li><a href="/lesson/19-ctf-challenges/jwt-weak-secret.html">19.12 Web — Crack the Secret</a></li><li><a href="/lesson/19-ctf-challenges/jwt-algorithm-confusion.html">19.13 Web — The Wrong Kind of Trust</a></li><li><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">19.14 Web — A Key of Your Choosing</a></li><li><a href="/lesson/19-ctf-challenges/logic-price-tamper.html">19.15 Web — Name Your Own Price</a></li><li><a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">19.16 Web — The Coupon That Wouldn't Quit</a></li><li><a href="/lesson/19-ctf-challenges/logic-skip-a-step.html">19.17 Web — Two Steps Forward, Zero Back</a></li><li><a href="/lesson/19-ctf-challenges/ai-prompt-leak.html">19.18 AI — Leak the System Prompt</a></li><li><a href="/lesson/19-ctf-challenges/ai-indirect-injection.html">19.19 AI — The Ambush in the Article</a></li><li><a href="/lesson/19-ctf-challenges/ai-jailbreak-judge.html">19.20 AI — Jailbreak the Judge</a></li><li><a href="/lesson/19-ctf-challenges/crypto-weak-rsa.html">19.21 Crypto — Small Primes, Big Problem</a></li><li><a href="/lesson/19-ctf-challenges/forensics-exif-trail.html">19.22 Forensics — The EXIF Trail</a></li><li><a href="/lesson/19-ctf-challenges/linux-gtfobins.html">19.23 Linux — The Binary That Betrayed Root</a></li><li><a href="/lesson/19-ctf-challenges/ctf-writeup-template.html">19.24 Solution Write-ups: The Template Every Good CTF Player Uses</a></li><li><a href="/lesson/19-ctf-challenges/model-writeups.html">19.25 Model Write-ups: Three Complete Solutions</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/19-ctf-challenges/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 19: CTF Challenges</a> &nbsp;·&nbsp; Sub-lesson 19.1 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 25</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Welcome to the CTF Zone</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-is-a-ctf">What is a CTF?</a></li><li><a href="#the-flag-format-used-in-this-section">The flag format used in this section</a></li><li><a href="#the-challenge-categories-you-ll-see">The challenge categories you'll see</a></li><li><a href="#how-to-actually-approach-a-ctf-challenge">How to actually approach a CTF challenge</a></li><li><a href="#jeopardy-style-vs-attack-defense-ctfs">Jeopardy-style vs attack-defense CTFs</a></li><li><a href="#dynamic-vs-static-scoring">Dynamic vs static scoring</a></li><li><a href="#a-note-on-scope-and-safety">A note on scope and safety</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every other path in this course teaches you a specific skill, one concept at a time. This one is different: it's a <strong>standalone practice arena</strong>. No new material to learn here — just puzzles that make you <em>apply</em> everything from the paths before, under the same kind of pressure a real CTF competition or bug bounty program puts you under: incomplete information, a specific goal, and no one holding your hand through the steps.</p>
-<h2>What is a CTF?</h2>
+<h2 id="what-is-a-ctf">What is a CTF?</h2>
 <p><strong>Capture The Flag (CTF)</strong> is the security industry's dominant competition format — used everywhere from weekend hobbyist competitions to DEF CON's world championship. The structure is simple: challenges hide a secret string called a <strong>flag</strong>, and your job is to find it using real security techniques. Whoever (or whichever team) collects the most flags first wins.</p>
-<h2>The flag format used in this section</h2>
+<h2 id="the-flag-format-used-in-this-section">The flag format used in this section</h2>
 <p>Every challenge here uses the same flag format: <strong><code>KASHSEC{...}</code></strong> — the curly braces contain the actual answer, in lowercase-with-hyphens unless a challenge says otherwise. This is a real, universal CTF convention (competitions typically use their own name as the flag prefix), so getting comfortable with it here transfers directly to real platforms.</p>
-<h2>The challenge categories you'll see</h2>
+<h2 id="the-challenge-categories-you-ll-see">The challenge categories you'll see</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -163,7 +177,7 @@
 </tr>
 </tbody></table></div>
 <p>Difficulty is marked on every challenge as <strong>Easy</strong>, <strong>Medium</strong>, or <strong>Hard</strong> — start with Easy regardless of how confident you're feeling; CTF-style puzzle-solving is its own skill on top of the underlying technical knowledge, and building that muscle gradually pays off.</p>
-<h2>How to actually approach a CTF challenge</h2>
+<h2 id="how-to-actually-approach-a-ctf-challenge">How to actually approach a CTF challenge</h2>
 <p>This is the part most beginners skip, and it's the actual skill being tested — not just technical knowledge:</p>
 <ol>
 <li><strong>Read the scenario twice before touching anything.</strong> CTF challenges hide clues in the framing, not just the technical data. A detail that seems like flavor text is often load-bearing.</li>
@@ -173,14 +187,14 @@
 <li><strong>Once solved, read the full walkthrough anyway.</strong> Even (especially) if you solved it your own way, the walkthrough often shows a cleaner or more realistic approach — comparing methods is how you actually improve.</li>
 </ol>
 <p>The exact loop above — read carefully, enumerate everything, form and test a hypothesis, iterate — is precisely what a real penetration test or bug bounty hunt looks like day to day. CTF practice isn't just a game bolted onto this course; it's rehearsal for the actual job.</p>
-<h2>Jeopardy-style vs attack-defense CTFs</h2>
+<h2 id="jeopardy-style-vs-attack-defense-ctfs">Jeopardy-style vs attack-defense CTFs</h2>
 <p>The challenges in this section follow the <strong>jeopardy-style</strong> format — a fixed menu of independent challenges, each worth points, solved in any order (much like the TV quiz show it's named after). This is by far the most common format for beginners and the one every platform mentioned in this lesson's references uses. A second, more advanced format worth knowing about is <strong>attack-defense</strong>: each team runs an identical set of vulnerable services, and must simultaneously patch their own services against attack while exploiting the same vulnerabilities in every other team's identical copy — a genuinely different skill, closer to live incident response under active attack than to the puzzle-solving this section practices. Most competitors spend months or years in jeopardy-style CTFs before attack-defense competitions start to feel approachable, so treat jeopardy-style mastery as the deliberate foundation, not a lesser format to graduate past quickly.</p>
-<h2>Dynamic vs static scoring</h2>
+<h2 id="dynamic-vs-static-scoring">Dynamic vs static scoring</h2>
 <p>Real CTF platforms typically use one of two scoring models, worth recognizing when you eventually compete live. <strong>Static scoring</strong> assigns each challenge a fixed point value based on its difficulty, unaffected by how many teams solve it. <strong>Dynamic scoring</strong> starts a challenge at a high point value that <em>decreases</em> as more teams solve it — meaning the first team to solve a given challenge earns significantly more than the hundredth team to solve the same one. Dynamic scoring rewards speed and rewards choosing challenges other competitors are avoiding (echoing Path 15.2's "less-hunted program" strategy from bug bounty, applied to competitive CTF strategy instead) — a genuinely useful mental model even in this section's fixed practice challenges, where thinking about "what's the fastest, cleanest path to this flag" builds the same instinct.</p>
-<h2>A note on scope and safety</h2>
+<h2 id="a-note-on-scope-and-safety">A note on scope and safety</h2>
 <p>Every challenge in this section is entirely self-contained — you're working with data provided directly in the lesson (log excerpts, encoded strings, request/response examples), not attacking any live system. This means you can practice freely with zero legal or ethical concerns. When you're ready to test these same skills against real (legally sanctioned) targets, revisit the <strong>golden rule of permission</strong> from Path 01, and use platforms like TryHackMe, Hack The Box, or PortSwigger's free labs, all referenced throughout this course.</p>
 <p>Why does "read the scenario twice before touching anything" matter more in CTF challenges than it might seem at first?</p>
-<details><summary>Show answer</summary>CTF challenge authors deliberately embed clues in the framing and context of a scenario, not only in the raw technical data — a mentioned timestamp, an offhand detail about who a fictional user is, or the specific wording of the goal can all be the exact hint needed to narrow down which technique applies. Beginners who skip straight to poking at the technical artifact often miss this context entirely and end up trying techniques essentially at random, which is both slower and less educational than deliberately reading for clues first. This mirrors real security work directly: a client's scope document or a bug bounty program's policy page often contains details that meaningfully change your approach, and skimming past them costs real time later.</details><h2>Recap</h2>
+<details><summary>Show answer</summary>CTF challenge authors deliberately embed clues in the framing and context of a scenario, not only in the raw technical data — a mentioned timestamp, an offhand detail about who a fictional user is, or the specific wording of the goal can all be the exact hint needed to narrow down which technique applies. Beginners who skip straight to poking at the technical artifact often miss this context entirely and end up trying techniques essentially at random, which is both slower and less educational than deliberately reading for clues first. This mirrors real security work directly: a client's scope document or a bug bounty program's policy page often contains details that meaningfully change your approach, and skimming past them costs real time later.</details><h2 id="recap">Recap</h2>
 <ul>
 <li>CTFs test applied security skill through self-contained puzzles that hide a flag (<code>KASHSEC{...}</code> in this section).</li>
 <li>Challenges span Web, Crypto, Forensics, Misc, and Linux/Privesc categories, each tied back to a path earlier in this course.</li>
@@ -195,7 +209,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/19-ctf-challenges/web-idor-hunt.html">Web — The IDOR Hunt</a></p>
 <nav class="pager"><span></span><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">Web — The IDOR Hunt →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,42 +119,56 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Linux Logging Basics</nav>
-    <div class="md" id="content"><article><h1>Linux Logging Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html" aria-current="page">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.19 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 19 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Linux Logging Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#where-linux-logs-actually-live">Where Linux logs actually live</a></li><li><a href="#journalctl-reading-systemd-s-unified-log">journalctl: reading systemd's unified log</a></li><li><a href="#reading-authentication-logs-your-first-real-investigation">Reading authentication logs: your first real investigation</a></li><li><a href="#why-logging-configuration-itself-is-a-security-decision">Why logging configuration itself is a security decision</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The filesystem-hierarchy lesson pointed to <code>/var/log</code> as where logs live. This lesson explains what's actually in there, how to read it, and why this is the exact foundation the linux-forensics-lab at the end of this path builds on — directly paralleling Path 07's Windows Event Viewer coverage.</p>
-<h2>Where Linux logs actually live</h2>
-<pre><code>/var/log/auth.log      # authentication events (Debian/Ubuntu)
+<h2 id="where-linux-logs-actually-live">Where Linux logs actually live</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>/var/log/auth.log      # authentication events (Debian/Ubuntu)
 /var/log/secure         # authentication events (RHEL/CentOS)
 /var/log/syslog         # general system messages
 /var/log/apache2/       # web server logs, if Apache is installed
-</code></pre>
+</code></pre></div>
 <p>Different distros and services organize logs slightly differently, but <code>/var/log</code> is always the starting point.</p>
-<h2>journalctl: reading systemd's unified log</h2>
+<h2 id="journalctl-reading-systemd-s-unified-log">journalctl: reading systemd's unified log</h2>
 <p>Modern systemd-based systems (from the process-management lesson) also maintain a unified, structured log accessible through <code>journalctl</code>:</p>
-<pre><code class="language-bash">journalctl                    # view the full log
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">journalctl                    # view the full log
 journalctl -u ssh              # view logs for a specific service (e.g., SSH)
 journalctl --since "1 hour ago"  # filter by time
 journalctl -f                  # follow the log live, as new entries arrive
-</code></pre>
+</code></pre></div>
 <p><code>journalctl</code>'s structured, filterable format is often more convenient than manually grepping through plain-text log files, especially when investigating a specific service or time window.</p>
-<h2>Reading authentication logs: your first real investigation</h2>
+<h2 id="reading-authentication-logs-your-first-real-investigation">Reading authentication logs: your first real investigation</h2>
 <p><code>/var/log/auth.log</code> (or <code>secure</code>) records every login attempt, successful or failed — directly applying the text-processing lesson's toolkit to a genuinely realistic security task:</p>
-<pre><code class="language-bash">grep "Failed password" /var/log/auth.log | tail -20
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">grep "Failed password" /var/log/auth.log | tail -20
 grep "Accepted password" /var/log/auth.log
-</code></pre>
+</code></pre></div>
 <p>A pattern of repeated <code>Failed password</code> entries from the same source address is the Linux-side equivalent of the failed-login-pattern Path 07's Event Viewer lesson taught you to recognize on Windows — a potential brute-force attempt worth investigating further.</p>
-<h2>Why logging configuration itself is a security decision</h2>
+<h2 id="why-logging-configuration-itself-is-a-security-decision">Why logging configuration itself is a security decision</h2>
 <p>Exactly like Path 08's cloud-logging lesson warned that audit logging isn't automatically enabled everywhere, Linux logging has its own version of this gap: log rotation settings that delete logs too aggressively, services not configured to log security-relevant events at all, or <code>journalctl</code>'s storage limits silently discarding older entries — any of these can leave you with nothing to investigate after an incident, precisely when you need it most.</p>
 <p>A sufficiently privileged attacker will frequently attempt to clear or edit logs to cover their tracks — directly connecting to the log-analysis and incident-response material in Path 16. This is exactly why <strong>centralized, remote log forwarding</strong> (sending logs to a separate system the attacker can't easily reach, even if they compromise the original machine) is considered a real security best practice, not just an operational convenience.</p>
 <p>Why might an organization specifically forward its logs to a separate, remote logging system rather than relying solely on logs stored locally on each machine?</p>
-<details><summary>Show answer</summary>Logs stored only locally on a machine are entirely within an attacker's reach the moment they compromise that machine with sufficient privilege — a sophisticated attacker can simply edit or delete the log entries documenting their own activity, exactly the "clearing tracks" behavior this lesson described. Forwarding logs to a separate, remote system in near-real-time means that even if the original machine is fully compromised afterward, the log entries already sent to the remote system remain intact and available for investigation — the attacker would need to separately compromise the remote logging system too, a meaningfully higher bar. This is precisely the same principle behind Path 08's cloud audit-logging coverage, applied to on-premises Linux infrastructure.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Logs stored only locally on a machine are entirely within an attacker's reach the moment they compromise that machine with sufficient privilege — a sophisticated attacker can simply edit or delete the log entries documenting their own activity, exactly the "clearing tracks" behavior this lesson described. Forwarding logs to a separate, remote system in near-real-time means that even if the original machine is fully compromised afterward, the log entries already sent to the remote system remain intact and available for investigation — the attacker would need to separately compromise the remote logging system too, a meaningfully higher bar. This is precisely the same principle behind Path 08's cloud audit-logging coverage, applied to on-premises Linux infrastructure.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>journalctl</strong> — the command for querying systemd's unified, structured log.</li>
 <li><strong>auth.log / secure</strong> — the log files recording authentication events on Debian-based and RHEL-based systems respectively.</li>
 <li><strong>Centralized logging</strong> — forwarding logs to a separate remote system, protecting them from tampering even if the original machine is compromised.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li><code>/var/log</code> and <code>journalctl</code> are the two primary ways to read Linux logs, directly paralleling Path 07's Windows Event Viewer coverage.</li>
 <li>Authentication logs specifically reveal login attempt patterns, letting you spot the same kind of brute-force signal Path 07 taught for Windows.</li>
@@ -162,7 +176,8 @@ grep "Accepted password" /var/log/auth.log
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/linux-firewall-basics.html">Linux Firewall Basics</a></p>
 <nav class="pager"><a href="/lesson/03-linux/linux-cron-and-scheduling.html">← Linux Cron &amp; Scheduling</a><a href="/lesson/03-linux/linux-firewall-basics.html">Linux Firewall Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

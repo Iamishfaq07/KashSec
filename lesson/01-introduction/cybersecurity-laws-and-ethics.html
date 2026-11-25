@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,24 +119,38 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/01-introduction/">Path 01 — Introduction to Cybersecurity</a> · Cybersecurity laws &amp; ethics, beyond the golden rule</nav>
-    <div class="md" id="content"><article><h1>Cybersecurity laws &amp; ethics, beyond the golden rule</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 01: Introduction to Cybersecurity</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/01-introduction/what-is-cybersecurity.html">01.1 What is cybersecurity?</a></li><li><a href="/lesson/01-introduction/why-it-matters.html">01.2 Why it matters to you</a></li><li><a href="/lesson/01-introduction/cia-triad-explained.html">01.3 The CIA Triad: the three things security actually protects</a></li><li><a href="/lesson/01-introduction/types-of-hackers.html">01.4 Types of hackers &amp; careers</a></li><li><a href="/lesson/01-introduction/common-cyberattacks-overview.html">01.5 A tour of common cyberattacks</a></li><li><a href="/lesson/01-introduction/the-golden-rule.html">01.6 The golden rule: permission</a></li><li><a href="/lesson/01-introduction/cybersecurity-laws-and-ethics.html" aria-current="page">01.7 Cybersecurity laws &amp; ethics, beyond the golden rule</a></li><li><a href="/lesson/01-introduction/security-frameworks-intro.html">01.8 Security frameworks: a beginner's map</a></li><li><a href="/lesson/01-introduction/how-to-learn.html">01.9 How to actually learn this</a></li><li><a href="/lesson/01-introduction/building-a-home-lab.html">01.10 Building your first home lab</a></li><li><a href="/lesson/01-introduction/joining-the-community.html">01.11 Joining the security community</a></li><li><a href="/lesson/01-introduction/security-mindset-lab.html">01.12 Security Mindset Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/01-introduction/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 01: Introduction to Cybersecurity</a> &nbsp;·&nbsp; Sub-lesson 01.7 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cybersecurity laws &amp; ethics, beyond the golden rule</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-law-that-matters-most-in-the-us-the-cfaa">The law that matters most in the US: the CFAA</a></li><li><a href="#why-i-was-just-testing-their-security-is-not-a-legal-defense">Why &quot;I was just testing their security&quot; is not a legal defense</a></li><li><a href="#the-three-color-hat-framework-formalized">The three-color hat framework, formalized</a></li><li><a href="#a-practical-ethical-framework-beyond-is-it-legal">A practical ethical framework beyond &quot;is it legal&quot;</a></li><li><a href="#hands-on-lab-find-a-real-authorization-boundary">🧪 Hands-on lab — find a real authorization boundary</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The golden rule lesson gave you the one-sentence version: never touch a system without permission. This lesson goes one level deeper — the actual legal landscape behind that rule, and the ethical reasoning that separates a security professional from a criminal using the exact same technical skills.</p>
 <p>:::</p>
-<h2>The law that matters most in the US: the CFAA</h2>
+<h2 id="the-law-that-matters-most-in-the-us-the-cfaa">The law that matters most in the US: the CFAA</h2>
 <p>The <strong>Computer Fraud and Abuse Act (CFAA)</strong>, passed in 1986, is the primary US federal law governing unauthorized computer access — and it's broader than most beginners expect. "Unauthorized access," under this law, can include accessing a system you technically could reach but weren't given permission to, not just breaking through a technical barrier like a password.</p>
 <p>Other countries have their own equivalent legislation — the UK's <strong>Computer Misuse Act</strong>, for instance — and the specific legal thresholds differ, but the underlying principle (unauthorized access is illegal, regardless of your intent) is broadly consistent across most jurisdictions covered by this course's global audience.</p>
-<h2>Why "I was just testing their security" is not a legal defense</h2>
+<h2 id="why-i-was-just-testing-their-security-is-not-a-legal-defense">Why "I was just testing their security" is not a legal defense</h2>
 <p>A common misconception among beginners: finding and reporting a real vulnerability somehow protects you legally, even without permission, because you were "helping." In most jurisdictions, this is false — good intent doesn't retroactively authorize access that wasn't authorized in the first place. This is precisely why responsible disclosure programs and bug bounty programs (covered in depth in Path 15) exist: they provide the explicit permission that turns the exact same technical activity from a crime into legitimate, often well-paid work.</p>
-<h2>The three-color hat framework, formalized</h2>
+<h2 id="the-three-color-hat-framework-formalized">The three-color hat framework, formalized</h2>
 <p>The types-of-hackers lesson introduced white/grey/black hats informally. Here's the formal distinction that actually matters legally:</p>
 <ul>
 <li><strong>White hat</strong> — operates with explicit authorization (a signed contract, a bug bounty program's published scope) — legally protected specifically because permission exists</li>
 <li><strong>Black hat</strong> — operates with no authorization and malicious intent — squarely illegal</li>
 <li><strong>Grey hat</strong> — operates with no authorization but claims benign intent (finding a flaw and reporting it, uninvited) — legally risky regardless of intent, precisely because authorization, not intent, is what the law actually turns on</li>
 </ul>
-<h2>A practical ethical framework beyond "is it legal"</h2>
+<h2 id="a-practical-ethical-framework-beyond-is-it-legal">A practical ethical framework beyond "is it legal"</h2>
 <p>Legal and ethical aren't always identical questions. A useful additional lens, beyond strict legality:</p>
 <ul>
 <li><strong>Scope discipline</strong> — even <em>with</em> authorization, staying strictly within the agreed boundaries (the specific systems, the specific techniques) rather than treating permission for one thing as permission for everything</li>
@@ -146,20 +160,20 @@
 <p>:::challenge Evaluate a real scenario
 A researcher finds a serious vulnerability in a company's public website by accident, while browsing normally — no scanning tools, no deliberate testing, they simply noticed something odd in a URL and it revealed private data. They report it immediately and don't access anything further.</p>
 <details><summary>Hint</summary>Does accidental discovery change the legal analysis around "authorization," even though the intent here was clearly good?</details>
-<details><summary>Show answer</summary>This is a genuinely gray area, and it's exactly why "grey hat" earned its name — good intent and accidental discovery don't automatically grant legal safety, since many laws (including the CFAA) focus on whether access was authorized, not on how it was discovered or why. In practice, many companies respond well to this kind of good-faith report, especially when the researcher stopped immediately and reported responsibly rather than exploring further — but the legally safest path, if this happens to you, is to report it through the company's official channel (a security.txt file, a bug bounty program) immediately, document exactly what you did and didn't do, and stop all further interaction with the system the moment you realize something's off, rather than continuing to "confirm" the finding.</details><h2>🧪 Hands-on lab — find a real authorization boundary</h2>
+<details><summary>Show answer</summary>This is a genuinely gray area, and it's exactly why "grey hat" earned its name — good intent and accidental discovery don't automatically grant legal safety, since many laws (including the CFAA) focus on whether access was authorized, not on how it was discovered or why. In practice, many companies respond well to this kind of good-faith report, especially when the researcher stopped immediately and reported responsibly rather than exploring further — but the legally safest path, if this happens to you, is to report it through the company's official channel (a security.txt file, a bug bounty program) immediately, document exactly what you did and didn't do, and stop all further interaction with the system the moment you realize something's off, rather than continuing to "confirm" the finding.</details><h2 id="hands-on-lab-find-a-real-authorization-boundary">🧪 Hands-on lab — find a real authorization boundary</h2>
 <p>Find a real company's bug bounty program (HackerOne and Bugcrowd, both covered in depth in Path 15, list many publicly) and read its scope section. Identify exactly what's in scope, what's explicitly out of scope, and one specific technique the program explicitly prohibits even for in-scope targets.</p>
 <ol>
 <li>Why doesn't good intent alone provide legal protection under laws like the CFAA?</li>
 <li>What's the practical difference, legally, between a white hat and a grey hat performing the exact same technical action?</li>
 <li>Name one ethical principle beyond strict legality that a responsible security professional follows even when technically authorized.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>CFAA (Computer Fraud and Abuse Act)</strong> — the primary US federal law governing unauthorized computer access.</li>
 <li><strong>Scope</strong> — the explicitly agreed boundaries of what a security engagement authorizes.</li>
 <li><strong>Responsible disclosure</strong> — reporting a discovered vulnerability to the affected organization through an official channel, rather than exploiting or publicizing it.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Authorization, not intent, is what most computer-access laws actually turn on — "I meant well" is not a reliable legal defense.</li>
 <li>The CFAA (and international equivalents like the UK's Computer Misuse Act) broadly criminalize unauthorized access regardless of motive.</li>
@@ -168,7 +182,8 @@ A researcher finds a serious vulnerability in a company's public website by acci
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/01-introduction/security-frameworks-intro.html">Security frameworks: a beginner's map</a></p>
 <nav class="pager"><a href="/lesson/01-introduction/the-golden-rule.html">← The golden rule: permission</a><a href="/lesson/01-introduction/security-frameworks-intro.html">Security frameworks: a beginner's map →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Zero Trust for Third Parties &amp; Vendor Access</nav>
-    <div class="md" id="content"><article><h1>Zero Trust for Third Parties &amp; Vendor Access</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html" aria-current="page">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.12 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Zero Trust for Third Parties &amp; Vendor Access</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-third-party-access-resists-the-standard-playbook">Why third-party access resists the standard playbook</a></li><li><a href="#adapting-zero-trust-principles-to-third-parties">Adapting Zero Trust principles to third parties</a></li><li><a href="#hands-on-lab-audit-a-vendor-access-policy">🧪 Hands-on lab — audit a vendor access policy</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every control in this path so far has assumed the person or device requesting access belongs to your own organization. This lesson covers the harder case: contractors, vendors, and partners who genuinely need access but were never issued a corporate device or a permanent employee identity.</p>
 <p>:::</p>
-<h2>Why third-party access resists the standard playbook</h2>
+<h2 id="why-third-party-access-resists-the-standard-playbook">Why third-party access resists the standard playbook</h2>
 <ul>
 <li><strong>No corporate-managed device</strong> — the device posture checks from the device-trust lesson assume a device your organization can enroll and inspect; a vendor's own laptop usually isn't one</li>
 <li><strong>Access needed for a limited, specific purpose</strong> — a contractor typically needs one application or one system, not the broad access an employee accumulates over a career, making over-provisioning both more likely and more damaging</li>
 <li><strong>Identity lifecycle outside your control</strong> — when a vendor employee leaves <em>their</em> company, your organization often has no automatic signal to revoke the access you granted them</li>
 </ul>
-<h2>Adapting Zero Trust principles to third parties</h2>
+<h2 id="adapting-zero-trust-principles-to-third-parties">Adapting Zero Trust principles to third parties</h2>
 <ul>
 <li><strong>Federated identity instead of local accounts</strong> — where possible, authenticate third parties through their own organization's identity provider (extending the identity-as-perimeter lesson's trust in a verified identity source) rather than creating and managing yet another local account your team has to remember to disable</li>
 <li><strong>ZTNA over VPN, especially here</strong> — the ZTNA vs. VPN lesson's core argument applies with extra force to third parties: granting access to one specific application rather than the network avoids ever placing an unmanaged vendor device inside your broader network at all</li>
@@ -140,26 +154,27 @@
 <p>:::challenge Design third-party access for a real scenario
 A software vendor's support engineer needs occasional access to troubleshoot one specific internal application, for the duration of a one-year support contract.</p>
 <details><summary>Hint</summary>What would a VPN-based, standing-access approach get wrong here, on each of the dimensions this lesson has covered — device trust, scope, and lifecycle?</details>
-<details><summary>Show answer</summary>A VPN grant would place an unmanaged, unverifiable vendor device onto the broader network, provide access far broader than "one specific application," and — without a specific and enforced expiration — very likely outlive the contract itself. The Zero Trust-aligned design instead: authenticate the engineer through their own company's identity provider via federation, grant ZTNA-style access scoped to exactly the one application they support (nothing else on the network is ever reachable), set the access to automatically expire at the contract's end date rather than relying on someone remembering to revoke it, and apply elevated session monitoring given the device itself can't be posture-checked the way an internal device can.</details><h2>🧪 Hands-on lab — audit a vendor access policy</h2>
+<details><summary>Show answer</summary>A VPN grant would place an unmanaged, unverifiable vendor device onto the broader network, provide access far broader than "one specific application," and — without a specific and enforced expiration — very likely outlive the contract itself. The Zero Trust-aligned design instead: authenticate the engineer through their own company's identity provider via federation, grant ZTNA-style access scoped to exactly the one application they support (nothing else on the network is ever reachable), set the access to automatically expire at the contract's end date rather than relying on someone remembering to revoke it, and apply elevated session monitoring given the device itself can't be posture-checked the way an internal device can.</details><h2 id="hands-on-lab-audit-a-vendor-access-policy">🧪 Hands-on lab — audit a vendor access policy</h2>
 <p>List three third-party or vendor accounts (real or hypothetical) with access to a system you're familiar with. For each, note: is the access scoped to a specific need, does it expire, and is the device it's used from ever verified in any way? Identify the biggest gap and propose one concrete fix from this lesson.</p>
 <ol>
 <li>Why does device posture verification usually fail for third-party access, and what does Zero Trust do instead?</li>
 <li>Why is federated identity often preferable to creating local accounts for vendors?</li>
 <li>Why does third-party access deserve <em>more</em> monitoring, not less, compared to internal employee access?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Federated identity</strong> — authenticating a user through their own organization's identity provider rather than creating a separate local account</li>
 <li><strong>Time-boxed access</strong> — access explicitly scoped to expire at a defined point, rather than persisting indefinitely</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Third-party and vendor access is a disproportionately common breach vector precisely because it's the case most often solved with a shortcut that bypasses every other Zero Trust control this path has built. Federated identity, ZTNA-style application-scoped access, explicit time-boxing tied to the engagement, and elevated monitoring adapt the same never-trust-always-verify principles to a population your organization can't fully manage the way it manages its own employees and devices.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://www.cisa.gov/zero-trust-maturity-model">CISA Zero Trust Maturity Model</a> — covers third-party access considerations within the broader maturity framework</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/zero-trust-pam.html">← Privileged Access Management Under Zero Trust</a><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">Zero Trust Maturity Models →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

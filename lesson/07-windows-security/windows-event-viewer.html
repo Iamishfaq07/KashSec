@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/07-windows-security/">Path 07 — Windows Security Basics</a> · Windows Event Viewer</nav>
-    <div class="md" id="content"><article><h1>Windows Event Viewer</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 07: Windows Security Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/07-windows-security/windows-fundamentals.html">07.1 Windows Fundamentals for Security</a></li><li><a href="/lesson/07-windows-security/windows-security-settings.html">07.2 Windows Security Settings</a></li><li><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">07.3 RDP &amp; Remote Access Security</a></li><li><a href="/lesson/07-windows-security/windows-event-viewer.html" aria-current="page">07.4 Windows Event Viewer</a></li><li><a href="/lesson/07-windows-security/recognizing-windows-compromise.html">07.5 Recognizing a Compromised Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-user-accounts.html">07.6 Windows User Accounts &amp; UAC</a></li><li><a href="/lesson/07-windows-security/windows-active-directory-basics.html">07.7 Windows Active Directory: The Basics</a></li><li><a href="/lesson/07-windows-security/windows-group-policy-basics.html">07.8 Windows Group Policy Basics</a></li><li><a href="/lesson/07-windows-security/windows-command-line-basics.html">07.9 Windows Command Line Basics</a></li><li><a href="/lesson/07-windows-security/windows-services-and-task-manager.html">07.10 Windows Services &amp; Task Manager, for Security</a></li><li><a href="/lesson/07-windows-security/securing-a-windows-machine.html">07.11 Securing a Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-backup-and-recovery.html">07.12 Windows Backup &amp; Recovery</a></li><li><a href="/lesson/07-windows-security/windows-privesc-intro.html">07.13 Windows Privilege Escalation: An Introduction</a></li><li><a href="/lesson/07-windows-security/windows-security-lab.html">07.14 Windows Security Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/07-windows-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 07: Windows Security Basics</a> &nbsp;·&nbsp; Sub-lesson 07.4 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Windows Event Viewer</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#opening-and-navigating-event-viewer">Opening and navigating Event Viewer</a></li><li><a href="#reading-security-log-entries-event-ids">Reading Security log entries — Event IDs</a></li><li><a href="#filtering-effectively">Filtering effectively</a></li><li><a href="#the-1102-event-a-critical-incident-response-signal">The 1102 event — a critical incident response signal</a></li><li><a href="#more-event-ids-worth-recognizing-on-sight">More Event IDs worth recognizing on sight</a></li><li><a href="#powershell-specific-logging-where-a-lot-of-real-attacks-hide">PowerShell-specific logging — where a lot of real attacks hide</a></li><li><a href="#sysmon-going-beyond-the-built-in-logs">Sysmon — going beyond the built-in logs</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 03's Linux forensics lab and Path 16's DFIR lab both leaned heavily on <code>/var/log/auth.log</code> for investigating a Linux system. Windows has its own, differently-structured equivalent — the <strong>Event Viewer</strong> — and this lesson is where you learn to actually read it, directly transferring the log-analysis mindset built earlier in this course to a Windows context.</p>
-<h2>Opening and navigating Event Viewer</h2>
+<h2 id="opening-and-navigating-event-viewer">Opening and navigating Event Viewer</h2>
 <p>Launch it via <code>eventvwr.msc</code>, or search "Event Viewer" in the Start menu. The main logs worth knowing:</p>
 <p>The <strong>Security</strong> log is the one most relevant to security work — it's the direct Windows equivalent of Linux's <code>auth.log</code>, recording login attempts, permission changes, and (if configured) detailed audit events.</p>
-<h2>Reading Security log entries — Event IDs</h2>
+<h2 id="reading-security-log-entries-event-ids">Reading Security log entries — Event IDs</h2>
 <p>Every logged event has a numeric <strong>Event ID</strong> identifying exactly what happened — memorizing the most security-relevant ones is genuinely useful, the same way recognizing common <code>auth.log</code> patterns (Path 16's forensics lessons, this course's CTF Zone forensics challenge) pays off on Linux:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -161,28 +175,28 @@
 </tr>
 </tbody></table></div>
 <p>A burst of <strong>4625</strong> events for the same account, followed by a <strong>4624</strong> success — this is the exact Windows equivalent of the brute-force pattern you already learned to spot in this course's CTF Zone forensics challenge, just represented through Event IDs instead of <code>auth.log</code> text lines.</p>
-<h2>Filtering effectively</h2>
+<h2 id="filtering-effectively">Filtering effectively</h2>
 <p>Event Viewer's raw log volume can be overwhelming — use <strong>Filter Current Log</strong> (right-click any log) to narrow by Event ID, time range, or specific user, exactly the same filtering discipline Path 12's Wireshark lessons taught for network captures, applied here to event logs instead of packets.</p>
-<pre><code># A quick way to check recent failed logons via PowerShell instead of the GUI:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code># A quick way to check recent failed logons via PowerShell instead of the GUI:
 Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625} -MaxEvents 20
-</code></pre>
-<h2>The 1102 event — a critical incident response signal</h2>
+</code></pre></div>
+<h2 id="the-1102-event-a-critical-incident-response-signal">The 1102 event — a critical incident response signal</h2>
 <p>Event ID <strong>1102</strong> ("The audit log was cleared") is one of the single most important entries to watch for in incident response — a legitimate administrator rarely has reason to clear the security log, and an attacker attempting to cover their tracks after gaining access very often does exactly this. Its <em>presence</em> (even though the surrounding evidence it might reveal is now gone) is itself a strong indicator something happened worth investigating immediately, connecting directly to the anti-forensics awareness from Path 14's advanced exploitation lab discussion.</p>
-<h2>More Event IDs worth recognizing on sight</h2>
+<h2 id="more-event-ids-worth-recognizing-on-sight">More Event IDs worth recognizing on sight</h2>
 <p>Beyond the core logon/account events above, a few more Event IDs come up constantly enough in real investigations to be worth memorizing alongside them. <strong>4648</strong> (logon attempted using explicit credentials) can reveal lateral movement — a process on one machine authenticating to another using a <em>different</em> account's credentials than the one currently logged in, exactly the pattern Path 16's Active Directory lesson describes when an attacker moves between compromised machines. <strong>4688</strong> (a new process was created) is the process-creation equivalent of the logon events, and — critically, only when Advanced Audit Policy's command-line auditing is enabled — includes the full command line the process was launched with, letting an investigator see exactly what arguments a suspicious <code>powershell.exe</code> invocation actually used. <strong>5140</strong> (a network share object was accessed) helps trace whether an attacker browsed or copied data from shared folders, directly relevant to detecting the kind of data staging that typically precedes exfiltration.</p>
-<h2>PowerShell-specific logging — where a lot of real attacks hide</h2>
+<h2 id="powershell-specific-logging-where-a-lot-of-real-attacks-hide">PowerShell-specific logging — where a lot of real attacks hide</h2>
 <p>Recall Path 10.3's "living off the land" concept and Path 16's Windows privesc material — a huge share of real intrusions rely heavily on PowerShell precisely because it's a legitimate, always-present, deeply capable tool. Windows offers dedicated PowerShell logging beyond the generic process-creation event above: <strong>Script Block Logging</strong> (Event ID 4104) records the actual <em>content</em> of PowerShell commands and scripts as they execute — including scripts that were deliberately obfuscated or encoded before execution, since Windows logs the content after PowerShell's own engine has decoded it internally. Enabling this specific logging (via Group Policy → PowerShell settings) is widely considered one of the single highest-value logging changes a Windows environment can make, precisely because so much real attacker activity — credential harvesting scripts, download-and-execute one-liners, lateral movement tooling — happens through PowerShell rather than a compiled executable that would show up more obviously in traditional antivirus scanning.</p>
-<h2>Sysmon — going beyond the built-in logs</h2>
+<h2 id="sysmon-going-beyond-the-built-in-logs">Sysmon — going beyond the built-in logs</h2>
 <p>Microsoft's free <strong>Sysmon</strong> (System Monitor, part of the Sysinternals suite referenced in this path's fundamentals lesson) provides dramatically more detailed logging than Windows' default configuration — process creation with full command lines, network connections, and file creation events, all with much richer detail than the default Security log captures out of the box. Path 16's threat hunting and DFIR labs both assume this level of visibility is available; Sysmon is exactly how real Windows environments achieve it.</p>
 <p>By default, Windows' Security log configuration is relatively minimal — enabling "Advanced Audit Policy" settings (via <code>secpol.msc</code> or Group Policy) for object access, process creation, and privilege use dramatically increases the log detail available <em>later</em>, during an actual investigation. Configuring this proactively, before an incident happens, is a genuinely important real-world practice — you cannot retroactively generate logs for events that already happened without adequate logging enabled at the time.</p>
 <p>Open Event Viewer on your own machine, navigate to the Security log, and filter for Event ID 4624 (successful logons) over the past week. Note the pattern of your own normal login times and methods — this "know your own baseline" exercise mirrors exactly the baseline-building practice from Path 16's Linux forensics lab, just applied to Windows.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Event Viewer</strong> — Windows' built-in log viewing and management tool.</li>
 <li><strong>Event ID</strong> — a numeric identifier for a specific type of logged event.</li>
 <li><strong>Sysmon</strong> — a free Microsoft tool providing dramatically more detailed system event logging than Windows' defaults.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The Security log is Windows' direct equivalent of Linux's auth.log, recording logon events and permission changes.</li>
 <li>Specific Event IDs (4624/4625 for logon success/failure, 4720/4732 for account/group changes, 1102 for cleared logs) are worth recognizing on sight.</li>
@@ -196,7 +210,8 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625} -MaxEvents 20
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/07-windows-security/recognizing-windows-compromise.html">Recognizing a Compromised Windows Machine</a></p>
 <nav class="pager"><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">← RDP &amp; Remote Access Security</a><a href="/lesson/07-windows-security/recognizing-windows-compromise.html">Recognizing a Compromised Windows Machine →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

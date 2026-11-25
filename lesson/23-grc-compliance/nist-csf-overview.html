@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/23-grc-compliance/">Path 23 — GRC &amp; Compliance</a> · NIST Cybersecurity Framework Overview</nav>
-    <div class="md" id="content"><article><h1>NIST Cybersecurity Framework (CSF) Overview</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 23: GRC &amp; Compliance</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/23-grc-compliance/what-is-grc.html">23.1 What is GRC?</a></li><li><a href="/lesson/23-grc-compliance/grc-career-economics-and-demand.html">23.2 GRC Career Economics &amp; Demand</a></li><li><a href="/lesson/23-grc-compliance/governance-basics.html">23.3 Security Governance Basics</a></li><li><a href="/lesson/23-grc-compliance/raci-and-security-committees.html">23.4 RACI &amp; Security Committees</a></li><li><a href="/lesson/23-grc-compliance/risk-management-fundamentals.html">23.5 Risk Management Fundamentals</a></li><li><a href="/lesson/23-grc-compliance/quantitative-risk-analysis-fair.html">23.6 Quantitative Risk Analysis &amp; FAIR</a></li><li><a href="/lesson/23-grc-compliance/iso27001-overview.html">23.7 ISO 27001 Overview</a></li><li><a href="/lesson/23-grc-compliance/isms-documentation-and-internal-audit.html">23.8 ISMS Documentation &amp; Internal Audit</a></li><li><a href="/lesson/23-grc-compliance/nist-csf-overview.html" aria-current="page">23.9 NIST Cybersecurity Framework Overview</a></li><li><a href="/lesson/23-grc-compliance/nist-800-53-control-families.html">23.10 NIST 800-53 &amp; Control Families</a></li><li><a href="/lesson/23-grc-compliance/soc2-and-audits.html">23.11 SOC 2 and Audits</a></li><li><a href="/lesson/23-grc-compliance/other-compliance-frameworks.html">23.12 Other Compliance Frameworks: PCI-DSS, HIPAA &amp; Beyond</a></li><li><a href="/lesson/23-grc-compliance/policies-and-procedures.html">23.13 Writing Policies People Actually Follow</a></li><li><a href="/lesson/23-grc-compliance/security-awareness-training-programs.html">23.14 Security Awareness Training Programs</a></li><li><a href="/lesson/23-grc-compliance/third-party-vendor-risk.html">23.15 Third-Party &amp; Vendor Risk</a></li><li><a href="/lesson/23-grc-compliance/breach-notification-and-disclosure-law.html">23.16 Breach Notification &amp; Disclosure Law</a></li><li><a href="/lesson/23-grc-compliance/grc-tools-and-careers.html">23.17 GRC Tools, Certifications &amp; Careers</a></li><li><a href="/lesson/23-grc-compliance/grc-automation-platforms-deep-dive.html">23.18 GRC Automation Platforms, Deep Dive</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/23-grc-compliance/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 23: GRC &amp; Compliance</a> &nbsp;·&nbsp; Sub-lesson 23.9 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>NIST Cybersecurity Framework (CSF) Overview</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-it-s-different-from-iso-27001">Why it's different from ISO 27001</a></li><li><a href="#the-six-functions-csf-2-0">The six functions (CSF 2.0)</a></li><li><a href="#maturity-tiers">Maturity Tiers</a></li><li><a href="#a-practical-use-gap-analysis">A practical use: gap analysis</a></li><li><a href="#a-worked-example-a-mini-gap-analysis">A worked example: a mini gap analysis</a></li><li><a href="#how-it-maps-to-what-you-already-know">How it maps to what you already know</a></li><li><a href="#hands-on-lab-score-a-mini-gap-analysis">🧪 Hands-on lab — score a mini gap analysis</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The NIST CSF is a US-government-originated but globally used framework — far more common as a practical, non-certifiable reference model than ISO 27001, especially in the US private sector.</p>
 <p>:::</p>
-<h2>Why it's different from ISO 27001</h2>
+<h2 id="why-it-s-different-from-iso-27001">Why it's different from ISO 27001</h2>
 <p>ISO 27001 is something you get <em>certified against</em> by a third-party auditor. NIST CSF is a <strong>voluntary framework</strong> — there's no official "NIST CSF certified" badge. Instead, organisations use it as a common language to describe their security maturity and communicate it to leadership, regulators, and partners.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -160,7 +174,7 @@
 <td>"We need a shared language to talk about maturity"</td>
 </tr>
 </tbody></table></div>
-<h2>The six functions (CSF 2.0)</h2>
+<h2 id="the-six-functions-csf-2-0">The six functions (CSF 2.0)</h2>
 <p>NIST CSF 2.0 (2024) organises everything into six top-level functions:</p>
 <ol>
 <li><strong>Govern (GV)</strong> — the newest function (added in 2.0): strategy, roles, policy, risk management oversight. This ties CSF much closer to real governance than the original 2014 version.</li>
@@ -173,7 +187,7 @@
 <p>Each function breaks down into categories and subcategories — hundreds of specific outcomes you can map your controls against.</p>
 <p>:::warn
 A common misreading is treating the six functions as a strict sequence — Identify, then Protect, then Detect, and so on. In reality all six operate continuously and simultaneously. An organisation is always identifying new assets, always protecting existing ones, always detecting, always ready to respond and recover — CSF is a wheel, not a timeline.</p>
-<h2>Maturity Tiers</h2>
+<h2 id="maturity-tiers">Maturity Tiers</h2>
 <p>CSF also scores an organisation's overall approach on four tiers:</p>
 <ul>
 <li><strong>Tier 1 — Partial</strong>: ad hoc, reactive, undocumented.</li>
@@ -182,9 +196,9 @@ A common misreading is treating the six functions as a strict sequence — Ident
 <li><strong>Tier 4 — Adaptive</strong>: continuously improving based on lessons learned and predictive indicators.</li>
 </ul>
 <p>Most companies honestly sit at Tier 1 or 2 — knowing this helps you set realistic expectations rather than assuming everyone should be Tier 4.</p>
-<h2>A practical use: gap analysis</h2>
+<h2 id="a-practical-use-gap-analysis">A practical use: gap analysis</h2>
 <p>A common real-world GRC task is a <strong>CSF-based gap analysis</strong>: for each of the ~100+ subcategories, rate current maturity (0–4), identify the target maturity, and produce a prioritised roadmap to close the biggest gaps. This is often the very first deliverable a new GRC hire or a security consultant produces for a client.</p>
-<h2>A worked example: a mini gap analysis</h2>
+<h2 id="a-worked-example-a-mini-gap-analysis">A worked example: a mini gap analysis</h2>
 <p>Say a small company assesses two subcategories:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -212,7 +226,7 @@ A common misreading is treating the six functions as a strict sequence — Ident
 </tr>
 </tbody></table></div>
 <p>The point of scoring both current <em>and</em> target tier is that not every subcategory needs to reach Tier 4 — a company with modest resources deliberately sets realistic targets and focuses effort where the gap is both large and high-impact, rather than trying to max out every category at once. This is the same prioritization discipline from the risk management lesson, applied specifically to maturity rather than individual risks.</p>
-<h2>How it maps to what you already know</h2>
+<h2 id="how-it-maps-to-what-you-already-know">How it maps to what you already know</h2>
 <ul>
 <li>"Identify" overlaps with asset management and threat modeling (Path 22).</li>
 <li>"Protect" overlaps with most of the technical paths in this course (access control, crypto, network security).</li>
@@ -220,7 +234,7 @@ A common misreading is treating the six functions as a strict sequence — Ident
 <li>"Recover" maps to disaster recovery and business continuity — a topic GRC owns more than any other team.</li>
 </ul>
 <p>Understanding CSF gives you a mental map for organising <em>everything else you've learned in this course</em> into one coherent security program.</p>
-<h2>🧪 Hands-on lab — score a mini gap analysis</h2>
+<h2 id="hands-on-lab-score-a-mini-gap-analysis">🧪 Hands-on lab — score a mini gap analysis</h2>
 <ol>
 <li><p>Pick a hypothetical small organisation (or a real one you're familiar with).</p>
 </li>
@@ -239,14 +253,14 @@ A common misreading is treating the six functions as a strict sequence — Ident
 <li><p>In the mini gap analysis example, why does DE.CM staying at Tier 2 with "no action needed" make sense, rather than being a red flag?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>NIST CSF</strong> — the Cybersecurity Framework, a voluntary six-function model for organising a security program</li>
 <li><strong>Gap analysis</strong> — comparing current maturity against target maturity to produce a prioritised roadmap</li>
 <li><strong>Maturity tier</strong> — CSF's four-level scale (Partial, Risk Informed, Repeatable, Adaptive) for scoring program maturity</li>
 <li><strong>Govern (GV)</strong> — the function added in CSF 2.0 tying the framework directly to organisational governance</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>NIST CSF gives organisations a shared, non-certifiable vocabulary for describing security maturity across six continuously-operating functions, and it's especially useful as the internal organising structure a company runs even while pursuing a certifiable standard like ISO 27001 or SOC 2 externally. The gap-analysis exercise — current tier vs. target tier, prioritised — is the single most common real-world deliverable built on top of it.</p>
 <h3>References</h3>
 <ul>
@@ -254,7 +268,8 @@ A common misreading is treating the six functions as a strict sequence — Ident
 <li><a href="https://www.nist.gov/cyberframework">NIST CSF 2.0 Quick Start Guide</a> — a practical implementation reference</li>
 </ul>
 <nav class="pager"><a href="/lesson/23-grc-compliance/isms-documentation-and-internal-audit.html">← ISMS Documentation &amp; Internal Audit</a><a href="/lesson/23-grc-compliance/nist-800-53-control-families.html">NIST 800-53 &amp; Control Families →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

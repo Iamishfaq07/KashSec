@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,27 +119,41 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · iOS App Security Basics</nav>
-    <div class="md" id="content"><article><h1>iOS App Security Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html" aria-current="page">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.11 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>iOS App Security Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-ios-testing-is-harder-to-get-started-with">Why iOS testing is harder to get started with</a></li><li><a href="#the-ipa-ios-s-equivalent-of-an-apk">The IPA — iOS's equivalent of an APK</a></li><li><a href="#static-analysis-on-ios">Static analysis on iOS</a></li><li><a href="#app-transport-security-ats">App Transport Security (ATS)</a></li><li><a href="#the-keychain-ios-s-secure-storage">The Keychain — iOS's secure storage</a></li><li><a href="#url-schemes-and-universal-links-ios-s-inter-app-attack-surface">URL schemes and Universal Links — iOS's inter-app attack surface</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This path has focused on Android so far, deliberately — it's far more accessible for hands-on learning. iOS applies most of the same underlying concepts, but through a stricter, more locked-down platform, worth understanding even without a jailbroken device on hand.</p>
-<h2>Why iOS testing is harder to get started with</h2>
+<h2 id="why-ios-testing-is-harder-to-get-started-with">Why iOS testing is harder to get started with</h2>
 <p>Apple's platform is intentionally more closed than Android: sideloading apps outside the App Store is heavily restricted, root-equivalent access ("jailbreaking") requires exploiting the OS itself (increasingly difficult on modern iOS versions with each release), and Apple's App Store review process adds a layer of scrutiny Android's more open ecosystem doesn't consistently apply. This means a genuine, deep hands-on iOS security lab requires either an actual jailbroken device (running an older, jailbreakable iOS version, since new jailbreaks lag behind current iOS releases) or a paid, less accessible simulator-based workaround — which is exactly why this lesson focuses on transferable concepts rather than a full hands-on lab.</p>
-<h2>The IPA — iOS's equivalent of an APK</h2>
+<h2 id="the-ipa-ios-s-equivalent-of-an-apk">The IPA — iOS's equivalent of an APK</h2>
 <p>An <strong>IPA (iOS App Store Package)</strong> is, like an APK, fundamentally a ZIP archive:</p>
-<pre><code>App.ipa (unzipped)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>App.ipa (unzipped)
 ├── Payload/
 │   └── AppName.app/
 │       ├── Info.plist       ← app metadata, permissions, configuration
 │       ├── AppName          ← the compiled binary (Mach-O format)
 │       └── (resources, storyboards, etc.)
-</code></pre>
+</code></pre></div>
 <p>The <strong>Info.plist</strong> file is roughly iOS's equivalent of <code>AndroidManifest.xml</code> — it declares permission usage descriptions (the text shown to users when requesting camera/location/contacts access), URL schemes the app registers, and various security-relevant configuration flags.</p>
-<h2>Static analysis on iOS</h2>
+<h2 id="static-analysis-on-ios">Static analysis on iOS</h2>
 <p>Tools like <strong><a href="https://github.com/nygard/class-dump">class-dump</a></strong> and <strong><a href="https://www.hopperapp.com/">Hopper Disassembler</a></strong> (Hopper has a limited free/demo tier) can extract class and method information, and disassemble the compiled Mach-O binary respectively — but iOS apps compiled from Swift are notably harder to reverse-engineer meaningfully than Android's Java/Kotlin, since Swift compiles to native ARM code without the intermediate bytecode representation that makes Android decompilation (via jadx) so much more readable.</p>
-<h2>App Transport Security (ATS)</h2>
+<h2 id="app-transport-security-ats">App Transport Security (ATS)</h2>
 <p>iOS enforces <strong>App Transport Security</strong> by default — requiring HTTPS with modern TLS for all network connections, unlike Android where plaintext HTTP historically required no special configuration to allow. Developers <em>can</em> explicitly disable ATS for specific domains via <code>Info.plist</code> exceptions:</p>
-<pre><code class="language-xml">&lt;key&gt;NSAppTransportSecurity&lt;/key&gt;
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">xml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-xml">&lt;key&gt;NSAppTransportSecurity&lt;/key&gt;
 &lt;dict&gt;
     &lt;key&gt;NSExceptionDomains&lt;/key&gt;
     &lt;dict&gt;
@@ -150,22 +164,22 @@
         &lt;/dict&gt;
     &lt;/dict&gt;
 &lt;/dict&gt;
-</code></pre>
+</code></pre></div>
 <p>Checking a decompiled <code>Info.plist</code> for ATS exceptions like this is a quick, high-value static check — it directly flags any domain the developer has deliberately weakened the platform's default network security for, often for legacy reasons that were never revisited.</p>
-<h2>The Keychain — iOS's secure storage</h2>
+<h2 id="the-keychain-ios-s-secure-storage">The Keychain — iOS's secure storage</h2>
 <p>Exactly like the Android Keystore (covered in the previous lesson), the <strong>iOS Keychain</strong> is the correct, hardware-backed location for storing sensitive data — tokens, passwords, cryptographic keys. The same insecure-storage anti-patterns apply here too: apps that instead use <code>UserDefaults</code> (iOS's equivalent of SharedPreferences) or unencrypted local files for sensitive data are making exactly the same mistake covered in the previous lesson, just on the other platform.</p>
-<h2>URL schemes and Universal Links — iOS's inter-app attack surface</h2>
+<h2 id="url-schemes-and-universal-links-ios-s-inter-app-attack-surface">URL schemes and Universal Links — iOS's inter-app attack surface</h2>
 <p>Recall the exported-component risk from Path 13.4's Android manifest analysis — iOS has a direct parallel worth knowing by name. Apps register <strong>custom URL schemes</strong> (<code>myapp://action?param=value</code>) in <code>Info.plist</code> to let other apps or web pages launch them with specific data, and <strong>Universal Links</strong> provide a more modern, HTTPS-based equivalent tied to a verified domain. Both are a genuine inter-app attack surface: if an app blindly trusts and acts on parameters passed via a custom URL scheme — logging a user in, changing a setting, navigating to an internal screen — without validating that the calling context is legitimate, any other app (or a malicious webpage, for schemes triggerable from Safari) can potentially trigger that same action by crafting the right URL. This is functionally the mobile-platform cousin of an unauthenticated exported Android component, and worth checking for during any iOS app review: what URL schemes does <code>Info.plist</code> register, and does the code handling them perform any validation before acting on the parameters received.</p>
 <p>Even without hands-on access, understanding <em>what</em> to look for — ATS exceptions in <code>Info.plist</code>, Keychain usage versus <code>UserDefaults</code>, certificate pinning implementations — means you can meaningfully review iOS app documentation, discuss iOS-specific findings in an interview (Path 20), or contribute to a mobile security team covering both platforms even if your own hands-on lab time has focused primarily on Android.</p>
 <p>Why might an iOS app be, in some ways, more resistant to casual static analysis than an equivalent Android app, even though both platforms package apps as ZIP-based archives with similar internal structure?</p>
-<details><summary>Show answer</summary>Android apps written in Java/Kotlin compile down to Dalvik/ART bytecode — an intermediate representation that tools like jadx can decompile back into genuinely readable, close-to-original Java source code, because bytecode retains far more structural information than fully native machine code does. iOS apps, particularly those written in Swift, compile directly to native ARM machine code (Mach-O binaries) with no equivalent intermediate bytecode layer preserved in the shipped app — disassembling native machine code back into readable, high-level logic is inherently lossier and more labor-intensive than decompiling bytecode, which is exactly why iOS static analysis tools like Hopper produce assembly-level output requiring far more manual reverse-engineering effort than jadx's relatively clean Java reconstruction on Android.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Android apps written in Java/Kotlin compile down to Dalvik/ART bytecode — an intermediate representation that tools like jadx can decompile back into genuinely readable, close-to-original Java source code, because bytecode retains far more structural information than fully native machine code does. iOS apps, particularly those written in Swift, compile directly to native ARM machine code (Mach-O binaries) with no equivalent intermediate bytecode layer preserved in the shipped app — disassembling native machine code back into readable, high-level logic is inherently lossier and more labor-intensive than decompiling bytecode, which is exactly why iOS static analysis tools like Hopper produce assembly-level output requiring far more manual reverse-engineering effort than jadx's relatively clean Java reconstruction on Android.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>IPA</strong> — the iOS app package format, structurally similar to an APK.</li>
 <li><strong>Info.plist</strong> — iOS's app manifest/configuration file, roughly analogous to AndroidManifest.xml.</li>
 <li><strong>App Transport Security (ATS)</strong> — iOS's default-enforced HTTPS requirement for network connections.</li>
 <li><strong>Keychain</strong> — iOS's secure, hardware-backed storage for sensitive data.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>iOS's stricter platform model makes deep hands-on testing harder to access than Android, but the underlying security concepts (secure storage, transport security, permission descriptions) directly parallel what you've already learned.</li>
 <li>Info.plist and ATS exceptions are quick, high-value static checks even without a jailbroken device.</li>
@@ -178,7 +192,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">Cross-Platform Mobile Security</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/mobile-api-security.html">← Mobile API Security</a><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">Cross-Platform Mobile Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

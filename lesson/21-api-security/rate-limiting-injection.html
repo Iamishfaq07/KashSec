@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · Rate Limiting, Injection &amp; Resource Abuse</nav>
-    <div class="md" id="content"><article><h1>Rate Limiting, Injection &amp; Resource Abuse</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html" aria-current="page">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.15 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Rate Limiting, Injection &amp; Resource Abuse</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#rate-limiting-resource-consumption">Rate limiting &amp; resource consumption</a></li><li><a href="#injection-in-apis">Injection in APIs</a></li><li><a href="#a-worked-example-an-unrated-pdf-export-endpoint">A worked example: an unrated PDF export endpoint</a></li><li><a href="#business-logic-flow-abuse">Business logic &amp; flow abuse</a></li><li><a href="#testing-checklist">Testing checklist</a></li><li><a href="#hands-on-lab-probe-limits-and-flows">🧪 Hands-on lab — probe limits and flows</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Even a correctly authorized API can be abused if it has no limits or if it trusts input too much. Authorization answers "should this specific request succeed," but says nothing about "what happens if this exact same, individually-valid request arrives ten thousand times a second."</p>
 <p>:::</p>
-<h2>Rate limiting &amp; resource consumption</h2>
+<h2 id="rate-limiting-resource-consumption">Rate limiting &amp; resource consumption</h2>
 <p>Without rate limits, an attacker can:</p>
 <ul>
 <li>Brute-force credentials or tokens</li>
@@ -168,7 +182,7 @@
 <td>Still scriptable for scraping</td>
 </tr>
 </tbody></table></div>
-<h2>Injection in APIs</h2>
+<h2 id="injection-in-apis">Injection in APIs</h2>
 <p>APIs are still vulnerable to the classic injection families:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -209,9 +223,9 @@
 <p><strong>Defenses:</strong> allow-list of domains/schemes, block private IP ranges, use a separate network for outbound fetches, never return the full response body of the fetched resource to the client.</p>
 <p>:::danger
 A common SSRF bypass is DNS rebinding or redirect chains: the URL passes an initial allow-list check (it resolves to a public IP at validation time), but by the time the server actually fetches it, DNS has been changed to point at an internal address, or the target server issues a redirect to an internal URL. Validate at fetch time, not just at input time, and don't blindly follow redirects.</p>
-<h2>A worked example: an unrated PDF export endpoint</h2>
+<h2 id="a-worked-example-an-unrated-pdf-export-endpoint">A worked example: an unrated PDF export endpoint</h2>
 <p>An internal reporting tool exposes <code>POST /api/v1/reports/export</code>, which accepts a date range and renders a PDF server-side — a CPU- and memory-heavy operation involving a headless browser. There's no rate limit, because "who would call this a thousand times?" A script sends 50 concurrent requests for the largest possible date range. Each one spins up a headless browser instance server-side. Within seconds, the service runs out of memory and every other endpoint on the same host — including the login page — becomes unresponsive. No vulnerability was exploited in the traditional sense; the feature worked exactly as designed, just without any budget on how often it could be triggered.</p>
-<h2>Business logic &amp; flow abuse</h2>
+<h2 id="business-logic-flow-abuse">Business logic &amp; flow abuse</h2>
 <p>Not every problem is a missing security control. Sometimes the business flow itself can be abused:</p>
 <ul>
 <li>Applying a coupon multiple times</li>
@@ -220,7 +234,7 @@ A common SSRF bypass is DNS rebinding or redirect chains: the URL passes an init
 <li>Racing two requests to create an inconsistent state</li>
 </ul>
 <p>These are harder to catch with generic scanners and require understanding the application. A classic example: a "redeem coupon" endpoint checks "has this coupon been used?" and then, in a separate step, marks it used. If two requests hit the endpoint at nearly the same moment, both can pass the "not yet used" check before either finishes marking it used — a <strong>race condition</strong> that lets one coupon be redeemed twice. This kind of bug requires understanding the sequence of operations, not just fuzzing a parameter.</p>
-<h2>Testing checklist</h2>
+<h2 id="testing-checklist">Testing checklist</h2>
 <ul>
 <li> Can I send 1000 requests in a few seconds without being slowed down?</li>
 <li> Are there any parameters that look like they reach a database or shell?</li>
@@ -229,7 +243,7 @@ A common SSRF bypass is DNS rebinding or redirect chains: the URL passes an init
 <li> Do error messages reveal stack traces, SQL, or internal paths?</li>
 <li> Can I fire two nearly-simultaneous requests at a "one-time" action and have both succeed?</li>
 </ul>
-<h2>🧪 Hands-on lab — probe limits and flows</h2>
+<h2 id="hands-on-lab-probe-limits-and-flows">🧪 Hands-on lab — probe limits and flows</h2>
 <ol>
 <li><p>Pick an endpoint you're authorized to test that performs a non-trivial amount of work (search, report generation, an import feature).</p>
 </li>
@@ -246,16 +260,16 @@ A common SSRF bypass is DNS rebinding or redirect chains: the URL passes an init
 <li><p>In the coupon race-condition example, what's the general principle for fixing "check then act" bugs like this?</p>
 </li>
 </ol>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Authorization gets most of the attention (rightly), but an API without rate limits or input validation is still a gift to attackers. Treat every input as hostile, every expensive operation as something that needs a budget, and every "one-time" business action as something that needs to be safe against being triggered twice at once.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Rate limiting</strong> — restricting how many requests a client can make in a given time window</li>
 <li><strong>SSRF</strong> — Server-Side Request Forgery, where the server is tricked into making requests on the attacker's behalf</li>
 <li><strong>Race condition</strong> — a bug where the outcome depends on the timing of concurrent operations, often exploitable via near-simultaneous requests</li>
 <li><strong>DNS rebinding</strong> — changing what a hostname resolves to between validation time and use time, bypassing naive URL allow-lists</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Correct authorization is necessary but not sufficient — an API also needs limits on how often and how heavily each capability can be used, and careful handling of any input that reaches a database, shell, or outbound network call. Business logic abuse, in particular, requires understanding the application's flow, not just fuzzing parameters.</p>
 <h3>References</h3>
 <ul>
@@ -264,7 +278,8 @@ A common SSRF bypass is DNS rebinding or redirect chains: the URL passes an init
 <li><a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Business_Logic_Testing/07-Test_for_Process_Timing">OWASP Race Condition testing guide</a> — how to systematically test for race conditions</li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/api-gateway-security.html">← API Gateway Security</a><a href="/lesson/21-api-security/websocket-security.html">WebSocket Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <base href="/">
-<title>Microsoft Security Operations Analyst (SC-200) prep · KashSec Academy</title>
+<title>Microsoft Security Operations Analyst (SC-200) prep · KashSec</title>
 <meta name="description" content="These exercises use synthetic logs. They are not Microsoft KQL, not a scoring engine for SC-200, and not evidence that a production tenant is secure.">
 <link rel="canonical" href="https://kashsec.com/certlab/sc-200/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
-<meta property="og:title" content="Microsoft Security Operations Analyst (SC-200) prep · KashSec Academy">
+<meta property="og:title" content="Microsoft Security Operations Analyst (SC-200) prep · KashSec">
 <meta property="og:description" content="These exercises use synthetic logs. They are not Microsoft KQL, not a scoring engine for SC-200, and not evidence that a production tenant is secure.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kashsec.com/certlab/sc-200/">
@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Microsoft Security Operations Analyst (SC-200) prep · KashSec Academy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Microsoft Security Operations Analyst (SC-200) prep · KashSec Academy">
+<meta name="twitter:title" content="Microsoft Security Operations Analyst (SC-200) prep · KashSec">
 <meta name="twitter:description" content="These exercises use synthetic logs. They are not Microsoft KQL, not a scoring engine for SC-200, and not evidence that a production tenant is secure.">
 <meta name="twitter:image" content="https://kashsec.com/og-image.png">
 <meta name="twitter:image:alt" content="Microsoft Security Operations Analyst (SC-200) prep · KashSec Academy">
@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -120,7 +120,12 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · Microsoft Security Operations Analyst (SC-200)</nav>
-    <div class="md" id="content"><article><h1>Microsoft Security Operations Analyst (SC-200)</h1><p>Conceptual practice only. A real Sentinel or Defender tenant is a separate, optional lab. These exercises use synthetic logs. They are not Microsoft KQL, not a scoring engine for SC-200, and not evidence that a production tenant is secure.</p><h2>Objectives in this starter plan</h2><ul><li>Know which tool would answer the question</li><li>Decide true positive, false positive, or needs data</li><li>Turn a technique name into a question about your logs</li></ul><h2>Official pages</h2><ul><li><a href="https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/">SC-200 certification page</a></li><li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200">SC-200 study guide</a></li></ul><p><a href="/certlab/">All three plans</a></p></article></div>
+    <div class="md" id="content"><article><h1>Microsoft Security Operations Analyst (SC-200)</h1><p>Analyst habits on synthetic logs: separate a lead from a conclusion, and say what a filter cannot see.</p><p><b>Level:</b> Intermediate · <b>Vendor:</b> Microsoft</p><p>Conceptual practice only. A real Sentinel or Defender tenant is a separate, optional lab. These exercises use synthetic logs. They are not Microsoft KQL, not a scoring engine for SC-200, and not evidence that a production tenant is secure.</p>
+<h2>Exam versions</h2><ul><li><b>SC-200</b> (Microsoft Certified: Security Operations Analyst Associate): The English certification page, last updated 21 Oct 2026 and re-checked 18 Nov 2026, lists three assessed areas: manage a security operations environment, respond to security incidents, and perform threat hunting. It states a 100-minute assessment and a 12-month renewal. It does not show domain percentages or a question count on that page, so KashSec does not invent them.</li></ul>
+<h2>Exam domains</h2><ul><li>Manage a security operations environment (Not shown on the certification page checked 18 Nov 2026), SC-200</li><li>Respond to security incidents (Not shown on the certification page checked 18 Nov 2026), SC-200</li><li>Perform threat hunting (Not shown on the certification page checked 18 Nov 2026), SC-200</li></ul>
+<h2>Objectives in this starter plan</h2><ul><li>Know which tool would answer the question (about 30 minutes): <a href="/lesson/12-network-security/ids-ips-siem.html">study lesson</a></li><li>Decide true positive, false positive, or needs data (about 40 minutes): <a href="/lesson/10-fundamentals/incident-response-basics.html">study lesson</a></li><li>Turn a technique name into a question about your logs (about 35 minutes): <a href="/lesson/12-network-security/ids-ips-siem.html">study lesson</a></li></ul>
+<p>This plan includes 4 practice questions, answered in the interactive version.</p>
+<h2>Official pages</h2><ul><li><a href="https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/">SC-200 certification page</a></li><li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200">SC-200 study guide</a></li></ul><p><a href="/certlab/">All three plans</a> · <a href="/#/certs">Certification roadmap</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

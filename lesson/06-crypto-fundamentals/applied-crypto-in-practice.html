@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,19 +119,33 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · Applied Cryptography: Choosing and Using It Correctly</nav>
-    <div class="md" id="content"><article><h1>Applied Cryptography: Choosing and Using It Correctly</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html" aria-current="page">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.11 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Applied Cryptography: Choosing and Using It Correctly</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#use-established-libraries-not-raw-primitives">Use established libraries, not raw primitives</a></li><li><a href="#a-practical-decision-guide">A practical decision guide</a></li><li><a href="#key-management-the-part-most-guides-skip">Key management: the part most guides skip</a></li><li><a href="#when-cryptography-isn-t-actually-the-answer">When cryptography isn't actually the answer</a></li><li><a href="#hands-on-lab-audit-a-hypothetical-system-design">🧪 Hands-on lab — audit a hypothetical system design</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You now understand the individual algorithms, the attacks against them, and the common implementation mistakes. This lesson is the practical synthesis: what should you actually reach for, as a working developer or security professional, when a real system needs cryptography?</p>
 <p><strong>Never implement your own cryptographic algorithms or protocols.</strong> Not because you're not smart enough — because cryptographic security depends on decades of adversarial review by the entire global research community, and a novel implementation, however clever, hasn't had any of that scrutiny. This single rule prevents more real-world crypto failures than almost anything else in this lesson.</p>
-<h2>Use established libraries, not raw primitives</h2>
+<h2 id="use-established-libraries-not-raw-primitives">Use established libraries, not raw primitives</h2>
 <p>Rather than manually combining an encryption algorithm, a mode, and a padding scheme yourself (exactly the kind of assembly that produces the mistakes covered in the next lesson), use a high-level, well-reviewed library that handles the details correctly by default:</p>
 <ul>
 <li><strong>libsodium / NaCl</strong> — widely recommended specifically because its API is designed to make the secure choice the <em>easy</em> choice, with sensible defaults and few footguns</li>
 <li><strong>Language-standard crypto libraries</strong> (Python's <code>cryptography</code> package, Java's built-in providers, .NET's <code>System.Security.Cryptography</code>) — generally well-maintained and audited, though they expose more low-level choices than libsodium does</li>
 <li><strong>Avoid libraries that require you to manually pick your own IV generation, padding scheme, and mode of operation</strong> unless you specifically understand why each choice is safe — this is exactly where the common-crypto-mistakes lesson's failures tend to originate</li>
 </ul>
-<h2>A practical decision guide</h2>
+<h2 id="a-practical-decision-guide">A practical decision guide</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -164,7 +178,7 @@
 <td>A general-purpose hash like SHA-256 is fine</td>
 </tr>
 </tbody></table></div>
-<h2>Key management: the part most guides skip</h2>
+<h2 id="key-management-the-part-most-guides-skip">Key management: the part most guides skip</h2>
 <p>Even a perfectly implemented algorithm fails if the keys around it are handled carelessly:</p>
 <ul>
 <li><strong>Never hardcode keys or secrets in source code</strong> — a mistake so common and so damaging that Path 22's DevSecOps material and Path 21's API security material both dedicate specific attention to catching it before it ships</li>
@@ -172,24 +186,24 @@
 <li><strong>Rotate keys periodically</strong>, and have a real plan for what happens if a key is compromised — not just an assumption that it never will be</li>
 <li><strong>Least privilege for key access</strong> — not every service or person that touches a system needs access to every key it uses</li>
 </ul>
-<h2>When cryptography isn't actually the answer</h2>
+<h2 id="when-cryptography-isn-t-actually-the-answer">When cryptography isn't actually the answer</h2>
 <p>A genuinely important, often-overlooked point: cryptography protects data <em>in specific states</em> (in transit, at rest) — it doesn't substitute for proper access control, input validation, or authorization logic. Encrypting a database doesn't stop a SQL injection vulnerability (Path 11) from letting an attacker read data through the application's own legitimate, authorized access path — the encryption is irrelevant if the application itself hands over the plaintext willingly to anyone who asks correctly.</p>
 <p>A team building a new internal tool decides to write their own lightweight encryption function rather than adding a dependency on an established library, reasoning that "it's just for internal use, and the extra library adds bloat."</p>
 <details><summary>Hint</summary>Does "internal use" change whether decades of adversarial review matter? What's actually at risk if their custom function has a subtle flaw nobody catches?</details>
-<details><summary>Show answer</summary>This decision violates the single most important rule in this lesson, and "internal use only" doesn't meaningfully reduce the risk — internal systems still get compromised, and a custom, unreviewed encryption function is exactly the kind of code most likely to contain a subtle, exploitable flaw that a well-reviewed library would have avoided by design. The "bloat" concern is also usually overstated: libraries like libsodium are small and specifically designed for exactly this kind of lightweight use case. The right call is using an established library regardless of how internal or low-stakes the use case seems, precisely because "this seemed low-stakes" is a common thread running through many real-world crypto incidents after the fact.</details><h2>🧪 Hands-on lab — audit a hypothetical system design</h2>
+<details><summary>Show answer</summary>This decision violates the single most important rule in this lesson, and "internal use only" doesn't meaningfully reduce the risk — internal systems still get compromised, and a custom, unreviewed encryption function is exactly the kind of code most likely to contain a subtle, exploitable flaw that a well-reviewed library would have avoided by design. The "bloat" concern is also usually overstated: libraries like libsodium are small and specifically designed for exactly this kind of lightweight use case. The right call is using an established library regardless of how internal or low-stakes the use case seems, precisely because "this seemed low-stakes" is a common thread running through many real-world crypto incidents after the fact.</details><h2 id="hands-on-lab-audit-a-hypothetical-system-design">🧪 Hands-on lab — audit a hypothetical system design</h2>
 <p>For a hypothetical app storing user passwords, encrypting uploaded files, and verifying webhook signatures from a third-party service, specify exactly which cryptographic tool from the decision guide above you'd use for each of the three needs, and justify each choice in one sentence.</p>
 <ol>
 <li>Why is "never implement your own cryptography" considered the single most important rule in applied crypto?</li>
 <li>Why is a password hashing algorithm like bcrypt the right choice for passwords, while SHA-256 alone is the right choice for file-integrity checks?</li>
 <li>Why doesn't encrypting a database protect against a SQL injection vulnerability in the application using it?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>libsodium</strong> — a widely recommended, easy-to-use cryptography library designed to make secure defaults the easy path.</li>
 <li><strong>Secrets manager</strong> — a dedicated system for storing and controlling access to cryptographic keys and other sensitive credentials.</li>
 <li><strong>Key rotation</strong> — periodically replacing cryptographic keys to limit the impact of an undetected compromise.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Applied cryptography is less about algorithm selection and more about disciplined engineering practice: use established, well-reviewed libraries rather than building your own primitives, choose the right tool for each specific need (the decision guide above), and treat key management — never hardcoding secrets, using a real secrets manager, rotating keys — as equally important as the algorithms themselves. And remember cryptography's actual scope: it protects data in specific states, it doesn't substitute for the access control and input validation covered throughout the rest of this course.</p>
 <h3>References</h3>
 <ul>
@@ -198,7 +212,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">Blockchain &amp; Cryptocurrency Cryptography</a></p>
 <nav class="pager"><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">← Common Crypto Mistakes</a><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">Blockchain &amp; Cryptocurrency Cryptography →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

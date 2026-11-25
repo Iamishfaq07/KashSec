@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <base href="/">
 <title>OWASP API Security Top 10 · Research · KashSec Academy</title>
-<meta name="description" content="The project page describes API-specific risks for people who build and test APIs. Use it as the external source of the category names, then practise the invoice case here.">
+<meta name="description" content="The project page describes API-specific risks for people who build and test APIs. Use it as the external source of the category names, then practise the…">
 <link rel="canonical" href="https://kashsec.com/research/owasp-api/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <meta property="og:title" content="OWASP API Security Top 10 · Research · KashSec Academy">
-<meta property="og:description" content="The project page describes API-specific risks for people who build and test APIs. Use it as the external source of the category names, then practise the invoice case here.">
+<meta property="og:description" content="The project page describes API-specific risks for people who build and test APIs. Use it as the external source of the category names, then practise the…">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kashsec.com/research/owasp-api/">
 <meta property="og:site_name" content="KashSec Academy">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="OWASP API Security Top 10 · Research · KashSec Academy">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OWASP API Security Top 10 · Research · KashSec Academy">
-<meta name="twitter:description" content="The project page describes API-specific risks for people who build and test APIs. Use it as the external source of the category names, then practise the invoice case here.">
+<meta name="twitter:description" content="The project page describes API-specific risks for people who build and test APIs. Use it as the external source of the category names, then practise the…">
 <meta name="twitter:image" content="https://kashsec.com/og-image.png">
 <meta name="twitter:image:alt" content="OWASP API Security Top 10 · Research · KashSec Academy">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -120,7 +120,15 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · OWASP API Security Top 10</nav>
-    <div class="md" id="content"><article><h1>OWASP API Security Top 10</h1><p>The project page describes API-specific risks for people who build and test APIs. Use it as the external source of the category names, then practise the invoice case here.</p><p>Link only. KashSec does not republish the OWASP document.</p><p><a href="https://owasp.org/API-Security/">Open the source</a></p><p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p></article></div>
+    <div class="md" id="content"><article><h1>OWASP API Security Top 10</h1><p>The project page describes API-specific risks for people who build and test APIs. Use it as the external source of the category names, then practise the invoice case here.</p>
+<p><b>Source:</b> OWASP · checked 2026-11-18</p><p><b>Level:</b> Core · about 40 minutes</p>
+<h2>What goes wrong</h2><p>APIs often authorize the action (“this user may read invoices”) and forget the object (“this invoice belongs to this user”).</p>
+<h2>How to defend</h2><p>Authorize on the server with the trusted identity, and add tests for another owner and another tenant.</p>
+<h2>What to be careful about</h2><p>Edition numbers change. Open the project page rather than trusting a year remembered from an older blog.</p>
+<h2>Check yourself</h2><p>In one sentence, what is the difference between “logged in” and “allowed to read this invoice”?</p>
+<h2>Portfolio task</h2><p>Write a short finding for a fictional API that returns another tenant’s invoice, including the denied retest you expect.</p>
+<h2>Skills it supports</h2><ul><li><a href="/skills/web.authz.object-level/">Object-level authorization</a></li></ul>
+<p>Link only. KashSec does not republish the OWASP document.</p><p><a href="https://owasp.org/API-Security/">Open the source</a></p><p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

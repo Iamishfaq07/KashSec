@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,42 +119,56 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Linux Networking Commands</nav>
-    <div class="md" id="content"><article><h1>Linux Networking Commands</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html" aria-current="page">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.16 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 16 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Linux Networking Commands</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#checking-your-own-network-configuration">Checking your own network configuration</a></li><li><a href="#testing-connectivity">Testing connectivity</a></li><li><a href="#seeing-active-connections-netstat-and-its-modern-replacement">Seeing active connections: netstat and its modern replacement</a></li><li><a href="#curl-and-wget-making-requests-from-the-command-line">curl and wget: making requests from the command line</a></li><li><a href="#nmap-the-network-scanner-you-ll-meet-properly-in-path-14">nmap: the network scanner you'll meet properly in Path 14</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 02 covered networking concepts and cross-platform troubleshooting tools. This lesson is the Linux-specific practical follow-up — the exact commands you'll use constantly once you're actually working at a Linux terminal, whether defending a system or testing one.</p>
-<h2>Checking your own network configuration</h2>
-<pre><code class="language-bash">ip addr             # modern standard: show all interfaces and their IPs
+<h2 id="checking-your-own-network-configuration">Checking your own network configuration</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">ip addr             # modern standard: show all interfaces and their IPs
 ifconfig             # older, still common on many systems
 ip route             # show the routing table, including your default gateway
-</code></pre>
+</code></pre></div>
 <p>Directly applying the IP-addressing and routing concepts from Path 02 to a real, running Linux system in front of you.</p>
-<h2>Testing connectivity</h2>
-<pre><code class="language-bash">ping -c 4 8.8.8.8              # send exactly 4 pings (Linux's ping runs forever by default)
+<h2 id="testing-connectivity">Testing connectivity</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">ping -c 4 8.8.8.8              # send exactly 4 pings (Linux's ping runs forever by default)
 traceroute example.com          # trace the hop-by-hop path, from Path 02
-</code></pre>
-<h2>Seeing active connections: netstat and its modern replacement</h2>
-<pre><code class="language-bash">netstat -tulnp        # older, still widely available
+</code></pre></div>
+<h2 id="seeing-active-connections-netstat-and-its-modern-replacement">Seeing active connections: netstat and its modern replacement</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">netstat -tulnp        # older, still widely available
 ss -tulnp              # modern, faster replacement for netstat
-</code></pre>
+</code></pre></div>
 <p>Both reveal which ports are actively listening for connections and which process owns each one — directly extending Path 07's netstat coverage to Linux, and genuinely one of the most useful commands for spotting an unexpected listening service (a potential backdoor, a misconfigured service accidentally exposed) during an investigation.</p>
-<h2>curl and wget: making requests from the command line</h2>
-<pre><code class="language-bash">curl https://example.com                    # fetch and display a page's content
+<h2 id="curl-and-wget-making-requests-from-the-command-line">curl and wget: making requests from the command line</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">curl https://example.com                    # fetch and display a page's content
 curl -I https://example.com                  # fetch just the HTTP headers
 wget https://example.com/file.zip            # download a file directly
-</code></pre>
+</code></pre></div>
 <p><code>curl</code> in particular is genuinely essential throughout security work — testing an API (Path 21), checking HTTP security headers (the tool from Path 11's material), or simply confirming a web service is responding as expected, all without ever opening a browser.</p>
-<h2>nmap: the network scanner you'll meet properly in Path 14</h2>
+<h2 id="nmap-the-network-scanner-you-ll-meet-properly-in-path-14">nmap: the network scanner you'll meet properly in Path 14</h2>
 <p>A brief preview, since you'll see the name constantly from here forward: <strong><code>nmap</code></strong> scans a target for open ports and running services — one of the single most important tools in a security professional's toolkit, covered in full, careful, authorized-use-only depth in Path 14's ethical hacking material. Mentioned here specifically so the name is already familiar when it reappears with the legal and ethical context it deserves.</p>
 <p>Exactly like Path 01's golden-rule lesson emphasized: scanning a network or system you don't have explicit permission to test is not something to casually try "just to see what it does." Save hands-on <code>nmap</code> practice for your own lab environment (Path 01's home-lab lesson) or Path 14's properly authorized material.</p>
 <p>Why is checking active listening connections (<code>netstat</code>/<code>ss</code>) a genuinely valuable security habit, not just a networking curiosity?</p>
-<details><summary>Show answer</summary>A listening port represents a service actively waiting to accept incoming connections — and an unexpected listening port is one of the clearest, most direct signs that something on the system is reachable that shouldn't be, whether that's a misconfigured service accidentally exposed to the network or an actual backdoor an attacker installed. This directly extends the recognizing-compromise principle from Path 07 (originally covered for Windows) to Linux: knowing what "normal" looks like on a system you're responsible for — which ports should legitimately be listening — is exactly what makes an unexpected one stand out as worth investigating.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A listening port represents a service actively waiting to accept incoming connections — and an unexpected listening port is one of the clearest, most direct signs that something on the system is reachable that shouldn't be, whether that's a misconfigured service accidentally exposed to the network or an actual backdoor an attacker installed. This directly extends the recognizing-compromise principle from Path 07 (originally covered for Windows) to Linux: knowing what "normal" looks like on a system you're responsible for — which ports should legitimately be listening — is exactly what makes an unexpected one stand out as worth investigating.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>ss</strong> — the modern replacement for <code>netstat</code>, showing active network connections and listening ports.</li>
 <li><strong>curl</strong> — a command-line tool for making HTTP requests directly from the terminal.</li>
 <li><strong>nmap</strong> — a network scanning tool for discovering open ports and services, covered fully (with proper authorization context) in Path 14.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li><code>ip</code>/<code>ifconfig</code>, <code>ping</code>, and <code>traceroute</code> bring Path 02's networking concepts directly to your own Linux terminal.</li>
 <li><code>netstat</code>/<code>ss</code> reveal active and listening connections — a genuinely high-value habit for spotting unexpected exposure or backdoors.</li>
@@ -163,7 +177,8 @@ wget https://example.com/file.zip            # download a file directly
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/ssh-and-remote-access.html">SSH &amp; Remote Access</a></p>
 <nav class="pager"><a href="/lesson/03-linux/linux-process-management.html">← Linux Process Management</a><a href="/lesson/03-linux/ssh-and-remote-access.html">SSH &amp; Remote Access →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

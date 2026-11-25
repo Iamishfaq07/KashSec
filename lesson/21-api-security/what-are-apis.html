@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · What are APIs and why do they matter for security?</nav>
-    <div class="md" id="content"><article><h1>What are APIs and why do they matter for security?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html" aria-current="page">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.3 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What are APIs and why do they matter for security?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-simple-picture">The simple picture</a></li><li><a href="#why-apis-are-different-and-often-more-dangerous">Why APIs are different (and often more dangerous)</a></li><li><a href="#core-terms-you-ll-see-everywhere">Core terms you'll see everywhere</a></li><li><a href="#the-security-mindset-for-apis">The security mindset for APIs</a></li><li><a href="#worked-example-reading-a-request-response-pair">Worked example: reading a request/response pair</a></li><li><a href="#hands-on-lab-map-an-api-from-its-traffic">🧪 Hands-on lab — map an API from its traffic</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>APIs (Application Programming Interfaces) are how modern software talks to other software. When your phone app shows your bank balance, when a website loads comments, when one microservice asks another for user data — an API is doing the work.</p>
 <p>In 2026, <strong>most of the attack surface of a modern application is its APIs</strong>, not the classic HTML forms of the 2000s.</p>
 <p>:::</p>
-<h2>The simple picture</h2>
+<h2 id="the-simple-picture">The simple picture</h2>
 <p>Think of a restaurant:</p>
 <ul>
 <li>The <strong>kitchen</strong> is the server / database / business logic</li>
@@ -134,7 +148,7 @@
 </ul>
 <p>If the waiter never checks whether you're allowed to order the expensive wine, or if they shout your credit card number across the room, that's an API security problem.</p>
 <p>Extend the analogy a little further: the menu (documentation) might list only the dishes the restaurant <em>wants</em> you to order, but the kitchen can often still make things that aren't on the menu if you ask the waiter directly and they're not paying attention. This is exactly how undocumented or "internal" API endpoints get discovered and abused — the fact that something isn't in the public docs doesn't mean the server will refuse it.</p>
-<h2>Why APIs are different (and often more dangerous)</h2>
+<h2 id="why-apis-are-different-and-often-more-dangerous">Why APIs are different (and often more dangerous)</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -168,7 +182,7 @@
 </ol>
 <p>:::warn
 Response over-exposure is one of the easiest API bugs to miss during development, because the developer testing the feature only ever looks at what the <em>UI displays</em> — not at the raw JSON the server actually sent. Always inspect the full response body, not just what renders on screen.</p>
-<h2>Core terms you'll see everywhere</h2>
+<h2 id="core-terms-you-ll-see-everywhere">Core terms you'll see everywhere</h2>
 <ul>
 <li><strong>Endpoint</strong> — a specific URL + method combination (e.g. <code>GET /api/v1/users/42</code>)</li>
 <li><strong>Request</strong> — what the client sends (method, path, headers, body)</li>
@@ -177,7 +191,7 @@ Response over-exposure is one of the easiest API bugs to miss during development
 <li><strong>Authorization</strong> — proving you're allowed to do this particular thing</li>
 <li><strong>Schema</strong> — the expected shape of the data (OpenAPI/Swagger is the most common way to describe it)</li>
 </ul>
-<h2>The security mindset for APIs</h2>
+<h2 id="the-security-mindset-for-apis">The security mindset for APIs</h2>
 <p>When you look at any API, ask:</p>
 <ol>
 <li>Who is allowed to call this endpoint?</li>
@@ -188,19 +202,19 @@ Response over-exposure is one of the easiest API bugs to miss during development
 <li>Does the response leak more information than the UI would?</li>
 </ol>
 <p>We'll answer these systematically in the rest of this path.</p>
-<h2>Worked example: reading a request/response pair</h2>
-<pre><code class="language-http">POST /api/v1/comments HTTP/1.1
+<h2 id="worked-example-reading-a-request-response-pair">Worked example: reading a request/response pair</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">POST /api/v1/comments HTTP/1.1
 Host: api.example.com
 Authorization: Bearer eyJhbGciOi...
 Content-Type: application/json
 
 {"post_id": 501, "text": "great article!"}
-</code></pre>
-<pre><code class="language-http">HTTP/1.1 201 Created
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">HTTP/1.1 201 Created
 Content-Type: application/json
 
 {"id": 9931, "post_id": 501, "author_id": 42, "author_email": "user42@mail.com", "text": "great article!"}
-</code></pre>
+</code></pre></div>
 <p>Apply the six questions above to this pair:</p>
 <ul>
 <li>Who's allowed to call it? Anyone with a valid bearer token — but is there a check that <code>post_id</code> 501 actually accepts comments, or is publicly visible to this user?</li>
@@ -208,7 +222,7 @@ Content-Type: application/json
 <li>What if the ID changes? What happens if <code>post_id</code> points to a private or deleted post?</li>
 </ul>
 <p>This is the exact analytical habit the rest of this path builds into muscle memory.</p>
-<h2>🧪 Hands-on lab — map an API from its traffic</h2>
+<h2 id="hands-on-lab-map-an-api-from-its-traffic">🧪 Hands-on lab — map an API from its traffic</h2>
 <ol>
 <li><p>Open browser DevTools (Network tab) on a web app you're authorized to use.</p>
 </li>
@@ -227,10 +241,10 @@ Content-Type: application/json
 <li><p>List the six-question checklist from memory, in your own words.</p>
 </li>
 </ol>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>APIs are the new front door. Most real-world breaches in the last few years involved API-level authorization failures, excessive data exposure, or broken authentication — not sophisticated zero-days.</p>
 <p>If you only remember one thing: <strong>never trust the client</strong>. The mobile app or SPA can be modified, decompiled, or bypassed entirely. All real security decisions must happen on the server.</p>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>An API is a contract between client and server, but the contract is only as strong as what the server actually enforces — documentation, UI hiding, and client-side checks are suggestions, not security controls. The habit of reading full request/response pairs, not just what the UI shows, is the single most useful skill for everything that follows in this path.</p>
 <h3>References</h3>
 <ul>
@@ -238,7 +252,8 @@ Content-Type: application/json
 <li><a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction">What is an API? (Mozilla)</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/api-breach-case-studies.html">← Real-World API Breach Case Studies</a><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">API Versioning &amp; Shadow APIs →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

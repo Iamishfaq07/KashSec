@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/07-windows-security/">Path 07 — Windows Security Basics</a> · Windows Security Settings</nav>
-    <div class="md" id="content"><article><h1>Windows Security Settings</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 07: Windows Security Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/07-windows-security/windows-fundamentals.html">07.1 Windows Fundamentals for Security</a></li><li><a href="/lesson/07-windows-security/windows-security-settings.html" aria-current="page">07.2 Windows Security Settings</a></li><li><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">07.3 RDP &amp; Remote Access Security</a></li><li><a href="/lesson/07-windows-security/windows-event-viewer.html">07.4 Windows Event Viewer</a></li><li><a href="/lesson/07-windows-security/recognizing-windows-compromise.html">07.5 Recognizing a Compromised Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-user-accounts.html">07.6 Windows User Accounts &amp; UAC</a></li><li><a href="/lesson/07-windows-security/windows-active-directory-basics.html">07.7 Windows Active Directory: The Basics</a></li><li><a href="/lesson/07-windows-security/windows-group-policy-basics.html">07.8 Windows Group Policy Basics</a></li><li><a href="/lesson/07-windows-security/windows-command-line-basics.html">07.9 Windows Command Line Basics</a></li><li><a href="/lesson/07-windows-security/windows-services-and-task-manager.html">07.10 Windows Services &amp; Task Manager, for Security</a></li><li><a href="/lesson/07-windows-security/securing-a-windows-machine.html">07.11 Securing a Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-backup-and-recovery.html">07.12 Windows Backup &amp; Recovery</a></li><li><a href="/lesson/07-windows-security/windows-privesc-intro.html">07.13 Windows Privilege Escalation: An Introduction</a></li><li><a href="/lesson/07-windows-security/windows-security-lab.html">07.14 Windows Security Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/07-windows-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 07: Windows Security Basics</a> &nbsp;·&nbsp; Sub-lesson 07.2 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Windows Security Settings</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#windows-defender-the-built-in-antivirus">Windows Defender — the built-in antivirus</a></li><li><a href="#windows-firewall">Windows Firewall</a></li><li><a href="#windows-update-the-single-most-important-setting">Windows Update — the single most important setting</a></li><li><a href="#user-account-control-uac">User Account Control (UAC)</a></li><li><a href="#bitlocker-full-disk-encryption">BitLocker — full-disk encryption</a></li><li><a href="#attack-surface-reduction-and-exploit-protection-defender-s-less-visible-layers">Attack Surface Reduction and Exploit Protection — Defender's less-visible layers</a></li><li><a href="#smartscreen-reputation-based-protection">SmartScreen — reputation-based protection</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Windows ships with a genuinely capable set of built-in security tools — many users (and even some IT professionals) never explore beyond the defaults. This lesson tours the settings that matter most, both to secure your own machine and to know what to check when assessing someone else's.</p>
-<h2>Windows Defender — the built-in antivirus</h2>
+<h2 id="windows-defender-the-built-in-antivirus">Windows Defender — the built-in antivirus</h2>
 <p><strong>Windows Defender</strong> (technically "Microsoft Defender Antivirus") comes built into every modern Windows install, enabled by default, and has matured into a genuinely competent antivirus solution — independent testing labs consistently rate it competitively against paid third-party alternatives. Access it via <strong>Settings → Privacy &amp; Security → Windows Security</strong>.</p>
 <p>Key components worth knowing:</p>
 <ul>
@@ -131,28 +145,28 @@
 <li><strong>Cloud-delivered protection</strong> — submits suspicious file characteristics to Microsoft's cloud for a faster verdict than a purely local signature database could provide.</li>
 <li><strong>Controlled folder access</strong> — a specific, genuinely useful anti-ransomware feature: only explicitly approved applications can modify files in protected folders (Documents, Pictures, Desktop by default), directly blocking the file-encryption behavior Path 17's malware families lesson described in ransomware's technical mechanics.</li>
 </ul>
-<h2>Windows Firewall</h2>
+<h2 id="windows-firewall">Windows Firewall</h2>
 <p>Windows Firewall, enabled by default, controls which network connections are allowed in and out — the same core concept from Path 12's firewalls lesson, here with its actual Windows-specific interface. Access advanced rules via <code>wf.msc</code> (Windows Firewall with Advanced Security), where you can review and create specific inbound/outbound rules by program, port, or IP range.</p>
 <p>Run <code>netstat -ano</code> in a Command Prompt to see every open port and which process owns it — cross-reference unfamiliar entries against Task Manager's process list (match the PID) exactly like the port/service enumeration practiced in Path 12's Nmap lessons, just run locally instead of scanning a remote target.</p>
-<h2>Windows Update — the single most important setting</h2>
+<h2 id="windows-update-the-single-most-important-setting">Windows Update — the single most important setting</h2>
 <p>Path 10's fundamentals lesson already established that unpatched vulnerabilities are consistently among the most exploited real-world weaknesses. Windows Update (<strong>Settings → Windows Update</strong>) should always be set to install updates automatically — delaying security patches leaves known, often publicly documented vulnerabilities (with working exploit code frequently available, as referenced in Path 14's exploitation lesson) unpatched for longer than necessary.</p>
-<h2>User Account Control (UAC)</h2>
+<h2 id="user-account-control-uac">User Account Control (UAC)</h2>
 <p><strong>UAC</strong> is the prompt that appears asking for confirmation before an action requiring administrator privileges executes — a deliberate friction point specifically designed to prevent malware (or a mistaken click) from silently gaining elevated access. Path 16's Windows privesc lab covers techniques that specifically attempt to bypass UAC, which is exactly why understanding what UAC normally looks like matters: a program requesting elevation in a context that doesn't make sense (a simple text editor suddenly demanding admin rights) is worth pausing over.</p>
-<h2>BitLocker — full-disk encryption</h2>
+<h2 id="bitlocker-full-disk-encryption">BitLocker — full-disk encryption</h2>
 <p>Referenced in the previous lesson, <strong>BitLocker</strong> encrypts your entire disk using the AES symmetric encryption covered in Path 06 — meaning if a laptop with BitLocker enabled is lost or stolen, the data remains unreadable without the recovery key, even if someone removes the physical drive and connects it to another machine. Enable it via <strong>Settings → Privacy &amp; Security → Device encryption</strong> (or the more advanced BitLocker management console on Pro/Enterprise editions).</p>
-<h2>Attack Surface Reduction and Exploit Protection — Defender's less-visible layers</h2>
+<h2 id="attack-surface-reduction-and-exploit-protection-defender-s-less-visible-layers">Attack Surface Reduction and Exploit Protection — Defender's less-visible layers</h2>
 <p>Beyond the widely-known antivirus scanning, Windows Security includes two considerably less-visible but genuinely valuable layers worth knowing about. <strong>Attack Surface Reduction (ASR) rules</strong> let you block specific, well-documented behaviors commonly abused by malware — blocking Office applications from creating child processes (a common macro-malware technique), or blocking credential-stealing tools from accessing LSASS memory (directly countering the Mimikatz-style credential extraction referenced in Path 16's Active Directory lesson) — each rule targeting one specific, narrow attack pattern rather than trying to catch malware generically. <strong>Exploit Protection</strong> (accessible via Windows Security → App &amp; browser control → Exploit protection) configures system-wide and per-application memory protections like DEP (Data Execution Prevention, preventing code from executing in memory regions marked as data-only) and ASLR (Address Space Layout Randomization, randomizing where a program's components load in memory to make memory-corruption exploits far harder to write reliably) — both foundational mitigations that make many classic buffer-overflow-style exploitation techniques dramatically less reliable even against unpatched software.</p>
-<h2>SmartScreen — reputation-based protection</h2>
+<h2 id="smartscreen-reputation-based-protection">SmartScreen — reputation-based protection</h2>
 <p><strong>Windows SmartScreen</strong> checks downloaded files and visited websites against Microsoft's reputation database, warning before running unrecognized or known-malicious executables — a useful additional layer specifically against the kind of disguised-executable social engineering covered in Path 00's files-and-folders lesson.</p>
 <p>On your own machine (or a test VM), walk through every setting in this lesson: confirm Defender's real-time protection and controlled folder access are on, review your firewall's advanced rules for anything unexpected, confirm Windows Update is set to automatic, and check whether BitLocker is enabled. Document your findings and any changes you made.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Windows Defender</strong> — Microsoft's built-in antivirus and endpoint protection suite.</li>
 <li><strong>Controlled folder access</strong> — a Defender feature specifically blocking unauthorized modification of protected folders, an anti-ransomware control.</li>
 <li><strong>UAC (User Account Control)</strong> — the elevation-confirmation prompt preventing silent privilege escalation.</li>
 <li><strong>BitLocker</strong> — Windows' built-in full-disk encryption feature.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Windows Defender has matured into a genuinely competitive antivirus solution, with controlled folder access specifically targeting ransomware behavior.</li>
 <li>Windows Firewall and <code>netstat</code> together let you audit exactly what network access is permitted and what's actually listening.</li>
@@ -166,7 +180,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">RDP &amp; Remote Access Security</a></p>
 <nav class="pager"><a href="/lesson/07-windows-security/windows-fundamentals.html">← Windows Fundamentals for Security</a><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">RDP &amp; Remote Access Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

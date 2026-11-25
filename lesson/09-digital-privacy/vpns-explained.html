@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,36 +119,50 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · VPNs Explained</nav>
-    <div class="md" id="content"><article><h1>VPNs Explained</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html" aria-current="page">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.3 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>VPNs Explained</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-vpn-actually-does-mechanically">What a VPN actually does, mechanically</a></li><li><a href="#what-a-vpn-genuinely-protects-against">What a VPN genuinely protects against</a></li><li><a href="#what-a-vpn-does-not-protect-against">What a VPN does NOT protect against</a></li><li><a href="#you-re-moving-trust-not-eliminating-it">You're moving trust, not eliminating it</a></li><li><a href="#tor-a-fundamentally-different-privacy-tool-not-a-vpn-alternative">Tor — a fundamentally different privacy tool, not a VPN alternative</a></li><li><a href="#corporate-work-vpns-a-different-purpose-entirely">Corporate/work VPNs — a different purpose entirely</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 00's how-the-internet-works lesson mentioned VPNs briefly. This lesson explains exactly how they work, what they genuinely protect against, and — just as importantly — the real limits of what they can't do, since VPN marketing frequently overstates their protection.</p>
-<h2>What a VPN actually does, mechanically</h2>
+<h2 id="what-a-vpn-actually-does-mechanically">What a VPN actually does, mechanically</h2>
 <p>A <strong>VPN (Virtual Private Network)</strong> creates an encrypted tunnel between your device and a VPN server, routing all your internet traffic through that encrypted connection before it reaches its final destination.</p>
 <p>This has two concrete effects: your <strong>ISP</strong> (and anyone else on your local network — relevant on public Wi-Fi, Path 00's staying-safe-online lesson) can no longer see <em>which</em> sites you visit or <em>what</em> data you send, only that you're connected to a VPN server; and websites you visit see the VPN server's IP address rather than your own, masking your actual location and identity from their perspective.</p>
-<h2>What a VPN genuinely protects against</h2>
+<h2 id="what-a-vpn-genuinely-protects-against">What a VPN genuinely protects against</h2>
 <ul>
 <li><strong>Local network eavesdropping</strong> — on public Wi-Fi (a coffee shop, an airport), other users on the same network can potentially intercept unencrypted traffic; a VPN's encryption protects against this specific threat, layered on top of whatever HTTPS already provides (Path 02).</li>
 <li><strong>ISP-level tracking</strong> — your internet provider can otherwise see every domain you visit (even over HTTPS, since the domain itself is often visible even when the page content is encrypted, via DNS queries and TLS's SNI field); a VPN hides this from them specifically.</li>
 <li><strong>Geo-restriction bypass</strong> — since the site sees the VPN server's location rather than yours, VPNs are commonly used to access geographically restricted content — a legitimate, if unrelated-to-security, use case.</li>
 </ul>
-<h2>What a VPN does NOT protect against</h2>
+<h2 id="what-a-vpn-does-not-protect-against">What a VPN does NOT protect against</h2>
 <p>A VPN does <strong>not</strong> make you anonymous online, does <strong>not</strong> protect against phishing (Path 00) or malware, does <strong>not</strong> stop a website from tracking you via cookies or account login (Path 05's cookies lesson) once you're actually logged in, and does <strong>not</strong> protect against a compromised device — if malware is already running on your machine, a VPN encrypting network traffic does nothing to stop it from directly reading your files or keystrokes locally.</p>
-<h2>You're moving trust, not eliminating it</h2>
+<h2 id="you-re-moving-trust-not-eliminating-it">You're moving trust, not eliminating it</h2>
 <p>A genuinely important, often-missed nuance: using a VPN doesn't eliminate the need to trust <em>someone</em> with your traffic — it shifts that trust from your ISP to the VPN provider instead. The VPN provider technically <em>can</em> see everything your ISP previously could, meaning choosing a genuinely trustworthy VPN provider (ideally one with an independently audited "no-logs" policy, meaning they verifiably don't retain records of your activity) matters enormously — a disreputable free VPN provider can be a worse privacy outcome than no VPN at all, since some have been documented selling user browsing data to third parties, precisely the outcome you were trying to avoid.</p>
-<h2>Tor — a fundamentally different privacy tool, not a VPN alternative</h2>
+<h2 id="tor-a-fundamentally-different-privacy-tool-not-a-vpn-alternative">Tor — a fundamentally different privacy tool, not a VPN alternative</h2>
 <p>Worth distinguishing clearly from a VPN, since the two get conflated constantly: <strong>Tor (The Onion Router)</strong> routes your traffic through at least three independent, volunteer-operated relays, encrypting it in layers so that no single relay ever knows <em>both</em> who you are <em>and</em> what you're accessing — the entry relay knows your IP but not your destination, the exit relay knows your destination but not your IP. This is a meaningfully stronger anonymity model than a VPN's single-point-of-trust design (recall the "you're moving trust, not eliminating it" point above — with Tor, no single party holds both pieces of information at once), but it comes at a real cost: Tor is considerably slower than a VPN due to the multi-hop routing, and some websites block or heavily challenge traffic coming from known Tor exit nodes. Tor and VPNs solve different problems and can even be combined (routing Tor traffic through a VPN, or vice versa, each with different tradeoffs) — the practical takeaway is that "I want strong anonymity for something specific and sensitive" and "I want to protect my everyday browsing on public Wi-Fi" are different goals calling for different tools, not simply different brands of the same tool.</p>
-<h2>Corporate/work VPNs — a different purpose entirely</h2>
+<h2 id="corporate-work-vpns-a-different-purpose-entirely">Corporate/work VPNs — a different purpose entirely</h2>
 <p>Worth distinguishing clearly: a VPN your employer provides for remote access serves an entirely different purpose than a consumer privacy VPN — it grants you access <em>into</em> the company's private internal network from outside, rather than primarily protecting your general internet browsing privacy. Both use the same underlying encrypted-tunnel technology, but the goal and trust model differ completely.</p>
 <p>Public Wi-Fi at a coffee shop, airport, or hotel, especially for anything sensitive (banking, work logins), is the single clearest case where a VPN provides real, meaningful protection — directly extending Path 00's public Wi-Fi caution with a concrete mitigation.</p>
 <p>A friend says: "I use a VPN, so I'm completely anonymous and safe online, no matter what I click on." What's wrong with this statement, specifically?</p>
-<details><summary>Show answer</summary>This statement conflates several genuinely distinct threats that a VPN addresses very differently, or not at all. A VPN encrypts your network traffic and masks your IP address from destination websites and your ISP — real, meaningful protections against local network eavesdropping and ISP-level tracking. But it provides zero protection against phishing (a convincing fake login page will steal your credentials exactly as effectively whether or not you're using a VPN), zero protection against malware (if you download and run something malicious, a VPN does nothing to stop it, since it operates at the network layer, not the file-execution layer), and zero anonymity if you then log into your own accounts, since the website now knows exactly who you are regardless of which IP address the connection appears to come from. "Completely safe no matter what I click on" specifically ignores that a VPN addresses network-level threats, not the endpoint and social-engineering threats that account for the majority of real-world compromises covered throughout Path 00 and Path 10.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>This statement conflates several genuinely distinct threats that a VPN addresses very differently, or not at all. A VPN encrypts your network traffic and masks your IP address from destination websites and your ISP — real, meaningful protections against local network eavesdropping and ISP-level tracking. But it provides zero protection against phishing (a convincing fake login page will steal your credentials exactly as effectively whether or not you're using a VPN), zero protection against malware (if you download and run something malicious, a VPN does nothing to stop it, since it operates at the network layer, not the file-execution layer), and zero anonymity if you then log into your own accounts, since the website now knows exactly who you are regardless of which IP address the connection appears to come from. "Completely safe no matter what I click on" specifically ignores that a VPN addresses network-level threats, not the endpoint and social-engineering threats that account for the majority of real-world compromises covered throughout Path 00 and Path 10.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>VPN (Virtual Private Network)</strong> — an encrypted tunnel routing your traffic through an intermediary server, hiding it from your local network and ISP.</li>
 <li><strong>No-logs policy</strong> — a VPN provider's claim (ideally independently audited) that they don't retain records of user activity.</li>
 <li><strong>SNI (Server Name Indication)</strong> — a field in the TLS handshake that can reveal which domain you're connecting to, even over HTTPS, unless additionally protected.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A VPN encrypts your traffic between your device and the VPN server, protecting against local network eavesdropping and ISP-level tracking specifically.</li>
 <li>It does not protect against phishing, malware, or tracking via your own logged-in accounts — a genuinely common misconception.</li>
@@ -161,7 +175,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/09-digital-privacy/browser-privacy.html">Browser Privacy</a></p>
 <nav class="pager"><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">← Social Media Privacy &amp; Oversharing</a><a href="/lesson/09-digital-privacy/browser-privacy.html">Browser Privacy →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

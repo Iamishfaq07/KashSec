@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,41 +119,55 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · Common Cryptographic Attacks</nav>
-    <div class="md" id="content"><article><h1>Common Cryptographic Attacks</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html" aria-current="page">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.9 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Common Cryptographic Attacks</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#padding-oracle-attacks">Padding oracle attacks</a></li><li><a href="#length-extension-attacks">Length extension attacks</a></li><li><a href="#replay-attacks">Replay attacks</a></li><li><a href="#downgrade-attacks">Downgrade attacks</a></li><li><a href="#side-channel-attacks">Side-channel attacks</a></li><li><a href="#birthday-attacks">Birthday attacks</a></li><li><a href="#hands-on-lab-match-the-defense-to-the-attack">🧪 Hands-on lab — match the defense to the attack</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The common-crypto-mistakes lesson (later in this path) covers implementation-level errors. This lesson is different — a tour of specific, named attack techniques against cryptographic systems, so you recognize them by name when you encounter them in later paths and real-world security news.</p>
 <p>:::</p>
-<h2>Padding oracle attacks</h2>
+<h2 id="padding-oracle-attacks">Padding oracle attacks</h2>
 <p>Block ciphers (from the symmetric-encryption lesson) that don't neatly divide data into exact block sizes use <strong>padding</strong> to fill out the last block. A <strong>padding oracle attack</strong> exploits a system that reveals — even indirectly, through subtly different error messages or response times — whether decrypted padding was valid or invalid. An attacker who can repeatedly probe this "oracle" can, through many careful queries, decrypt an entire ciphertext without ever knowing the key, purely by exploiting what the padding-validity signal leaks.</p>
-<h2>Length extension attacks</h2>
+<h2 id="length-extension-attacks">Length extension attacks</h2>
 <p>Some older hash constructions (naive uses of MD5 or SHA-256 in certain modes) let an attacker who knows <code>hash(secret + message)</code> compute <code>hash(secret + message + extra_data)</code> — extending the original message and producing a <em>valid</em> hash for the extended version, without ever knowing the secret itself. This is exactly why modern systems use <strong>HMAC</strong> (a specific, properly constructed way of combining a hash function with a secret key) rather than naively hashing a secret and message together.</p>
-<h2>Replay attacks</h2>
+<h2 id="replay-attacks">Replay attacks</h2>
 <p>A <strong>replay attack</strong> doesn't break the cryptography at all — it simply captures a legitimate, validly-encrypted or validly-signed message and resends it later, hoping the system accepts it again as if it were new. A captured, perfectly valid "transfer $100" authorization message, replayed five times, becomes a $500 transfer if nothing prevents reuse. Defenses include <strong>nonces</strong> (numbers used once, rejected if seen again) and timestamps with a short validity window.</p>
-<h2>Downgrade attacks</h2>
+<h2 id="downgrade-attacks">Downgrade attacks</h2>
 <p>A <strong>downgrade attack</strong> tricks two parties into using a weaker, older cryptographic protocol or algorithm than they'd normally negotiate — exploiting backward-compatibility support for the sake of forcing a genuinely breakable configuration. This is precisely why the TLS-handshake lesson noted that TLS 1.3 removed support for older, weaker cipher suites entirely — every optional weak fallback is a potential downgrade target.</p>
-<h2>Side-channel attacks</h2>
+<h2 id="side-channel-attacks">Side-channel attacks</h2>
 <p>A <strong>side-channel attack</strong> doesn't attack the mathematics at all — it extracts secret information from <em>how</em> an implementation runs: precisely how long an operation takes (<strong>timing attacks</strong>), how much power a device draws, or even sounds a chip makes during computation. These are notoriously hard to defend against because the leak isn't a flaw in the cryptographic algorithm itself, it's in physical implementation details most developers never think to consider.</p>
-<h2>Birthday attacks</h2>
+<h2 id="birthday-attacks">Birthday attacks</h2>
 <p>Named after the counterintuitive "birthday paradox" (in a room of just 23 people, there's better than even odds two share a birthday), a <strong>birthday attack</strong> exploits the same math to find hash collisions (from the hashing-explained lesson) far faster than naive brute force would suggest — this is precisely why hash output length matters so much for collision resistance, and why older, shorter hashes like MD5 became practically breakable well before their theoretical maximum strength would suggest.</p>
 <p>:::challenge Diagnose the attack
 A web application's error messages differ subtly depending on whether decrypted ciphertext padding was valid: "Invalid request" for bad padding, "Access denied" for good padding but a wrong key. An attacker notices this difference and starts sending thousands of slightly modified ciphertexts, tracking which error message comes back each time.</p>
 <details><summary>Hint</summary>What specific attack from this lesson exploits exactly this kind of subtle, indirect signal about padding validity?</details>
-<details><summary>Show answer</summary>This is a textbook <strong>padding oracle attack</strong>. The application never intended to leak information about padding validity — but the subtly different error messages act as an "oracle" the attacker can repeatedly query, and through enough carefully chosen queries, an attacker can decrypt the original ciphertext entirely without ever recovering the actual encryption key. The fix isn't stronger encryption — it's eliminating the observable difference entirely: using the exact same generic error message and response time regardless of *why* decryption failed, so there's no signal left to exploit.</details><h2>🧪 Hands-on lab — match the defense to the attack</h2>
+<details><summary>Show answer</summary>This is a textbook <strong>padding oracle attack</strong>. The application never intended to leak information about padding validity — but the subtly different error messages act as an "oracle" the attacker can repeatedly query, and through enough carefully chosen queries, an attacker can decrypt the original ciphertext entirely without ever recovering the actual encryption key. The fix isn't stronger encryption — it's eliminating the observable difference entirely: using the exact same generic error message and response time regardless of *why* decryption failed, so there's no signal left to exploit.</details><h2 id="hands-on-lab-match-the-defense-to-the-attack">🧪 Hands-on lab — match the defense to the attack</h2>
 <p>For each attack in this lesson, write one sentence naming the specific defense that closes it (some are named directly in this lesson — HMAC, nonces, removing weak cipher suite support, constant-time comparison for side-channels, longer hash outputs for birthday attacks).</p>
 <ol>
 <li>What makes a padding oracle attack possible, even when the underlying encryption algorithm itself is secure?</li>
 <li>Why doesn't a replay attack require breaking any cryptography at all?</li>
 <li>Why are side-channel attacks considered especially hard to defend against?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Padding oracle attack</strong> — decrypting ciphertext by repeatedly exploiting a system that leaks whether decrypted padding was valid.</li>
 <li><strong>Replay attack</strong> — resending a captured, validly-encrypted message to trick a system into accepting it again.</li>
 <li><strong>Downgrade attack</strong> — tricking parties into using a weaker protocol or algorithm than they'd normally negotiate.</li>
 <li><strong>Side-channel attack</strong> — extracting secret information from implementation details (timing, power) rather than breaking the algorithm's math.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>This lesson's five named attacks — padding oracle, length extension, replay, downgrade, and side-channel/birthday attacks — share a common thread with the common-crypto-mistakes lesson coming up next: the underlying cryptographic algorithms are usually sound, but the systems built around them leak information, allow reuse, or permit weaker fallback configurations that a careful attacker can exploit. Recognizing these attacks by name is exactly what turns "I know what encryption is" into genuine practical crypto literacy.</p>
 <h3>References</h3>
 <ul>
@@ -161,7 +175,8 @@ A web application's error messages differ subtly depending on whether decrypted 
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">Common Crypto Mistakes</a></p>
 <nav class="pager"><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">← The TLS Handshake, Step by Step</a><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">Common Crypto Mistakes →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

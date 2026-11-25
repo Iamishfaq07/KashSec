@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,33 +119,47 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a> · Pivoting &amp; Tunneling</nav>
-    <div class="md" id="content"><article><h1>Pivoting &amp; Tunneling</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 14: Ethical Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/14-ethical-hacking/what-is-eh.html">14.1 What ethical hacking really is</a></li><li><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">14.2 Rules of Engagement, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/the-5-phases.html">14.3 The 5 phases</a></li><li><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">14.4 Pentest Methodologies &amp; Standards</a></li><li><a href="/lesson/14-ethical-hacking/recon.html">14.5 Phase 1: Reconnaissance</a></li><li><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">14.6 OSINT Tools, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/scan-enumerate.html">14.7 Phase 2: Scan &amp; enumerate</a></li><li><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">14.8 Vulnerability Scanning Tools</a></li><li><a href="/lesson/14-ethical-hacking/exploitation.html">14.9 Phase 3: Exploitation</a></li><li><a href="/lesson/14-ethical-hacking/exploit-development-basics.html">14.10 Exploit Development Basics</a></li><li><a href="/lesson/14-ethical-hacking/post-exploitation.html">14.11 Phase 4: Post-exploitation</a></li><li><a href="/lesson/14-ethical-hacking/privilege-escalation-methodology.html">14.12 Privilege Escalation Methodology</a></li><li><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">14.13 Lateral Movement Techniques</a></li><li><a href="/lesson/14-ethical-hacking/pivoting-and-tunneling.html" aria-current="page">14.14 Pivoting &amp; Tunneling</a></li><li><a href="/lesson/14-ethical-hacking/reporting.html">14.15 Phase 5: Reporting</a></li><li><a href="/lesson/14-ethical-hacking/red-team-vs-pentest.html">14.16 Red Team vs. Penetration Testing</a></li><li><a href="/lesson/14-ethical-hacking/social-engineering-in-pentests.html">14.17 Social Engineering in Pentests</a></li><li><a href="/lesson/14-ethical-hacking/wireless-pentesting-basics.html">14.18 Wireless Pentesting Basics</a></li><li><a href="/lesson/14-ethical-hacking/purple-teaming-basics.html">14.19 Purple Teaming Basics</a></li><li><a href="/lesson/14-ethical-hacking/eh-roadmap.html">14.20 Your ethical-hacking path</a></li><li><a href="/lesson/14-ethical-hacking/advanced-exploitation-lab.html">14.21 Advanced Exploitation Lab</a></li><li><a href="/lesson/14-ethical-hacking/metasploit-lab.html">14.22 Metasploit Practical Lab</a></li><li><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">14.23 Practical Reconnaissance Lab</a></li><li><a href="/lesson/14-ethical-hacking/reporting-lab.html">14.24 Reporting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/14-ethical-hacking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 14: Ethical Hacking</a> &nbsp;·&nbsp; Sub-lesson 14.14 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Pivoting &amp; Tunneling</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-pivoting-actually-solves">What pivoting actually solves</a></li><li><a href="#ssh-tunneling-the-foundational-technique">SSH tunneling: the foundational technique</a></li><li><a href="#port-forwarding-local-vs-remote">Port forwarding: local vs. remote</a></li><li><a href="#proxychains-routing-existing-tools-through-a-pivot">Proxychains: routing existing tools through a pivot</a></li><li><a href="#multi-hop-pivoting-chains-of-compromised-systems">Multi-hop pivoting: chains of compromised systems</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The lateral-movement lesson covered reaching other systems on the <em>same</em> network. This lesson covers the genuinely distinct technique for reaching systems on a <em>different</em>, otherwise unreachable network segment — using an already-compromised system as a relay point.</p>
-<h2>What pivoting actually solves</h2>
+<h2 id="what-pivoting-actually-solves">What pivoting actually solves</h2>
 <p>Directly connecting to Path 12's network-segmentation lesson: a well-segmented network means a tester's (or attacker's) machine, positioned outside the target network entirely, simply cannot directly reach an internal-only segment — no route exists. <strong>Pivoting</strong> uses an already-compromised system that genuinely does have access to that internal segment as a relay, routing further traffic through it to reach systems that would otherwise be completely unreachable.</p>
-<h2>SSH tunneling: the foundational technique</h2>
+<h2 id="ssh-tunneling-the-foundational-technique">SSH tunneling: the foundational technique</h2>
 <p>Path 03's SSH lesson mentioned tunneling as a "genuinely useful (and sometimes risky) side feature." This is exactly that feature, applied offensively: an SSH connection to a compromised system can forward traffic through it, letting a tester's tools interact with internal systems as if directly connected, using the compromised system purely as a relay.</p>
-<pre><code class="language-bash">ssh -D 9050 user@compromised-system    # dynamic port forwarding, creating a SOCKS proxy
-</code></pre>
-<h2>Port forwarding: local vs. remote</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">ssh -D 9050 user@compromised-system    # dynamic port forwarding, creating a SOCKS proxy
+</code></pre></div>
+<h2 id="port-forwarding-local-vs-remote">Port forwarding: local vs. remote</h2>
 <ul>
 <li><strong>Local port forwarding</strong> — makes a remote internal service accessible on the tester's own local machine, as if it were running locally</li>
 <li><strong>Remote port forwarding</strong> — the reverse: makes a service on the tester's machine accessible from the compromised system's network, useful for delivering additional tools into an otherwise-isolated segment</li>
 </ul>
-<h2>Proxychains: routing existing tools through a pivot</h2>
+<h2 id="proxychains-routing-existing-tools-through-a-pivot">Proxychains: routing existing tools through a pivot</h2>
 <p><strong>Proxychains</strong> lets standard tools (Nmap, from Path 12; curl, from Path 03) route their traffic through an established SSH tunnel or SOCKS proxy without needing to be specifically rewritten for pivoting — meaning the entire toolkit this course has built throughout can be reused against a pivoted network, not just specialized pivot-only tools.</p>
-<h2>Multi-hop pivoting: chains of compromised systems</h2>
+<h2 id="multi-hop-pivoting-chains-of-compromised-systems">Multi-hop pivoting: chains of compromised systems</h2>
 <p>Real engagements sometimes require pivoting through <em>multiple</em> compromised systems in sequence — network A reachable only through a foothold in network B, itself only reachable through an initial foothold in network C — directly reflecting how real enterprise network segmentation (Path 12, Path 24) often layers multiple boundaries rather than just one, requiring a tester to chain multiple pivots to reach a genuinely deep target.</p>
 <p>Why does well-designed network segmentation (Path 12) make pivoting necessary at all, rather than an attacker simply being blocked from ever reaching an internal segment?</p>
-<details><summary>Show answer</summary>Segmentation controls <em>which network paths exist and are permitted</em> — it doesn't eliminate the possibility that a legitimately positioned system (one that genuinely needs access to both an external-facing segment and an internal-only one, for entirely legitimate operational reasons) exists somewhere within the architecture. Pivoting doesn't defeat segmentation directly — it uses a system that segmentation was <em>designed</em> to allow through, as a relay for additional traffic beyond what that system's own legitimate function requires. This is exactly why Path 12's own segmentation lesson emphasized designing segments around genuine trust boundaries and monitoring what crosses them, rather than assuming a segmented network is inherently safe from lateral reach — a compromised, legitimately-positioned relay point remains a real and predictable risk that segmentation alone doesn't fully close, which is exactly why monitoring what crosses segment boundaries (not just the boundaries' existence) matters as much as the segmentation itself.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Segmentation controls <em>which network paths exist and are permitted</em> — it doesn't eliminate the possibility that a legitimately positioned system (one that genuinely needs access to both an external-facing segment and an internal-only one, for entirely legitimate operational reasons) exists somewhere within the architecture. Pivoting doesn't defeat segmentation directly — it uses a system that segmentation was <em>designed</em> to allow through, as a relay for additional traffic beyond what that system's own legitimate function requires. This is exactly why Path 12's own segmentation lesson emphasized designing segments around genuine trust boundaries and monitoring what crosses them, rather than assuming a segmented network is inherently safe from lateral reach — a compromised, legitimately-positioned relay point remains a real and predictable risk that segmentation alone doesn't fully close, which is exactly why monitoring what crosses segment boundaries (not just the boundaries' existence) matters as much as the segmentation itself.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Pivoting</strong> — using an already-compromised system as a relay to reach an otherwise unreachable network segment.</li>
 <li><strong>SOCKS proxy</strong> — a proxy created via SSH dynamic port forwarding, letting tools route traffic through a compromised system.</li>
 <li><strong>Proxychains</strong> — a tool routing standard command-line tools' traffic through an established pivot.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Pivoting reaches network segments a tester can't access directly, using an already-compromised system with legitimate access to both networks as a relay.</li>
 <li>SSH tunneling (local and remote port forwarding) is the foundational technique, and Proxychains lets existing tools be reused against a pivoted network without modification.</li>
@@ -153,7 +167,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/14-ethical-hacking/reporting.html">Writing a penetration test report</a></p>
 <nav class="pager"><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">← Lateral Movement Techniques</a><a href="/lesson/14-ethical-hacking/reporting.html">Phase 5: Reporting →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

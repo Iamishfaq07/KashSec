@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,17 +119,31 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · Cloud Providers Overview</nav>
-    <div class="md" id="content"><article><h1>Cloud Providers Overview</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html" aria-current="page">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.2 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cloud Providers Overview</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-big-three">The &quot;big three&quot;</a></li><li><a href="#rosetta-stone-the-same-concepts-different-names">Rosetta stone — the same concepts, different names</a></li><li><a href="#why-aws-dominates-security-training-material">Why AWS dominates security training material</a></li><li><a href="#multi-cloud-and-vendor-lock-in">Multi-cloud and vendor lock-in</a></li><li><a href="#the-console-vs-the-cli-vs-infrastructure-as-code">The console vs. the CLI vs. Infrastructure as Code</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 08's first lesson covered cloud computing conceptually. This lesson gets concrete — the three dominant providers you'll encounter constantly in real security work, their rough equivalent services, and why Path 16's flAWS lab specifically targets one of them.</p>
-<h2>The "big three"</h2>
+<h2 id="the-big-three">The "big three"</h2>
 <ul>
 <li><strong>AWS (Amazon Web Services)</strong> — the largest and oldest major provider, with the broadest range of services and, correspondingly, the most extensively documented security research and misconfiguration patterns — exactly why Path 16's flAWS lab specifically targets AWS: it's the most common real-world environment you'll encounter professionally.</li>
 <li><strong>Microsoft Azure</strong> — particularly dominant in enterprises already invested in Microsoft's ecosystem (Windows Server, Active Directory — directly connecting to Path 16's Active Directory attacks lesson, since Azure AD/Entra ID extends those same identity concepts into the cloud).</li>
 <li><strong>Google Cloud Platform (GCP)</strong> — strong in data analytics and machine learning workloads, and historically closely tied to Kubernetes (Path 16's containers lesson), which Google originally developed internally before open-sourcing it.</li>
 </ul>
-<h2>Rosetta stone — the same concepts, different names</h2>
+<h2 id="rosetta-stone-the-same-concepts-different-names">Rosetta stone — the same concepts, different names</h2>
 <p>One of the most disorienting things about learning multiple cloud providers is that they implement nearly identical underlying concepts under completely different names:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -172,11 +186,11 @@
 </tr>
 </tbody></table></div>
 <p>Recognizing this pattern is genuinely useful: once you understand what an "S3 bucket" is and how it can be misconfigured (Path 16's cloud security lesson), that same conceptual understanding transfers almost directly to Azure's Blob Storage or GCP's Cloud Storage, just with different specific commands and console layouts.</p>
-<h2>Why AWS dominates security training material</h2>
+<h2 id="why-aws-dominates-security-training-material">Why AWS dominates security training material</h2>
 <p>Path 16's flAWS lab, most free cloud security CTF content, and the majority of published cloud misconconfiguration research specifically target AWS — not because AWS is inherently less secure than its competitors, but because of its market dominance and maturity: more real-world deployments means more documented real-world misconfigurations, more security research attention, and more free training material built specifically around it. This is worth knowing explicitly, since it means your practical hands-on cloud security skills (from Path 16's lab) will initially be more AWS-specific than provider-agnostic, even though the underlying concepts (IAM, storage exposure, metadata service abuse) generalize well.</p>
-<h2>Multi-cloud and vendor lock-in</h2>
+<h2 id="multi-cloud-and-vendor-lock-in">Multi-cloud and vendor lock-in</h2>
 <p>A strategic consideration worth understanding, since it shapes real organizational decisions: <strong>vendor lock-in</strong> describes the growing difficulty of migrating away from a cloud provider once an organization has deeply integrated with its provider-specific services (a serverless function built specifically for AWS Lambda's API, a database using AWS-specific extensions) — the deeper the integration, the more expensive and risky switching becomes later. Some organizations deliberately pursue a <strong>multi-cloud</strong> strategy, spreading workloads across two or more providers specifically to avoid this dependency and improve resilience (if one provider has a major outage, only part of the business is affected) — though this comes at real cost in complexity, since security teams must now understand and consistently secure multiple providers' distinct IAM models, logging formats, and configuration patterns simultaneously, rather than mastering just one. This tradeoff — operational simplicity of a single provider versus resilience and negotiating leverage of multiple — is a genuine, ongoing strategic decision many organizations wrestle with, and it directly explains why cloud security job postings increasingly list multiple providers as either required or preferred rather than just one.</p>
-<h2>The console vs. the CLI vs. Infrastructure as Code</h2>
+<h2 id="the-console-vs-the-cli-vs-infrastructure-as-code">The console vs. the CLI vs. Infrastructure as Code</h2>
 <p>Every provider offers three ways to interact with their services:</p>
 <ul>
 <li><strong>Web console</strong> — a graphical dashboard, the easiest starting point for learning, and what you used throughout Path 16's flAWS lab.</li>
@@ -185,13 +199,13 @@
 </ul>
 <p>All three major providers offer free tiers with real, limited resource allowances — genuinely useful for building hands-on familiarity beyond Path 16's flAWS lab, though always set up billing alerts before experimenting, since accidentally exceeding free tier limits can produce a real bill.</p>
 <p>Why might understanding "S3" (AWS's object storage service) transfer well to Azure's "Blob Storage" or GCP's "Cloud Storage," even though you've never used either of the latter two before?</p>
-<details><summary>Show answer</summary>All three services implement the same underlying concept — a scalable object storage system for storing files/data outside of a traditional file system, accessible via API calls, with configurable access permissions determining who can read or write to it. The specific commands, console layout, and exact terminology differ between providers, but the conceptual model (buckets/containers holding objects, with permission policies controlling access, and the exact same class of misconfiguration risk — an accidentally public bucket exposing sensitive data) is essentially identical across all three. This is why cloud security skills, once you understand the underlying concepts rather than just memorizing one provider's specific commands, transfer reasonably well between providers — you're relearning syntax and console navigation, not the fundamental security model.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>All three services implement the same underlying concept — a scalable object storage system for storing files/data outside of a traditional file system, accessible via API calls, with configurable access permissions determining who can read or write to it. The specific commands, console layout, and exact terminology differ between providers, but the conceptual model (buckets/containers holding objects, with permission policies controlling access, and the exact same class of misconfiguration risk — an accidentally public bucket exposing sensitive data) is essentially identical across all three. This is why cloud security skills, once you understand the underlying concepts rather than just memorizing one provider's specific commands, transfer reasonably well between providers — you're relearning syntax and console navigation, not the fundamental security model.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>AWS / Azure / GCP</strong> — the three dominant public cloud providers.</li>
 <li><strong>CLI (Command Line Interface)</strong> — a provider's command-line tool for scripting cloud interactions.</li>
 <li><strong>Infrastructure as Code (IaC)</strong> — defining cloud infrastructure in version-controlled configuration files rather than manual setup.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>AWS, Azure, and GCP dominate the market, each implementing largely equivalent underlying concepts under different service names.</li>
 <li>AWS's market dominance is exactly why Path 16's flAWS lab and most free cloud security training material specifically target it.</li>
@@ -204,7 +218,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/08-cloud-basics/cloud-compute-basics.html">Cloud Compute Basics</a></p>
 <nav class="pager"><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">← What is Cloud Computing?</a><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">Cloud Compute Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

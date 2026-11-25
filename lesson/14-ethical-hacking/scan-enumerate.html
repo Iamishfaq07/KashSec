@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a> · Phase 2: Scan &amp; enumerate</nav>
-    <div class="md" id="content"><article><h1>Scanning &amp; enumeration</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 14: Ethical Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/14-ethical-hacking/what-is-eh.html">14.1 What ethical hacking really is</a></li><li><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">14.2 Rules of Engagement, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/the-5-phases.html">14.3 The 5 phases</a></li><li><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">14.4 Pentest Methodologies &amp; Standards</a></li><li><a href="/lesson/14-ethical-hacking/recon.html">14.5 Phase 1: Reconnaissance</a></li><li><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">14.6 OSINT Tools, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/scan-enumerate.html" aria-current="page">14.7 Phase 2: Scan &amp; enumerate</a></li><li><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">14.8 Vulnerability Scanning Tools</a></li><li><a href="/lesson/14-ethical-hacking/exploitation.html">14.9 Phase 3: Exploitation</a></li><li><a href="/lesson/14-ethical-hacking/exploit-development-basics.html">14.10 Exploit Development Basics</a></li><li><a href="/lesson/14-ethical-hacking/post-exploitation.html">14.11 Phase 4: Post-exploitation</a></li><li><a href="/lesson/14-ethical-hacking/privilege-escalation-methodology.html">14.12 Privilege Escalation Methodology</a></li><li><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">14.13 Lateral Movement Techniques</a></li><li><a href="/lesson/14-ethical-hacking/pivoting-and-tunneling.html">14.14 Pivoting &amp; Tunneling</a></li><li><a href="/lesson/14-ethical-hacking/reporting.html">14.15 Phase 5: Reporting</a></li><li><a href="/lesson/14-ethical-hacking/red-team-vs-pentest.html">14.16 Red Team vs. Penetration Testing</a></li><li><a href="/lesson/14-ethical-hacking/social-engineering-in-pentests.html">14.17 Social Engineering in Pentests</a></li><li><a href="/lesson/14-ethical-hacking/wireless-pentesting-basics.html">14.18 Wireless Pentesting Basics</a></li><li><a href="/lesson/14-ethical-hacking/purple-teaming-basics.html">14.19 Purple Teaming Basics</a></li><li><a href="/lesson/14-ethical-hacking/eh-roadmap.html">14.20 Your ethical-hacking path</a></li><li><a href="/lesson/14-ethical-hacking/advanced-exploitation-lab.html">14.21 Advanced Exploitation Lab</a></li><li><a href="/lesson/14-ethical-hacking/metasploit-lab.html">14.22 Metasploit Practical Lab</a></li><li><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">14.23 Practical Reconnaissance Lab</a></li><li><a href="/lesson/14-ethical-hacking/reporting-lab.html">14.24 Reporting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/14-ethical-hacking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 14: Ethical Hacking</a> &nbsp;·&nbsp; Sub-lesson 14.7 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Scanning &amp; enumeration</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#scanning-vs-enumeration-the-distinction">Scanning vs enumeration — the distinction</a></li><li><a href="#a-systematic-scanning-workflow-professionally-applied">A systematic scanning workflow, professionally applied</a></li><li><a href="#service-specific-enumeration">Service-specific enumeration</a></li><li><a href="#cross-referencing-versions-against-known-vulnerabilities">Cross-referencing versions against known vulnerabilities</a></li><li><a href="#prioritising-what-to-test-first">Prioritising what to test first</a></li><li><a href="#building-the-enumeration-output-into-a-working-document">Building the enumeration output into a working document</a></li><li><a href="#lab-full-enumeration-pass-on-your-lab-environment">🧪 Lab — Full enumeration pass on your lab environment</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Reconnaissance told you what exists. This phase goes deeper on every discovered system — systematically identifying services, versions, and configuration details that directly feed the exploitation phase. Think of it as turning a rough map into a detailed, actionable blueprint.</p>
-<h2>Scanning vs enumeration — the distinction</h2>
+<h2 id="scanning-vs-enumeration-the-distinction">Scanning vs enumeration — the distinction</h2>
 <ul>
 <li><strong>Scanning</strong> — broad discovery: which hosts are alive, which ports are open (Path 12.2's Nmap territory).</li>
 <li><strong>Enumeration</strong> — going deeper on each discovered service: what exact software and version, what usernames/shares/configuration details can be extracted, often through direct interaction with the service itself.</li>
 </ul>
-<h2>A systematic scanning workflow, professionally applied</h2>
+<h2 id="a-systematic-scanning-workflow-professionally-applied">A systematic scanning workflow, professionally applied</h2>
 <p>Building on Path 12.2's staged approach, now across an entire in-scope environment:</p>
-<pre><code class="language-bash"># 1. Host discovery across the full scope:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># 1. Host discovery across the full scope:
 nmap -sn 203.0.113.0/24 -oA discovery
 
 # 2. Fast scan of live hosts to prioritise:
@@ -141,12 +155,12 @@ nmap -p- -sV -sC -iL live-hosts.txt -oA full-scan
 
 # 4. Targeted vulnerability scripts against anything interesting:
 nmap --script vuln -iL live-hosts.txt -oA vuln-scan
-</code></pre>
+</code></pre></div>
 <p>For larger scopes, <strong>Masscan</strong> (mentioned in Path 12.8) handles the initial fast discovery across huge IP ranges far faster than Nmap alone, with Nmap then used for the detailed follow-up on whatever Masscan finds alive.</p>
-<h2>Service-specific enumeration</h2>
+<h2 id="service-specific-enumeration">Service-specific enumeration</h2>
 <p>Once you know <em>what's</em> running, each service type has its own enumeration techniques:</p>
 <h3>SMB (Windows file sharing)</h3>
-<pre><code class="language-bash"># List shares:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># List shares:
 smbclient -L //target-ip -N
 
 # Enumerate with enum4linux (comprehensive Windows/Samba enumeration):
@@ -154,39 +168,39 @@ enum4linux -a target-ip
 
 # Modern replacement, more actively maintained:
 enum4linux-ng -A target-ip
-</code></pre>
+</code></pre></div>
 <p>SMB enumeration frequently reveals share names, usernames, password policies, and sometimes even readable file shares containing genuinely sensitive documents — one of the highest-value enumeration targets in Windows environments, directly relevant to Path 16's Active Directory content.</p>
 <h3>Web servers (building on Path 11.3)</h3>
-<pre><code class="language-bash">whatweb -a 3 target-ip
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">whatweb -a 3 target-ip
 gobuster dir -u http://target-ip -w /usr/share/seclists/Discovery/Web-Content/common.txt
 nikto -h http://target-ip
-</code></pre>
+</code></pre></div>
 <h3>FTP</h3>
-<pre><code class="language-bash"># Check for anonymous access (a shockingly common misconfiguration):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Check for anonymous access (a shockingly common misconfiguration):
 ftp target-ip
 # Username: anonymous
 # Password: (blank or any email-looking string)
-</code></pre>
+</code></pre></div>
 <h3>SSH</h3>
-<pre><code class="language-bash"># Banner grab to identify exact version (relevant CVE lookup):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Banner grab to identify exact version (relevant CVE lookup):
 nc target-ip 22
 ssh -V target-ip
-</code></pre>
+</code></pre></div>
 <h3>SNMP (often overlooked, often revealing)</h3>
-<pre><code class="language-bash"># SNMP with default "public" community string is a classic, still-common misconfiguration:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># SNMP with default "public" community string is a classic, still-common misconfiguration:
 snmpwalk -v2c -c public target-ip
-</code></pre>
+</code></pre></div>
 <p>A surprising number of real internal network assessments still find SNMP configured with the default <code>public</code>/<code>private</code> community strings, sometimes revealing entire network topology, running processes, and configuration details with zero authentication.</p>
-<h2>Cross-referencing versions against known vulnerabilities</h2>
+<h2 id="cross-referencing-versions-against-known-vulnerabilities">Cross-referencing versions against known vulnerabilities</h2>
 <p>Once you have exact service versions, cross-reference against public vulnerability databases — echoing the CVE/CVSS concepts from Path 10.2:</p>
-<pre><code class="language-bash"># searchsploit — searches Exploit-DB's local mirror (pre-installed on Kali):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># searchsploit — searches Exploit-DB's local mirror (pre-installed on Kali):
 searchsploit "OpenSSH 7.2"
 searchsploit "Apache 2.4.49"
 
 # Or check the National Vulnerability Database directly:
 # https://nvd.nist.gov/vuln/search
-</code></pre>
-<pre><code class="language-python">#!/usr/bin/env python3
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
 """
 version-check.py — Cross-reference Nmap XML output against searchsploit.
 """
@@ -224,16 +238,16 @@ def main():
 
 if __name__ == "__main__":
     main()
-</code></pre>
+</code></pre></div>
 <p>This is exactly the kind of Python automation from Path 04 applied directly to real penetration testing workflow — parsing tool output and cross-referencing it programmatically rather than manually, at scale.</p>
 <h3>DNS zone-adjacent enumeration and MySQL/database services</h3>
 <p>Two more service categories worth naming, since they show up regularly in real environments. A misconfigured DNS server sometimes still allows a full <strong>zone transfer</strong> (echoing Path 02's DNS lesson) even when it shouldn't, dumping every record the server holds in one request — worth an explicit check separate from ordinary subdomain brute-forcing, since it reveals the complete internal DNS picture rather than a wordlist-limited guess:</p>
-<pre><code class="language-bash">dig axfr @ns1.example.com example.com
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">dig axfr @ns1.example.com example.com
+</code></pre></div>
 <p>Database services exposed further than intended (a MySQL or PostgreSQL port reachable from outside its intended network segment) deserve a direct authentication check too — not to brute-force blindly, but to test for default or blank credentials, a genuinely common finding on internal assessments:</p>
-<pre><code class="language-bash">mysql -h target-ip -u root -p     # test for blank/default root password
-</code></pre>
-<h2>Prioritising what to test first</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">mysql -h target-ip -u root -p     # test for blank/default root password
+</code></pre></div>
+<h2 id="prioritising-what-to-test-first">Prioritising what to test first</h2>
 <p>A real environment might reveal dozens of services across dozens of hosts — you can't exhaustively deep-dive everything with equal priority in a time-boxed engagement. Prioritise based on:</p>
 <ul>
 <li><strong>Known CVEs found</strong> for the exact version identified — highest priority, often quick wins.</li>
@@ -242,8 +256,8 @@ if __name__ == "__main__":
 <li><strong>Default/weak configurations</strong> — anonymous FTP, default SNMP community strings, default credentials generally.</li>
 <li><strong>Business context from recon</strong> — if recon revealed the company uses a specific CMS or framework, prioritise testing that stack specifically.</li>
 </ul>
-<h2>Building the enumeration output into a working document</h2>
-<pre><code class="language-markdown">## Scanning &amp; Enumeration Findings — Example Corp
+<h2 id="building-the-enumeration-output-into-a-working-document">Building the enumeration output into a working document</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">markdown</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-markdown">## Scanning &amp; Enumeration Findings — Example Corp
 
 | Host | Port | Service | Version | Notes |
 |------|------|---------|---------|-------|
@@ -251,11 +265,11 @@ if __name__ == "__main__":
 | 203.0.113.10 | 22 | SSH | OpenSSH 7.2p2 | CVE-2016-XXXX (user enum) — searchsploit match |
 | 203.0.113.15 | 80 | HTTP | Apache 2.4.49 | CVE-2021-41773 (path traversal) — HIGH PRIORITY |
 | 203.0.113.20 | 161 | SNMP | net-snmp | Default 'public' community string works |
-</code></pre>
+</code></pre></div>
 <p>This table becomes the direct input for the exploitation phase — a prioritised, evidence-backed target list rather than an undifferentiated pile of scan output.</p>
-<h2>🧪 Lab — Full enumeration pass on your lab environment</h2>
+<h2 id="lab-full-enumeration-pass-on-your-lab-environment">🧪 Lab — Full enumeration pass on your lab environment</h2>
 <p>Using your Kali VM against a second lab VM (Metasploitable is ideal — it's deliberately packed with exactly these kinds of misconfigurations):</p>
-<pre><code class="language-bash"># Full scan first:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Full scan first:
 nmap -p- -sV -sC 192.168.56.20 -oA metasploitable-scan
 
 # Then enumerate whatever services appeared:
@@ -266,17 +280,17 @@ snmpwalk -v2c -c public 192.168.56.20  # if SNMP is present
 
 # Cross-reference any identified versions:
 searchsploit "vsftpd 2.3.4"    # a famously backdoored version, present on Metasploitable
-</code></pre>
+</code></pre></div>
 <p>Build a findings table like the example above from what you discover. This exact table structure is what feeds directly into Path 14.5's exploitation phase.</p>
 <p>Why is enumeration considered a distinct, deeper phase from scanning, rather than just "more scanning"?</p>
-<details><summary>Show answer</summary>Scanning answers <strong>breadth</strong> questions ("what hosts exist, what ports are open") across potentially many systems quickly. Enumeration answers <strong>depth</strong> questions on each specific discovered service — exact software versions, configuration details, usernames, shares, and other artifacts extracted through direct, service-specific interaction. It requires different tools and techniques <em>per service type</em> (SMB enumeration looks nothing like SNMP enumeration), rather than one generic broad sweep.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Scanning answers <strong>breadth</strong> questions ("what hosts exist, what ports are open") across potentially many systems quickly. Enumeration answers <strong>depth</strong> questions on each specific discovered service — exact software versions, configuration details, usernames, shares, and other artifacts extracted through direct, service-specific interaction. It requires different tools and techniques <em>per service type</em> (SMB enumeration looks nothing like SNMP enumeration), rather than one generic broad sweep.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Enumeration</strong> — deep, service-specific investigation following broad scanning.</li>
 <li><strong>enum4linux / smbclient</strong> — SMB-specific enumeration tools.</li>
 <li><strong>searchsploit</strong> — local Exploit-DB search tool for cross-referencing discovered versions against known exploits.</li>
 <li><strong>Anonymous/null session</strong> — unauthenticated access sometimes still permitted by misconfigured services.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Scanning finds breadth (what's open); enumeration finds depth (exact versions, configs, artifacts) per service.</li>
 <li>Each service type (SMB, FTP, SNMP, SSH, HTTP) has its own dedicated enumeration techniques and tools.</li>
@@ -293,7 +307,8 @@ searchsploit "vsftpd 2.3.4"    # a famously backdoored version, present on Metas
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">Vulnerability Scanning Tools</a></p>
 <nav class="pager"><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">← OSINT Tools, Deep Dive</a><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">Vulnerability Scanning Tools →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

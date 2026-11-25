@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · AppSec Program Capstone Lab</nav>
-    <div class="md" id="content"><article><h1>AppSec Program Capstone Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html" aria-current="page">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.18 &nbsp;·&nbsp; <time datetime="2026-10-29">Updated Oct 29, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 18 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>AppSec Program Capstone Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#your-deliverables">Your deliverables</a></li><li><a href="#a-worked-example-to-calibrate-against">A worked example, to calibrate against</a></li><li><a href="#5-include-technical-evidence">5. Include technical evidence</a></li><li><a href="#add-an-expert-technical-review">Add an expert technical review</a></li><li><a href="#6-plan-the-next-learning-step">6. Plan the next learning step</a></li><li><a href="#stretch-goals">Stretch goals</a></li><li><a href="#reflection-questions">Reflection questions</a></li><li><a href="#self-check-rubric">Self-check rubric</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You will design a lightweight AppSec program for a fictional (or real) organisation. This lab ties together every lesson in this path — the tool categories, pipeline hardening, secrets/supply chain, threat modeling, metrics, and program design — into one exercise that mirrors what an actual first 90 days on the job looks like.</p>
 <p>:::</p>
 <p>:::tip
 Resist the urge to write an ideal, comprehensive program. The entire point of this path is that a lightweight, trusted, incrementally-adopted program beats an ambitious one that developers route around. Grade yourself on restraint as much as on coverage.</p>
-<h2>Your deliverables</h2>
+<h2 id="your-deliverables">Your deliverables</h2>
 <h3>1. 90-day plan</h3>
 <p>Write a one-page plan that covers:</p>
 <ul>
@@ -142,7 +156,7 @@ Resist the urge to write an ideal, comprehensive program. The entire point of th
 <p>Describe where SCA, SAST, secret scanning, and (optionally) DAST will run, and what blocks a merge vs what only creates a ticket. Be specific about <em>why</em> each gate is placed where it is — refer back to the CI/CD hardening lesson's least-privilege guidance for how these jobs should be scoped.</p>
 <h3>4. Exception process</h3>
 <p>How does a team temporarily accept a risk? Who approves? How long does the exception last, and what happens when it expires unresolved?</p>
-<h2>A worked example, to calibrate against</h2>
+<h2 id="a-worked-example-to-calibrate-against">A worked example, to calibrate against</h2>
 <p>Here's an abbreviated example answer for deliverable #1, so you have something to compare your own plan against — not to copy, since your specifics should differ:</p>
 <blockquote>
 <p><strong>Weeks 1–2</strong>: Interview the 6 team leads owning the 25 services. Build a spreadsheet: service name, owner, language, data sensitivity (none/internal/customer PII/payment), internet-facing (Y/N). This alone usually surfaces 2–3 services nobody remembered were internet-facing.</p>
@@ -152,10 +166,10 @@ Resist the urge to write an ideal, comprehensive program. The entire point of th
 <p><strong>Weeks 9–12</strong>: Publish a one-page dashboard: SCA coverage %, critical findings older than SLA, count of design reviews run. Report to leadership with a trend, even if it's only 3 weeks of data.</p>
 </blockquote>
 <p>Notice what this plan does <em>not</em> attempt in 90 days: no SAST gate that blocks merges, no DAST, no policy-as-code. Those are deliberately deferred for this scenario; they are not universal maturity levels or a rule that every program must follow.</p>
-<h2>5. Include technical evidence</h2>
+<h2 id="5-include-technical-evidence">5. Include technical evidence</h2>
 <p>Attach the report from the <strong>AppSec Fix &amp; Verify Lab</strong>. Include the failing behavior, your change, the passing result from your own implementation, and one remaining integration test. Do not submit only a scanner screenshot or the result from reference mode.</p>
 <p>Add a small requirements-to-evidence table for the invoice feature: requirement, test or review, result, owner, and reviewed version. Map formal ASVS references to a named release and its exact requirement identifiers.</p>
-<h2>Add an expert technical review</h2>
+<h2 id="add-an-expert-technical-review">Add an expert technical review</h2>
 <p>Open the <a href="/expert-labs/">Expert Labs collection</a>. Choose the tenant-isolation, webhook, or release-trust case based on your fictional company's risk. Keep your chosen scope small enough to finish.</p>
 <p>Attach four items to your program plan:</p>
 <ol>
@@ -166,22 +180,22 @@ Resist the urge to write an ideal, comprehensive program. The entire point of th
 </ol>
 <p>A browser self-check score is a prompt to review your reasoning. It does not prove your implementation works. Reference mode tests supplied code, so its passing result is not evidence for your edited starter either.</p>
 <p>Decide how your program would track this work: finding owner, affected version, due date, exception expiry if needed, and evidence used to close it. A ticket should not close simply because the next scanner run is green.</p>
-<h2>6. Plan the next learning step</h2>
+<h2 id="6-plan-the-next-learning-step">6. Plan the next learning step</h2>
 <p>Choose one role to work toward: application security reviewer, product security engineer, or DevSecOps/platform security engineer. List two skills you still need and one project that would demonstrate them. Use the certification options on the path overview if a credential supports that goal. An external exam is optional and is separate from completing this course.</p>
-<h2>Stretch goals</h2>
+<h2 id="stretch-goals">Stretch goals</h2>
 <ul>
 <li>Draft a short "Secure development baseline" (10–15 bullet points) teams can self-assess against.</li>
 <li>Sketch a dashboard layout (even on paper) with the metrics from the previous lesson.</li>
 <li>Write the one-paragraph pitch you'd give a skeptical engineering director who thinks this whole function is unnecessary overhead — make the cost-of-late-fixing argument from the first lesson in this path concrete to your fictional company's numbers.</li>
 </ul>
-<h2>Reflection questions</h2>
+<h2 id="reflection-questions">Reflection questions</h2>
 <ol>
 <li>Where would you spend your first week?</li>
 <li>What would you deliberately <em>not</em> do in the first 90 days?</li>
 <li>How would you get developers to trust the new scanners, given that "developers ignore noisy tools" was the single most repeated failure mode across this entire path?</li>
 <li>A customer's security questionnaire asks "do you have a documented vulnerability management SLA?" Would your 90-day plan let you honestly answer yes by day 90? If not, what's the earliest honest yes?</li>
 </ol>
-<h2>Self-check rubric</h2>
+<h2 id="self-check-rubric">Self-check rubric</h2>
 <p>Before considering this lab complete, check your plan against these questions — they're the same questions a hiring panel or a skeptical CTO would ask:</p>
 <ul>
 <li> Does your inventory step come <em>before</em> your tooling step, not after?</li>
@@ -191,7 +205,7 @@ Resist the urge to write an ideal, comprehensive program. The entire point of th
 <li> Could you defend, out loud, why you picked your one or two leadership metrics over the dozen others available?</li>
 </ul>
 <p>If any box is unchecked, revise that section before moving on — these are the exact gaps that turn a good AppSec plan into a program nobody trusts by month three.</p>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>This lab forces the prioritisation and communication skills that real AppSec leadership requires. The technical controls from earlier in this path only work when the program around them is clear, sequenced sensibly, and lightweight enough that developers engage with it rather than route around it.</p>
 <h3>References</h3>
 <ul>
@@ -200,7 +214,8 @@ Resist the urge to write an ideal, comprehensive program. The entire point of th
 <li><a href="https://www.bsimm.com/">BSIMM</a> — real-world data on how mature programs actually sequence their capabilities</li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">← AppSec Fix &amp; Verify Lab</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

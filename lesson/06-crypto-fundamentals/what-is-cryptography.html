@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · What is cryptography?</nav>
-    <div class="md" id="content"><article><h1>What is cryptography?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html" aria-current="page">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.1 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>What is cryptography?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-three-things-people-confuse-constantly">The three things people confuse constantly</a></li><li><a href="#encoding-not-security-at-all">Encoding — not security at all</a></li><li><a href="#encryption-scrambling-with-a-recoverable-secret">Encryption — scrambling with a recoverable secret</a></li><li><a href="#hashing-the-one-way-fingerprint">Hashing — the one-way fingerprint</a></li><li><a href="#a-brief-history-why-cryptography-matters-beyond-computers">A brief history — why cryptography matters beyond computers</a></li><li><a href="#kerckhoffs-s-principle-a-foundational-design-rule">Kerckhoffs's principle — a foundational design rule</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've already met cryptography scattered throughout this course — Base64 encoding in the CTF Zone, password hashing in Path 10, AES and RSA in ransomware's mechanics (Path 17). This path starts from zero and builds the foundation that makes every one of those moments make real sense, rather than feeling like scattered vocabulary.</p>
-<h2>The three things people confuse constantly</h2>
+<h2 id="the-three-things-people-confuse-constantly">The three things people confuse constantly</h2>
 <p>Almost everyone new to security mixes up three genuinely different concepts. Getting this distinction solid, right now, will save you real confusion for the rest of this course:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -149,36 +163,36 @@
 <td>No — one-way, by design</td>
 </tr>
 </tbody></table></div>
-<h2>Encoding — not security at all</h2>
+<h2 id="encoding-not-security-at-all">Encoding — not security at all</h2>
 <p>This course's CTF Zone crypto challenges already demonstrated this directly: Base64 is <strong>encoding</strong>, not encryption — anyone can decode it instantly, with no secret required. Encoding exists purely to represent data in a different, more convenient format (binary data as printable text, for instance) — it provides zero confidentiality. Treating encoded data as "protected" is a genuinely common, genuinely dangerous real-world mistake.</p>
-<h2>Encryption — scrambling with a recoverable secret</h2>
+<h2 id="encryption-scrambling-with-a-recoverable-secret">Encryption — scrambling with a recoverable secret</h2>
 <p><strong>Encryption</strong> transforms readable data ("plaintext") into unreadable data ("ciphertext") using a <strong>key</strong> — and critically, it's designed to be reversed by anyone holding the correct key, and only by them. This path's next two lessons cover the two major families in depth: <strong>symmetric</strong> encryption (one shared key locks and unlocks) and <strong>asymmetric</strong> encryption (a public key locks, a different private key unlocks).</p>
 <p>A simple, ancient example to build intuition — the <strong>Caesar cipher</strong>, referenced back in this course's CTF Zone: shift every letter forward by a fixed number of positions in the alphabet.</p>
-<pre><code>Plaintext:  ATTACK AT DAWN
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Plaintext:  ATTACK AT DAWN
 Key:        shift by 3
 Ciphertext: DWWDFN DW GDZQ
-</code></pre>
+</code></pre></div>
 <p>This is genuinely, trivially breakable (there are only 25 possible shifts to try), but it demonstrates the core idea every modern cipher builds on: a transformation, controlled by a key, that's easy to reverse <em>if you know the key</em> and hard to reverse if you don't.</p>
-<h2>Hashing — the one-way fingerprint</h2>
+<h2 id="hashing-the-one-way-fingerprint">Hashing — the one-way fingerprint</h2>
 <p><strong>Hashing</strong> takes data of any size and produces a fixed-size output (a "hash" or "digest") — and, critically, this process is deliberately <strong>one-way</strong>: there's no key to recover the original data from its hash, by design. This is exactly why Path 10's passwords-and-hashing lesson insists passwords be <em>hashed</em>, never encrypted, for storage: even the service storing your password should never be able to recover its plaintext value, only verify a match by hashing whatever you type and comparing.</p>
-<pre><code>SHA-256("password123") = ef92b778bafe771e89245b89ecbc08a44... (always the same output for this exact input)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>SHA-256("password123") = ef92b778bafe771e89245b89ecbc08a44... (always the same output for this exact input)
 SHA-256("password124") = 8a9c1b5a...  (completely different output — even a tiny input change scrambles everything)
-</code></pre>
+</code></pre></div>
 <p>That last property — a tiny input change producing a completely different output — is called the <strong>avalanche effect</strong>, and it's exactly what makes hashing useful for detecting <em>any</em> tampering with data, not just passwords.</p>
-<h2>A brief history — why cryptography matters beyond computers</h2>
+<h2 id="a-brief-history-why-cryptography-matters-beyond-computers">A brief history — why cryptography matters beyond computers</h2>
 <p>Cryptography is far older than computing itself, and knowing a little of that history helps ground why the field is structured the way it is today. Military and diplomatic communication drove cryptography's development for millennia — the Caesar cipher above genuinely was used by Roman military commanders; centuries later, the German Enigma machine's mechanical rotor-based encryption, and the Allied codebreaking effort at Bletchley Park (involving Alan Turing, widely regarded as a founder of computer science) that eventually broke it, is often cited as a pivotal moment in World War II and a direct ancestor of modern computing itself. The core lesson that keeps repeating across this entire history, right up to the present day: a cipher that seems unbreakable to its own designers often has a flaw invisible to them but findable by dedicated, motivated adversaries — which is exactly why "never roll your own crypto" (a phrase you'll see repeated throughout this path) isn't overcautious advice, but the hard-won, historically-proven lesson of a field with a long track record of confident designers being wrong.</p>
-<h2>Kerckhoffs's principle — a foundational design rule</h2>
+<h2 id="kerckhoffs-s-principle-a-foundational-design-rule">Kerckhoffs's principle — a foundational design rule</h2>
 <p>A specific historical lesson worth naming directly, since it shapes essentially every modern cryptographic system: <strong>Kerckhoffs's principle</strong>, formulated in the 19th century, states that a cryptographic system should remain secure even if everything about it — the algorithm, the implementation, the design — is publicly known, with the sole exception of the key. This is precisely why AES and RSA (covered in the next two lessons) are open, published, publicly-scrutinized algorithms rather than secret proprietary designs — a system's security should never depend on attackers not knowing <em>how</em> it works, only on them not having the <em>specific secret key</em>. A corollary worth internalizing: "security through obscurity" (hiding how a system works, hoping attackers won't figure it out) is not a substitute for genuine cryptographic security, and a design that only holds up as long as its inner workings stay secret should be treated as fundamentally broken, not merely unproven.</p>
 <p>Ask: "Do I need to get the original data back?" If yes, and you don't mind anyone being able to reverse it, that's <strong>encoding</strong>. If yes, but only someone with a secret should be able to, that's <strong>encryption</strong>. If no — you only ever need to <em>verify</em>, never <em>recover</em> — that's <strong>hashing</strong>.</p>
 <p>Why is it a serious security mistake to "encrypt" a password with a reversible scheme instead of hashing it, even if the encryption key itself is kept perfectly secret?</p>
-<details><summary>Show answer</summary>Encryption is designed to be reversible by anyone holding the key — which means whoever controls that key (the service operator, or an attacker who steals it) can recover every user's actual plaintext password at once. Hashing has no key to steal in the first place; even the service itself cannot recover the original password, only verify a match. Since password reuse across sites is extremely common (Path 00's passwords lesson), a reversible scheme turns a single leaked key into a mass password-recovery event across every user, while a properly hashed database (even if stolen) requires attackers to crack each hash individually — dramatically slower and, with a strong unique password, often practically infeasible.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Encryption is designed to be reversible by anyone holding the key — which means whoever controls that key (the service operator, or an attacker who steals it) can recover every user's actual plaintext password at once. Hashing has no key to steal in the first place; even the service itself cannot recover the original password, only verify a match. Since password reuse across sites is extremely common (Path 00's passwords lesson), a reversible scheme turns a single leaked key into a mass password-recovery event across every user, while a properly hashed database (even if stolen) requires attackers to crack each hash individually — dramatically slower and, with a strong unique password, often practically infeasible.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Plaintext / ciphertext</strong> — readable original data, and its encrypted, unreadable form.</li>
 <li><strong>Key</strong> — the secret value controlling an encryption/decryption operation.</li>
 <li><strong>Encoding</strong> — a reversible data format transformation with no secrecy property.</li>
 <li><strong>Avalanche effect</strong> — a tiny input change producing a drastically different hash output.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Encoding, encryption, and hashing are three genuinely different tools, distinguished by whether a secret is involved and whether the transformation is meant to be reversed.</li>
 <li>Encoding (like Base64) provides zero confidentiality — it's a format change, not protection.</li>
@@ -192,7 +206,8 @@ SHA-256("password124") = 8a9c1b5a...  (completely different output — even a ti
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">Symmetric Encryption</a></p>
 <nav class="pager"><span></span><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">Symmetric Encryption →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

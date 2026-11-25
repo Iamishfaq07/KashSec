@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,28 +119,42 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Intercepting Mobile Traffic</nav>
-    <div class="md" id="content"><article><h1>Intercepting Mobile Traffic</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html" aria-current="page">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.9 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Intercepting Mobile Traffic</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-apps-resist-interception">Why apps resist interception</a></li><li><a href="#bypassing-pinning-with-frida">Bypassing pinning with Frida</a></li><li><a href="#objection-a-more-targeted-alternative">Objection — a more targeted alternative</a></li><li><a href="#network-security-config-pinning-without-touching-code">Network Security Config — pinning without touching code</a></li><li><a href="#what-to-look-for-once-traffic-is-visible">What to look for once traffic is visible</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 13's lab setup lesson got Burp configured to see mobile traffic in principle. This lesson covers the reality: many production apps actively fight back against exactly this, using <strong>certificate pinning</strong>, and you'll learn how (and why) to work around it in your own authorized lab.</p>
-<h2>Why apps resist interception</h2>
+<h2 id="why-apps-resist-interception">Why apps resist interception</h2>
 <p>A standard Burp Suite MITM setup works by presenting Burp's own certificate to the app instead of the real server's — the app trusts it (because you installed Burp's CA certificate, per the lab setup lesson), decrypts through Burp, and Burp forwards the traffic on. <strong>Certificate pinning</strong> defeats this specific technique: the app hardcodes which exact certificate (or public key) it expects from its real server, and rejects <em>any</em> other certificate — including a perfectly valid one from your device's trusted certificate store — refusing to connect if the fingerprint doesn't match exactly.</p>
-<h2>Bypassing pinning with Frida</h2>
+<h2 id="bypassing-pinning-with-frida">Bypassing pinning with Frida</h2>
 <p><strong><a href="https://frida.re/">Frida</a></strong> is a free, powerful dynamic instrumentation toolkit — it lets you inject JavaScript into a running app's process and hook (intercept and modify) specific function calls at runtime, without needing the app's source code.</p>
-<pre><code class="language-bash">pip install frida-tools
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">pip install frida-tools
 frida-ps -U                                    # list processes on a connected/rooted device
 frida -U -f com.example.vulnerableapp -l ssl-pinning-bypass.js --no-pause
-</code></pre>
+</code></pre></div>
 <p>A popular, actively maintained community script — often called <code>ssl-pinning-bypass.js</code> or similar, widely available for free — hooks into the app's certificate-checking function and forces it to always report "valid," regardless of what certificate is actually presented. This isn't circumventing cryptography at all — it's simply patching, at runtime, the specific code the app uses to <em>decide</em> whether to trust a certificate, which is exactly why it requires root and a live, instrumentable process rather than any cryptographic weakness.</p>
-<h2>Objection — a more targeted alternative</h2>
+<h2 id="objection-a-more-targeted-alternative">Objection — a more targeted alternative</h2>
 <p><strong><a href="https://github.com/sensepost/objection">Objection</a></strong>, built on top of Frida, packages many common bypasses (including SSL pinning) into ready-made commands, making this workflow considerably faster once you understand what's happening underneath:</p>
-<pre><code class="language-bash">objection -g com.example.vulnerableapp explore
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">objection -g com.example.vulnerableapp explore
 # Inside the objection shell:
 android sslpinning disable
-</code></pre>
-<h2>Network Security Config — pinning without touching code</h2>
+</code></pre></div>
+<h2 id="network-security-config-pinning-without-touching-code">Network Security Config — pinning without touching code</h2>
 <p>On modern Android, certificate pinning is increasingly configured declaratively rather than in application code, through a <strong>Network Security Config</strong> XML file referenced from the manifest — worth checking for specifically during the APK analysis pass from Path 13.4, since it's often faster to identify (and sometimes even to patch out) than hunting for pinning logic buried in decompiled Java:</p>
-<pre><code class="language-xml">&lt;!-- res/xml/network_security_config.xml --&gt;
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">xml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-xml">&lt;!-- res/xml/network_security_config.xml --&gt;
 &lt;network-security-config&gt;
     &lt;domain-config&gt;
         &lt;domain includeSubdomains="true"&gt;api.example.com&lt;/domain&gt;
@@ -149,18 +163,19 @@ android sslpinning disable
         &lt;/pin-set&gt;
     &lt;/domain-config&gt;
 &lt;/network-security-config&gt;
-</code></pre>
+</code></pre></div>
 <p>Because this file is plain, unobfuscated XML sitting in the decompiled resources folder, a tester can — with apktool's rebuild capability from Path 13.4 — simply delete or relax the <code>pin-set</code> entry, then re-sign and reinstall the modified APK, bypassing pinning entirely without touching Frida at all. This is a genuinely faster path than runtime instrumentation whenever it's available, and worth checking for before reaching for Frida/Objection as the default first move.</p>
-<h2>What to look for once traffic is visible</h2>
+<h2 id="what-to-look-for-once-traffic-is-visible">What to look for once traffic is visible</h2>
 <p>Once pinning is bypassed and Burp can see the app's real traffic, apply everything from Path 11 directly: unencrypted parameters, IDOR opportunities in API calls (Path 11/10), tokens or API keys visible in headers (this course's CTF Zone's hidden-headers challenge), and — specifically mobile-relevant — whether the app falls back to <em>any</em> plaintext HTTP endpoints at all, even briefly during startup or analytics calls.</p>
 <p>Certificate pinning adds real engineering overhead and complicates an app's own maintenance (the pinned certificate must be updated before the server's real certificate expires, or the app breaks entirely) — many apps, especially smaller or less security-mature ones, skip it entirely, meaning the basic Burp setup from the lab setup lesson works immediately with no bypass needed at all.</p>
 <p>Some apps check whether they're running on a rooted/jailbroken device and refuse to function (or silently limit functionality) if so — Objection includes bypass commands for common root-detection techniques as well (<code>android root disable</code>), and this exact cat-and-mouse dynamic between apps trying to detect tampering and testers bypassing that detection is a recurring theme throughout real mobile security work.</p>
 <p>Using your rooted emulator and Frida (or Objection), attempt to bypass certificate pinning on one of this path's recommended vulnerable practice apps, or any app you've built yourself with pinning deliberately enabled. Confirm success by capturing its traffic in Burp afterward and finding at least one interesting request/response pair.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Certificate pinning raises the bar for traffic interception but doesn't make it impossible — runtime instrumentation tools like Frida can patch an app's own trust decision at the exact moment it's made, which is exactly why defense-in-depth (proper server-side authorization, not relying on pinning alone) matters as much on mobile as everywhere else in this course.</p>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/mobile-api-security.html">Mobile API Security</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">← Mobile Authentication &amp; Biometrics</a><a href="/lesson/13-mobile-security/mobile-api-security.html">Mobile API Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

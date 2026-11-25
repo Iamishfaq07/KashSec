@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,36 +119,50 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Mobile Device Management (MDM)</nav>
-    <div class="md" id="content"><article><h1>Mobile Device Management (MDM)</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html" aria-current="page">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.16 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 16 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Mobile Device Management (MDM)</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-mdm-actually-does">What MDM actually does</a></li><li><a href="#corporate-owned-vs-byod-two-genuinely-different-models">Corporate-owned vs. BYOD: two genuinely different models</a></li><li><a href="#containerization-solving-the-byod-privacy-tension">Containerization: solving the BYOD privacy tension</a></li><li><a href="#why-mdm-matters-for-the-security-fundamentals-covered-earlier-in-this-path">Why MDM matters for the security fundamentals covered earlier in this path</a></li><li><a href="#the-genuine-privacy-tension-worth-naming-honestly">The genuine privacy tension worth naming honestly</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every lesson so far has focused on a single app's security. This lesson zooms out to how organizations manage security across an entire fleet of mobile devices at once — directly connecting to Path 24's device-trust-posture lesson, now applied specifically to phones and tablets.</p>
-<h2>What MDM actually does</h2>
+<h2 id="what-mdm-actually-does">What MDM actually does</h2>
 <p><strong>Mobile Device Management (MDM)</strong> software lets an organization enforce security policy, deploy apps, and remotely manage a fleet of mobile devices — setting password requirements, enforcing encryption, remotely wiping a lost or stolen device, and controlling which apps can be installed, all centrally, without requiring an administrator to physically handle each device.</p>
-<h2>Corporate-owned vs. BYOD: two genuinely different models</h2>
+<h2 id="corporate-owned-vs-byod-two-genuinely-different-models">Corporate-owned vs. BYOD: two genuinely different models</h2>
 <ul>
 <li><strong>Corporate-owned devices (COBO/COPE)</strong> — the organization owns the device outright, giving MDM full control over its configuration, exactly the strongest enforcement position but with obvious cost and flexibility tradeoffs</li>
 <li><strong>BYOD (Bring Your Own Device)</strong> — directly connecting to Path 24's remote-work lesson's coverage of this exact tension: an employee's personal device is enrolled in MDM, but the organization doesn't own it, creating a genuine balance to strike between security control and personal privacy</li>
 </ul>
-<h2>Containerization: solving the BYOD privacy tension</h2>
+<h2 id="containerization-solving-the-byod-privacy-tension">Containerization: solving the BYOD privacy tension</h2>
 <p>Modern MDM solutions commonly use <strong>containerization</strong> (also called work profiles on Android) — creating a genuinely separate, encrypted, managed workspace on a personal device, containing only work apps and data, entirely isolated from the user's personal apps and data on the same physical phone. The organization can enforce policy and even remotely wipe the work container without ever touching (or even being able to see) the user's personal photos, messages, or apps.</p>
-<h2>Why MDM matters for the security fundamentals covered earlier in this path</h2>
+<h2 id="why-mdm-matters-for-the-security-fundamentals-covered-earlier-in-this-path">Why MDM matters for the security fundamentals covered earlier in this path</h2>
 <ul>
 <li><strong>Enforcing encryption and passcode requirements</strong> device-wide, directly connecting to Path 06's applied-crypto principles and Path 00's passwords lesson, applied at fleet scale rather than trusting each individual user's own choices</li>
 <li><strong>App allow-listing</strong> — restricting which apps can be installed at all, directly reducing exposure to the sideloading and malicious-app risks from the previous lesson</li>
 <li><strong>Remote wipe</strong> — a genuine, high-value corrective control (Path 10's control-types lesson) for a lost or stolen device, preventing the data-extraction risks covered throughout the insecure-storage and authentication lessons from ever mattering if the device itself falls into the wrong hands</li>
 <li><strong>Conditional access</strong> — directly extending Path 24's Zero Trust device-posture concept: an unmanaged or non-compliant device can be denied access to corporate resources entirely, regardless of whether the user's credentials are otherwise valid</li>
 </ul>
-<h2>The genuine privacy tension worth naming honestly</h2>
+<h2 id="the-genuine-privacy-tension-worth-naming-honestly">The genuine privacy tension worth naming honestly</h2>
 <p>Even with containerization, MDM enrollment involves real tradeoffs an employee should understand — some MDM configurations retain visibility into device-level information (location, installed app inventory, network activity) beyond just the work container, and the specific boundaries vary meaningfully by product and configuration. This is exactly the same "be deliberate and transparent about the tradeoff, not just assume it's fine" principle Path 09's family-privacy lesson raised for parental monitoring, applied here to the employer-employee relationship instead.</p>
 <p>Why does containerization specifically address the core tension in BYOD security, rather than just being a nice-to-have feature?</p>
-<details><summary>Show answer</summary>Without containerization, an organization enforcing meaningful security policy on a personal device (remote wipe capability, mandatory encryption, app restrictions) would need visibility and control over the <em>entire device</em> — including the user's personal photos, messages, and unrelated apps — creating a genuine, reasonable reason for an employee to resist enrollment entirely, since accepting corporate security policy would mean surrendering control over clearly personal, unrelated data. Containerization resolves this by creating a genuinely separate, isolated managed workspace: the organization gets full enforcement capability over the work container specifically (encryption, remote wipe, app control), while the user's personal profile remains genuinely outside the organization's reach, addressing the legitimate privacy concern directly rather than asking the employee to simply trust that the organization won't misuse broader access it doesn't actually need to have in the first place.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Without containerization, an organization enforcing meaningful security policy on a personal device (remote wipe capability, mandatory encryption, app restrictions) would need visibility and control over the <em>entire device</em> — including the user's personal photos, messages, and unrelated apps — creating a genuine, reasonable reason for an employee to resist enrollment entirely, since accepting corporate security policy would mean surrendering control over clearly personal, unrelated data. Containerization resolves this by creating a genuinely separate, isolated managed workspace: the organization gets full enforcement capability over the work container specifically (encryption, remote wipe, app control), while the user's personal profile remains genuinely outside the organization's reach, addressing the legitimate privacy concern directly rather than asking the employee to simply trust that the organization won't misuse broader access it doesn't actually need to have in the first place.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>MDM (Mobile Device Management)</strong> — software for centrally enforcing security policy and managing a fleet of mobile devices.</li>
 <li><strong>Containerization / work profile</strong> — a separate, encrypted, organization-managed workspace isolated from a personal device's personal data.</li>
 <li><strong>COBO/COPE</strong> — corporate-owned device ownership models, giving an organization full device control.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>MDM extends Path 24's Zero Trust device-posture concept to fleet-scale mobile device management, enforcing encryption, app restrictions, and remote wipe centrally.</li>
 <li>Containerization resolves BYOD's core privacy tension by creating a genuinely isolated, organization-managed work profile separate from an employee's personal data on the same device.</li>
@@ -156,7 +170,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">Mobile Security Careers &amp; Certifications</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">← Mobile Malware &amp; App Store Security</a><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">Mobile Security Careers &amp; Certifications →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

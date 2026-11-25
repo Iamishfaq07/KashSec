@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,49 +119,63 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Business logic &amp; chains</nav>
-    <div class="md" id="content"><article><h1>Business logic flaws &amp; chaining bugs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html" aria-current="page">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.10 &nbsp;·&nbsp; <time datetime="2026-09-23">Updated Sep 23, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Business logic flaws &amp; chaining bugs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-makes-business-logic-flaws-different">What makes business logic flaws different</a></li><li><a href="#classic-business-logic-flaw-patterns">Classic business logic flaw patterns</a></li><li><a href="#race-conditions-timing-based-logic-flaws">Race conditions — timing-based logic flaws</a></li><li><a href="#oauth-flow-logic-flaws">OAuth flow logic flaws</a></li><li><a href="#the-real-skill-thinking-like-a-creative-user-not-just-an-attacker">The real skill: thinking like a creative user, not just an attacker</a></li><li><a href="#chaining-combining-multiple-medium-findings-into-critical">Chaining — combining multiple &quot;medium&quot; findings into &quot;critical&quot;</a></li><li><a href="#lab-business-logic-hunting-practice">🧪 Lab — Business logic hunting practice</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The bugs covered so far — SQLi, XSS, IDOR — all have a recognisable <em>technical</em> signature a scanner could theoretically flag. <strong>Business logic flaws</strong> are different: the code works exactly as written, with no technical vulnerability at all — the <em>design itself</em> has a flaw that only a human thinking like an attacker (or a creative user) would spot. This is where experienced hunters consistently find what automated tooling never will.</p>
-<h2>What makes business logic flaws different</h2>
+<h2 id="what-makes-business-logic-flaws-different">What makes business logic flaws different</h2>
 <p>Recall Path 11.9's brief mention of this category. A SQL injection is a <strong>technical</strong> mistake — input isn't properly parameterised. A business logic flaw might have <strong>flawless</strong> code from a purely technical standpoint, but the <em>sequence of allowed actions</em> itself creates an exploitable scenario the developers never anticipated.</p>
-<h2>Classic business logic flaw patterns</h2>
+<h2 id="classic-business-logic-flaw-patterns">Classic business logic flaw patterns</h2>
 <h3>Price/quantity manipulation</h3>
-<pre><code>Intended flow: Add item to cart → quantity: 1 → price: $100
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Intended flow: Add item to cart → quantity: 1 → price: $100
 Exploited flow: Add item to cart → quantity: -1 → price: -$100
                 (some systems then CREDIT the attacker's account balance!)
-</code></pre>
+</code></pre></div>
 <p>Negative quantities, negative prices, or quantities exceeding available stock are all classic checks developers sometimes forget to validate — because the <em>UI</em> only ever lets you select positive integers, the developer assumes the <em>API</em> never needs to check for anything else (directly echoing Path 05.3's "never trust the client" lesson).</p>
 <h3>Coupon/discount code abuse</h3>
-<pre><code>Intended flow: Apply ONE discount code per order
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Intended flow: Apply ONE discount code per order
 Exploited flow: Apply the SAME discount code multiple times in rapid
                 succession before the "already used" flag is written to
                 the database — a race condition (see below) allowing
                 the discount to stack far beyond intended limits
-</code></pre>
+</code></pre></div>
 <h3>Workflow step-skipping</h3>
-<pre><code>Intended flow: Step 1 (enter details) → Step 2 (verify email) →
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Intended flow: Step 1 (enter details) → Step 2 (verify email) →
                Step 3 (payment) → Account activated
 Exploited flow: Submit Step 3's request directly, without ever
                 completing Step 2's email verification — if the
                 server only checks "is this a valid session token"
                 rather than "has this user actually completed step 2"
-</code></pre>
+</code></pre></div>
 <h3>Referral/reward program abuse</h3>
-<pre><code>Intended flow: Refer a friend → both parties get $10 credit
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Intended flow: Refer a friend → both parties get $10 credit
 Exploited flow: Create fake "friend" accounts (multiple emails,
                 same person) → refer yourself repeatedly →
                 accumulate unlimited credit
-</code></pre>
+</code></pre></div>
 <h3>Password reset / account recovery logic flaws</h3>
-<pre><code>Intended flow: Reset token is single-use, expires in 15 minutes
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Intended flow: Reset token is single-use, expires in 15 minutes
 Exploited flow: Reset token doesn't actually get invalidated after
                 use, or doesn't expire — an old, previously-used
                 reset link found in an old email still works months later
-</code></pre>
-<h2>Race conditions — timing-based logic flaws</h2>
+</code></pre></div>
+<h2 id="race-conditions-timing-based-logic-flaws">Race conditions — timing-based logic flaws</h2>
 <p>A <strong>race condition</strong> exploits the tiny window between a system <strong>checking</strong> a condition and <strong>acting</strong> on it — if an attacker can fire multiple requests fast enough, they can squeeze through that window multiple times before the first request's effects are fully recorded.</p>
-<pre><code class="language-python">#!/usr/bin/env python3
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
 """
 race-condition-test.py — Fire concurrent requests to test for race conditions
 (only against systems you're authorized to test).
@@ -183,11 +197,11 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=20) as pool:
 
 success_count = results.count(200)
 print(f"Successful redemptions: {success_count} (expected: 1)")
-</code></pre>
+</code></pre></div>
 <p>If a single-use gift card, discount code, or "claim your free item" action succeeds more than once when fired concurrently, that's a genuine, often high-severity race condition — and increasingly well-understood and actively hunted across major bounty programs today.</p>
-<h2>OAuth flow logic flaws</h2>
+<h2 id="oauth-flow-logic-flaws">OAuth flow logic flaws</h2>
 <p>OAuth ("Sign in with Google/GitHub/Facebook") deserves its own specific attention, since its multi-step, multi-party redirect flow creates exactly the kind of "developer assumption" surface this lesson focuses on. A few patterns worth checking systematically: <strong>redirect_uri validation gaps</strong> — if an app doesn't strictly validate the <code>redirect_uri</code> parameter against an exact allowlist, an attacker can sometimes redirect the OAuth authorization code to their own server instead of the legitimate app, hijacking the login flow entirely; <strong>state parameter misuse</strong> — the <code>state</code> parameter exists specifically to prevent CSRF (Path 05.4) on the OAuth callback, and its absence or predictability lets an attacker link their own OAuth session to a victim's account; and <strong>account-linking confusion</strong> — if an app links accounts by email address alone without verifying the OAuth provider actually confirmed that email, an attacker can sometimes create an account at a <em>different</em> OAuth provider using a victim's email (one that doesn't verify ownership as strictly) and get automatically linked into the victim's existing account. Each of these is, at its core, the exact same "the code works as written, but the workflow's assumptions don't hold" pattern as every other business logic flaw in this lesson — just applied to a widely-reused, multi-party protocol most developers integrate without fully understanding.</p>
-<h2>The real skill: thinking like a creative user, not just an attacker</h2>
+<h2 id="the-real-skill-thinking-like-a-creative-user-not-just-an-attacker">The real skill: thinking like a creative user, not just an attacker</h2>
 <p>Business logic hunting rewards a specific mindset shift: instead of asking <em>"what technical exploit can I try here?"</em>, ask <em><strong>"what did the developer assume would always be true, that I could make false?"</strong></em></p>
 <p>Useful prompts to ask of every workflow you test:</p>
 <ul>
@@ -198,10 +212,10 @@ print(f"Successful redemptions: {success_count} (expected: 1)")
 <li>What happens if <strong>two different user roles</strong> interact with the same object (a regular user and an admin both editing the same order simultaneously)?</li>
 <li>Does the <strong>UI</strong> enforce a rule that the <strong>API</strong> doesn't independently re-verify?</li>
 </ul>
-<h2>Chaining — combining multiple "medium" findings into "critical"</h2>
+<h2 id="chaining-combining-multiple-medium-findings-into-critical">Chaining — combining multiple "medium" findings into "critical"</h2>
 <p>Recall Path 14.2's worked example — chaining is where genuinely impressive, high-reward bug bounty findings often come from. Individually modest findings, combined into a realistic attack scenario, frequently justify a <strong>much higher severity</strong> than any single piece alone.</p>
 <p>A well-written chained report explicitly walks through the <strong>full narrative</strong>: "First, the stored XSS (Finding 1) executes in the victim's browser. Because the session cookie lacks HttpOnly (Finding 2), the malicious script can read and exfiltrate it directly. Using that stolen session, the attacker then exploits the IDOR (Finding 3) to change the victim's account email and take over the account entirely." This single narrative, submitted as one cohesive report (referencing each underlying technical detail), is dramatically more compelling — and typically rewarded far more generously — than three separate, disconnected medium-severity submissions.</p>
-<h2>🧪 Lab — Business logic hunting practice</h2>
+<h2 id="lab-business-logic-hunting-practice">🧪 Lab — Business logic hunting practice</h2>
 <ol>
 <li>On <a href="https://portswigger.net/web-security/logic-flaws">PortSwigger's Business logic vulnerabilities labs</a>, work through every lab — this category isn't covered by an automated scanner-style checklist, so hands-on practice here is uniquely valuable.</li>
 <li>On your shortlisted program (Path 15.2) or any legal practice target, deliberately test a multi-step workflow (signup, checkout, referral) using every "creative user" prompt listed above.</li>
@@ -209,13 +223,13 @@ print(f"Successful redemptions: {success_count} (expected: 1)")
 <li>Write up any finding — even a minor one — using Path 15.4's report structure, explicitly explaining the <strong>business assumption</strong> that was violated, since this is often the hardest part of a logic-flaw report for a triager to quickly grasp without your clear explanation.</li>
 </ol>
 <p>A checkout page's JavaScript prevents users from entering a negative quantity in the cart UI. Is the underlying add-to-cart API endpoint therefore safe from negative-quantity abuse?</p>
-<details><summary>Show answer</summary>Not necessarily — this is a direct application of Path 05.3's core lesson. The JavaScript-based UI restriction is a <strong>client-side</strong> control that a user can trivially bypass by sending a crafted request directly (via Burp Repeater, curl, or any HTTP client) with a negative quantity value. Only a <strong>server-side</strong> validation check on the actual API endpoint provides real protection — the UI restriction alone is a UX nicety, not a security control, exactly as established back in Path 05.3 and repeatedly reinforced throughout Path 11.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Not necessarily — this is a direct application of Path 05.3's core lesson. The JavaScript-based UI restriction is a <strong>client-side</strong> control that a user can trivially bypass by sending a crafted request directly (via Burp Repeater, curl, or any HTTP client) with a negative quantity value. Only a <strong>server-side</strong> validation check on the actual API endpoint provides real protection — the UI restriction alone is a UX nicety, not a security control, exactly as established back in Path 05.3 and repeatedly reinforced throughout Path 11.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Business logic flaw</strong> — an exploitable design assumption in a workflow, distinct from a technical code-level bug.</li>
 <li><strong>Race condition</strong> — exploiting the timing gap between a check and its corresponding action.</li>
 <li><strong>Chaining</strong> — combining multiple individually modest findings into one higher-severity, realistic attack narrative.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Business logic flaws exploit workflow assumptions, not technical code mistakes — automated scanners rarely find them.</li>
 <li>Classic patterns include price/quantity manipulation, coupon abuse, step-skipping, referral abuse, and reset-token flaws.</li>
@@ -232,7 +246,8 @@ print(f"Successful redemptions: {success_count} (expected: 1)")
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">Race conditions, deep dive</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">← Hunting XSS &amp; injection bugs</a><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">Race conditions, deep dive →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

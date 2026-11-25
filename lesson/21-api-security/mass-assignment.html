@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,20 +119,34 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · Mass Assignment &amp; Excessive Data Exposure</nav>
-    <div class="md" id="content"><article><h1>Mass Assignment &amp; Excessive Data Exposure</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html" aria-current="page">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.13 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Mass Assignment &amp; Excessive Data Exposure</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#mass-assignment">Mass Assignment</a></li><li><a href="#excessive-data-exposure">Excessive Data Exposure</a></li><li><a href="#quick-testing-tips">Quick testing tips</a></li><li><a href="#hands-on-lab-hunt-both-bugs-in-one-flow">🧪 Hands-on lab — hunt both bugs in one flow</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Two related (and extremely common) problems that appear when APIs accept or return more than they should. Together they make up OWASP's API3 category — "broken object property level authorization" — because both are, at heart, a missing check on which <em>fields</em> a caller is allowed to touch, rather than which <em>object</em>.</p>
 <p>:::</p>
-<h2>Mass Assignment</h2>
+<h2 id="mass-assignment">Mass Assignment</h2>
 <p><strong>Definition:</strong> The API automatically binds client-supplied fields to internal objects without an allow-list, letting an attacker set properties they should never control.</p>
 <h3>Classic example</h3>
 <p>Registration endpoint expects:</p>
-<pre><code class="language-json">{ "email": "user@example.com", "password": "..." }
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">json</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-json">{ "email": "user@example.com", "password": "..." }
+</code></pre></div>
 <p>Attacker sends:</p>
-<pre><code class="language-json">{ "email": "user@example.com", "password": "...", "isAdmin": true, "role": "admin" }
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">json</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-json">{ "email": "user@example.com", "password": "...", "isAdmin": true, "role": "admin" }
+</code></pre></div>
 <p>If the framework or code does <code>User.create(req.body)</code> (or equivalent), the attacker just became an admin.</p>
 <h3>Where it appears</h3>
 <ul>
@@ -149,16 +163,16 @@
 </ol>
 <h3>A second worked example: mass assignment through a "harmless" field</h3>
 <p>Not every mass-assignment bug is as obvious as <code>isAdmin</code>. Consider a "submit expense report" endpoint:</p>
-<pre><code class="language-json">{ "amount": 45.00, "category": "meals", "status": "pending_review" }
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">json</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-json">{ "amount": 45.00, "category": "meals", "status": "pending_review" }
+</code></pre></div>
 <p>The frontend only ever sends <code>amount</code> and <code>category</code> — <code>status</code> is meant to be set exclusively by the approval workflow. But the endpoint accepts and stores any field present in the body, so a user submits:</p>
-<pre><code class="language-json">{ "amount": 4500.00, "category": "meals", "status": "approved" }
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">json</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-json">{ "amount": 4500.00, "category": "meals", "status": "approved" }
+</code></pre></div>
 <p>...and their own expense report is instantly self-approved. Nothing about this looks like a classic "admin" field — which is exactly why mass assignment bugs are so easy to miss in code review. Any field that represents workflow state, ownership, or a value the server is supposed to compute is a candidate.</p>
-<h2>Excessive Data Exposure</h2>
+<h2 id="excessive-data-exposure">Excessive Data Exposure</h2>
 <p><strong>Definition:</strong> The API returns more data than the client needs (or should be allowed to see), relying on the front-end to hide it.</p>
 <h3>Classic example</h3>
-<pre><code class="language-json">GET /api/users/me
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">json</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-json">GET /api/users/me
 {
   "id": 42,
   "name": "Alice",
@@ -167,7 +181,7 @@
   "internalNotes": "VIP - do not ban",  // 💥
   "ssn": "123-45-6789"                  // 💥
 }
-</code></pre>
+</code></pre></div>
 <p>The mobile app only displays name and email, but the extra fields are still in the response for anyone who looks.</p>
 <h3>Why it happens</h3>
 <ul>
@@ -183,7 +197,7 @@
 </ul>
 <p>:::warn
 "We'll filter it on the client" is the single most common excuse behind excessive data exposure, and it fails every time someone bypasses the client entirely — which any attacker with Burp or curl does as a matter of routine. If a field shouldn't be visible, it shouldn't be sent.</p>
-<h2>Quick testing tips</h2>
+<h2 id="quick-testing-tips">Quick testing tips</h2>
 <p><strong>Mass assignment:</strong></p>
 <ul>
 <li>Intercept a legitimate create/update request</li>
@@ -196,7 +210,7 @@
 <li>Compare what the UI shows versus what the API returned</li>
 <li>Check for fields that sound sensitive (<code>hash</code>, <code>internal</code>, <code>debug</code>, <code>notes</code>, <code>raw</code>, <code>token</code>)</li>
 </ul>
-<h2>🧪 Hands-on lab — hunt both bugs in one flow</h2>
+<h2 id="hands-on-lab-hunt-both-bugs-in-one-flow">🧪 Hands-on lab — hunt both bugs in one flow</h2>
 <ol>
 <li><p>Pick a "create" or "update" action in an app you're authorized to test (profile update, comment creation, expense submission, etc.).</p>
 </li>
@@ -217,16 +231,16 @@
 <li><p>A developer says allow-listing writable fields is "extra work for every endpoint." What's the argument for doing it anyway?</p>
 </li>
 </ol>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Both problems come from the same root: <strong>the server trusted the client too much and was too generous with data</strong>. Explicit allow-lists for input and explicit schemas for output fix the large majority of cases — and both are cheap to build in from the start, expensive to retrofit once dozens of endpoints already auto-bind and auto-serialize everything.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Mass assignment</strong> — accepting more input fields than intended, letting a client set properties it shouldn't control</li>
 <li><strong>Excessive data exposure</strong> — returning more response fields than intended, relying on the client to hide the rest</li>
 <li><strong>Allow-list</strong> — an explicit list of permitted fields, safer than trying to block a list of forbidden ones</li>
 <li><strong>Serializer</strong> — the layer responsible for converting an internal object into the JSON actually sent to a client</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Mass assignment and excessive data exposure are two sides of the same missing discipline: never bind raw client input straight to internal objects, and never serialize entire internal objects straight into a response. An explicit allow-list on the way in and an explicit schema on the way out closes both.</p>
 <h3>References</h3>
 <ul>
@@ -235,7 +249,8 @@
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html">OWASP Mass Assignment Cheat Sheet</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/webhook-security.html">← Webhook Security</a><a href="/lesson/21-api-security/api-gateway-security.html">API Gateway Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

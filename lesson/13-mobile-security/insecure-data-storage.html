@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Insecure Data Storage</nav>
-    <div class="md" id="content"><article><h1>Insecure Data Storage</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html" aria-current="page">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.7 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Insecure Data Storage</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#where-apps-store-data-locally">Where apps store data locally</a></li><li><a href="#hunting-for-insecure-storage-hands-on">Hunting for insecure storage, hands-on</a></li><li><a href="#what-bad-looks-like">What &quot;bad&quot; looks like</a></li><li><a href="#backups-an-often-overlooked-leak-path">Backups — an often-overlooked leak path</a></li><li><a href="#logs-and-clipboard-two-more-overlooked-leak-paths">Logs and clipboard — two more overlooked leak paths</a></li><li><a href="#the-correct-approach-using-the-platform-keystore-keychain">The correct approach — using the platform Keystore/Keychain</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This is OWASP Mobile Top 10 item #9, and consistently one of the most common findings in real mobile security assessments — apps storing sensitive data locally without encryption, trusting the sandbox alone (Path 13's fundamentals lesson) to protect it, when the sandbox boundary is exactly what a rooted device or a stolen, unlocked phone bypasses.</p>
-<h2>Where apps store data locally</h2>
+<h2 id="where-apps-store-data-locally">Where apps store data locally</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -153,9 +167,9 @@
 <td>Underused — many apps skip it in favor of simpler (insecure) options</td>
 </tr>
 </tbody></table></div>
-<h2>Hunting for insecure storage, hands-on</h2>
+<h2 id="hunting-for-insecure-storage-hands-on">Hunting for insecure storage, hands-on</h2>
 <p>Using ADB against a rooted emulator (Path 13's lab setup lesson) with an app installed:</p>
-<pre><code class="language-bash">adb shell
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">adb shell
 run-as com.example.vulnerableapp    # only works on debuggable apps without root
 # or, with root:
 su
@@ -166,30 +180,30 @@ cat shared_prefs/*.xml              # check for plaintext secrets
 
 ls databases/
 sqlite3 databases/app.db ".dump"    # dump the entire local database
-</code></pre>
+</code></pre></div>
 <p>On real (non-debug) production apps, <code>run-as</code> won't work without matching debuggable flags — this is exactly why the earlier lab setup lesson emphasized getting proper root access on your test emulator, which bypasses this restriction entirely.</p>
-<h2>What "bad" looks like</h2>
-<pre><code class="language-xml">&lt;!-- shared_prefs/user_data.xml — a real anti-pattern --&gt;
+<h2 id="what-bad-looks-like">What "bad" looks like</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">xml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-xml">&lt;!-- shared_prefs/user_data.xml — a real anti-pattern --&gt;
 &lt;map&gt;
     &lt;string name="auth_token"&gt;eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYWRtaW4ifQ...&lt;/string&gt;
     &lt;string name="password"&gt;SuperSecret123&lt;/string&gt;
 &lt;/map&gt;
-</code></pre>
+</code></pre></div>
 <p>Anyone with root access to the device (or physical access to a backup, covered below) can read this file directly, in plain text, with no exploitation required at all — this is a <em>configuration</em> failure, not a technical vulnerability requiring exploitation.</p>
-<h2>Backups — an often-overlooked leak path</h2>
+<h2 id="backups-an-often-overlooked-leak-path">Backups — an often-overlooked leak path</h2>
 <p>Android's <code>adb backup</code> feature (and iOS's iTunes/Finder backups) can capture an app's local data entirely, including everything covered above, <strong>unless the app explicitly opts out</strong>:</p>
-<pre><code class="language-xml">&lt;!-- AndroidManifest.xml --&gt;
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">xml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-xml">&lt;!-- AndroidManifest.xml --&gt;
 &lt;application android:allowBackup="false" ...&gt;
-</code></pre>
+</code></pre></div>
 <p>Checking for <code>android:allowBackup="true"</code> (or its absence, which defaults to allowing backups on many Android versions) during the APK analysis from the previous lesson is a genuinely quick, high-value check — an app storing sensitive unencrypted data with backups enabled can leak that entire dataset to anyone with brief physical access to an unlocked device and a computer.</p>
-<h2>Logs and clipboard — two more overlooked leak paths</h2>
+<h2 id="logs-and-clipboard-two-more-overlooked-leak-paths">Logs and clipboard — two more overlooked leak paths</h2>
 <p>Beyond persistent storage, two transient data paths regularly leak sensitive information without anyone noticing until it's flagged. <strong>System logs</strong> (readable via <code>adb logcat</code> on a debug-enabled or rooted device) are a genuinely common accidental leak: developers routinely <code>Log.d("token", authToken)</code> during development and forget to strip it before shipping to production, and unlike a crash that would get noticed immediately, a stray debug log line can persist through many release cycles unnoticed since nothing about the app's visible behavior changes:</p>
-<pre><code class="language-bash">adb logcat | grep -i "token\|password\|secret"
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">adb logcat | grep -i "token\|password\|secret"
+</code></pre></div>
 <p>The <strong>clipboard</strong> is the second overlooked path — any app can read whatever's currently on the system clipboard on many Android versions (more recent versions have added notifications and restrictions, but older or unpatched devices remain exposed), meaning a password manager or banking app that copies a password or OTP code to the clipboard for convenience is briefly exposing that value to any other app on the device that chooses to poll clipboard contents. Checking both of these during an assessment — not just the persistent storage locations covered above — rounds out a genuinely thorough insecure-storage review.</p>
-<h2>The correct approach — using the platform Keystore/Keychain</h2>
+<h2 id="the-correct-approach-using-the-platform-keystore-keychain">The correct approach — using the platform Keystore/Keychain</h2>
 <p>Both platforms provide a hardware-backed secure storage mechanism specifically designed for secrets: the <strong>Android Keystore</strong> and <strong>iOS Keychain</strong>. Data stored here is encrypted using keys that never leave secure hardware (on supporting devices), meaning even root access alone typically can't directly extract the raw secret the way it can with a plain SharedPreferences file.</p>
-<pre><code class="language-java">// Simplified illustration — using Android's EncryptedSharedPreferences
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">java</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-java">// Simplified illustration — using Android's EncryptedSharedPreferences
 // (built on top of the Keystore) instead of plain SharedPreferences:
 EncryptedSharedPreferences.create(
     "secure_prefs",
@@ -198,14 +212,15 @@ EncryptedSharedPreferences.create(
     EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
     EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
 );
-</code></pre>
+</code></pre></div>
 <p>Everything in this lesson — reading local storage, checking backup settings — must only be practiced against your own test devices and apps you built or have explicit authorization to test (the vulnerable practice apps referenced throughout this path are ideal). Extracting data from someone else's device, even one you have brief physical access to, without authorization, is unauthorized access.</p>
 <p>Using DIVA or InsecureBankv2 (installed in the lab setup lesson) on your rooted emulator, find at least one piece of sensitive data stored insecurely — check SharedPreferences and the local SQLite database. Document exactly what you found, where, and what the correct fix would look like (Keystore-backed encrypted storage, or simply not storing that data locally at all).</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Insecure local storage requires zero exploitation to abuse — just root access or a backup extraction and the willingness to look. This makes it one of the highest-yield, lowest-effort findings in mobile testing, and exactly why checking local storage should be one of the very first things you do in any mobile security assessment.</p>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">Mobile Authentication &amp; Biometrics</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">← Reverse Engineering Mobile Apps</a><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">Mobile Authentication &amp; Biometrics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

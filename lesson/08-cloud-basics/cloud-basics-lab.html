@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · Cloud Basics Hands-On Lab</nav>
-    <div class="md" id="content"><article><h1>Cloud Basics Hands-On Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html" aria-current="page">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.14 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cloud Basics Hands-On Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#setting-up-a-free-tier-account">Setting up a free-tier account</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#where-this-connects-forward">Where this connects forward</a></li><li><a href="#path-complete">🎓 Path complete</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This capstone lab gets you hands-on with a real, free-tier cloud account before Path 16's more advanced cloud security lab — building comfort with the console and CLI first, so that lab's security-focused content lands on a solid practical foundation.</p>
-<h2>Setting up a free-tier account</h2>
+<h2 id="setting-up-a-free-tier-account">Setting up a free-tier account</h2>
 <p>Create a free account with <strong><a href="https://aws.amazon.com/free/">AWS Free Tier</a></strong> (the most widely referenced provider throughout this path and Path 16) — it provides genuinely usable, if limited, resource allowances for 12 months, sufficient for every task in this lab.</p>
 <p>Before doing anything else, go to <strong>Billing → Budgets</strong> and set up a free billing alert (e.g., notify if spend exceeds $1). Free tier limits are generous but finite, and accidentally exceeding them produces a real charge — a billing alert is a simple, essential safety net worth setting up in your very first five minutes with any cloud account.</p>
-<h2>Tasks</h2>
+<h2 id="tasks">Tasks</h2>
 <ol>
 <li><p><strong>Launch a virtual machine (IaaS, hands-on).</strong> Using the EC2 console, launch a free-tier-eligible virtual machine instance. Connect to it via SSH (Path 03's terminal skills apply directly), and confirm you can run basic commands on it — this is IaaS in practice: you're responsible for everything from the OS upward, per this path's shared responsibility lesson.</p>
 </li>
@@ -146,11 +160,11 @@
 </li>
 </ol>
 <p>For everything you built in this lab (the EC2 instance, the S3 bucket, the IAM user, the security group), write out — using the framework from this path's shared responsibility lesson — exactly what AWS was responsible for securing versus what you were responsible for configuring correctly. Be specific about what could have gone wrong at each layer if you'd misconfigured it.</p>
-<h2>Where this connects forward</h2>
+<h2 id="where-this-connects-forward">Where this connects forward</h2>
 <p>You're now ready for Path 16's cloud security lesson and flAWS lab with genuine hands-on context behind every concept it references — buckets, IAM roles, security groups, and the instance metadata service will all be concrete, not abstract, the moment you encounter them there.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Cloud security concepts remain abstract until you've actually clicked through a console, run a CLI command, and watched a misconfiguration produce a real (if contained, free-tier) consequence yourself — this lab's deliberate "create it correctly, then briefly misconfigure it, then fix it again" pattern across storage and networking is exactly the hands-on repetition that makes Path 16's more advanced material land immediately rather than requiring a second pass.</p>
-<h2>🎓 Path complete</h2>
+<h2 id="path-complete">🎓 Path complete</h2>
 <p>You've now covered what cloud computing actually is and the IaaS/PaaS/SaaS spectrum, the major providers and their equivalent services, object storage and bucket misconfiguration risk, VPCs/subnets/security groups and the instance metadata service, IAM and the principle of least privilege applied to cloud identities, the shared responsibility model, and hands-on practice with a real free-tier account. You're now genuinely prepared for Path 16's cloud security material.</p>
 <h3>References</h3>
 <ul>
@@ -159,7 +173,8 @@
 </ul>
 <p><strong>Explore more →</strong> <a href="/lesson/16-advanced/">Path 16 — Advanced Cyber Topics</a> · <a href="/lesson/">Back to all paths</a></p>
 <nav class="pager"><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">← Cloud Security Careers &amp; Certifications</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

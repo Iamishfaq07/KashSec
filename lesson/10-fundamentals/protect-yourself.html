@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,20 +119,34 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · MFA, updates, backups</nav>
-    <div class="md" id="content"><article><h1>Protect yourself: practical hardening</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html" aria-current="page">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.13 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Protect yourself: practical hardening</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#defense-in-depth-the-core-philosophy">Defense in depth — the core philosophy</a></li><li><a href="#1-passwords-the-foundation">1. Passwords — the foundation</a></li><li><a href="#2-multi-factor-authentication-turn-it-on-everywhere">2. Multi-factor authentication — turn it on everywhere</a></li><li><a href="#3-updates-patch-promptly">3. Updates — patch promptly</a></li><li><a href="#4-device-hardening-basics">4. Device hardening basics</a></li><li><a href="#5-network-hardening-at-home">5. Network hardening at home</a></li><li><a href="#6-backups-your-availability-insurance">6. Backups — your availability insurance</a></li><li><a href="#7-awareness-habits-becoming-phishing-resistant">7. Awareness habits — becoming &quot;phishing-resistant&quot;</a></li><li><a href="#8-social-media-and-osint-self-hygiene">8. Social media and OSINT self-hygiene</a></li><li><a href="#9-mobile-specific-hardening">9. Mobile-specific hardening</a></li><li><a href="#10-digital-privacy-beyond-security">10. Digital privacy beyond security</a></li><li><a href="#a-prioritised-action-list-for-this-week">A prioritised action list for this week</a></li><li><a href="#security-is-a-practice-not-a-product">Security is a practice, not a product</a></li><li><a href="#lab-personal-security-audit">🧪 Lab — Personal security audit</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Time for the practical payoff of this entire path. Here's a genuinely thorough personal security checklist — the exact set of changes worth making to your own devices and accounts this week.</p>
-<h2>Defense in depth — the core philosophy</h2>
+<h2 id="defense-in-depth-the-core-philosophy">Defense in depth — the core philosophy</h2>
 <p>No single control is perfect. <strong>Defense in depth</strong> means layering multiple, independent controls so that if one fails, others still protect you — the same principle as the kill chain lesson, applied to your personal life.</p>
-<h2>1. Passwords — the foundation</h2>
+<h2 id="1-passwords-the-foundation">1. Passwords — the foundation</h2>
 <ul>
 <li><strong>Install a password manager today</strong> if you don't have one: Bitwarden (free, open-source) or 1Password are excellent choices.</li>
 <li>Let it <strong>generate</strong> long, random, unique passwords for every account — you should not know most of your own passwords.</li>
 <li>Set one very strong, memorable <strong>master password</strong> (a long passphrase) for the manager itself, and enable MFA on the manager account.</li>
 <li>Run your existing passwords through <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> — change anything flagged as breached, especially if reused elsewhere.</li>
 </ul>
-<h2>2. Multi-factor authentication — turn it on everywhere</h2>
+<h2 id="2-multi-factor-authentication-turn-it-on-everywhere">2. Multi-factor authentication — turn it on everywhere</h2>
 <p>Priority order for enabling MFA:</p>
 <ol>
 <li><strong>Email accounts first</strong> — email is the "master key" that can reset almost everything else.</li>
@@ -142,7 +156,7 @@
 <li><strong>Work accounts.</strong></li>
 </ol>
 <p>Prefer, in order of strength: <strong>hardware key (FIDO2/YubiKey)</strong> &gt; <strong>authenticator app (TOTP)</strong> &gt; <strong>SMS</strong> (better than nothing, but vulnerable to SIM-swapping — avoid if better options exist).</p>
-<h2>3. Updates — patch promptly</h2>
+<h2 id="3-updates-patch-promptly">3. Updates — patch promptly</h2>
 <p>Most real-world exploitation targets <strong>known, already-patched</strong> vulnerabilities that victims simply hadn't installed yet — not exotic zero-days. Turn on automatic updates for:</p>
 <ul>
 <li>Your OS (Windows Update, macOS Software Update, Linux <code>apt upgrade</code>)</li>
@@ -150,7 +164,7 @@
 <li>Apps, especially anything internet-facing (browsers, PDF readers, messaging apps)</li>
 <li>Router/IoT firmware (commonly neglected — check manually every few months)</li>
 </ul>
-<h2>4. Device hardening basics</h2>
+<h2 id="4-device-hardening-basics">4. Device hardening basics</h2>
 <ul>
 <li><strong>Full-disk encryption</strong> — BitLocker (Windows), FileVault (macOS), LUKS (Linux). Protects your data if a device is lost or stolen.</li>
 <li><strong>Screen lock</strong> with a real PIN/password/biometric, short auto-lock timeout.</li>
@@ -158,28 +172,28 @@
 <li><strong>Uninstall unused software</strong> — every installed app is potential attack surface, even if you never open it.</li>
 <li><strong>Review app permissions</strong> periodically (camera, mic, location) — revoke anything that doesn't need it.</li>
 </ul>
-<h2>5. Network hardening at home</h2>
+<h2 id="5-network-hardening-at-home">5. Network hardening at home</h2>
 <ul>
 <li>Change the router's <strong>default admin password</strong> immediately — this is one of the most common real-world compromises (Mirai botnet territory from the malware lesson).</li>
 <li>Use <strong>WPA3</strong> (or WPA2 at minimum) for Wi-Fi, never WEP or open networks.</li>
 <li>Consider a <strong>separate guest network</strong> for visitors and IoT devices, isolated from your main devices.</li>
 <li>Disable <strong>WPS</strong> (WiFi Protected Setup) — historically riddled with vulnerabilities.</li>
 </ul>
-<h2>6. Backups — your availability insurance</h2>
+<h2 id="6-backups-your-availability-insurance">6. Backups — your availability insurance</h2>
 <p>Follow the <strong>3-2-1 rule</strong>: <strong>3</strong> copies of important data, on <strong>2</strong> different types of media, with <strong>1</strong> copy off-site (cloud or physically elsewhere).</p>
 <ul>
 <li>Automate backups so you don't rely on remembering.</li>
 <li><strong>Test restoring</strong> from backup occasionally — an untested backup is a hope, not a plan.</li>
 <li>This is your single best defence against ransomware: if your files are safely backed up elsewhere, an encryption attack loses most of its leverage over you.</li>
 </ul>
-<h2>7. Awareness habits — becoming "phishing-resistant"</h2>
+<h2 id="7-awareness-habits-becoming-phishing-resistant">7. Awareness habits — becoming "phishing-resistant"</h2>
 <ul>
 <li>Apply the verification checklist from the previous lesson to anything urgent, financial, or credential-related.</li>
 <li>Hover over links before clicking; check the actual domain, not just the display text.</li>
 <li>Be suspicious of <strong>any</strong> unexpected attachment, even from known contacts (their account may be compromised).</li>
 <li>When in doubt, navigate to the site <strong>directly</strong> (type the URL or use a bookmark) rather than clicking a link in an email.</li>
 </ul>
-<h2>8. Social media and OSINT self-hygiene</h2>
+<h2 id="8-social-media-and-osint-self-hygiene">8. Social media and OSINT self-hygiene</h2>
 <p>Recall Path 10's kill chain — reconnaissance often starts with public social media. A quick self-audit:</p>
 <ul>
 <li>Search your own name; see what a stranger (or attacker) would find in 5 minutes.</li>
@@ -187,11 +201,11 @@
 <li>Be mindful of oversharing real-time location, travel plans, and workplace details publicly.</li>
 <li>Consider what a spear-phisher could learn about you from public info alone — that's exactly the reconnaissance an attacker would do (Path 14 teaches this from the offensive side).</li>
 </ul>
-<h2>9. Mobile-specific hardening</h2>
+<h2 id="9-mobile-specific-hardening">9. Mobile-specific hardening</h2>
 <p>Phones deserve their own quick pass beyond "device hardening basics" above, since they carry a different risk profile — always-on location, a payment method, and typically far more accounts logged in simultaneously than a laptop. Worth doing specifically on mobile: review which apps have background location access (most don't need it), disable Bluetooth and Wi-Fi auto-connect to unknown networks (a classic public-space attack vector), install apps only from official stores rather than sideloaded APKs/IPAs, and check for a "Find My Device" / remote-wipe feature being active in case of loss or theft. Path 13's mobile security material goes considerably deeper into the attacker's side of this — worth returning to once you're comfortable here.</p>
-<h2>10. Digital privacy beyond security</h2>
+<h2 id="10-digital-privacy-beyond-security">10. Digital privacy beyond security</h2>
 <p>Security (keeping attackers out) and privacy (limiting what's collected and shared about you even by legitimate parties) overlap but aren't identical — you can be perfectly secure against hackers while still leaking enormous amounts of personal data to advertisers, data brokers, and the services you use every day. A few starting habits: review and trim third-party app permissions connected to your Google/Microsoft/Apple account (many people have dozens of forgotten OAuth grants from apps they used once years ago), consider a privacy-respecting browser or extension that blocks third-party trackers, and periodically check what a basic people-search site reveals about you publicly. Path 09's digital privacy path is dedicated entirely to this adjacent, equally important topic.</p>
-<h2>A prioritised action list for this week</h2>
+<h2 id="a-prioritised-action-list-for-this-week">A prioritised action list for this week</h2>
 <p>If you do nothing else from this lesson, do these five things, roughly in this order:</p>
 <ol>
 <li>Install a password manager, start migrating your most important accounts.</li>
@@ -200,9 +214,9 @@
 <li>Turn on automatic OS/browser updates.</li>
 <li>Set up one automated, tested backup for anything you couldn't bear to lose.</li>
 </ol>
-<h2>Security is a practice, not a product</h2>
+<h2 id="security-is-a-practice-not-a-product">Security is a practice, not a product</h2>
 <p>No single purchase or checklist makes you "done." Security is an ongoing practice — reviewing settings periodically, staying aware of new scam patterns, and maintaining healthy scepticism without becoming paranoid or paralysed. The goal is <strong>reasonable, sustainable</strong> protection, not perfection.</p>
-<h2>🧪 Lab — Personal security audit</h2>
+<h2 id="lab-personal-security-audit">🧪 Lab — Personal security audit</h2>
 <p>Go through this checklist against your own real accounts and devices, right now:</p>
 <ul>
 <li> Password manager installed and in active use</li>
@@ -217,14 +231,14 @@
 </ul>
 <p>Whatever's unchecked, pick one to actually complete before moving to the next lesson. Small, real action beats a perfect plan you never start.</p>
 <p>Why is enabling MFA on your <strong>email account</strong> specifically considered higher priority than almost any other account?</p>
-<details><summary>Show answer</summary>Email is typically the <strong>account recovery mechanism</strong> for nearly everything else — banking, social media, work accounts. If an attacker controls your email, they can usually trigger "forgot password" resets to take over most of your other accounts too. It's the single highest-leverage account to protect.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Email is typically the <strong>account recovery mechanism</strong> for nearly everything else — banking, social media, work accounts. If an attacker controls your email, they can usually trigger "forgot password" resets to take over most of your other accounts too. It's the single highest-leverage account to protect.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Defense in depth</strong> — layering multiple independent controls.</li>
 <li><strong>3-2-1 backup rule</strong> — 3 copies, 2 media types, 1 off-site.</li>
 <li><strong>Password manager</strong> — tool that generates/stores unique strong passwords per account.</li>
 <li><strong>FIDO2 / TOTP / SMS MFA</strong> — in decreasing order of security strength.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Layer multiple defences; no single control is perfect.</li>
 <li>Password manager + MFA on email first are the two highest-leverage actions.</li>
@@ -241,7 +255,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/incident-response-basics.html">Incident Response Basics</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/security-policies-awareness.html">← Security Policies &amp; Awareness Training</a><a href="/lesson/10-fundamentals/incident-response-basics.html">Incident Response Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

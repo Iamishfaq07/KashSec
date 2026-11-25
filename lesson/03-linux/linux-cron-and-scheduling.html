@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,39 +119,53 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Linux Cron &amp; Scheduling</nav>
-    <div class="md" id="content"><article><h1>Linux Cron &amp; Scheduling</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html" aria-current="page">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.18 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 18 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Linux Cron &amp; Scheduling</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-cron-actually-does">What cron actually does</a></li><li><a href="#reading-a-crontab-entry">Reading a crontab entry</a></li><li><a href="#system-wide-vs-per-user-cron">System-wide vs. per-user cron</a></li><li><a href="#cron-as-a-persistence-mechanism">Cron as a persistence mechanism</a></li><li><a href="#systemd-timers-the-modern-alternative">systemd timers: the modern alternative</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 07 covered Windows Task Scheduler as a common persistence mechanism. This lesson covers Linux's equivalent — <strong>cron</strong> — both as a genuinely essential administrative tool and as exactly the same kind of attacker technique worth recognizing.</p>
-<h2>What cron actually does</h2>
+<h2 id="what-cron-actually-does">What cron actually does</h2>
 <p><strong>cron</strong> runs commands automatically on a defined schedule — a backup script every night, a log rotation every week, a monitoring check every five minutes — without requiring anyone to manually trigger it.</p>
-<h2>Reading a crontab entry</h2>
-<pre><code># minute hour day-of-month month day-of-week command
+<h2 id="reading-a-crontab-entry">Reading a crontab entry</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code># minute hour day-of-month month day-of-week command
 30    2    *      *      *     /usr/local/bin/backup.sh
-</code></pre>
+</code></pre></div>
 <p>This example runs <code>backup.sh</code> at 2:30 AM, every day, every month — the five time fields (minute, hour, day-of-month, month, day-of-week) let you express nearly any recurring schedule, with <code>*</code> meaning "every."</p>
-<pre><code class="language-bash">crontab -l          # list your own scheduled jobs
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">crontab -l          # list your own scheduled jobs
 crontab -e          # edit your own scheduled jobs
 sudo crontab -l -u username   # view another user's scheduled jobs (as root)
-</code></pre>
-<h2>System-wide vs. per-user cron</h2>
+</code></pre></div>
+<h2 id="system-wide-vs-per-user-cron">System-wide vs. per-user cron</h2>
 <p>Beyond each individual user's own crontab, Linux also supports system-wide scheduled jobs in <code>/etc/cron.d/</code>, <code>/etc/cron.daily/</code>, and similar locations — directly connecting back to the filesystem-hierarchy lesson's coverage of <code>/etc</code> as the single most security-relevant directory on the system.</p>
-<h2>Cron as a persistence mechanism</h2>
+<h2 id="cron-as-a-persistence-mechanism">Cron as a persistence mechanism</h2>
 <p>Exactly mirroring Path 07's Windows Task Scheduler coverage: a malicious cron job — added to a compromised user's crontab, or dropped into <code>/etc/cron.d/</code> if the attacker has root — will keep re-executing on schedule, surviving a simple process kill or even a reboot, making it a genuine and commonly-used persistence technique in real Linux compromises.</p>
 <p>Directly extending the recognizing-compromise habit from Path 07: periodically reviewing <code>crontab -l</code> for your own account, and system-wide cron locations under <code>/etc</code>, for anything unfamiliar is a genuinely valuable, low-effort investigation habit — particularly after any suspected compromise.</p>
-<h2>systemd timers: the modern alternative</h2>
+<h2 id="systemd-timers-the-modern-alternative">systemd timers: the modern alternative</h2>
 <p>Modern Linux systems increasingly use <strong>systemd timers</strong> instead of (or alongside) traditional cron, integrating scheduling directly with the systemd service management covered in the process-management lesson:</p>
-<pre><code class="language-bash">systemctl list-timers        # list all active systemd timers
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">systemctl list-timers        # list all active systemd timers
+</code></pre></div>
 <p>Functionally similar to cron, but tied more tightly into systemd's logging and dependency management — worth recognizing by name even if cron remains more common in casual, day-to-day scripting.</p>
 <p>Why does a malicious cron job represent a more durable threat than simply running a malicious process directly?</p>
-<details><summary>Show answer</summary>A process running directly can be discovered and killed (using the `kill` command from the process-management lesson), and it disappears entirely if the system reboots. A cron job, by contrast, is a standing <em>instruction</em> stored in a crontab file — even if the currently-running instance is killed, the scheduled entry remains, and cron will simply launch it again at the next scheduled time, surviving both a kill and a full reboot. This is exactly why cron (and its Windows Task Scheduler counterpart from Path 07) is such a commonly used persistence mechanism: it doesn't just run malicious code once, it guarantees that code keeps coming back on a schedule until the underlying crontab entry itself is found and removed.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A process running directly can be discovered and killed (using the `kill` command from the process-management lesson), and it disappears entirely if the system reboots. A cron job, by contrast, is a standing <em>instruction</em> stored in a crontab file — even if the currently-running instance is killed, the scheduled entry remains, and cron will simply launch it again at the next scheduled time, surviving both a kill and a full reboot. This is exactly why cron (and its Windows Task Scheduler counterpart from Path 07) is such a commonly used persistence mechanism: it doesn't just run malicious code once, it guarantees that code keeps coming back on a schedule until the underlying crontab entry itself is found and removed.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>cron</strong> — Linux's time-based job scheduler, running commands automatically on a defined recurring schedule.</li>
 <li><strong>crontab</strong> — the file (per-user or system-wide) defining a set of scheduled cron jobs.</li>
 <li><strong>systemd timer</strong> — the modern systemd-integrated alternative to traditional cron scheduling.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>cron runs commands automatically on a schedule, essential for backups, maintenance, and monitoring — and, in the wrong hands, a durable attacker persistence mechanism that survives both process termination and reboots.</li>
 <li>Both per-user crontabs and system-wide locations under <code>/etc</code> deserve periodic review, exactly mirroring the scheduled-task scrutiny Path 07 established for Windows.</li>
@@ -159,7 +173,8 @@ sudo crontab -l -u username   # view another user's scheduled jobs (as root)
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/linux-logging-basics.html">Linux Logging Basics</a></p>
 <nav class="pager"><a href="/lesson/03-linux/ssh-and-remote-access.html">← SSH &amp; Remote Access</a><a href="/lesson/03-linux/linux-logging-basics.html">Linux Logging Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

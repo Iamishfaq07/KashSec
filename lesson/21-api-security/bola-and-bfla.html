@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · BOLA &amp; BFLA — the two most common API authorization failures</nav>
-    <div class="md" id="content"><article><h1>BOLA &amp; BFLA — the two most common API authorization failures</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html" aria-current="page">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.11 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>BOLA &amp; BFLA — the two most common API authorization failures</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#bola-broken-object-level-authorization">BOLA — Broken Object Level Authorization</a></li><li><a href="#bfla-broken-function-level-authorization">BFLA — Broken Function Level Authorization</a></li><li><a href="#relationship-between-the-two">Relationship between the two</a></li><li><a href="#hands-on-lab-systematic-authorization-testing">🧪 Hands-on lab — systematic authorization testing</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>These two items sit at the top of the OWASP API Security Top 10 for a reason: together they account for the largest share of real-world API breaches, and both come from the same root mistake — checking <em>who</em> someone is without checking <em>what they're allowed to touch or do</em>.</p>
 <p>:::</p>
-<h2>BOLA — Broken Object Level Authorization</h2>
+<h2 id="bola-broken-object-level-authorization">BOLA — Broken Object Level Authorization</h2>
 <p>Also known as <strong>IDOR</strong> (Insecure Direct Object Reference).</p>
 <p><strong>Definition:</strong> The API lets you access or modify an object just by knowing (or guessing) its identifier, without checking that you are allowed to touch <em>that particular object</em>.</p>
 <h3>Classic example</h3>
-<pre><code>GET /api/v1/orders/1001     → returns your order
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>GET /api/v1/orders/1001     → returns your order
 GET /api/v1/orders/1002     → returns someone else's order 💥
-</code></pre>
+</code></pre></div>
 <p>The server checked that you were logged in, but never checked that order 1002 belongs to you.</p>
 <h3>Why it's so common</h3>
 <ul>
@@ -141,8 +155,8 @@ GET /api/v1/orders/1002     → returns someone else's order 💥
 </ul>
 <h3>A second worked example: BOLA through a nested resource</h3>
 <p>BOLA doesn't only hide in the obvious "change the ID in the URL" case. Consider:</p>
-<pre><code>GET /api/v1/teams/77/invoices/501
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>GET /api/v1/teams/77/invoices/501
+</code></pre></div>
 <p>A developer correctly checks that the requesting user belongs to team 77. But they forget to check that invoice 501 <em>actually belongs to</em> team 77 — it might belong to team 12. If invoice IDs are global and sequential, an attacker on team 77 can simply iterate the invoice ID and read every other team's invoices, despite the team-membership check technically passing every time. This is why "check the parent object" is not the same as "check the specific object being returned."</p>
 <h3>How to find it</h3>
 <ol>
@@ -153,16 +167,16 @@ GET /api/v1/orders/1002     → returns someone else's order 💥
 </ol>
 <h3>How to fix it</h3>
 <p>On every request that touches an object:</p>
-<pre><code class="language-text">if (object.owner != current_user &amp;&amp; !current_user.has_permission("read:any")):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-text">if (object.owner != current_user &amp;&amp; !current_user.has_permission("read:any")):
     return 403
-</code></pre>
+</code></pre></div>
 <p>Prefer opaque, non-sequential IDs (UUIDs) as defense-in-depth, but <strong>never rely on obscurity alone</strong> — a UUID stops casual guessing, not a determined attacker who obtained one ID through another channel (a shared link, a leaked log, a previous response).</p>
-<h2>BFLA — Broken Function Level Authorization</h2>
+<h2 id="bfla-broken-function-level-authorization">BFLA — Broken Function Level Authorization</h2>
 <p><strong>Definition:</strong> The API lets a user call an administrative or privileged function they should not have access to.</p>
 <h3>Classic example</h3>
-<pre><code>DELETE /api/v1/users/55          → normal user can delete accounts
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>DELETE /api/v1/users/55          → normal user can delete accounts
 POST   /api/v1/admin/settings    → normal user can change global settings
-</code></pre>
+</code></pre></div>
 <p>Often the UI simply hides the button, but the endpoint still works.</p>
 <h3>A second worked example: BFLA via HTTP method</h3>
 <p>An API correctly restricts <code>POST /api/v1/products/501</code> (creating a product) to admin roles. But the developer forgot that <code>DELETE /api/v1/products/501</code> exists too, wired to the same resource but implemented by a different engineer months later, and never added the same role check. A regular user, simply trying every HTTP method against a resource they can already <code>GET</code>, discovers they can delete products outright. This is a common pattern: authorization checks get added method-by-method, and it only takes one missed method to open a hole.</p>
@@ -178,7 +192,7 @@ POST   /api/v1/admin/settings    → normal user can change global settings
 <li>Deny by default</li>
 <li>Never rely on the front-end to hide functionality — a hidden button is not a security control</li>
 </ul>
-<h2>Relationship between the two</h2>
+<h2 id="relationship-between-the-two">Relationship between the two</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -204,7 +218,7 @@ POST   /api/v1/admin/settings    → normal user can change global settings
 </tr>
 </tbody></table></div>
 <p>Many real bugs are a combination of both: a regular user calling an admin-only function (BFLA) against an object that isn't even theirs (BOLA) — for example, a normal user calling <code>DELETE /api/v1/admin/users/55</code> and succeeding both because the function had no role check and because there was also no check that user 55 was even related to them.</p>
-<h2>🧪 Hands-on lab — systematic authorization testing</h2>
+<h2 id="hands-on-lab-systematic-authorization-testing">🧪 Hands-on lab — systematic authorization testing</h2>
 <ol>
 <li>Set up (or use) a vulnerable-by-design API lab such as OWASP crAPI or vAPI.</li>
 <li>Create two separate accounts, A and B.</li>
@@ -214,7 +228,7 @@ POST   /api/v1/admin/settings    → normal user can change global settings
 <li>For every method on every endpoint you found (GET, POST, PUT, PATCH, DELETE), check whether an unprivileged user can call it even if the UI never exposes a button for it.</li>
 <li>Document each finding: endpoint, expected authorization, actual behavior.</li>
 </ol>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>If you only test one class of vulnerability in APIs, test <strong>object-level authorization</strong>. It is responsible for a massive share of real-world API breaches.</p>
 <p>:::challenge
 Find a public or demo API (or a lab such as crAPI / vAPI). Create two users and systematically change object IDs. Document every place where authorization is missing.</p>
@@ -223,14 +237,14 @@ Find a public or demo API (or a lab such as crAPI / vAPI). Create two users and 
 <li>Explain why "the UI never shows a delete button for regular users" is not a fix for BFLA.</li>
 <li>Give one concrete reason why using UUIDs instead of sequential IDs reduces but doesn't eliminate BOLA risk.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>IDOR</strong> — Insecure Direct Object Reference, the older/broader term BOLA is the API-specific version of</li>
 <li><strong>Horizontal privilege escalation</strong> — gaining access to another user's data at the same privilege level (BOLA's typical impact)</li>
 <li><strong>Vertical privilege escalation</strong> — gaining a higher privilege level than intended (BFLA's typical impact)</li>
 <li><strong>Deny by default</strong> — a design principle where access is refused unless explicitly granted, rather than allowed unless explicitly refused</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>BOLA and BFLA are both authorization failures at their core, just checking different things — BOLA checks "which object," BFLA checks "which action." Testing both systematically, across every endpoint and every HTTP method, is the single highest-value activity in API security testing.</p>
 <h3>References</h3>
 <ul>
@@ -239,7 +253,8 @@ Find a public or demo API (or a lab such as crAPI / vAPI). Create two users and 
 <li><a href="https://github.com/OWASP/crAPI">OWASP crAPI</a> — a free lab built specifically around these vulnerability classes</li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/api-key-and-secret-management.html">← API Key &amp; Secret Management</a><a href="/lesson/21-api-security/webhook-security.html">Webhook Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

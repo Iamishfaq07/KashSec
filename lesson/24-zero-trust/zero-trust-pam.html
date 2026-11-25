@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,16 +119,30 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Privileged Access Management Under Zero Trust</nav>
-    <div class="md" id="content"><article><h1>Privileged Access Management Under Zero Trust</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html" aria-current="page">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.11 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Privileged Access Management Under Zero Trust</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-privileged-accounts-break-the-never-trust-always-verify-model-by-default">Why privileged accounts break the &quot;never trust, always verify&quot; model by default</a></li><li><a href="#just-in-time-jit-access-the-core-zero-trust-answer">Just-in-Time (JIT) access: the core Zero Trust answer</a></li><li><a href="#the-core-pam-techniques">The core PAM techniques</a></li><li><a href="#hands-on-lab-design-a-jit-elevation-workflow">🧪 Hands-on lab — design a JIT elevation workflow</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every control covered so far in this path applies to ordinary users and services. This lesson covers the highest-stakes identity category of all: privileged accounts — admins, root, domain controllers — where a single compromised credential can undo every other Zero Trust control this path has built.</p>
 <p>:::</p>
-<h2>Why privileged accounts break the "never trust, always verify" model by default</h2>
+<h2 id="why-privileged-accounts-break-the-never-trust-always-verify-model-by-default">Why privileged accounts break the "never trust, always verify" model by default</h2>
 <p>Privileged accounts, historically, are exactly the opposite of Zero Trust: broad, standing (always-active) access, often exempted from the MFA and conditional-access policies applied to regular users specifically <em>because</em> administrators found those controls inconvenient for frequent, urgent work. That convenience is precisely what makes a compromised privileged credential so devastating — it inherits every exemption that was granted for operational convenience.</p>
-<h2>Just-in-Time (JIT) access: the core Zero Trust answer</h2>
+<h2 id="just-in-time-jit-access-the-core-zero-trust-answer">Just-in-Time (JIT) access: the core Zero Trust answer</h2>
 <p>Instead of a privileged account holding standing access permanently, <strong>Just-in-Time access</strong> grants elevated privilege only for a specific, time-boxed window, requested and approved (often through an automated workflow) at the moment it's actually needed, and automatically revoked afterward. This directly extends the continuous verification lesson's principle — access isn't a permanent grant, it's a continuously re-evaluated state — to the accounts where a mistake matters most.</p>
-<h2>The core PAM techniques</h2>
+<h2 id="the-core-pam-techniques">The core PAM techniques</h2>
 <ul>
 <li><strong>Just-in-Time elevation</strong> — no standing admin rights; elevation is requested, approved, time-boxed, and logged</li>
 <li><strong>Privileged session monitoring and recording</strong> — every privileged session is logged and often recorded, since the accounts capable of the most damage deserve the most scrutiny, not an exemption from it</li>
@@ -138,27 +152,28 @@
 <p>:::challenge Evaluate a real PAM gap
 An organization has fully implemented Zero Trust for its 500 regular employees — MFA, device posture, conditional access, all enforced. Its 12 domain administrator accounts use a shared password last rotated two years ago, and MFA is technically enabled but exempted "for operational reasons" during business hours.</p>
 <details><summary>Hint</summary>What does an attacker's realistic best target look like in this environment, given everything else is well-defended?</details>
-<details><summary>Show answer</summary>The domain admin accounts are now the obvious, highest-value target precisely *because* everything else is well-defended — an attacker who can compromise even one of the 12 shared credentials inherits standing, MFA-exempt, broad privileged access that bypasses every other control in the environment. The fix mirrors this lesson's core techniques directly: eliminate the shared password in favor of individual, vaulted, automatically-rotated credentials; remove the business-hours MFA exemption entirely; and replace standing admin access with Just-in-Time elevation so that even a compromised credential doesn't grant usable privilege unless a legitimate elevation request happens to be active at that moment.</details><h2>🧪 Hands-on lab — design a JIT elevation workflow</h2>
+<details><summary>Show answer</summary>The domain admin accounts are now the obvious, highest-value target precisely *because* everything else is well-defended — an attacker who can compromise even one of the 12 shared credentials inherits standing, MFA-exempt, broad privileged access that bypasses every other control in the environment. The fix mirrors this lesson's core techniques directly: eliminate the shared password in favor of individual, vaulted, automatically-rotated credentials; remove the business-hours MFA exemption entirely; and replace standing admin access with Just-in-Time elevation so that even a compromised credential doesn't grant usable privilege unless a legitimate elevation request happens to be active at that moment.</details><h2 id="hands-on-lab-design-a-jit-elevation-workflow">🧪 Hands-on lab — design a JIT elevation workflow</h2>
 <p>Sketch a Just-in-Time access workflow for a hypothetical database administrator who occasionally needs production access: what triggers a request, who approves it, how long the elevation lasts, and what gets logged.</p>
 <ol>
 <li>Why do privileged accounts often end up exempted from controls applied to regular users, and why is that dangerous?</li>
 <li>What does Just-in-Time access change about how elevated privilege is granted?</li>
 <li>Why does a break-glass account need tighter controls than routine privileged access, not looser ones?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Just-in-Time (JIT) access</strong> — elevated privilege granted only for a specific, time-boxed window rather than standing indefinitely</li>
 <li><strong>Break-glass account</strong> — an emergency-access account intended only for genuine outage scenarios, with mandatory logging and review on use</li>
 <li><strong>Credential vaulting</strong> — storing privileged credentials in a managed system rather than memorized or hardcoded, checked out only when needed</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Standing privileged access is one of the largest gaps in Zero Trust rollouts that otherwise look complete — the exact accounts capable of doing the most damage are too often the ones exempted from the controls applied everywhere else. Just-in-Time elevation, session monitoring, tightly controlled break-glass accounts, and credential vaulting bring privileged access management in line with the never-trust-always-verify principle this entire path is built on, closing the gap an attacker would otherwise go looking for first.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53 — Privileged Access Management controls</a> — the control family covering privileged access</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/zero-trust-api-security.html">← Zero Trust for APIs &amp; Microservices</a><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">Zero Trust for Third Parties &amp; Vendor Access →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

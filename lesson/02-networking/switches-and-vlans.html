@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,16 +119,30 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · Switches &amp; VLANs</nav>
-    <div class="md" id="content"><article><h1>Switches &amp; VLANs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html" aria-current="page">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.8 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Switches &amp; VLANs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#switches-connecting-devices-on-the-same-local-network">Switches: connecting devices on the same local network</a></li><li><a href="#vlans-one-physical-switch-several-logical-networks">VLANs: one physical switch, several logical networks</a></li><li><a href="#why-vlans-matter-for-security-specifically">Why VLANs matter for security specifically</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The routing-basics lesson covered routers, which move traffic <em>between</em> networks. This lesson covers the device that moves traffic <em>within</em> a single local network: the <strong>switch</strong> — and the clever trick that lets one switch behave like several separate networks at once.</p>
-<h2>Switches: connecting devices on the same local network</h2>
+<h2 id="switches-connecting-devices-on-the-same-local-network">Switches: connecting devices on the same local network</h2>
 <p>A <strong>switch</strong> connects multiple devices on the same local network, and (unlike an old-fashioned hub, which simply repeats every signal to every port) intelligently learns which device sits on which port, and forwards traffic only to the port that specific device actually lives on. This is meaningfully more efficient and more private than a hub, since other devices on the switch never see traffic that wasn't meant for them in the first place.</p>
-<h2>VLANs: one physical switch, several logical networks</h2>
+<h2 id="vlans-one-physical-switch-several-logical-networks">VLANs: one physical switch, several logical networks</h2>
 <p>A <strong>VLAN (Virtual Local Area Network)</strong> lets a single physical switch be divided into multiple separate, isolated logical networks — devices in different VLANs generally can't talk to each other at all unless something (typically a router, or a firewall) explicitly allows it, even though they're plugged into the exact same physical hardware.</p>
 <p>This is precisely the same segmentation idea covered in Path 24's micro-segmentation lesson and Path 08's cloud subnetting concepts, just implemented at the physical-network layer: instead of buying separate physical switches for, say, a guest Wi-Fi network and an internal staff network, an organization can run both on the same hardware while keeping them logically completely separate.</p>
-<h2>Why VLANs matter for security specifically</h2>
+<h2 id="why-vlans-matter-for-security-specifically">Why VLANs matter for security specifically</h2>
 <ul>
 <li><strong>Containing a compromise</strong> — if a device on the guest VLAN gets compromised, VLAN separation means the attacker doesn't automatically have a path to reach devices on the staff VLAN, directly applying the blast-radius reduction principle covered throughout this course</li>
 <li><strong>IoT and smart-device isolation</strong> — a genuinely common, practical real-world use: putting smart TVs, cameras, and other IoT devices (often built with weaker security practices) on their own VLAN, separate from the devices actually holding sensitive data</li>
@@ -136,13 +150,13 @@
 </ul>
 <p>An attacker who can manipulate specific switch configuration details can sometimes "hop" from one VLAN to another they shouldn't have access to — a genuine attack category covered more fully in Path 12's network security material. Properly configured switches (not accepting untrusted devices as trunk ports, disabling unused ports) meaningfully reduce this risk.</p>
 <p>Why might an organization put its smart office devices (thermostats, security cameras) on a separate VLAN from the network its employee laptops use?</p>
-<details><summary>Show answer</summary>IoT devices like thermostats and cameras are frequently built with weaker security practices than general-purpose computers — less frequent firmware updates, weaker default credentials, and less scrutiny overall. Placing them on a separate VLAN means that if one of these devices is compromised (a genuinely common real-world occurrence), the attacker's access is contained to that VLAN and doesn't automatically extend to the network segment holding employee laptops and sensitive business data — directly applying the blast-radius containment principle that shows up repeatedly throughout this course, from Zero Trust's micro-segmentation to cloud multi-account governance.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>IoT devices like thermostats and cameras are frequently built with weaker security practices than general-purpose computers — less frequent firmware updates, weaker default credentials, and less scrutiny overall. Placing them on a separate VLAN means that if one of these devices is compromised (a genuinely common real-world occurrence), the attacker's access is contained to that VLAN and doesn't automatically extend to the network segment holding employee laptops and sensitive business data — directly applying the blast-radius containment principle that shows up repeatedly throughout this course, from Zero Trust's micro-segmentation to cloud multi-account governance.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Switch</strong> — a device connecting multiple devices on the same local network, forwarding traffic only to the intended destination port.</li>
 <li><strong>VLAN (Virtual Local Area Network)</strong> — a logically isolated network segment running on shared physical switch hardware.</li>
 <li><strong>VLAN hopping</strong> — an attack technique for improperly crossing from one VLAN into another without authorization.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A switch efficiently connects devices on the same local network, forwarding traffic only to its actual destination.</li>
 <li>VLANs let one physical switch host multiple logically-isolated networks, directly applying the same segmentation principle covered throughout this course at the physical-network layer.</li>
@@ -150,7 +164,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/protocols.html">What is a protocol?</a></p>
 <nav class="pager"><a href="/lesson/02-networking/packets.html">← Packets &amp; the OSI layers</a><a href="/lesson/02-networking/protocols.html">What is a protocol? →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

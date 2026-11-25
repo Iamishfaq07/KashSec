@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,41 +119,55 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Text Processing Tools: Beyond grep</nav>
-    <div class="md" id="content"><article><h1>Text Processing Tools: Beyond grep</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html" aria-current="page">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.12 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Text Processing Tools: Beyond grep</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#sed-find-and-replace-at-scale">sed: find and replace, at scale</a></li><li><a href="#awk-column-aware-text-processing">awk: column-aware text processing</a></li><li><a href="#cut-and-sort-simpler-complementary-tools">cut and sort: simpler, complementary tools</a></li><li><a href="#chaining-it-all-together-with-pipes">Chaining it all together with pipes</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The files-and-folders lesson called <code>grep</code> "gold" — and it is. This lesson introduces the rest of the toolkit that, combined with <code>grep</code>, lets you slice, transform, and summarize text data on the command line without ever opening a text editor.</p>
-<h2>sed: find and replace, at scale</h2>
+<h2 id="sed-find-and-replace-at-scale">sed: find and replace, at scale</h2>
 <p><strong><code>sed</code></strong> (stream editor) applies text transformations to every line of input, most commonly for find-and-replace:</p>
-<pre><code class="language-bash">sed 's/old-text/new-text/' file.txt      # replace first match per line
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">sed 's/old-text/new-text/' file.txt      # replace first match per line
 sed 's/old-text/new-text/g' file.txt     # replace every match per line
-</code></pre>
+</code></pre></div>
 <p>Genuinely useful for quickly fixing a config file across many lines, or transforming log output into a more readable format before further analysis.</p>
-<h2>awk: column-aware text processing</h2>
+<h2 id="awk-column-aware-text-processing">awk: column-aware text processing</h2>
 <p><strong><code>awk</code></strong> treats each line of input as a set of columns (fields), letting you extract, filter, or reformat based on column position — extremely useful for structured text like <code>/etc/passwd</code> or command output:</p>
-<pre><code class="language-bash">awk -F: '{print $1}' /etc/passwd    # print just the username column
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">awk -F: '{print $1}' /etc/passwd    # print just the username column
 awk '{print $1, $NF}' file.txt      # print first and last column of each line
-</code></pre>
-<h2>cut and sort: simpler, complementary tools</h2>
+</code></pre></div>
+<h2 id="cut-and-sort-simpler-complementary-tools">cut and sort: simpler, complementary tools</h2>
 <ul>
 <li><strong><code>cut</code></strong> — a lighter-weight alternative to <code>awk</code> for simple column extraction: <code>cut -d: -f1 /etc/passwd</code> does the same username extraction as the <code>awk</code> example above</li>
 <li><strong><code>sort</code></strong> — sorts lines alphabetically or numerically (<code>sort -n</code> for numeric sort), commonly chained after other commands to organize output</li>
 </ul>
-<h2>Chaining it all together with pipes</h2>
+<h2 id="chaining-it-all-together-with-pipes">Chaining it all together with pipes</h2>
 <p>The bash-scripting lesson (later in this path) covers pipes properly, but the real power of this lesson's tools comes from combining them:</p>
-<pre><code class="language-bash">cat /var/log/auth.log | grep "Failed password" | awk '{print $11}' | sort | uniq -c | sort -rn
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cat /var/log/auth.log | grep "Failed password" | awk '{print $11}' | sort | uniq -c | sort -rn
+</code></pre></div>
 <p>This one chained command — find failed login attempts, extract the source IP, then count and rank how often each IP appears — is a genuinely realistic example of the kind of quick command-line log analysis this course's incident-response and log-analysis material (Path 16) builds on directly.</p>
 <p>:::</p>
 <p>:::challenge Test yourself
 Why is <code>awk -F: '{print $1}' /etc/passwd</code> a more precise tool for extracting just usernames than a simple <code>grep</code> command would be?</p>
-<details><summary>Show answer</summary><code>grep</code> is built for finding lines matching a pattern — it has no built-in concept of columns or fields, so it can't cleanly extract "just the first piece of each line" without much clumsier pattern-matching. <code>awk</code>, by contrast, is specifically built to treat each line as a set of fields separated by a delimiter (here, <code>:</code>, since that's how <code>/etc/passwd</code> is structured) — <code>$1</code> then directly and reliably refers to the first field (the username) regardless of what appears in the rest of the line. This is exactly why each tool in this lesson exists separately rather than one tool trying to do everything: grep excels at finding matching lines, awk excels at working with structured columns within those lines.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>grep</code> is built for finding lines matching a pattern — it has no built-in concept of columns or fields, so it can't cleanly extract "just the first piece of each line" without much clumsier pattern-matching. <code>awk</code>, by contrast, is specifically built to treat each line as a set of fields separated by a delimiter (here, <code>:</code>, since that's how <code>/etc/passwd</code> is structured) — <code>$1</code> then directly and reliably refers to the first field (the username) regardless of what appears in the rest of the line. This is exactly why each tool in this lesson exists separately rather than one tool trying to do everything: grep excels at finding matching lines, awk excels at working with structured columns within those lines.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>sed</strong> — a stream editor for line-by-line text transformation, most commonly find-and-replace.</li>
 <li><strong>awk</strong> — a column-aware text processing tool for extracting or reformatting structured text.</li>
 <li><strong>Pipe (<code>|</code>)</strong> — chains the output of one command directly into the input of the next.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li><code>sed</code> handles find-and-replace transformations; <code>awk</code> handles column-aware extraction and reformatting; <code>cut</code> and <code>sort</code> handle simpler, complementary tasks.</li>
 <li>Chaining these tools together with pipes is what turns a handful of simple, single-purpose commands into genuinely sophisticated on-the-fly text and log analysis.</li>
@@ -161,7 +175,8 @@ Why is <code>awk -F: '{print $1}' /etc/passwd</code> a more precise tool for ext
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/users-permissions.html">Users, permissions &amp; sudo</a></p>
 <nav class="pager"><a href="/lesson/03-linux/files-and-folders.html">← Files &amp; folders</a><a href="/lesson/03-linux/users-permissions.html">Users, permissions &amp; sudo →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

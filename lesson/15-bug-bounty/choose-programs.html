@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,15 +119,29 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Choosing programs</nav>
-    <div class="md" id="content"><article><h1>Choosing programs &amp; scope</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html" aria-current="page">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.3 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Choosing programs &amp; scope</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-program-selection-matters-so-much">Why program selection matters so much</a></li><li><a href="#reading-a-scope-document-properly">Reading a scope document properly</a></li><li><a href="#key-factors-when-choosing-a-program">Key factors when choosing a program</a></li><li><a href="#building-a-target-shortlist">Building a target shortlist</a></li><li><a href="#private-vs-public-programs">Private vs public programs</a></li><li><a href="#bounty-type-pay-per-report-vs-managed-continuous-programs">Bounty type — pay-per-report vs managed/continuous programs</a></li><li><a href="#reading-program-policy-for-legal-safety">Reading program policy for legal safety</a></li><li><a href="#lab-build-your-own-shortlist">🧪 Lab — Build your own shortlist</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>With thousands of active bug bounty programs available, choosing <em>where</em> to spend your time is arguably as important as your technical skill. This lesson teaches the selection strategy experienced hunters actually use.</p>
-<h2>Why program selection matters so much</h2>
+<h2 id="why-program-selection-matters-so-much">Why program selection matters so much</h2>
 <p>Recall Path 15.1's reality check — most bugs get found by <em>someone</em>, and duplicates are common. Choosing a program with <strong>less competition relative to its attack surface</strong> dramatically improves your odds versus randomly picking the most famous, most-hunted programs everyone else is already hammering.</p>
-<h2>Reading a scope document properly</h2>
+<h2 id="reading-a-scope-document-properly">Reading a scope document properly</h2>
 <p>Every program publishes a <strong>scope</strong> — exactly what's in bounds. Read it as carefully as a legal document, because that's precisely what it is.</p>
-<pre><code class="language-markdown">## Example scope excerpt
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">markdown</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-markdown">## Example scope excerpt
 
 IN SCOPE:
 - *.example.com (all subdomains)
@@ -145,9 +159,9 @@ PROHIBITED ACTIONS:
 - Automated scanning without rate limiting (max 10 req/sec)
 - Testing against production data belonging to real customers
 - Accessing more data than necessary to prove a vulnerability
-</code></pre>
+</code></pre></div>
 <p>Notice: <code>*.example.com</code> looks broad, but <code>blog.example.com</code> is explicitly <strong>excluded</strong> despite matching that wildcard pattern — a direct, careful read is essential, not just a glance at the top-line scope statement.</p>
-<h2>Key factors when choosing a program</h2>
+<h2 id="key-factors-when-choosing-a-program">Key factors when choosing a program</h2>
 <h3>Program age and popularity</h3>
 <p>A program that just launched, or one that's relatively unknown, has had <strong>far fewer eyes on it</strong> than a famous, years-old program with a huge, prominent reward table. Newer/smaller programs are often systematically under-hunted relative to their actual attack surface — genuinely valuable bugs are more likely to still be sitting there, unfound.</p>
 <h3>Scope breadth — wildcards are opportunity</h3>
@@ -158,9 +172,9 @@ PROHIBITED ACTIONS:
 <p>Platforms typically show <strong>average response time</strong> and <strong>resolution rate</strong> statistics for each program. A program with a poor track record of slow responses or frequent "informative" (unpaid) closures on valid-seeming reports is a signal to weigh carefully — your time has real value, and a well-run program respects that with prompt, fair triage.</p>
 <h3>Fit with your own skillset</h3>
 <p>If you've specialised deeply in web application testing (Path 11's content), a program primarily focused on mobile app or hardware/IoT testing may not be the best use of your current strengths — though cross-training is valuable long-term, focusing early efforts where your skills are already strongest tends to produce results faster.</p>
-<h2>Building a target shortlist</h2>
+<h2 id="building-a-target-shortlist">Building a target shortlist</h2>
 <p>A practical, systematic approach:</p>
-<pre><code class="language-python">#!/usr/bin/env python3
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
 """
 program-shortlist.py — A simple framework for scoring bug bounty programs
 based on the factors discussed in this lesson. Scores are illustrative —
@@ -187,24 +201,24 @@ def score(program: dict) -&gt; float:
 
 for p in sorted(programs, key=score, reverse=True):
     print(f"{p['name']}: {score(p):.2f}")
-</code></pre>
+</code></pre></div>
 <p>This is a genuinely realistic example of the kind of small Python tool (Path 04's skills, directly applied) experienced hunters build to systematically evaluate opportunities rather than picking programs purely by gut feeling or fame.</p>
-<h2>Private vs public programs</h2>
+<h2 id="private-vs-public-programs">Private vs public programs</h2>
 <ul>
 <li><strong>Public programs</strong> — open to any registered researcher immediately. More competition, but zero barrier to entry.</li>
 <li><strong>Private programs</strong> — invite-only, typically extended to researchers who've demonstrated quality work on public programs first. Significantly less competition, since the researcher pool is deliberately limited — often where experienced hunters find their best results.</li>
 </ul>
 <p>Building toward private program invitations is a genuine, achievable milestone — consistently submitting high-quality, well-written reports (Path 14.7's discipline, applied here) on public programs is exactly how those invitations get extended.</p>
-<h2>Bounty type — pay-per-report vs managed/continuous programs</h2>
+<h2 id="bounty-type-pay-per-report-vs-managed-continuous-programs">Bounty type — pay-per-report vs managed/continuous programs</h2>
 <p>Beyond public/private status, programs also differ in how consistently they pay out. <strong>Pay-per-report</strong> programs reward each individual valid finding on its own merits, which is the default model most beginners picture. Some platforms also offer <strong>managed programs</strong> where the company works with the platform's own internal triage team before a report ever reaches the client — often resulting in faster, more consistent responses since a professional triager has already validated the report's quality and severity before the client sees it, compared to <strong>self-managed</strong> programs where the company's own (sometimes less experienced, sometimes slower) internal team handles every incoming report directly. Checking which model a program uses is a genuinely practical signal worth factoring into the response-time expectations from the scoring framework above — a managed program's triage overhead can mean a slightly longer initial wait but a more consistent, professional outcome.</p>
-<h2>Reading program policy for legal safety</h2>
+<h2 id="reading-program-policy-for-legal-safety">Reading program policy for legal safety</h2>
 <p>Beyond scope, always check:</p>
 <ul>
 <li><strong>Safe harbor language</strong> — does the program explicitly commit not to pursue legal action against good-faith research within scope? Most reputable programs include this; treat its absence as a serious red flag.</li>
 <li><strong>Data handling requirements</strong> — many programs require you to <strong>stop testing and report immediately</strong> upon accessing real sensitive data, rather than continuing to explore (directly echoing Path 14.6's "demonstrate, don't exfiltrate" principle).</li>
 <li><strong>Disclosure policy</strong> — can you ever publish your findings publicly, and if so, after what waiting period and with what approval process?</li>
 </ul>
-<h2>🧪 Lab — Build your own shortlist</h2>
+<h2 id="lab-build-your-own-shortlist">🧪 Lab — Build your own shortlist</h2>
 <ol>
 <li>Browse HackerOne's and Bugcrowd's public program directories.</li>
 <li>Identify 5 programs that interest you, and for each, note: scope breadth, program age (if visible), reward range, and response time statistics.</li>
@@ -212,14 +226,14 @@ for p in sorted(programs, key=score, reverse=True):
 <li>Using the scoring framework above (or your own weighting), rank your shortlist and pick one program to focus your Path 15 practice on for the remaining lessons in this path.</li>
 </ol>
 <p>A program's scope lists <code>*.example.com</code> as in-scope. During recon, you discover <code>blog.example.com</code> is hosted entirely on a third-party platform (WordPress.com) with no direct infrastructure connection to Example Corp. Should you test it?</p>
-<details><summary>Show answer</summary>Check the scope document's explicit exclusions <strong>before</strong> assuming a wildcard covers everything — many programs specifically exclude third-party-hosted subdomains exactly like this, even when they technically match the wildcard pattern, precisely because the underlying infrastructure isn't actually owned or controlled by the company running the program (WordPress.com's own security, not Example Corp's, would be responsible for that infrastructure). Always look for an explicit "out of scope" list before testing anything that seems like it might be third-party hosted.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Check the scope document's explicit exclusions <strong>before</strong> assuming a wildcard covers everything — many programs specifically exclude third-party-hosted subdomains exactly like this, even when they technically match the wildcard pattern, precisely because the underlying infrastructure isn't actually owned or controlled by the company running the program (WordPress.com's own security, not Example Corp's, would be responsible for that infrastructure). Always look for an explicit "out of scope" list before testing anything that seems like it might be third-party hosted.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Scope document</strong> — the precise, legally-meaningful definition of what's authorized for testing.</li>
 <li><strong>Safe harbor</strong> — a program's explicit commitment not to pursue legal action against good-faith in-scope research.</li>
 <li><strong>Private program</strong> — invite-only, typically extended after demonstrating quality on public programs.</li>
 <li><strong>Wildcard scope</strong> — a broad scope definition (e.g., <code>*.example.com</code>) rewarding thorough subdomain recon.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Program selection is a genuine strategic skill, not just picking the most famous option available.</li>
 <li>Program age, scope breadth, reward structure, and response reputation all factor into smart selection.</li>
@@ -236,7 +250,8 @@ for p in sorted(programs, key=score, reverse=True):
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">Scope and legal boundaries</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">← Bug bounty platforms, deep dive</a><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">Scope and legal boundaries →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,27 +119,41 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · Why API Security Matters</nav>
-    <div class="md" id="content"><article><h1>Why API Security Matters</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html" aria-current="page">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.1 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Why API Security Matters</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-is-an-api-really">What is an API, really?</a></li><li><a href="#why-apis-are-a-bigger-attack-surface">Why APIs are a bigger attack surface</a></li><li><a href="#the-mental-model-shift">The mental model shift</a></li><li><a href="#real-world-impact">Real-world impact</a></li><li><a href="#a-concrete-scenario">A concrete scenario</a></li><li><a href="#hands-on-lab-see-the-api-behind-an-app">🧪 Hands-on lab — see the API behind an app</a></li><li><a href="#what-you-will-learn-in-this-path">What you will learn in this path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Modern applications are built on APIs. Mobile apps, single-page web apps, microservices, partner integrations, and AI agents all talk through APIs. When an API is broken, the impact is rarely limited to one page — it can expose entire databases, user data, or internal systems, often in a single automated request.</p>
 <p>:::</p>
-<h2>What is an API, really?</h2>
+<h2 id="what-is-an-api-really">What is an API, really?</h2>
 <p>An API (Application Programming Interface) is a contract: "send me this request in this shape, and I will return this data."
 Most modern APIs use HTTP and return JSON.</p>
-<pre><code class="language-http">GET /api/v1/users/42 HTTP/1.1
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">GET /api/v1/users/42 HTTP/1.1
 Host: api.example.com
 Authorization: Bearer eyJhbGciOi...
-</code></pre>
+</code></pre></div>
 <p>The server replies with JSON. That simple pattern is how almost everything works now — the same endpoint that serves the official mobile app will happily serve a curl script from anyone who read the API contract off the app's traffic.</p>
-<h2>Why APIs are a bigger attack surface</h2>
+<h2 id="why-apis-are-a-bigger-attack-surface">Why APIs are a bigger attack surface</h2>
 <ol>
 <li><strong>They are the real backend</strong> — the browser or app UI is just a client. Attackers go straight to the API and skip the UI entirely, along with any client-side validation the UI happened to enforce.</li>
 <li><strong>They often lack the same defenses</strong> as traditional web pages (no CSRF tokens, weaker rate limits, weaker authorization checks) — a lot of "we secured the website" effort historically stopped at the HTML layer.</li>
 <li><strong>They return structured data</strong> — perfect for automated enumeration and data extraction. A vulnerable web page leaks one record per click; a vulnerable API endpoint leaks one record per request, and a script can send thousands per minute.</li>
 <li><strong>Mobile and third-party clients</strong> force the API to be the only security boundary, since there's no server-rendered page enforcing anything on the way out.</li>
 </ol>
-<h2>The mental model shift</h2>
+<h2 id="the-mental-model-shift">The mental model shift</h2>
 <p>In classic web apps you worried about:</p>
 <ul>
 <li>XSS in HTML</li>
@@ -187,7 +201,7 @@ Authorization: Bearer eyJhbGciOi...
 <td>BOLA, mass assignment, business logic</td>
 </tr>
 </tbody></table></div>
-<h2>Real-world impact</h2>
+<h2 id="real-world-impact">Real-world impact</h2>
 <p>High-profile breaches in the last few years almost always involved API flaws:</p>
 <ul>
 <li>Broken Object Level Authorization (BOLA) letting anyone read other users' data by changing an ID</li>
@@ -198,9 +212,9 @@ Authorization: Bearer eyJhbGciOi...
 <p>:::danger
 Never assume "the mobile app will only call the API correctly."
 Anything the mobile app can do, an attacker with Burp or curl can also do — often better, because they aren't constrained by the app's UI at all. Decompile the app or intercept its traffic once, and every endpoint it calls is now available to script directly, in any order, with any parameters.</p>
-<h2>A concrete scenario</h2>
+<h2 id="a-concrete-scenario">A concrete scenario</h2>
 <p>An e-commerce app's mobile client calls <code>PATCH /api/v1/orders/8841</code> to let a user cancel their own pending order. The mobile UI only ever sends <code>{"status": "cancelled"}</code>. But the API accepts any field in the order object, because the developer built the endpoint generically and never restricted what could be updated. An attacker intercepts one request, notices the endpoint also accepts a <code>total_price</code> field, and sends <code>{"total_price": 0.01}</code> on an order they haven't paid for yet. The UI never offered this option — but the API never checked, either. This single pattern (accepting more than the client is supposed to send) recurs constantly in API security and gets its own dedicated lesson later in this path.</p>
-<h2>🧪 Hands-on lab — see the API behind an app</h2>
+<h2 id="hands-on-lab-see-the-api-behind-an-app">🧪 Hands-on lab — see the API behind an app</h2>
 <ol>
 <li><p>Pick any web app you use regularly (or use the browser DevTools on a site you're allowed to test).</p>
 </li>
@@ -217,7 +231,7 @@ Anything the mobile app can do, an attacker with Burp or curl can also do — of
 <li><p>In the order-cancellation scenario above, what's the one-sentence fix a developer should apply to the <code>PATCH</code> endpoint?</p>
 </li>
 </ol>
-<h2>What you will learn in this path</h2>
+<h2 id="what-you-will-learn-in-this-path">What you will learn in this path</h2>
 <ul>
 <li>The OWASP API Top 10 (2023)</li>
 <li>BOLA / IDOR in API contexts</li>
@@ -226,7 +240,7 @@ Anything the mobile app can do, an attacker with Burp or curl can also do — of
 <li>Rate limiting, mass assignment, and excessive data exposure</li>
 <li>A practical lab you can run against a vulnerable API</li>
 </ul>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>API</strong> — the interface clients use to talk to a server</li>
 <li><strong>BOLA</strong> — Broken Object Level Authorization (the #1 API risk)</li>
@@ -234,7 +248,7 @@ Anything the mobile app can do, an attacker with Burp or curl can also do — of
 <li><strong>Mass assignment</strong> — accepting more fields than the developer intended</li>
 <li><strong>Enumeration</strong> — systematically trying many values (IDs, usernames) to extract or discover data at scale</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>APIs are the real application. Treating them as a second-class citizen is how large data breaches happen — the browser UI was never the security boundary, the API was, and it's the API that has to enforce every rule the UI merely suggests. This path gives you the checklist and the hands-on skills that modern AppSec and bug-bounty roles expect.</p>
 <h3>References</h3>
 <ul>
@@ -242,7 +256,8 @@ Anything the mobile app can do, an attacker with Burp or curl can also do — of
 <li><a href="https://portswigger.net/web-security/api-testing">PortSwigger: API testing</a></li>
 </ul>
 <nav class="pager"><span></span><a href="/lesson/21-api-security/api-breach-case-studies.html">Real-World API Breach Case Studies →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

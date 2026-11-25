@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,16 +119,30 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · Ports: the doors</nav>
-    <div class="md" id="content"><article><h1>Ports: the doors of a computer</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html" aria-current="page">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.6 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Ports: the doors of a computer</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#ports-are-numbered-doors">Ports are numbered doors</a></li><li><a href="#the-well-known-ports">The well-known ports</a></li><li><a href="#open-closed-filtered">Open, closed, filtered</a></li><li><a href="#ephemeral-ports-the-other-side-of-every-connection">Ephemeral ports — the other side of every connection</a></li><li><a href="#how-firewalls-relate-to-ports">How firewalls relate to ports</a></li><li><a href="#scanning-knocking-on-doors">Scanning = knocking on doors</a></li><li><a href="#lab-match-the-ports-paper-exercise">🧪 Lab — Match the ports (paper exercise)</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>An IP address gets you to the right <em>building</em>. But a computer runs many services at once — a website, an email server, a database, a remote-login service — so once your letter arrives, how does it reach the right <em>department</em>? <strong>Ports.</strong></p>
 <p>Understanding ports is the heart of scanning — one of the first things every pentester does on any target.</p>
-<h2>Ports are numbered doors</h2>
+<h2 id="ports-are-numbered-doors">Ports are numbered doors</h2>
 <p>A <strong>port</strong> is a number (from 1 to 65,535) that identifies a specific service on a computer. Picture the building again: the IP gets you to the building, and the port is the specific <strong>door</strong> you knock on.</p>
 <p><em>[IP + Port = full address]</em></p>
 <p>Ports let one machine offer many services without messages getting mixed up. There are <strong>65,535</strong> possible ports on every machine.</p>
-<h2>The well-known ports</h2>
+<h2 id="the-well-known-ports">The well-known ports</h2>
 <p>A small set of "well-known" ports are used again and again for the same jobs, everywhere in the world:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -211,7 +225,7 @@
 </tbody></table></div>
 <p>You don't need to memorise the whole table — but <strong><code>22</code>, <code>80</code>, <code>443</code>, and <code>53</code></strong> should become second nature.</p>
 <p>Ports 0–1023 are <strong>well-known ports</strong> (assigned by IANA). 1024–49151 are <strong>registered ports</strong>. 49152–65535 are <strong>dynamic/private</strong> ports used for short-lived client-side connections. The service you're scanning nearly always lives in the first range.</p>
-<h2>Open, closed, filtered</h2>
+<h2 id="open-closed-filtered">Open, closed, filtered</h2>
 <p>A port can be in one of three states you'll see constantly:</p>
 <ul>
 <li><strong>Open</strong> — a service is listening; ready to talk. <strong>This is what attackers hunt for.</strong></li>
@@ -219,17 +233,17 @@
 <li><strong>Filtered</strong> — a firewall is silently blocking the port. You don't know if it's open or closed.</li>
 </ul>
 <p>So the full address of a service is really two parts together:</p>
-<pre><code>192.168.1.20:443
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>192.168.1.20:443
+</code></pre></div>
 <p>That reads as <em>"the secure-web door of the machine at 192.168.1.20."</em> Every service on the internet has this shape.</p>
-<h2>Ephemeral ports — the other side of every connection</h2>
+<h2 id="ephemeral-ports-the-other-side-of-every-connection">Ephemeral ports — the other side of every connection</h2>
 <p>The well-known ports table above describes the <em>server's</em> side of a connection — but your own device also uses a port for every outgoing connection, typically a randomly chosen number from the dynamic/private range (49152–65535) mentioned in the tip above. This is called an <strong>ephemeral port</strong>, and it's genuinely temporary — used only for the duration of that one connection, then released for reuse. This is exactly why, when you open several browser tabs to the same website, each tab's connection uses a <em>different</em> ephemeral port on your side, even though they're all talking to the same server port 443 — it's how your device (and the server replying to it) keeps each individual connection distinct.</p>
-<h2>How firewalls relate to ports</h2>
+<h2 id="how-firewalls-relate-to-ports">How firewalls relate to ports</h2>
 <p>A <strong>firewall</strong> (covered in full in Path 12) makes its allow/block decisions largely based on ports — a basic firewall rule might say "allow anything on port 443 (HTTPS), block everything on port 3389 (remote desktop) from outside the local network." This is exactly why an unnecessarily open port is a real security risk even before any vulnerability in the service behind it is considered: every open port is one more thing a firewall has to deliberately allow, and one more potential entry point an attacker can find during reconnaissance. The general security principle — <strong>close every port you don't genuinely need running</strong> — is a direct, practical application of the "attack surface" concept from Path 01.</p>
-<h2>Scanning = knocking on doors</h2>
+<h2 id="scanning-knocking-on-doors">Scanning = knocking on doors</h2>
 <p>When you hear a hacker "scanned" a machine, this is exactly what they did: they knocked on many doors to see which open.</p>
 <p>Each open door is a service to investigate and a potential way in. In <strong>Path 12</strong> you'll run <strong>Nmap</strong> to do this for real, legally, on <code>scanme.nmap.org</code>.</p>
-<h2>🧪 Lab — Match the ports (paper exercise)</h2>
+<h2 id="lab-match-the-ports-paper-exercise">🧪 Lab — Match the ports (paper exercise)</h2>
 <p>Without looking back, write down what these ports are for:</p>
 <ul>
 <li><code>22</code></li>
@@ -243,14 +257,14 @@
 On Windows, run <code>netstat -ano</code>.
 You'll see every port currently <em>listening</em> on your own computer. Notice how many services are quietly running — even a fresh laptop usually has several.</p>
 <p>Secure websites (the padlock ones) listen on which port?</p>
-<details><summary>Show answer</summary>Port <strong>443</strong> — the secure version of the normal web port, 80.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Port <strong>443</strong> — the secure version of the normal web port, 80.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Port</strong> — a numbered door for a specific service (0–65535).</li>
 <li><strong>Well-known ports</strong> — 0–1023, reserved for standard services.</li>
 <li><strong>Open / closed / filtered</strong> — the three states a port scan reveals.</li>
 <li><strong>Listening</strong> — a service is waiting for connections on a port.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Ports are numbered doors that let one computer run many services at once.</li>
 <li>IP finds the building; port finds the right door.</li>
@@ -266,7 +280,8 @@ You'll see every port currently <em>listening</em> on your own computer. Notice 
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/packets.html">Packets &amp; the OSI layers</a></p>
 <nav class="pager"><a href="/lesson/02-networking/nat-and-port-forwarding.html">← NAT &amp; Port Forwarding</a><a href="/lesson/02-networking/packets.html">Packets &amp; the OSI layers →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

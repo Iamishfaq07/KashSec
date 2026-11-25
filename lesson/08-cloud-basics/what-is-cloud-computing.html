@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · What is Cloud Computing?</nav>
-    <div class="md" id="content"><article><h1>What is Cloud Computing?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html" aria-current="page">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.1 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is Cloud Computing?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-core-idea-renting-computing-instead-of-owning-it">The core idea — renting computing instead of owning it</a></li><li><a href="#the-three-service-models">The three service models</a></li><li><a href="#why-cloud-computing-matters-for-security-specifically">Why cloud computing matters for security specifically</a></li><li><a href="#public-private-and-hybrid-cloud">Public, private, and hybrid cloud</a></li><li><a href="#serverless-a-fourth-model-worth-naming">Serverless — a fourth model worth naming</a></li><li><a href="#scalability-and-elasticity-the-core-value-proposition">Scalability and elasticity — the core value proposition</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 16's cloud security lesson and its flAWS lab jump straight into cloud <em>misconfigurations</em> — S3 buckets, IAM roles, IMDS exploitation. This path backs up to fundamentals first: what cloud computing actually is, before you can meaningfully secure it. If you've felt like Path 16's cloud content assumed knowledge you didn't quite have, this path fills that gap.</p>
-<h2>The core idea — renting computing instead of owning it</h2>
+<h2 id="the-core-idea-renting-computing-instead-of-owning-it">The core idea — renting computing instead of owning it</h2>
 <p>Before cloud computing, running a website or application meant buying physical servers, housing them somewhere with power and cooling, and maintaining the hardware yourself. <strong>Cloud computing</strong> replaces this with renting computing resources — servers, storage, databases — from a provider's massive, shared infrastructure, paying only for what you actually use, scaling up or down on demand.</p>
-<h2>The three service models</h2>
+<h2 id="the-three-service-models">The three service models</h2>
 <p>Cloud services are typically categorized by how much you manage yourself versus how much the provider handles:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -156,27 +170,27 @@
 </tr>
 </tbody></table></div>
 <p>This spectrum matters enormously for security, and directly sets up Path 16's cloud security lesson: the less you manage yourself, the less <em>you're</em> directly responsible for securing — but also the less control you have. This tradeoff has a name — the <strong>shared responsibility model</strong> — covered in depth in a dedicated lesson later in this path.</p>
-<h2>Why cloud computing matters for security specifically</h2>
+<h2 id="why-cloud-computing-matters-for-security-specifically">Why cloud computing matters for security specifically</h2>
 <p>A huge and growing share of modern infrastructure runs in the cloud — meaning a huge share of real-world security work now involves cloud-specific concepts: identity and access management (IAM), storage buckets, virtual networks, and container orchestration (Path 16's containers/Kubernetes lab), none of which map perfectly onto the traditional on-premises security model this course built up through Paths 02-03 and 08.</p>
-<h2>Public, private, and hybrid cloud</h2>
+<h2 id="public-private-and-hybrid-cloud">Public, private, and hybrid cloud</h2>
 <ul>
 <li><strong>Public cloud</strong> — infrastructure shared across many customers on one provider's platform (AWS, Azure, GCP) — the most common model, and this path's primary focus.</li>
 <li><strong>Private cloud</strong> — dedicated infrastructure for a single organization, either self-hosted or provider-managed exclusively for one customer — offering more control at higher cost.</li>
 <li><strong>Hybrid cloud</strong> — a mix of both, often keeping sensitive workloads on private infrastructure while using public cloud for scalable, less sensitive needs.</li>
 </ul>
-<h2>Serverless — a fourth model worth naming</h2>
+<h2 id="serverless-a-fourth-model-worth-naming">Serverless — a fourth model worth naming</h2>
 <p>Beyond the three classic models above, <strong>serverless computing</strong> (AWS Lambda, Azure Functions, Google Cloud Functions) deserves its own mention, since it's increasingly common and doesn't fit neatly into IaaS/PaaS/SaaS. Despite the name, servers absolutely still exist underneath — "serverless" means the provider handles all server management entirely invisibly, and you simply write a small function that runs in response to an event (an HTTP request, a file upload, a scheduled timer), paying only for the exact compute time your function actually consumes, down to fractions of a second, with zero cost when it's not running at all. This takes the PaaS trend even further: you don't even choose an instance size or manage a running server process — you just supply code and an event trigger. Security-wise, this shifts the model again: you're now responsible for securing your function's code and its permissions (exactly the "excessive agency"-style over-permissioning risk from Path 18's AI security material, applied to serverless IAM roles instead of AI tool access) while the provider handles literally everything below your function's own logic.</p>
-<h2>Scalability and elasticity — the core value proposition</h2>
+<h2 id="scalability-and-elasticity-the-core-value-proposition">Scalability and elasticity — the core value proposition</h2>
 <p>Beyond just "renting instead of owning," cloud computing's genuine value comes from <strong>elasticity</strong> — automatically scaling resources up during high demand (a sudden traffic spike) and back down when demand drops, paying only for what's actually used at any given moment. This is a fundamentally different operational model than traditional fixed-capacity infrastructure, and it introduces its own security considerations: newly auto-provisioned resources need to inherit the same security configuration as everything else, or they become an unmonitored gap the moment they spin up.</p>
 <p>KashSec Academy is hosted on Vercel — a <strong>PaaS</strong> platform, per the table above. You (or whoever manages this course) never had to provision a physical server, configure an operating system, or manage scaling — just push code, and the platform handles everything below that layer. This is genuinely the same model powering an enormous share of modern web applications.</p>
 <p>Why does the IaaS/PaaS/SaaS spectrum matter directly for security responsibility, not just cost and convenience?</p>
-<details><summary>Show answer</summary>Each layer of the stack you don't manage yourself is a layer the <em>provider</em> is responsible for securing instead of you — but it's also a layer you have no direct control or visibility over. With IaaS, you're responsible for patching your own operating system and configuring your own firewall rules (much like the Windows/Linux hardening practiced elsewhere in this course), while the provider only guarantees the physical hardware and virtualization layer beneath you. With SaaS, you have almost no infrastructure to secure directly — but you're also trusting the provider entirely for the security of everything below your own data and configuration, with essentially no visibility into how well they're actually doing that. This exact tradeoff — control versus responsibility — is what the shared responsibility model formalizes, and understanding which service model you're using is the very first question in any cloud security assessment, since it defines what's actually in scope for you to test or fix versus what's the provider's job entirely.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Each layer of the stack you don't manage yourself is a layer the <em>provider</em> is responsible for securing instead of you — but it's also a layer you have no direct control or visibility over. With IaaS, you're responsible for patching your own operating system and configuring your own firewall rules (much like the Windows/Linux hardening practiced elsewhere in this course), while the provider only guarantees the physical hardware and virtualization layer beneath you. With SaaS, you have almost no infrastructure to secure directly — but you're also trusting the provider entirely for the security of everything below your own data and configuration, with essentially no visibility into how well they're actually doing that. This exact tradeoff — control versus responsibility — is what the shared responsibility model formalizes, and understanding which service model you're using is the very first question in any cloud security assessment, since it defines what's actually in scope for you to test or fix versus what's the provider's job entirely.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>IaaS / PaaS / SaaS</strong> — the three cloud service models, differing in how much of the stack you manage versus the provider.</li>
 <li><strong>Elasticity</strong> — automatically scaling resources up or down based on real-time demand.</li>
 <li><strong>Public / private / hybrid cloud</strong> — different deployment models balancing shared cost-efficiency against dedicated control.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Cloud computing means renting computing resources on-demand rather than owning and maintaining physical infrastructure.</li>
 <li>IaaS, PaaS, and SaaS represent a spectrum of how much you manage yourself versus how much the provider handles — directly shaping security responsibility.</li>
@@ -190,7 +204,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/08-cloud-basics/cloud-providers-overview.html">Cloud Providers Overview</a></p>
 <nav class="pager"><span></span><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">Cloud Providers Overview →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

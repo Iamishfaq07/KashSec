@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Micro-Segmentation &amp; Network Design</nav>
-    <div class="md" id="content"><article><h1>Micro-Segmentation &amp; Network Design</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html" aria-current="page">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.4 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Micro-Segmentation &amp; Network Design</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#from-flat-networks-to-micro-segments">From flat networks to micro-segments</a></li><li><a href="#default-deny-is-the-whole-point">Default-deny is the whole point</a></li><li><a href="#a-worked-example-a-three-tier-app-segmented-properly">A worked example: a three-tier app, segmented properly</a></li><li><a href="#software-defined-perimeter-sdp">Software-Defined Perimeter (SDP)</a></li><li><a href="#east-west-traffic-the-blind-spot">East-west traffic: the blind spot</a></li><li><a href="#hands-on-lab-map-a-network-s-blast-radius">🧪 Hands-on lab — map a network's blast radius</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>If identity and device posture answer "who can get in," micro-segmentation answers a different, equally important question: "once something is in, how far can it actually go?" This is the "assume breach" principle from the first lesson, made concrete at the network layer.</p>
 <p>:::</p>
-<h2>From flat networks to micro-segments</h2>
+<h2 id="from-flat-networks-to-micro-segments">From flat networks to micro-segments</h2>
 <p>A <strong>flat network</strong> is one where, once you're inside, most systems can talk to most other systems by default. This was common (and honestly, often not deliberately "designed" — it's just what happens when nobody ever restricted internal traffic). The practical consequence: a single compromised workstation in the marketing department can often reach the finance database server directly, because nothing was ever configured to stop it.</p>
 <p><strong>Micro-segmentation</strong> breaks a network into small, deliberately isolated zones — sometimes down to the level of individual workloads — where traffic between segments is denied by default and only explicitly allowed paths are opened.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
@@ -156,12 +170,12 @@
 <td>Individual requests, evaluated per-flow</td>
 </tr>
 </tbody></table></div>
-<h2>Default-deny is the whole point</h2>
+<h2 id="default-deny-is-the-whole-point">Default-deny is the whole point</h2>
 <p>The single most important shift: <strong>default-deny, not default-allow</strong>. In a flat network, the question is "is there a rule blocking this?" In a properly micro-segmented network, the question flips to "is there a rule explicitly allowing this?" — and if not, the traffic simply doesn't happen.</p>
 <p>This sounds like a small wording difference. In practice it's the difference between a network where new, unreviewed pathways silently exist by default, and one where every single pathway had to be deliberately requested and approved.</p>
 <p>:::danger
 Retrofitting default-deny onto an existing flat network is genuinely hard — it usually breaks things nobody remembers configuring, because "it just worked" was never actually documented anywhere. This is exactly why organizations moving toward micro-segmentation typically start with extensive traffic-mapping (watching what actually talks to what for weeks before writing any deny rules) rather than flipping a switch.</p>
-<h2>A worked example: a three-tier app, segmented properly</h2>
+<h2 id="a-worked-example-a-three-tier-app-segmented-properly">A worked example: a three-tier app, segmented properly</h2>
 <p>A typical web application has a web tier, an app tier, and a database tier. Under flat networking, once inside, an attacker who compromises the web server might be able to reach the database directly, bypassing the app tier's business logic entirely.</p>
 <p>Under micro-segmentation:</p>
 <ul>
@@ -171,12 +185,12 @@ Retrofitting default-deny onto an existing flat network is genuinely hard — it
 <li>Database tier → anything outbound: <strong>denied by default</strong> — a compromised database server shouldn't be able to freely exfiltrate data to the internet or pivot elsewhere</li>
 </ul>
 <p>If an attacker compromises the web server now, they hit a wall trying to reach the database directly — they'd have to also compromise the app tier through its legitimate, narrower interface, which is a meaningfully harder additional step, and one more chance for detection.</p>
-<h2>Software-Defined Perimeter (SDP)</h2>
+<h2 id="software-defined-perimeter-sdp">Software-Defined Perimeter (SDP)</h2>
 <p>Traditional segmentation is often still tied to physical or virtual network topology (VLANs, subnets, firewall zones). <strong>Software-Defined Perimeter</strong> takes this further: resources aren't just segmented, they're effectively <em>invisible</em> to anyone who hasn't been authorized. An unauthenticated scan of the network doesn't see a login page to attack — it sees nothing at all, because the resource never responds until the requester has already proven their identity and authorization out-of-band.</p>
 <p>This "deny by default, invisible until authorized" model is a big part of what modern Zero Trust Network Access (ZTNA) products are actually selling — covered in more depth in the next lesson.</p>
-<h2>East-west traffic: the blind spot</h2>
+<h2 id="east-west-traffic-the-blind-spot">East-west traffic: the blind spot</h2>
 <p>Security teams have historically spent enormous effort on <strong>north-south traffic</strong> (into and out of the network, at the perimeter) and comparatively little on <strong>east-west traffic</strong> (between systems inside the network). This is backwards from an "assume breach" standpoint — once an attacker is inside, east-west movement is exactly how they turn one compromised laptop into a full breach. Micro-segmentation is fundamentally an east-west control: it doesn't stop the initial break-in as much as it stops what happens <em>after</em>.</p>
-<h2>🧪 Hands-on lab — map a network's blast radius</h2>
+<h2 id="hands-on-lab-map-a-network-s-blast-radius">🧪 Hands-on lab — map a network's blast radius</h2>
 <p>Pick a system you're familiar with (a personal home network, a small app you've built, or a hypothetical company setup).</p>
 <ol>
 <li><p>List every device/server/service on it.</p>
@@ -194,14 +208,14 @@ Retrofitting default-deny onto an existing flat network is genuinely hard — it
 <li><p>Why has east-west traffic historically gotten less security attention than north-south traffic, and why is that a problem under an "assume breach" mindset?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Micro-segmentation</strong> — dividing a network into small, isolated zones with default-deny traffic rules between them</li>
 <li><strong>Default-deny</strong> — a security posture where all traffic is blocked unless explicitly allowed, rather than allowed unless explicitly blocked</li>
 <li><strong>East-west traffic</strong> — traffic between systems inside a network, as opposed to traffic crossing the perimeter</li>
 <li><strong>Software-Defined Perimeter (SDP)</strong> — an approach that makes resources invisible/unreachable to unauthorized requesters rather than merely access-controlled</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Flat networks let a single compromise become a full breach; micro-segmentation limits blast radius by making every internal connection an explicit, deliberate decision instead of a default. Combined with the identity and device-trust layers from the previous two lessons, this is where Zero Trust stops being purely about "who logs in" and starts actively containing what happens after something inevitably goes wrong.</p>
 <h3>References</h3>
 <ul>
@@ -209,7 +223,8 @@ Retrofitting default-deny onto an existing flat network is genuinely hard — it
 <li><a href="https://www.cisa.gov/zero-trust-maturity-model">CISA Zero Trust Maturity Model — Networks pillar</a> — maturity stages specifically for network segmentation</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/device-trust-posture.html">← Device Trust &amp; Posture Verification</a><a href="/lesson/24-zero-trust/continuous-verification.html">Continuous Verification &amp; Adaptive Access →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

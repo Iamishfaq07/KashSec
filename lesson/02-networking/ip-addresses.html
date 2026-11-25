@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · IP addresses</nav>
-    <div class="md" id="content"><article><h1>IP addresses</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html" aria-current="page">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.3 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>IP addresses</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-an-ip-address-looks-like">What an IP address looks like</a></li><li><a href="#private-vs-public-the-building-analogy">Private vs public — the building analogy</a></li><li><a href="#subnet-masks-and-cidr-notation-describing-a-range-of-addresses">Subnet masks and CIDR notation — describing a range of addresses</a></li><li><a href="#static-vs-dynamic-ips-and-dhcp">Static vs. dynamic IPs — and DHCP</a></li><li><a href="#special-addresses-worth-knowing">Special addresses worth knowing</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#lab-find-your-addresses">🧪 Lab — Find your addresses</a></li><li><a href="#why-attackers-care-about-ips">Why attackers care about IPs</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>A letter needs an address. On a network, that address is the <strong>IP address</strong>. Almost everything in hacking starts with finding the right address to look at — so this concept is foundational.</p>
-<h2>What an IP address looks like</h2>
+<h2 id="what-an-ip-address-looks-like">What an IP address looks like</h2>
 <p>Every device on a network gets an <strong>IP address</strong> (IP = "Internet Protocol") so the network knows where to deliver its letters. The common kind looks like four numbers separated by dots:</p>
-<pre><code>192.168.1.20
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>192.168.1.20
+</code></pre></div>
 <p>Each number ranges from <strong>0 to 255</strong>, so addresses run from <code>0.0.0.0</code> to <code>255.255.255.255</code>. That's about four billion possibilities — sounds huge, but the world actually ran out, which is why a newer, much larger system called <strong>IPv6</strong> exists. Those addresses are longer, full of letters and colons like <code>2001:db8::1</code>.</p>
 <p>For learning, the four-number style (called <strong>IPv4</strong>) is all you need.</p>
 <p>Both are in active use — most home networks still use IPv4 internally. If you see an address with colons like <code>fe80::1</code>, that's IPv6. You'll meet it more as you progress.</p>
-<h2>Private vs public — the building analogy</h2>
+<h2 id="private-vs-public-the-building-analogy">Private vs public — the building analogy</h2>
 <p>This trips up many beginners, so let's nail it with an apartment-building analogy.</p>
 <p><em>[Private and public IP addresses]</em></p>
 <p>Imagine a large apartment building on a street:</p>
@@ -160,20 +174,20 @@
 <td>Home networks (very common)</td>
 </tr>
 </tbody></table></div>
-<h2>Subnet masks and CIDR notation — describing a range of addresses</h2>
+<h2 id="subnet-masks-and-cidr-notation-describing-a-range-of-addresses">Subnet masks and CIDR notation — describing a range of addresses</h2>
 <p>You'll constantly see addresses written like <code>192.168.1.0/24</code> throughout later paths (Path 12's Nmap lessons, Path 08's cloud networking lesson) — that <code>/24</code> is <strong>CIDR notation</strong>, and it's worth understanding now rather than treating it as magic later. It describes how many addresses belong to one network: <code>/24</code> means the first 24 bits (the first three of the four numbers) identify the network, leaving the last 8 bits free to number individual devices — giving you <code>192.168.1.0</code> through <code>192.168.1.255</code>, 256 addresses total. A smaller number after the slash means a <em>larger</em> range of addresses (<code>/16</code> covers 65,536 addresses), which can feel backwards at first but becomes intuitive with practice. This notation is exactly how a penetration test's scope document (Path 14) specifies which entire ranges of addresses are authorized for testing, rather than listing every individual IP by hand.</p>
-<h2>Static vs. dynamic IPs — and DHCP</h2>
+<h2 id="static-vs-dynamic-ips-and-dhcp">Static vs. dynamic IPs — and DHCP</h2>
 <p>Most devices on a home network don't have a permanently fixed private IP — instead, your router runs a service called <strong>DHCP (Dynamic Host Configuration Protocol)</strong>, automatically assigning each device an available address from its private range whenever it joins the network. This is called a <strong>dynamic IP</strong>, and it can change over time (e.g., after your device reconnects). A <strong>static IP</strong> is manually configured to never change — commonly used for servers, printers, or anything else that other devices need to reliably find at the same address every time. Understanding this distinction matters directly for Path 12's network scanning material: a device you scanned yesterday at <code>192.168.1.20</code> might genuinely be a different physical device today if it's using a dynamic IP and simply reconnected.</p>
-<h2>Special addresses worth knowing</h2>
+<h2 id="special-addresses-worth-knowing">Special addresses worth knowing</h2>
 <ul>
 <li><code>127.0.0.1</code> — called <strong>localhost</strong> or the <strong>loopback</strong> address. It always means "this very computer." When you build something and test it "on localhost," you're talking to your own machine.</li>
 <li>Addresses ending in <code>.255</code> are often <strong>broadcast</strong> addresses (a message to everyone on the local network).</li>
 <li><code>0.0.0.0</code> can mean "all addresses" in some settings.</li>
 </ul>
 <p>When you install a web server and visit <code>http://127.0.0.1</code> or <code>http://localhost</code>, you're testing your own machine. That's how you develop and test safely without touching the internet.</p>
-<h2>Try it yourself</h2>
+<h2 id="try-it-yourself">Try it yourself</h2>
 <p>You can view your device's IP with a single command:</p>
-<pre><code class="language-bash"># Linux or Mac — open a terminal:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Linux or Mac — open a terminal:
 ip a
 
 # An older command that also works:
@@ -181,8 +195,8 @@ ifconfig
 
 # Windows — open Command Prompt:
 ipconfig
-</code></pre>
-<h2>🧪 Lab — Find your addresses</h2>
+</code></pre></div>
+<h2 id="lab-find-your-addresses">🧪 Lab — Find your addresses</h2>
 <ol>
 <li>Open a terminal (Linux/Mac) or Command Prompt (Windows).</li>
 <li>Run <code>ip a</code> (or <code>ipconfig</code> on Windows) and press Enter.</li>
@@ -190,7 +204,7 @@ ipconfig
 <li>Now open a browser and search <strong>"what is my IP"</strong>. The number shown is your <strong>public IP</strong> — the street address the internet sees for your whole home.</li>
 <li>Notice that ten devices in your home might have ten <em>private</em> IPs but only one <em>public</em> IP.</li>
 </ol>
-<h2>Why attackers care about IPs</h2>
+<h2 id="why-attackers-care-about-ips">Why attackers care about IPs</h2>
 <p>To attack or scan a machine, you first need its address — just as a burglar needs to know which house. A huge part of hacking (which you'll learn in the recon lessons) is simply <em>finding</em> the right addresses to look at.</p>
 <ul>
 <li><strong>On a pentest:</strong> you receive a list of IP ranges as your scope.</li>
@@ -198,7 +212,7 @@ ipconfig
 <li><strong>In defence:</strong> you monitor which IPs your systems talk to — outbound connections to unusual addresses are red flags.</li>
 </ul>
 <p>Which IP address always means "this very computer I'm sitting at"?</p>
-<details><summary>Show answer</summary><code>127.0.0.1</code> — known as localhost or the loopback address.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>127.0.0.1</code> — known as localhost or the loopback address.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>IP address</strong> — a device's address on a network.</li>
 <li><strong>IPv4 / IPv6</strong> — the older 4-number system and the newer larger one.</li>
@@ -207,7 +221,7 @@ ipconfig
 <li><strong>localhost / 127.0.0.1</strong> — "this computer."</li>
 <li><strong>NAT</strong> — how your router maps between private and public addresses.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>IPv4 addresses are four numbers 0–255 separated by dots.</li>
 <li>Private IPs work only inside your home; public IPs face the internet.</li>
@@ -223,7 +237,8 @@ ipconfig
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/subnetting-and-cidr.html">Subnetting &amp; CIDR notation</a></p>
 <nav class="pager"><a href="/lesson/02-networking/routing-basics.html">← Routing basics</a><a href="/lesson/02-networking/subnetting-and-cidr.html">Subnetting &amp; CIDR notation →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

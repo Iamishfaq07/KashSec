@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · The Shared Responsibility Model</nav>
-    <div class="md" id="content"><article><h1>The Shared Responsibility Model</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html" aria-current="page">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.12 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>The Shared Responsibility Model</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#security-of-the-cloud-vs-security-in-the-cloud">&quot;Security OF the cloud&quot; vs. &quot;security IN the cloud&quot;</a></li><li><a href="#the-line-shifts-depending-on-the-service-model">The line shifts depending on the service model</a></li><li><a href="#real-breaches-that-stem-from-misunderstanding-this-boundary">Real breaches that stem from misunderstanding this boundary</a></li><li><a href="#compliance-responsibility-follows-the-same-split">Compliance responsibility follows the same split</a></li><li><a href="#applying-this-framework-to-path-16-s-cloud-security-material">Applying this framework to Path 16's cloud security material</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This lesson ties together every concept from this path — service models, storage, networking, IAM — into the single framework cloud providers use to explain exactly where their security responsibility ends and yours begins. Misunderstanding this boundary is, itself, a leading real-world cause of cloud breaches.</p>
-<h2>"Security OF the cloud" vs. "security IN the cloud"</h2>
+<h2 id="security-of-the-cloud-vs-security-in-the-cloud">"Security OF the cloud" vs. "security IN the cloud"</h2>
 <p>Every major cloud provider frames their shared responsibility model with roughly this split: the provider is responsible for the security <strong>of</strong> the cloud (physical data centers, the underlying hardware, the virtualization layer, network infrastructure at the provider level) — while the customer is responsible for security <strong>in</strong> the cloud (how they configure the services they use, their data, their IAM policies, their operating systems on IaaS).</p>
-<h2>The line shifts depending on the service model</h2>
+<h2 id="the-line-shifts-depending-on-the-service-model">The line shifts depending on the service model</h2>
 <p>Path 08's first lesson introduced IaaS/PaaS/SaaS — this is exactly where that distinction matters most concretely:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -150,7 +164,7 @@
 </tr>
 </tbody></table></div>
 <p>With IaaS (like a raw EC2 virtual machine), you're responsible for patching the guest operating system yourself — exactly the Windows Update and Linux patching discipline from Path 03 and Path 07. With SaaS, the provider handles patching entirely; your remaining responsibility narrows almost entirely to configuration (who has access, what permissions they have) and your own data.</p>
-<h2>Real breaches that stem from misunderstanding this boundary</h2>
+<h2 id="real-breaches-that-stem-from-misunderstanding-this-boundary">Real breaches that stem from misunderstanding this boundary</h2>
 <p>The overwhelming majority of well-documented, real-world cloud breaches trace back specifically to <strong>customer-side misconfiguration</strong>, not a failure on the provider's side of the line — exactly the categories covered throughout this path:</p>
 <ul>
 <li><strong>Publicly exposed storage buckets</strong> (Path 08's cloud storage lesson) — the provider secures the underlying storage infrastructure; the <em>bucket's access policy</em> is entirely the customer's responsibility.</li>
@@ -159,18 +173,18 @@
 </ul>
 <p>None of these are failures of the cloud provider's own infrastructure — they're customer configuration mistakes, made possible by (correctly) assuming the provider handles everything "below" their responsibility line, while forgetting that everything "above" it remains entirely on them.</p>
 <p>The underlying cloud infrastructure genuinely is, in most well-documented cases, extremely secure — major providers invest enormous resources in physical and infrastructure-level security that few individual organizations could match on their own. But this fact says nothing about whether <em>your specific configuration</em> on top of that infrastructure is secure. "AWS is secure" and "my S3 bucket is secure" are two completely separate claims, and conflating them is exactly the misunderstanding behind most real-world cloud breaches.</p>
-<h2>Compliance responsibility follows the same split</h2>
+<h2 id="compliance-responsibility-follows-the-same-split">Compliance responsibility follows the same split</h2>
 <p>Recall Path 10.8's compliance frameworks (PCI DSS, HIPAA, SOC 2, GDPR) — the shared responsibility model applies directly to regulatory compliance too, and this is a genuinely common source of costly confusion for organizations new to the cloud. A cloud provider can be independently audited and certified as compliant with a given framework at the infrastructure level (AWS, Azure, and GCP all hold various compliance certifications for their own data centers and platform), but that certification covers only the provider's side of the responsibility line — it does <strong>not</strong> automatically make an organization's <em>specific application, built on top of that infrastructure</em>, compliant with the same framework. A healthcare company storing patient data in a HIPAA-eligible cloud service still bears full responsibility for correctly configuring access controls, encryption, and audit logging on their own resources — the provider's compliance certification is a necessary foundation, not a substitute for the customer's own compliance work. This exact confusion ("we use AWS, and AWS is SOC 2 compliant, so we're compliant too") has led to real, costly compliance failures at real organizations, making it worth stating as explicitly as the security version of the same principle above.</p>
-<h2>Applying this framework to Path 16's cloud security material</h2>
+<h2 id="applying-this-framework-to-path-16-s-cloud-security-material">Applying this framework to Path 16's cloud security material</h2>
 <p>With this full path's foundation now in place, Path 16's cloud security lesson and flAWS lab should read very differently than before: every vulnerability in that lab — public buckets, IMDS exposure, overly broad IAM — sits squarely on the <em>customer's</em> side of the shared responsibility line. flAWS isn't demonstrating a flaw in AWS itself; it's demonstrating exactly the class of customer-configuration mistakes this lesson has been describing, deliberately built as a teaching tool.</p>
 <p>For a hypothetical company running a web application on a cloud IaaS virtual machine, with its database in the provider's managed database service (a PaaS-style offering), and using the provider's SaaS-style email service for internal communication — list, for each of the three services, specifically what falls on the provider's side of the responsibility line versus the customer's, using the framework from this lesson.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Shared responsibility model</strong> — the framework defining which security responsibilities belong to the cloud provider versus the customer.</li>
 <li><strong>Security OF the cloud</strong> — the provider's responsibility: physical infrastructure, hardware, virtualization, and network fabric.</li>
 <li><strong>Security IN the cloud</strong> — the customer's responsibility: configuration, IAM, data, and (for IaaS) the guest operating system.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The shared responsibility model splits security duties between "of the cloud" (provider) and "in the cloud" (customer), with the exact line shifting based on service model (IaaS/PaaS/SaaS).</li>
 <li>The overwhelming majority of well-documented real-world cloud breaches trace back to customer-side misconfiguration, not provider infrastructure failures.</li>
@@ -184,7 +198,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">Cloud Security Careers &amp; Certifications</a></p>
 <nav class="pager"><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">← Cloud Multi-Account Governance</a><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">Cloud Security Careers &amp; Certifications →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

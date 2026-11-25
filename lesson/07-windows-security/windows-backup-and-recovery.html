@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,23 +119,37 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/07-windows-security/">Path 07 — Windows Security Basics</a> · Windows Backup &amp; Recovery</nav>
-    <div class="md" id="content"><article><h1>Windows Backup &amp; Recovery</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 07: Windows Security Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/07-windows-security/windows-fundamentals.html">07.1 Windows Fundamentals for Security</a></li><li><a href="/lesson/07-windows-security/windows-security-settings.html">07.2 Windows Security Settings</a></li><li><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">07.3 RDP &amp; Remote Access Security</a></li><li><a href="/lesson/07-windows-security/windows-event-viewer.html">07.4 Windows Event Viewer</a></li><li><a href="/lesson/07-windows-security/recognizing-windows-compromise.html">07.5 Recognizing a Compromised Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-user-accounts.html">07.6 Windows User Accounts &amp; UAC</a></li><li><a href="/lesson/07-windows-security/windows-active-directory-basics.html">07.7 Windows Active Directory: The Basics</a></li><li><a href="/lesson/07-windows-security/windows-group-policy-basics.html">07.8 Windows Group Policy Basics</a></li><li><a href="/lesson/07-windows-security/windows-command-line-basics.html">07.9 Windows Command Line Basics</a></li><li><a href="/lesson/07-windows-security/windows-services-and-task-manager.html">07.10 Windows Services &amp; Task Manager, for Security</a></li><li><a href="/lesson/07-windows-security/securing-a-windows-machine.html">07.11 Securing a Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-backup-and-recovery.html" aria-current="page">07.12 Windows Backup &amp; Recovery</a></li><li><a href="/lesson/07-windows-security/windows-privesc-intro.html">07.13 Windows Privilege Escalation: An Introduction</a></li><li><a href="/lesson/07-windows-security/windows-security-lab.html">07.14 Windows Security Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/07-windows-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 07: Windows Security Basics</a> &nbsp;·&nbsp; Sub-lesson 07.12 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Windows Backup &amp; Recovery</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-windows-specific-backup-and-recovery-tools">The Windows-specific backup and recovery tools</a></li><li><a href="#why-system-restore-is-not-a-substitute-for-a-real-backup">Why System Restore is not a substitute for a real backup</a></li><li><a href="#building-a-real-recovery-plan-not-just-enabling-backup-features">Building a real recovery plan, not just enabling backup features</a></li><li><a href="#hands-on-lab-set-up-and-test-real-recovery">🧪 Hands-on lab — set up and test real recovery</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 00's updates-and-backups lesson made the general case for backups. This lesson goes Windows-specific — the actual built-in tools, what each one protects against, and the recovery plan every hardened Windows machine should genuinely have ready before it's needed.</p>
 <p>:::</p>
-<h2>The Windows-specific backup and recovery tools</h2>
+<h2 id="the-windows-specific-backup-and-recovery-tools">The Windows-specific backup and recovery tools</h2>
 <ul>
 <li><strong>File History</strong> — automatically backs up copies of files in your libraries, desktop, and contacts to a separate drive over time, letting you restore a previous version of a specific file — useful for accidental deletion or corruption, though it doesn't capture a full system state</li>
 <li><strong>System Restore</strong> — creates <strong>restore points</strong> capturing system settings and installed software state (not personal files) at a given moment, letting you roll back a problematic change (a bad driver update, a misconfigured setting) without touching personal files at all</li>
 <li><strong>System Image Backup</strong> — a full, exact copy of an entire drive, including the operating system, installed programs, settings, and files — the closest thing to "rebuild this exact machine from scratch," and the most complete recovery option Windows offers natively</li>
 <li><strong>OneDrive / cloud backup integration</strong> — syncs specific folders to the cloud continuously, providing the physically-separate copy Path 00's 3-2-1 backup rule calls for, protecting against local device loss or destruction specifically</li>
 </ul>
-<h2>Why System Restore is not a substitute for a real backup</h2>
+<h2 id="why-system-restore-is-not-a-substitute-for-a-real-backup">Why System Restore is not a substitute for a real backup</h2>
 <p>A genuinely common misunderstanding worth correcting directly: <strong>System Restore does not protect your personal files, and it is not a defense against ransomware.</strong> It only captures system configuration and installed software state — it does not back up your documents, photos, or other personal data, and modern ransomware frequently deletes or encrypts Windows's own restore points specifically <em>because</em> attackers know victims might otherwise rely on them to recover for free.</p>
 <p>:::danger
 Never treat System Restore as your only backup strategy. It solves a different problem (undoing a bad system change) than the one a real backup solves (recovering personal files after loss, corruption, or ransomware). You need both — they are not interchangeable.</p>
-<h2>Building a real recovery plan, not just enabling backup features</h2>
+<h2 id="building-a-real-recovery-plan-not-just-enabling-backup-features">Building a real recovery plan, not just enabling backup features</h2>
 <ul>
 <li><strong>Follow the 3-2-1 rule</strong> (from Path 00): a local backup (File History or a System Image) plus a physically or logically separate copy (cloud backup, an external drive stored elsewhere)</li>
 <li><strong>Keep at least one backup offline or immutable</strong> — a backup drive that stays permanently connected to the machine can itself be encrypted by ransomware along with everything else; a drive disconnected between backups, or a cloud service with versioning/immutability, survives an attack that a permanently-attached backup wouldn't</li>
@@ -144,7 +158,7 @@ Never treat System Restore as your only backup strategy. It solves a different p
 </ul>
 <p>An organization backs up all its Windows machines to a dedicated backup server that stays permanently connected to the same network as those machines, and hasn't tested a full restore in over a year.</p>
 <details><summary>Hint</summary>What happens to this backup strategy specifically in a ransomware scenario, given how ransomware often behaves once it gains network access? And separately, what's the risk in never having tested a restore?</details>
-<details><summary>Show answer</summary>This strategy has two serious, independent weaknesses. First, a permanently-connected backup server on the same network is a realistic ransomware target itself — ransomware that spreads across a network specifically seeks out and encrypts backup systems precisely because organizations rely on them for recovery, meaning this backup could be destroyed in the very incident it was meant to protect against. Second, never testing a restore means the organization genuinely doesn't know whether their backups actually work — corrupted backup files, incomplete backup jobs, and configuration drift are all common, silent failure modes that only surface at restore time, which is exactly the wrong moment to discover them. The fix: keep at least one backup copy offline or immutable, and schedule regular test restores as a standing practice, not a one-time setup step.</details><h2>🧪 Hands-on lab — set up and test real recovery</h2>
+<details><summary>Show answer</summary>This strategy has two serious, independent weaknesses. First, a permanently-connected backup server on the same network is a realistic ransomware target itself — ransomware that spreads across a network specifically seeks out and encrypts backup systems precisely because organizations rely on them for recovery, meaning this backup could be destroyed in the very incident it was meant to protect against. Second, never testing a restore means the organization genuinely doesn't know whether their backups actually work — corrupted backup files, incomplete backup jobs, and configuration drift are all common, silent failure modes that only surface at restore time, which is exactly the wrong moment to discover them. The fix: keep at least one backup copy offline or immutable, and schedule regular test restores as a standing practice, not a one-time setup step.</details><h2 id="hands-on-lab-set-up-and-test-real-recovery">🧪 Hands-on lab — set up and test real recovery</h2>
 <ol>
 <li><p>On a Windows machine or VM you control, enable File History or configure a System Image backup to an external drive.</p>
 </li>
@@ -159,13 +173,13 @@ Never treat System Restore as your only backup strategy. It solves a different p
 <li><p>What does "testing recovery" actually mean, and why does it matter as much as having a backup in the first place?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Restore point</strong> — a saved snapshot of Windows system configuration and installed software state, used by System Restore.</li>
 <li><strong>System Image Backup</strong> — a complete, exact copy of an entire drive including the operating system and all files.</li>
 <li><strong>Immutable backup</strong> — a backup that cannot be modified or deleted, even by an attacker with otherwise-privileged access, for a defined retention period.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Windows provides several distinct backup tools — File History, System Restore, System Image Backup, and cloud sync — each solving a different problem, and understanding which is which prevents the common, dangerous mistake of relying on System Restore as a ransomware defense it was never designed to be. A real recovery plan follows Path 00's 3-2-1 rule, keeps at least one copy offline or immutable specifically because ransomware actively targets connected backups, and is actually tested before it's needed — the same "test it, don't just trust it" principle that applies to every backup strategy in this course.</p>
 <h3>References</h3>
 <ul>
@@ -173,7 +187,8 @@ Never treat System Restore as your only backup strategy. It solves a different p
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/07-windows-security/windows-privesc-intro.html">Windows Privilege Escalation: An Introduction</a></p>
 <nav class="pager"><a href="/lesson/07-windows-security/securing-a-windows-machine.html">← Securing a Windows Machine</a><a href="/lesson/07-windows-security/windows-privesc-intro.html">Windows Privilege Escalation: An Introduction →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

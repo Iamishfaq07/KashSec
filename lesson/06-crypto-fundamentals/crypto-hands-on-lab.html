@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · Crypto Hands-On Lab</nav>
-    <div class="md" id="content"><article><h1>Crypto Hands-On Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html" aria-current="page">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.14 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Crypto Hands-On Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-main-tool-cyberchef">The main tool — CyberChef</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#where-crypto-concepts-show-up-throughout-this-course">Where crypto concepts show up throughout this course</a></li><li><a href="#path-complete">🎓 Path complete</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This capstone lab turns every concept from this path — encoding vs. encryption vs. hashing, symmetric and asymmetric encryption, digital certificates — into hands-on practice using free, beginner-friendly tools.</p>
-<h2>The main tool — CyberChef</h2>
+<h2 id="the-main-tool-cyberchef">The main tool — CyberChef</h2>
 <p><strong><a href="https://gchq.github.io/CyberChef/">CyberChef</a></strong> (free, built by GCHQ, runs entirely in your browser with no installation) is the single best tool for building intuition across every topic in this path — a drag-and-drop interface for encoding, decoding, encrypting, decrypting, and hashing data, letting you chain operations together and watch the output change in real time.</p>
-<h2>Tasks</h2>
+<h2 id="tasks">Tasks</h2>
 <ol>
 <li><p><strong>Encoding vs. encryption, hands-on.</strong> In CyberChef, drag "To Base64" onto a piece of text, then drag "From Base64" right after it — confirm it round-trips perfectly with zero secret involved. Now try "AES Encrypt" with a key of your choice, followed by "AES Decrypt" using the <em>same</em> key — confirm it also round-trips, but this time try decrypting with a <em>different</em> key and observe the failure. This hands-on contrast is the fastest way to cement Path 06's opening distinction.</p>
 </li>
@@ -134,18 +148,18 @@
 <li><p><strong>Break a Caesar cipher.</strong> Encode a short message with "ROT13" (a special case of the Caesar cipher shifting by 13), then use CyberChef's "Brute Force" or manually try each of the 25 possible shifts using "ROT13 Brute Force" — confirm how trivially fast this classical cipher falls, directly connecting back to Path 06's opening lesson.</p>
 </li>
 <li><p><strong>Generate and inspect an RSA key pair.</strong> Using a terminal with OpenSSL installed (pre-installed on most Linux/macOS systems):</p>
-<pre><code class="language-bash">openssl genrsa -out private.pem 2048
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">openssl genrsa -out private.pem 2048
 openssl rsa -in private.pem -pubout -out public.pem
 cat public.pem
-</code></pre>
+</code></pre></div>
 <p>Open both files and notice: the public key is genuinely safe to share (paste it anywhere), while the private key must never leave your control — exactly the asymmetric distinction from this path's second lesson.</p>
 </li>
 <li><p><strong>Encrypt a message with your RSA key pair.</strong></p>
-<pre><code class="language-bash">echo "Test message for KashSec crypto lab" &gt; message.txt
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">echo "Test message for KashSec crypto lab" &gt; message.txt
 openssl pkeyutl -encrypt -pubin -inkey public.pem -in message.txt -out encrypted.bin
 openssl pkeyutl -decrypt -inkey private.pem -in encrypted.bin -out decrypted.txt
 cat decrypted.txt
-</code></pre>
+</code></pre></div>
 <p>Confirm the message round-trips correctly — and try decrypting <code>encrypted.bin</code> with a <em>different</em> private key you generate, confirming it fails, exactly as expected from this path's asymmetric encryption lesson.</p>
 </li>
 <li><p><strong>Inspect a real website's certificate.</strong> Visit any HTTPS site, click the padlock icon in your browser's address bar, and view the certificate details — find the issuing Certificate Authority, the domain(s) it's valid for, and its expiration date, connecting directly to this path's digital signatures &amp; certificates lesson.</p>
@@ -155,19 +169,19 @@ cat decrypted.txt
 <li><p><strong>Sign and verify a message with HMAC.</strong> In CyberChef, drag "HMAC" onto a short message using SHA256 and a key of your choice, then change a single character in the original message and recompute the HMAC — confirm the output changes completely. This is a direct, hands-on demonstration of Path 06.4's HMAC discussion: without the correct key, an attacker modifying the message has no way to produce a matching HMAC tag, which is exactly the integrity+authenticity guarantee that makes it useful for verifying JWTs and webhook payloads.</p>
 </li>
 <li><p><strong>Generate a certificate signing request (CSR).</strong> Using OpenSSL, generate a fresh key pair and a CSR — the exact artifact a real website operator submits to a CA when requesting a certificate:</p>
-<pre><code class="language-bash">openssl req -new -newkey rsa:2048 -nodes -keyout lab.key -out lab.csr \
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">openssl req -new -newkey rsa:2048 -nodes -keyout lab.key -out lab.csr \
   -subj "/CN=lab.kashsec-labs.test"
 openssl req -in lab.csr -noout -text
-</code></pre>
+</code></pre></div>
 <p>Reading the CSR's decoded output (the last command) shows exactly the identity information — the domain name in <code>CN</code>, the public key — that a CA would review and sign, connecting directly to this path's certificate-issuance diagram.</p>
 </li>
 </ol>
 <p>Using everything from this lab, create your own one-page cheat sheet: when to use encoding vs. encryption vs. hashing, when to use symmetric vs. asymmetric encryption, and the 8 crypto mistakes from the previous lesson, each with a one-line "how to avoid it." Save it in your notes — this is exactly the kind of reference that pays off constantly across the rest of this course.</p>
-<h2>Where crypto concepts show up throughout this course</h2>
+<h2 id="where-crypto-concepts-show-up-throughout-this-course">Where crypto concepts show up throughout this course</h2>
 <p>Now that you've built this foundation, revisit (or look forward to) exactly where it applies: Path 02's HTTPS discussion, Path 11's JWT lessons and labs, Path 13's mobile Keystore/Keychain lessons, Path 17's ransomware mechanics and static analysis entropy checks, and this course's CTF Zone's layered-cipher and XOR challenges — every one of these now has real conceptual grounding behind it, rather than being isolated vocabulary.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Cryptography stops feeling like abstract math the moment you actually manipulate real ciphertext, hashes, and keys yourself — the CyberChef and OpenSSL exercises in this lab are exactly the kind of hands-on repetition that turns "I've heard of AES" into genuine, applicable understanding.</p>
-<h2>🎓 Path complete</h2>
+<h2 id="path-complete">🎓 Path complete</h2>
 <p>You've now covered the encoding/encryption/hashing distinction, symmetric encryption (AES, modes of operation), asymmetric encryption (RSA, hybrid encryption, digital signatures), hashing and password storage, the certificate infrastructure behind HTTPS, the eight recurring real-world crypto mistakes, and hands-on practice with CyberChef and OpenSSL. Every crypto reference throughout the rest of this course should now make genuine sense.</p>
 <h3>References</h3>
 <ul>
@@ -176,7 +190,8 @@ openssl req -in lab.csr -noout -text
 </ul>
 <p><strong>Explore more →</strong> <a href="/lesson/">Back to all paths</a> · <a href="/lesson/19-ctf-challenges/">CTF Zone</a></p>
 <nav class="pager"><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">← Post-Quantum Cryptography</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

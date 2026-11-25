@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/20-career-prep/">Path 20 — Career Prep</a> · Building your security resume</nav>
-    <div class="md" id="content"><article><h1>Building your security resume</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 20: Career Prep</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/20-career-prep/building-resume.html" aria-current="page">20.1 Building your security resume</a></li><li><a href="/lesson/20-career-prep/linkedin-optimization.html">20.2 LinkedIn Optimization for Security Roles</a></li><li><a href="/lesson/20-career-prep/certifications-roadmap.html">20.3 Certifications that actually help</a></li><li><a href="/lesson/20-career-prep/entry-level-vs-experienced-paths.html">20.4 Entry-Level vs. Experienced Career Paths</a></li><li><a href="/lesson/20-career-prep/github-portfolio.html">20.5 Building projects &amp; GitHub portfolio</a></li><li><a href="/lesson/20-career-prep/writing-technical-blog-posts.html">20.6 Writing Technical Blog Posts</a></li><li><a href="/lesson/20-career-prep/job-search.html">20.7 Job search strategy</a></li><li><a href="/lesson/20-career-prep/navigating-recruiters-and-referrals.html">20.8 Navigating Recruiters &amp; Referrals</a></li><li><a href="/lesson/20-career-prep/interview-prep.html">20.9 Interview preparation</a></li><li><a href="/lesson/20-career-prep/salary-negotiation.html">20.10 Salary Negotiation</a></li><li><a href="/lesson/20-career-prep/networking-community.html">20.11 Networking &amp; community</a></li><li><a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">20.12 Mentorship &amp; Imposter Syndrome</a></li><li><a href="/lesson/20-career-prep/first-90-days.html">20.13 Your first 90 days in a security job</a></li><li><a href="/lesson/20-career-prep/career-growth-after-year-one.html">20.14 Career Growth After Year One</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/20-career-prep/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 20: Career Prep</a> &nbsp;·&nbsp; Sub-lesson 20.1 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Building your security resume</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-uncomfortable-truth-about-resume-screening">The uncomfortable truth about resume screening</a></li><li><a href="#the-sections-that-actually-matter-for-security-roles">The sections that actually matter for security roles</a></li><li><a href="#writing-bullet-points-that-actually-land">Writing bullet points that actually land</a></li><li><a href="#keyword-matching-without-lying">Keyword-matching without lying</a></li><li><a href="#tailoring-per-application-without-starting-from-scratch-each-time">Tailoring per application without starting from scratch each time</a></li><li><a href="#handling-employment-gaps-and-career-changes-honestly">Handling employment gaps and career changes honestly</a></li><li><a href="#format-and-length">Format and length</a></li><li><a href="#hands-on-lab-build-or-rebuild-your-resume">🧪 Hands-on lab — build (or rebuild) your resume</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now worked through the technical paths — this one is different. A brilliant skill set with a weak resume never gets the interview, because most resumes are filtered before a human ever reads them. This lesson covers how to build a security resume that survives both the automated filters and the 7-second human skim that follows.</p>
-<h2>The uncomfortable truth about resume screening</h2>
+<h2 id="the-uncomfortable-truth-about-resume-screening">The uncomfortable truth about resume screening</h2>
 <p>Most mid-size and large companies run resumes through an <strong>ATS (Applicant Tracking System)</strong> before a human ever sees them — software that scans for keywords matching the job description and ranks or filters candidates automatically. A resume can be genuinely excellent and still get filtered out simply for using different terminology than the job posting. Understanding this changes how you should write it.</p>
-<h2>The sections that actually matter for security roles</h2>
+<h2 id="the-sections-that-actually-matter-for-security-roles">The sections that actually matter for security roles</h2>
 <ul>
 <li><strong>Contact &amp; links</strong> — email, location (city/country is enough), LinkedIn, GitHub, and a personal site/blog if you have one. Make these clickable if the resume is a PDF.</li>
 <li><strong>Summary/Objective (2–3 lines)</strong> — tailored to the specific job, not generic. State your focus area (e.g., "Junior penetration tester with hands-on CTF and bug bounty experience") rather than a vague "hardworking team player."</li>
@@ -134,25 +148,25 @@
 <li><strong>Certifications</strong> — list only relevant, completed ones (covered in depth next lesson).</li>
 <li><strong>Experience</strong> — internships, freelance work, or even substantial self-directed projects treated with professional framing all count here.</li>
 </ul>
-<h2>Writing bullet points that actually land</h2>
+<h2 id="writing-bullet-points-that-actually-land">Writing bullet points that actually land</h2>
 <p>The single biggest resume mistake in security (and tech generally) is describing <em>duties</em> instead of <em>results</em>. Compare these two:</p>
 <p>"Responsible for monitoring security alerts and responding to incidents."</p>
 <p>"Triaged 200+ SIEM alerts weekly, reducing false-positive rate by 40% by tuning detection rules — cut mean incident response time from 45 to 12 minutes."</p>
 <p>Use the <strong>XYZ formula</strong> as a starting template: <em>"Accomplished [X], measured by [Y], by doing [Z]."</em> Even for projects with no "real" metrics, you can usually find something to quantify: number of CTF challenges solved, vulnerabilities found in a lab environment, lines of code, or time saved by automating a manual process.</p>
-<h2>Keyword-matching without lying</h2>
+<h2 id="keyword-matching-without-lying">Keyword-matching without lying</h2>
 <p>Read the job description closely and mirror its exact terminology where it genuinely applies to you — if the posting says "vulnerability assessment" and you've been calling the same work "security testing," align your wording. This isn't dishonest; it's translating your real experience into the vocabulary the ATS and the hiring manager are actually looking for. Never claim a skill or tool you can't discuss confidently in an interview — this backfires immediately and badly.</p>
-<h2>Tailoring per application without starting from scratch each time</h2>
+<h2 id="tailoring-per-application-without-starting-from-scratch-each-time">Tailoring per application without starting from scratch each time</h2>
 <p>A genuinely sustainable approach: maintain one comprehensive <strong>master resume</strong> containing every project, bullet point, and skill you've ever wanted to include, with no length limit — then, for each specific application, copy it and trim down to the single most relevant page for that particular role, swapping in the specific keywords and reordering sections to lead with whatever matches that posting best. A candidate applying to both a SOC analyst role and an AppSec role shouldn't submit the identical resume to both — the SOC application should lead with SIEM/detection experience and incident response projects, while the AppSec application should lead with secure coding, SAST/DAST, and vulnerability-finding work. This master-resume approach avoids the two failure modes beginners fall into: rewriting from scratch every time (exhausting, inconsistent) or sending one generic resume everywhere (weaker match on every single application).</p>
-<h2>Handling employment gaps and career changes honestly</h2>
+<h2 id="handling-employment-gaps-and-career-changes-honestly">Handling employment gaps and career changes honestly</h2>
 <p>Many people entering security are changing careers or have gaps in formal employment — neither is disqualifying, but both benefit from direct, confident framing rather than vague evasion. A career-changer's resume should explicitly connect prior experience to security wherever a genuine parallel exists (a former sysadmin already understands networks and Linux deeply; a former customer support lead already understands social engineering and phishing from the defender's side); an employment gap used for structured self-study (this course, CTFs, certifications, home lab projects) is legitimate, quantifiable experience and belongs on the resume with real specifics, not hidden or apologized for. Recruiters in security specifically are unusually receptive to career-changers, since the field's talent shortage means genuine, demonstrable skill consistently matters more than a conventional linear career path.</p>
-<h2>Format and length</h2>
+<h2 id="format-and-length">Format and length</h2>
 <ul>
 <li><strong>One page</strong> for anyone with fewer than ~8–10 years of experience — recruiters spend seconds per resume, and a second page rarely gets read.</li>
 <li>Use a clean, simple, ATS-friendly template — avoid tables, columns, and graphics-heavy designs, which many ATS parsers mangle into unreadable text.</li>
 <li>Export as <strong>PDF</strong>, not <code>.docx</code>, unless the application specifically requests otherwise, to preserve formatting across systems.</li>
 <li>Name the file professionally: <code>FirstName-LastName-Security-Resume.pdf</code>, not <code>resume_final_v3_USE_THIS.pdf</code>.</li>
 </ul>
-<h2>🧪 Hands-on lab — build (or rebuild) your resume</h2>
+<h2 id="hands-on-lab-build-or-rebuild-your-resume">🧪 Hands-on lab — build (or rebuild) your resume</h2>
 <ol>
 <li>List every project, lab, CTF, and piece of relevant experience you have — even small ones — in a single brain-dump document, without worrying about formatting yet.</li>
 <li>For each bullet point, apply the XYZ formula: try to attach a number or a measurable outcome to it, even an estimate.</li>
@@ -161,13 +175,13 @@
 <li>Get feedback from at least two people — ideally one recruiter or hiring-adjacent person and one peer also studying security — before finalizing it.</li>
 </ol>
 <p>Why might a technically excellent candidate's resume get automatically filtered out before any human ever reads it — and what's the fix?</p>
-<details><summary>Show answer</summary>Most mid-size and large companies run incoming resumes through an ATS that scores or filters candidates based on keyword overlap with the job description. A resume written in different terminology than the posting — even when it describes genuinely equivalent or superior experience — can score poorly and get auto-filtered before a human recruiter ever sees it. The fix isn't to lie or stuff irrelevant keywords, but to closely read the actual job description and describe your real experience using the same vocabulary it uses, wherever that vocabulary genuinely and honestly applies to what you've actually done.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Most mid-size and large companies run incoming resumes through an ATS that scores or filters candidates based on keyword overlap with the job description. A resume written in different terminology than the posting — even when it describes genuinely equivalent or superior experience — can score poorly and get auto-filtered before a human recruiter ever sees it. The fix isn't to lie or stuff irrelevant keywords, but to closely read the actual job description and describe your real experience using the same vocabulary it uses, wherever that vocabulary genuinely and honestly applies to what you've actually done.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>ATS (Applicant Tracking System)</strong> — software that scans and ranks/filters resumes before human review.</li>
 <li><strong>XYZ formula</strong> — a bullet-point structure: accomplishment, measured by a metric, achieved through a specific action.</li>
 <li><strong>Keyword matching</strong> — aligning your resume's terminology with the job description's language.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Most resumes pass through an ATS before a human ever sees them — keyword alignment with the job posting matters.</li>
 <li>Quantify every bullet point you can using the XYZ formula; duties without results rarely land.</li>
@@ -181,7 +195,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/20-career-prep/linkedin-optimization.html">LinkedIn Optimization for Security Roles</a></p>
 <nav class="pager"><span></span><a href="/lesson/20-career-prep/linkedin-optimization.html">LinkedIn Optimization for Security Roles →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

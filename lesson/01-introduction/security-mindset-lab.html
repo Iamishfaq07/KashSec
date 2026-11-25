@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,17 +119,31 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/01-introduction/">Path 01 — Introduction to Cybersecurity</a> · Security Mindset Lab</nav>
-    <div class="md" id="content"><article><h1>Security Mindset Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 01: Introduction to Cybersecurity</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/01-introduction/what-is-cybersecurity.html">01.1 What is cybersecurity?</a></li><li><a href="/lesson/01-introduction/why-it-matters.html">01.2 Why it matters to you</a></li><li><a href="/lesson/01-introduction/cia-triad-explained.html">01.3 The CIA Triad: the three things security actually protects</a></li><li><a href="/lesson/01-introduction/types-of-hackers.html">01.4 Types of hackers &amp; careers</a></li><li><a href="/lesson/01-introduction/common-cyberattacks-overview.html">01.5 A tour of common cyberattacks</a></li><li><a href="/lesson/01-introduction/the-golden-rule.html">01.6 The golden rule: permission</a></li><li><a href="/lesson/01-introduction/cybersecurity-laws-and-ethics.html">01.7 Cybersecurity laws &amp; ethics, beyond the golden rule</a></li><li><a href="/lesson/01-introduction/security-frameworks-intro.html">01.8 Security frameworks: a beginner's map</a></li><li><a href="/lesson/01-introduction/how-to-learn.html">01.9 How to actually learn this</a></li><li><a href="/lesson/01-introduction/building-a-home-lab.html">01.10 Building your first home lab</a></li><li><a href="/lesson/01-introduction/joining-the-community.html">01.11 Joining the security community</a></li><li><a href="/lesson/01-introduction/security-mindset-lab.html" aria-current="page">01.12 Security Mindset Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/01-introduction/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 01: Introduction to Cybersecurity</a> &nbsp;·&nbsp; Sub-lesson 01.12 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Security Mindset Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-this-matters-before-anything-else">Why this matters before anything else</a></li><li><a href="#two-complementary-lenses-attacker-and-defender">Two complementary lenses: attacker and defender</a></li><li><a href="#assume-breach-a-mindset-worth-adopting-early">&quot;Assume breach&quot; — a mindset worth adopting early</a></li><li><a href="#exercises">Exercises</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every lesson in the rest of this course teaches specific attacks and defenses. This one is different — it's about building the underlying <strong>mental habit</strong> that makes all of that stick: the reflex to ask "how could this be abused?" about literally everything, not just the systems you're explicitly told to test.</p>
-<h2>Why this matters before anything else</h2>
+<h2 id="why-this-matters-before-anything-else">Why this matters before anything else</h2>
 <p>Security professionals don't develop their instincts by memorizing a vulnerability list — they develop it by practicing a specific way of looking at ordinary things. A locked door isn't just "secure" or "insecure" in the abstract; it has a specific lock type, a specific set of people with keys, a specific window nearby, and a specific set of assumptions about who's allowed through it. Every one of those specifics is a potential angle. This lab trains that lens deliberately, using everyday objects before you ever touch a computer.</p>
-<h2>Two complementary lenses: attacker and defender</h2>
+<h2 id="two-complementary-lenses-attacker-and-defender">Two complementary lenses: attacker and defender</h2>
 <p>Real security work requires holding two different perspectives, often in the same afternoon: the <strong>attacker's lens</strong> ("if I wanted to break this, where would I start, and what would I actually gain?") and the <strong>defender's lens</strong> ("given limited time and budget, what's the highest-impact thing I can fix first?"). Beginners often default to only the attacker's lens, since it's the more exciting one — but the defender's lens is equally important, and arguably the more commonly hired-for skill early in a career (Path 12's SOC analyst and Path 16's DFIR material both live almost entirely in this second lens). This lab deliberately exercises both.</p>
-<h2>"Assume breach" — a mindset worth adopting early</h2>
+<h2 id="assume-breach-a-mindset-worth-adopting-early">"Assume breach" — a mindset worth adopting early</h2>
 <p>A genuinely useful professional habit, worth planting now: rather than only asking "how do I keep attackers out entirely," experienced defenders also ask <strong>"if an attacker is already inside, what would limit the damage?"</strong> — a mindset called <strong>assume breach</strong>. This isn't pessimism; it's realism, since perfect prevention is impossible (Path 01's earlier "security is a process, not a product" lesson). It's exactly why concepts like network segmentation (Path 12), least privilege (referenced throughout this entire course), and detailed logging (Path 16's DFIR and threat hunting labs) matter so much — they all assume a determined attacker eventually gets some foothold, and focus on limiting what that foothold can actually accomplish.</p>
-<h2>Exercises</h2>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li><strong>List 10 everyday objects and find 3 ways each could be attacked or misused.</strong> Don't limit yourself to digital things — a physical mailbox (mail theft, a fake "moved, please forward" notice), a office key card (cloning, tailgating through a door), a home Wi-Fi router (default password, WPS PIN attacks), a parking garage gate (tailgating, following a car in). For each, ask: who is this control supposed to stop, and what assumption does it rely on that might not always hold?</li>
 <li><strong>Analyze a recent, real breach.</strong> Pick any well-documented breach (search "[year] data breach post-mortem" for detailed public write-ups — many companies and researchers publish these). Identify: what was the <em>root cause</em> (not just "hackers got in," but specifically what control failed), and — critically — was it a technical failure, a process failure, or a human failure? Most real breaches are a chain of several small failures, not one dramatic exploit.</li>
@@ -139,12 +153,13 @@
 </ol>
 <p>Whenever you encounter any system — physical, digital, organizational — ask: <strong>"What is this control assuming, and what happens if that assumption is false?"</strong> A password assumes only the legitimate owner knows it. A locked door assumes no one can pick the lock or find another way in. A "trusted internal network" assumes no attacker is already inside it. Naming the assumption is almost always the fastest way to find the weakness.</p>
 <p>Write a short, personal "security mindset checklist" — 5 to 8 questions you'll ask yourself whenever you use or build anything digital going forward (e.g., "What happens if this input is something I didn't expect?" "Who else could see this data, and should they be able to?" "What's the worst thing that happens if this fails?"). Keep it somewhere you'll actually revisit — this course's built-in Notes feature is a good home for it, and you'll find yourself refining it constantly as you progress through later paths.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Every technical skill in the rest of this course — SQL injection, IDOR, privilege escalation — is really just this same mindset applied to a specific technology. Building the habit of questioning assumptions now, on ordinary objects, means the later technical material clicks faster because you're not learning a new <em>way of thinking</em>, only a new set of <em>places to apply thinking you already have</em>.</p>
 <p><strong>Congratulations!</strong> You've completed Path 01. You now have the foundation to move into Path 02 — Networking Fundamentals, where the technical material begins in earnest.</p>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/">Path 02 — Networking Fundamentals</a></p>
 <nav class="pager"><a href="/lesson/01-introduction/joining-the-community.html">← Joining the security community</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

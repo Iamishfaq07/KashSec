@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,16 +119,30 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · Subnetting &amp; CIDR notation</nav>
-    <div class="md" id="content"><article><h1>Subnetting &amp; CIDR notation</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html" aria-current="page">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.4 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Subnetting &amp; CIDR notation</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#splitting-one-big-address-space-into-smaller-networks">Splitting one big address space into smaller networks</a></li><li><a href="#reading-cidr-notation">Reading CIDR notation</a></li><li><a href="#why-this-actually-matters-for-security-work">Why this actually matters for security work</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The IP-addresses lesson showed you what an address looks like. This lesson answers the next natural question: how does a network know which addresses belong to <em>it</em>, versus which addresses live somewhere else entirely?</p>
-<h2>Splitting one big address space into smaller networks</h2>
+<h2 id="splitting-one-big-address-space-into-smaller-networks">Splitting one big address space into smaller networks</h2>
 <p>A <strong>subnet</strong> is a smaller network carved out of a larger address range — the same way a big office building might be divided into individual floors, each with its own set of room numbers. Splitting a network into subnets lets an organization group related devices together and control exactly how traffic flows between groups (directly setting up the security-groups concept from Path 08's cloud-networking lesson, and the micro-segmentation idea from Path 24).</p>
-<h2>Reading CIDR notation</h2>
+<h2 id="reading-cidr-notation">Reading CIDR notation</h2>
 <p>You'll see addresses written like <code>192.168.1.0/24</code> constantly once you start working with networks — that <code>/24</code> is <strong>CIDR notation</strong> (Classless Inter-Domain Routing), and it tells you exactly how many addresses belong to that specific subnet.</p>
-<pre><code>192.168.1.0/24
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>192.168.1.0/24
+</code></pre></div>
 <p>The number after the slash tells you how many bits are reserved for the <em>network</em> portion of the address — the rest is available for individual <em>hosts</em> (devices) within that subnet. A <code>/24</code> reserves 24 of the 32 bits in an IPv4 address for the network, leaving 8 bits for hosts — which works out to 256 possible addresses (254 usable, since the first and last are reserved).</p>
 <ul>
 <li><code>/24</code> → 256 addresses (a typical home network)</li>
@@ -136,17 +150,17 @@
 <li><code>/8</code> → 16.7 million addresses (a huge, historical allocation)</li>
 </ul>
 <p>Smaller number after the slash = bigger network. This trips up almost everyone the first time.</p>
-<h2>Why this actually matters for security work</h2>
+<h2 id="why-this-actually-matters-for-security-work">Why this actually matters for security work</h2>
 <p>Subnet boundaries are exactly where firewalls, security groups, and access controls typically get applied — you'll see this pattern constantly starting with Path 08's cloud-networking lesson and Path 12's network security material: "allow traffic from this subnet, block traffic from that one." Understanding CIDR notation isn't optional trivia — it's the actual language most firewall rules, cloud security groups, and network diagrams are written in.</p>
 <p>Recognizing a CIDR range also tells you something practical during reconnaissance (covered properly in Path 14): a target organization's public IP range, once identified, tells you roughly how large their internet-facing footprint is.</p>
 <p>A network is described as <code>10.0.5.0/24</code>. Roughly how many individual device addresses does this subnet contain, and is that a small network or a large one compared to a <code>/16</code>?</p>
-<details><summary>Show answer</summary>A `/24` subnet contains 256 total addresses (254 usable for actual devices), which is a fairly small subnet — typical for a single office, floor, or home network. A `/16`, by contrast, contains 65,536 addresses — 256 times larger. This is the counterintuitive part worth remembering: the <em>smaller</em> the number after the slash, the <em>larger</em> the network, because a smaller number means fewer bits are "used up" reserving the network portion, leaving more bits free for individual hosts.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A `/24` subnet contains 256 total addresses (254 usable for actual devices), which is a fairly small subnet — typical for a single office, floor, or home network. A `/16`, by contrast, contains 65,536 addresses — 256 times larger. This is the counterintuitive part worth remembering: the <em>smaller</em> the number after the slash, the <em>larger</em> the network, because a smaller number means fewer bits are "used up" reserving the network portion, leaving more bits free for individual hosts.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Subnet</strong> — a smaller network carved out of a larger address range.</li>
 <li><strong>CIDR notation</strong> — the <code>/number</code> suffix on an IP address indicating how many bits belong to the network portion.</li>
 <li><strong>Host bits</strong> — the remaining bits in an address, available for individual devices within a subnet.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Subnets divide a large address space into smaller, manageable, individually-controllable networks.</li>
 <li>CIDR notation (<code>/24</code>, <code>/16</code>, etc.) tells you exactly how large a given subnet is — smaller number after the slash means a bigger network.</li>
@@ -154,7 +168,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/nat-and-port-forwarding.html">NAT &amp; Port Forwarding</a></p>
 <nav class="pager"><a href="/lesson/02-networking/ip-addresses.html">← IP addresses</a><a href="/lesson/02-networking/nat-and-port-forwarding.html">NAT &amp; Port Forwarding →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

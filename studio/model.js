@@ -2051,6 +2051,50 @@ const CYBER_PAGES = [
   ['report', 'Case note', 'The download includes a desk only after you run it. Unrun desks stay marked as not checked.']
 ];
 
+/* Static detail pages are what search engines and readers without
+   JavaScript see first, so each one shows what its record holds:
+   time, level, where to practise, sources and the careers that use it. */
+const LEVEL_LABEL = { foundation: 'Foundation', core: 'Core', advanced: 'Advanced' };
+function levelLine(item) {
+  const parts = [];
+  if (item.difficulty) parts.push(LEVEL_LABEL[item.difficulty] || item.difficulty);
+  if (item.minutes) parts.push(`about ${item.minutes} minutes`);
+  return parts.length ? `<p><b>Level:</b> ${esc(parts.join(' · '))}</p>` : '';
+}
+const linkList = items => items.length ? `<ul>${items.join('')}</ul>` : '';
+function objectiveTitle(id) {
+  for (const track of CERT_TRACKS) {
+    const objective = track.objectives.find(item => item.id === id);
+    if (objective) return `${track.name}: ${objective.title}`;
+  }
+  return null;
+}
+/* Glossary terms are mostly acronyms that skill titles spell out, so text
+   matching misses them. This names the skills each term belongs to. */
+const TERM_SKILLS = {
+  bola: ['web.authz.object-level', 'appsec.review.trust-boundary'],
+  bfla: ['web.authz.object-level', 'appsec.review.trust-boundary'],
+  401: ['web.http.status', 'web.authn.jwt'],
+  403: ['web.http.status', 'web.authz.object-level'],
+  200: ['web.http.status', 'soc.triage.logs'],
+  spf: ['soc.phishing.signals', 'networking.dns.resolution'],
+  dkim: ['soc.phishing.signals', 'networking.dns.resolution'],
+  'oauth-state': ['web.authn.jwt', 'appsec.review.trust-boundary'],
+  nonce: ['web.authn.jwt', 'web.xss.context'],
+  'least-privilege': ['cloud.iam.least-privilege', 'ai.agent.tool-boundary'],
+  'pr-target': ['appsec.supply.workflow'],
+  'prompt-injection': ['ai.agent.tool-boundary'],
+  digest: ['appsec.supply.workflow', 'malware.triage.static'],
+};
+function skillsForTerm(entry) {
+  const mapped = (TERM_SKILLS[entry.id] || []).map(id => SKILLS.find(skill => skill.id === id)).filter(Boolean);
+  return [...new Set([...mapped, ...skillsMentioning(entry.term)])];
+}
+function skillsMentioning(text) {
+  const needle = text.toLowerCase();
+  return SKILLS.filter(skill => (skill.title + ' ' + skill.outcome).toLowerCase().includes(needle));
+}
+
 export function detailPages() {
   const pages = [];
   for (const skill of SKILLS) {
@@ -2062,7 +2106,18 @@ export function detailPages() {
       title: `${skill.title} · Skills · KashSec Academy`,
       description: skill.outcome,
       heading: skill.title,
-      body: `<p>${esc(skill.outcome)}</p><p>Prerequisites: ${esc(needs)}</p><ul>${lessons}</ul><p><a href="/skills/">All skills</a> · <a href="/passport/">Skill record</a></p>`
+      body: `<p>${esc(skill.outcome)}</p>${levelLine(skill)}
+<p><b>Prerequisites:</b> ${skill.prerequisites.length ? skill.prerequisites.map(id => `<a href="/skills/${esc(id)}/">${esc(skillById(id)?.title || id)}</a>`).join(', ') : esc(needs)}</p>
+<h2>Learn it in the course</h2><ul>${lessons}</ul>
+${skill.labs.length || skill.tools.length || skill.expertLabs.length ? `<h2>Practise it</h2>${linkList([
+  ...skill.labs.map(lab => `<li><a href="/labs/${esc(lab.id)}.html">${esc(lab.title)}</a></li>`),
+  ...skill.tools.map(tool => `<li><a href="/tools/${esc(tool.id)}.html">${esc(tool.title || tool.id)}</a></li>`),
+  ...skill.expertLabs.map(lab => `<li><a href="/expert-labs/${esc(lab.id || lab)}.html">${esc(lab.title || lab.id || lab)}</a></li>`)
+])}` : ''}
+${skill.research.length ? `<h2>Sources to read</h2>${linkList(skill.research.map(id => researchById(id)).filter(Boolean).map(item => `<li><a href="/research/${esc(item.id)}/">${esc(item.title)}</a></li>`))}` : ''}
+${skill.objectives.length ? `<h2>Exam objectives it supports</h2>${linkList(skill.objectives.map(objectiveTitle).filter(Boolean).map(title => `<li>${esc(title)}</li>`))}` : ''}
+${skill.careers.length ? `<h2>Careers that use it</h2>${linkList(skill.careers.map(career => `<li><a href="/#/roadmap/${esc(career.id)}">${esc(career.title)} roadmap</a></li>`))}` : ''}
+<p><a href="/skills/">All skills</a> · <a href="/passport/">Skill record</a></p>`
     });
   }
   for (const item of RESEARCH) {
@@ -2073,7 +2128,15 @@ export function detailPages() {
       title: `${item.title} · Research · KashSec Academy`,
       description: item.summary,
       heading: item.title,
-      body: `<p>${esc(item.summary)}</p><p>${esc(item.license)}</p>${source}<p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p>`
+      body: `<p>${esc(item.summary)}</p>
+<p><b>Source:</b> ${esc([item.author, item.publisher].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ') || 'KashSec')}${item.checked ? ` · checked ${esc(item.checked)}` : ''}</p>${levelLine(item)}
+${item.happened ? `<h2>What goes wrong</h2><p>${esc(item.happened)}</p>` : ''}
+${item.defensive ? `<h2>How to defend</h2><p>${esc(item.defensive)}</p>` : ''}
+${item.uncertainty ? `<h2>What to be careful about</h2><p>${esc(item.uncertainty)}</p>` : ''}
+${item.check ? `<h2>Check yourself</h2><p>${esc(item.check)}</p>` : ''}
+${item.portfolio ? `<h2>Portfolio task</h2><p>${esc(item.portfolio)}</p>` : ''}
+${item.skills.length ? `<h2>Skills it supports</h2>${linkList(item.skills.map(skillById).filter(Boolean).map(skill => `<li><a href="/skills/${esc(skill.id)}/">${esc(skill.title)}</a></li>`))}` : ''}
+<p>${esc(item.license)}</p>${source}<p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p>`
     });
   }
   for (const track of CERT_TRACKS) {
@@ -2085,7 +2148,12 @@ export function detailPages() {
       title: `${track.name} prep · KashSec Academy`,
       description: track.notClaimed,
       heading: track.name,
-      body: `<p>${esc(track.status)} ${esc(track.notClaimed)}</p><h2>Objectives in this starter plan</h2><ul>${objectives}</ul><h2>Official pages</h2><ul>${official}</ul><p><a href="/certlab/">All three plans</a></p>`
+      body: `<p>${esc(track.purpose)}</p><p><b>Level:</b> ${esc(track.level)} · <b>Vendor:</b> ${esc(track.vendor)}</p><p>${esc(track.status)} ${esc(track.notClaimed)}</p>
+${track.versions.length ? `<h2>Exam versions</h2>${linkList(track.versions.map(v => `<li><b>${esc(v.code)}</b> (${esc(v.name)}): ${esc(v.note)}</li>`))}` : ''}
+${track.domains.length ? `<h2>Exam domains</h2>${linkList(track.domains.map(d => `<li>${esc(d.name)}${d.weight ? ` (${esc(d.weight)})` : ''}${d.version ? `, ${esc(d.version)}` : ''}</li>`))}` : ''}
+<h2>Objectives in this starter plan</h2><ul>${track.objectives.map(item => `<li>${esc(item.title)}${item.minutes ? ` (about ${item.minutes} minutes)` : ''}${item.lesson ? `: <a href="/lesson/${esc(item.lesson.path)}/${esc(item.lesson.id)}.html">study lesson</a>` : ''}</li>`).join('')}</ul>
+<p>This plan includes ${track.questions.length} practice questions, answered in the interactive version.</p>
+<h2>Official pages</h2><ul>${official}</ul><p><a href="/certlab/">All three plans</a> · <a href="/#/certs">Certification roadmap</a></p>`
     });
   }
   for (const lab of PRACTICE_LABS) {
@@ -2095,7 +2163,10 @@ export function detailPages() {
       title: `${lab.title} · Practice · KashSec Academy`,
       description: lab.summary,
       heading: lab.title,
-      body: `<p>${esc(lab.summary)}</p><p>The check runs in this browser. A pass is not a production test.</p><p><a href="/practice/">All practice labs</a></p>`
+      body: `<p>${esc(lab.summary)}</p>${levelLine({ minutes: lab.minutes })}
+${skillById(lab.skillId) ? `<p><b>Skill:</b> <a href="/skills/${esc(lab.skillId)}/">${esc(skillById(lab.skillId).title)}</a></p>` : ''}
+${lab.items && lab.items.length ? `<h2>What you will be asked</h2><ol>${lab.items.map(item => `<li>${esc(item.prompt)}</li>`).join('')}</ol><p>Answers and explanations appear in the interactive version after you choose.</p>` : ''}
+<p>The check runs in this browser. A pass is not a production test.</p><p><a href="/practice/">All practice labs</a></p>`
     });
   }
   for (const [id, heading, text] of CYBER_PAGES) {
@@ -2115,7 +2186,18 @@ export function detailPages() {
       title: `${entry.term} · Coach · KashSec Academy`,
       description: entry.body,
       heading: entry.term,
-      body: `<p>${esc(entry.body)}</p><p>This is a KashSec study definition, not a standard’s official wording. No model is called.</p><p><a href="/coach/">All coach questions</a></p>`
+      body: `<p>${esc(entry.body)}</p><p>This is a KashSec study definition, not a standard’s official wording. No model is called.</p>
+${(() => {
+  const skills = skillsForTerm(entry);
+  const sources = [...new Set([...skills.flatMap(skill => skill.research.map(id => RESEARCH.find(item => item.id === id))).filter(Boolean),
+    ...RESEARCH.filter(item => (item.title + ' ' + item.summary + ' ' + (item.happened || '')).toLowerCase().includes(entry.term.toLowerCase()))])];
+  const lessons = [...new Map(skills.flatMap(skill => skill.lessons).map(l => [l.path + '/' + l.id, l])).values()];
+  return (lessons.length ? `<h2>Learn it in the course</h2>${linkList(lessons.map(l => `<li><a href="/lesson/${esc(l.path)}/${esc(l.id)}.html">${esc(l.title)}</a></li>`))}` : '')
+    + (skills.length ? `<h2>Related skills</h2>${linkList(skills.map(skill => `<li><a href="/skills/${esc(skill.id)}/">${esc(skill.title)}</a></li>`))}` : '')
+    + (sources.length ? `<h2>Sources that discuss it</h2>${linkList(sources.map(item => `<li><a href="/research/${esc(item.id)}/">${esc(item.title)}</a></li>`))}` : '');
+})()}
+<h2>Other terms</h2><ul>${GLOSSARY.filter(other => other.id !== entry.id).map(other => `<li><a href="/coach/${esc(other.id)}/">${esc(other.term)}</a></li>`).join('')}</ul>
+<p><a href="/coach/">All coach questions</a> · <a href="/#/glossary">Full glossary</a></p>`
     });
   }
   return pages;

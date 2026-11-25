@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · The OWASP Top 10</nav>
-    <div class="md" id="content"><article><h1>OWASP Top 10 overview</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html" aria-current="page">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.1 &nbsp;·&nbsp; <time datetime="2026-09-23">Updated Sep 23, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>OWASP Top 10 overview</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-owasp-is">What OWASP is</a></li><li><a href="#owasp-top-10-2025-the-current-edition">OWASP Top 10:2025 — the current edition</a></li><li><a href="#historical-reference-owasp-top-10-2021">Historical reference: OWASP Top 10:2021</a></li><li><a href="#why-this-list-changes-over-time">Why this list changes over time</a></li><li><a href="#using-the-editions-together">Using the editions together</a></li><li><a href="#how-to-actually-use-the-top-10-in-practice">How to actually use the Top 10 in practice</a></li><li><a href="#the-companion-projects-worth-knowing">The companion projects worth knowing</a></li><li><a href="#lab-map-what-you-already-know">🧪 Lab — Map what you already know</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Welcome to applied web security. Before diving into individual bug classes, meet the document that organises the entire field: the <strong>OWASP Top 10</strong>.</p>
-<h2>What OWASP is</h2>
+<h2 id="what-owasp-is">What OWASP is</h2>
 <p><strong>OWASP</strong> (Open Worldwide Application Security Project) is a non-profit community producing free, vendor-neutral security resources — tools, documentation, and standards used across the entire industry. The <strong>OWASP Top 10</strong> is their most famous output: a periodically-updated ranking of the most critical web application security risks, based on real-world data contributed by security firms worldwide.</p>
 <p>It isn't a top-10 of "bugs" exactly — it's a top-10 of <strong>risk categories</strong>, each covering a cluster of related vulnerability types.</p>
-<h2>OWASP Top 10:2025 — the current edition</h2>
+<h2 id="owasp-top-10-2025-the-current-edition">OWASP Top 10:2025 — the current edition</h2>
 <p>The 2025 edition is the current web-application Top 10. Learn the risk behind each category; the number is a label, not a severity score for an individual bug.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -177,7 +191,7 @@
 </tr>
 </tbody></table></div>
 <p><strong>What changed from 2021?</strong> Security Misconfiguration rose from A05 to A02. Vulnerable and Outdated Components expanded into Software Supply Chain Failures (A03), covering dependencies and the systems that build and distribute them. SSRF is no longer its own A10 category; OWASP includes it under Broken Access Control. Mishandling of Exceptional Conditions is the new A10. Authentication and logging categories were renamed to emphasize the failure mode. The 2021 list below remains useful when reading older reports.</p>
-<h2>Historical reference: OWASP Top 10:2021</h2>
+<h2 id="historical-reference-owasp-top-10-2021">Historical reference: OWASP Top 10:2021</h2>
 <h3>A01: Broken Access Control — #1 in both editions</h3>
 <p>The most common issue found in real testing. This is the umbrella for <strong>IDOR</strong> (Path 11.4), missing function-level authorization, and privilege escalation via the web. Essentially: the app fails to properly enforce <em>"is this user allowed to do this specific thing?"</em> — exactly the authorization concept from Path 05.7.</p>
 <h3>A02: Cryptographic Failures</h3>
@@ -198,18 +212,18 @@
 <p>Not detecting or being unable to investigate a breach because logs weren't kept, weren't monitored, or didn't capture the right events. This is why breach detection so often takes <strong>months</strong> in real incidents — the evidence existed but nobody was watching.</p>
 <h3>A10: Server-Side Request Forgery (SSRF)</h3>
 <p>A newer standalone category (previously bundled elsewhere): tricking a server into making requests <em>on the attacker's behalf</em> — often to internal-only systems the attacker couldn't otherwise reach. Covered in depth in Path 11.8.</p>
-<h2>Why this list changes over time</h2>
+<h2 id="why-this-list-changes-over-time">Why this list changes over time</h2>
 <p>The Top 10 has been refreshed periodically (including 2013, 2017, 2021, and 2025) using contributed testing data and community review. Categories can be merged, renamed, or reprioritised as software and attack paths change. A category's position is a guide to broad risk, not a replacement for testing or for prioritising a particular finding in its business context.</p>
-<h2>Using the editions together</h2>
+<h2 id="using-the-editions-together">Using the editions together</h2>
 <p>When an older report says <strong>A06:2021 Vulnerable and Outdated Components</strong>, map it to the broader <strong>A03:2025 Software Supply Chain Failures</strong> and ask whether the build, registry, maintainer, or release channel is part of the risk. When a 2021 report says <strong>A10 SSRF</strong>, look under <strong>A01:2025 Broken Access Control</strong> while still describing the exact SSRF weakness. The OWASP API Security Top 10 and OWASP guidance for LLM applications are separate projects; their categories should not be mixed into this web-app list.</p>
-<h2>How to actually use the Top 10 in practice</h2>
+<h2 id="how-to-actually-use-the-top-10-in-practice">How to actually use the Top 10 in practice</h2>
 <ul>
 <li><strong>As a beginner:</strong> it's your syllabus. Each category points to a cluster of concrete, learnable bugs (which the rest of this path covers hands-on).</li>
 <li><strong>As a pentester:</strong> it's a useful <em>checklist</em> to ensure broad coverage, though real engagements go well beyond just these ten categories.</li>
 <li><strong>As a defender/AppSec engineer</strong>: it's a shared vocabulary for prioritising fixes, mapping SAST/DAST findings to recognisable risk categories, and communicating with non-security stakeholders about <em>why</em> something matters.</li>
 <li><strong>As a bug bounty hunter:</strong> most public program scopes and vulnerability disclosure processes implicitly reference these categories.</li>
 </ul>
-<h2>The companion projects worth knowing</h2>
+<h2 id="the-companion-projects-worth-knowing">The companion projects worth knowing</h2>
 <p>OWASP produces much more than just the Top 10:</p>
 <ul>
 <li><strong>OWASP ASVS (Application Security Verification Standard)</strong> — a much more detailed, testable checklist for verifying application security, often used for formal audits.</li>
@@ -218,7 +232,7 @@
 <li><strong>OWASP ZAP</strong> — a free, open-source web app security scanner, a great complement to Burp Suite (next lesson).</li>
 <li><strong>OWASP API Security Top 10</strong> — the API-specific parallel list, mentioned back in Path 05.5.</li>
 </ul>
-<h2>🧪 Lab — Map what you already know</h2>
+<h2 id="lab-map-what-you-already-know">🧪 Lab — Map what you already know</h2>
 <p>Before moving further into this path, go back through Paths 01–06 and, for each <strong>2025</strong> category above, write down <strong>one concept you've already learned</strong> that connects to it. For example:</p>
 <ul>
 <li>A04 (Cryptographic Failures) → "Path 10.5: MD5/SHA-1 are wrong for passwords."</li>
@@ -226,14 +240,14 @@
 </ul>
 <p>If you can connect at least 6 of the 10 categories to something you already know, you're in great shape for the rest of this path — you're not starting from zero, you're organising what you already have.</p>
 <p>Which category is A03 in the 2025 edition, and how is it broader than A06 in 2021?</p>
-<details><summary>Show answer</summary><strong>Software Supply Chain Failures</strong> — it expands beyond vulnerable or outdated libraries to include compromised dependencies, build systems, and distribution infrastructure.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Software Supply Chain Failures</strong> — it expands beyond vulnerable or outdated libraries to include compromised dependencies, build systems, and distribution infrastructure.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>OWASP</strong> — the non-profit behind the Top 10 and many other free security resources.</li>
 <li><strong>OWASP Top 10</strong> — the ranked list of the most critical web app security risk categories.</li>
 <li><strong>ASVS / Testing Guide / Cheat Sheet Series</strong> — OWASP's deeper, more detailed companion resources.</li>
 <li><strong>SCA (Software Composition Analysis)</strong> — tooling for finding known-vulnerable dependencies (A06).</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The OWASP Top 10 organises web application risk into ten shared categories.</li>
 <li>A01 (Broken Access Control) remains first in the 2025 edition.</li>
@@ -251,7 +265,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/burp-setup.html">Set up Burp Suite</a></p>
 <nav class="pager"><span></span><a href="/lesson/11-web-security/burp-setup.html">Burp Suite &amp; PortSwigger →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

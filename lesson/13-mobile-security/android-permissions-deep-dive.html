@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,36 +119,50 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Android Permissions Deep Dive</nav>
-    <div class="md" id="content"><article><h1>Android Permissions Deep Dive</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html" aria-current="page">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.2 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Android Permissions Deep Dive</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#install-time-vs-runtime-permissions">Install-time vs. runtime permissions</a></li><li><a href="#permission-protection-levels">Permission protection levels</a></li><li><a href="#why-over-permissioned-apps-remain-a-genuine-common-finding">Why over-permissioned apps remain a genuine, common finding</a></li><li><a href="#permission-scoping-in-modern-android-even-more-granular">Permission scoping in modern Android: even more granular</a></li><li><a href="#the-security-implication-of-exported-components-previewed">The security implication of exported components, previewed</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The fundamentals lesson introduced permissions at a high level. This lesson goes properly deep — the actual permission model, why it changed dramatically over Android's history, and the security implications of getting it wrong as either a developer or an assessor.</p>
-<h2>Install-time vs. runtime permissions</h2>
+<h2 id="install-time-vs-runtime-permissions">Install-time vs. runtime permissions</h2>
 <p>Older Android versions granted every permission an app requested at install time, all at once — meaning a user either accepted the app's entire permission list or didn't install it at all, with no granularity. Modern Android uses <strong>runtime permissions</strong> for anything sensitive (location, camera, contacts, microphone): the app must request each one individually, at the moment it's actually needed, and the user can grant or deny each independently — directly applying the least-privilege principle from throughout this course to end-user consent itself.</p>
-<h2>Permission protection levels</h2>
+<h2 id="permission-protection-levels">Permission protection levels</h2>
 <ul>
 <li><strong>Normal</strong> — low-risk permissions (internet access, for instance) granted automatically at install time, no explicit user prompt needed</li>
 <li><strong>Dangerous</strong> — the runtime-prompted category covering genuinely sensitive access (location, camera, contacts, SMS)</li>
 <li><strong>Signature</strong> — granted automatically only to apps signed with the same certificate as the app declaring the permission, commonly used for communication between an organization's own suite of apps</li>
 <li><strong>Signature|System</strong> — reserved for apps that are part of the Android system image itself or share a platform-level signature</li>
 </ul>
-<h2>Why over-permissioned apps remain a genuine, common finding</h2>
+<h2 id="why-over-permissioned-apps-remain-a-genuine-common-finding">Why over-permissioned apps remain a genuine, common finding</h2>
 <p>Directly connecting to Path 09's device-and-location-privacy lesson's flashlight-app example: a mobile security assessment routinely finds apps requesting far more permissions than their stated function requires — exactly the disproportionate-permission-request pattern that lesson flagged as a data-harvesting warning sign, now examined from the assessor's side rather than the end user's.</p>
-<pre><code class="language-bash">adb shell dumpsys package com.example.app | grep permission
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">adb shell dumpsys package com.example.app | grep permission
+</code></pre></div>
 <p>Reviewing an app's declared and actually-granted permissions is a genuinely quick, high-value first step in any mobile assessment, directly connecting to the mobile-testing-lab-setup lesson's ADB tooling.</p>
-<h2>Permission scoping in modern Android: even more granular</h2>
+<h2 id="permission-scoping-in-modern-android-even-more-granular">Permission scoping in modern Android: even more granular</h2>
 <p>Recent Android versions have introduced even finer-grained control — <strong>scoped storage</strong> (limiting file-system access to an app's own sandbox by default, rather than broad external storage access) and <strong>approximate location</strong> (letting a user grant general-area location without precise coordinates, directly connecting to Path 09's device-location-privacy lesson) both represent the same trend: narrowing the default blast radius of what any single permission grant actually exposes.</p>
-<h2>The security implication of exported components, previewed</h2>
+<h2 id="the-security-implication-of-exported-components-previewed">The security implication of exported components, previewed</h2>
 <p>A permission alone doesn't fully determine an app's attack surface — the mobile-privesc-root-detection lesson later in this path covers <strong>exported components</strong>, where an app's own internal functionality can be reached by <em>other apps</em> on the device, entirely independent of the permission model covered in this lesson. Worth flagging now: permissions control what an app itself can access, while exported components control what <em>other</em> apps can reach within it — two genuinely separate attack surfaces.</p>
 <p>Why does the shift from install-time to runtime permissions represent a genuine security improvement, not just a UX change?</p>
-<details><summary>Show answer</summary>Install-time permissions forced an all-or-nothing decision before a user had any real context for why a specific permission might be needed — a user installing a photo-editing app might grant location access simply because refusing meant not installing the app at all, with no way to use the app's core functionality while declining unrelated, unnecessary access. Runtime permissions let a user make an informed decision <em>at the moment</em> a specific permission is actually being requested, with context about what triggered the request, and — critically — let a user grant some permissions while denying others, using the app's core functionality without necessarily accepting every requested access. This directly reduces the effectiveness of over-permissioned or data-harvesting apps, since a user can now decline a suspicious, disproportionate permission request (the flashlight-app example from Path 09) while still using the app's legitimate core feature, rather than facing an all-or-nothing choice.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Install-time permissions forced an all-or-nothing decision before a user had any real context for why a specific permission might be needed — a user installing a photo-editing app might grant location access simply because refusing meant not installing the app at all, with no way to use the app's core functionality while declining unrelated, unnecessary access. Runtime permissions let a user make an informed decision <em>at the moment</em> a specific permission is actually being requested, with context about what triggered the request, and — critically — let a user grant some permissions while denying others, using the app's core functionality without necessarily accepting every requested access. This directly reduces the effectiveness of over-permissioned or data-harvesting apps, since a user can now decline a suspicious, disproportionate permission request (the flashlight-app example from Path 09) while still using the app's legitimate core feature, rather than facing an all-or-nothing choice.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Runtime permission</strong> — a sensitive permission requested individually at the moment it's needed, rather than bundled at install time.</li>
 <li><strong>Scoped storage</strong> — a modern Android restriction limiting default file-system access to an app's own sandbox.</li>
 <li><strong>Exported component</strong> — part of an app's functionality reachable by other apps on the device, a separate attack surface from the permission model.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Modern Android's runtime permission model lets users make informed, granular decisions rather than an all-or-nothing install-time choice, directly applying least privilege to end-user consent.</li>
 <li>Over-permissioned apps remain a genuinely common real-world finding, directly connecting to Path 09's disproportionate-permission-request warning sign.</li>
@@ -156,7 +170,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">Setting Up a Mobile Testing Lab</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">← Mobile Security Fundamentals</a><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">Setting Up a Mobile Testing Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

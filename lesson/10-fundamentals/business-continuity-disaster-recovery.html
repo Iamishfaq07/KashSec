@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,33 +119,47 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Business Continuity &amp; Disaster Recovery</nav>
-    <div class="md" id="content"><article><h1>Business Continuity &amp; Disaster Recovery</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html" aria-current="page">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.15 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Business Continuity &amp; Disaster Recovery</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#two-related-but-distinct-disciplines">Two related but distinct disciplines</a></li><li><a href="#why-this-connects-directly-to-backups-revisited-at-organizational-scale">Why this connects directly to backups, revisited at organizational scale</a></li><li><a href="#two-numbers-every-dr-plan-needs-to-define">Two numbers every DR plan needs to define</a></li><li><a href="#why-untested-plans-fail-exactly-when-they-re-needed-most">Why untested plans fail exactly when they're needed most</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The incident-response lesson covered <em>security</em> incidents specifically. This lesson broadens the lens: what happens when <em>anything</em> — a security incident, a natural disaster, a major hardware failure — threatens to stop an organization from operating at all.</p>
-<h2>Two related but distinct disciplines</h2>
+<h2 id="two-related-but-distinct-disciplines">Two related but distinct disciplines</h2>
 <ul>
 <li><strong>Business Continuity Planning (BCP)</strong> — how does the <em>organization</em> keep functioning during a disruption? Which processes are critical, and how do they continue (even in a degraded form) while normal operations are restored?</li>
 <li><strong>Disaster Recovery (DR)</strong> — how do the <em>specific technical systems</em> actually get restored? DR is often thought of as the more technical subset of the broader BCP effort, focused specifically on IT infrastructure and data.</li>
 </ul>
-<h2>Why this connects directly to backups, revisited at organizational scale</h2>
+<h2 id="why-this-connects-directly-to-backups-revisited-at-organizational-scale">Why this connects directly to backups, revisited at organizational scale</h2>
 <p>Path 00's backup lesson and Path 07's Windows-specific backup coverage both taught individual-system recovery habits. BCP/DR asks the same underlying question at the scale of an entire organization: if the primary data center burns down, if a critical vendor goes offline, if ransomware encrypts every server simultaneously — what's the actual, tested plan for the organization to keep functioning, not just for one machine to be restored?</p>
-<h2>Two numbers every DR plan needs to define</h2>
+<h2 id="two-numbers-every-dr-plan-needs-to-define">Two numbers every DR plan needs to define</h2>
 <ul>
 <li><strong>RTO (Recovery Time Objective)</strong> — how long can this system realistically be down before the impact becomes unacceptable? A customer-facing payment system might have an RTO of minutes; an internal reporting tool might tolerate a full day</li>
 <li><strong>RPO (Recovery Point Objective)</strong> — how much data loss is acceptable, measured in time? An RPO of one hour means backups need to run at least hourly, since anything more than an hour old at the moment of failure would be lost</li>
 </ul>
 <p>Different systems genuinely warrant different RTO/RPO targets — not every system needs the same aggressive, expensive recovery guarantees, and defining these numbers explicitly (rather than assuming) is exactly what turns a vague "we have backups" into an actual, measurable recovery plan.</p>
-<h2>Why untested plans fail exactly when they're needed most</h2>
+<h2 id="why-untested-plans-fail-exactly-when-they-re-needed-most">Why untested plans fail exactly when they're needed most</h2>
 <p>Directly echoing Path 00's "test your backups, don't just trust them" principle and Path 07's Windows-backup lesson: a BCP/DR plan that's written but never actually tested (through a tabletop exercise or a real failover drill) is genuinely likely to reveal gaps — outdated contact information, a dependency nobody accounted for, a recovery step that assumes access to a system that's itself part of the outage — exactly at the worst possible moment to discover them.</p>
 <p>A company sets its RPO for a critical database at 4 hours but only actually backs up that database once every 24 hours. What's the real, practical consequence of this mismatch?</p>
-<details><summary>Show answer</summary>The company's <em>stated</em> RPO (4 hours) and its <em>actual</em> backup frequency (24 hours) are badly mismatched — meaning if a failure occurs shortly before the next scheduled 24-hour backup, the organization could lose up to a full day's worth of data, nearly six times worse than what the 4-hour RPO target was supposed to guarantee. This is exactly the kind of gap a tested, honest DR plan is designed to catch before it matters: the RPO target should directly determine the actual backup frequency needed to meet it (in this case, backups would need to run at least every 4 hours, not once daily), and any organization that defines an RPO without verifying its actual backup infrastructure can meet it has a plan that looks reassuring on paper but would fail exactly when it's needed most.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The company's <em>stated</em> RPO (4 hours) and its <em>actual</em> backup frequency (24 hours) are badly mismatched — meaning if a failure occurs shortly before the next scheduled 24-hour backup, the organization could lose up to a full day's worth of data, nearly six times worse than what the 4-hour RPO target was supposed to guarantee. This is exactly the kind of gap a tested, honest DR plan is designed to catch before it matters: the RPO target should directly determine the actual backup frequency needed to meet it (in this case, backups would need to run at least every 4 hours, not once daily), and any organization that defines an RPO without verifying its actual backup infrastructure can meet it has a plan that looks reassuring on paper but would fail exactly when it's needed most.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Business Continuity Planning (BCP)</strong> — planning for how an organization continues functioning during a major disruption.</li>
 <li><strong>Disaster Recovery (DR)</strong> — the technical subset of BCP focused on restoring IT systems and data.</li>
 <li><strong>RTO (Recovery Time Objective) / RPO (Recovery Point Objective)</strong> — the maximum acceptable downtime and data loss, respectively, for a given system.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>BCP addresses how an organization keeps functioning during a disruption; DR addresses how the underlying technical systems actually get restored.</li>
 <li>RTO and RPO give concrete, measurable targets for downtime and data loss tolerance, turning a vague "we have backups" into an actual, testable recovery plan.</li>
@@ -153,7 +167,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/physical-security-basics.html">Physical Security Basics</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/incident-response-basics.html">← Incident Response Basics</a><a href="/lesson/10-fundamentals/physical-security-basics.html">Physical Security Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Loops: repeat things</nav>
-    <div class="md" id="content"><article><h1>Loops: repeat things</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html" aria-current="page">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.5 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Loops: repeat things</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#for-do-x-for-each-item">for — do X for each item</a></li><li><a href="#range-counting-loops">range — counting loops</a></li><li><a href="#while-keep-going-until-a-condition-changes">while — keep going until a condition changes</a></li><li><a href="#break-and-continue">break and continue</a></li><li><a href="#nested-loops">Nested loops</a></li><li><a href="#the-security-learner-s-most-used-loop-pattern">The security learner's most-used loop pattern</a></li><li><a href="#list-comprehensions-a-pythonic-shortcut">List comprehensions — a Pythonic shortcut</a></li><li><a href="#enumerate-index-and-value-together">enumerate — index and value together</a></li><li><a href="#zip-walk-two-lists-in-parallel">zip — walk two lists in parallel</a></li><li><a href="#lab-port-sweeper-safe-local-version">🧪 Lab — Port sweeper (safe local version)</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Repeating an action many times is how one attacker tries 10,000 passwords in a minute, or how one defender checks 1,000 log lines for a pattern. Loops turn "one" into "many."</p>
-<h2>for — do X for each item</h2>
+<h2 id="for-do-x-for-each-item">for — do X for each item</h2>
 <p>The <code>for</code> loop walks through each item of something and runs a block of code for each one.</p>
-<pre><code class="language-python">ports = [22, 80, 443, 3306]
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">ports = [22, 80, 443, 3306]
 for port in ports:
     print(f"Checking port {port}...")
-</code></pre>
+</code></pre></div>
 <p>Read it in English: "for each port in the list <code>ports</code>, print a message." Same shape works on:</p>
-<pre><code class="language-python"># Each character of a string:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># Each character of a string:
 for char in "kashsec":
     print(char)
 
@@ -143,10 +157,10 @@ with open("hosts.txt") as f:
 user = {"name": "admin", "id": 1}
 for key, value in user.items():
     print(f"{key} = {value}")
-</code></pre>
-<h2>range — counting loops</h2>
+</code></pre></div>
+<h2 id="range-counting-loops">range — counting loops</h2>
 <p><code>range(n)</code> gives you the numbers <code>0, 1, 2, ..., n-1</code>. Perfect for "do this N times."</p>
-<pre><code class="language-python">for i in range(5):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">for i in range(5):
     print(i)          # 0 1 2 3 4
 
 for i in range(1, 11):     # start, stop
@@ -154,15 +168,15 @@ for i in range(1, 11):     # start, stop
 
 for i in range(0, 100, 10):   # start, stop, step
     print(i)                  # 0 10 20 ... 90
-</code></pre>
+</code></pre></div>
 <p>Handy pattern for retries:</p>
-<pre><code class="language-python">for attempt in range(1, 4):     # attempts 1, 2, 3
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">for attempt in range(1, 4):     # attempts 1, 2, 3
     print(f"Attempt {attempt}")
     # try something...
-</code></pre>
-<h2>while — keep going until a condition changes</h2>
+</code></pre></div>
+<h2 id="while-keep-going-until-a-condition-changes">while — keep going until a condition changes</h2>
 <p><code>while</code> runs as long as its condition is <code>True</code>.</p>
-<pre><code class="language-python">count = 5
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">count = 5
 while count &gt; 0:
     print(count)
     count -= 1
@@ -173,29 +187,29 @@ answer = ""
 while answer.lower() != "quit":
     answer = input("&gt; ")
     print(f"You said: {answer}")
-</code></pre>
+</code></pre></div>
 <p><strong>When to use which?</strong></p>
 <ul>
 <li><strong><code>for</code></strong> — you already know what you're iterating over (a list, a range, a file).</li>
 <li><strong><code>while</code></strong> — you don't know how many times you'll loop; you'll stop when a condition changes.</li>
 </ul>
-<h2>break and continue</h2>
+<h2 id="break-and-continue">break and continue</h2>
 <p>Two escape hatches inside loops:</p>
 <ul>
 <li><strong><code>break</code></strong> — leave the loop entirely.</li>
 <li><strong><code>continue</code></strong> — skip the rest of this iteration and go to the next one.</li>
 </ul>
-<pre><code class="language-python">for line in open("emails.txt"):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">for line in open("emails.txt"):
     line = line.strip()
     if not line:
         continue          # skip empty lines
     if line == "STOP":
         break             # end the loop
     print(f"Processing: {line}")
-</code></pre>
+</code></pre></div>
 <h3>Avoiding accidental infinite loops</h3>
 <p>A <code>while</code> loop only stops when its condition becomes false — if you forget to actually update the variable the condition depends on, the loop runs forever, freezing your script (and sometimes your terminal):</p>
-<pre><code class="language-python"># BUG: count never changes, this loop never ends
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># BUG: count never changes, this loop never ends
 count = 0
 while count &lt; 5:
     print("stuck")
@@ -206,31 +220,31 @@ count = 0
 while count &lt; 5:
     print(count)
     count += 1   # this line is what actually lets the loop finish
-</code></pre>
+</code></pre></div>
 <p>If a script you run seems to hang forever with no output, an infinite loop is one of the first things worth suspecting — <code>Ctrl+C</code> in the terminal force-stops it, and re-reading your loop's condition (and whether anything inside the loop actually changes it) is the fix.</p>
-<h2>Nested loops</h2>
+<h2 id="nested-loops">Nested loops</h2>
 <p>You can put a loop inside another loop. Useful for combinations like "every user × every password":</p>
-<pre><code class="language-python">users = ["admin", "root", "user"]
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">users = ["admin", "root", "user"]
 passwords = ["password", "123456", "letmein"]
 
 for user in users:
     for password in passwords:
         print(f"Trying {user}:{password}")
-</code></pre>
+</code></pre></div>
 <p>That's genuinely the shape of a login brute-force script. In Path 11 you'll build a <em>responsible</em>, in-lab-only version of this against a deliberately-vulnerable target.</p>
-<h2>The security learner's most-used loop pattern</h2>
+<h2 id="the-security-learner-s-most-used-loop-pattern">The security learner's most-used loop pattern</h2>
 <p>Reading a wordlist, doing something with each entry:</p>
-<pre><code class="language-python">with open("subdomains.txt") as f:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">with open("subdomains.txt") as f:
     for name in f:
         name = name.strip()
         full = f"{name}.example.com"
         # try to resolve it, HTTP-probe it, etc.
         print(full)
-</code></pre>
+</code></pre></div>
 <p>If you find yourself doing something 5+ times manually, that's a signal to write a loop.</p>
-<h2>List comprehensions — a Pythonic shortcut</h2>
+<h2 id="list-comprehensions-a-pythonic-shortcut">List comprehensions — a Pythonic shortcut</h2>
 <p>For simple "make a new list from another list" work, Python has a beautiful one-line syntax:</p>
-<pre><code class="language-python"># Regular way:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># Regular way:
 squared = []
 for n in [1, 2, 3, 4, 5]:
     squared.append(n * n)
@@ -243,23 +257,23 @@ even_ports = [p for p in ports if p % 2 == 0]
 
 # String cleanup pattern you'll use constantly:
 lines = [line.strip() for line in open("hosts.txt") if line.strip()]
-</code></pre>
+</code></pre></div>
 <p>Comprehensions are idiomatic Python. Learn to recognise them; use them when they don't hurt readability.</p>
-<h2>enumerate — index and value together</h2>
+<h2 id="enumerate-index-and-value-together">enumerate — index and value together</h2>
 <p>When you need both position and value:</p>
-<pre><code class="language-python">for index, port in enumerate(ports, start=1):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">for index, port in enumerate(ports, start=1):
     print(f"{index}. Port {port}")
-</code></pre>
-<h2>zip — walk two lists in parallel</h2>
-<pre><code class="language-python">users = ["alice", "bob", "carol"]
+</code></pre></div>
+<h2 id="zip-walk-two-lists-in-parallel">zip — walk two lists in parallel</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">users = ["alice", "bob", "carol"]
 scores = [92, 87, 78]
 
 for user, score in zip(users, scores):
     print(f"{user}: {score}")
-</code></pre>
-<h2>🧪 Lab — Port sweeper (safe local version)</h2>
+</code></pre></div>
+<h2 id="lab-port-sweeper-safe-local-version">🧪 Lab — Port sweeper (safe local version)</h2>
 <p>Save as <code>sweep.py</code> and run only against <strong><code>127.0.0.1</code></strong> (your own machine — always in scope!).</p>
-<pre><code class="language-python"># sweep.py — a beginner port sweeper against your own machine
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># sweep.py — a beginner port sweeper against your own machine
 import socket
 
 TARGET = "127.0.0.1"
@@ -281,7 +295,7 @@ for port in PORTS_TO_CHECK:
         s.close()
 
 print(f"\nSummary: {len(open_ports)} open ports: {open_ports}")
-</code></pre>
+</code></pre></div>
 <p>Notice you already have the shape of a real security tool — a loop, a network operation, exception handling, and a summary. You'll add features throughout Path 04.</p>
 <p><code>127.0.0.1</code> is your own machine, so this is fine. Scanning any other IP, even briefly, without permission is illegal — see Path 01 lesson 4. Use <code>scanme.nmap.org</code> if you want to try against something not yours.</p>
 <p>You want to print the numbers 1 to 100 inclusive. Which is the correct <code>range()</code>?</p>
@@ -290,7 +304,7 @@ print(f"\nSummary: {len(open_ports)} open ports: {open_ports}")
 <li>B. <code>range(1, 100)</code></li>
 <li>C. <code>range(1, 101)</code></li>
 </ul>
-<details><summary>Show answer</summary>C — <code>range(1, 101)</code>. <code>range</code> is exclusive at the end, so <code>range(1, 100)</code> stops at 99.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>C — <code>range(1, 101)</code>. <code>range</code> is exclusive at the end, so <code>range(1, 100)</code> stops at 99.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong><code>for</code> loop</strong> — repeat for each item.</li>
 <li><strong><code>while</code> loop</strong> — repeat while a condition is true.</li>
@@ -299,7 +313,7 @@ print(f"\nSummary: {len(open_ports)} open ports: {open_ports}")
 <li><strong>List comprehension</strong> — one-line list construction.</li>
 <li><strong><code>enumerate</code> / <code>zip</code></strong> — index+value / parallel iteration.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li><code>for</code> walks over items; <code>while</code> runs while a condition holds.</li>
 <li><code>range(a, b, step)</code> is your counting loop.</li>
@@ -315,7 +329,8 @@ print(f"\nSummary: {len(open_ports)} open ports: {open_ports}")
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/error-handling-exceptions.html">Error handling &amp; exceptions</a></p>
 <nav class="pager"><a href="/lesson/04-python/if-else.html">← Decisions with if/else</a><a href="/lesson/04-python/error-handling-exceptions.html">Error handling &amp; exceptions →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

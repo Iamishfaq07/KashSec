@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,15 +119,29 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Identity as the New Perimeter</nav>
-    <div class="md" id="content"><article><h1>Identity as the New Perimeter</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html" aria-current="page">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.2 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Identity as the New Perimeter</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-identity-became-the-anchor">Why identity became the anchor</a></li><li><a href="#the-building-blocks">The building blocks</a></li><li><a href="#mfa-is-necessary-not-sufficient">MFA is necessary, not sufficient</a></li><li><a href="#conditional-access-identity-as-a-dial-not-a-switch">Conditional access: identity as a dial, not a switch</a></li><li><a href="#a-worked-example-the-same-login-two-different-outcomes">A worked example: the same login, two different outcomes</a></li><li><a href="#service-identity-not-just-human-identity">Service identity, not just human identity</a></li><li><a href="#hands-on-lab-audit-your-own-mfa-posture">🧪 Hands-on lab — audit your own MFA posture</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>If the network location can't be trusted, something else has to become the primary control point. In Zero Trust, that's <strong>identity</strong> — a strongly verified, continuously checked answer to "who (or what) is actually making this request?"</p>
 <p>:::</p>
-<h2>Why identity became the anchor</h2>
+<h2 id="why-identity-became-the-anchor">Why identity became the anchor</h2>
 <p>Every other Zero Trust control — device checks, network segmentation, authorization decisions — has to be <em>attached to something</em>, and that something is almost always "which identity is this." A device policy is meaningless without knowing whose device it is. A least-privilege authorization decision is meaningless without knowing who's asking. Identity is the thread that runs through the entire model.</p>
 <p>This is why the phrase "identity is the new perimeter" shows up constantly in Zero Trust material — not because the network stopped mattering, but because identity became the <em>primary</em> thing worth defending and verifying, with the network relegated to a secondary signal.</p>
-<h2>The building blocks</h2>
+<h2 id="the-building-blocks">The building blocks</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -157,7 +171,7 @@
 <td>Turns identity from a yes/no gate into a continuously adjustable dial</td>
 </tr>
 </tbody></table></div>
-<h2>MFA is necessary, not sufficient</h2>
+<h2 id="mfa-is-necessary-not-sufficient">MFA is necessary, not sufficient</h2>
 <p>MFA dramatically reduces account-takeover risk — but it is not itself Zero Trust, and not all MFA is equally strong:</p>
 <ul>
 <li><strong>SMS codes</strong> — better than nothing, but vulnerable to SIM-swapping and interception</li>
@@ -167,7 +181,7 @@
 </ul>
 <p>:::danger
 MFA fatigue attacks are not theoretical — they've been used in several major real-world breaches. An attacker with a stolen password sends repeated push notifications, sometimes at 2am, until an annoyed or confused user approves one just to make it stop. The fix isn't "trust users to always say no" — it's number-matching (the app shows a code the user must type, not just tap approve) and rate-limiting how often a login can trigger new pushes.</p>
-<h2>Conditional access: identity as a dial, not a switch</h2>
+<h2 id="conditional-access-identity-as-a-dial-not-a-switch">Conditional access: identity as a dial, not a switch</h2>
 <p>A login isn't just "allowed" or "denied" — conditional access lets an organization set rules like:</p>
 <ul>
 <li>Allow access from a managed, patched company laptop with no extra prompt</li>
@@ -176,21 +190,21 @@ MFA fatigue attacks are not theoretical — they've been used in several major r
 <li>Require step-up authentication (a fresh MFA prompt) before an already-logged-in user can access something especially sensitive, like payroll data</li>
 </ul>
 <p>This is the practical mechanism that makes "continuous verification" real rather than aspirational — the system keeps evaluating context throughout a session, not only at the login screen.</p>
-<h2>A worked example: the same login, two different outcomes</h2>
+<h2 id="a-worked-example-the-same-login-two-different-outcomes">A worked example: the same login, two different outcomes</h2>
 <p>Alice logs into the company's HR system from her laptop.</p>
 <ul>
 <li><strong>Scenario A</strong>: She's on her managed company laptop (patched, EDR agent reporting healthy), in her usual country, during business hours. Conditional access sees low risk and lets the login through with just her usual MFA push.</li>
 <li><strong>Scenario B</strong>: The same username and correct password are used an hour later from a browser in a country Alice has never logged in from, on a device with no management agent at all. Conditional access flags this as high-risk: it can require a hardware-key challenge Alice's real device would satisfy easily but an attacker likely can't, or block the login outright and alert the security team.</li>
 </ul>
 <p>Same credentials, wildly different outcome — because identity in Zero Trust isn't just "did they know the password," it's "does everything about this request look like the real Alice."</p>
-<h2>Service identity, not just human identity</h2>
+<h2 id="service-identity-not-just-human-identity">Service identity, not just human identity</h2>
 <p>Zero Trust identity isn't only about people logging in. Services calling other services need identity too:</p>
 <ul>
 <li><strong>API keys and static secrets</strong> are the weak version — long-lived, easily leaked, hard to rotate cleanly</li>
 <li><strong>Short-lived, cryptographically issued service identities</strong> (like SPIFFE/SPIRE, or cloud-native workload identity) are the Zero Trust-aligned version — a service proves who it is with a credential that expires in minutes and was never manually copied anywhere</li>
 </ul>
 <p>This connects directly to a theme from the DevSecOps path: preferring OIDC-issued short-lived credentials over static API keys is a Zero Trust principle in practice, even if nobody in that conversation used the phrase "Zero Trust."</p>
-<h2>🧪 Hands-on lab — audit your own MFA posture</h2>
+<h2 id="hands-on-lab-audit-your-own-mfa-posture">🧪 Hands-on lab — audit your own MFA posture</h2>
 <ol>
 <li><p>List every account you have that supports MFA (email, banking, work accounts, social media).</p>
 </li>
@@ -209,7 +223,7 @@ MFA fatigue attacks are not theoretical — they've been used in several major r
 <li><p>Why does Zero Trust care about service-to-service identity, not just human logins?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Identity Provider (IdP)</strong> — the central system that authenticates users and issues identity for other applications to trust</li>
 <li><strong>Conditional Access</strong> — policy rules that adjust access decisions based on real-time context (device, location, risk)</li>
@@ -217,7 +231,7 @@ MFA fatigue attacks are not theoretical — they've been used in several major r
 <li><strong>FIDO2/WebAuthn</strong> — a phishing-resistant authentication standard using hardware-bound cryptographic keys</li>
 <li><strong>Step-up authentication</strong> — requiring a fresh, stronger authentication challenge before an already-logged-in session can access something more sensitive</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Identity is the anchor Zero Trust's other controls attach to — but strong identity means more than "has a password": it means phishing-resistant MFA, continuous risk-based evaluation through conditional access, and identity for services as well as people. Getting this layer right is usually the highest-leverage first step in any real Zero Trust rollout, which is exactly why the next lesson builds on it with device trust.</p>
 <h3>References</h3>
 <ul>
@@ -225,7 +239,8 @@ MFA fatigue attacks are not theoretical — they've been used in several major r
 <li><a href="https://fidoalliance.org/">FIDO Alliance</a> — the standards body behind FIDO2/WebAuthn hardware key authentication</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/what-is-zero-trust.html">← What is Zero Trust?</a><a href="/lesson/24-zero-trust/device-trust-posture.html">Device Trust &amp; Posture Verification →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a> · Rules of Engagement, Deep Dive</nav>
-    <div class="md" id="content"><article><h1>Rules of Engagement, Deep Dive</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 14: Ethical Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/14-ethical-hacking/what-is-eh.html">14.1 What ethical hacking really is</a></li><li><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html" aria-current="page">14.2 Rules of Engagement, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/the-5-phases.html">14.3 The 5 phases</a></li><li><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">14.4 Pentest Methodologies &amp; Standards</a></li><li><a href="/lesson/14-ethical-hacking/recon.html">14.5 Phase 1: Reconnaissance</a></li><li><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">14.6 OSINT Tools, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/scan-enumerate.html">14.7 Phase 2: Scan &amp; enumerate</a></li><li><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">14.8 Vulnerability Scanning Tools</a></li><li><a href="/lesson/14-ethical-hacking/exploitation.html">14.9 Phase 3: Exploitation</a></li><li><a href="/lesson/14-ethical-hacking/exploit-development-basics.html">14.10 Exploit Development Basics</a></li><li><a href="/lesson/14-ethical-hacking/post-exploitation.html">14.11 Phase 4: Post-exploitation</a></li><li><a href="/lesson/14-ethical-hacking/privilege-escalation-methodology.html">14.12 Privilege Escalation Methodology</a></li><li><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">14.13 Lateral Movement Techniques</a></li><li><a href="/lesson/14-ethical-hacking/pivoting-and-tunneling.html">14.14 Pivoting &amp; Tunneling</a></li><li><a href="/lesson/14-ethical-hacking/reporting.html">14.15 Phase 5: Reporting</a></li><li><a href="/lesson/14-ethical-hacking/red-team-vs-pentest.html">14.16 Red Team vs. Penetration Testing</a></li><li><a href="/lesson/14-ethical-hacking/social-engineering-in-pentests.html">14.17 Social Engineering in Pentests</a></li><li><a href="/lesson/14-ethical-hacking/wireless-pentesting-basics.html">14.18 Wireless Pentesting Basics</a></li><li><a href="/lesson/14-ethical-hacking/purple-teaming-basics.html">14.19 Purple Teaming Basics</a></li><li><a href="/lesson/14-ethical-hacking/eh-roadmap.html">14.20 Your ethical-hacking path</a></li><li><a href="/lesson/14-ethical-hacking/advanced-exploitation-lab.html">14.21 Advanced Exploitation Lab</a></li><li><a href="/lesson/14-ethical-hacking/metasploit-lab.html">14.22 Metasploit Practical Lab</a></li><li><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">14.23 Practical Reconnaissance Lab</a></li><li><a href="/lesson/14-ethical-hacking/reporting-lab.html">14.24 Reporting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/14-ethical-hacking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 14: Ethical Hacking</a> &nbsp;·&nbsp; Sub-lesson 14.2 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Rules of Engagement, Deep Dive</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-roe-is-a-legal-document-not-a-formality">Why RoE is a legal document, not a formality</a></li><li><a href="#what-a-real-roe-document-specifies">What a real RoE document specifies</a></li><li><a href="#why-scope-precision-matters-more-than-it-seems">Why scope precision matters more than it seems</a></li><li><a href="#get-out-of-jail-letters">Get-out-of-jail letters</a></li><li><a href="#what-happens-when-scope-is-ambiguous-or-exceeded">What happens when scope is ambiguous or exceeded</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The what-is-ethical-hacking lesson introduced Rules of Engagement (RoE) as the single word — authorization — separating a legal pentest from a crime. This lesson goes deep into what a real RoE document actually contains, since a vague or incomplete one is a genuine professional liability, not just paperwork.</p>
-<h2>Why RoE is a legal document, not a formality</h2>
+<h2 id="why-roe-is-a-legal-document-not-a-formality">Why RoE is a legal document, not a formality</h2>
 <p>Directly connecting to Path 01's CFAA-and-ethics lesson: the RoE is the actual, specific evidence of authorization that legally protects a tester — without it, or with an incomplete one, a tester has no meaningful defense if a client later disputes what was actually agreed to, regardless of how genuinely good-faith the work was.</p>
-<h2>What a real RoE document specifies</h2>
+<h2 id="what-a-real-roe-document-specifies">What a real RoE document specifies</h2>
 <ul>
 <li><strong>Scope</strong> — exactly which systems, networks, and applications are in bounds, specified precisely enough to leave no ambiguity (a specific IP range, a specific domain and its subdomains, explicitly excluding anything not listed)</li>
 <li><strong>Timing</strong> — the exact window during which testing is authorized to occur, and any blackout periods (avoiding a company's peak business hours, for instance)</li>
@@ -133,19 +147,19 @@
 <li><strong>Emergency contacts and escalation process</strong> — who to contact immediately if testing causes unexpected impact, and the agreed process for pausing or stopping the engagement</li>
 <li><strong>Data handling requirements</strong> — how discovered sensitive data gets handled, stored, and eventually destroyed after the engagement concludes</li>
 </ul>
-<h2>Why scope precision matters more than it seems</h2>
+<h2 id="why-scope-precision-matters-more-than-it-seems">Why scope precision matters more than it seems</h2>
 <p>A genuinely common real-world problem: a client authorizes testing against "our web application" without specifying whether that includes third-party services the application integrates with, cloud infrastructure the application runs on, or related subdomains discovered during recon. A precise, unambiguous scope avoids exactly this kind of dispute — and directly connects to Path 15's bug bounty material, where scope violations can result in legal consequences even for a researcher acting with genuinely good intentions.</p>
-<h2>Get-out-of-jail letters</h2>
+<h2 id="get-out-of-jail-letters">Get-out-of-jail letters</h2>
 <p>A <strong>get-out-of-jail letter</strong> (or authorization letter) is a document a tester carries during an engagement — proof of authorization that can be presented immediately if testing activity triggers a legitimate security response (a call from local law enforcement responding to reported "suspicious activity," for instance) before that response escalates unnecessarily.</p>
-<h2>What happens when scope is ambiguous or exceeded</h2>
+<h2 id="what-happens-when-scope-is-ambiguous-or-exceeded">What happens when scope is ambiguous or exceeded</h2>
 <p>Testing a system genuinely believed to be in scope, but which turns out to belong to a different organization entirely (a shared hosting environment, a third-party CDN), can result in real legal exposure — directly connecting to Path 01's grey-hat discussion: good intent doesn't retroactively authorize access that scope never actually covered. This is exactly why precise, written scope definition — never a verbal agreement, never an assumption — is a non-negotiable professional standard, not excessive caution.</p>
 <p>Why is a verbal agreement to test a client's systems considered professionally insufficient, even if the client genuinely intended to authorize the work?</p>
-<details><summary>Show answer</summary>A verbal agreement provides no concrete, examinable evidence of exactly what was authorized — the specific scope, the specific timing, the specific techniques permitted — leaving significant room for later disagreement about what was actually agreed to, especially if something goes wrong during testing or if the client's own understanding of "authorized" turns out to differ from the tester's. A written RoE removes this ambiguity, providing a specific, mutually-agreed, referenceable document both parties can point to if a dispute arises — directly protecting the tester legally (the same CFAA/authorization concept from Path 01) and giving the client's own organization a clear record of what was actually approved, which matters especially in larger organizations where the person who verbally agreed to testing might not be the same person handling a security incident report generated by that same testing.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A verbal agreement provides no concrete, examinable evidence of exactly what was authorized — the specific scope, the specific timing, the specific techniques permitted — leaving significant room for later disagreement about what was actually agreed to, especially if something goes wrong during testing or if the client's own understanding of "authorized" turns out to differ from the tester's. A written RoE removes this ambiguity, providing a specific, mutually-agreed, referenceable document both parties can point to if a dispute arises — directly protecting the tester legally (the same CFAA/authorization concept from Path 01) and giving the client's own organization a clear record of what was actually approved, which matters especially in larger organizations where the person who verbally agreed to testing might not be the same person handling a security incident report generated by that same testing.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Rules of Engagement (RoE)</strong> — the formal document specifying scope, timing, permitted techniques, and escalation process for a pentest engagement.</li>
 <li><strong>Get-out-of-jail letter</strong> — an authorization document a tester carries to prove legitimate engagement if testing activity triggers a security response.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A real RoE document precisely specifies scope, timing, permitted/prohibited techniques, escalation contacts, and data handling — never left as a verbal or vague agreement.</li>
 <li>Scope precision matters enormously in practice, since ambiguity about what's actually in bounds is a genuine, recurring source of real legal exposure.</li>
@@ -153,7 +167,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/14-ethical-hacking/the-5-phases.html">The 5 phases</a></p>
 <nav class="pager"><a href="/lesson/14-ethical-hacking/what-is-eh.html">← What ethical hacking really is</a><a href="/lesson/14-ethical-hacking/the-5-phases.html">The 5 phases →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

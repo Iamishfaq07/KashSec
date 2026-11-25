@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,38 +119,52 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · Blockchain &amp; Cryptocurrency Cryptography</nav>
-    <div class="md" id="content"><article><h1>Blockchain &amp; Cryptocurrency Cryptography</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html" aria-current="page">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.12 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Blockchain &amp; Cryptocurrency Cryptography</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#hash-chains-the-chain-in-blockchain">Hash chains: the &quot;chain&quot; in blockchain</a></li><li><a href="#public-private-keys-as-identity-and-ownership">Public/private keys as identity and ownership</a></li><li><a href="#digital-signatures-authorizing-a-transaction">Digital signatures: authorizing a transaction</a></li><li><a href="#consensus-how-a-decentralized-network-agrees-on-the-truth">Consensus: how a decentralized network agrees on the truth</a></li><li><a href="#where-crypto-cryptography-meets-crypto-cryptocurrency-security-incidents-in-practice">Where crypto (cryptography) meets crypto (cryptocurrency) security incidents, in practice</a></li><li><a href="#hands-on-lab-trace-a-real-transaction">🧪 Hands-on lab — trace a real transaction</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Cryptocurrency is, underneath the hype and the price charts, one of the most direct real-world applications of nearly everything this path has taught. This lesson connects the dots — not as investment advice, but as a genuinely useful case study in applied cryptography.</p>
 <p>:::</p>
-<h2>Hash chains: the "chain" in blockchain</h2>
+<h2 id="hash-chains-the-chain-in-blockchain">Hash chains: the "chain" in blockchain</h2>
 <p>A <strong>blockchain</strong> is, structurally, a chain of data blocks where each block contains a cryptographic hash (from the hashing-explained lesson) of the <em>previous</em> block. This single design choice has a powerful consequence: changing any block, even slightly, changes its hash — which no longer matches what the next block recorded, breaking the chain from that point forward and making the tampering immediately detectable. This is the exact same hash-chain principle used in Path 16's forensics and log-integrity material, applied at massive, decentralized scale.</p>
-<h2>Public/private keys as identity and ownership</h2>
+<h2 id="public-private-keys-as-identity-and-ownership">Public/private keys as identity and ownership</h2>
 <p>Cryptocurrency wallets are, at their core, an asymmetric key pair (from the asymmetric-encryption lesson) — your <strong>public key</strong> (or an address derived from it) is where funds are sent, and your <strong>private key</strong> is what proves you're authorized to spend them. There's no username or password in the traditional sense; ownership <em>is</em> possession of the private key, which is exactly why "not your keys, not your coins" is such a common phrase in that community, and why private key loss is unrecoverable by design — there's no "forgot password" flow, because there's no central authority to ask.</p>
-<h2>Digital signatures: authorizing a transaction</h2>
+<h2 id="digital-signatures-authorizing-a-transaction">Digital signatures: authorizing a transaction</h2>
 <p>Every cryptocurrency transaction is cryptographically signed (using ECDSA, from the elliptic-curve-cryptography lesson, in Bitcoin and Ethereum specifically) with the sender's private key. Anyone on the network can verify the signature using the sender's public key, confirming the transaction was genuinely authorized by whoever controls that address, without ever needing to see or trust the private key itself — precisely the same signature-verification principle the digital-signatures-certificates lesson introduced, applied to authorizing a financial transfer instead of authenticating a website.</p>
-<h2>Consensus: how a decentralized network agrees on the truth</h2>
+<h2 id="consensus-how-a-decentralized-network-agrees-on-the-truth">Consensus: how a decentralized network agrees on the truth</h2>
 <p>Beyond individual transactions, a blockchain network needs mechanisms to agree on the <em>order</em> of transactions without a central authority — this is what <strong>consensus mechanisms</strong> like Proof of Work (Bitcoin) and Proof of Stake (modern Ethereum) actually solve, and it's a genuinely separate problem from the cryptography covered elsewhere in this path. Understanding that "blockchain security" involves both the cryptographic primitives <em>and</em> the consensus mechanism is important — a flaw in either layer can compromise the system, even if the other layer is perfectly sound.</p>
-<h2>Where crypto (cryptography) meets crypto (cryptocurrency) security incidents, in practice</h2>
+<h2 id="where-crypto-cryptography-meets-crypto-cryptocurrency-security-incidents-in-practice">Where crypto (cryptography) meets crypto (cryptocurrency) security incidents, in practice</h2>
 <p>Real cryptocurrency security incidents rarely come from someone breaking ECDSA or SHA-256 mathematically — they overwhelmingly come from the same categories covered elsewhere in this course: phishing for private keys (Path 00), smart contract logic bugs (a specialized area related to Path 11's web application security), and exchange platforms suffering conventional breaches unrelated to the underlying blockchain cryptography itself. The math tends to hold; the systems and humans around it are where real losses happen — a pattern that should feel familiar by now.</p>
 <p>:::challenge Diagnose a real incident category
 A cryptocurrency exchange loses millions of dollars in user funds after attackers compromise an employee's laptop through a phishing email and use their access to move funds out of the exchange's wallets.</p>
 <details><summary>Hint</summary>Was the underlying blockchain cryptography (hashing, digital signatures, ECDSA) broken here, or was something else entirely the actual failure?</details>
-<details><summary>Show answer</summary>The underlying cryptography was never touched — the actual signatures, hashes, and consensus mechanism all worked exactly as designed. This is a <strong>phishing and access-control failure</strong> (covered in Path 00 and Path 14), not a cryptographic one: the attacker obtained legitimate access to keys or systems that were authorized to move funds, rather than breaking any mathematical guarantee. This pattern — the crypto math holding perfectly while the surrounding human and system security fails — is genuinely the dominant cause of real cryptocurrency losses, which is exactly why this lesson emphasizes it directly rather than leaving it as an assumption.</details><h2>🧪 Hands-on lab — trace a real transaction</h2>
+<details><summary>Show answer</summary>The underlying cryptography was never touched — the actual signatures, hashes, and consensus mechanism all worked exactly as designed. This is a <strong>phishing and access-control failure</strong> (covered in Path 00 and Path 14), not a cryptographic one: the attacker obtained legitimate access to keys or systems that were authorized to move funds, rather than breaking any mathematical guarantee. This pattern — the crypto math holding perfectly while the surrounding human and system security fails — is genuinely the dominant cause of real cryptocurrency losses, which is exactly why this lesson emphasizes it directly rather than leaving it as an assumption.</details><h2 id="hands-on-lab-trace-a-real-transaction">🧪 Hands-on lab — trace a real transaction</h2>
 <p>Using a public blockchain explorer (a search for "Bitcoin block explorer" or "Etherscan" will surface options), look up any recent transaction and identify: the sending address, the receiving address, and the transaction hash. Note how this maps directly onto the public-key-as-identity and hash-chain concepts from this lesson.</p>
 <ol>
 <li>What specific cryptographic concept from earlier in this path does "each block contains the previous block's hash" directly build on?</li>
 <li>Why does losing a private key mean permanently losing access to cryptocurrency funds, with no recovery option?</li>
 <li>Why do most real cryptocurrency thefts not actually involve breaking any cryptographic algorithm?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Blockchain</strong> — a chain of data blocks, each cryptographically linked to the previous one via a hash, making tampering detectable.</li>
 <li><strong>Consensus mechanism</strong> — the method a decentralized network uses to agree on transaction order and validity (e.g., Proof of Work, Proof of Stake).</li>
 <li><strong>Private key (in cryptocurrency)</strong> — the cryptographic secret that proves ownership and authorizes spending, with no recovery mechanism if lost.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Cryptocurrency and blockchain technology are, structurally, a real-world composition of concepts already covered in this path — hash chains for tamper-evidence, asymmetric key pairs for ownership, and digital signatures for authorizing transactions — combined with a separate consensus layer to achieve agreement without a central authority. Real-world losses overwhelmingly come from phishing, access-control failures, and smart contract bugs rather than the underlying cryptographic math breaking, a pattern worth remembering well beyond this specific application.</p>
 <h3>References</h3>
 <ul>
@@ -158,7 +172,8 @@ A cryptocurrency exchange loses millions of dollars in user funds after attacker
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">Post-Quantum Cryptography</a></p>
 <nav class="pager"><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">← Applied Cryptography: Choosing and Using It Correctly</a><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">Post-Quantum Cryptography →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

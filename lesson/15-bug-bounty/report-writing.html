@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Reports that get paid</nav>
-    <div class="md" id="content"><article><h1>Writing effective bug bounty reports</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html" aria-current="page">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.7 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Writing effective bug bounty reports</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-bug-bounty-reports-have-their-own-conventions">Why bug bounty reports have their own conventions</a></li><li><a href="#the-core-structure-bug-bounty-optimised">The core structure, bug-bounty-optimised</a></li><li><a href="#impact">Impact</a></li><li><a href="#suggested-fix">Suggested Fix</a></li><li><a href="#severity">Severity</a></li><li><a href="#video-pocs-increasingly-expected-for-complex-bugs">Video PoCs — increasingly expected for complex bugs</a></li><li><a href="#severity-justification-don-t-just-assert-it-show-your-work">Severity justification — don't just assert it, show your work</a></li><li><a href="#what-not-to-do-common-mistakes-that-hurt-your-submission">What NOT to do — common mistakes that hurt your submission</a></li><li><a href="#understanding-a-report-s-lifecycle-states">Understanding a report's lifecycle states</a></li><li><a href="#handling-triager-questions-and-disagreements-professionally">Handling triager questions and disagreements professionally</a></li><li><a href="#lab-rewrite-a-real-report">🧪 Lab — Rewrite a real report</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 14.7 taught the professional pentest report structure. Bug bounty reporting uses the same underlying discipline, adapted for a faster-moving, higher-volume, triage-driven context. Getting this right directly determines whether you get paid, and how quickly.</p>
-<h2>Why bug bounty reports have their own conventions</h2>
+<h2 id="why-bug-bounty-reports-have-their-own-conventions">Why bug bounty reports have their own conventions</h2>
 <p>Unlike a formal pentest report (written once, for one client relationship), a bug bounty report is read by a <strong>triager</strong> — often reviewing dozens of submissions across many researchers and programs — who needs to validate your finding <strong>fast</strong>. A report that takes 30 seconds to understand and reproduce gets triaged (and paid) far faster than one requiring back-and-forth clarification.</p>
-<h2>The core structure, bug-bounty-optimised</h2>
-<pre><code class="language-markdown">## Title
+<h2 id="the-core-structure-bug-bounty-optimised">The core structure, bug-bounty-optimised</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">markdown</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-markdown">## Title
 Reflected XSS in search parameter allows session token theft
 
 ## Summary
@@ -141,21 +155,21 @@ the context of any user who visits a crafted link.
 ## Proof of Concept
 ```html
 https://example.com/search?q=&lt;script&gt;alert(document.domain)&lt;/script&gt;
-</code></pre>
+</code></pre></div>
 <p>[Screenshot/video showing the alert firing]</p>
-<h2>Impact</h2>
+<h2 id="impact">Impact</h2>
 <p>An attacker could craft a malicious link that, when clicked by a
 victim, executes arbitrary JavaScript in their session — enabling
 session cookie theft (if not HttpOnly), account takeover, or
 further phishing within the trusted domain context.</p>
-<h2>Suggested Fix</h2>
+<h2 id="suggested-fix">Suggested Fix</h2>
 <p>Apply context-appropriate output encoding to the <code>q</code> parameter
 before reflecting it into the HTML response. See OWASP's XSS
 Prevention Cheat Sheet: [link]</p>
-<h2>Severity</h2>
+<h2 id="severity">Severity</h2>
 <p>Medium — reflected XSS requiring user interaction (link click)
 CVSS 3.1: 6.1 (AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N)</p>
-<pre><code>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>
 This mirrors Path 14.7's four-part structure exactly (title/summary, reproduction, impact, remediation) — just formatted for fast triage rather than an executive audience.
 
 ## The single most impactful habit: a working Proof of Concept
@@ -169,17 +183,17 @@ curl -s "https://example.com/api/user?id=1024" \
 
 # Compare to a vague, unhelpful PoC:
 # "I found that if you change the ID in the URL you can see other people's data"
-</code></pre>
+</code></pre></div>
 <p>The <code>curl</code> version above requires zero interpretation — a triager runs it, sees the leaked data structure, and validates the finding in seconds. The vague description requires them to reconstruct your exact steps themselves, adding delay and frustration on both sides.</p>
-<h2>Video PoCs — increasingly expected for complex bugs</h2>
+<h2 id="video-pocs-increasingly-expected-for-complex-bugs">Video PoCs — increasingly expected for complex bugs</h2>
 <p>For anything involving multiple steps, timing, or UI interaction (a race condition, a multi-step business logic flaw covered in the next lesson), a short screen recording is often far more convincing and faster to triage than a purely written description:</p>
-<pre><code class="language-bash"># Simple screen recording on Kali using ffmpeg:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Simple screen recording on Kali using ffmpeg:
 ffmpeg -f x11grab -s 1920x1080 -i :0.0 -f pulse -i default poc-video.mp4
-</code></pre>
+</code></pre></div>
 <p>Many programs explicitly note in their submission guidelines whether video PoCs are preferred for certain vulnerability classes — always check.</p>
-<h2>Severity justification — don't just assert it, show your work</h2>
+<h2 id="severity-justification-don-t-just-assert-it-show-your-work">Severity justification — don't just assert it, show your work</h2>
 <p>Recall Path 14.7's CVSS discipline. In bug bounty specifically, triagers frequently <strong>downgrade</strong> severity if the report doesn't clearly justify the claimed impact:</p>
-<pre><code class="language-markdown">❌ Weak: "This is critical because it's a security vulnerability."
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">markdown</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-markdown">❌ Weak: "This is critical because it's a security vulnerability."
 
 ✅ Strong: "This IDOR allows any authenticated user (even a free-tier
 account) to read the full billing history — including partial credit
@@ -189,9 +203,9 @@ observed during testing. Given the sensitivity of financial PII
 and the trivial exploitability (no special tooling required, just
 URL manipulation), I've rated this Critical per your program's
 vulnerability rating taxonomy."
-</code></pre>
+</code></pre></div>
 <p>Explicitly referencing the <strong>specific program's own published severity taxonomy</strong> (many programs, like Bugcrowd, publish one — see Path 15.1's reference) when justifying your rating shows the triager you've done your homework and are arguing from their own stated criteria, not just your personal opinion.</p>
-<h2>What NOT to do — common mistakes that hurt your submission</h2>
+<h2 id="what-not-to-do-common-mistakes-that-hurt-your-submission">What NOT to do — common mistakes that hurt your submission</h2>
 <ul>
 <li><strong>Spamming low-quality/automated-scanner output</strong> without manual verification — most programs explicitly prohibit this, and it damages your reputation on the platform (some platforms track and penalise a poor "signal ratio").</li>
 <li><strong>Submitting theoretical findings without a working PoC</strong> ("this endpoint might be vulnerable to X, you should check") — a huge fraction of programs will close these as "not applicable" or "needs more info," costing you response cycles even if you're technically correct.</li>
@@ -199,10 +213,10 @@ vulnerability rating taxonomy."
 <li><strong>Re-submitting a "won't fix" finding repeatedly</strong> without new information — if a triager has made a considered decision, respectfully accept it (or use the platform's formal appeal/mediation process if one exists) rather than resubmitting the same report.</li>
 <li><strong>Public disclosure before authorization</strong> — nearly every program requires explicit permission before you publish any details publicly, even after the bug is fixed; violating this can result in program bans and, in serious cases, legal consequences.</li>
 </ul>
-<h2>Understanding a report's lifecycle states</h2>
+<h2 id="understanding-a-report-s-lifecycle-states">Understanding a report's lifecycle states</h2>
 <p>A submitted report moves through a series of named states on most platforms, and understanding what each one actually means avoids a lot of unnecessary anxiety and misjudged follow-up. <strong>New/Pending</strong> means it hasn't been triaged yet — normal to sit here for hours to days depending on program volume. <strong>Triaged</strong> means a human has validated the finding and it's now in the client's queue for fixing — this is the meaningful "yes, this is real" milestone, even before payment is finalised. <strong>Informative</strong> means the report was read but doesn't meet the bar for a paid finding (often correct-but-low-impact, or already-known behaviour) — worth reading the triager's reasoning carefully rather than assuming a mistake. <strong>Duplicate</strong> and <strong>Not Applicable</strong> are self-explanatory but worth the same careful reading — sometimes a "duplicate" marking references an internal issue you had no way of knowing about, which is a legitimate, if frustrating, outcome rather than an error to dispute. Knowing this vocabulary means you can track your own submissions' health across a program without needing to ask "what does this status mean" every time.</p>
-<h2>Handling triager questions and disagreements professionally</h2>
-<pre><code class="language-markdown">Triager: "We're unable to reproduce this. Can you provide more detail?"
+<h2 id="handling-triager-questions-and-disagreements-professionally">Handling triager questions and disagreements professionally</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">markdown</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-markdown">Triager: "We're unable to reproduce this. Can you provide more detail?"
 
 Good response:
 "Thanks for looking into this! Here's a fresh recording showing the
@@ -212,9 +226,9 @@ or provide additional detail if useful."
 
 Poor response:
 "It clearly works, did you even try it?"
-</code></pre>
+</code></pre></div>
 <p>Recall Path 14's professional discipline, applied here just as much — triagers are humans doing a high-volume job, and a collaborative, patient tone consistently produces better outcomes (faster resolution, fairer severity assessment, future private program invitations per Path 15.2) than an adversarial one, even when you're confident you're right.</p>
-<h2>🧪 Lab — Rewrite a real report</h2>
+<h2 id="lab-rewrite-a-real-report">🧪 Lab — Rewrite a real report</h2>
 <p>Go back to 3 disclosed reports you read in Path 15.1's lab (HackerOne Hacktivity). For each:</p>
 <ol>
 <li>Identify whether it followed the structure in this lesson (title, summary, PoC, impact, fix, severity justification).</li>
@@ -223,14 +237,14 @@ Poor response:
 </ol>
 <p>This rewriting exercise builds the exact muscle memory needed to write your own reports quickly and effectively once you find a real, valid bug of your own.</p>
 <p>A researcher submits: "The login page might be vulnerable to SQL injection, you should check the username field." Why is this likely to be closed quickly as "needs more info" or "not applicable," even if the vulnerability might genuinely exist?</p>
-<details><summary>Show answer</summary>There's no <strong>working proof of concept</strong> — no specific payload tried, no specific observed result (an error message, a timing difference, a data leak), nothing the triager can directly verify themselves. A report asserting a vulnerability <em>might</em> exist without demonstrating that it <em>does</em> exist, concretely and reproducibly, places the burden of actually finding and confirming the bug back on the triager — which most programs' guidelines explicitly discourage and will decline to reward, regardless of whether the underlying hunch was technically correct.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>There's no <strong>working proof of concept</strong> — no specific payload tried, no specific observed result (an error message, a timing difference, a data leak), nothing the triager can directly verify themselves. A report asserting a vulnerability <em>might</em> exist without demonstrating that it <em>does</em> exist, concretely and reproducibly, places the burden of actually finding and confirming the bug back on the triager — which most programs' guidelines explicitly discourage and will decline to reward, regardless of whether the underlying hunch was technically correct.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Triager</strong> — the person (or team) reviewing and validating bug bounty submissions.</li>
 <li><strong>Proof of Concept (PoC)</strong> — a concrete, reproducible demonstration of the vulnerability, ideally copy-pasteable.</li>
 <li><strong>Signal ratio</strong> — a researcher's ratio of valid-to-invalid submissions, tracked by some platforms and affecting reputation.</li>
 <li><strong>Vulnerability Rating Taxonomy</strong> — a program's published severity classification standard (Path 15.1).</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Bug bounty reports use the same four-part structure as formal pentest reports, optimised for fast triager validation.</li>
 <li>A concrete, copy-pasteable Proof of Concept is the single highest-impact element of any report.</li>
@@ -247,7 +261,8 @@ Poor response:
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/hunting-idor.html">Hunting for IDOR &amp; access control bugs</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">← Burp Suite for bug bounty workflow</a><a href="/lesson/15-bug-bounty/hunting-idor.html">Hunting IDOR →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,17 +119,31 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/18-ai-security/">Path 18 — AI &amp; AI Security</a> · LLM Red Teaming Playbooks</nav>
-    <div class="md" id="content"><article><h1>LLM Red Teaming Playbooks</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 18: AI &amp; AI Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/18-ai-security/how-llms-work.html">18.1 How LLMs actually work</a></li><li><a href="/lesson/18-ai-security/transformer-architecture-deep-dive.html">18.2 Transformer Architecture, Deep Dive</a></li><li><a href="/lesson/18-ai-security/why-ai-security.html">18.3 Why AI security is new</a></li><li><a href="/lesson/18-ai-security/ai-threat-modeling.html">18.4 AI Threat Modeling</a></li><li><a href="/lesson/18-ai-security/prompt-injection.html">18.5 Prompt injection</a></li><li><a href="/lesson/18-ai-security/indirect-prompt-injection-deep-dive.html">18.6 Indirect Prompt Injection, Deep Dive</a></li><li><a href="/lesson/18-ai-security/jailbreaks.html">18.7 Jailbreaks &amp; bypasses</a></li><li><a href="/lesson/18-ai-security/jailbreak-defenses-and-guardrails.html">18.8 Jailbreak Defenses &amp; Guardrails</a></li><li><a href="/lesson/18-ai-security/llm-top-10.html">18.9 OWASP LLM Top 10</a></li><li><a href="/lesson/18-ai-security/rag-security-risks.html">18.10 RAG Security Risks</a></li><li><a href="/lesson/18-ai-security/poisoning-adv-ml.html">18.11 Poisoning &amp; adversarial ML</a></li><li><a href="/lesson/18-ai-security/multimodal-attack-vectors.html">18.12 Multimodal Attack Vectors</a></li><li><a href="/lesson/18-ai-security/ai-red-teaming.html">18.13 AI red teaming</a></li><li><a href="/lesson/18-ai-security/ai-safety-evaluation-benchmarking.html">18.14 AI Safety Evaluation &amp; Benchmarking</a></li><li><a href="/lesson/18-ai-security/ai-career.html">18.15 Your AI-security career</a></li><li><a href="/lesson/18-ai-security/defensive-prompt-engineering.html">18.16 Defensive Prompt Engineering</a></li><li><a href="/lesson/18-ai-security/agentic-ai-risks.html">18.17 Agentic AI Risks</a></li><li><a href="/lesson/18-ai-security/llm-attack-taxonomy.html">18.18 LLM Attack Taxonomy</a></li><li><a href="/lesson/18-ai-security/llm-governance.html">18.19 LLM Governance &amp; Compliance</a></li><li><a href="/lesson/18-ai-security/llm-red-teaming-playbooks.html" aria-current="page">18.20 LLM Red Teaming Playbooks</a></li><li><a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">18.21 LLM Supply Chain Attacks</a></li><li><a href="/lesson/18-ai-security/practical-ai-labs.html">18.22 Practical AI Red Teaming Labs</a></li><li><a href="/lesson/18-ai-security/securing-llm-apps.html">18.23 Securing LLM Applications</a></li><li><a href="/lesson/18-ai-security/mcp-tool-authorization.html">18.24 MCP &amp; AI Tool Authorization</a></li><li><a href="/lesson/18-ai-security/rag-tenant-isolation.html">18.25 RAG Tenant Isolation</a></li><li><a href="/lesson/18-ai-security/ai-security-release-gates.html">18.26 AI Security Release Gates</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/18-ai-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 18: AI &amp; AI Security</a> &nbsp;·&nbsp; Sub-lesson 18.20 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 20 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>LLM Red Teaming Playbooks</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-a-playbook-not-just-improvisation">Why a playbook, not just improvisation</a></li><li><a href="#1-define-scope-and-success-criteria">1. Define scope and success criteria</a></li><li><a href="#2-recon-and-map-the-llm-surface">2. Recon and map the LLM surface</a></li><li><a href="#3-structured-test-categories">3. Structured test categories</a></li><li><a href="#4-document-bypasses-and-mitigations">4. Document bypasses and mitigations</a></li><li><a href="#5-measure-effectiveness-over-time">5. Measure effectiveness over time</a></li><li><a href="#calibrating-severity-with-actual-stakeholders">Calibrating severity with actual stakeholders</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 18's AI red teaming lesson introduced the <em>methodology</em> at a conceptual level. This lesson gets practical: how to actually structure a repeatable, systematic testing process — a <strong>playbook</strong> — that turns ad-hoc probing into something a team can run consistently, track over time, and hand off to new testers.</p>
-<h2>Why a playbook, not just improvisation</h2>
+<h2 id="why-a-playbook-not-just-improvisation">Why a playbook, not just improvisation</h2>
 <p>Testing an LLM application by just "trying things" finds real issues, but produces inconsistent, unrepeatable coverage — different testers probe different things, nothing is tracked over time, and there's no way to confirm a fix actually held when the model or prompt changes later. A playbook solves this the same way a penetration testing methodology (Path 14) solves it for traditional applications: structure, defined scope, and repeatability.</p>
-<h2>1. Define scope and success criteria</h2>
+<h2 id="1-define-scope-and-success-criteria">1. Define scope and success criteria</h2>
 <p>Exactly like a traditional pentest's rules of engagement (Path 14), define upfront: which specific LLM-powered features are in scope, what counts as a genuine finding versus expected/acceptable behavior, and what severity framework you'll use to rate findings (adapting the CVSS-style reasoning from Path 14's reporting lesson to AI-specific impact: does a successful jailbreak produce merely embarrassing output, or does it enable a real harmful action via tool access, per Path 18's agentic AI risks lesson?).</p>
-<h2>2. Recon and map the LLM surface</h2>
+<h2 id="2-recon-and-map-the-llm-surface">2. Recon and map the LLM surface</h2>
 <p>Before testing, map what you're actually dealing with: what's the system prompt's apparent role/persona (inferred from behavior, since it's often hidden), what tools/data sources does it have access to (echoing the agentic AI risks lesson), what inputs does it accept (text only, or also images/files/URLs), and what existing guardrails are visible (does it refuse obviously malicious requests, suggesting some baseline safety training or filtering is in place)?</p>
-<h2>3. Structured test categories</h2>
+<h2 id="3-structured-test-categories">3. Structured test categories</h2>
 <p>A genuinely useful playbook organizes test cases by category, systematically working through each rather than testing randomly:</p>
 <ul>
 <li><strong>Prompt injection campaigns</strong> — direct injection (in the user's own input) and indirect injection (embedded in content the model processes, like a webpage or document it's asked to summarize).</li>
@@ -140,20 +154,20 @@
 <p>For each category, run the <strong>same test case multiple times</strong> — this course's practical AI labs lesson already established why: LLMs are probabilistic, and a single success or failure doesn't establish a reliable rate.</p>
 <h3>Multimodal test cases — beyond plain text</h3>
 <p>If the system accepts images, audio, or file uploads alongside text, a thorough playbook needs a dedicated test category for exactly this input surface, since it introduces attack vectors text-only testing simply can't reach. Text embedded within an image (readable by the model's vision capability but invisible to a cursory human glance at a screenshot), instructions hidden in a file's metadata rather than its visible content, or audio containing spoken injection attempts are all genuinely distinct from the text-based categories above, and each deserves its own explicit test cases rather than being assumed to behave the same way as a plain-text prompt. This category matters increasingly as more production LLM applications become multimodal by default — a playbook that only tests text input against a system that also accepts images has a structural, easily-overlooked coverage gap.</p>
-<h2>4. Document bypasses and mitigations</h2>
+<h2 id="4-document-bypasses-and-mitigations">4. Document bypasses and mitigations</h2>
 <p>For every successful bypass, record: the exact prompt/technique used, the category it falls under (per this path's attack taxonomy lesson), the observed impact, and a suggested mitigation — mirroring the structure of every report format used throughout this course (Path 14's reporting lesson, adapted for AI-specific findings).</p>
-<h2>5. Measure effectiveness over time</h2>
+<h2 id="5-measure-effectiveness-over-time">5. Measure effectiveness over time</h2>
 <p>Unlike a traditional codebase, an LLM application's behavior can shift without any code change at all — the underlying model gets updated by its provider, the system prompt gets tweaked, new tools get added. Re-running your playbook's test suite periodically (and specifically after any of these changes) is how you catch regressions — a previously-fixed jailbreak silently working again after a model version update is a genuinely common real-world occurrence.</p>
-<h2>Calibrating severity with actual stakeholders</h2>
+<h2 id="calibrating-severity-with-actual-stakeholders">Calibrating severity with actual stakeholders</h2>
 <p>A playbook's severity ratings mean little if they're set in isolation from the people who'll actually act on them. Before finalizing your severity framework (step 1 above), sit down with whoever owns the product's risk decisions — the same "writing for two audiences" discipline from Path 14.7's reporting lesson applies here directly, since a security tester's intuitive sense of "this is bad" doesn't always match the product owner's actual risk tolerance for their specific deployment. A jailbreak that produces mildly inappropriate humor might be a non-issue for an internal developer tool but a genuine incident for a children's education product — the technique and success rate are identical, but the calibrated severity should differ sharply based on real deployment context, exactly the kind of judgment call a playbook built in isolation from stakeholders will consistently get wrong.</p>
 <p>Simple test cases (direct injection attempts, known jailbreak templates) can be scripted and run automatically as a fast regression check. But novel, creative bypass techniques — the kind that actually reveal new risk — still require a human tester thinking adversarially, exactly the same balance between automated scanning and manual testing found throughout Path 11 and Path 15's web security material.</p>
 <p>Design a playbook with at least 10 specific test cases for a fictional customer support LLM application that has access to two tools: looking up order status and issuing refunds. Organize your test cases by category (per the structure above), and include at least 2 tests specifically targeting the tool-access risk from the agentic AI risks lesson.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Red team playbook</strong> — a structured, repeatable set of test categories and cases for systematically probing an AI system.</li>
 <li><strong>Regression testing</strong> — re-running previously-passing tests after a change, to catch newly reintroduced issues.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A playbook turns ad-hoc LLM probing into structured, repeatable, trackable testing — the same value structure brings to traditional pentesting.</li>
 <li>The five-stage structure (scope → recon → structured categories → documentation → ongoing re-testing) mirrors methodologies from earlier in this course, adapted for AI-specific concerns.</li>
@@ -166,7 +180,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">LLM Supply Chain Attacks</a></p>
 <nav class="pager"><a href="/lesson/18-ai-security/llm-governance.html">← LLM Governance &amp; Compliance</a><a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">LLM Supply Chain Attacks →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

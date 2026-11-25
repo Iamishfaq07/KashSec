@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Zero Trust Maturity Models</nav>
-    <div class="md" id="content"><article><h1>Zero Trust Maturity Models</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html" aria-current="page">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.13 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Zero Trust Maturity Models</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-cisa-zero-trust-maturity-model-s-five-pillars">The CISA Zero Trust Maturity Model's five pillars</a></li><li><a href="#the-four-maturity-stages">The four maturity stages</a></li><li><a href="#why-measuring-by-pillar-matters-more-than-an-overall-score">Why measuring by pillar matters more than an overall score</a></li><li><a href="#hands-on-lab-self-assess-a-hypothetical-organization">🧪 Hands-on lab — self-assess a hypothetical organization</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The implementing-Zero-Trust lesson covered sequencing a real rollout. This lesson covers how to actually <em>measure</em> progress along that rollout — the difference between "we bought some Zero Trust products" and "we can demonstrate, pillar by pillar, how mature our implementation actually is."</p>
 <p>:::</p>
-<h2>The CISA Zero Trust Maturity Model's five pillars</h2>
+<h2 id="the-cisa-zero-trust-maturity-model-s-five-pillars">The CISA Zero Trust Maturity Model's five pillars</h2>
 <p>CISA's widely-referenced maturity model organizes Zero Trust into five pillars, each assessed independently:</p>
 <ol>
 <li><strong>Identity</strong> — how mature is MFA coverage, conditional access, and identity governance (directly building on the identity-as-perimeter and PAM lessons)</li>
@@ -133,7 +147,7 @@
 <li><strong>Applications and workloads</strong> — how mature is access control and continuous authorization for individual applications and services (this lesson's companion API-security material)</li>
 <li><strong>Data</strong> — how mature is classification, DLP, and rights management (the data-centric Zero Trust lesson)</li>
 </ol>
-<h2>The four maturity stages</h2>
+<h2 id="the-four-maturity-stages">The four maturity stages</h2>
 <p>Within each pillar, organizations are assessed across four stages:</p>
 <ul>
 <li><strong>Traditional</strong> — static, perimeter-based controls; manual processes; broad, standing access</li>
@@ -141,31 +155,32 @@
 <li><strong>Advanced</strong> — centralized visibility, automated policy enforcement, and consistent application across most of the pillar</li>
 <li><strong>Optimal</strong> — fully automated, continuously adaptive controls with real-time risk-based decisions integrated across all five pillars</li>
 </ul>
-<h2>Why measuring by pillar matters more than an overall score</h2>
+<h2 id="why-measuring-by-pillar-matters-more-than-an-overall-score">Why measuring by pillar matters more than an overall score</h2>
 <p>A single combined "Zero Trust score" hides exactly the information a real rollout needs: an organization might be Advanced in Identity (strong MFA, conditional access) while still Traditional in Data (no classification, no DLP) — precisely the imbalance the data-centric lesson warned creates a gap even when everything upstream looks strong. A pillar-by-pillar assessment surfaces that gap directly; a single blended score would average it away and hide it.</p>
 <p>:::challenge Interpret an assessment
 An organization's CISA maturity self-assessment shows: Identity — Advanced, Devices — Advanced, Networks — Initial, Applications — Initial, Data — Traditional.</p>
 <details><summary>Hint</summary>Given everything this path has taught about how these pillars interact — recall the API security lesson's point about internal traffic and the data-centric lesson's point about the last line of defense — where's the most urgent gap, and why?</details>
-<details><summary>Show answer</summary>Data is the most urgent gap. This organization has strong identity and device verification getting requests *to* their destination, but almost no maturity in what happens once a request (legitimate or otherwise) reaches the data itself — no classification, no DLP, no rights management. Given the data-centric lesson's point that data controls are the last line of defense when everything upstream is satisfied by a legitimate-but-misbehaving session, this is the pillar where a real incident is most likely to turn into an actual large-scale data loss rather than being contained. The Networks and Applications gaps matter too, but Data being stuck at Traditional while Identity and Devices are Advanced is the specific imbalance a pillar-by-pillar model is designed to expose.</details><h2>🧪 Hands-on lab — self-assess a hypothetical organization</h2>
+<details><summary>Show answer</summary>Data is the most urgent gap. This organization has strong identity and device verification getting requests *to* their destination, but almost no maturity in what happens once a request (legitimate or otherwise) reaches the data itself — no classification, no DLP, no rights management. Given the data-centric lesson's point that data controls are the last line of defense when everything upstream is satisfied by a legitimate-but-misbehaving session, this is the pillar where a real incident is most likely to turn into an actual large-scale data loss rather than being contained. The Networks and Applications gaps matter too, but Data being stuck at Traditional while Identity and Devices are Advanced is the specific imbalance a pillar-by-pillar model is designed to expose.</details><h2 id="hands-on-lab-self-assess-a-hypothetical-organization">🧪 Hands-on lab — self-assess a hypothetical organization</h2>
 <p>For a fictional company of your choosing, assign a maturity stage (Traditional/Initial/Advanced/Optimal) to each of the five pillars based on a few sentences of assumed context you invent. Identify the pillar most in need of investment and justify it using at least one earlier lesson from this path.</p>
 <ol>
 <li>Name the five pillars of the CISA Zero Trust Maturity Model.</li>
 <li>Why can a single blended maturity score be misleading compared to a pillar-by-pillar assessment?</li>
 <li>What does "Optimal" maturity require that "Advanced" does not?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Maturity pillar</strong> — one of five independently assessed domains (Identity, Devices, Networks, Applications, Data) in the CISA Zero Trust Maturity Model</li>
 <li><strong>Maturity stage</strong> — one of four levels (Traditional, Initial, Advanced, Optimal) describing how automated and integrated a pillar's controls are</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>A Zero Trust maturity model turns a vague "are we Zero Trust yet?" question into a structured, pillar-by-pillar assessment across identity, devices, networks, applications, and data — each independently scored across four stages from Traditional to Optimal. The real value is in what a pillar-by-pillar view exposes that a single blended score would hide: the specific, often uneven gaps (frequently Data, per the previous lesson) where a rollout that looks mature overall is still dangerously incomplete.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://www.cisa.gov/zero-trust-maturity-model">CISA Zero Trust Maturity Model v2.0</a> — the primary public reference this lesson is built on</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">← Zero Trust for Third Parties &amp; Vendor Access</a><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">Analytics &amp; Monitoring for Zero Trust →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

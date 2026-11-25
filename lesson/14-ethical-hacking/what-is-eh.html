@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,21 +119,35 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a> · What ethical hacking really is</nav>
-    <div class="md" id="content"><article><h1>What is ethical hacking?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 14: Ethical Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/14-ethical-hacking/what-is-eh.html" aria-current="page">14.1 What ethical hacking really is</a></li><li><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">14.2 Rules of Engagement, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/the-5-phases.html">14.3 The 5 phases</a></li><li><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">14.4 Pentest Methodologies &amp; Standards</a></li><li><a href="/lesson/14-ethical-hacking/recon.html">14.5 Phase 1: Reconnaissance</a></li><li><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">14.6 OSINT Tools, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/scan-enumerate.html">14.7 Phase 2: Scan &amp; enumerate</a></li><li><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">14.8 Vulnerability Scanning Tools</a></li><li><a href="/lesson/14-ethical-hacking/exploitation.html">14.9 Phase 3: Exploitation</a></li><li><a href="/lesson/14-ethical-hacking/exploit-development-basics.html">14.10 Exploit Development Basics</a></li><li><a href="/lesson/14-ethical-hacking/post-exploitation.html">14.11 Phase 4: Post-exploitation</a></li><li><a href="/lesson/14-ethical-hacking/privilege-escalation-methodology.html">14.12 Privilege Escalation Methodology</a></li><li><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">14.13 Lateral Movement Techniques</a></li><li><a href="/lesson/14-ethical-hacking/pivoting-and-tunneling.html">14.14 Pivoting &amp; Tunneling</a></li><li><a href="/lesson/14-ethical-hacking/reporting.html">14.15 Phase 5: Reporting</a></li><li><a href="/lesson/14-ethical-hacking/red-team-vs-pentest.html">14.16 Red Team vs. Penetration Testing</a></li><li><a href="/lesson/14-ethical-hacking/social-engineering-in-pentests.html">14.17 Social Engineering in Pentests</a></li><li><a href="/lesson/14-ethical-hacking/wireless-pentesting-basics.html">14.18 Wireless Pentesting Basics</a></li><li><a href="/lesson/14-ethical-hacking/purple-teaming-basics.html">14.19 Purple Teaming Basics</a></li><li><a href="/lesson/14-ethical-hacking/eh-roadmap.html">14.20 Your ethical-hacking path</a></li><li><a href="/lesson/14-ethical-hacking/advanced-exploitation-lab.html">14.21 Advanced Exploitation Lab</a></li><li><a href="/lesson/14-ethical-hacking/metasploit-lab.html">14.22 Metasploit Practical Lab</a></li><li><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">14.23 Practical Reconnaissance Lab</a></li><li><a href="/lesson/14-ethical-hacking/reporting-lab.html">14.24 Reporting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/14-ethical-hacking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 14: Ethical Hacking</a> &nbsp;·&nbsp; Sub-lesson 14.1 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is ethical hacking?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-core-definition">The core definition</a></li><li><a href="#the-hats-a-useful-if-informal-taxonomy">The hats — a useful, if informal, taxonomy</a></li><li><a href="#why-organisations-actually-pay-for-this">Why organisations actually pay for this</a></li><li><a href="#penetration-testing-vs-other-related-disciplines">Penetration testing vs. other related disciplines</a></li><li><a href="#the-essential-legal-foundation-reinforced">The essential legal foundation, reinforced</a></li><li><a href="#black-box-white-box-and-grey-box-how-much-the-tester-knows-going-in">Black box, white box, and grey box — how much the tester knows going in</a></li><li><a href="#relevant-certifications-in-this-space">Relevant certifications in this space</a></li><li><a href="#the-mindset-shift-this-path-represents">The mindset shift this path represents</a></li><li><a href="#lab-research-a-real-disclosed-engagement">🧪 Lab — Research a real, disclosed engagement</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've spent Paths 11 and 08 learning individual attack techniques in isolation. Path 14 is where they come together into a <strong>professional discipline</strong> — with legal authorization, defined methodology, and a duty to report responsibly. This is the difference between "knowing how to pick a lock" and being a licensed locksmith hired to test a building's security.</p>
-<h2>The core definition</h2>
+<h2 id="the-core-definition">The core definition</h2>
 <p><strong>Ethical hacking</strong> (also called <strong>penetration testing</strong> or <strong>pentesting</strong>) is the practice of legally and formally simulating real attacker techniques against an organisation's systems, with explicit authorization, in order to find and report vulnerabilities <strong>before</strong> malicious actors do.</p>
 <p>The single word that separates ethical hacking from a crime is <strong>authorization</strong> — everything else (the tools, the techniques, the mindset) can be identical to what a real attacker does.</p>
-<h2>The hats — a useful, if informal, taxonomy</h2>
+<h2 id="the-hats-a-useful-if-informal-taxonomy">The hats — a useful, if informal, taxonomy</h2>
 <ul>
 <li><strong>White hat</strong> — has explicit authorization, works within a defined scope, reports findings responsibly through legitimate channels. This is what this entire course prepares you for.</li>
 <li><strong>Black hat</strong> — no authorization, malicious intent — theft, sabotage, extortion. Illegal, and outside the scope of anything this course endorses.</li>
 <li><strong>Grey hat</strong> — technically unauthorized (e.g., testing a site without permission, or publicly disclosing a bug before the vendor is notified) but without malicious intent — often reports what they find anyway. Legally risky territory even with good intentions; most professionals and bug bounty programs (Path 15) exist specifically to give grey-hat-inclined researchers a <strong>legal, white-hat path</strong> to do the same work.</li>
 </ul>
 <p>The overwhelming professional and legal consensus, and the position of this course: always work within explicit authorization. "I meant well" is not a legal defence in most jurisdictions if you lacked permission.</p>
-<h2>Why organisations actually pay for this</h2>
+<h2 id="why-organisations-actually-pay-for-this">Why organisations actually pay for this</h2>
 <p>It might seem strange that companies pay people to attack them — but the logic is simple and compelling:</p>
 <ul>
 <li><strong>Real attackers will try anyway</strong>, for free, without permission, without a defined scope, and without ever telling you what they found.</li>
@@ -141,7 +155,7 @@
 <li><strong>Compliance requirements</strong> (Path 10.8 — PCI DSS, SOC 2, HIPAA) often explicitly <em>mandate</em> regular penetration testing as a condition of certification or contract.</li>
 <li><strong>A fresh, adversarial perspective</strong> genuinely finds things internal teams miss — the same reasoning behind Path 15's bug bounty model.</li>
 </ul>
-<h2>Penetration testing vs. other related disciplines</h2>
+<h2 id="penetration-testing-vs-other-related-disciplines">Penetration testing vs. other related disciplines</h2>
 <p>It's worth distinguishing ethical hacking from adjacent, sometimes-confused roles:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -172,7 +186,7 @@
 </tr>
 </tbody></table></div>
 <p>Many real-world roles span several of these — secure SDLC and pipeline work (AppSec engineering) alongside active penetration testing and bug bounty work.</p>
-<h2>The essential legal foundation, reinforced</h2>
+<h2 id="the-essential-legal-foundation-reinforced">The essential legal foundation, reinforced</h2>
 <p>Recall Path 01's golden rule. Before <em>any</em> ethical hacking engagement begins, professional practice requires:</p>
 <ul>
 <li><strong>A signed contract or Statement of Work (SOW)</strong> defining exactly what's in scope.</li>
@@ -180,9 +194,9 @@
 <li>A clearly defined <strong>Rules of Engagement (RoE)</strong> — covered in depth next lesson — specifying testing windows, prohibited techniques, emergency contacts, and escalation procedures.</li>
 </ul>
 <p>Skipping any of this, even with good intentions, transforms legitimate security work into a potential crime — the exact distinction the "hats" taxonomy above is built around.</p>
-<h2>Black box, white box, and grey box — how much the tester knows going in</h2>
+<h2 id="black-box-white-box-and-grey-box-how-much-the-tester-knows-going-in">Black box, white box, and grey box — how much the tester knows going in</h2>
 <p>Beyond intent and authorization, engagements are also categorised by how much internal information the tester starts with, and this choice shapes the entire methodology that follows. <strong>Black box</strong> testing gives the tester nothing beyond a target's public-facing name or URL — mimicking a genuine external attacker with zero inside knowledge, which makes Phase 1 reconnaissance (next lesson) especially critical and time-consuming. <strong>White box</strong> testing gives the tester full access up front — source code, network diagrams, credentials, architecture docs — trading realism for thoroughness, since far more of an application's attack surface can be reviewed directly rather than discovered through trial and error. <strong>Grey box</strong> sits between the two — some information provided (perhaps a test account and basic architecture) but not full internal access — and is, in practice, the most common real-world engagement type, since it balances realistic external testing with efficient use of a client's limited testing budget and timeline.</p>
-<h2>Relevant certifications in this space</h2>
+<h2 id="relevant-certifications-in-this-space">Relevant certifications in this space</h2>
 <p>You'll encounter these constantly in job listings and professional development:</p>
 <ul>
 <li><strong>eJPT (eLearnSecurity Junior Penetration Tester)</strong> — a well-regarded, practical entry-level certification.</li>
@@ -191,9 +205,9 @@
 <li><strong>CPENT (Certified Penetration Testing Professional)</strong> — an advanced, heavily practical certification covering AD attack chains, binary exploitation, IoT, and pivoting.</li>
 <li><strong>OSCE³ / OSWE</strong> — advanced, specialised offensive security certifications for web application exploitation and beyond.</li>
 </ul>
-<h2>The mindset shift this path represents</h2>
+<h2 id="the-mindset-shift-this-path-represents">The mindset shift this path represents</h2>
 <p>Everything from Path 11 and Path 12 was learned largely <strong>in isolation</strong> — one vulnerability class at a time, one tool at a time, in hosted labs. Path 14 is about developing <strong>methodology</strong> — the disciplined, repeatable process of moving from "nothing" to "a complete, professional assessment," in the right order, with the right documentation, and the right communication throughout.</p>
-<h2>🧪 Lab — Research a real, disclosed engagement</h2>
+<h2 id="lab-research-a-real-disclosed-engagement">🧪 Lab — Research a real, disclosed engagement</h2>
 <p>Search for a publicly disclosed penetration test report or bug bounty writeup (many security firms and researchers publish sanitised, anonymised examples; HackerOne's Hacktivity feed, mentioned in Path 11.4, is a great source). For one you find, identify:</p>
 <ol>
 <li>What was explicitly in scope?</li>
@@ -202,7 +216,7 @@
 </ol>
 <p>This is exactly the kind of "read real examples" research that accelerates learning a new professional discipline faster than theory alone.</p>
 <p>Two people use the exact same tools and techniques to find the exact same SQL injection vulnerability on the exact same website. One has a signed contract and defined scope from the company; the other does not. What's the single word that determines whether one is legitimate professional work and the other is a crime?</p>
-<details><summary>Show answer</summary><strong>Authorization.</strong> The technical actions are identical — the entire legal and ethical distinction rests on whether explicit, informed permission was granted beforehand. This is the single most important concept underlying this entire path.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Authorization.</strong> The technical actions are identical — the entire legal and ethical distinction rests on whether explicit, informed permission was granted beforehand. This is the single most important concept underlying this entire path.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Ethical hacking / penetration testing</strong> — authorized simulation of real attacks to find vulnerabilities before malicious actors do.</li>
 <li><strong>White hat / grey hat / black hat</strong> — the informal taxonomy of hacker intent and authorization status.</li>
@@ -210,7 +224,7 @@
 <li><strong>Rules of Engagement (RoE)</strong> — the formal document defining scope, boundaries, and procedures for an engagement.</li>
 <li><strong>OSCP / eJPT / CEH / CPENT</strong> — major industry certifications in this field.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Ethical hacking is legally authorized adversarial testing — authorization is the entire distinction from criminal hacking.</li>
 <li>Organisations pay for this because real attackers try anyway, for free, and a breach costs far more than a proactive test.</li>
@@ -227,7 +241,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">Rules of Engagement, Deep Dive</a></p>
 <nav class="pager"><span></span><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">Rules of Engagement, Deep Dive →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

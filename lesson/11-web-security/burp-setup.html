@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,21 +119,35 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · Burp Suite &amp; PortSwigger</nav>
-    <div class="md" id="content"><article><h1>Set up Burp Suite</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html" aria-current="page">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.2 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Set up Burp Suite</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-burp-actually-is">What Burp actually is</a></li><li><a href="#community-vs-professional-edition">Community vs Professional edition</a></li><li><a href="#step-1-launch-burp">Step 1 — Launch Burp</a></li><li><a href="#step-2-configure-your-browser-to-use-burp-as-a-proxy">Step 2 — Configure your browser to use Burp as a proxy</a></li><li><a href="#step-3-install-burp-s-ca-certificate-for-https">Step 3 — Install Burp's CA certificate (for HTTPS)</a></li><li><a href="#step-4-the-core-tabs">Step 4 — The core tabs</a></li><li><a href="#step-5-your-first-intercepted-request">Step 5 — Your first intercepted request</a></li><li><a href="#step-6-repeater-in-action">Step 6 — Repeater in action</a></li><li><a href="#scope-keeping-yourself-organised-and-safe">Scope — keeping yourself organised (and safe)</a></li><li><a href="#extending-burp-the-bapp-store">Extending Burp — the BApp Store</a></li><li><a href="#match-and-replace-automating-small-repeated-edits">Match and Replace — automating small repeated edits</a></li><li><a href="#alternatives-worth-knowing">Alternatives worth knowing</a></li><li><a href="#lab-full-burp-warm-up">🧪 Lab — Full Burp warm-up</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Burp Suite is the single most important tool in web security testing. It's a proxy that sits between your browser and the target, letting you see, intercept, and modify every request — the professional version of the DevTools Network panel you already know from Path 05.</p>
-<h2>What Burp actually is</h2>
+<h2 id="what-burp-actually-is">What Burp actually is</h2>
 <p>Burp is a <strong>local HTTP proxy</strong>: your browser sends requests to Burp instead of directly to the internet, Burp forwards them (optionally after you've inspected or edited them), and does the same in reverse for responses.</p>
 <p>This one architectural idea — putting yourself in the middle — is the foundation of almost all manual web testing.</p>
-<h2>Community vs Professional edition</h2>
+<h2 id="community-vs-professional-edition">Community vs Professional edition</h2>
 <p>Kali ships with <strong>Burp Suite Community Edition</strong> pre-installed — free, fully capable for learning, with two limitations vs Pro: no automated active vulnerability <strong>Scanner</strong>, and <strong>Intruder</strong> is heavily rate-limited. Everything in this course works fine on Community; when you're ready for professional work, Pro (paid) removes those limits and adds more automation.</p>
-<h2>Step 1 — Launch Burp</h2>
-<pre><code class="language-bash"># In Kali:
+<h2 id="step-1-launch-burp">Step 1 — Launch Burp</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># In Kali:
 burpsuite
-</code></pre>
+</code></pre></div>
 <p>Or find it in the Applications menu under "03 - Web Application Analysis." On first launch, choose <strong>Temporary project</strong> (fine for learning) and <strong>Use Burp defaults</strong> for configuration.</p>
-<h2>Step 2 — Configure your browser to use Burp as a proxy</h2>
+<h2 id="step-2-configure-your-browser-to-use-burp-as-a-proxy">Step 2 — Configure your browser to use Burp as a proxy</h2>
 <p>Burp listens on <code>127.0.0.1:8080</code> by default. Point Firefox at it:</p>
 <ol>
 <li>Firefox → <strong>Settings → Network Settings → Manual proxy configuration</strong>.</li>
@@ -141,7 +155,7 @@ burpsuite
 <li>No proxy for: leave blank (or add exceptions later if needed).</li>
 </ol>
 <p>Run <code>firefox -P</code> to create a dedicated "pentesting" profile with the proxy configured, separate from your everyday browsing profile. Keeps your normal browsing fast (no proxy) and your testing setup clean and reusable.</p>
-<h2>Step 3 — Install Burp's CA certificate (for HTTPS)</h2>
+<h2 id="step-3-install-burp-s-ca-certificate-for-https">Step 3 — Install Burp's CA certificate (for HTTPS)</h2>
 <p>Because Burp sits in the middle of an HTTPS connection, it needs to present its own certificate to your browser (otherwise your browser would correctly flag it as a suspicious man-in-the-middle — which, technically, it is, just one you've deliberately set up).</p>
 <ol>
 <li>With the proxy configured, visit <code>http://burp</code> in your browser.</li>
@@ -149,7 +163,7 @@ burpsuite
 <li>Firefox → <strong>Settings → Privacy &amp; Security → Certificates → View Certificates → Import</strong> → select the downloaded file → check <strong>"Trust this CA to identify websites."</strong></li>
 </ol>
 <p>Now Burp can transparently inspect HTTPS traffic between your browser and any target — this is exactly how legitimate security testing tools do it, and exactly why installing <em>unknown</em> root certificates from untrusted sources is dangerous (it grants exactly this level of visibility).</p>
-<h2>Step 4 — The core tabs</h2>
+<h2 id="step-4-the-core-tabs">Step 4 — The core tabs</h2>
 <ul>
 <li><strong>Proxy</strong> — the live intercept view. Turn "Intercept" on to pause every request for manual review/edit before it's sent; turn it off to just passively log traffic while you browse normally.</li>
 <li><strong>Target → Site map</strong> — automatically builds a tree of every URL you've visited through the proxy, great for understanding a site's structure.</li>
@@ -158,7 +172,7 @@ burpsuite
 <li><strong>Decoder</strong> — quickly encode/decode Base64, URL-encoding, hex, and compute hashes — handy for understanding obfuscated parameters.</li>
 <li><strong>Comparer</strong> — diff two responses side by side, useful for spotting subtle differences (e.g., between a valid and invalid login attempt).</li>
 </ul>
-<h2>Step 5 — Your first intercepted request</h2>
+<h2 id="step-5-your-first-intercepted-request">Step 5 — Your first intercepted request</h2>
 <ol>
 <li>In Burp's <strong>Proxy</strong> tab, click <strong>Intercept is on</strong>.</li>
 <li>In your configured browser, visit <code>http://testphp.vulnweb.com</code> (a legal public practice target).</li>
@@ -167,7 +181,7 @@ burpsuite
 <li>Turn <strong>Intercept off</strong> and just browse normally — check <strong>Proxy → HTTP history</strong> to see everything logged passively.</li>
 </ol>
 <p>That HTTP history log is where you'll spend a lot of time — every single request your browser made, all inspectable after the fact.</p>
-<h2>Step 6 — Repeater in action</h2>
+<h2 id="step-6-repeater-in-action">Step 6 — Repeater in action</h2>
 <ol>
 <li>In <strong>Proxy → HTTP history</strong>, find any GET request.</li>
 <li>Right-click → <strong>Send to Repeater</strong>.</li>
@@ -176,23 +190,23 @@ burpsuite
 <li>Compare the response on the right to what you got originally.</li>
 </ol>
 <p>This exact loop — intercept, send to Repeater, tweak, observe the response — is the fundamental rhythm of manual web application testing, and you'll use it in every remaining lesson of this path.</p>
-<h2>Scope — keeping yourself organised (and safe)</h2>
+<h2 id="scope-keeping-yourself-organised-and-safe">Scope — keeping yourself organised (and safe)</h2>
 <p>For real engagements, always set <strong>Target → Scope</strong> to explicitly include only your authorised target(s). This prevents Burp's various tools from accidentally sending traffic to out-of-scope domains — both a professionalism issue and, in some configurations, a legal one.</p>
-<pre><code>Target → Scope settings → Add → *.testphp.vulnweb.com
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Target → Scope settings → Add → *.testphp.vulnweb.com
+</code></pre></div>
 <p>Then enable <strong>"Show only in-scope items"</strong> in Target and HTTP history views to declutter your workspace.</p>
-<h2>Extending Burp — the BApp Store</h2>
+<h2 id="extending-burp-the-bapp-store">Extending Burp — the BApp Store</h2>
 <p>Burp's functionality isn't fixed — the <strong>Extensions</strong> tab includes a built-in marketplace called the <strong>BApp Store</strong>, offering free community-built add-ons that plug directly into Burp's UI. A few worth knowing by name once you're comfortable with the basics: <strong>Logger++</strong> gives a far more searchable, filterable version of HTTP history than the built-in log; <strong>Autorize</strong> automates authorization testing by replaying every request with a lower-privilege session's cookies to catch IDOR-style bugs automatically; <strong>JS Link Finder</strong> scans loaded JavaScript files for hardcoded endpoint URLs, directly complementing the manual "search minified JS for strings" technique from Path 05's DevTools lesson. Most Community Edition users eventually install at least a couple of these — they don't require Pro, just a few clicks in the Extensions tab.</p>
-<h2>Match and Replace — automating small repeated edits</h2>
+<h2 id="match-and-replace-automating-small-repeated-edits">Match and Replace — automating small repeated edits</h2>
 <p>A genuinely underused Burp feature: <strong>Proxy → Options → Match and Replace</strong> lets you define a rule that automatically finds a pattern in every request or response passing through Burp and silently substitutes something else — no manual editing required each time. A common beginner use case: automatically swapping a session cookie's value on every outgoing request so you don't have to paste it in manually after every login, or stripping a security header from every response to test how a page behaves without it. It's a small feature, but it turns a repetitive manual edit into a one-time setup, freeing your attention for the actual testing.</p>
-<h2>Alternatives worth knowing</h2>
+<h2 id="alternatives-worth-knowing">Alternatives worth knowing</h2>
 <ul>
 <li><strong>OWASP ZAP</strong> — free, open-source, similar proxy-based approach, popular in CI/CD pipelines for automated DAST (common in professional SAST/DAST integration work).</li>
 <li><strong>Caido</strong> — a newer, modern Rust-based alternative gaining popularity.</li>
 <li><strong>mitmproxy</strong> — a Python-scriptable proxy, popular for custom automation.</li>
 </ul>
 <p>Burp remains the industry standard for manual testing; learning it deeply transfers well to any of these alternatives.</p>
-<h2>🧪 Lab — Full Burp warm-up</h2>
+<h2 id="lab-full-burp-warm-up">🧪 Lab — Full Burp warm-up</h2>
 <ol>
 <li>Complete the proxy + CA certificate setup above.</li>
 <li>Browse <code>http://testphp.vulnweb.com</code> fully with Intercept off, letting HTTP history log everything.</li>
@@ -202,7 +216,7 @@ burpsuite
 </ol>
 <p>You now have a fully working professional web-testing setup — everything from here builds directly on it.</p>
 <p>Why does Burp need you to manually install its CA certificate for HTTPS traffic to be inspectable, rather than just working automatically?</p>
-<details><summary>Show answer</summary>HTTPS is specifically designed to detect and prevent exactly this kind of interception (a "man in the middle") from anyone who <em>hasn't</em> been explicitly trusted. By manually importing Burp's certificate, you're telling your browser "I trust this specific proxy to see my HTTPS traffic" — a deliberate, informed choice you make for testing, which is precisely why installing unknown certificates from untrusted sources elsewhere is dangerous.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>HTTPS is specifically designed to detect and prevent exactly this kind of interception (a "man in the middle") from anyone who <em>hasn't</em> been explicitly trusted. By manually importing Burp's certificate, you're telling your browser "I trust this specific proxy to see my HTTPS traffic" — a deliberate, informed choice you make for testing, which is precisely why installing unknown certificates from untrusted sources elsewhere is dangerous.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Proxy</strong> — an intermediary that requests pass through before reaching their destination.</li>
 <li><strong>Intercept</strong> — pausing a request in Burp before forwarding it.</li>
@@ -210,7 +224,7 @@ burpsuite
 <li><strong>Intruder</strong> — Burp's tool for automated request fuzzing.</li>
 <li><strong>Scope</strong> — the explicit set of domains you've authorised Burp's tools to target.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Burp Suite is a local proxy that sits between your browser and the target, letting you inspect and modify every request.</li>
 <li>Configure your browser's proxy settings and import Burp's CA certificate to inspect HTTPS.</li>
@@ -226,7 +240,8 @@ burpsuite
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/web-recon.html">Web reconnaissance</a></p>
 <nav class="pager"><a href="/lesson/11-web-security/owasp-top-10.html">← The OWASP Top 10</a><a href="/lesson/11-web-security/web-recon.html">Web recon →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -69,6 +69,73 @@ function extractArray(name) {
   return new Function(match[0] + '; return ' + name + ';')();
 }
 const PATHS = extractArray('PATHS');
+const LESSON_PRACTICE = extractArray('LESSON_PRACTICE');
+const CODE_LANG_LABEL = new Function('return ' + appJs.match(/const CODE_LANG_LABEL = (\{[\s\S]*?\});/)[1])();
+const decodeEntities = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+/* Mirrors buildLessonToc and enhanceCodeBlocks in app.js. Heading ids use
+   the same rule, so links into a section work before and after the app runs. */
+function enhanceStaticLesson(html) {
+  const seen = {};
+  const heads = [];
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
+    const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).trim();
+    let id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
+    heads.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  const skip = new Set(['key terms', 'recap', 'key takeaway']);
+  const tocable = heads.filter(h => !skip.has(h.text.toLowerCase()));
+  if (tocable.length >= 3) {
+    const toc = `<nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul>${tocable.map(h => `<li><a href="#${h.id}">${escapeAttr(h.text)}</a></li>`).join('')}</ul></details></nav>`
+      // Open on wide screens before first paint, as the app does.
+      + '<script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>';
+    html = html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/, `$1${toc}`);
+  }
+  html = html.replace(/<pre><code( class="[^"]*")?>([\s\S]*?)<\/code><\/pre>/g, (m, cls = '', body) => {
+    const lang = (cls.match(/language-([\w+-]+)/) || [])[1];
+    const first = decodeEntities(body).trimStart().split('\n')[0];
+    const label = lang ? (CODE_LANG_LABEL[lang.toLowerCase()] || lang.toLowerCase())
+      : (/^(\$ |# |[\w.-]+@[\w.-]+[:~]|PS [A-Z]:\\|C:\\>)/.test(first) ? 'terminal' : 'code');
+    return `<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">${escapeAttr(label)}</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div>${m}</div>`;
+  });
+  return html;
+}
+/* The app's lesson layout, rendered statically: sidebar with this path's
+   lessons, the header (breadcrumb, sub-lesson, date), an invisible copy of
+   the action buttons that holds their space, and the progress track. The
+   app replaces all of it with live controls in exactly the same places. */
+const ACTION_PLACEHOLDER = '<div class="reader-actions" data-static-placeholder aria-hidden="true">'
+  + '<button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button>'
+  + '<button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button>'
+  + '<button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button>'.repeat(3)
+  + '<button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button>'
+  + '</div>';
+function staticLessonReader(p, s, lastmod, minutes) {
+  const idx = p.subs.findIndex(x => x.id === s.id);
+  const updated = /^\d{4}-\d{2}-\d{2}$/.test(lastmod || '')
+    ? ` &nbsp;·&nbsp; <time datetime="${lastmod}">Updated ${new Date(lastmod + 'T00:00:00Z').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'})}</time>` : '';
+  const practice = LESSON_PRACTICE.some(item => item.lessons.includes(`${p.id}/${s.id}`));
+  return article => `  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path ${p.n}: ${escapeAttr(p.title)}</span></div>
+      <ol class="static-sb-list">${p.subs.map(x => `<li><a href="/lesson/${p.id}/${x.id}.html"${x.id === s.id ? ' aria-current="page"' : ''}>${p.n}.${x.n} ${escapeAttr(x.title)}</a></li>`).join('')}</ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/${p.id}/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path ${p.n}: ${escapeAttr(p.title)}</a> &nbsp;·&nbsp; Sub-lesson ${p.n}.${s.n}${updated} &nbsp;·&nbsp; <span class="read-time">⏱ ~${minutes} min read</span></div>
+        ${ACTION_PLACEHOLDER}
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson ${idx + 1} of ${p.subs.length}</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar">${p.subs.map((x, i) => `<span class="lt-seg${i === idx ? ' is-current' : ''}"></span>`).join('')}</div>
+      </div>
+      ${practice ? '<p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>' : ''}
+      <div class="md" id="content"><article>${enhanceStaticLesson(article)}</article></div>
+    </div>
+  </div>`;
+}
 const PATH_GUIDES = extractArray('PATH_GUIDES');
 const CERTS = extractArray('CERTS');
 // Tools and labs also get crawlable pages with interactive app shells.
@@ -258,7 +325,7 @@ const pathOgImage = id => fs.existsSync(path.join(ROOT, 'og', id + '.jpg')) ? `$
 const staticArticle = html => crawlableLinks(sanitizeHtml(html,CONTENT_SANITIZER))
   .replace(/<table\b[^>]*>[\s\S]*?<\/table>/g, table=>`<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table">${table}</div>`);
 
-const template = ({title, desc, canonical, spaPath, contentHtml, crumbs, jsonLd = [], ogType = 'article', ogImage = null, ogAlt = null}) => `<!doctype html>
+const template = ({title, desc, canonical, spaPath, contentHtml, crumbs, jsonLd = [], ogType = 'article', ogImage = null, ogAlt = null, readerHtml = null}) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -291,9 +358,9 @@ const template = ({title, desc, canonical, spaPath, contentHtml, crumbs, jsonLd 
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 ${[breadcrumbLd(crumbs), ...jsonLd]
@@ -303,10 +370,10 @@ ${[breadcrumbLd(crumbs), ...jsonLd]
 <a class="skip" href="${escapeAttr(new URL(canonical).pathname)}#app">Skip to content</a>
 ${crawlableLinks(shellHeader)}
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
+${readerHtml ? readerHtml(staticArticle(contentHtml)) : `  <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb">${crumbHtml(crumbs)}</nav>
     <div class="md" id="content"><article>${staticArticle(contentHtml)}</article></div>
-  </div></div>
+  </div></div>`}
 </main>
 ${crawlableLinks(shellFooter)}
 ${shellScripts}
@@ -409,7 +476,8 @@ for (const p of PATHS) {
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, s.id + '.html'),
       template({ title, desc, canonical, spaPath, contentHtml, crumbs, jsonLd: [lessonLd],
-        ogImage: pathOgImage(p.id), ogAlt: `KashSec Academy · Path ${p.n}: ${p.title}` }));
+        ogImage: pathOgImage(p.id), ogAlt: `KashSec Academy · Path ${p.n}: ${p.title}`,
+        readerHtml: staticLessonReader(p, s, lastmod, Math.max(1, Math.round(md.split(/\s+/).length / 200))) }));
     sitemapUrls.push({ loc: canonical, lastmod, priority: '0.8' });
     written++;
   }
@@ -837,7 +905,8 @@ const labsWritten = writeStubSet(
     if (!page) throw new Error(`LEGAL is missing "${kind}" — prerender and app.js disagree`);
     const canonical = `${SITE}/${kind}`;
     const title = `${page.title} · KashSec Academy`;
-    const desc = page.lead;
+    // A one-line lead can be too short to describe the page in search results.
+    const desc = page.metaDesc || page.lead;
     const contentHtml =
       /* escapeAttr, not a text-node escaper — there isn't one, and the
          escaping is identical for the characters that matter here. Section

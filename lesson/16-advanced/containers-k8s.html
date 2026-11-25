@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,16 +119,30 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/16-advanced/">Path 16 — Advanced Cyber Topics</a> · Containers &amp; Kubernetes</nav>
-    <div class="md" id="content"><article><h1>Containers &amp; Kubernetes security</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 16: Advanced Cyber Topics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/16-advanced/linux-privesc.html">16.1 Linux privilege escalation</a></li><li><a href="/lesson/16-advanced/linux-privesc-tools-deep-dive.html">16.2 Linux privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/windows-privesc.html">16.3 Windows privilege escalation</a></li><li><a href="/lesson/16-advanced/windows-privesc-tools-deep-dive.html">16.4 Windows privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/active-directory.html">16.5 Active Directory attacks</a></li><li><a href="/lesson/16-advanced/kerberos-attacks-deep-dive.html">16.6 Kerberos attacks, deep dive</a></li><li><a href="/lesson/16-advanced/ad-persistence-and-detection.html">16.7 AD persistence &amp; detection</a></li><li><a href="/lesson/16-advanced/cloud-security.html">16.8 Cloud security</a></li><li><a href="/lesson/16-advanced/iam-deep-dive.html">16.9 IAM, deep dive</a></li><li><a href="/lesson/16-advanced/containers-k8s.html" aria-current="page">16.10 Containers &amp; Kubernetes</a></li><li><a href="/lesson/16-advanced/kubernetes-attack-paths.html">16.11 Kubernetes attack paths</a></li><li><a href="/lesson/16-advanced/malware-analysis.html">16.12 Malware analysis basics</a></li><li><a href="/lesson/16-advanced/malware-persistence-mechanisms.html">16.13 Malware persistence mechanisms</a></li><li><a href="/lesson/16-advanced/dfir.html">16.14 Digital forensics &amp; IR</a></li><li><a href="/lesson/16-advanced/threat-hunting-fundamentals.html">16.15 Threat hunting fundamentals</a></li><li><a href="/lesson/16-advanced/specialise.html">16.16 Advanced career paths</a></li><li><a href="/lesson/16-advanced/cloud-security-lab.html">16.17 Cloud Security Lab</a></li><li><a href="/lesson/16-advanced/containers-k8s-lab.html">16.18 Containers &amp; Kubernetes Lab</a></li><li><a href="/lesson/16-advanced/devsecops-lab.html">16.19 DevSecOps Lab</a></li><li><a href="/lesson/16-advanced/dfir-lab.html">16.20 Digital Forensics &amp; IR Lab</a></li><li><a href="/lesson/16-advanced/malware-analysis-lab.html">16.21 Malware Analysis Lab</a></li><li><a href="/lesson/16-advanced/practical-linux-privesc-lab.html">16.22 Practical Linux Privilege Escalation Lab</a></li><li><a href="/lesson/16-advanced/purple-teaming-lab.html">16.23 Purple Teaming Lab</a></li><li><a href="/lesson/16-advanced/threat-hunting-lab.html">16.24 Threat Hunting Lab</a></li><li><a href="/lesson/16-advanced/threat-modeling-lab.html">16.25 Threat Modeling Lab</a></li><li><a href="/lesson/16-advanced/windows-privesc-lab.html">16.26 Windows Privilege Escalation Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/16-advanced/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 16: Advanced Cyber Topics</a> &nbsp;·&nbsp; Sub-lesson 16.10 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~9 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Containers &amp; Kubernetes security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-containers-actually-are-security-wise">What containers actually are, security-wise</a></li><li><a href="#common-docker-misconfigurations">Common Docker misconfigurations</a></li><li><a href="#kubernetes-orchestrating-containers-at-scale-and-its-own-attack-surface">Kubernetes — orchestrating containers at scale, and its own attack surface</a></li><li><a href="#kubernetes-secrets-less-secret-than-the-name-suggests">Kubernetes Secrets — less secret than the name suggests</a></li><li><a href="#image-signing-and-supply-chain-integrity">Image signing and supply chain integrity</a></li><li><a href="#the-defender-s-view">The defender's view</a></li><li><a href="#lab-container-security-practice">🧪 Lab — Container security practice</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Modern applications increasingly run in containers, orchestrated by Kubernetes — introducing an entirely new layer of infrastructure with its own distinct security model, building directly on the Linux fundamentals from Path 03 and the cloud concepts from the previous lesson.</p>
-<h2>What containers actually are, security-wise</h2>
+<h2 id="what-containers-actually-are-security-wise">What containers actually are, security-wise</h2>
 <p>Recall Path 03.4's virtualization lesson — a container is <strong>not</strong> a full virtual machine. Containers share the <strong>host machine's kernel</strong>, isolated from each other via Linux kernel features (namespaces, cgroups) rather than full hardware virtualization. This distinction has a direct security consequence: a container escape can potentially compromise the <strong>host itself</strong>, not just "another VM" — the isolation boundary is fundamentally thinner than full virtualization.</p>
-<h2>Common Docker misconfigurations</h2>
+<h2 id="common-docker-misconfigurations">Common Docker misconfigurations</h2>
 <h3>Running containers as root</h3>
 <p>By default, many container images run their main process as <strong>root</strong> inside the container — if an attacker achieves code execution within that container and then finds an escape vector, they escape as root on the host too.</p>
-<pre><code class="language-dockerfile"># VULNERABLE — runs as root by default:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">dockerfile</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-dockerfile"># VULNERABLE — runs as root by default:
 FROM ubuntu:22.04
 COPY app /app
 CMD ["/app"]
@@ -139,37 +153,37 @@ RUN useradd -m appuser
 COPY app /app
 USER appuser
 CMD ["/app"]
-</code></pre>
+</code></pre></div>
 <h3>Exposed Docker daemon socket</h3>
 <p>The Docker daemon socket (<code>/var/run/docker.sock</code>) grants <strong>full control</strong> over the Docker host — accidentally mounting it into a container, or exposing the Docker API over the network without authentication, is equivalent to granting root access on the entire host:</p>
-<pre><code class="language-bash"># If a container has the Docker socket mounted, it can control ALL
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># If a container has the Docker socket mounted, it can control ALL
 # containers on the host, including spinning up new privileged ones:
 docker -H unix:///var/run/docker.sock run -v /:/host -it alpine chroot /host sh
 # This escapes to a full root shell on the underlying host
-</code></pre>
+</code></pre></div>
 <h3>Privileged containers</h3>
-<pre><code class="language-bash"># DANGEROUS — grants the container nearly all host kernel capabilities:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># DANGEROUS — grants the container nearly all host kernel capabilities:
 docker run --privileged -it ubuntu
 
 # A privileged container can, among other things, directly access host
 # devices and, in many configurations, mount the host filesystem:
 docker run --privileged -it ubuntu chroot /host_mount sh
-</code></pre>
+</code></pre></div>
 <p><code>--privileged</code> should be treated as an emergency-only escape hatch, essentially equivalent to disabling container isolation almost entirely — a huge red flag in any security review.</p>
 <h3>Vulnerable base images and dependencies</h3>
 <p>Directly connecting to Path 11.1's A06 (Vulnerable and Outdated Components) — container images built from outdated base images inherit <strong>every</strong> unpatched vulnerability in that base layer:</p>
-<pre><code class="language-bash"># Scan a container image for known vulnerabilities:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Scan a container image for known vulnerabilities:
 trivy image example-app:latest
 
 # Scan a Dockerfile itself for misconfigurations:
 trivy config Dockerfile
-</code></pre>
+</code></pre></div>
 <p><strong>Trivy</strong> (itself the subject of a notable supply-chain incident involving its own GitHub Action) is a widely-used open-source scanner checking both known CVEs in image layers and misconfigurations in the Dockerfile/Kubernetes manifests themselves — directly relevant to the SCA (Software Composition Analysis) concept from Path 11.1.</p>
-<h2>Kubernetes — orchestrating containers at scale, and its own attack surface</h2>
+<h2 id="kubernetes-orchestrating-containers-at-scale-and-its-own-attack-surface">Kubernetes — orchestrating containers at scale, and its own attack surface</h2>
 <p><strong>Kubernetes (K8s)</strong> manages large numbers of containers across many machines — introducing its own control plane, API, and permission model on top of the container concepts above.</p>
 <h3>RBAC misconfigurations — the Kubernetes IAM equivalent</h3>
 <p>Directly analogous to the cloud IAM concepts from the previous lesson, Kubernetes uses <strong>RBAC (Role-Based Access Control)</strong> to govern what each user/service account can do within the cluster:</p>
-<pre><code class="language-yaml"># DANGEROUS — grants full cluster-admin-equivalent permissions:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">yaml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-yaml"># DANGEROUS — grants full cluster-admin-equivalent permissions:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
@@ -182,17 +196,17 @@ roleRef:
   kind: ClusterRole
   name: cluster-admin
   apiGroup: rbac.authorization.k8s.io
-</code></pre>
+</code></pre></div>
 <p>A compromised pod running with an overly-permissive service account can potentially control the <strong>entire cluster</strong> — precisely mirroring the cloud IAM privilege escalation concerns from the previous lesson, just scoped to the Kubernetes control plane instead.</p>
 <h3>Exposed Kubernetes dashboard/API</h3>
 <p>An unauthenticated or weakly-authenticated Kubernetes API server exposed to the internet is a critical, often actively-scanned-for misconfiguration:</p>
-<pre><code class="language-bash"># Shodan search for exposed Kubernetes API servers (Path 11.3's technique,
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Shodan search for exposed Kubernetes API servers (Path 11.3's technique,
 # applied to this specific service):
 shodan search "product:kubernetes"
 
 # Checking your own cluster's exposure (only against authorized clusters):
 kubectl cluster-info
-</code></pre>
+</code></pre></div>
 <h3>Container escape techniques</h3>
 <p>Beyond the Docker-level escapes above, Kubernetes-specific escape vectors include:</p>
 <ul>
@@ -200,18 +214,18 @@ kubectl cluster-info
 <li><strong>Privileged pods</strong> (the Kubernetes equivalent of <code>docker run --privileged</code>).</li>
 <li><strong>Node compromise via kubelet API</strong> — an exposed, unauthenticated kubelet API can allow direct command execution on the underlying node.</li>
 </ul>
-<h2>Kubernetes Secrets — less secret than the name suggests</h2>
+<h2 id="kubernetes-secrets-less-secret-than-the-name-suggests">Kubernetes Secrets — less secret than the name suggests</h2>
 <p>A common source of misplaced confidence: Kubernetes <strong>Secrets</strong> are, by default, only <strong>base64-encoded</strong>, not encrypted — anyone with API access to read a Secret object (or with <code>etcd</code> access, since Secrets are stored there) can trivially decode it back to plaintext:</p>
-<pre><code class="language-bash">kubectl get secret my-secret -o jsonpath='{.data.password}' | base64 -d
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">kubectl get secret my-secret -o jsonpath='{.data.password}' | base64 -d
+</code></pre></div>
 <p>This matters directly for the RBAC discussion above — a service account with overly broad read permissions on Secrets across namespaces effectively has read access to every credential stored in the cluster, base64 encoding providing essentially zero real protection against anyone who already has that access. Production clusters should enable <strong>encryption at rest</strong> for etcd specifically, and increasingly, teams route secrets through a dedicated external secrets manager (the same AWS Secrets Manager / HashiCorp Vault tools from the previous lesson) rather than relying on native Kubernetes Secrets as the sole protection layer.</p>
-<h2>Image signing and supply chain integrity</h2>
+<h2 id="image-signing-and-supply-chain-integrity">Image signing and supply chain integrity</h2>
 <p>Beyond scanning an image's <em>contents</em> for known vulnerabilities (Trivy's job above), a separate and increasingly important question is whether an image is genuinely the one your team built at all, or whether it's been tampered with somewhere in the registry/pull chain. Tools like <strong>cosign</strong> (part of the Sigstore project) let teams cryptographically sign container images at build time and verify that signature before ever deploying them:</p>
-<pre><code class="language-bash">cosign sign --key cosign.key example-registry/example-app:latest
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cosign sign --key cosign.key example-registry/example-app:latest
 cosign verify --key cosign.pub example-registry/example-app:latest
-</code></pre>
+</code></pre></div>
 <p>This directly extends the software supply-chain security theme threaded throughout this course (the trivy-action incident referenced above, Path 04's PyPI typosquatting mention) — a perfectly scanned, vulnerability-free image is still a risk if there's no cryptographic guarantee it's actually the image your CI/CD pipeline produced, rather than a substituted one injected somewhere between build and deployment.</p>
-<h2>The defender's view</h2>
+<h2 id="the-defender-s-view">The defender's view</h2>
 <ul>
 <li><strong>Never run containers as root</strong> unless there's a specific, well-understood reason — set an explicit non-root <code>USER</code> in every Dockerfile.</li>
 <li><strong>Never mount the Docker socket</strong> into a container unless absolutely necessary, and treat any container that does as equivalent to full host root access.</li>
@@ -221,8 +235,8 @@ cosign verify --key cosign.pub example-registry/example-app:latest
 <li><strong>Never expose the Kubernetes API or dashboard</strong> without strong authentication and network restriction (recall Path 12.4's firewall/VPN concepts, applied here).</li>
 <li><strong>Use Pod Security Standards</strong> (Kubernetes' built-in mechanism for restricting privileged/risky pod configurations cluster-wide).</li>
 </ul>
-<h2>🧪 Lab — Container security practice</h2>
-<pre><code class="language-bash"># 1. Scan a public image with Trivy:
+<h2 id="lab-container-security-practice">🧪 Lab — Container security practice</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># 1. Scan a public image with Trivy:
 trivy image nginx:1.18   # a deliberately older version, likely to show known CVEs
 
 # 2. Experiment with container escape concepts in an isolated lab
@@ -236,10 +250,10 @@ mount
 #    or kind are free, local options), review the default RBAC bindings:
 kubectl get clusterrolebindings -o wide
 kubectl auth can-i --list --as=system:serviceaccount:default:default
-</code></pre>
+</code></pre></div>
 <p>Also revisit Path 03.4's Docker installation from earlier in this course, and try building a genuinely hardened Dockerfile (non-root user, minimal base image, explicit least-privilege) for any small project you've built during this course — directly applying this lesson's defensive guidance.</p>
 <p>A container has the host's Docker socket (<code>/var/run/docker.sock</code>) mounted inside it "for convenience," so the application can manage other containers programmatically. Why does this effectively grant the container full root access to the entire host, not just to Docker itself?</p>
-<details><summary>Show answer</summary>The Docker socket provides <strong>full control over the Docker daemon</strong>, which itself runs with root privileges on the host. A process with access to this socket can instruct Docker to start a <em>new</em> container with the host's entire root filesystem mounted inside it (e.g., <code>-v /:/host</code>) and then <code>chroot</code> into that mount — effectively achieving a full root shell on the underlying host machine, entirely bypassing container isolation. This is why mounting the Docker socket into any container is functionally equivalent to granting that container unrestricted root access to the host itself, regardless of how limited the container's own explicit permissions appear.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The Docker socket provides <strong>full control over the Docker daemon</strong>, which itself runs with root privileges on the host. A process with access to this socket can instruct Docker to start a <em>new</em> container with the host's entire root filesystem mounted inside it (e.g., <code>-v /:/host</code>) and then <code>chroot</code> into that mount — effectively achieving a full root shell on the underlying host machine, entirely bypassing container isolation. This is why mounting the Docker socket into any container is functionally equivalent to granting that container unrestricted root access to the host itself, regardless of how limited the container's own explicit permissions appear.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Container escape</strong> — breaking out of container isolation to access or control the underlying host.</li>
 <li><strong>Docker socket</strong> — the Docker daemon's control interface; access to it is equivalent to host root access.</li>
@@ -247,7 +261,7 @@ kubectl auth can-i --list --as=system:serviceaccount:default:default
 <li><strong>Kubernetes RBAC</strong> — the cluster-level, Kubernetes-native access control system, analogous to cloud IAM.</li>
 <li><strong>Pod Security Standards</strong> — Kubernetes' built-in mechanism restricting privileged/risky pod configurations.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Containers share the host kernel — a thinner isolation boundary than full virtual machines, making escapes more consequential.</li>
 <li>Root-running containers, exposed Docker sockets, and <code>--privileged</code> flags are the most common, most severe Docker misconfigurations.</li>
@@ -264,7 +278,8 @@ kubectl auth can-i --list --as=system:serviceaccount:default:default
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/16-advanced/kubernetes-attack-paths.html">Kubernetes attack paths</a></p>
 <nav class="pager"><a href="/lesson/16-advanced/iam-deep-dive.html">← IAM, deep dive</a><a href="/lesson/16-advanced/kubernetes-attack-paths.html">Kubernetes attack paths →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

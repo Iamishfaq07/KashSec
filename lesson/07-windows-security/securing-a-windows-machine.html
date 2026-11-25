@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/07-windows-security/">Path 07 — Windows Security Basics</a> · Securing a Windows Machine</nav>
-    <div class="md" id="content"><article><h1>Securing a Windows Machine</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 07: Windows Security Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/07-windows-security/windows-fundamentals.html">07.1 Windows Fundamentals for Security</a></li><li><a href="/lesson/07-windows-security/windows-security-settings.html">07.2 Windows Security Settings</a></li><li><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">07.3 RDP &amp; Remote Access Security</a></li><li><a href="/lesson/07-windows-security/windows-event-viewer.html">07.4 Windows Event Viewer</a></li><li><a href="/lesson/07-windows-security/recognizing-windows-compromise.html">07.5 Recognizing a Compromised Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-user-accounts.html">07.6 Windows User Accounts &amp; UAC</a></li><li><a href="/lesson/07-windows-security/windows-active-directory-basics.html">07.7 Windows Active Directory: The Basics</a></li><li><a href="/lesson/07-windows-security/windows-group-policy-basics.html">07.8 Windows Group Policy Basics</a></li><li><a href="/lesson/07-windows-security/windows-command-line-basics.html">07.9 Windows Command Line Basics</a></li><li><a href="/lesson/07-windows-security/windows-services-and-task-manager.html">07.10 Windows Services &amp; Task Manager, for Security</a></li><li><a href="/lesson/07-windows-security/securing-a-windows-machine.html" aria-current="page">07.11 Securing a Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-backup-and-recovery.html">07.12 Windows Backup &amp; Recovery</a></li><li><a href="/lesson/07-windows-security/windows-privesc-intro.html">07.13 Windows Privilege Escalation: An Introduction</a></li><li><a href="/lesson/07-windows-security/windows-security-lab.html">07.14 Windows Security Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/07-windows-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 07: Windows Security Basics</a> &nbsp;·&nbsp; Sub-lesson 07.11 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Securing a Windows Machine</h1>
 <p>This lesson pulls together everything from this path so far into a single, practical hardening checklist — exactly the kind of concrete deliverable a junior IT security role or a home-network security review actually requires.</p>
-<h2>The hardening checklist</h2>
+<h2 id="the-hardening-checklist">The hardening checklist</h2>
 <h3>1. Updates and patching</h3>
 <p>Confirm Windows Update is set to install automatically (this path's security settings lesson) — and don't stop at the OS itself: third-party software (browsers, PDF readers, and similar) is a genuinely common attack vector precisely because it's easy to forget updating, unlike Windows itself, which nags visibly.</p>
 <h3>2. Account hygiene</h3>
@@ -140,9 +154,9 @@
 <p>Beyond the firewall configuration in step 3, a few specific legacy protocols deserve deliberate attention since they carry known, well-documented weaknesses. <strong>SMBv1</strong>, an old file-sharing protocol version, was the exact vulnerability WannaCry's EternalBlue exploit targeted (Path 17's malware families lesson) — it should be disabled entirely on any modern machine (<code>Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</code>) unless a specific, unavoidable legacy device requires it. <strong>NetBIOS</strong> and <strong>LLMNR</strong> (Link-Local Multicast Name Resolution), both older name-resolution fallback protocols, are frequently abused for credential-capture attacks (a rogue device on the same network responding to name-resolution broadcasts and harvesting the authentication attempt that follows) — disabling both where DNS-based resolution is reliably available closes off a genuinely common internal-network attack vector that many organizations leave open purely by never having reviewed it.</p>
 <h3>8. Application allowlisting</h3>
 <p>The most restrictive, highest-assurance control on this list: rather than trying to block known-bad software (the antivirus/Defender approach), <strong>application allowlisting</strong> (via <strong>AppLocker</strong> or the more modern <strong>Windows Defender Application Control</strong>) flips the model entirely — only explicitly approved applications are permitted to run at all, with everything else blocked by default, regardless of whether it's recognized as malicious. This directly defeats an enormous share of real-world attack techniques in one stroke, including most "living off the land" abuse (Path 07.5's PowerShell discussion) and unauthorized tool execution, since an attacker's downloaded payload simply won't be on the approved list. The tradeoff is real operational overhead — every legitimate new tool or update needs to be added to the allowlist before it can run — which is exactly why this control is more common in high-security environments (regulated industries, critical infrastructure) than on ordinary consumer or small-business machines, but worth knowing as the ceiling of what's achievable when the operational cost is justified.</p>
-<h2>A quick PowerShell security audit script</h2>
+<h2 id="a-quick-powershell-security-audit-script">A quick PowerShell security audit script</h2>
 <p>Combining several commands from this path's earlier lessons into a single triage pass:</p>
-<pre><code class="language-powershell">Write-Host "=== Local Administrators ==="
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-powershell">Write-Host "=== Local Administrators ==="
 Get-LocalGroupMember -Group "Administrators"
 
 Write-Host "=== Recent Failed Logons ==="
@@ -153,15 +167,16 @@ Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location
 
 Write-Host "=== Windows Update Status ==="
 Get-WmiObject -Class Win32_QuickFixEngineering | Sort-Object InstalledOn -Descending | Select-Object -First 5
-</code></pre>
+</code></pre></div>
 <p>This kind of small, purpose-built script is exactly the "automate the tedious, repetitive part" philosophy from Path 04's automation lesson, applied here to a recurring Windows security review rather than a recon pipeline.</p>
 <p>Everything in this checklist is straightforward to configure on a single machine manually — but in a real organization with hundreds or thousands of Windows machines, <strong>Group Policy</strong> (or modern cloud-based equivalents like Microsoft Intune) lets administrators push these same settings consistently across an entire fleet from one central location, rather than configuring each machine by hand.</p>
 <p>On a test VM (never a machine you depend on, in case something needs undoing), work through all 8 checklist categories above, documenting exactly what you changed and why. Then run the PowerShell audit script and interpret its output — does everything look as expected for a machine you just hardened?</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Windows security hardening is fundamentally a checklist discipline, not a single silver-bullet setting — updates, account hygiene, Defender/Firewall configuration, encryption, logging, and reduced attack surface each close off a different category of risk, and real security comes from consistently applying all of them together, not from any single control alone.</p>
 <p><strong>Next up →</strong> <a href="/lesson/07-windows-security/windows-backup-and-recovery.html">Windows Backup &amp; Recovery</a></p>
 <nav class="pager"><a href="/lesson/07-windows-security/windows-services-and-task-manager.html">← Windows Services &amp; Task Manager, for Security</a><a href="/lesson/07-windows-security/windows-backup-and-recovery.html">Windows Backup &amp; Recovery →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

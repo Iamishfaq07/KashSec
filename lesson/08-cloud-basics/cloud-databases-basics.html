@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,46 +119,60 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · Cloud Databases Basics</nav>
-    <div class="md" id="content"><article><h1>Cloud Databases Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html" aria-current="page">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.6 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cloud Databases Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#managed-relational-databases">Managed relational databases</a></li><li><a href="#nosql-and-other-specialized-database-types">NoSQL and other specialized database types</a></li><li><a href="#why-database-choice-matters-for-security-not-just-performance">Why database choice matters for security, not just performance</a></li><li><a href="#backup-and-disaster-recovery-done-differently-at-cloud-scale">Backup and disaster recovery, done differently at cloud scale</a></li><li><a href="#hands-on-lab-match-the-database-to-the-workload">🧪 Hands-on lab — match the database to the workload</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The storage lesson covered object storage for files. This lesson covers the cloud's other major data service: <strong>managed databases</strong> — structured, queryable data storage where the provider handles most of the operational burden that used to fall entirely on whoever ran the database server.</p>
 <p>:::</p>
-<h2>Managed relational databases</h2>
+<h2 id="managed-relational-databases">Managed relational databases</h2>
 <p>Services like <strong>Amazon RDS</strong>, <strong>Azure SQL Database</strong>, and <strong>Google Cloud SQL</strong> run traditional relational databases (MySQL, PostgreSQL, and others) as a managed service — you get the same SQL query language and relational data model, but automated backups, patching, and high-availability replication come built in, rather than being something you have to configure and maintain yourself.</p>
-<h2>NoSQL and other specialized database types</h2>
+<h2 id="nosql-and-other-specialized-database-types">NoSQL and other specialized database types</h2>
 <p>Beyond relational databases, cloud providers offer specialized data stores for specific access patterns:</p>
 <ul>
 <li><strong>Key-value / document stores</strong> (DynamoDB, Cosmos DB, Firestore) — optimized for fast lookups by a known key, commonly used for session data, user profiles, and application state at massive scale</li>
 <li><strong>Data warehouses</strong> (Redshift, BigQuery, Synapse) — optimized for large-scale analytical queries across huge datasets, rather than the fast, small transactional queries relational databases handle well</li>
 <li><strong>In-memory caches</strong> (ElastiCache, Azure Cache for Redis) — extremely fast, temporary data stores used to reduce load on a primary database by serving frequently-requested data from memory instead</li>
 </ul>
-<h2>Why database choice matters for security, not just performance</h2>
+<h2 id="why-database-choice-matters-for-security-not-just-performance">Why database choice matters for security, not just performance</h2>
 <p>Different database types carry different security considerations directly relevant to concepts covered elsewhere in this course:</p>
 <ul>
 <li><strong>Relational databases</strong> remain the primary target of SQL injection (Path 11 covers this hands-on) — the query language itself is exactly what an injection attack exploits</li>
 <li><strong>NoSQL databases</strong> have their own analogous injection risks (NoSQL injection), a less commonly known but genuinely real category worth being aware of even though this course doesn't cover it in the same depth as SQL injection</li>
 <li><strong>Publicly accessible database endpoints</strong> are a serious, surprisingly common real-world misconfiguration — a managed database that should only be reachable from within a private network, but is instead configured with a public endpoint and weak or default credentials, mirroring the exact same misconfiguration pattern the cloud-storage-basics lesson covered for buckets</li>
 </ul>
-<h2>Backup and disaster recovery, done differently at cloud scale</h2>
+<h2 id="backup-and-disaster-recovery-done-differently-at-cloud-scale">Backup and disaster recovery, done differently at cloud scale</h2>
 <p>Managed database services typically offer automated backups and <strong>point-in-time recovery</strong> — the ability to restore a database to its exact state at any specific moment within a retention window, not just to the most recent full backup. This is a meaningfully stronger recovery capability than most self-managed setups achieve without significant additional engineering effort, directly extending the backup principles from Path 00 and Path 07 to a much more granular level.</p>
 <p>:::challenge Diagnose a misconfiguration
 A managed relational database is found configured with a public endpoint (reachable from the internet), using the default administrator username, and a password that was never changed from the value auto-generated during setup — which the team assumed nobody would ever see since "it's just for internal use."</p>
 <details><summary>Hint</summary>Compare this to the earlier lesson's coverage of publicly-accessible storage buckets — what's the structurally identical mistake being made here, just against a different service type?</details>
-<details><summary>Show answer</summary>This is the exact same structural mistake as a misconfigured public storage bucket, applied to a database instead: an assumption that "internal use" provides real protection, when the actual technical configuration (a public endpoint) makes the resource reachable by anyone on the internet regardless of intent. Combined with default credentials, this database is trivially discoverable by automated internet-wide scanning (the same "fishing with a giant net" pattern from Path 01) and trivially accessible once found. The fix mirrors the storage lesson's fix too: restrict the database to a private network endpoint reachable only from within the appropriate VPC (covered in the networking lesson), and always change default credentials immediately, regardless of how "internal" the resource is assumed to be.</details><h2>🧪 Hands-on lab — match the database to the workload</h2>
+<details><summary>Show answer</summary>This is the exact same structural mistake as a misconfigured public storage bucket, applied to a database instead: an assumption that "internal use" provides real protection, when the actual technical configuration (a public endpoint) makes the resource reachable by anyone on the internet regardless of intent. Combined with default credentials, this database is trivially discoverable by automated internet-wide scanning (the same "fishing with a giant net" pattern from Path 01) and trivially accessible once found. The fix mirrors the storage lesson's fix too: restrict the database to a private network endpoint reachable only from within the appropriate VPC (covered in the networking lesson), and always change default credentials immediately, regardless of how "internal" the resource is assumed to be.</details><h2 id="hands-on-lab-match-the-database-to-the-workload">🧪 Hands-on lab — match the database to the workload</h2>
 <p>For three scenarios — (1) storing user shopping cart sessions for fast lookup, (2) running analytical queries across five years of sales data, (3) storing structured customer order records with complex relationships — identify which database category from this lesson fits best, and explain why in one sentence each.</p>
 <ol>
 <li>What operational burden does a managed database service take on that a self-hosted database wouldn't?</li>
 <li>Why might a NoSQL key-value store be a better fit than a relational database for session data specifically?</li>
 <li>Why is a publicly accessible database endpoint considered a serious misconfiguration, structurally similar to a misconfigured storage bucket?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Managed database</strong> — a database service where the cloud provider handles operational tasks like patching, backups, and replication.</li>
 <li><strong>Point-in-time recovery</strong> — the ability to restore a database to its exact state at any specific past moment within a retention window.</li>
 <li><strong>NoSQL database</strong> — a non-relational database optimized for specific access patterns like key-value lookups or document storage.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Cloud managed database services offload the operational burden of patching, backups, and replication that traditionally required dedicated database administration, while offering specialized options — relational, key-value, data warehouse, in-memory cache — matched to different access patterns. Security scrutiny for databases mirrors the storage lesson's core lesson almost exactly: public accessibility plus weak credentials is a dangerous, surprisingly common combination, regardless of how "internal" a resource was assumed to be.</p>
 <h3>References</h3>
 <ul>
@@ -166,7 +180,8 @@ A managed relational database is found configured with a public endpoint (reacha
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/08-cloud-basics/cloud-networking-basics.html">Cloud Networking Basics</a></p>
 <nav class="pager"><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">← Cloud Storage Basics</a><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">Cloud Networking Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

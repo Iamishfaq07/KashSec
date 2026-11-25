@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/25-ot-ics-security/">Path 25 — OT/ICS &amp; Critical Infrastructure Security</a> · Capstone: Secure a Realistic Industrial Network</nav>
-    <div class="md" id="content"><article><h1>Capstone: Secure a Realistic Industrial Network</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 25: OT/ICS &amp; Critical Infrastructure Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/25-ot-ics-security/what-is-ot-ics.html">25.1 What is OT/ICS Security?</a></li><li><a href="/lesson/25-ot-ics-security/scada-ics-fundamentals.html">25.2 SCADA &amp; ICS Architecture Fundamentals</a></li><li><a href="/lesson/25-ot-ics-security/industrial-protocols.html">25.3 Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</a></li><li><a href="/lesson/25-ot-ics-security/purdue-model.html">25.4 The Purdue Model: Segmenting IT from OT</a></li><li><a href="/lesson/25-ot-ics-security/real-world-ics-attacks.html">25.5 Real-World ICS Attacks: What They Actually Teach Us</a></li><li><a href="/lesson/25-ot-ics-security/practical-ot-security-controls.html">25.6 Practical OT Security Controls</a></li><li><a href="/lesson/25-ot-ics-security/ot-asset-inventory.html">25.7 OT Asset Inventory &amp; Visibility</a></li><li><a href="/lesson/25-ot-ics-security/ics-vulnerability-management.html">25.8 ICS Vulnerability Management</a></li><li><a href="/lesson/25-ot-ics-security/safety-instrumented-systems.html">25.9 Safety Instrumented Systems</a></li><li><a href="/lesson/25-ot-ics-security/ics-incident-response.html">25.10 ICS Incident Response</a></li><li><a href="/lesson/25-ot-ics-security/ics-supply-chain-risk.html">25.11 ICS Supply Chain Risk</a></li><li><a href="/lesson/25-ot-ics-security/iiot-cloud-convergence.html">25.12 IIoT &amp; Cloud Convergence</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-careers-and-certifications.html">25.13 OT/ICS Careers &amp; Certifications</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-capstone-lab.html" aria-current="page">25.14 Capstone: Secure a Realistic Industrial Network</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/25-ot-ics-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 25: OT/ICS &amp; Critical Infrastructure Security</a> &nbsp;·&nbsp; Sub-lesson 25.14 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Capstone: Secure a Realistic Industrial Network</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-scenario-meridian-water-treatment-facility">The scenario: Meridian Water Treatment Facility</a></li><li><a href="#your-task">Your task</a></li><li><a href="#a-worked-partial-example-to-calibrate-against">A worked partial example, to calibrate against</a></li><li><a href="#this-lesson-s-hands-on-lab-is-the-capstone-itself">🧪 This lesson's hands-on lab is the capstone itself</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This closing lesson pulls together everything from the path — control loops, protocols, the Purdue Model, real-world incident patterns, and practical controls — into one applied exercise: assessing and securing a realistic (fictional) industrial facility.</p>
 <p>:::</p>
-<h2>The scenario: Meridian Water Treatment Facility</h2>
+<h2 id="the-scenario-meridian-water-treatment-facility">The scenario: Meridian Water Treatment Facility</h2>
 <p>Meridian is a mid-size municipal water treatment plant. Current state, based on a walkthrough with their engineering team:</p>
 <ul>
 <li><strong>Field devices (Level 0/1)</strong>: PLCs controlling chemical dosing pumps and flow valves, communicating via unauthenticated Modbus over a flat internal OT network</li>
@@ -134,7 +148,7 @@
 <li><strong>No passive monitoring</strong> — nobody currently has visibility into what's actually talking to what on the OT network</li>
 <li>Engineers mention that the PLCs are old enough that the manufacturer no longer supports them, and replacing them isn't in this year's budget</li>
 </ul>
-<h2>Your task</h2>
+<h2 id="your-task">Your task</h2>
 <p>Produce a structured security assessment and prioritized recommendation set, covering:</p>
 <h3>1. Map the findings to the Purdue Model</h3>
 <p>For each system described above, identify its Purdue level, and specifically flag every place the model's core rule (IT never talks directly to OT) is currently being violated.</p>
@@ -146,13 +160,13 @@
 <p>The off-site HMI access is one of the most acute risks described. Propose a specific redesign using concepts from this path (jump host, MFA, DMZ) that preserves the legitimate business need (engineers genuinely need occasional remote access) while closing the current gap.</p>
 <h3>5. Write the one-paragraph pitch to leadership</h3>
 <p>Following the "connect it to a real trigger" lesson from the real-world-attacks case studies — write a short, concrete paragraph a security lead could use to get budget approval for your top recommendation, referencing a real-world incident pattern this scenario resembles.</p>
-<h2>A worked partial example, to calibrate against</h2>
+<h2 id="a-worked-partial-example-to-calibrate-against">A worked partial example, to calibrate against</h2>
 <p>Here's a taste of what a strong answer to part 4 looks like, so you have something to compare your own answer against — not to copy:</p>
 <blockquote>
 <p>Replace the direct personal-laptop-to-Level-2 connection with a jump host placed in a new Level 3.5 DMZ. Off-site engineers connect to the jump host only, authenticate with MFA, and the jump host — not their personal laptop — is the only system with a controlled, monitored path into Level 2. This closes the direct-access gap (mirroring the credential-based pivot pattern from the 2015 Ukraine attack) without removing engineers' genuine ability to respond to issues remotely, and every session through the jump host can be logged for later review.</p>
 </blockquote>
 <p>Notice this answer doesn't say "ban remote access entirely" — it redesigns the access path to be safe <em>and</em> still functional, which is the realistic, deployable kind of recommendation this field actually rewards.</p>
-<h2>🧪 This lesson's hands-on lab is the capstone itself</h2>
+<h2 id="this-lesson-s-hands-on-lab-is-the-capstone-itself">🧪 This lesson's hands-on lab is the capstone itself</h2>
 <p>Complete all five parts above as a single written assessment. When you're done, review it against this checklist:</p>
 <ul>
 <li> Every finding is tied to a specific Purdue level</li>
@@ -167,12 +181,12 @@
 <li>Why is "just replace the unsupported legacy PLCs" not a realistic top-priority recommendation, even though it would technically solve several problems at once?</li>
 <li>In your remote-access redesign, what specifically stops a compromised personal laptop from directly reaching Level 2, the way it could today?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Security assessment</strong> — a structured evaluation of an environment's weaknesses, prioritized recommendations, and the reasoning connecting them</li>
 <li><strong>Legitimate business need</strong> — the real, valid reason a risky-looking connection or access path exists, which any good redesign must preserve rather than simply eliminate</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>This capstone forces the same discipline every real OT security engagement requires: map findings to a real architecture (Purdue), recognize which real-world incident pattern each weakness echoes, prioritize realistically given genuine constraints (unsupported legacy hardware, real business needs for remote access), and communicate the case for action in terms that connect to a concrete, believable trigger. That combination — technical accuracy plus realistic prioritization plus a clear, actionable pitch — is what separates a useful OT security assessment from a purely theoretical one, and it's the same combination every lesson in this path has been building toward.</p>
 <h3>References</h3>
 <ul>
@@ -181,7 +195,8 @@
 <li><a href="https://www.cisa.gov/cross-sector-cybersecurity-performance-goals">CISA — Cross-Sector Cybersecurity Performance Goals</a> — a practical, prioritized baseline many real organizations use for exactly this kind of assessment</li>
 </ul>
 <nav class="pager"><a href="/lesson/25-ot-ics-security/ot-ics-careers-and-certifications.html">← OT/ICS Careers &amp; Certifications</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

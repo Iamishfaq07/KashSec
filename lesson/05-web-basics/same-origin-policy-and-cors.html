@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,43 +119,57 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · Same-Origin Policy &amp; CORS</nav>
-    <div class="md" id="content"><article><h1>Same-Origin Policy &amp; CORS</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html" aria-current="page">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.8 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Same-Origin Policy &amp; CORS</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-an-origin-actually-is">What an &quot;origin&quot; actually is</a></li><li><a href="#the-same-origin-policy-the-web-s-default-trust-boundary">The Same-Origin Policy: the web's default trust boundary</a></li><li><a href="#cors-deliberately-relaxing-the-boundary-safely">CORS: deliberately relaxing the boundary, safely</a></li><li><a href="#the-dangerous-misconfiguration-reflecting-any-origin">The dangerous misconfiguration: reflecting any origin</a></li><li><a href="#why-this-connects-directly-to-your-earlier-lessons">Why this connects directly to your earlier lessons</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You now understand cookies, storage, and how the DOM works. This lesson covers arguably the single most important security boundary in the entire web platform — one that quietly protects nearly everything else you've learned about in this path.</p>
-<h2>What an "origin" actually is</h2>
+<h2 id="what-an-origin-actually-is">What an "origin" actually is</h2>
 <p>An <strong>origin</strong> is defined by exactly three things together: the <strong>scheme</strong> (http vs. https), the <strong>host</strong> (the domain name), and the <strong>port</strong>. Two URLs share the same origin only if all three match exactly:</p>
-<pre><code>https://example.com:443/page1   and   https://example.com:443/page2   → SAME origin
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>https://example.com:443/page1   and   https://example.com:443/page2   → SAME origin
 https://example.com             and   http://example.com               → DIFFERENT origin (scheme differs)
 https://example.com             and   https://api.example.com          → DIFFERENT origin (host differs)
 https://example.com             and   https://example.com:8080         → DIFFERENT origin (port differs)
-</code></pre>
-<h2>The Same-Origin Policy: the web's default trust boundary</h2>
+</code></pre></div>
+<h2 id="the-same-origin-policy-the-web-s-default-trust-boundary">The Same-Origin Policy: the web's default trust boundary</h2>
 <p>The <strong>Same-Origin Policy (SOP)</strong> is a browser-enforced rule: a script running on one origin cannot read data from a different origin by default — a script on <code>evil.com</code> cannot use JavaScript to read your cookies, localStorage, or the DOM content of a page open on <code>yourbank.com</code>, even if both are open in tabs at the same time. This single rule is the foundation nearly every other web security mechanism this course covers builds on top of.</p>
-<h2>CORS: deliberately relaxing the boundary, safely</h2>
+<h2 id="cors-deliberately-relaxing-the-boundary-safely">CORS: deliberately relaxing the boundary, safely</h2>
 <p>Sometimes a legitimate application genuinely needs to make requests across origins — a frontend on <code>app.example.com</code> calling an API on <code>api.example.com</code>. <strong>CORS (Cross-Origin Resource Sharing)</strong> is the mechanism that lets a server explicitly opt into allowing specific cross-origin requests, via response headers:</p>
-<pre><code>Access-Control-Allow-Origin: https://app.example.com
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Access-Control-Allow-Origin: https://app.example.com
+</code></pre></div>
 <p>The server, not the browser or the requesting script, decides which origins are allowed — meaning a misconfigured CORS policy is entirely a server-side mistake, not a browser flaw.</p>
-<h2>The dangerous misconfiguration: reflecting any origin</h2>
-<pre><code>Access-Control-Allow-Origin: *
+<h2 id="the-dangerous-misconfiguration-reflecting-any-origin">The dangerous misconfiguration: reflecting any origin</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Access-Control-Allow-Origin: *
 Access-Control-Allow-Credentials: true
-</code></pre>
+</code></pre></div>
 <p>This combination — allowing <em>any</em> origin while also allowing credentials (cookies) to be included — effectively disables the Same-Origin Policy's protection entirely for that endpoint, since literally any website can now make authenticated, credentialed requests on a logged-in user's behalf and read the response. This exact misconfiguration pattern shows up repeatedly in real-world bug bounty reports (Path 15) and is directly related to the CSRF concepts covered later in Path 11.</p>
-<h2>Why this connects directly to your earlier lessons</h2>
+<h2 id="why-this-connects-directly-to-your-earlier-lessons">Why this connects directly to your earlier lessons</h2>
 <ul>
 <li><strong>Cookies</strong> — the Same-Origin Policy is exactly what prevents a malicious site from directly reading your session cookie for a different site using JavaScript (though cookies still get <em>sent</em> automatically with cross-origin requests unless additional protections are configured — the exact mechanism behind CSRF, covered fully in Path 11)</li>
 <li><strong>localStorage</strong> — protected by the same origin boundary; a script on a different origin genuinely cannot read another origin's localStorage at all, unlike the cookie-sending behavior above</li>
 <li><strong>APIs</strong> — the next lesson's API calls frequently need CORS configured correctly specifically to let a legitimate frontend talk to a backend on a different subdomain</li>
 </ul>
 <p>Why is <code>Access-Control-Allow-Origin: *</code> combined with <code>Access-Control-Allow-Credentials: true</code> considered a serious misconfiguration, rather than just an overly permissive but harmless setting?</p>
-<details><summary>Show answer</summary>Together, these two headers tell the browser "any website in the world is allowed to make requests to this endpoint, <em>and</em> include the user's credentials (cookies) with those requests, and read the response." This effectively grants every other website on the internet the ability to make authenticated API calls on behalf of any user who happens to be logged in and visiting that malicious site — reading private data, and depending on the endpoint, potentially performing actions on the user's behalf too. This is exactly why browsers actually refuse to honor this specific combination in modern implementations (a wildcard origin combined with credentials is explicitly disallowed by the CORS specification) — but developers can still accidentally create an equivalent, exploitable misconfiguration by dynamically reflecting whatever origin a request claims to be from, rather than checking it against a genuine allow-list.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Together, these two headers tell the browser "any website in the world is allowed to make requests to this endpoint, <em>and</em> include the user's credentials (cookies) with those requests, and read the response." This effectively grants every other website on the internet the ability to make authenticated API calls on behalf of any user who happens to be logged in and visiting that malicious site — reading private data, and depending on the endpoint, potentially performing actions on the user's behalf too. This is exactly why browsers actually refuse to honor this specific combination in modern implementations (a wildcard origin combined with credentials is explicitly disallowed by the CORS specification) — but developers can still accidentally create an equivalent, exploitable misconfiguration by dynamically reflecting whatever origin a request claims to be from, rather than checking it against a genuine allow-list.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Origin</strong> — the combination of scheme, host, and port that defines a security boundary on the web.</li>
 <li><strong>Same-Origin Policy (SOP)</strong> — the browser-enforced default rule preventing cross-origin script access to another site's data.</li>
 <li><strong>CORS (Cross-Origin Resource Sharing)</strong> — the server-controlled mechanism for deliberately permitting specific cross-origin requests.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The Same-Origin Policy is the foundational browser security boundary nearly every other web security mechanism in this course builds on.</li>
 <li>CORS lets a server deliberately, explicitly relax that boundary for specific trusted origins — but a misconfigured, overly permissive CORS policy (especially combined with credentials) can effectively disable the protection entirely.</li>
@@ -163,7 +177,8 @@ Access-Control-Allow-Credentials: true
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/apis-json.html">APIs &amp; JSON</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/browser-storage-basics.html">← Browser storage basics</a><a href="/lesson/05-web-basics/apis-json.html">APIs &amp; JSON →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

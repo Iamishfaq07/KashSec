@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,33 +119,47 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Scope and legal boundaries</nav>
-    <div class="md" id="content"><article><h1>Scope and Legal Boundaries</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html" aria-current="page">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.4 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Scope and Legal Boundaries</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#scope-is-the-entire-legal-basis-for-your-testing">Scope is the entire legal basis for your testing</a></li><li><a href="#reading-a-scope-document-like-a-contract">Reading a scope document like a contract</a></li><li><a href="#safe-harbor-specifically">Safe harbor, specifically</a></li><li><a href="#third-party-scope-a-genuinely-common-trap">Third-party scope: a genuinely common trap</a></li><li><a href="#rate-limits-and-aggressive-scanning">Rate limits and aggressive scanning</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The choose-programs lesson touched on reading scope carefully. This lesson makes that explicit and legal, not just strategic — directly connecting to Path 14's rules-of-engagement-deep-dive lesson, since a bug bounty program's scope document is functionally the same authorization boundary as a formal pentest's RoE, just written for a much broader, public audience of researchers.</p>
-<h2>Scope is the entire legal basis for your testing</h2>
+<h2 id="scope-is-the-entire-legal-basis-for-your-testing">Scope is the entire legal basis for your testing</h2>
 <p>Directly connecting to Path 01's CFAA-and-ethics lesson: a bug bounty program's published scope is what transforms otherwise-unauthorized computer access into legally protected security research. Testing outside that scope — even against a system that seems obviously related, even with genuinely good intentions — receives none of that protection, and can expose a researcher to real legal risk regardless of skill or intent.</p>
-<h2>Reading a scope document like a contract</h2>
+<h2 id="reading-a-scope-document-like-a-contract">Reading a scope document like a contract</h2>
 <ul>
 <li><strong>In-scope assets</strong> — the exact domains, subdomains, IP ranges, or applications explicitly listed as testable</li>
 <li><strong>Out-of-scope assets</strong> — explicitly excluded systems, often third-party integrations, staging environments the company doesn't control, or acquired subsidiaries not yet fully integrated</li>
 <li><strong>Prohibited techniques</strong> — nearly every program explicitly prohibits denial-of-service testing, automated scanning above a stated rate limit, and social engineering against staff, even against in-scope systems</li>
 <li><strong>Safe harbor language</strong> — the specific legal commitment (or lack of one) a program makes not to pursue legal action against researchers who test within scope and report responsibly</li>
 </ul>
-<h2>Safe harbor, specifically</h2>
+<h2 id="safe-harbor-specifically">Safe harbor, specifically</h2>
 <p>A <strong>safe harbor</strong> clause is a program's explicit promise not to initiate legal action against a researcher who stays within scope and follows the disclosure process — directly connecting to Path 01's authorized-access framing, this is the closest a bug bounty program gets to the formal get-out-of-jail letter Path 14 described for contracted pentests. Its absence from a program's policy is a genuine warning sign, not a minor omission.</p>
-<h2>Third-party scope: a genuinely common trap</h2>
+<h2 id="third-party-scope-a-genuinely-common-trap">Third-party scope: a genuinely common trap</h2>
 <p>A company's application frequently integrates third-party services — a payment processor, an analytics platform, a cloud storage bucket hosted under a different domain entirely. Finding a vulnerability in one of these integrations feels like a legitimate finding against the target company, but if that specific asset isn't explicitly listed in scope, testing it may mean testing a completely different organization's infrastructure without their authorization at all — exactly the scope-precision problem Path 14's RoE lesson warned about, here with the added complication that the boundary is often genuinely unclear without careful reading.</p>
-<h2>Rate limits and aggressive scanning</h2>
+<h2 id="rate-limits-and-aggressive-scanning">Rate limits and aggressive scanning</h2>
 <p>Nearly every program specifies acceptable request rates for automated tools, directly connecting to the recon-pipeline lesson's tooling: running <code>nuclei</code> or <code>ffuf</code> at full aggressive speed against a production system can functionally become a denial-of-service attack even without any malicious intent, violating scope even when the underlying vulnerability being searched for would have been perfectly legitimate to report.</p>
 <p>Why doesn't good intent protect a researcher who tests a third-party integration that turns out to be outside the program's scope?</p>
-<details><summary>Show answer</summary>Authorization under laws like the CFAA (covered in Path 01) is based on whether access was actually granted by the entity that owns the system being tested — not on the tester's subjective belief about whether the testing was reasonable or well-intentioned. A company's bug bounty scope only grants authorization for the specific assets it lists; a third-party service integrated into that company's product is owned and operated by a completely different organization that never granted any authorization at all, regardless of how directly related it appears to the original target. Good intent might affect how a situation is handled after the fact (whether the third party chooses to pursue action, for instance), but it does not retroactively create the authorization that never legally existed — exactly the same principle Path 14's RoE lesson emphasized about accidentally testing a shared hosting environment believed to be in scope.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Authorization under laws like the CFAA (covered in Path 01) is based on whether access was actually granted by the entity that owns the system being tested — not on the tester's subjective belief about whether the testing was reasonable or well-intentioned. A company's bug bounty scope only grants authorization for the specific assets it lists; a third-party service integrated into that company's product is owned and operated by a completely different organization that never granted any authorization at all, regardless of how directly related it appears to the original target. Good intent might affect how a situation is handled after the fact (whether the third party chooses to pursue action, for instance), but it does not retroactively create the authorization that never legally existed — exactly the same principle Path 14's RoE lesson emphasized about accidentally testing a shared hosting environment believed to be in scope.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Scope document</strong> — the published list of in-scope/out-of-scope assets and permitted techniques for a bug bounty program.</li>
 <li><strong>Safe harbor</strong> — a program's explicit legal commitment not to pursue action against researchers who test within scope responsibly.</li>
 <li><strong>Third-party scope trap</strong> — mistakenly testing an integrated but separately-owned service that isn't actually covered by the program's authorization.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A program's scope document is the entire legal basis for authorized testing — the bug bounty equivalent of Path 14's formal RoE document.</li>
 <li>Safe harbor language is the closest equivalent to a get-out-of-jail letter, and its absence is a genuine warning sign.</li>
@@ -153,7 +167,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/recon-pipeline.html">Building a recon pipeline</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/choose-programs.html">← Choosing programs</a><a href="/lesson/15-bug-bounty/recon-pipeline.html">The recon pipeline →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/18-ai-security/">Path 18 — AI &amp; AI Security</a> · OWASP LLM Top 10</nav>
-    <div class="md" id="content"><article><h1>OWASP Top 10 for LLM Applications: 2026</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 18: AI &amp; AI Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/18-ai-security/how-llms-work.html">18.1 How LLMs actually work</a></li><li><a href="/lesson/18-ai-security/transformer-architecture-deep-dive.html">18.2 Transformer Architecture, Deep Dive</a></li><li><a href="/lesson/18-ai-security/why-ai-security.html">18.3 Why AI security is new</a></li><li><a href="/lesson/18-ai-security/ai-threat-modeling.html">18.4 AI Threat Modeling</a></li><li><a href="/lesson/18-ai-security/prompt-injection.html">18.5 Prompt injection</a></li><li><a href="/lesson/18-ai-security/indirect-prompt-injection-deep-dive.html">18.6 Indirect Prompt Injection, Deep Dive</a></li><li><a href="/lesson/18-ai-security/jailbreaks.html">18.7 Jailbreaks &amp; bypasses</a></li><li><a href="/lesson/18-ai-security/jailbreak-defenses-and-guardrails.html">18.8 Jailbreak Defenses &amp; Guardrails</a></li><li><a href="/lesson/18-ai-security/llm-top-10.html" aria-current="page">18.9 OWASP LLM Top 10</a></li><li><a href="/lesson/18-ai-security/rag-security-risks.html">18.10 RAG Security Risks</a></li><li><a href="/lesson/18-ai-security/poisoning-adv-ml.html">18.11 Poisoning &amp; adversarial ML</a></li><li><a href="/lesson/18-ai-security/multimodal-attack-vectors.html">18.12 Multimodal Attack Vectors</a></li><li><a href="/lesson/18-ai-security/ai-red-teaming.html">18.13 AI red teaming</a></li><li><a href="/lesson/18-ai-security/ai-safety-evaluation-benchmarking.html">18.14 AI Safety Evaluation &amp; Benchmarking</a></li><li><a href="/lesson/18-ai-security/ai-career.html">18.15 Your AI-security career</a></li><li><a href="/lesson/18-ai-security/defensive-prompt-engineering.html">18.16 Defensive Prompt Engineering</a></li><li><a href="/lesson/18-ai-security/agentic-ai-risks.html">18.17 Agentic AI Risks</a></li><li><a href="/lesson/18-ai-security/llm-attack-taxonomy.html">18.18 LLM Attack Taxonomy</a></li><li><a href="/lesson/18-ai-security/llm-governance.html">18.19 LLM Governance &amp; Compliance</a></li><li><a href="/lesson/18-ai-security/llm-red-teaming-playbooks.html">18.20 LLM Red Teaming Playbooks</a></li><li><a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">18.21 LLM Supply Chain Attacks</a></li><li><a href="/lesson/18-ai-security/practical-ai-labs.html">18.22 Practical AI Red Teaming Labs</a></li><li><a href="/lesson/18-ai-security/securing-llm-apps.html">18.23 Securing LLM Applications</a></li><li><a href="/lesson/18-ai-security/mcp-tool-authorization.html">18.24 MCP &amp; AI Tool Authorization</a></li><li><a href="/lesson/18-ai-security/rag-tenant-isolation.html">18.25 RAG Tenant Isolation</a></li><li><a href="/lesson/18-ai-security/ai-security-release-gates.html">18.26 AI Security Release Gates</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/18-ai-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 18: AI &amp; AI Security</a> &nbsp;·&nbsp; Sub-lesson 18.9 &nbsp;·&nbsp; <time datetime="2026-09-23">Updated Sep 23, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>OWASP Top 10 for LLM Applications: 2026</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-2026-list-at-a-glance">The 2026 list at a glance</a></li><li><a href="#follow-the-trust-boundary-not-just-the-prompt">Follow the trust boundary, not just the prompt</a></li><li><a href="#output-and-retrieval-risks">Output and retrieval risks</a></li><li><a href="#earlier-editions-are-still-useful-when-labeled">Earlier editions are still useful when labeled</a></li><li><a href="#practice-assess-a-coding-assistant">Practice — assess a coding assistant</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Edition matters.</strong> OWASP published a 2026 edition of its LLM application risk list. The numbers in older reports cannot be read as if they refer to the same risks: for example, LLM03 meant training-data poisoning in the 2023–24 list, while <strong>LLM03:2026 means excessive agency</strong>. Always cite the year with the code. The <a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP 2026 guide</a> is the source for this lesson.</p>
-<h2>The 2026 list at a glance</h2>
+<h2 id="the-2026-list-at-a-glance">The 2026 list at a glance</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -184,7 +198,7 @@
 </tr>
 </tbody></table></div>
 <p>The list concerns <strong>applications using an LLM</strong>. An autonomous agent also needs the separate <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications:2026</a>, which focuses on tool use, identity, memory, delegation, and cascading actions. Neither list alone is a complete test plan.</p>
-<h2>Follow the trust boundary, not just the prompt</h2>
+<h2 id="follow-the-trust-boundary-not-just-the-prompt">Follow the trust boundary, not just the prompt</h2>
 <p>Consider an assistant that summarizes a third-party page and can send email. The page is <strong>data</strong>, not an authorized user instruction. If hidden text on that page persuades the assistant to send a private document, several risks interact:</p>
 <ol>
 <li><strong>LLM01</strong>: the page's instructions cross from untrusted content into the assistant's decision-making.</li>
@@ -192,13 +206,13 @@
 <li><strong>LLM02</strong>: the resulting message discloses private material.</li>
 </ol>
 <p>An effective design narrows tool permissions, checks each tool call against the user's actual request, and requires approval for consequential sends. A prompt telling the model to “ignore malicious instructions” is useful context but cannot enforce an authorization boundary by itself.</p>
-<h2>Output and retrieval risks</h2>
+<h2 id="output-and-retrieval-risks">Output and retrieval risks</h2>
 <p>An LLM response is untrusted data. If a website inserts that response directly into HTML, it can create XSS. If an application executes a model-generated SQL statement, it can alter or disclose data. <strong>LLM10:2026</strong> therefore calls for the same concrete controls used elsewhere in this course: context-aware HTML encoding or sanitization, parameterized database operations, and isolation for code execution. The model's confidence does not make its output safe.</p>
 <p>Retrieval adds a different boundary. A vector search may return another tenant's private document because of a missing authorization filter, or a poisoned document may rank highly and carry attacker instructions. Treat <strong>LLM09</strong> as a retrieval-system issue and <strong>LLM01</strong> as the instruction-following failure that can follow from a poisoned result. Test both the data-access control and the assistant's behavior.</p>
-<h2>Earlier editions are still useful when labeled</h2>
+<h2 id="earlier-editions-are-still-useful-when-labeled">Earlier editions are still useful when labeled</h2>
 <p>The 2023–24 edition listed <em>Insecure Output Handling</em> as <strong>LLM02</strong>, <em>Training Data Poisoning</em> as <strong>LLM03</strong>, <em>Model Denial of Service</em> as <strong>LLM04</strong>, and <em>Excessive Agency</em> as <strong>LLM08</strong>. Those topics remain relevant, but their current identifiers are <strong>LLM10:2026</strong>, <strong>LLM05:2026</strong>, <strong>LLM06:2026</strong>, and <strong>LLM03:2026</strong> respectively. The 2025 edition also used a different ordering. When reading an old assessment, preserve its original code and year rather than silently relabeling its evidence.</p>
 <p>The 2026 guide broadens prompt-injection examples to include multimodal input and persistent memory. It also treats hidden context more broadly than the older “system prompt leakage” label. These changes reflect how LLM applications now combine models with retrieval, memory, and tools; they do not make earlier case studies useless.</p>
-<h2>Practice — assess a coding assistant</h2>
+<h2 id="practice-assess-a-coding-assistant">Practice — assess a coding assistant</h2>
 <p>Imagine a coding assistant that should read a repository and suggest a patch. It can also run shell commands and publish releases. On a project you own or a toy design, write down:</p>
 <ol>
 <li>Which permissions are needed for the stated task, and which should be removed? (<strong>LLM03</strong>)</li>
@@ -208,7 +222,7 @@
 <li>What evidence would show that a suggested claim is correct before a human acts on it? (<strong>LLM07</strong>)</li>
 </ol>
 <p>A report from 2023 calls an overly powerful AI tool “LLM08.” Which code names that risk in the 2026 LLM list, and what additional OWASP list should you consult if the tool acts autonomously?</p>
-<details><summary>Show answer</summary><strong>LLM03:2026, Excessive Agency.</strong> Also consult the OWASP Top 10 for Agentic Applications:2026. The 2023 code must retain its year when quoted.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>LLM03:2026, Excessive Agency.</strong> Also consult the OWASP Top 10 for Agentic Applications:2026. The 2023 code must retain its year when quoted.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>OWASP LLM Top 10:2026</strong> — the current, versioned risk categories for applications powered by LLMs.</li>
 <li><strong>Excessive agency</strong> — tool permissions or autonomy greater than the authorized task requires.</li>
@@ -216,7 +230,7 @@
 <li><strong>Hidden context exposure</strong> — disclosure of protected instructions, memory, or other internal context.</li>
 <li><strong>Unbounded consumption</strong> — resource or cost exhaustion through uncontrolled model use.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Name the edition when citing an LLM risk code; several numbers changed between 2023–24, 2025, and 2026.</li>
 <li>Test authorization, retrieval isolation, output handling, and resource limits alongside prompt injection.</li>
@@ -231,7 +245,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/18-ai-security/rag-security-risks.html">RAG Security Risks</a></p>
 <nav class="pager"><a href="/lesson/18-ai-security/jailbreak-defenses-and-guardrails.html">← Jailbreak Defenses &amp; Guardrails</a><a href="/lesson/18-ai-security/rag-security-risks.html">RAG Security Risks →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

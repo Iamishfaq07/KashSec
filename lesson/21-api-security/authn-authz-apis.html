@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · Authentication &amp; Authorization in APIs</nav>
-    <div class="md" id="content"><article><h1>Authentication &amp; Authorization in APIs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html" aria-current="page">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.7 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>Authentication &amp; Authorization in APIs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#authentication-who-are-you">Authentication = Who are you?</a></li><li><a href="#authorization-what-are-you-allowed-to-do">Authorization = What are you allowed to do?</a></li><li><a href="#common-broken-patterns">Common broken patterns</a></li><li><a href="#where-identity-should-come-from">Where identity should come from</a></li><li><a href="#a-worked-scenario-authorization-implemented-at-the-wrong-layer">A worked scenario: authorization implemented at the wrong layer</a></li><li><a href="#practical-rules">Practical rules</a></li><li><a href="#hands-on-lab-find-the-missing-check">🧪 Hands-on lab — find the missing check</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>These two words get mixed up constantly. Getting them right is the foundation of API security — nearly every vulnerability class in this path is, at its core, one of these two checks being missing, weak, or applied at the wrong point in the code.</p>
 <p>:::</p>
-<h2>Authentication = Who are you?</h2>
+<h2 id="authentication-who-are-you">Authentication = Who are you?</h2>
 <p>Proving identity. Common mechanisms in APIs:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -168,7 +182,7 @@
 <li>Putting sensitive data in the payload (it is only base64, not encrypted)</li>
 </ul>
 <p>(The next lesson in this path goes deep on JWT attacks specifically — this section is the summary, that one is the full toolkit.)</p>
-<h2>Authorization = What are you allowed to do?</h2>
+<h2 id="authorization-what-are-you-allowed-to-do">Authorization = What are you allowed to do?</h2>
 <p>Even after you know <em>who</em> the caller is, you still have to decide <em>what</em> they can access.</p>
 <p>Two levels matter:</p>
 <ol>
@@ -176,27 +190,27 @@
 <li><strong>Object level</strong> — "Can this specific user delete <em>this</em> particular user record?"</li>
 </ol>
 <p>Most real breaches happen at the <strong>object level</strong> — this is BOLA, the #1 item on the OWASP API Top 10, and it deserves its own dedicated lesson because it's this common.</p>
-<h2>Common broken patterns</h2>
+<h2 id="common-broken-patterns">Common broken patterns</h2>
 <h3>1. Trusting the client</h3>
-<pre><code class="language-js">// BAD — the client tells the server "I am user 42"
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">javascript</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-js">// BAD — the client tells the server "I am user 42"
 const userId = req.body.userId;
 const data = db.getOrders(userId);
-</code></pre>
+</code></pre></div>
 <p>Anyone can set <code>userId</code> to any value in the request body. This pattern hands identity determination to the exact party who has every incentive to lie about it.</p>
 <h3>2. Checking only authentication</h3>
-<pre><code class="language-js">// BAD — any logged-in user can read any order
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">javascript</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-js">// BAD — any logged-in user can read any order
 if (!req.user) return 401;
 const order = db.getOrder(req.params.id);
-</code></pre>
+</code></pre></div>
 <p>This code proves the caller is <em>someone</em>, then hands over data belonging to <em>anyone</em>. It's a textbook BOLA — technically "secure" in the sense that it requires login, and completely broken in the sense that matters.</p>
 <h3>3. Correct pattern</h3>
-<pre><code class="language-js">// GOOD — verify ownership or role on the specific object
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">javascript</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-js">// GOOD — verify ownership or role on the specific object
 if (!req.user) return 401;
 const order = db.getOrder(req.params.id);
 if (order.ownerId !== req.user.id &amp;&amp; !req.user.isAdmin) return 403;
-</code></pre>
+</code></pre></div>
 <p>The critical addition is one line: fetch the object, then explicitly compare its owner against the verified identity from the token — never from anything the request body claims.</p>
-<h2>Where identity should come from</h2>
+<h2 id="where-identity-should-come-from">Where identity should come from</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -231,9 +245,9 @@ if (order.ownerId !== req.user.id &amp;&amp; !req.user.isAdmin) return 403;
 <td>This is exactly what BOLA testing targets</td>
 </tr>
 </tbody></table></div>
-<h2>A worked scenario: authorization implemented at the wrong layer</h2>
+<h2 id="a-worked-scenario-authorization-implemented-at-the-wrong-layer">A worked scenario: authorization implemented at the wrong layer</h2>
 <p>An API gateway checks that every request has a valid JWT before forwarding it to a backend service — solid authentication. The backend service, trusting that "the gateway already checked everything," implements no further authorization checks of its own and just serves whatever object ID it's given. Anyone with <em>any</em> valid account — even a freshly registered free-tier user — can now request any object ID and get it back, because the only check that ran was "is this person logged in at all," which the gateway already answered, and nobody after it asked the second, harder question.</p>
-<h2>Practical rules</h2>
+<h2 id="practical-rules">Practical rules</h2>
 <ul>
 <li>Always derive the identity from a verified token/session, never from the request body or a header the client can freely set.</li>
 <li>Prefer short-lived access tokens + refresh tokens.</li>
@@ -241,7 +255,7 @@ if (order.ownerId !== req.user.id &amp;&amp; !req.user.isAdmin) return 403;
 <li>Log authentication failures and authorization denials — a spike in 403s from one account is a strong signal of BOLA testing (defensive or malicious) happening against you.</li>
 <li>Fail closed: if you're not sure the caller is allowed, deny.</li>
 </ul>
-<h2>🧪 Hands-on lab — find the missing check</h2>
+<h2 id="hands-on-lab-find-the-missing-check">🧪 Hands-on lab — find the missing check</h2>
 <ol>
 <li>Pick an API you're authorized to test (or a lab environment).</li>
 <li>Find one endpoint that returns data belonging to a specific user (an order, a profile, a document).</li>
@@ -256,17 +270,17 @@ if (order.ownerId !== req.user.id &amp;&amp; !req.user.isAdmin) return 403;
 <li>In the "wrong layer" scenario above, what's the one sentence you'd tell the backend team to fix the architecture, not just the bug?</li>
 <li>Why is <code>X-User-Id</code> sent by the client never a safe way to determine whose data to return?</li>
 </ol>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Authentication answers "who?". Authorization answers "are they allowed to do <em>this specific thing</em> to <em>this specific object</em>?". Most API vulnerabilities are failures of the second question — and the fix is almost always the same shape: fetch the object first, then explicitly compare it against the verified identity, every single time.</p>
 <p>Take any API you use (or a public demo API). Find one endpoint that returns data belonging to a user. Ask yourself: if I change the ID, does the server still give me the data? That single question finds a huge number of real bugs.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Authentication</strong> — proving who you are</li>
 <li><strong>Authorization</strong> — proving you're allowed to do a specific action to a specific object</li>
 <li><strong>Fail closed</strong> — denying access by default when authorization is uncertain, rather than allowing it</li>
 <li><strong>Bearer token</strong> — a token that grants access to whoever "bears" (presents) it, with no further proof required</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Authentication and authorization are two separate questions, and a system that only answers the first is not secure — it just feels secure. Every endpoint that touches a specific object needs an explicit, per-object authorization check, derived from a verified identity, never from anything the client merely claims.</p>
 <h3>References</h3>
 <ul>
@@ -275,7 +289,8 @@ if (order.ownerId !== req.user.id &amp;&amp; !req.user.isAdmin) return 403;
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP Authorization Cheat Sheet</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">← API Security Standards &amp; Frameworks</a><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">OAuth2 &amp; OIDC, Deep Dive →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

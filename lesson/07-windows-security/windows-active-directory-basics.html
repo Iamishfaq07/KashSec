@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,42 +119,56 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/07-windows-security/">Path 07 — Windows Security Basics</a> · Windows Active Directory: The Basics</nav>
-    <div class="md" id="content"><article><h1>Windows Active Directory: The Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 07: Windows Security Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/07-windows-security/windows-fundamentals.html">07.1 Windows Fundamentals for Security</a></li><li><a href="/lesson/07-windows-security/windows-security-settings.html">07.2 Windows Security Settings</a></li><li><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">07.3 RDP &amp; Remote Access Security</a></li><li><a href="/lesson/07-windows-security/windows-event-viewer.html">07.4 Windows Event Viewer</a></li><li><a href="/lesson/07-windows-security/recognizing-windows-compromise.html">07.5 Recognizing a Compromised Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-user-accounts.html">07.6 Windows User Accounts &amp; UAC</a></li><li><a href="/lesson/07-windows-security/windows-active-directory-basics.html" aria-current="page">07.7 Windows Active Directory: The Basics</a></li><li><a href="/lesson/07-windows-security/windows-group-policy-basics.html">07.8 Windows Group Policy Basics</a></li><li><a href="/lesson/07-windows-security/windows-command-line-basics.html">07.9 Windows Command Line Basics</a></li><li><a href="/lesson/07-windows-security/windows-services-and-task-manager.html">07.10 Windows Services &amp; Task Manager, for Security</a></li><li><a href="/lesson/07-windows-security/securing-a-windows-machine.html">07.11 Securing a Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-backup-and-recovery.html">07.12 Windows Backup &amp; Recovery</a></li><li><a href="/lesson/07-windows-security/windows-privesc-intro.html">07.13 Windows Privilege Escalation: An Introduction</a></li><li><a href="/lesson/07-windows-security/windows-security-lab.html">07.14 Windows Security Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/07-windows-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 07: Windows Security Basics</a> &nbsp;·&nbsp; Sub-lesson 07.7 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Windows Active Directory: The Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-active-directory-actually-is">What Active Directory actually is</a></li><li><a href="#the-core-building-blocks">The core building blocks</a></li><li><a href="#how-authentication-actually-works-kerberos-briefly">How authentication actually works: Kerberos, briefly</a></li><li><a href="#why-ad-is-such-a-high-value-attacker-target">Why AD is such a high-value attacker target</a></li><li><a href="#hands-on-lab-map-the-concepts">🧪 Hands-on lab — map the concepts</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The user-accounts lesson covered individual machine accounts. This lesson introduces the system that manages accounts, permissions, and policy across an <em>entire organization's</em> Windows machines at once — foundational knowledge for Path 16's Active Directory attack lab, which assumes you already understand what AD actually is.</p>
 <p>:::</p>
-<h2>What Active Directory actually is</h2>
+<h2 id="what-active-directory-actually-is">What Active Directory actually is</h2>
 <p><strong>Active Directory (AD)</strong> is Microsoft's directory service — a centralized database of every user, computer, and group in an organization, along with the permissions and policies governing them. Instead of each individual Windows machine managing its own separate local accounts (the model the user-accounts lesson covered), AD lets an entire organization's machines share one centralized identity and policy system.</p>
-<h2>The core building blocks</h2>
+<h2 id="the-core-building-blocks">The core building blocks</h2>
 <ul>
 <li><strong>Domain</strong> — the administrative boundary AD manages; all the users, computers, and resources within one domain share centralized authentication and policy</li>
 <li><strong>Domain Controller (DC)</strong> — the server actually running Active Directory, holding the full directory database and handling authentication requests for the whole domain — compromising a DC is close to the worst-case outcome in an AD environment, since it grants effective control over everything the domain manages</li>
 <li><strong>Organizational Units (OUs)</strong> — a way of organizing users and computers into logical groups (by department, by location) so policy can be applied differently to different groups rather than uniformly across the entire domain</li>
 <li><strong>Groups</strong> — collections of users granted shared permissions together, rather than assigning permissions to each user individually — directly extending the least-privilege principle from the user-accounts lesson to an organizational scale</li>
 </ul>
-<h2>How authentication actually works: Kerberos, briefly</h2>
+<h2 id="how-authentication-actually-works-kerberos-briefly">How authentication actually works: Kerberos, briefly</h2>
 <p>AD authentication runs on a protocol called <strong>Kerberos</strong>, which issues time-limited cryptographic tickets (directly building on the digital-signatures and hashing concepts from Path 06) proving a user has already authenticated, rather than requiring a password to be re-sent for every single resource request. This is genuinely elegant — and it's also exactly the mechanism Path 16's Kerberoasting attack targets, by requesting service tickets and attempting to crack the encryption protecting them offline, entirely separate from the authentication server itself.</p>
-<h2>Why AD is such a high-value attacker target</h2>
+<h2 id="why-ad-is-such-a-high-value-attacker-target">Why AD is such a high-value attacker target</h2>
 <p>A single compromised low-privilege domain account is often just the <em>starting point</em> of a real attack, not the goal — because AD's whole design links every account, computer, and permission together in one interconnected graph. An attacker who compromises one ordinary user's laptop can often map out (using tools like BloodHound, previewed here and covered hands-on in Path 16) a path of misconfigured permissions leading step by step toward <strong>Domain Admin</strong> — the account type with effectively unrestricted control over the entire domain.</p>
 <p>:::challenge Reason about blast radius
 Compare two scenarios: (1) an attacker compromises one user's password on a standalone machine with only local accounts, and (2) an attacker compromises one ordinary user's password on a machine joined to a large organization's Active Directory domain.</p>
 <details><summary>Hint</summary>What does the compromised account actually have access to in each scenario — just this one machine, or something bigger?</details>
-<details><summary>Show answer</summary>Scenario 1's blast radius is contained to that single standalone machine — the local account has no connection to any other system. Scenario 2 is far more dangerous, even though the initial compromise looks identical from the attacker's perspective: a domain-joined account exists within AD's interconnected permission graph, potentially providing a starting point for further reconnaissance (mapping out group memberships, permissions, and misconfigurations across the entire domain) toward more privileged access, exactly the kind of path-to-Domain-Admin scenario BloodHound is designed to reveal. This is precisely why AD compromise is treated as such a high-severity finding in real security assessments — the interconnectedness that makes AD administratively convenient is the same property that makes a single compromised account potentially dangerous far beyond its own machine.</details><h2>🧪 Hands-on lab — map the concepts</h2>
+<details><summary>Show answer</summary>Scenario 1's blast radius is contained to that single standalone machine — the local account has no connection to any other system. Scenario 2 is far more dangerous, even though the initial compromise looks identical from the attacker's perspective: a domain-joined account exists within AD's interconnected permission graph, potentially providing a starting point for further reconnaissance (mapping out group memberships, permissions, and misconfigurations across the entire domain) toward more privileged access, exactly the kind of path-to-Domain-Admin scenario BloodHound is designed to reveal. This is precisely why AD compromise is treated as such a high-severity finding in real security assessments — the interconnectedness that makes AD administratively convenient is the same property that makes a single compromised account potentially dangerous far beyond its own machine.</details><h2 id="hands-on-lab-map-the-concepts">🧪 Hands-on lab — map the concepts</h2>
 <p>For a hypothetical company with a Sales department and an IT department, sketch a simple AD structure: one domain, two OUs (Sales, IT), and one group each with appropriate permissions. Note which OU would reasonably contain the Domain Controller's own computer account, and why IT staff typically need broader group permissions than Sales.</p>
 <ol>
 <li>What's the relationship between a domain and a Domain Controller?</li>
 <li>Why does Kerberos use time-limited tickets instead of resending a password for every resource request?</li>
 <li>Why is a single compromised domain account potentially more dangerous than a single compromised local account?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Active Directory (AD)</strong> — Microsoft's centralized directory service managing users, computers, groups, and policy across an organization.</li>
 <li><strong>Domain Controller (DC)</strong> — the server running Active Directory and handling authentication for its domain.</li>
 <li><strong>Kerberos</strong> — the ticket-based authentication protocol Active Directory uses.</li>
 <li><strong>Domain Admin</strong> — the account type with effectively unrestricted control over an entire AD domain.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Active Directory centralizes identity and policy management across an entire organization's Windows machines, using Kerberos's ticket-based authentication instead of resending passwords for every resource. Its interconnected structure — domains, Domain Controllers, OUs, and groups — is exactly what makes a single compromised low-privilege account potentially dangerous far beyond its own machine, since AD's permission graph often provides a path toward much higher privilege. This foundation is exactly what Path 16's Active Directory attack lab (Kerberoasting, BloodHound, Golden Tickets) assumes you already understand.</p>
 <h3>References</h3>
 <ul>
@@ -162,7 +176,8 @@ Compare two scenarios: (1) an attacker compromises one user's password on a stan
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/07-windows-security/windows-group-policy-basics.html">Windows Group Policy Basics</a></p>
 <nav class="pager"><a href="/lesson/07-windows-security/windows-user-accounts.html">← Windows User Accounts &amp; UAC</a><a href="/lesson/07-windows-security/windows-group-policy-basics.html">Windows Group Policy Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

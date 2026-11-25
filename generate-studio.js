@@ -14,6 +14,18 @@ function escapeAttr(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+/* Search results cut descriptions near 160 characters and titles near 65,
+   so shorten at a word boundary instead of letting the result cut mid-word.
+   The full text stays in the page and its structured data. */
+function clampText(text, max) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:.—-]+$/, '') + '…';
+}
+const metaDesc = page => clampText(page.description, 158);
+const metaTitle = page => page.title.length <= 65 ? page.title : page.title.replace(/ · KashSec Academy$/, ' · KashSec');
 function studioLastmod() {
   const today = new Date().toISOString().slice(0, 10);
   const sources = ['studio/model.js', 'generate-studio.js', 'app.js'];
@@ -55,13 +67,13 @@ export function publishStudio() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <base href="/">
-<title>${escapeAttr(page.title)}</title>
-<meta name="description" content="${escapeAttr(page.description)}">
+<title>${escapeAttr(metaTitle(page))}</title>
+<meta name="description" content="${escapeAttr(metaDesc(page))}">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
-<meta property="og:title" content="${escapeAttr(page.title)}">
-<meta property="og:description" content="${escapeAttr(page.description)}">
+<meta property="og:title" content="${escapeAttr(metaTitle(page))}">
+<meta property="og:description" content="${escapeAttr(metaDesc(page))}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="KashSec Academy">
@@ -71,8 +83,8 @@ export function publishStudio() {
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${escapeAttr(page.title)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeAttr(page.title)}">
-<meta name="twitter:description" content="${escapeAttr(page.description)}">
+<meta name="twitter:title" content="${escapeAttr(metaTitle(page))}">
+<meta name="twitter:description" content="${escapeAttr(metaDesc(page))}">
 <meta name="twitter:image" content="${SITE}/og-image.png">
 <meta name="twitter:image:alt" content="${escapeAttr(page.title)}">
 <meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
@@ -83,8 +95,8 @@ export function publishStudio() {
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 ${jsonLd.map(item => `<script type="application/ld+json">\n${JSON.stringify(item).replace(/</g, '\\u003c')}\n</script>`).join('\n')}

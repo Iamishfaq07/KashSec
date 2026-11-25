@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,35 +119,49 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Users, permissions &amp; sudo</nav>
-    <div class="md" id="content"><article><h1>Users, permissions &amp; sudo</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html" aria-current="page">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.13 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Users, permissions &amp; sudo</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#users-root-and-groups">Users, root, and groups</a></li><li><a href="#sudo-becoming-root-for-one-command">Sudo — becoming root for one command</a></li><li><a href="#file-permissions-the-rwx-model">File permissions — the rwx model</a></li><li><a href="#changing-permissions-chmod">Changing permissions — chmod</a></li><li><a href="#changing-owner-and-group-chown">Changing owner and group — chown</a></li><li><a href="#suid-sgid-and-the-sticky-bit-the-security-clue">SUID, SGID, and the sticky bit — the security clue</a></li><li><a href="#linux-capabilities-a-more-modern-finer-grained-alternative-to-suid">Linux capabilities — a more modern, finer-grained alternative to SUID</a></li><li><a href="#installing-software-the-package-manager">Installing software — the package manager</a></li><li><a href="#lab-practise-permissions">🧪 Lab — Practise permissions</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The single most important security concept in any OS is <strong>who is allowed to do what</strong>. In Linux this is beautifully explicit. Master this and you understand half of Linux security instantly.</p>
-<h2>Users, root, and groups</h2>
+<h2 id="users-root-and-groups">Users, root, and groups</h2>
 <p>Every Linux system has:</p>
 <ul>
 <li><strong>Normal users</strong> — accounts for people or services (like <code>kali</code>).</li>
 <li><strong><code>root</code></strong> — the all-powerful superuser. Can do anything to anything.</li>
 <li><strong>Groups</strong> — collections of users, so you can grant rights to a group instead of every user one by one (e.g., the <code>sudo</code> group is allowed to run admin commands).</li>
 </ul>
-<pre><code class="language-bash">whoami           # your username
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">whoami           # your username
 id               # your UID, GID, and group memberships
 groups           # groups you belong to
 cat /etc/passwd  # all users on the system
 cat /etc/group   # all groups
-</code></pre>
+</code></pre></div>
 <p><code>/etc/passwd</code> is world-readable. Password <em>hashes</em> live in <code>/etc/shadow</code>, which is only readable by root.</p>
-<h2>Sudo — becoming root for one command</h2>
+<h2 id="sudo-becoming-root-for-one-command">Sudo — becoming root for one command</h2>
 <p>Modern Linux discourages logging in as root directly. Instead, users with the right (typically in the <code>sudo</code> group) can run a single command with root's power by prefixing it with <code>sudo</code>:</p>
-<pre><code class="language-bash">apt update              # fails — normal user can't touch package system
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">apt update              # fails — normal user can't touch package system
 sudo apt update         # works — you're temporarily root for this command
 sudo -i                 # open a root shell (careful!)
-</code></pre>
+</code></pre></div>
 <p>Sudo asks for <strong>your own password</strong>, not root's. It's logged in <code>/var/log/auth.log</code>, so misuse leaves a trail.</p>
 <p>When you're a normal user, the prompt ends in <code>$</code>. When you're root (via <code>sudo -i</code> or the root user directly), it ends in <code>#</code>. That single character is a constant reminder: <strong>you can do damage right now — be careful.</strong></p>
-<h2>File permissions — the rwx model</h2>
+<h2 id="file-permissions-the-rwx-model">File permissions — the rwx model</h2>
 <p>Every file and folder has three sets of permissions for three classes of users:</p>
-<pre><code>-rwxr-xr--  1  alice  developers  4096  Jan 10  script.sh
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>-rwxr-xr--  1  alice  developers  4096  Jan 10  script.sh
 │└─┬┘└─┬┘└─┬┘  │      │           │     │       └── name
 │  │   │   │   │      │           │     └────────── modified
 │  │   │   │   │      │           └──────────────── size
@@ -157,27 +171,27 @@ sudo -i                 # open a root shell (careful!)
 │  │   └───────────────────────────── group's permissions   (r-x)
 │  └───────────────────────────── owner's permissions       (rwx)
 └──────────────────────────── file type (- file, d directory, l link)
-</code></pre>
+</code></pre></div>
 <p>The three letters mean:</p>
 <ul>
 <li><strong>r</strong> = read (list a folder's contents / read a file)</li>
 <li><strong>w</strong> = write (add or delete inside a folder / modify a file)</li>
 <li><strong>x</strong> = execute (enter a folder / run a file as a program)</li>
 </ul>
-<h2>Changing permissions — chmod</h2>
+<h2 id="changing-permissions-chmod">Changing permissions — chmod</h2>
 <p>Two ways to write permissions with <code>chmod</code>:</p>
 <p><strong>Symbolic</strong> (readable):</p>
-<pre><code class="language-bash">chmod u+x script.sh      # give the user (owner) execute
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">chmod u+x script.sh      # give the user (owner) execute
 chmod g-w file           # remove write from the group
 chmod o-r secret.txt     # deny others the ability to read
 chmod a+r public.txt     # everyone can read
-</code></pre>
+</code></pre></div>
 <p><strong>Numeric</strong> (each digit is a bitmap: r=4, w=2, x=1):</p>
-<pre><code class="language-bash">chmod 755 script.sh      # rwxr-xr-x — owner all, others read/execute
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">chmod 755 script.sh      # rwxr-xr-x — owner all, others read/execute
 chmod 644 file.txt       # rw-r--r-- — owner read/write, others read
 chmod 600 secret.txt     # rw------- — only owner can read/write
 chmod 700 ~/.ssh         # rwx------ — SSH's private folder
-</code></pre>
+</code></pre></div>
 <p>Quick conversion table:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -229,41 +243,41 @@ chmod 700 ~/.ssh         # rwx------ — SSH's private folder
 </tr>
 </tbody></table></div>
 <p><code>755</code> and <code>644</code> are the two you'll type most often.</p>
-<h2>Changing owner and group — chown</h2>
-<pre><code class="language-bash">sudo chown alice file.txt              # change owner
+<h2 id="changing-owner-and-group-chown">Changing owner and group — chown</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">sudo chown alice file.txt              # change owner
 sudo chown alice:developers file.txt   # change owner and group
 sudo chown -R kali:kali ~/project      # recursive on a folder
-</code></pre>
+</code></pre></div>
 <p>Changing ownership needs root.</p>
-<h2>SUID, SGID, and the sticky bit — the security clue</h2>
+<h2 id="suid-sgid-and-the-sticky-bit-the-security-clue">SUID, SGID, and the sticky bit — the security clue</h2>
 <p>Beyond rwx there are three special bits:</p>
 <ul>
 <li><strong>SUID</strong> (Set User ID) — when set on an executable, it runs with the <strong>owner's</strong> privileges regardless of who runs it. Shown as <code>s</code> in the owner's execute slot: <code>-rwsr-xr-x</code>. Used for programs like <code>passwd</code> (needs to write <code>/etc/shadow</code> even for normal users).</li>
 <li><strong>SGID</strong> (Set Group ID) — same idea but for group. Shown in the group's execute slot.</li>
 <li><strong>Sticky bit</strong> — on a folder, prevents users from deleting each other's files. Shown as <code>t</code> in others' execute slot. Set on <code>/tmp</code>.</li>
 </ul>
-<pre><code class="language-bash">ls -l /usr/bin/passwd
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">ls -l /usr/bin/passwd
 # -rwsr-xr-x  1  root  root  ... /usr/bin/passwd
 #     ^ that s means SUID root
 
 # Find every SUID binary on the system (privesc clue!):
 find / -perm -4000 -type f 2&gt;/dev/null
-</code></pre>
+</code></pre></div>
 <p>A SUID binary owned by root that has any exploitable behaviour (like an old version, or one that spawns a shell) can turn a low-privileged user into root. This is huge in Path 16. Sites like <strong>GTFOBins</strong> catalogue every abusable SUID binary. Sneak preview: <code>sudo -l</code> on a target and see if <code>find</code>, <code>vim</code>, or <code>less</code> are in the list.</p>
-<h2>Linux capabilities — a more modern, finer-grained alternative to SUID</h2>
+<h2 id="linux-capabilities-a-more-modern-finer-grained-alternative-to-suid">Linux capabilities — a more modern, finer-grained alternative to SUID</h2>
 <p>SUID is genuinely all-or-nothing — a SUID binary runs with the <em>entire</em> privilege set of its owner, even if it only needs one small piece of that power. Modern Linux offers <strong>capabilities</strong> as a more surgical alternative: splitting root's traditionally monolithic power into dozens of individual, independently grantable privileges (<code>CAP_NET_BIND_SERVICE</code> to bind low-numbered network ports, <code>CAP_DAC_OVERRIDE</code> to bypass file permission checks, and many more). A binary can be granted just the one specific capability it genuinely needs, rather than full root-equivalent power via SUID — a direct, practical application of least privilege at the binary level. Check a binary's granted capabilities with:</p>
-<pre><code class="language-bash">getcap -r / 2&gt;/dev/null
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">getcap -r / 2&gt;/dev/null
+</code></pre></div>
 <p>Just like SUID binaries, an unexpectedly powerful capability grant on the wrong binary is a genuine privilege escalation vector — Path 16's Linux privilege escalation lesson covers this alongside SUID as part of the same systematic enumeration checklist.</p>
-<h2>Installing software — the package manager</h2>
+<h2 id="installing-software-the-package-manager">Installing software — the package manager</h2>
 <p>Kali (Debian-based) uses <strong><code>apt</code></strong>. This is how you install, remove, and update:</p>
-<pre><code class="language-bash">sudo apt update                     # refresh the list of available packages
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">sudo apt update                     # refresh the list of available packages
 sudo apt upgrade -y                 # apply all upgrades
 sudo apt install nmap -y            # install a package
 sudo apt remove nmap                # uninstall
 sudo apt search "port scanner"      # search for something
 apt show nmap                       # info about a package
-</code></pre>
+</code></pre></div>
 <p>Other distros:</p>
 <ul>
 <li><strong>Ubuntu/Debian</strong> → <code>apt</code></li>
@@ -272,8 +286,8 @@ apt show nmap                       # info about a package
 <li><strong>Alpine</strong> → <code>apk</code></li>
 </ul>
 <p>The commands differ; the <em>concept</em> is identical.</p>
-<h2>🧪 Lab — Practise permissions</h2>
-<pre><code class="language-bash"># 1. Make a private secret file
+<h2 id="lab-practise-permissions">🧪 Lab — Practise permissions</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># 1. Make a private secret file
 echo "my secret notes" &gt; secret.txt
 chmod 600 secret.txt          # only you can read/write
 ls -l secret.txt              # verify: -rw-------
@@ -290,9 +304,9 @@ find / -perm -4000 -type f 2&gt;/dev/null | head
 # 4. Install a new tool for later paths
 sudo apt install seclists -y
 ls /usr/share/seclists    # a huge wordlist collection you'll use in Path 11/10
-</code></pre>
+</code></pre></div>
 <p>A file's permissions show as <code>-rwxr-xr--</code>. Which class of users cannot execute it?</p>
-<details><summary>Show answer</summary>Others (people not the owner and not in the group). The "others" triplet is <code>r--</code> — read only, no execute.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Others (people not the owner and not in the group). The "others" triplet is <code>r--</code> — read only, no execute.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>root / UID 0</strong> — the all-powerful superuser.</li>
 <li><strong>sudo</strong> — run one command as root, using <em>your</em> password.</li>
@@ -302,7 +316,7 @@ ls /usr/share/seclists    # a huge wordlist collection you'll use in Path 11/10
 <li><strong>apt</strong> — Debian's package manager.</li>
 <li><strong>GTFOBins</strong> — reference of exploitable SUID/sudo binaries.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Every file has an owner, group, and rwx bits for three classes.</li>
 <li>Use <code>sudo</code> for admin actions; you get logged and audited.</li>
@@ -318,7 +332,8 @@ ls /usr/share/seclists    # a huge wordlist collection you'll use in Path 11/10
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/linux-package-management.html">Linux Package Management</a></p>
 <nav class="pager"><a href="/lesson/03-linux/linux-text-processing-tools.html">← Text Processing Tools: Beyond grep</a><a href="/lesson/03-linux/linux-package-management.html">Linux Package Management →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

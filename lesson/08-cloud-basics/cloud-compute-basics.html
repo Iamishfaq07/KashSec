@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,20 +119,34 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · Cloud Compute Basics</nav>
-    <div class="md" id="content"><article><h1>Cloud Compute Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html" aria-current="page">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.3 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cloud Compute Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#virtual-machines-in-the-cloud">Virtual machines in the cloud</a></li><li><a href="#instance-types-matching-resources-to-the-job">Instance types: matching resources to the job</a></li><li><a href="#containers-a-lighter-weight-alternative">Containers: a lighter-weight alternative</a></li><li><a href="#auto-scaling-compute-that-grows-and-shrinks-with-demand">Auto-scaling: compute that grows and shrinks with demand</a></li><li><a href="#security-considerations-specific-to-cloud-compute">Security considerations specific to cloud compute</a></li><li><a href="#hands-on-lab-compare-instance-types">🧪 Hands-on lab — compare instance types</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The providers-overview lesson named IaaS, PaaS, and SaaS. This lesson goes hands-on with the most fundamental IaaS building block across every major provider: <strong>compute</strong> — the actual virtual machines and containers that run your code.</p>
 <p>:::</p>
-<h2>Virtual machines in the cloud</h2>
+<h2 id="virtual-machines-in-the-cloud">Virtual machines in the cloud</h2>
 <p>A cloud <strong>virtual machine (VM)</strong> — Amazon calls it an <strong>EC2 instance</strong>, Azure a <strong>Virtual Machine</strong>, Google Cloud a <strong>Compute Engine instance</strong> — is conceptually the same thing the home-lab lesson back in Path 01 introduced: an isolated, software-defined computer. The cloud version adds one major difference: you can create, resize, or destroy one in seconds through an API call, rather than needing physical hardware, and you pay only for the time it actually runs.</p>
-<h2>Instance types: matching resources to the job</h2>
+<h2 id="instance-types-matching-resources-to-the-job">Instance types: matching resources to the job</h2>
 <p>Every provider offers a menu of <strong>instance types</strong> — predefined combinations of CPU, memory, and sometimes specialized hardware (GPUs for machine learning workloads) — letting you pick resources matched to your actual workload rather than over- or under-provisioning. A small web server and a data-processing job that needs to churn through gigabytes of data have very different resource needs, and cloud compute lets you provision each appropriately, then change your mind later without buying new hardware.</p>
-<h2>Containers: a lighter-weight alternative</h2>
+<h2 id="containers-a-lighter-weight-alternative">Containers: a lighter-weight alternative</h2>
 <p><strong>Containers</strong> (Docker being the dominant technology, covered hands-on in Path 16's containers-and-Kubernetes lab) package an application with everything it needs to run, but share the underlying operating system kernel rather than each running a full separate OS the way a VM does — making them meaningfully faster to start and more resource-efficient than a full VM for many workloads. Cloud providers offer managed container services (ECS/EKS on AWS, AKS on Azure, GKE on Google Cloud) that handle much of the underlying orchestration complexity.</p>
-<h2>Auto-scaling: compute that grows and shrinks with demand</h2>
+<h2 id="auto-scaling-compute-that-grows-and-shrinks-with-demand">Auto-scaling: compute that grows and shrinks with demand</h2>
 <p>A genuinely powerful cloud-native concept the on-premises world struggles to match: <strong>auto-scaling</strong> automatically adds more compute instances when demand rises and removes them when demand falls, based on rules you configure (CPU usage, request count, a schedule). This directly ties into the cost-and-billing lesson later in this path — auto-scaling is both a performance feature and a cost-control mechanism, since you're not paying for idle capacity sized for peak demand around the clock.</p>
-<h2>Security considerations specific to cloud compute</h2>
+<h2 id="security-considerations-specific-to-cloud-compute">Security considerations specific to cloud compute</h2>
 <ul>
 <li><strong>Unpatched instance images</strong> — a VM launched from an outdated base image inherits every unpatched vulnerability that image shipped with, directly extending Path 00's updates lesson to cloud infrastructure at scale</li>
 <li><strong>Overly permissive security groups</strong> (covered in depth in the networking lesson) — a compute instance is only as isolated as the network rules actually restricting what can reach it</li>
@@ -141,20 +155,20 @@
 <p>:::challenge Evaluate a scaling decision
 A company runs a web application on a single, large, constantly-running VM sized for their highest expected traffic (Black Friday), even though daily traffic the rest of the year is a small fraction of that peak.</p>
 <details><summary>Hint</summary>What does this configuration cost the company during the 360+ days a year that aren't Black Friday, and what cloud-native alternative would this lesson suggest?</details>
-<details><summary>Show answer</summary>This configuration wastes significant money for most of the year — the company is paying for peak-capacity compute 24/7, even though that capacity sits mostly idle outside of the actual peak period. An auto-scaling configuration would instead run a smaller baseline of instances most of the time, automatically adding capacity as real demand rises (during Black Friday specifically) and scaling back down afterward — matching actual cost to actual demand, precisely the elasticity advantage that distinguishes cloud compute from traditional fixed-capacity on-premises hardware.</details><h2>🧪 Hands-on lab — compare instance types</h2>
+<details><summary>Show answer</summary>This configuration wastes significant money for most of the year — the company is paying for peak-capacity compute 24/7, even though that capacity sits mostly idle outside of the actual peak period. An auto-scaling configuration would instead run a smaller baseline of instances most of the time, automatically adding capacity as real demand rises (during Black Friday specifically) and scaling back down afterward — matching actual cost to actual demand, precisely the elasticity advantage that distinguishes cloud compute from traditional fixed-capacity on-premises hardware.</details><h2 id="hands-on-lab-compare-instance-types">🧪 Hands-on lab — compare instance types</h2>
 <p>Using a cloud provider's public pricing page (no account required), compare the specs and hourly cost of a small general-purpose instance type against a larger, compute-optimized instance type. Identify what kind of workload each would realistically be suited for.</p>
 <ol>
 <li>What's the key structural difference between a container and a full virtual machine?</li>
 <li>Why does auto-scaling matter for cost, not just performance?</li>
 <li>Why does the instance metadata service's security matter specifically for compute instances?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Instance type</strong> — a predefined combination of CPU, memory, and other resources offered for a cloud compute instance.</li>
 <li><strong>Container</strong> — a lightweight, isolated application package that shares the underlying OS kernel rather than running a full separate operating system.</li>
 <li><strong>Auto-scaling</strong> — automatically adjusting the number of running compute instances based on demand.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Cloud compute — VMs and containers — is the foundation nearly every other cloud service ultimately runs on, and cloud-native features like instance types and auto-scaling let you match resources to actual workload demand far more precisely (and cost-effectively) than fixed on-premises hardware ever could. The security considerations specific to compute — unpatched images, security group misconfiguration, metadata service exposure — build directly on concepts from earlier in this course, applied at cloud scale.</p>
 <h3>References</h3>
 <ul>
@@ -162,7 +176,8 @@ A company runs a web application on a single, large, constantly-running VM sized
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">Cloud Serverless Basics</a></p>
 <nav class="pager"><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">← Cloud Providers Overview</a><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">Cloud Serverless Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

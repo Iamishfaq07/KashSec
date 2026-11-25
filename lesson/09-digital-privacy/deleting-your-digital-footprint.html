@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · Deleting Your Digital Footprint</nav>
-    <div class="md" id="content"><article><h1>Deleting Your Digital Footprint</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html" aria-current="page">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.13 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Deleting Your Digital Footprint</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#step-1-find-out-what-s-actually-out-there-first">Step 1: find out what's actually out there first</a></li><li><a href="#step-2-prioritize-by-actual-risk-not-by-what-s-easiest">Step 2: prioritize by actual risk, not by what's easiest</a></li><li><a href="#step-3-actually-delete-not-just-deactivate">Step 3: actually delete, not just deactivate</a></li><li><a href="#step-4-use-your-legal-rights-where-they-apply">Step 4: use your legal rights where they apply</a></li><li><a href="#step-5-treat-this-as-ongoing-maintenance-not-a-one-time-project">Step 5: treat this as ongoing maintenance, not a one-time project</a></li><li><a href="#hands-on-lab-run-your-own-cleanup-pass">🧪 Hands-on lab — run your own cleanup pass</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This path has covered your digital footprint, data brokers, social media exposure, and the legal rights that back up a deletion request. This closing-adjacent lesson brings it all together into a practical, ordered process for someone who wants to genuinely reduce what's out there about them, right now.</p>
 <p>:::</p>
-<h2>Step 1: find out what's actually out there first</h2>
+<h2 id="step-1-find-out-what-s-actually-out-there-first">Step 1: find out what's actually out there first</h2>
 <p>Before deleting anything, you need an accurate picture of your current exposure:</p>
 <ul>
 <li><strong>Search your own name</strong> in several variations (with and without middle name, common nicknames, past names if applicable), plus your name alongside your city or employer</li>
@@ -132,7 +146,7 @@
 <li><strong>Review old accounts</strong> — services you signed up for years ago and forgot about often still hold your data, sometimes with outdated but still meaningful information (an old address, an old employer)</li>
 <li><strong>Check Have I Been Pwned</strong> (from Path 00) for breaches that may have exposed your data on services you no longer actively use or remember</li>
 </ul>
-<h2>Step 2: prioritize by actual risk, not by what's easiest</h2>
+<h2 id="step-2-prioritize-by-actual-risk-not-by-what-s-easiest">Step 2: prioritize by actual risk, not by what's easiest</h2>
 <p>Not everything found in step 1 deserves equal urgency. A reasonable priority order:</p>
 <ol>
 <li><strong>Anything revealing real-time location or a home address</strong> — the highest-risk category, directly connecting to this path's earlier coverage of stalking and burglary risk</li>
@@ -140,28 +154,28 @@
 <li><strong>Old, unused accounts</strong> — lower immediate risk, but each one is a separate potential future breach exposure sitting unused and unmonitored</li>
 <li><strong>Old social media posts</strong> — often lower individual risk, but worth reviewing for the aggregation patterns the oversharing lesson covered</li>
 </ol>
-<h2>Step 3: actually delete, not just deactivate</h2>
+<h2 id="step-3-actually-delete-not-just-deactivate">Step 3: actually delete, not just deactivate</h2>
 <p>A distinction genuinely worth knowing: <strong>deactivating</strong> an account often just hides it from public view while the underlying data remains stored by the company — <strong>deleting</strong> an account, where the option exists, is what actually triggers data removal (subject to the legal retention exceptions the privacy-laws lesson mentioned). Many platforms bury the true deletion option several menus deep specifically because they'd rather you deactivate and potentially return than delete permanently.</p>
-<h2>Step 4: use your legal rights where they apply</h2>
+<h2 id="step-4-use-your-legal-rights-where-they-apply">Step 4: use your legal rights where they apply</h2>
 <p>For services that don't offer a straightforward self-service deletion option, the privacy-laws lesson's Data Subject Access Request / CCPA deletion request process is the formal path — genuinely useful specifically for organizations that make deletion deliberately hard to find through their own interface.</p>
-<h2>Step 5: treat this as ongoing maintenance, not a one-time project</h2>
+<h2 id="step-5-treat-this-as-ongoing-maintenance-not-a-one-time-project">Step 5: treat this as ongoing maintenance, not a one-time project</h2>
 <p>Exactly as the data-broker lesson noted for opt-outs specifically, your digital footprint isn't static — new accounts get created, old data gets re-indexed, brokers re-scrape. A realistic, sustainable approach: a brief, recurring check (perhaps twice a year, paired with the annual security check-in this course encourages elsewhere) rather than a single exhaustive effort assumed to be permanent.</p>
 <p>:::challenge Prioritize a real cleanup
 Someone doing their first digital footprint cleanup finds: three data broker listings including their home address, an unused social media account from ten years ago with an old employer's name visible, and a recent Instagram post with a real-time location tag.</p>
 <details><summary>Hint</summary>Using this lesson's priority framework, which of these three findings should get addressed first, and why?</details>
-<details><summary>Show answer</summary>Using the priority order from Step 2, the recent real-time location tag deserves the most immediate attention — it's live, current information revealing exactly where this person is right now, the highest-risk category this lesson named. The data broker listings with the home address come next — genuinely high-reach and purchasable, though not as urgently time-sensitive as an active real-time post. The decade-old unused account with an outdated employer name is the lowest priority of the three — the information is stale enough that its practical usefulness to an attacker is limited, though it's still worth eventually deleting (not just deactivating) rather than leaving indefinitely as an unmonitored, forgotten account.</details><h2>🧪 Hands-on lab — run your own cleanup pass</h2>
+<details><summary>Show answer</summary>Using the priority order from Step 2, the recent real-time location tag deserves the most immediate attention — it's live, current information revealing exactly where this person is right now, the highest-risk category this lesson named. The data broker listings with the home address come next — genuinely high-reach and purchasable, though not as urgently time-sensitive as an active real-time post. The decade-old unused account with an outdated employer name is the lowest priority of the three — the information is stale enough that its practical usefulness to an attacker is limited, though it's still worth eventually deleting (not just deactivating) rather than leaving indefinitely as an unmonitored, forgotten account.</details><h2 id="hands-on-lab-run-your-own-cleanup-pass">🧪 Hands-on lab — run your own cleanup pass</h2>
 <p>Using Step 1's search process, spend fifteen minutes finding out what's currently discoverable about you. Pick the single highest-priority item you find (using Step 2's framework) and actually address it — delete it, opt out of it, or submit a formal removal request — before this lesson's lab is considered complete.</p>
 <ol>
 <li>Why is "complete digital erasure" not a realistic goal, and what's the more realistic goal this lesson proposes instead?</li>
 <li>What's the practical difference between deactivating and deleting an account?</li>
 <li>Why should a digital footprint cleanup be treated as ongoing maintenance rather than a one-time project?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Deactivation</strong> — hiding an account from public view while the underlying data typically remains stored by the provider.</li>
 <li><strong>Deletion</strong> — actually triggering removal of account data, subject to any legal retention exceptions.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Reducing your digital footprint is a realistic, practical goal — even though complete erasure isn't — achieved by first finding out what's actually discoverable, prioritizing by real risk (current location exposure first, data broker listings next, stale old accounts last), using genuine deletion rather than deactivation where the option exists, and falling back on the legal rights from the privacy-laws lesson when a platform makes deletion deliberately hard to find. Treating this as periodic maintenance rather than a single completed project is what actually keeps it effective over time, exactly as the data-broker lesson's opt-out process already illustrated on a smaller scale.</p>
 <h3>References</h3>
 <ul>
@@ -169,7 +183,8 @@ Someone doing their first digital footprint cleanup finds: three data broker lis
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/09-digital-privacy/personal-security-lab.html">Personal Security Capstone Lab</a></p>
 <nav class="pager"><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">← Protecting Family &amp; Children's Privacy</a><a href="/lesson/09-digital-privacy/personal-security-lab.html">Personal Security Capstone Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

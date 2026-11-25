@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,38 +119,52 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · API Documentation &amp; Postman Workflows</nav>
-    <div class="md" id="content"><article><h1>API Documentation &amp; Postman Workflows</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html" aria-current="page">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.22 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 22 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>API Documentation &amp; Postman Workflows</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-documentation-is-itself-a-security-relevant-starting-point">Why documentation is itself a security-relevant starting point</a></li><li><a href="#postman-collections-as-a-testing-artifact-not-just-a-convenience-tool">Postman collections as a testing artifact, not just a convenience tool</a></li><li><a href="#environment-variables-testing-across-dev-staging-production-safely">Environment variables — testing across dev/staging/production safely</a></li><li><a href="#automating-systematic-checks-with-postman-s-test-scripts">Automating systematic checks with Postman's test scripts</a></li><li><a href="#newman-running-postman-collections-outside-the-gui">Newman — running Postman collections outside the GUI</a></li><li><a href="#importing-an-openapi-spec-directly-the-fastest-path-to-full-coverage">Importing an OpenAPI spec directly — the fastest path to full coverage</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The api-testing lesson covered a recon-to-report methodology conceptually. This lesson gets genuinely practical about the specific tooling most real-world API testers and developers actually live in day to day — <strong>Postman</strong> and OpenAPI-driven workflows — directly connecting to Path 10's Burp Suite coverage, since Postman functions as the API-specific counterpart to Burp's general web-testing role.</p>
-<h2>Why documentation is itself a security-relevant starting point</h2>
+<h2 id="why-documentation-is-itself-a-security-relevant-starting-point">Why documentation is itself a security-relevant starting point</h2>
 <p>Directly connecting to the api-security-standards-and-frameworks lesson's OpenAPI coverage: a genuinely productive first step when testing any API isn't jumping straight to attack payloads — it's obtaining the most complete, accurate documentation available (an OpenAPI/Swagger spec, a Postman collection shared by the target, or reconstructed documentation from observed traffic) and systematically working through every documented endpoint, parameter, and expected response before improvising anything. Undocumented behavior is genuinely interesting, but documented behavior tested thoroughly and systematically catches the majority of real, common findings.</p>
-<h2>Postman collections as a testing artifact, not just a convenience tool</h2>
+<h2 id="postman-collections-as-a-testing-artifact-not-just-a-convenience-tool">Postman collections as a testing artifact, not just a convenience tool</h2>
 <p>A <strong>Postman collection</strong> — an organized, saved set of API requests, often including example values, authentication setup, and environment variables — serves double duty: it's a genuinely practical way to organize testing work, and it becomes a reusable artifact itself, directly connecting to Path 15's recon-pipeline lesson's "your tooling compounds" principle. A well-organized collection built while testing one API becomes a template accelerating the next similar engagement.</p>
-<h2>Environment variables — testing across dev/staging/production safely</h2>
+<h2 id="environment-variables-testing-across-dev-staging-production-safely">Environment variables — testing across dev/staging/production safely</h2>
 <p>A genuinely important practical habit: using Postman's <strong>environment variables</strong> (a base URL, an auth token, common test IDs) rather than hardcoding specific values into every individual request. This isn't just convenience — directly connecting to Path 14's rules-of-engagement-deep-dive lesson's scope precision, cleanly separating environments through variables meaningfully reduces the risk of accidentally sending a testing payload to a production endpoint when you meant to target staging, a genuinely easy, costly mistake to make with hardcoded URLs scattered across dozens of saved requests.</p>
-<h2>Automating systematic checks with Postman's test scripts</h2>
+<h2 id="automating-systematic-checks-with-postman-s-test-scripts">Automating systematic checks with Postman's test scripts</h2>
 <p>Directly connecting to the api-breach-case-studies lesson's "disciplined basics" theme: Postman supports writing small JavaScript test scripts that run automatically after each request, letting you systematically check for common issues across every endpoint in a collection — verifying every response includes expected security headers, checking that error responses don't leak stack traces or internal paths, or confirming that requesting another user's object ID consistently returns a 403 rather than the object's data (a direct, automatable BOLA check).</p>
-<pre><code class="language-javascript">// Simplified Postman test script sketch
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">javascript</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-javascript">// Simplified Postman test script sketch
 pm.test("No stack trace leaked in error response", function () {
     pm.expect(pm.response.text()).to.not.include("at java.lang");
 });
 pm.test("Object-level authorization enforced", function () {
     pm.response.to.have.status(403);
 });
-</code></pre>
-<h2>Newman — running Postman collections outside the GUI</h2>
+</code></pre></div>
+<h2 id="newman-running-postman-collections-outside-the-gui">Newman — running Postman collections outside the GUI</h2>
 <p>Directly connecting to Path 22's CI/CD security lesson: <strong>Newman</strong> is Postman's command-line collection runner, letting the exact same test scripts and collections built interactively in the GUI run automatically as part of a CI/CD pipeline — meaning a security testing collection built once during a manual engagement can be integrated into automated regression testing, catching a reintroduced BOLA vulnerability the moment a code change reintroduces it, rather than only during periodic manual re-testing.</p>
-<h2>Importing an OpenAPI spec directly — the fastest path to full coverage</h2>
+<h2 id="importing-an-openapi-spec-directly-the-fastest-path-to-full-coverage">Importing an OpenAPI spec directly — the fastest path to full coverage</h2>
 <p>The single most efficient practical workflow this lesson can offer: most modern API testing tools, Postman included, can directly <strong>import an OpenAPI specification</strong> and automatically generate a complete request collection covering every documented endpoint, parameter, and expected response shape — turning what would otherwise be hours of manually recreating each request by hand into minutes, and ensuring genuinely complete coverage of everything the API's own documentation claims exists, directly connecting to the api-versioning-and-shadow-APIs lesson's inventory-completeness concern.</p>
 <p>Why does automating a BOLA check as a Postman test script, then running it repeatedly via Newman in CI/CD, provide meaningfully more value than a single manual test performed once during an initial engagement?</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Postman collection</strong> — an organized, reusable set of saved API requests, itself a compounding testing artifact.</li>
 <li><strong>Newman</strong> — Postman's command-line runner, enabling collections to run automatically in CI/CD pipelines.</li>
 <li><strong>OpenAPI import</strong> — automatically generating a complete request collection directly from an API's OpenAPI specification.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Obtaining and systematically working through the most complete available documentation catches the majority of real findings before any improvisation. Postman collections, environment variables, and automated test scripts turn ad-hoc manual testing into an organized, reusable, and eventually automatable workflow. Newman extends that same testing logic into continuous, CI/CD-integrated regression checks, and importing an OpenAPI spec directly is the fastest path to comprehensive endpoint coverage.</p>
 <h3>References</h3>
 <ul>
@@ -158,7 +172,8 @@ pm.test("Object-level authorization enforced", function () {
 <li><a href="https://github.com/postmanlabs/newman">Newman — command-line collection runner</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/api-testing.html">← How to actually test APIs</a><a href="/lesson/21-api-security/api-security-lab.html">API Security Capstone Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

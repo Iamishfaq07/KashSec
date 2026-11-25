@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Mobile Security Fundamentals</nav>
-    <div class="md" id="content"><article><h1>Mobile Security Fundamentals</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html" aria-current="page">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.1 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Mobile Security Fundamentals</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-mobile-security-is-its-own-discipline">Why mobile security is its own discipline</a></li><li><a href="#the-two-major-platforms-at-a-glance">The two major platforms, at a glance</a></li><li><a href="#app-sandboxing-the-core-security-model">App sandboxing — the core security model</a></li><li><a href="#the-permission-model">The permission model</a></li><li><a href="#the-mobile-attack-surface-mapped-to-what-you-already-know">The mobile attack surface, mapped to what you already know</a></li><li><a href="#where-mobile-vulnerabilities-actually-come-from">Where mobile vulnerabilities actually come from</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Everything you've learned so far — web security, network security, Linux — transfers partially to mobile, but mobile apps live in a genuinely different world: a sandboxed, permission-gated environment running on a device the user carries everywhere, constantly handling location, contacts, camera, and payment data. This path adapts everything you know to that specific context.</p>
-<h2>Why mobile security is its own discipline</h2>
+<h2 id="why-mobile-security-is-its-own-discipline">Why mobile security is its own discipline</h2>
 <p>Over half of all internet traffic now originates from mobile devices, and mobile apps routinely handle more sensitive data than their web counterparts — location history, biometric data, contact lists, camera and microphone access. Yet mobile app security testing remains less mature and less consistently practiced than web security testing across the industry, making it a genuinely valuable specialization to build.</p>
-<h2>The two major platforms, at a glance</h2>
+<h2 id="the-two-major-platforms-at-a-glance">The two major platforms, at a glance</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -161,25 +175,25 @@
 </tr>
 </tbody></table></div>
 <p>Android's relative openness is exactly why most of this path's hands-on labs focus there first — it's dramatically more accessible for learning without expensive jailbreak tooling, and the underlying security concepts transfer directly to iOS once you understand them.</p>
-<h2>App sandboxing — the core security model</h2>
+<h2 id="app-sandboxing-the-core-security-model">App sandboxing — the core security model</h2>
 <p>Both platforms enforce <strong>app sandboxing</strong>: every app runs in its own isolated environment with its own private storage, and by default cannot read another app's data or interfere with its execution. This is the mobile equivalent of process isolation and user permissions from Path 03's Linux material — but enforced far more strictly, since mobile apps come from far less trusted sources (any developer can publish to app stores) than the software most people install on a traditional computer.</p>
-<h2>The permission model</h2>
+<h2 id="the-permission-model">The permission model</h2>
 <p>Rather than trusting an app with everything by default, both platforms use <strong>runtime permissions</strong> — an app must explicitly request access to sensitive resources (camera, location, contacts, microphone), and the user grants or denies each one, often individually, often at the moment the app first tries to use it rather than all at once at install time. This is a direct, hands-on illustration of the <strong>principle of least privilege</strong> referenced throughout this course: an app should only be granted the specific access it genuinely needs, nothing more.</p>
 <p>Go to your phone's Settings → Apps → [any app] → Permissions, and look at what it's been granted. You'll likely find at least one app with access that seems disproportionate to what it actually needs (a flashlight app requesting contacts access, for instance) — a genuinely common real-world red flag, and exactly the kind of over-permissioning this path's later lessons teach you to identify and test for deliberately.</p>
-<h2>The mobile attack surface, mapped to what you already know</h2>
+<h2 id="the-mobile-attack-surface-mapped-to-what-you-already-know">The mobile attack surface, mapped to what you already know</h2>
 <p>Every mobile app has roughly four distinct layers worth reasoning about separately, and each maps directly onto a concept from earlier in this course. The <strong>client-side code</strong> itself (the compiled app on the device) is analogous to a desktop application's binary — reverse-engineerable, and never trustworthy to store secrets in, exactly the "never trust the client" principle from Path 05.3, just with the client now living on a device the attacker can physically hold. The <strong>local storage</strong> layer (databases, preference files, cached data sitting on the device) is a genuinely new attack surface with no clean web parallel — a web app's "storage" mostly lives server-side, while a mobile app routinely persists substantial data directly on a device an attacker might gain physical or rooted access to. The <strong>network layer</strong> (API calls to a backend) is almost entirely familiar territory from Path 11 — the same injection, IDOR, and authentication vulnerabilities apply, just reached via a mobile app's traffic instead of a browser's. And the <strong>backend API</strong> itself is, again, just Path 11's entire web security curriculum, since most mobile apps are ultimately thin clients calling the same kinds of REST or GraphQL APIs a web app would.</p>
 <p>Recognising which of these four layers a given finding belongs to is genuinely useful triage — it tells you immediately which earlier path's toolkit and mindset to reach for, rather than treating "mobile security" as an entirely foreign discipline requiring completely new first principles.</p>
-<h2>Where mobile vulnerabilities actually come from</h2>
+<h2 id="where-mobile-vulnerabilities-actually-come-from">Where mobile vulnerabilities actually come from</h2>
 <p>Despite sandboxing and permissions, mobile apps remain vulnerable in ways this path covers in depth: insecure local data storage (sensitive data saved unencrypted where a rooted/jailbroken device — or a stolen, unlocked one — can read it), weak network communication (skipping certificate validation, allowing traffic interception), reverse-engineerable code (since APKs can be decompiled far more easily than most people expect), and the same web-adjacent vulnerabilities from Path 11 wherever an app embeds a web view or talks to a backend API.</p>
 <p>Why does mobile app sandboxing alone not guarantee an app's data is actually safe, even though it prevents other apps from directly reading it?</p>
-<details><summary>Show answer</summary>Sandboxing only protects data <em>from other apps</em> on the same device under normal conditions — it says nothing about whether the data itself is stored securely within the app's own sandbox. If an app stores sensitive data in plain text inside its private storage, that data is still exposed to anyone with physical access to an unlocked device, anyone who can extract a backup of the device, or — critically — anyone using a rooted or jailbroken device, where the sandboxing boundary itself can be bypassed entirely. Sandboxing narrows <em>who</em> can normally reach the data; it does nothing to protect the data's confidentiality once that boundary is crossed, which is exactly why proper encryption of sensitive local data (covered later in this path) remains essential regardless of sandboxing.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Sandboxing only protects data <em>from other apps</em> on the same device under normal conditions — it says nothing about whether the data itself is stored securely within the app's own sandbox. If an app stores sensitive data in plain text inside its private storage, that data is still exposed to anyone with physical access to an unlocked device, anyone who can extract a backup of the device, or — critically — anyone using a rooted or jailbroken device, where the sandboxing boundary itself can be bypassed entirely. Sandboxing narrows <em>who</em> can normally reach the data; it does nothing to protect the data's confidentiality once that boundary is crossed, which is exactly why proper encryption of sensitive local data (covered later in this path) remains essential regardless of sandboxing.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Sandboxing</strong> — isolating each app's process and storage from every other app by default.</li>
 <li><strong>Runtime permissions</strong> — explicit, often individually-grantable user consent for sensitive resource access.</li>
 <li><strong>APK / IPA</strong> — the packaged app file formats for Android and iOS respectively.</li>
 <li><strong>Principle of least privilege</strong> — granting only the minimum access genuinely required, applied here to app permissions.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Mobile security adapts core concepts from earlier in this course (sandboxing, least privilege, network security) to a distinct platform context.</li>
 <li>Android and iOS differ significantly in openness, but share the same core sandboxing and permission-based security model.</li>
@@ -193,7 +207,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">Android Permissions Deep Dive</a></p>
 <nav class="pager"><span></span><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">Android Permissions Deep Dive →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

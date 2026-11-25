@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,44 +119,58 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/00-fresher-basics/">Path 00 — Computer Basics &amp; Security Mindset</a> · Files, folders &amp; organizing yourself</nav>
-    <div class="md" id="content"><article><h1>Files, folders &amp; organizing yourself</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 00: Computer Basics &amp; Security Mindset</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/00-fresher-basics/what-is-a-computer.html">00.1 What is a computer really?</a></li><li><a href="/lesson/00-fresher-basics/how-internet-works.html">00.2 How the internet works</a></li><li><a href="/lesson/00-fresher-basics/how-to-use-a-browser-safely.html">00.3 Using your web browser safely</a></li><li><a href="/lesson/00-fresher-basics/wifi-and-connecting-safely.html">00.4 Wi-Fi &amp; connecting safely</a></li><li><a href="/lesson/00-fresher-basics/files-folders-you.html" aria-current="page">00.5 Files, folders &amp; organizing yourself</a></li><li><a href="/lesson/00-fresher-basics/understanding-updates-and-backups.html">00.6 Updates &amp; backups: the boring habits that save you</a></li><li><a href="/lesson/00-fresher-basics/email-basics-and-safety.html">00.7 Email basics &amp; safety</a></li><li><a href="/lesson/00-fresher-basics/passwords-accounts.html">00.8 Passwords &amp; accounts basics</a></li><li><a href="/lesson/00-fresher-basics/common-tech-scams-for-beginners.html">00.9 Common tech scams for beginners</a></li><li><a href="/lesson/00-fresher-basics/staying-safe-online.html">00.10 Staying safe online</a></li><li><a href="/lesson/00-fresher-basics/building-good-digital-habits.html">00.11 Building good digital habits</a></li><li><a href="/lesson/00-fresher-basics/how-to-learn-tech.html">00.12 How to learn tech effectively</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/00-fresher-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 00: Computer Basics &amp; Security Mindset</a> &nbsp;·&nbsp; Sub-lesson 00.5 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Files, folders &amp; organizing yourself</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-core-building-blocks">The core building blocks</a></li><li><a href="#absolute-vs-relative-paths">Absolute vs. relative paths</a></li><li><a href="#hidden-files-more-relevant-to-security-than-you-d-think">Hidden files — more relevant to security than you'd think</a></li><li><a href="#file-extensions-can-lie">File extensions can lie</a></li><li><a href="#file-permissions-a-brief-preview">File permissions — a brief preview</a></li><li><a href="#metadata-the-hidden-data-inside-your-files">Metadata — the hidden data inside your files</a></li><li><a href="#archives-and-compression-files-within-files">Archives and compression — files within files</a></li><li><a href="#cloud-sync-folders-convenience-with-a-privacy-tradeoff">Cloud sync folders — convenience with a privacy tradeoff</a></li><li><a href="#hands-on-lab-build-your-own-organized-structure">🧪 Hands-on lab — build your own organized structure</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This lesson looks basic — and it is — but skipping it is one of the most common reasons beginners get stuck later in this course. Nearly every hands-on lab from here on involves navigating folders, running scripts from the right location, and finding files by their path. Get comfortable with this now and everything downstream gets easier.</p>
-<h2>The core building blocks</h2>
+<h2 id="the-core-building-blocks">The core building blocks</h2>
 <ul>
 <li><strong>File</strong> — a single unit of data: a document, a photo, a script, a video. Every file has a <strong>name</strong> and usually an <strong>extension</strong> (the part after the dot, like <code>.txt</code>, <code>.jpg</code>, <code>.py</code>) that hints at what type of file it is and which program should open it.</li>
 <li><strong>Folder (directory)</strong> — a container that holds files and other folders, used purely for organization. Folders can be nested inside other folders, forming a tree.</li>
 <li><strong>Path</strong> — the full "address" of a file or folder, describing exactly where it lives in that tree.</li>
 </ul>
-<h2>Absolute vs. relative paths</h2>
+<h2 id="absolute-vs-relative-paths">Absolute vs. relative paths</h2>
 <p>There are two ways to describe where a file lives:</p>
 <ul>
 <li><strong>Absolute path</strong> — the full address starting from the very top (the "root"). On Windows: <code>C:\Users\You\Documents\MySecurityNotes\notes.txt</code>. On macOS/Linux: <code>/Users/you/Documents/MySecurityNotes/notes.txt</code>.</li>
 <li><strong>Relative path</strong> — the address <em>relative to where you currently are</em>. If you're already inside the <code>Documents</code> folder, you could just refer to <code>MySecurityNotes/notes.txt</code>.</li>
 </ul>
 <p>You'll see both constantly once you start using the command line (covered in depth in Path 03 — Linux &amp; Operating Systems), and understanding the difference now will save you real confusion later.</p>
-<h2>Hidden files — more relevant to security than you'd think</h2>
+<h2 id="hidden-files-more-relevant-to-security-than-you-d-think">Hidden files — more relevant to security than you'd think</h2>
 <p>Most operating systems hide certain files by default — usually configuration files that regular users don't need to touch. On macOS/Linux, any file starting with a dot (like <code>.bashrc</code> or <code>.ssh</code>) is hidden by default. This matters in security because:</p>
 <ul>
 <li>Attackers sometimes hide malicious files by naming them like normal hidden system files, hoping you won't look closely.</li>
 <li>Sensitive configuration — like saved passwords for tools, API keys, or SSH credentials — often lives in these hidden files, which is exactly why they're a common target once an attacker gains access to a machine.</li>
 </ul>
 <p>:::</p>
-<h2>File extensions can lie</h2>
+<h2 id="file-extensions-can-lie">File extensions can lie</h2>
 <p>An extension is just a <em>hint</em>, not a guarantee, about what a file actually is — the operating system mostly trusts it, and so does the human looking at it. Attackers exploit this constantly:</p>
 <p>:::danger Double extensions and disguised malware
 A file named <code>invoice.pdf.exe</code> might display with just a PDF icon on a system configured to hide "known" extensions — tricking a victim into thinking they're opening a harmless PDF when they're actually launching an executable program. Always be suspicious of unexpected attachments, and configure your OS to always show full file extensions (Windows: File Explorer → View → check "File name extensions").</p>
-<h2>File permissions — a brief preview</h2>
+<h2 id="file-permissions-a-brief-preview">File permissions — a brief preview</h2>
 <p>Every file also has <strong>permissions</strong> attached to it — rules about who can read, write, or execute it. On a shared or multi-user computer, this is what stops one user from reading another's private documents by default. Path 03 covers Linux's permission model (<code>rwx</code>, <code>chmod</code>) in full depth once you're comfortable in a terminal, but the underlying idea is simple even now: a file isn't just data, it's data <em>plus a set of rules about who's allowed to touch it</em>, and those rules are exactly what an attacker is trying to bypass whenever you hear about a "privilege escalation" or "unauthorized access" vulnerability later in this course.</p>
-<h2>Metadata — the hidden data inside your files</h2>
+<h2 id="metadata-the-hidden-data-inside-your-files">Metadata — the hidden data inside your files</h2>
 <p>Beyond a file's visible content, many file types carry <strong>metadata</strong> — extra information embedded inside the file itself, often invisible unless you specifically look for it. The most well-known example is <strong>EXIF data</strong> in photos: modern phone cameras automatically embed the exact date, time, camera model, and — critically — often the precise <strong>GPS coordinates</strong> of where a photo was taken, directly inside the image file.</p>
 <p>Posting a photo online without stripping its EXIF data can reveal your home address, workplace, or real-time location to anyone who downloads and inspects the file — a genuinely real privacy risk, and directly relevant to Path 09's digital footprint lesson later in this course. Most social media platforms strip this data automatically on upload, but messaging apps and direct file sharing often don't. Check your phone's camera settings for an option to disable location tagging, or use a metadata-removal tool before sharing sensitive photos elsewhere.</p>
-<h2>Archives and compression — files within files</h2>
+<h2 id="archives-and-compression-files-within-files">Archives and compression — files within files</h2>
 <p>A <strong>compressed archive</strong> (<code>.zip</code>, <code>.tar.gz</code>, and similar) packages multiple files into one, often shrinking their total size in the process. These are genuinely useful for organizing and sharing, but worth knowing as a security-relevant format too: archives are a common way malware gets smuggled past email filters (some scanners don't automatically inspect <em>inside</em> a zip file), and a maliciously crafted archive can sometimes exploit flaws in the software that unpacks it — always be as cautious opening an unexpected <code>.zip</code> attachment as you would an unexpected executable.</p>
-<h2>Cloud sync folders — convenience with a privacy tradeoff</h2>
+<h2 id="cloud-sync-folders-convenience-with-a-privacy-tradeoff">Cloud sync folders — convenience with a privacy tradeoff</h2>
 <p>Services like Google Drive, iCloud, OneDrive, and Dropbox create a special folder on your computer that automatically uploads and syncs its contents — genuinely convenient, but worth understanding clearly: anything placed in that folder is no longer <em>only</em> on your device, it's also stored on the provider's servers (and any other device you've linked to the same account). Sensitive files (the <code>certifications</code> folder from this lesson's lab, for instance) deserve a moment's thought about whether cloud sync is appropriate for them, or whether they're better kept local-only.</p>
-<h2>🧪 Hands-on lab — build your own organized structure</h2>
+<h2 id="hands-on-lab-build-your-own-organized-structure">🧪 Hands-on lab — build your own organized structure</h2>
 <ol>
 <li>Create a new top-level folder called <code>MySecurityNotes</code> somewhere convenient (like your Documents folder).</li>
 <li>Inside it, create three subfolders: <code>labs</code>, <code>notes</code>, and <code>certificates</code>.</li>
@@ -167,7 +181,7 @@ A file named <code>invoice.pdf.exe</code> might display with just a PDF icon on 
 <li>Right-click any file on your system and check its permissions/properties (Windows: Properties → Security tab; macOS: Get Info → Sharing &amp; Permissions) — you don't need to change anything, just notice that this concept exists and is already actively protecting your files today.</li>
 </ol>
 <p>Why is "always show file extensions" considered a security best practice, rather than just a cosmetic preference?</p>
-<details><summary>Show answer</summary>When extensions are hidden, an attacker can name a malicious executable something like <code>photo.jpg.exe</code>, and depending on OS settings, it may display to the victim as simply <code>photo.jpg</code> with an image-like icon — hiding the fact that it's actually a runnable program. Showing full extensions removes that disguise: you'd immediately see <code>photo.jpg.exe</code> and recognize it as suspicious. It's a small setting that closes off an entire category of social-engineering trick.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>When extensions are hidden, an attacker can name a malicious executable something like <code>photo.jpg.exe</code>, and depending on OS settings, it may display to the victim as simply <code>photo.jpg</code> with an image-like icon — hiding the fact that it's actually a runnable program. Showing full extensions removes that disguise: you'd immediately see <code>photo.jpg.exe</code> and recognize it as suspicious. It's a small setting that closes off an entire category of social-engineering trick.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>File</strong> — a single unit of stored data, identified by a name and extension.</li>
 <li><strong>Folder / directory</strong> — a container for organizing files and other folders.</li>
@@ -178,7 +192,7 @@ A file named <code>invoice.pdf.exe</code> might display with just a PDF icon on 
 <li><strong>File permissions</strong> — rules attached to a file governing who can read, write, or execute it.</li>
 <li><strong>Metadata / EXIF data</strong> — hidden information embedded inside a file, such as a photo's GPS location.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Files and folders form a tree structure, navigated via paths — absolute (from the root) or relative (from where you are).</li>
 <li>Hidden files are common on every OS and often hold sensitive configuration data.</li>
@@ -194,7 +208,8 @@ A file named <code>invoice.pdf.exe</code> might display with just a PDF icon on 
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/00-fresher-basics/understanding-updates-and-backups.html">Updates &amp; backups: the boring habits that save you</a></p>
 <nav class="pager"><a href="/lesson/00-fresher-basics/wifi-and-connecting-safely.html">← Wi-Fi &amp; connecting safely</a><a href="/lesson/00-fresher-basics/understanding-updates-and-backups.html">Updates &amp; backups: the boring habits that save you →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

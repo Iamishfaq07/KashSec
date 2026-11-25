@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/01-introduction/">Path 01 — Introduction to Cybersecurity</a> · What is cybersecurity?</nav>
-    <div class="md" id="content"><article><h1>What is cybersecurity?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 01: Introduction to Cybersecurity</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/01-introduction/what-is-cybersecurity.html" aria-current="page">01.1 What is cybersecurity?</a></li><li><a href="/lesson/01-introduction/why-it-matters.html">01.2 Why it matters to you</a></li><li><a href="/lesson/01-introduction/cia-triad-explained.html">01.3 The CIA Triad: the three things security actually protects</a></li><li><a href="/lesson/01-introduction/types-of-hackers.html">01.4 Types of hackers &amp; careers</a></li><li><a href="/lesson/01-introduction/common-cyberattacks-overview.html">01.5 A tour of common cyberattacks</a></li><li><a href="/lesson/01-introduction/the-golden-rule.html">01.6 The golden rule: permission</a></li><li><a href="/lesson/01-introduction/cybersecurity-laws-and-ethics.html">01.7 Cybersecurity laws &amp; ethics, beyond the golden rule</a></li><li><a href="/lesson/01-introduction/security-frameworks-intro.html">01.8 Security frameworks: a beginner's map</a></li><li><a href="/lesson/01-introduction/how-to-learn.html">01.9 How to actually learn this</a></li><li><a href="/lesson/01-introduction/building-a-home-lab.html">01.10 Building your first home lab</a></li><li><a href="/lesson/01-introduction/joining-the-community.html">01.11 Joining the security community</a></li><li><a href="/lesson/01-introduction/security-mindset-lab.html">01.12 Security Mindset Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/01-introduction/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 01: Introduction to Cybersecurity</a> &nbsp;·&nbsp; Sub-lesson 01.1 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is cybersecurity?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#start-with-something-you-already-understand-your-home">Start with something you already understand: your home</a></li><li><a href="#the-definition">The definition</a></li><li><a href="#what-exactly-are-we-protecting">What exactly are we protecting?</a></li><li><a href="#who-are-we-protecting-it-from">Who are we protecting it from?</a></li><li><a href="#a-brief-origin-story-where-this-field-actually-came-from">A brief origin story — where this field actually came from</a></li><li><a href="#the-attack-surface-keeps-growing">The attack surface keeps growing</a></li><li><a href="#why-the-field-even-exists">Why the field even exists</a></li><li><a href="#security-is-a-process-not-a-product">Security is a process, not a product</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Welcome to your very first sub-lesson. We're going to assume you know <strong>absolutely nothing</strong> about this subject — and that's exactly right. By the end of this short lesson you'll understand what cybersecurity actually is, why it exists, and the handful of ideas everything else in the field is built on.</p>
 <p>Understanding the <em>shape</em> of the field before diving into tools makes everything that follows click faster. Take your time here — nothing needs memorising, only understanding.</p>
-<h2>Start with something you already understand: your home</h2>
+<h2 id="start-with-something-you-already-understand-your-home">Start with something you already understand: your home</h2>
 <p>Think about how you protect your home. You lock the front door. You might have a fence, a camera, or a dog. You decide who gets a spare key — family, a trusted neighbour — but not a random stranger on the street. And if you own something especially valuable, like documents or jewellery, you might lock those in a safe as a second layer inside the first.</p>
 <p>Notice how many different ideas are quietly at work there:</p>
 <ul>
@@ -135,12 +149,12 @@
 <li><strong>Accepting you can't be perfect</strong> — you also have insurance in case.</li>
 </ul>
 <p>You do all this almost without thinking, because protecting what matters is a deeply human instinct. Hold onto that feeling — it maps perfectly onto our subject.</p>
-<h2>The definition</h2>
+<h2 id="the-definition">The definition</h2>
 <blockquote>
 <p><strong>Cybersecurity is the practice of protecting digital things — computers, phones, websites, apps, and the information inside them — from people who want to steal, damage, spy on, or misuse them.</strong></p>
 </blockquote>
 <p>It's that same home-protecting instinct, applied to the digital world. Every technique you'll ever learn is a digital version of a lock, a camera, a key policy, or a safe.</p>
-<h2>What exactly are we protecting?</h2>
+<h2 id="what-exactly-are-we-protecting">What exactly are we protecting?</h2>
 <p>There are three broad things worth guarding. Almost every topic later in this course is really about defending one of these three:</p>
 <p><em>[The three pillars of cybersecurity]</em></p>
 <p>Let's unpack each one:</p>
@@ -150,7 +164,7 @@
 <li><strong>Access — the rules about who can do what.</strong> Making sure only the right people can open the right doors. A surprising number of real breaches are simply <em>someone getting access they were never supposed to have</em> — an employee who sees files they shouldn't, or a stranger who slips into an admin account.</li>
 </ol>
 <p>A handy shorthand you'll meet in Path 10 is the <strong>CIA triad</strong> — Confidentiality, Integrity, Availability — a more formal way of saying "keep data secret, keep it correct, and keep it available." Just the vocabulary here; we'll unpack it properly later.</p>
-<h2>Who are we protecting it from?</h2>
+<h2 id="who-are-we-protecting-it-from">Who are we protecting it from?</h2>
 <p>The people who try to break in are called <strong>attackers</strong> or <strong>threat actors</strong>. Forget the movie image of a lone genius in a hoodie. In reality they're more often:</p>
 <ul>
 <li><strong>Organised criminal groups</strong> who treat hacking as a business.</li>
@@ -159,11 +173,11 @@
 <li>Occasionally, <strong>nation-states</strong> with huge budgets, patience, and stealth.</li>
 </ul>
 <p>You'll meet each type properly in sub-lesson <strong>1.3</strong>.</p>
-<h2>A brief origin story — where this field actually came from</h2>
+<h2 id="a-brief-origin-story-where-this-field-actually-came-from">A brief origin story — where this field actually came from</h2>
 <p>Cybersecurity as a distinct discipline is younger than you might expect. In 1988, a graduate student released a self-replicating program onto the fledgling internet — intended as an experiment, not an attack — but a bug in its code caused it to spread far more aggressively than planned, slowing or crashing roughly 10% of the internet's then-tiny number of connected machines. This became known as the <strong>Morris Worm</strong>, and it's widely considered the moment the world realized networked computers needed <em>dedicated</em>, ongoing defense — directly leading to the creation of the first Computer Emergency Response Team (CERT) that same year. Every SOC, every CERT, and every "incident response" job title you'll encounter throughout this course traces its lineage back to exactly this kind of realization.</p>
-<h2>The attack surface keeps growing</h2>
+<h2 id="the-attack-surface-keeps-growing">The attack surface keeps growing</h2>
 <p>A useful, recurring concept worth introducing early: your <strong>attack surface</strong> is the total sum of everywhere an attacker could possibly try to get in — every device, every account, every piece of software you use. Decades ago, that surface was small: a handful of computers, mostly disconnected from each other. Today it includes your phone, your smart TV, your car's onboard computer, your doorbell camera, your fitness watch, and dozens of cloud accounts — a category of connected everyday devices broadly called the <strong>Internet of Things (IoT)</strong>. Every new connected device is a new potential entry point, which is exactly why the field keeps expanding rather than ever feeling "finished."</p>
-<h2>Why the field even exists</h2>
+<h2 id="why-the-field-even-exists">Why the field even exists</h2>
 <p>A century ago, almost everything valuable was physical, so all security was physical: locks, walls, guards. Today, enormous parts of your life are digital.</p>
 <ul>
 <li>Your <strong>money</strong> is numbers in a bank's computer.</li>
@@ -171,12 +185,12 @@
 <li>Your <strong>identity</strong> is spread across dozens of online accounts.</li>
 </ul>
 <p>As our valuables moved into computers, a new kind of protection had to be invented to guard them there. <strong>That protection is cybersecurity — and because the digital world keeps growing, so does the need for people who understand it.</strong></p>
-<h2>Security is a process, not a product</h2>
+<h2 id="security-is-a-process-not-a-product">Security is a process, not a product</h2>
 <p>One more idea worth planting early, since it will save you real frustration later: there is no single tool, setting, or product you can buy or install that makes something "secure" once and for all. A locked door can still be picked; a firewall can still be misconfigured; a strong password can still be phished. Security is better understood as an ongoing <strong>process</strong> — a continuous cycle of assessing risk, applying layered defenses (a concept called <strong>defense in depth</strong>, which you'll see formalized throughout later paths), monitoring for problems, and adapting as new threats emerge. Anyone who tells you a single product makes you "hacker-proof" is, at best, oversimplifying.</p>
 <p>You do not need to be a genius or a "maths person." Cybersecurity is mostly curiosity, logical thinking, and patience. Every expert you've heard of started exactly where you are now.</p>
 <p>In one sentence and without looking, what are the <strong>three broad things</strong> cybersecurity protects?</p>
 <details><summary>Show answer</summary>Data (information), systems (machines), and access (who can do what).</details><p>List every internet-connected device you personally own or regularly use — don't stop at your phone and laptop; think about smart home devices, wearables, your car, and gaming consoles. For each one, note in one phrase what would happen if an attacker gained control of it. Most people are surprised by how long this list actually is.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Cybersecurity</strong> — protecting digital things from digital threats.</li>
 <li><strong>Data</strong> — information (photos, passwords, records).</li>
@@ -186,7 +200,7 @@
 <li><strong>Attack surface</strong> — the total sum of everywhere an attacker could possibly attempt entry.</li>
 <li><strong>Defense in depth</strong> — layering multiple independent security controls rather than relying on any single one.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Cybersecurity is protecting digital things, the same instinct as locking a home.</li>
 <li>We protect <strong>data</strong>, <strong>systems</strong>, and <strong>access</strong>.</li>
@@ -205,7 +219,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/01-introduction/why-it-matters.html">Why it matters to you</a></p>
 <nav class="pager"><span></span><a href="/lesson/01-introduction/why-it-matters.html">Why it matters to you →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

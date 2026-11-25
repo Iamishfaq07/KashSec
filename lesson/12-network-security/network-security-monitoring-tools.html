@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,28 +119,42 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Network Security Monitoring Tools</nav>
-    <div class="md" id="content"><article><h1>Network Security Monitoring Tools</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html" aria-current="page">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.10 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Network Security Monitoring Tools</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#zeek-formerly-bro-network-traffic-analysis">Zeek (formerly Bro): network traffic analysis</a></li><li><a href="#suricata-signature-based-and-behavioral-detection">Suricata: signature-based and behavioral detection</a></li><li><a href="#security-onion-a-complete-pre-built-monitoring-platform">Security Onion: a complete, pre-built monitoring platform</a></li><li><a href="#why-these-tools-matter-beyond-just-more-logging">Why these tools matter beyond just &quot;more logging&quot;</a></li><li><a href="#how-these-tools-connect-to-siem">How these tools connect to SIEM</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The IDS/IPS/SIEM lesson covered the concepts. This lesson names the actual, widely-used tools implementing them — genuinely useful vocabulary for reading job postings and real security operations documentation.</p>
-<h2>Zeek (formerly Bro): network traffic analysis</h2>
+<h2 id="zeek-formerly-bro-network-traffic-analysis">Zeek (formerly Bro): network traffic analysis</h2>
 <p><strong>Zeek</strong> doesn't work like a traditional signature-based IDS — instead of just matching known attack patterns, it generates detailed, structured logs of network activity (connections, DNS queries, HTTP transactions, and more), turning raw traffic into a genuinely queryable dataset. This directly extends the network-forensics lesson's manual pcap analysis into something automated and continuous, running against live traffic rather than a single after-the-fact capture.</p>
-<h2>Suricata: signature-based and behavioral detection</h2>
+<h2 id="suricata-signature-based-and-behavioral-detection">Suricata: signature-based and behavioral detection</h2>
 <p><strong>Suricata</strong> is an open-source IDS/IPS engine, genuinely comparable to the classic Snort tool the ids-ips-siem lesson likely mentioned, but built with multi-threading and modern protocol support in mind — capable of both signature-based detection (matching known attack patterns) and some behavioral analysis.</p>
-<h2>Security Onion: a complete, pre-built monitoring platform</h2>
+<h2 id="security-onion-a-complete-pre-built-monitoring-platform">Security Onion: a complete, pre-built monitoring platform</h2>
 <p><strong>Security Onion</strong> bundles Zeek, Suricata, and several other monitoring and analysis tools into a single, pre-configured Linux distribution — genuinely practical for a small organization or a home lab wanting real network security monitoring without assembling and integrating each individual tool from scratch, directly connecting to Path 03's distro-choice lesson.</p>
-<h2>Why these tools matter beyond just "more logging"</h2>
+<h2 id="why-these-tools-matter-beyond-just-more-logging">Why these tools matter beyond just "more logging"</h2>
 <p>Directly connecting to Path 08's logging-monitoring lesson's core point: monitoring tools only provide value if they're actually configured to capture the <em>right</em> signal and someone is positioned to act on the alerts they generate. A Security Onion deployment that nobody ever reviews provides essentially the same real-world protection as no monitoring at all — the tool itself is necessary but not sufficient, exactly the "controls need enforcement and measurement" theme from Path 10.</p>
-<h2>How these tools connect to SIEM</h2>
+<h2 id="how-these-tools-connect-to-siem">How these tools connect to SIEM</h2>
 <p>A SIEM (from the ids-ips-siem lesson) typically ingests logs and alerts <em>from</em> tools like Zeek and Suricata, correlating network-level signals with the host-level logs from Path 03 and Path 07 into a single, unified view — no individual tool alone provides the complete picture an analyst actually needs during an investigation.</p>
 <p>Why does Zeek's approach — generating detailed structured logs rather than only matching known attack signatures — provide value a purely signature-based IDS can't?</p>
-<details><summary>Show answer</summary>A purely signature-based tool can only alert on patterns it already knows to look for — a genuinely novel attack technique, or one deliberately crafted to avoid a known signature, sails straight through undetected. Zeek's structured logging approach instead captures a detailed, queryable record of what actually happened on the network — every connection, every DNS query — regardless of whether any specific pattern within it matches a known attack signature. This means an analyst can retroactively investigate a newly-disclosed vulnerability or attack technique against historical Zeek logs, even if no signature existed to catch it in real time when it actually occurred, and can spot genuinely novel anomalies (unusual connection patterns, unexpected protocol usage) that a signature-only tool would have no way to flag at all.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A purely signature-based tool can only alert on patterns it already knows to look for — a genuinely novel attack technique, or one deliberately crafted to avoid a known signature, sails straight through undetected. Zeek's structured logging approach instead captures a detailed, queryable record of what actually happened on the network — every connection, every DNS query — regardless of whether any specific pattern within it matches a known attack signature. This means an analyst can retroactively investigate a newly-disclosed vulnerability or attack technique against historical Zeek logs, even if no signature existed to catch it in real time when it actually occurred, and can spot genuinely novel anomalies (unusual connection patterns, unexpected protocol usage) that a signature-only tool would have no way to flag at all.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Zeek</strong> — a network security monitoring tool generating detailed, structured logs of traffic activity rather than relying purely on signature matching.</li>
 <li><strong>Suricata</strong> — an open-source IDS/IPS engine supporting both signature-based and behavioral detection.</li>
 <li><strong>Security Onion</strong> — a pre-configured Linux distribution bundling several network monitoring tools together.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Zeek, Suricata, and Security Onion are the standard open-source tools implementing the IDS/IPS/SIEM concepts covered in the previous lesson.</li>
 <li>Zeek's structured-logging approach provides value beyond pure signature matching, enabling retroactive investigation of threats that didn't have a known signature at the time they occurred.</li>
@@ -148,7 +162,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/network-access-control.html">Network Access Control (NAC)</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/ids-ips-siem.html">← IDS, IPS &amp; SIEM</a><a href="/lesson/12-network-security/network-access-control.html">Network Access Control (NAC) →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

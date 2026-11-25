@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,39 +119,53 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/00-fresher-basics/">Path 00 — Computer Basics &amp; Security Mindset</a> · Building good digital habits</nav>
-    <div class="md" id="content"><article><h1>Building good digital habits</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 00: Computer Basics &amp; Security Mindset</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/00-fresher-basics/what-is-a-computer.html">00.1 What is a computer really?</a></li><li><a href="/lesson/00-fresher-basics/how-internet-works.html">00.2 How the internet works</a></li><li><a href="/lesson/00-fresher-basics/how-to-use-a-browser-safely.html">00.3 Using your web browser safely</a></li><li><a href="/lesson/00-fresher-basics/wifi-and-connecting-safely.html">00.4 Wi-Fi &amp; connecting safely</a></li><li><a href="/lesson/00-fresher-basics/files-folders-you.html">00.5 Files, folders &amp; organizing yourself</a></li><li><a href="/lesson/00-fresher-basics/understanding-updates-and-backups.html">00.6 Updates &amp; backups: the boring habits that save you</a></li><li><a href="/lesson/00-fresher-basics/email-basics-and-safety.html">00.7 Email basics &amp; safety</a></li><li><a href="/lesson/00-fresher-basics/passwords-accounts.html">00.8 Passwords &amp; accounts basics</a></li><li><a href="/lesson/00-fresher-basics/common-tech-scams-for-beginners.html">00.9 Common tech scams for beginners</a></li><li><a href="/lesson/00-fresher-basics/staying-safe-online.html">00.10 Staying safe online</a></li><li><a href="/lesson/00-fresher-basics/building-good-digital-habits.html" aria-current="page">00.11 Building good digital habits</a></li><li><a href="/lesson/00-fresher-basics/how-to-learn-tech.html">00.12 How to learn tech effectively</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/00-fresher-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 00: Computer Basics &amp; Security Mindset</a> &nbsp;·&nbsp; Sub-lesson 00.11 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Building good digital habits</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-habits-beat-knowledge-alone">Why habits beat knowledge alone</a></li><li><a href="#a-simple-weekly-habit-five-minutes-once-a-week">A simple weekly habit: five minutes, once a week</a></li><li><a href="#a-simple-monthly-habit-fifteen-minutes-once-a-month">A simple monthly habit: fifteen minutes, once a month</a></li><li><a href="#the-mindset-that-ties-it-all-together-healthy-skepticism-not-fear">The mindset that ties it all together: healthy skepticism, not fear</a></li><li><a href="#hands-on-lab-build-your-own-routine">🧪 Hands-on lab — build your own routine</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now covered the individual pieces — browsers, Wi-Fi, updates, backups, email, and common scams. This lesson ties them together into a short, repeatable routine, so security becomes a habit rather than something you have to consciously remember every time.</p>
-<h2>Why habits beat knowledge alone</h2>
+<h2 id="why-habits-beat-knowledge-alone">Why habits beat knowledge alone</h2>
 <p>Knowing that you <em>should</em> use unique passwords doesn't automatically mean you <em>will</em>, every single time, under the friction of everyday life. The lessons that stick are the ones turned into small, low-effort routines — the same reason brushing your teeth works better as an automatic habit than as a daily conscious decision.</p>
-<h2>A simple weekly habit: five minutes, once a week</h2>
+<h2 id="a-simple-weekly-habit-five-minutes-once-a-week">A simple weekly habit: five minutes, once a week</h2>
 <ul>
 <li><strong>Check for updates</strong> on your phone, computer, and browser — most are automatic, but a quick glance confirms nothing's stuck pending.</li>
 <li><strong>Glance at any password manager prompts</strong> to update weak or reused passwords it's flagged (a task the passwords lesson set up for you).</li>
 <li><strong>Delete anything you don't recognize</strong> — an app you don't remember installing, a browser extension you forgot about, an old account you no longer use.</li>
 </ul>
-<h2>A simple monthly habit: fifteen minutes, once a month</h2>
+<h2 id="a-simple-monthly-habit-fifteen-minutes-once-a-month">A simple monthly habit: fifteen minutes, once a month</h2>
 <ul>
 <li><strong>Review your account activity</strong> on your primary email and any financial accounts for anything unfamiliar.</li>
 <li><strong>Confirm your backups still work</strong> by opening one restored file, rather than assuming the backup silently succeeded.</li>
 <li><strong>Check Have I Been Pwned</strong> (from the passwords lesson) for any new breaches involving your email address.</li>
 </ul>
-<h2>The mindset that ties it all together: healthy skepticism, not fear</h2>
+<h2 id="the-mindset-that-ties-it-all-together-healthy-skepticism-not-fear">The mindset that ties it all together: healthy skepticism, not fear</h2>
 <p>Every lesson in this path has pointed at the same underlying instinct: <strong>slow down before you act on urgency.</strong> Scam emails, fake tech support calls, and suspicious links all rely on rushing you past your own judgment. This doesn't mean treating every message or website with paranoia — it means building a reflex to pause, verify independently, and check the actual details (a real address, a real phone number) before doing anything that can't be undone.</p>
 <p>Everything in this path — updates, backups, strong unique passwords, 2FA, recognizing pressure tactics — is genuinely achievable by anyone, regardless of technical background. The goal isn't perfection; it's making the handful of highest-leverage habits automatic, so you're protected without having to think hard about it every single day.</p>
-<h2>🧪 Hands-on lab — build your own routine</h2>
+<h2 id="hands-on-lab-build-your-own-routine">🧪 Hands-on lab — build your own routine</h2>
 <ol>
 <li>Pick a recurring time (a specific day of the week, or the first of each month) and set a phone reminder for your new weekly and monthly check-ins.</li>
 <li>Write down your own three-item weekly checklist and three-item monthly checklist, based on this lesson, in whatever format you'll actually reopen (a notes app, a sticky note).</li>
 <li>Do your first weekly check-in right now, using the list above.</li>
 </ol>
 <p>Why does turning security practices into a scheduled habit work better than "just remembering to do it"?</p>
-<details><summary>Show answer</summary>Relying on memory alone means security tasks compete with everything else you have to remember, and they consistently lose out under everyday pressure and distraction — which is exactly why so many people know they *should* use unique passwords or check for updates but don't actually do it consistently. A scheduled, low-effort routine removes that decision entirely: it happens at a fixed time regardless of how busy or distracted you are that day, the same way a recurring habit like brushing your teeth doesn't require daily willpower once it's established.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Relying on memory alone means security tasks compete with everything else you have to remember, and they consistently lose out under everyday pressure and distraction — which is exactly why so many people know they *should* use unique passwords or check for updates but don't actually do it consistently. A scheduled, low-effort routine removes that decision entirely: it happens at a fixed time regardless of how busy or distracted you are that day, the same way a recurring habit like brushing your teeth doesn't require daily willpower once it's established.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Security habit</strong> — a small, repeatable routine that maintains protection without requiring active daily decision-making.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Knowledge alone doesn't reliably change behavior — turning security practices into a scheduled routine does.</li>
 <li>A short weekly check (updates, password manager prompts) and monthly check (account activity, backup verification, breach checks) cover most of what matters.</li>
@@ -160,7 +174,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/00-fresher-basics/how-to-learn-tech.html">How to learn tech effectively</a></p>
 <nav class="pager"><a href="/lesson/00-fresher-basics/staying-safe-online.html">← Staying safe online</a><a href="/lesson/00-fresher-basics/how-to-learn-tech.html">How to learn tech effectively →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,15 +119,29 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/01-introduction/">Path 01 — Introduction to Cybersecurity</a> · How to actually learn this</nav>
-    <div class="md" id="content"><article><h1>How to actually learn this (and not give up)</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 01: Introduction to Cybersecurity</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/01-introduction/what-is-cybersecurity.html">01.1 What is cybersecurity?</a></li><li><a href="/lesson/01-introduction/why-it-matters.html">01.2 Why it matters to you</a></li><li><a href="/lesson/01-introduction/cia-triad-explained.html">01.3 The CIA Triad: the three things security actually protects</a></li><li><a href="/lesson/01-introduction/types-of-hackers.html">01.4 Types of hackers &amp; careers</a></li><li><a href="/lesson/01-introduction/common-cyberattacks-overview.html">01.5 A tour of common cyberattacks</a></li><li><a href="/lesson/01-introduction/the-golden-rule.html">01.6 The golden rule: permission</a></li><li><a href="/lesson/01-introduction/cybersecurity-laws-and-ethics.html">01.7 Cybersecurity laws &amp; ethics, beyond the golden rule</a></li><li><a href="/lesson/01-introduction/security-frameworks-intro.html">01.8 Security frameworks: a beginner's map</a></li><li><a href="/lesson/01-introduction/how-to-learn.html" aria-current="page">01.9 How to actually learn this</a></li><li><a href="/lesson/01-introduction/building-a-home-lab.html">01.10 Building your first home lab</a></li><li><a href="/lesson/01-introduction/joining-the-community.html">01.11 Joining the security community</a></li><li><a href="/lesson/01-introduction/security-mindset-lab.html">01.12 Security Mindset Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/01-introduction/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 01: Introduction to Cybersecurity</a> &nbsp;·&nbsp; Sub-lesson 01.9 &nbsp;·&nbsp; <time datetime="2026-10-28">Updated Oct 28, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>How to actually learn this (and not give up)</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#habit-1-build-the-base-before-the-fun">Habit 1 — Build the base before the fun</a></li><li><a href="#habit-2-learn-by-doing-not-just-reading">Habit 2 — Learn by doing, not just reading</a></li><li><a href="#habit-3-take-notes-like-a-professional">Habit 3 — Take notes like a professional</a></li><li><a href="#habit-4-get-comfortable-being-stuck">Habit 4 — Get comfortable being stuck</a></li><li><a href="#avoiding-tutorial-hell">Avoiding &quot;tutorial hell&quot;</a></li><li><a href="#habit-5-go-slow-to-go-fast">Habit 5 — Go slow to go fast</a></li><li><a href="#habit-6-join-a-community">Habit 6 — Join a community</a></li><li><a href="#lab-set-up-your-notes">🧪 Lab — Set up your notes</a></li><li><a href="#you-ve-finished-path-01">🎉 You've finished Path 01</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Cybersecurity takes practice. You do not need to understand everything on the first try. Start with one short lesson, try one example, and come back to it later.</p>
 <p>Set aside 15–30 minutes. Read one section, try its example in a safe lab, and write down what you learned. A small routine is easier to keep.</p>
-<h2>Habit 1 — Build the base before the fun</h2>
+<h2 id="habit-1-build-the-base-before-the-fun">Habit 1 — Build the base before the fun</h2>
 <p>It's tempting to jump straight to "hacking." Resist it. The people who last are the ones who first understand <strong>networking, Linux, and how the web works.</strong> Skipping these is the single biggest reason beginners plateau and feel stuck — they can run a tool but have no idea what it's actually doing.</p>
 <p>That's exactly why this course spends its early paths on foundations. <strong>Trust the order.</strong></p>
-<h2>Habit 2 — Learn by doing, not just reading</h2>
+<h2 id="habit-2-learn-by-doing-not-just-reading">Habit 2 — Learn by doing, not just reading</h2>
 <p>Reading helps you understand an idea. Practice helps you check whether you can use it. When a lesson includes a command, read what it does before typing it. Run it only in your own lab or a system you have permission to test.</p>
 <p>Use this routine:</p>
 <ol>
@@ -139,7 +153,7 @@
 </ol>
 <p>You may see a “learning pyramid” that claims people remember fixed percentages of what they read, hear, or do. Those percentages are not a reliable measure of learning. Results depend on the task, prior knowledge, practice, and how understanding is tested. You do not need those numbers to plan useful practice.</p>
 <p>Explain the idea to a friend, or write a few sentences in your lesson notes. If you get stuck, return to that section and try a smaller example. Needing another attempt is normal.</p>
-<h2>Habit 3 — Take notes like a professional</h2>
+<h2 id="habit-3-take-notes-like-a-professional">Habit 3 — Take notes like a professional</h2>
 <p>Real hackers keep detailed notes — every command, every finding, every "aha." Writing something in your own words is how you find out whether you actually understood it. Your notes will also become:</p>
 <ul>
 <li>Your personal reference (you <em>will</em> forget things — that's fine).</li>
@@ -154,7 +168,7 @@
 <li><strong><a href="https://joplinapp.org/">Joplin</a></strong> — free and open-source, syncs across devices.</li>
 <li><strong>A simple folder of <code>.md</code> files</strong> — genuinely fine. Simplicity wins.</li>
 </ul>
-<h2>Habit 4 — Get comfortable being stuck</h2>
+<h2 id="habit-4-get-comfortable-being-stuck">Habit 4 — Get comfortable being stuck</h2>
 <p>You will be confused constantly, forever. That is not a sign you're failing — <strong>it is the job.</strong> Every professional spends their day googling errors and reading documentation. Being stuck, searching, and slowly working it out <strong>is the actual skill.</strong> Learn to enjoy the puzzle.</p>
 <p>Some concrete "stuck" strategies that pros use:</p>
 <ol>
@@ -166,9 +180,9 @@
 <li><strong>Ask for help — but well.</strong> "It doesn't work" is a bad question. "I ran X, expected Y, got Z, error message was W, tried A/B/C" is a great one.</li>
 </ol>
 <p>Explaining your problem out loud to a rubber duck (or any inanimate object) works so well that "rubber duck debugging" is a real professional practice. Try it before asking a human.</p>
-<h2>Avoiding "tutorial hell"</h2>
+<h2 id="avoiding-tutorial-hell">Avoiding "tutorial hell"</h2>
 <p>A specific trap worth naming directly: <strong>tutorial hell</strong> is the state of endlessly consuming more courses, videos, and walkthroughs without ever independently applying what you've learned — it <em>feels</em> productive (you're "still learning!"), but it's often a comfortable way to avoid the genuinely harder, more uncomfortable work of struggling through a problem with no one guiding your hand. The fix is deliberate: after finishing a lesson or lab in this course, try a <em>similar but not identical</em> challenge on your own before moving to the next tutorial — a slightly different CTF box, a variation on the same vulnerability class — specifically to test whether you can apply the concept, not just recognize it when someone else demonstrates it.</p>
-<h2>Habit 5 — Go slow to go fast</h2>
+<h2 id="habit-5-go-slow-to-go-fast">Habit 5 — Go slow to go fast</h2>
 <p>There's no prize for rushing. <strong>It is far better to deeply understand one lesson a day than to skim ten and retain none.</strong> Depth beats speed every time in this field.</p>
 <p>A realistic pace:</p>
 <ul>
@@ -177,7 +191,7 @@
 <li><strong>A short weekly review</strong> — read your notes from the week, revise anything hazy</li>
 </ul>
 <p>At that pace, the whole course takes <strong>3–4 months</strong>. That's ideal. If you go faster, that's fine — as long as you're actually <em>doing</em> the labs.</p>
-<h2>Habit 6 — Join a community</h2>
+<h2 id="habit-6-join-a-community">Habit 6 — Join a community</h2>
 <p>Learning alone is much harder than learning with others. You don't need many people, just a few who care.</p>
 <p>Places to hang out:</p>
 <ul>
@@ -189,7 +203,7 @@
 </ul>
 <p>Pick the <em>single habit</em> above you know you struggle with most. Write it down. Then write one small, specific action you'll take this week to work on it.</p>
 <details><summary>Show an example</summary>Habit I struggle with: "Take notes like a professional."
-This week I will: create an Obsidian vault called "cybersec-notes" and write a note after every sub-lesson I finish.</details><h2>🧪 Lab — Set up your notes</h2>
+This week I will: create an Obsidian vault called "cybersec-notes" and write a note after every sub-lesson I finish.</details><h2 id="lab-set-up-your-notes">🧪 Lab — Set up your notes</h2>
 <p>Take 10 minutes now:</p>
 <ol>
 <li>Create a folder called <code>cyber-notes</code> on your computer, or start a free <a href="https://obsidian.md/">Obsidian</a> vault.</li>
@@ -202,7 +216,7 @@ This week I will: create an Obsidian vault called "cybersec-notes" and write a n
 </li>
 <li>From now on, add a short note after every sub-lesson. <strong>This habit alone will put you ahead of most learners.</strong></li>
 </ol>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Build foundations (networking → Linux → Python → web) before jumping to hacking.</li>
 <li>Learn by doing — do every lab. Try teaching things too.</li>
@@ -219,7 +233,7 @@ This week I will: create an Obsidian vault called "cybersec-notes" and write a n
 <li><a href="https://tcm-sec.com/">The Cyber Mentor's roadmap</a> — free videos with a practical bent.</li>
 <li><a href="https://stackoverflow.com/help/how-to-ask">"How to Ask a Good Question" — Stack Overflow</a> — turn "it doesn't work" into a question that gets answered.</li>
 </ul>
-<h2>🎉 You've finished Path 01</h2>
+<h2 id="you-ve-finished-path-01">🎉 You've finished Path 01</h2>
 <p>You now understand:</p>
 <ul>
 <li>What cybersecurity is</li>
@@ -231,7 +245,8 @@ This week I will: create an Obsidian vault called "cybersec-notes" and write a n
 <p>That's a real achievement. Take a moment.</p>
 <p><strong>Next up →</strong> <a href="/lesson/01-introduction/building-a-home-lab.html">Building your first home lab</a></p>
 <nav class="pager"><a href="/lesson/01-introduction/security-frameworks-intro.html">← Security frameworks: a beginner's map</a><a href="/lesson/01-introduction/building-a-home-lab.html">Building your first home lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

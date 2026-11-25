@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,28 +119,42 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · WebSocket Security</nav>
-    <div class="md" id="content"><article><h1>WebSocket Security</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html" aria-current="page">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.16 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 16 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>WebSocket Security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-websockets-are-architecturally-different">Why WebSockets are architecturally different</a></li><li><a href="#authentication-happens-once-at-connection-time-and-that-s-the-risk">Authentication happens once, at connection time — and that's the risk</a></li><li><a href="#cross-site-websocket-hijacking">Cross-Site WebSocket Hijacking</a></li><li><a href="#message-level-authorization-the-part-that-s-easy-to-forget">Message-level authorization — the part that's easy to forget</a></li><li><a href="#rate-limiting-and-resource-exhaustion-websocket-specific">Rate limiting and resource exhaustion, WebSocket-specific</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The rate-limiting-injection lesson covered request-response API abuse patterns. This lesson covers a genuinely different communication model increasingly common in real-time applications — <strong>WebSockets</strong> — where the usual request-response security assumptions this path has built up don't map cleanly, directly connecting to Path 05's CSRF coverage, since WebSocket connection establishment shares a surprising amount of its trust-boundary logic with that older vulnerability class.</p>
-<h2>Why WebSockets are architecturally different</h2>
+<h2 id="why-websockets-are-architecturally-different">Why WebSockets are architecturally different</h2>
 <p>Unlike the request-response pattern every previous lesson in this path assumed, a <strong>WebSocket</strong> establishes a single, persistent, bidirectional connection — once opened, either side can send messages at any time, without the overhead of a new HTTP request for each one. This makes WebSockets genuinely well-suited to real-time features (live chat, live notifications, collaborative editing) but means several assumptions baked into REST/GraphQL security thinking need to be explicitly reconsidered.</p>
-<h2>Authentication happens once, at connection time — and that's the risk</h2>
+<h2 id="authentication-happens-once-at-connection-time-and-that-s-the-risk">Authentication happens once, at connection time — and that's the risk</h2>
 <p>A genuinely important structural difference: a typical REST API re-authenticates (or at minimum re-validates a token) on every single request. A WebSocket connection typically authenticates <strong>once</strong>, at the initial handshake, then trusts every subsequent message sent over that same connection for its entire lifetime. This means a connection authenticated at 9am might still be trusted at 5pm, hours after a token would normally have expired in a request-response model — directly connecting to the broken-auth-jwt lesson's token-expiration coverage, a WebSocket implementation needs its own explicit mechanism (periodic re-authentication, connection timeout, or server-side token expiration checks mid-connection) rather than assuming standard token expiration logic applies automatically.</p>
-<h2>Cross-Site WebSocket Hijacking</h2>
+<h2 id="cross-site-websocket-hijacking">Cross-Site WebSocket Hijacking</h2>
 <p>Directly connecting to Path 05's CSRF lesson: the WebSocket handshake begins as a regular HTTP request, meaning it's subject to the exact same cross-origin risk CSRF exploits — a malicious page can initiate a WebSocket connection to your application on behalf of a logged-in victim's browser, and if your server doesn't validate the <code>Origin</code> header during the handshake, that connection succeeds, authenticated as the victim, entirely without the victim's awareness. This is called <strong>Cross-Site WebSocket Hijacking (CSWSH)</strong>, and unlike traditional CSRF (which typically triggers a single unwanted action), a hijacked WebSocket connection gives the attacker a persistent, bidirectional channel for the connection's entire lifetime.</p>
-<h2>Message-level authorization — the part that's easy to forget</h2>
+<h2 id="message-level-authorization-the-part-that-s-easy-to-forget">Message-level authorization — the part that's easy to forget</h2>
 <p>A genuinely common real-world gap: a WebSocket connection is correctly authenticated at handshake time, but individual messages sent over that connection never get their own authorization check — directly connecting to the BOLA-and-BFLA lesson's core lesson, an authenticated user sending a message like <code>{"action": "join_room", "room_id": 4471}</code> still needs the exact same object-level authorization check ("does this user actually have access to room 4471?") that any REST endpoint returning room data would require, even though there's no discrete HTTP request per message to hang that check on architecturally.</p>
-<h2>Rate limiting and resource exhaustion, WebSocket-specific</h2>
+<h2 id="rate-limiting-and-resource-exhaustion-websocket-specific">Rate limiting and resource exhaustion, WebSocket-specific</h2>
 <p>Directly connecting to the rate-limiting-injection lesson: a persistent connection changes the resource-exhaustion calculus — rather than rate-limiting discrete requests, a WebSocket server needs to limit the number of concurrent connections per user/IP, the message rate within an active connection, and the maximum connection lifetime, since a single malicious client can otherwise hold open thousands of connections or flood messages at a rate no traditional per-request rate limiter was designed to catch.</p>
 <p>Why does Cross-Site WebSocket Hijacking potentially cause more damage than a traditional CSRF attack against the equivalent REST endpoint, given that both exploit the same missing-origin-validation root cause?</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>WebSocket</strong> — a persistent, bidirectional connection protocol, architecturally distinct from request-response REST/GraphQL APIs.</li>
 <li><strong>Cross-Site WebSocket Hijacking (CSWSH)</strong> — establishing an unauthorized WebSocket connection as a victim via a missing Origin header check, the WebSocket analogue of CSRF.</li>
 <li><strong>Message-level authorization</strong> — the object-level authorization check individual WebSocket messages still require, despite lacking a discrete per-message HTTP request.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>WebSockets authenticate once at connection time rather than per-request, requiring explicit re-authentication or expiration logic that standard token expiration doesn't automatically provide. The handshake's HTTP origins make it vulnerable to Cross-Site WebSocket Hijacking, the WebSocket analogue of CSRF, unless the Origin header is explicitly validated. Individual messages still need their own object-level authorization checks, and rate limiting must account for persistent connections rather than discrete requests.</p>
 <h3>References</h3>
 <ul>
@@ -148,7 +162,8 @@
 <li><a href="https://portswigger.net/web-security/websockets">PortSwigger — WebSocket security</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/rate-limiting-injection.html">← Rate Limiting, Injection &amp; Resource Abuse</a><a href="/lesson/21-api-security/rest-vs-graphql.html">REST vs GraphQL — security differences that matter →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,40 +119,54 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · Clickjacking</nav>
-    <div class="md" id="content"><article><h1>Clickjacking</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html" aria-current="page">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.7 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Clickjacking</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-clickjacking-actually-is">What clickjacking actually is</a></li><li><a href="#why-this-attack-requires-the-victim-to-already-be-logged-in">Why this attack requires the victim to already be logged in</a></li><li><a href="#the-defense-frame-busting-and-csp">The defense: frame-busting and CSP</a></li><li><a href="#x-frame-options-the-older-still-relevant-header">X-Frame-Options: the older, still-relevant header</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The CSRF lesson covered tricking a browser into sending an unintended request. This lesson covers a related but visually different trick: tricking the <em>user themselves</em> into clicking something they never actually meant to click.</p>
-<h2>What clickjacking actually is</h2>
+<h2 id="what-clickjacking-actually-is">What clickjacking actually is</h2>
 <p><strong>Clickjacking</strong> loads a legitimate target page inside an invisible <code>&lt;iframe&gt;</code>, overlaid beneath attacker-controlled content the victim actually sees and interacts with — the victim believes they're clicking a harmless button on the attacker's page, but they're actually clicking a precisely-positioned, invisible element on the legitimate page underneath.</p>
-<pre><code class="language-html">&lt;style&gt;
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">html</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-html">&lt;style&gt;
     iframe { opacity: 0.01; position: absolute; top: 0; left: 0; z-index: 2; }
     .decoy-button { position: absolute; top: 300px; left: 400px; z-index: 1; }
 &lt;/style&gt;
 &lt;iframe src="https://victim-site.com/delete-account"&gt;&lt;/iframe&gt;
 &lt;button class="decoy-button"&gt;Click here to win a prize!&lt;/button&gt;
-</code></pre>
+</code></pre></div>
 <p>The invisible iframe is positioned precisely so the legitimate "Delete Account" button sits exactly where the visible decoy button appears — the victim clicks what looks like a harmless prize button, but the click actually lands on the real, invisible button underneath.</p>
-<h2>Why this attack requires the victim to already be logged in</h2>
+<h2 id="why-this-attack-requires-the-victim-to-already-be-logged-in">Why this attack requires the victim to already be logged in</h2>
 <p>Clickjacking doesn't forge a session the way CSRF does — it relies on the victim being genuinely, legitimately authenticated on the target site already, then tricking their <em>own real click</em> into performing an action within that legitimate session. This is a meaningfully different mechanism than CSRF, even though both ultimately trick a user into an unintended action.</p>
-<h2>The defense: frame-busting and CSP</h2>
+<h2 id="the-defense-frame-busting-and-csp">The defense: frame-busting and CSP</h2>
 <p>Path 05's Content Security Policy lesson mentioned <code>frame-ancestors</code> in passing — here's the direct application: an application can tell the browser exactly which sites (if any) are allowed to embed it in an iframe at all:</p>
-<pre><code>Content-Security-Policy: frame-ancestors 'none'
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Content-Security-Policy: frame-ancestors 'none'
+</code></pre></div>
 <p><code>'none'</code> blocks framing entirely; <code>'self'</code> allows framing only by the same origin. This is the modern, standard defense, replacing the older, less reliable JavaScript-based "frame-busting" scripts that could sometimes be bypassed.</p>
-<h2>X-Frame-Options: the older, still-relevant header</h2>
-<pre><code>X-Frame-Options: DENY
+<h2 id="x-frame-options-the-older-still-relevant-header">X-Frame-Options: the older, still-relevant header</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>X-Frame-Options: DENY
 X-Frame-Options: SAMEORIGIN
-</code></pre>
+</code></pre></div>
 <p><code>X-Frame-Options</code> predates CSP's <code>frame-ancestors</code> and provides similar protection, still worth setting for compatibility with older browsers that don't fully support CSP — a genuine example of defense in depth (Path 10) applied to header configuration itself: two independent headers, each providing overlapping protection.</p>
 <p>Why is clickjacking considered a meaningfully different attack from CSRF, even though both trick a victim's browser into an unintended action?</p>
-<details><summary>Show answer</summary>CSRF exploits the browser <em>automatically</em> attaching session cookies to a forged request the victim never actually interacted with at all — the victim's actual click or intent is irrelevant, since the browser sends the request on its own (via an image tag, for instance). Clickjacking, by contrast, requires the victim to genuinely, physically click something — the trick isn't in forging a request without any interaction, it's in disguising <em>what the victim's real click actually lands on</em>, using a precisely positioned invisible iframe to hijack a click the victim believes is going somewhere else entirely. Both ultimately cause an unintended action within a legitimate session, but the underlying mechanism (and correspondingly, the defense — frame-ancestors versus CSRF tokens/SameSite) is genuinely different for each.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>CSRF exploits the browser <em>automatically</em> attaching session cookies to a forged request the victim never actually interacted with at all — the victim's actual click or intent is irrelevant, since the browser sends the request on its own (via an image tag, for instance). Clickjacking, by contrast, requires the victim to genuinely, physically click something — the trick isn't in forging a request without any interaction, it's in disguising <em>what the victim's real click actually lands on</em>, using a precisely positioned invisible iframe to hijack a click the victim believes is going somewhere else entirely. Both ultimately cause an unintended action within a legitimate session, but the underlying mechanism (and correspondingly, the defense — frame-ancestors versus CSRF tokens/SameSite) is genuinely different for each.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Clickjacking</strong> — overlaying an invisible target page beneath deceptive content, tricking a victim's genuine click into an unintended action.</li>
 <li><strong>frame-ancestors</strong> — a CSP directive controlling which sites are allowed to embed a page in an iframe.</li>
 <li><strong>X-Frame-Options</strong> — an older header providing similar anti-framing protection.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Clickjacking hides a legitimate, authenticated page beneath deceptive content, tricking a victim's real click into an unintended action within their own genuine session.</li>
 <li><code>frame-ancestors</code> (CSP) and <code>X-Frame-Options</code> are the two standard defenses, worth setting together for broader browser compatibility.</li>
@@ -160,7 +174,8 @@ X-Frame-Options: SAMEORIGIN
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/xss.html">Cross-Site Scripting</a></p>
 <nav class="pager"><a href="/lesson/11-web-security/csrf-attacks.html">← CSRF — Cross-Site Request Forgery</a><a href="/lesson/11-web-security/xss.html">Cross-Site Scripting →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

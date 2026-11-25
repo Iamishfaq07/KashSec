@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,46 +119,60 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Linux Process Management</nav>
-    <div class="md" id="content"><article><h1>Linux Process Management</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html" aria-current="page">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.15 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Linux Process Management</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#viewing-what-s-actually-running">Viewing what's actually running</a></li><li><a href="#reading-ps-aux-output">Reading ps aux output</a></li><li><a href="#killing-a-misbehaving-or-malicious-process">Killing a misbehaving or malicious process</a></li><li><a href="#systemd-and-services-linux-s-background-process-manager">systemd and services: Linux's background-process manager</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every running program on a Linux system is a <strong>process</strong>, and understanding how to inspect, monitor, and control processes from the command line is exactly the Linux-side counterpart to Path 07's Windows Task Manager and services coverage.</p>
-<h2>Viewing what's actually running</h2>
-<pre><code class="language-bash">ps aux              # snapshot of every running process
+<h2 id="viewing-what-s-actually-running">Viewing what's actually running</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">ps aux              # snapshot of every running process
 top                 # live, continuously updating process view
 htop                # a more readable, interactive version of top (if installed)
-</code></pre>
+</code></pre></div>
 <p>Each process has a <strong>PID</strong> (Process ID) — a unique number identifying it, which you'll use constantly to inspect or control a specific process directly.</p>
-<h2>Reading <code>ps aux</code> output</h2>
-<pre><code>USER   PID  %CPU  %MEM  COMMAND
+<h2 id="reading-ps-aux-output">Reading <code>ps aux</code> output</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>USER   PID  %CPU  %MEM  COMMAND
 root     1   0.0   0.1  /sbin/init
 kali  4821  12.3   2.1  /usr/bin/firefox
-</code></pre>
+</code></pre></div>
 <ul>
 <li><strong>USER</strong> — which account the process is running as, directly connecting to the users-permissions lesson's least-privilege principle: a process running as <code>root</code> has far more potential impact if compromised than one running as a limited user</li>
 <li><strong>%CPU / %MEM</strong> — resource usage, useful both for troubleshooting and for spotting the kind of unusual resource consumption Path 07's compromise-recognition lesson described as a real indicator on Windows — the exact same signal matters on Linux too</li>
 </ul>
-<h2>Killing a misbehaving or malicious process</h2>
-<pre><code class="language-bash">kill &lt;PID&gt;          # politely ask a process to terminate
+<h2 id="killing-a-misbehaving-or-malicious-process">Killing a misbehaving or malicious process</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">kill &lt;PID&gt;          # politely ask a process to terminate
 kill -9 &lt;PID&gt;        # forcefully terminate it immediately
-</code></pre>
+</code></pre></div>
 <p><code>kill</code> despite the name usually sends a polite termination request first (<code>SIGTERM</code>), giving the process a chance to clean up; <code>kill -9</code> sends <code>SIGKILL</code>, an immediate, unconditional termination the process can't ignore or clean up after — genuinely useful, but the less graceful option, reserved for processes that won't respond to a normal termination request.</p>
-<h2>systemd and services: Linux's background-process manager</h2>
+<h2 id="systemd-and-services-linux-s-background-process-manager">systemd and services: Linux's background-process manager</h2>
 <p>Modern Linux distros use <strong>systemd</strong> to manage background services — directly analogous to the Windows services concept from Path 07:</p>
-<pre><code class="language-bash">systemctl status &lt;service&gt;      # check a service's current state
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">systemctl status &lt;service&gt;      # check a service's current state
 systemctl start &lt;service&gt;       # start a service
 systemctl stop &lt;service&gt;        # stop a service
 systemctl enable &lt;service&gt;      # make a service start automatically at boot
-</code></pre>
+</code></pre></div>
 <p>Just like Path 07's coverage of Windows services as an attacker persistence mechanism, a <strong>systemd service</strong> configured to start automatically at boot is an equally common Linux persistence technique — an unfamiliar service set to <code>enabled</code> deserves exactly the same scrutiny as an unfamiliar Windows service running under LocalSystem.</p>
 <p>Why does the USER column in <code>ps aux</code> output matter for security assessment, not just informational curiosity?</p>
-<details><summary>Show answer</summary>The account a process runs as directly determines what that process — and by extension, anything that successfully exploits it — can actually do to the system. A vulnerability in a process running as an unprivileged user limits an attacker to whatever that limited account can access; the exact same vulnerability in a process running as <code>root</code> hands the attacker full system control the moment it's exploited. This is precisely why the least-privilege principle from the users-permissions lesson matters so directly in practice: services and applications should run under the most restricted account that still lets them function, specifically to limit the blast radius if they're ever compromised.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The account a process runs as directly determines what that process — and by extension, anything that successfully exploits it — can actually do to the system. A vulnerability in a process running as an unprivileged user limits an attacker to whatever that limited account can access; the exact same vulnerability in a process running as <code>root</code> hands the attacker full system control the moment it's exploited. This is precisely why the least-privilege principle from the users-permissions lesson matters so directly in practice: services and applications should run under the most restricted account that still lets them function, specifically to limit the blast radius if they're ever compromised.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Process</strong> — a running instance of a program, identified by a unique PID.</li>
 <li><strong>systemd</strong> — the modern Linux service and process manager for background services.</li>
 <li><strong>SIGTERM / SIGKILL</strong> — the polite and forceful termination signals sent by <code>kill</code> and <code>kill -9</code> respectively.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li><code>ps</code>, <code>top</code>, and <code>htop</code> reveal exactly what's running on a Linux system, including which user account each process runs under — a direct security signal, not just informational detail.</li>
 <li><code>kill</code> and <code>kill -9</code> stop processes gracefully or forcefully, respectively.</li>
@@ -166,7 +180,8 @@ systemctl enable &lt;service&gt;      # make a service start automatically at bo
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/linux-networking-commands.html">Linux Networking Commands</a></p>
 <nav class="pager"><a href="/lesson/03-linux/linux-package-management.html">← Linux Package Management</a><a href="/lesson/03-linux/linux-networking-commands.html">Linux Networking Commands →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

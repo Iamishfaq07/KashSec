@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,41 +119,55 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Mobile Security Careers &amp; Certifications</nav>
-    <div class="md" id="content"><article><h1>Mobile Security Careers &amp; Certifications</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html" aria-current="page">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.17 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 17 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Mobile Security Careers &amp; Certifications</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-mobile-security-remains-a-distinct-in-demand-specialization">Why mobile security remains a distinct, in-demand specialization</a></li><li><a href="#relevant-certifications">Relevant certifications</a></li><li><a href="#where-mobile-security-expertise-shows-up-in-real-roles">Where mobile security expertise shows up in real roles</a></li><li><a href="#building-demonstrable-mobile-security-experience">Building demonstrable mobile security experience</a></li><li><a href="#why-the-defensive-side-matters-just-as-much-as-the-offensive-side">Why the defensive side matters just as much as the offensive side</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now covered mobile security end to end — fundamentals, permissions, static and dynamic analysis, insecure storage, biometrics, traffic interception, API security, iOS specifics, cross-platform frameworks, privilege escalation, hardening, malware, and enterprise device management. This closing lesson covers how that foundation becomes a specialized career path.</p>
 <p>:::</p>
-<h2>Why mobile security remains a distinct, in-demand specialization</h2>
+<h2 id="why-mobile-security-remains-a-distinct-in-demand-specialization">Why mobile security remains a distinct, in-demand specialization</h2>
 <p>Mobile apps handle an enormous share of sensitive personal and financial data today, yet the specific skill combination this path has built — comfort with both Android and iOS platform internals, static and dynamic analysis tooling, and mobile-specific vulnerability patterns — is genuinely less common among security professionals than web application security skills, making dedicated mobile security expertise a real, valuable differentiator.</p>
-<h2>Relevant certifications</h2>
+<h2 id="relevant-certifications">Relevant certifications</h2>
 <ul>
 <li><strong>GIAC GMOB (GIAC Mobile Device Security Analyst)</strong> — a dedicated mobile security certification covering exactly the breadth this path has built</li>
 <li><strong>eMAPT (Mobile Application Penetration Tester)</strong> — a hands-on, practical certification specifically focused on mobile app penetration testing</li>
 <li><strong>OSCP with a mobile focus</strong> — while OSCP (covered in Path 20's certification material) is general penetration testing, demonstrable mobile-specific project work alongside it strengthens a mobile-focused application</li>
 </ul>
-<h2>Where mobile security expertise shows up in real roles</h2>
+<h2 id="where-mobile-security-expertise-shows-up-in-real-roles">Where mobile security expertise shows up in real roles</h2>
 <ul>
 <li><strong>Mobile application penetration testers</strong> — dedicated roles assessing mobile apps specifically, directly building on this entire path's static/dynamic analysis and vulnerability-hunting material</li>
 <li><strong>Bug bounty hunters specializing in mobile</strong> — Path 15's bug bounty material applies directly, with mobile apps representing a genuinely less-crowded, less-competitively-hunted category than web applications on many bug bounty programs</li>
 <li><strong>Mobile-focused application security engineers</strong> — the defensive counterpart, working with development teams to implement the hardening and secure-storage practices covered throughout this path <em>before</em> release, rather than finding flaws after the fact</li>
 </ul>
-<h2>Building demonstrable mobile security experience</h2>
+<h2 id="building-demonstrable-mobile-security-experience">Building demonstrable mobile security experience</h2>
 <ul>
 <li><strong>OWASP Mobile Security Testing Guide (MSTG)</strong> — a comprehensive, freely available reference directly extending this path's material with additional hands-on exercises</li>
 <li><strong>Deliberately vulnerable practice apps</strong> — projects specifically built for hands-on mobile security practice (DIVA, InsecureBankv2, and similar) provide legal, structured targets for applying every technique covered in this path</li>
 <li><strong>A public writeup portfolio</strong> — directly extending Path 19's CTF write-up template principle: documenting your own analysis of a practice app's vulnerabilities, written clearly enough for someone else to follow, is genuine, demonstrable evidence of real skill</li>
 </ul>
-<h2>Why the defensive side matters just as much as the offensive side</h2>
+<h2 id="why-the-defensive-side-matters-just-as-much-as-the-offensive-side">Why the defensive side matters just as much as the offensive side</h2>
 <p>This path has taught both perspectives deliberately — the app-hardening and MDM lessons specifically. A genuinely strong mobile security candidate can speak fluently to <em>both</em> sides: how an attacker would approach a target app, and how a development team should actually build and configure an app to resist that approach in the first place, exactly the same dual-perspective value this course has emphasized since Path 11's secure-coding lesson.</p>
 <p>:::challenge Test yourself
 Why might a candidate targeting mobile bug bounty work specifically mention that mobile apps are "a genuinely less-crowded category" as part of their career strategy?</p>
-<details><summary>Show answer</summary>Bug bounty programs (covered fully in Path 15) reward researchers for finding and responsibly reporting genuine vulnerabilities, and the realistic financial and reputational return depends heavily on how much competition exists for the same targets. Web application security is a far more mature, widely-practiced skill among security researchers generally, meaning popular web targets on major bug bounty platforms are often already picked over by a large number of skilled researchers before a newer participant even starts looking. Mobile application security requires the more specialized skill combination this path has built — platform-specific tooling, static/dynamic analysis technique, mobile-specific vulnerability patterns — meaning fewer researchers are equipped to hunt effectively in this category, which can translate into genuinely better odds of finding real, previously-unreported vulnerabilities for someone who has actually built this specific expertise, exactly the kind of strategic specialization this lesson is encouraging.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Bug bounty programs (covered fully in Path 15) reward researchers for finding and responsibly reporting genuine vulnerabilities, and the realistic financial and reputational return depends heavily on how much competition exists for the same targets. Web application security is a far more mature, widely-practiced skill among security researchers generally, meaning popular web targets on major bug bounty platforms are often already picked over by a large number of skilled researchers before a newer participant even starts looking. Mobile application security requires the more specialized skill combination this path has built — platform-specific tooling, static/dynamic analysis technique, mobile-specific vulnerability patterns — meaning fewer researchers are equipped to hunt effectively in this category, which can translate into genuinely better odds of finding real, previously-unreported vulnerabilities for someone who has actually built this specific expertise, exactly the kind of strategic specialization this lesson is encouraging.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>GIAC GMOB</strong> — a dedicated GIAC certification for mobile device and application security.</li>
 <li><strong>OWASP MSTG (Mobile Security Testing Guide)</strong> — a comprehensive, freely available mobile security testing reference.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Mobile security is a genuine specialization within the broader security field, rewarding the specific platform, tooling, and vulnerability-pattern fluency this entire path has built.</li>
 <li>GMOB, eMAPT, and demonstrable hands-on work against deliberately vulnerable practice apps are the practical paths toward credibility in this specialization.</li>
@@ -165,7 +179,8 @@ Why might a candidate targeting mobile bug bounty work specifically mention that
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/mobile-security-lab.html">Mobile Security Capstone Lab</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">← Mobile Device Management (MDM)</a><a href="/lesson/13-mobile-security/mobile-security-lab.html">Mobile Security Capstone Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

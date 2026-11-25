@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,28 +119,42 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · Device &amp; Location Privacy</nav>
-    <div class="md" id="content"><article><h1>Device &amp; Location Privacy</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html" aria-current="page">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.7 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Device &amp; Location Privacy</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#how-your-phone-reveals-location-even-with-gps-considerations-aside">How your phone reveals location, even with GPS considerations aside</a></li><li><a href="#app-permissions-the-practical-control-point">App permissions: the practical control point</a></li><li><a href="#location-history-and-the-accounts-that-quietly-keep-it">Location history and the accounts that quietly keep it</a></li><li><a href="#other-device-level-privacy-signals-worth-knowing-about">Other device-level privacy signals worth knowing about</a></li><li><a href="#hands-on-lab-audit-your-own-device">🧪 Hands-on lab — audit your own device</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every lesson so far in this path has focused on what you do online. This lesson covers something more physical and often overlooked: what your devices themselves reveal about your real-world location and habits, frequently without you actively doing anything at all.</p>
 <p>:::</p>
-<h2>How your phone reveals location, even with GPS considerations aside</h2>
+<h2 id="how-your-phone-reveals-location-even-with-gps-considerations-aside">How your phone reveals location, even with GPS considerations aside</h2>
 <ul>
 <li><strong>GPS</strong> — the most precise source, but not the only one</li>
 <li><strong>Wi-Fi and Bluetooth scanning</strong> — your phone can determine approximate location by detecting nearby Wi-Fi networks and Bluetooth devices and comparing them against a database, even without connecting to any of them and even with GPS disabled</li>
 <li><strong>Cell tower triangulation</strong> — your carrier can approximate your location based on which cell towers your phone connects to, a baseline level of location awareness that exists independent of any app or setting</li>
 <li><strong>IP address geolocation</strong> — a coarser but still real signal, revealing your general area (Path 08's cloud-networking material touched on IP-based location from a different angle) even for purely web-based activity with no app involved at all</li>
 </ul>
-<h2>App permissions: the practical control point</h2>
+<h2 id="app-permissions-the-practical-control-point">App permissions: the practical control point</h2>
 <p>Most location exposure in practice comes down to which apps you've granted <strong>location permission</strong> to, and how broadly:</p>
 <ul>
 <li><strong>"While using the app"</strong> — location access only when the app is actively open and in use, generally the most privacy-respecting option for apps that genuinely need location (maps, weather)</li>
 <li><strong>"Always"</strong> — location access even when the app is closed or running in the background, which a genuinely small number of apps actually need to function (a fitness tracker recording your full walk, for instance) — and worth specifically questioning for any app requesting it without an obvious reason</li>
 <li><strong>Precise vs. approximate location</strong> — some platforms now let you grant an app your general area without your exact coordinates, a genuinely useful middle ground for apps that have some legitimate use for location without needing pinpoint precision</li>
 </ul>
-<h2>Location history and the accounts that quietly keep it</h2>
+<h2 id="location-history-and-the-accounts-that-quietly-keep-it">Location history and the accounts that quietly keep it</h2>
 <p>Beyond individual apps, some account-level services maintain a long-term, detailed <strong>location history</strong> — a timeline of everywhere a device has been, often retained for years unless a user actively finds and disables it. This is meaningfully different from a single app's real-time location access: it's a persistent, searchable historical record, and it's frequently enabled by default as part of a broader account setup rather than something users deliberately opted into with full awareness of what it accumulates.</p>
-<h2>Other device-level privacy signals worth knowing about</h2>
+<h2 id="other-device-level-privacy-signals-worth-knowing-about">Other device-level privacy signals worth knowing about</h2>
 <ul>
 <li><strong>Ad identifiers</strong> — a unique-per-device identifier (distinct from your name or account) that lets advertisers track behavior across different apps, resettable in most device settings, a genuinely useful periodic habit</li>
 <li><strong>Bluetooth and Wi-Fi discoverability</strong> — leaving these broadly discoverable when not actively pairing a new device provides no benefit and a small amount of unnecessary exposure</li>
@@ -149,20 +163,20 @@
 <p>:::challenge Evaluate a permission request
 A simple flashlight app requests "Always" location access and full contact list access during installation.</p>
 <details><summary>Hint</summary>Does a flashlight app have any plausible functional need for either of these permissions? What does a request this disproportionate to the app's actual purpose suggest?</details>
-<details><summary>Show answer</summary>A flashlight app has no legitimate functional need for either location or contact access — its entire function is toggling the device's flash, which requires neither. A permission request this disproportionate to an app's stated purpose is a well-known warning sign of a data-harvesting app whose real business model is collecting and selling exactly this kind of information, sometimes for legitimate ad-targeting purposes and sometimes for less legitimate ones. The practical response: deny permissions that don't match an app's obvious function, and treat a flashlight app specifically requesting broad "Always" location and full contacts as a reason to look for a more narrowly-scoped alternative rather than granting the request out of habit.</details><h2>🧪 Hands-on lab — audit your own device</h2>
+<details><summary>Show answer</summary>A flashlight app has no legitimate functional need for either location or contact access — its entire function is toggling the device's flash, which requires neither. A permission request this disproportionate to an app's stated purpose is a well-known warning sign of a data-harvesting app whose real business model is collecting and selling exactly this kind of information, sometimes for legitimate ad-targeting purposes and sometimes for less legitimate ones. The practical response: deny permissions that don't match an app's obvious function, and treat a flashlight app specifically requesting broad "Always" location and full contacts as a reason to look for a more narrowly-scoped alternative rather than granting the request out of habit.</details><h2 id="hands-on-lab-audit-your-own-device">🧪 Hands-on lab — audit your own device</h2>
 <p>On your own phone, review the location permission granted to your five most-used apps, and identify any set to "Always" that you can reasonably restrict to "While using the app" without breaking the app's actual function. Separately, check whether your device or a linked account maintains a location history, and review what it's actually retained.</p>
 <ol>
 <li>Name two ways a phone can reveal approximate location even with GPS disabled.</li>
 <li>What's the practical difference between "While using the app" and "Always" location permission?</li>
 <li>Why is a location history feature meaningfully different in risk from a single app's real-time location access?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Location permission</strong> — the granular control an operating system gives users over which apps can access device location, and under what conditions.</li>
 <li><strong>Location history</strong> — a persistent, often long-retained timeline of a device's past locations, frequently maintained at the account level rather than per-app.</li>
 <li><strong>Ad identifier</strong> — a resettable, device-level identifier used to track behavior across apps for advertising purposes.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Your device reveals location through far more channels than GPS alone — Wi-Fi/Bluetooth scanning, cell tower proximity, and IP geolocation all contribute, largely invisibly. App-level location permissions are the most practical control point, and reviewing which apps have "Always" access (versus the more privacy-respecting "While using the app") against their actual functional need is a genuinely high-value, low-effort habit — directly extending this path's ongoing theme of understanding exactly what's being collected so you can make that choice deliberately.</p>
 <h3>References</h3>
 <ul>
@@ -170,7 +184,8 @@ A simple flashlight app requests "Always" location access and full contact list 
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">Data Broker Opt-Outs</a></p>
 <nav class="pager"><a href="/lesson/09-digital-privacy/secure-communications.html">← Secure Communications</a><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">Data Broker Opt-Outs →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

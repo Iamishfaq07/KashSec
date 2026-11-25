@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Your network-security path</nav>
-    <div class="md" id="content"><article><h1>Your network security roadmap</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html" aria-current="page">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.18 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 18 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Your network security roadmap</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-complete-network-security-picture">The complete network security picture</a></li><li><a href="#a-practical-network-assessment-checklist">A practical network assessment checklist</a></li><li><a href="#how-network-security-connects-to-what-you-ve-already-learned">How network security connects to what you've already learned</a></li><li><a href="#what-s-ahead">What's ahead</a></li><li><a href="#tools-worth-exploring-further">Tools worth exploring further</a></li><li><a href="#building-network-security-intuition-through-continuous-practice">Building network security intuition through continuous practice</a></li><li><a href="#lab-full-lab-network-assessment">🧪 Lab — Full lab network assessment</a></li><li><a href="#you-ve-finished-path-12">🎉 You've finished Path 12</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've covered the essential toolkit of network security — scanning, packet analysis, perimeter controls, detection systems, wireless security, and interception attacks. This closing lesson consolidates everything and points toward what's next.</p>
-<h2>The complete network security picture</h2>
-<h2>A practical network assessment checklist</h2>
+<h2 id="the-complete-network-security-picture">The complete network security picture</h2>
+<h2 id="a-practical-network-assessment-checklist">A practical network assessment checklist</h2>
 <p>For any network you're authorised to assess (your own lab, or a professional engagement in Path 14/10):</p>
 <p><strong>Discovery &amp; mapping</strong></p>
 <ul>
@@ -158,18 +172,18 @@
 <li> ARP spoofing / rogue AP detection capability considered, if relevant to the environment</li>
 </ul>
 <p>This checklist becomes a direct input into the formal penetration testing methodology of Path 14, and the automated recon pipelines of Path 15.</p>
-<h2>How network security connects to what you've already learned</h2>
+<h2 id="how-network-security-connects-to-what-you-ve-already-learned">How network security connects to what you've already learned</h2>
 <ul>
 <li><strong>Path 02</strong> gave you the protocol vocabulary (IP, TCP/UDP, DNS, HTTP) that every tool in this path directly operationalises.</li>
 <li><strong>Path 10</strong> gave you the conceptual framework (CIA triad, kill chain, risk) that explains <em>why</em> each control in this path matters.</li>
 <li><strong>Path 11</strong> showed application-layer attacks; this path showed the infrastructure layer beneath them — together, they cover the two broad surfaces most real assessments need to consider.</li>
 </ul>
-<h2>What's ahead</h2>
+<h2 id="what-s-ahead">What's ahead</h2>
 <ul>
 <li><strong>Path 14 (Ethical Hacking)</strong> formalises everything from Paths 11–08 into the professional 5-phase penetration testing methodology, with proper scoping, rules of engagement, and reporting.</li>
 <li><strong>Path 16 (Advanced)</strong> goes much deeper into what happens <em>after</em> an initial network or application foothold — privilege escalation, Active Directory attacks, and cloud-specific network security (VPCs, security groups — the cloud-native evolution of firewalls covered in this path).</li>
 </ul>
-<h2>Tools worth exploring further</h2>
+<h2 id="tools-worth-exploring-further">Tools worth exploring further</h2>
 <p>Beyond Nmap and Wireshark, as you progress:</p>
 <ul>
 <li><strong>Masscan</strong> — an extremely fast port scanner for internet-scale scanning (used carefully and only with authorization).</li>
@@ -177,9 +191,9 @@
 <li><strong>Bettercap</strong> — a modern, powerful framework for MITM attacks, Wi-Fi reconnaissance, and network manipulation, effectively a more comprehensive successor to some <code>aircrack-ng</code>/<code>ettercap</code> functionality.</li>
 <li><strong>Zeek (formerly Bro)</strong> — a powerful network analysis framework, popular in SOC/threat-hunting contexts for deep traffic inspection beyond what Wireshark alone typically handles at scale.</li>
 </ul>
-<h2>Building network security intuition through continuous practice</h2>
+<h2 id="building-network-security-intuition-through-continuous-practice">Building network security intuition through continuous practice</h2>
 <p>The tools in this path are genuinely easy to click through once and forget — the durable skill is building an intuitive feel for what "normal" looks like on a network, so anomalies actually jump out. A few concrete habits worth adopting beyond this course: periodically capture and skim traffic on your own home network just to notice what's normally there (which apps phone home constantly, which devices talk to unexpected destinations); keep a running personal log of interesting Nmap/Wireshark findings the way the payload cheat-sheet habit from Path 11's Burp lab suggested; and follow real incident write-ups (Path 10.3's kill chain lesson linked several) specifically paying attention to which network-layer signal, if caught earlier, would have shortened the attacker's dwell time. None of this replaces hands-on lab practice, but it's what turns "I've used Nmap" into "I actually notice when something's off."</p>
-<h2>🧪 Lab — Full lab network assessment</h2>
+<h2 id="lab-full-lab-network-assessment">🧪 Lab — Full lab network assessment</h2>
 <p>Using your Kali VM and (ideally) a second target VM on your isolated Host-only network from Path 03.7:</p>
 <ol>
 <li>Run a full Nmap discovery and scan sequence against your lab network.</li>
@@ -190,12 +204,12 @@
 </ol>
 <p>That summary format — findings plus recommendations — is exactly the skeleton you'll formalise fully in Path 14's reporting lesson.</p>
 <p>Which single tool or concept from this path do you think you'll use most in your own security work — Nmap, Wireshark, firewall/VPN configuration, SIEM concepts, or MITM defence awareness? Why?</p>
-<details><summary>A thought on this</summary>There's no single right answer, but it's worth noticing that for an <strong>AppSec-focused</strong> role, Wireshark and SIEM/detection concepts often come up less in daily hands-on tool use than Nmap-style reconnaissance and understanding how findings map to detection coverage — while for a <strong>SOC or network security</strong> role, IDS/IPS/SIEM concepts would likely dominate daily work instead. Recognising which of these maps most closely to your own career direction is a genuinely useful piece of self-assessment at this stage.</details><h2>Key terms</h2>
+<details><summary>A thought on this</summary>There's no single right answer, but it's worth noticing that for an <strong>AppSec-focused</strong> role, Wireshark and SIEM/detection concepts often come up less in daily hands-on tool use than Nmap-style reconnaissance and understanding how findings map to detection coverage — while for a <strong>SOC or network security</strong> role, IDS/IPS/SIEM concepts would likely dominate daily work instead. Recognising which of these maps most closely to your own career direction is a genuinely useful piece of self-assessment at this stage.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Network assessment</strong> — the systematic process of discovering, analysing, and testing a network's security posture.</li>
 <li><strong>Segmentation</strong> (revisited) — the recurring defensive theme limiting how far a compromise can spread.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>This path's tools — Nmap, Wireshark, firewalls/VPNs, IDS/IPS/SIEM, Wi-Fi security, MITM — form a complete, practical network security toolkit.</li>
 <li>A structured assessment checklist turns individual tool knowledge into a repeatable professional methodology.</li>
@@ -209,11 +223,12 @@
 <li><a href="https://www.bettercap.org/">Bettercap documentation</a> — modern MITM and network attack framework.</li>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115 — Technical Guide to Information Security Testing</a> — official US methodology guidance covering much of this path's content.</li>
 </ul>
-<h2>🎉 You've finished Path 12</h2>
+<h2 id="you-ve-finished-path-12">🎉 You've finished Path 12</h2>
 <p>You now have hands-on familiarity with network scanning, packet analysis, firewalls, VPNs, intrusion detection, SIEM concepts, wireless security, and man-in-the-middle attacks and defences — the complete infrastructure-layer counterpart to Path 11's application security depth.</p>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/nmap-advanced-lab.html">Advanced Nmap Lab</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/cloud-network-security.html">← Cloud Network Security</a><a href="/lesson/12-network-security/nmap-advanced-lab.html">Advanced Nmap Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

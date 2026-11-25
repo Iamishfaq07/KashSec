@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/07-windows-security/">Path 07 — Windows Security Basics</a> · Windows Security Lab</nav>
-    <div class="md" id="content"><article><h1>Windows Security Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 07: Windows Security Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/07-windows-security/windows-fundamentals.html">07.1 Windows Fundamentals for Security</a></li><li><a href="/lesson/07-windows-security/windows-security-settings.html">07.2 Windows Security Settings</a></li><li><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">07.3 RDP &amp; Remote Access Security</a></li><li><a href="/lesson/07-windows-security/windows-event-viewer.html">07.4 Windows Event Viewer</a></li><li><a href="/lesson/07-windows-security/recognizing-windows-compromise.html">07.5 Recognizing a Compromised Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-user-accounts.html">07.6 Windows User Accounts &amp; UAC</a></li><li><a href="/lesson/07-windows-security/windows-active-directory-basics.html">07.7 Windows Active Directory: The Basics</a></li><li><a href="/lesson/07-windows-security/windows-group-policy-basics.html">07.8 Windows Group Policy Basics</a></li><li><a href="/lesson/07-windows-security/windows-command-line-basics.html">07.9 Windows Command Line Basics</a></li><li><a href="/lesson/07-windows-security/windows-services-and-task-manager.html">07.10 Windows Services &amp; Task Manager, for Security</a></li><li><a href="/lesson/07-windows-security/securing-a-windows-machine.html">07.11 Securing a Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-backup-and-recovery.html">07.12 Windows Backup &amp; Recovery</a></li><li><a href="/lesson/07-windows-security/windows-privesc-intro.html">07.13 Windows Privilege Escalation: An Introduction</a></li><li><a href="/lesson/07-windows-security/windows-security-lab.html" aria-current="page">07.14 Windows Security Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/07-windows-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 07: Windows Security Basics</a> &nbsp;·&nbsp; Sub-lesson 07.14 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Windows Security Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#setting-up-your-lab">Setting up your lab</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#bonus-tasks-going-further">Bonus tasks — going further</a></li><li><a href="#where-this-connects-across-the-course">Where this connects across the course</a></li><li><a href="#path-complete">🎓 Path complete</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This capstone lab combines every lesson in this path — fundamentals, security settings, Event Viewer, user accounts, the command line, and hardening — into hands-on practice on a real (virtual) Windows machine.</p>
-<h2>Setting up your lab</h2>
+<h2 id="setting-up-your-lab">Setting up your lab</h2>
 <p>Microsoft provides free, time-limited <strong>Windows evaluation VMs</strong> specifically for testing and development at <a href="https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/">developer.microsoft.com/windows/downloads/virtual-machines</a> — download one and run it in VirtualBox (Path 03's virtualization lesson covers the setup), giving you a completely safe, disposable Windows environment to practice on without risking a real machine.</p>
-<h2>Tasks</h2>
+<h2 id="tasks">Tasks</h2>
 <ol>
 <li><strong>System reconnaissance.</strong> Using Command Prompt and PowerShell (this path's command line lesson), gather: the exact Windows version (<code>systeminfo</code>), all running processes (<code>Get-Process</code>), all local user accounts (<code>Get-LocalUser</code>), and current network connections (<code>Get-NetTCPConnection</code> or <code>netstat -ano</code>). Document what a "normal," unmodified baseline looks like.</li>
 <li><strong>Account audit.</strong> Using <code>Get-LocalGroupMember -Group "Administrators"</code> (this path's user accounts lesson), confirm exactly which accounts have administrative privileges, and check whether the Guest account is enabled.</li>
@@ -135,17 +149,17 @@
 <li><strong>Verify your hardening worked.</strong> Re-run the PowerShell audit script from the securing-a-Windows-machine lesson and confirm the output reflects your changes — Administrators group membership matches your expectations, and recent Windows Update history shows current patches.</li>
 </ol>
 <p>Using everything from this lab, write a short report on your test VM's security posture: baseline findings (Task 1-2), your simulated incident and how it appeared in the logs (Task 3-4), and your hardening actions with before/after comparison (Task 5-6). This mirrors exactly the report structure from Path 14's reporting lesson, adapted for a defensive/hardening assessment rather than an offensive penetration test.</p>
-<h2>Bonus tasks — going further</h2>
+<h2 id="bonus-tasks-going-further">Bonus tasks — going further</h2>
 <ol>
 <li><strong>PowerShell remoting check.</strong> Confirm whether WinRM is enabled on your test VM (<code>Get-Service WinRM</code>) — if it's a fresh evaluation VM it's likely disabled by default on a workstation image, which is itself worth noting as a correctly-hardened baseline. If you have a second VM available, enable remoting deliberately and practice <code>Invoke-Command</code> against it, then find the resulting Event ID 4648 entry in the target's Security log, directly connecting this path's command-line lesson to its Event Viewer lesson.</li>
 <li><strong>Attack-surface-reduction check.</strong> Open Windows Security → App &amp; browser control → Exploit protection, and review which system-wide mitigations (DEP, ASLR) are enabled by default. Separately, check whether any ASR rules are configured (<code>Get-MpPreference | Select-Object -ExpandProperty AttackSurfaceReductionRules_Ids</code>) — on a fresh evaluation VM this list is likely empty, a genuine, concrete finding worth including in your report as a specific, actionable hardening recommendation.</li>
 <li><strong>Built-in account review.</strong> Check whether the built-in Administrator account is enabled (<code>Get-LocalUser -Name Administrator</code>) and confirm the Guest account remains disabled — directly applying this path's user-accounts lesson's discussion of why these two default accounts deserve special scrutiny beyond ordinary account hygiene.</li>
 </ol>
-<h2>Where this connects across the course</h2>
+<h2 id="where-this-connects-across-the-course">Where this connects across the course</h2>
 <p>This path's skills feed directly into several others: Path 16's DFIR and threat hunting labs assume comfort reading Windows logs exactly like this lab practiced; Path 16's Windows privesc lessons target exactly the account and service misconfigurations this path teaches you to audit and fix; and Path 12's SIEM material assumes the Event ID vocabulary from this path's Event Viewer lesson as a starting foundation.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>A real Windows security assessment isn't fundamentally different in structure from the web or network assessments covered elsewhere in this course — reconnaissance, systematic checking against known risk categories, and clear documentation — just applied to Windows' specific architecture: the Registry, Event Viewer, and PowerShell instead of config files, <code>auth.log</code>, and bash.</p>
-<h2>🎓 Path complete</h2>
+<h2 id="path-complete">🎓 Path complete</h2>
 <p>You've now covered Windows architecture and the Registry, built-in security tools (Defender, Firewall, BitLocker, UAC), reading and interpreting the Security log via Event Viewer, the local account and privilege model, both Windows command-line environments, and a complete hardening checklist — capped with hands-on practice on a real Windows VM. Combined with Path 03's Linux foundation, you now have working command-line and security fluency across both major desktop/server operating systems.</p>
 <h3>References</h3>
 <ul>
@@ -154,7 +168,8 @@
 </ul>
 <p><strong>Explore more →</strong> <a href="/lesson/">Back to all paths</a> · <a href="/lesson/16-advanced/">Path 16 — Advanced Cyber Topics</a></p>
 <nav class="pager"><a href="/lesson/07-windows-security/windows-privesc-intro.html">← Windows Privilege Escalation: An Introduction</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

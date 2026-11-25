@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a> · Phase 1: Reconnaissance</nav>
-    <div class="md" id="content"><article><h1>Reconnaissance in practice</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 14: Ethical Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/14-ethical-hacking/what-is-eh.html">14.1 What ethical hacking really is</a></li><li><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">14.2 Rules of Engagement, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/the-5-phases.html">14.3 The 5 phases</a></li><li><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">14.4 Pentest Methodologies &amp; Standards</a></li><li><a href="/lesson/14-ethical-hacking/recon.html" aria-current="page">14.5 Phase 1: Reconnaissance</a></li><li><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">14.6 OSINT Tools, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/scan-enumerate.html">14.7 Phase 2: Scan &amp; enumerate</a></li><li><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">14.8 Vulnerability Scanning Tools</a></li><li><a href="/lesson/14-ethical-hacking/exploitation.html">14.9 Phase 3: Exploitation</a></li><li><a href="/lesson/14-ethical-hacking/exploit-development-basics.html">14.10 Exploit Development Basics</a></li><li><a href="/lesson/14-ethical-hacking/post-exploitation.html">14.11 Phase 4: Post-exploitation</a></li><li><a href="/lesson/14-ethical-hacking/privilege-escalation-methodology.html">14.12 Privilege Escalation Methodology</a></li><li><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">14.13 Lateral Movement Techniques</a></li><li><a href="/lesson/14-ethical-hacking/pivoting-and-tunneling.html">14.14 Pivoting &amp; Tunneling</a></li><li><a href="/lesson/14-ethical-hacking/reporting.html">14.15 Phase 5: Reporting</a></li><li><a href="/lesson/14-ethical-hacking/red-team-vs-pentest.html">14.16 Red Team vs. Penetration Testing</a></li><li><a href="/lesson/14-ethical-hacking/social-engineering-in-pentests.html">14.17 Social Engineering in Pentests</a></li><li><a href="/lesson/14-ethical-hacking/wireless-pentesting-basics.html">14.18 Wireless Pentesting Basics</a></li><li><a href="/lesson/14-ethical-hacking/purple-teaming-basics.html">14.19 Purple Teaming Basics</a></li><li><a href="/lesson/14-ethical-hacking/eh-roadmap.html">14.20 Your ethical-hacking path</a></li><li><a href="/lesson/14-ethical-hacking/advanced-exploitation-lab.html">14.21 Advanced Exploitation Lab</a></li><li><a href="/lesson/14-ethical-hacking/metasploit-lab.html">14.22 Metasploit Practical Lab</a></li><li><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">14.23 Practical Reconnaissance Lab</a></li><li><a href="/lesson/14-ethical-hacking/reporting-lab.html">14.24 Reporting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/14-ethical-hacking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 14: Ethical Hacking</a> &nbsp;·&nbsp; Sub-lesson 14.5 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Reconnaissance in practice</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#osint-open-source-intelligence">OSINT — Open Source Intelligence</a></li><li><a href="#combining-osint-with-active-recon">Combining OSINT with active recon</a></li><li><a href="#building-a-recon-report-even-at-this-early-stage">Building a recon report — even at this early stage</a></li><li><a href="#recon-specific-ethical-considerations">Recon-specific ethical considerations</a></li><li><a href="#github-and-code-hosting-reconnaissance">GitHub and code-hosting reconnaissance</a></li><li><a href="#automating-recon-with-your-python-skills">Automating recon with your Python skills</a></li><li><a href="#lab-a-full-osint-pass-on-a-company-you-re-comfortable-researching">🧪 Lab — A full OSINT pass on a company you're comfortable researching</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 11.3 taught web-focused recon techniques. This lesson broadens that into the fuller reconnaissance discipline used across an entire professional engagement — covering people, infrastructure, and organisational context, not just a single web application.</p>
-<h2>OSINT — Open Source Intelligence</h2>
+<h2 id="osint-open-source-intelligence">OSINT — Open Source Intelligence</h2>
 <p><strong>OSINT</strong> is the practice of gathering intelligence entirely from publicly available sources — no direct interaction with the target's systems required, echoing "passive recon" from Path 11.3, now applied organisation-wide.</p>
 <h3>People-focused OSINT</h3>
 <p>Relevant especially when social engineering (Path 10.6) is in scope:</p>
@@ -135,7 +149,7 @@
 </ul>
 <h3>Infrastructure-focused OSINT</h3>
 <p>Direct extensions of Path 11.3's techniques, now systematically covering an entire organisation:</p>
-<pre><code class="language-bash"># Subdomain enumeration across the whole company, not just one app:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Subdomain enumeration across the whole company, not just one app:
 subfinder -d example.com -all
 
 # Certificate transparency for the full picture:
@@ -146,22 +160,22 @@ whois -h whois.radb.net -- '-i origin AS64512'
 
 # Shodan for exposed infrastructure across all discovered IP ranges:
 shodan search net:203.0.113.0/24
-</code></pre>
+</code></pre></div>
 <h3>Document metadata — an often-overlooked goldmine</h3>
 <p>Publicly posted PDFs, Word documents, and images frequently contain <strong>metadata</strong> revealing usernames, software versions, internal file paths, and sometimes even printer/device names:</p>
-<pre><code class="language-bash"># Download some public PDFs from the target's site, then:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Download some public PDFs from the target's site, then:
 exiftool document.pdf
 
 # Or use a dedicated metadata harvesting tool:
 metagoofil -d example.com -t pdf,doc,xls -l 20 -o metadata-results
-</code></pre>
+</code></pre></div>
 <p>Finding real internal usernames (<code>jsmith</code>, <code>a.patel</code>) via document metadata is a classic, quietly effective recon technique — those usernames become the basis for later password-spraying attempts (within agreed RoE) in the exploitation phase.</p>
-<h2>Combining OSINT with active recon</h2>
+<h2 id="combining-osint-with-active-recon">Combining OSINT with active recon</h2>
 <p>Recall the passive/active distinction from Path 11.3. A full professional recon phase layers both:</p>
 <p>The output of this phase is a genuinely comprehensive picture: every subdomain, every employee name that could inform password guessing or phishing simulation (if in scope), every technology in use and its likely CVEs, and every publicly-exposed document that might contain something sensitive.</p>
-<h2>Building a recon report — even at this early stage</h2>
+<h2 id="building-a-recon-report-even-at-this-early-stage">Building a recon report — even at this early stage</h2>
 <p>Professional recon doesn't just collect data — it's organised into something the next phases (and eventually the client) can act on:</p>
-<pre><code class="language-markdown">## Reconnaissance Summary — Example Corp
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">markdown</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-markdown">## Reconnaissance Summary — Example Corp
 
 ### Infrastructure
 - 47 subdomains identified, 12 resolving to live hosts
@@ -180,22 +194,22 @@ metagoofil -d example.com -t pdf,doc,xls -l 20 -o metadata-results
 ### Preliminary observations
 - PHP 7.4 reached end-of-life in Nov 2022 — no further security patches (A06)
 - Multiple employee emails in breach data suggest credential-stuffing risk
-</code></pre>
+</code></pre></div>
 <p>Even this early-stage document is genuinely valuable — some organisations commission <strong>recon-only</strong> engagements specifically to understand their own external footprint, without any active exploitation at all.</p>
-<h2>Recon-specific ethical considerations</h2>
+<h2 id="recon-specific-ethical-considerations">Recon-specific ethical considerations</h2>
 <ul>
 <li><strong>Passive OSINT is generally lower legal risk</strong> (you're querying third-party public records, not the target), but always respect the RoE's boundaries around what's considered fair game — some clients explicitly exclude employee social-engineering-style OSINT even in an otherwise broad engagement.</li>
 <li><strong>Never contact employees directly</strong> during recon unless social engineering testing is explicitly authorized in the RoE — casual "just checking" outreach can itself constitute an unauthorized action.</li>
 <li><strong>Document everything as you go</strong> — which source, what you found, when — both for the eventual report and to maintain a clear record if any scope question arises later.</li>
 </ul>
-<h2>GitHub and code-hosting reconnaissance</h2>
+<h2 id="github-and-code-hosting-reconnaissance">GitHub and code-hosting reconnaissance</h2>
 <p>Public code repositories are consistently one of the highest-value, most overlooked recon sources — developers routinely commit things they shouldn't, and even after deletion, Git's history often preserves them permanently unless the repository is fully rewritten. Worth checking systematically: an organisation's public GitHub org for repos with internal-sounding names accidentally left public, commit history for hardcoded API keys or credentials (tools like <strong>TruffleHog</strong> and <strong>Gitleaks</strong> automate scanning entire commit histories for exactly this pattern), and even individual employees' personal repositories, which sometimes contain internal scripts, config file templates, or infrastructure-as-code snippets referencing real internal hostnames. This directly extends the JavaScript source-mining technique from Path 11.3 — the same "developers leave more in public artifacts than they realise" principle, applied to source control instead of shipped client-side code.</p>
-<pre><code class="language-bash"># Scanning a public repo's full commit history for leaked secrets:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Scanning a public repo's full commit history for leaked secrets:
 trufflehog git https://github.com/example-org/example-repo
-</code></pre>
-<h2>Automating recon with your Python skills</h2>
+</code></pre></div>
+<h2 id="automating-recon-with-your-python-skills">Automating recon with your Python skills</h2>
 <p>Recall Path 04's tool-building lessons — professional recon is very often partially automated:</p>
-<pre><code class="language-python">#!/usr/bin/env python3
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
 """
 recon-aggregator.py — Pull together subdomain enum, live-host check,
 and basic tech fingerprinting into one summary report.
@@ -229,9 +243,9 @@ def main():
 
 if __name__ == "__main__":
     main()
-</code></pre>
+</code></pre></div>
 <p>This is a genuinely realistic starting point for the kind of recon automation Path 15 (Bug Bounty) will build much further.</p>
-<h2>🧪 Lab — A full OSINT pass on a company you're comfortable researching</h2>
+<h2 id="lab-a-full-osint-pass-on-a-company-you-re-comfortable-researching">🧪 Lab — A full OSINT pass on a company you're comfortable researching</h2>
 <p>Pick a public company (not for testing — purely OSINT research, which is legal against any public information). Spend 30 minutes building a small recon summary:</p>
 <ol>
 <li>How many subdomains can you find via crt.sh?</li>
@@ -241,14 +255,14 @@ if __name__ == "__main__":
 </ol>
 <p>This is a genuinely safe way to practise the <em>research and synthesis</em> skill of recon without any active-technique legal concerns at all.</p>
 <p>A tester finds an employee's personal email address in a public breach dataset during OSINT recon. Is directly emailing that employee to "test" whether they'd click a phishing link an appropriate next step?</p>
-<details><summary>Show answer</summary>Only if <strong>social engineering testing of employees is explicitly authorized</strong> in the signed Rules of Engagement. Absent that specific authorization, contacting employees directly — even with good intentions, even using legitimately-found public information — falls outside the recon phase's passive/OSINT boundary and could constitute an unauthorized action. This finding should instead be documented as a <em>risk observation</em> ("credential reuse risk identified") for the report, not acted upon directly without explicit separate approval.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Only if <strong>social engineering testing of employees is explicitly authorized</strong> in the signed Rules of Engagement. Absent that specific authorization, contacting employees directly — even with good intentions, even using legitimately-found public information — falls outside the recon phase's passive/OSINT boundary and could constitute an unauthorized action. This finding should instead be documented as a <em>risk observation</em> ("credential reuse risk identified") for the report, not acted upon directly without explicit separate approval.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>OSINT</strong> — intelligence gathered entirely from publicly available sources.</li>
 <li><strong>Document metadata</strong> — hidden data embedded in files, often revealing usernames or internal software versions.</li>
 <li><strong>ASN (Autonomous System Number)</strong> — identifies which organisation owns a block of IP address space.</li>
 <li><strong>Recon report</strong> — the organised output of the reconnaissance phase, actionable even before any exploitation begins.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Full professional recon covers people, infrastructure, and documents — not just a single web application's surface.</li>
 <li>OSINT (passive) and active recon (within RoE) combine into a comprehensive attack surface map.</li>
@@ -265,7 +279,8 @@ if __name__ == "__main__":
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">OSINT Tools, Deep Dive</a></p>
 <nav class="pager"><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">← Pentest Methodologies &amp; Standards</a><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">OSINT Tools, Deep Dive →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

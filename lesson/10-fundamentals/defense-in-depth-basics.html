@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,24 +119,38 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Defense in depth</nav>
-    <div class="md" id="content"><article><h1>Defense in depth</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html" aria-current="page">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.2 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Defense in depth</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-core-idea-no-single-control-is-ever-enough">The core idea: no single control is ever enough</a></li><li><a href="#a-concrete-example-drawing-on-lessons-you-ve-already-seen">A concrete example, drawing on lessons you've already seen</a></li><li><a href="#the-castle-analogy-made-concrete">The castle analogy, made concrete</a></li><li><a href="#why-this-principle-explains-so-much-of-this-course-s-structure">Why this principle explains so much of this course's structure</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The CIA triad told you <em>what</em> security protects. This lesson introduces the strategy for actually protecting it: <strong>defense in depth</strong> — a concept you'll see referenced constantly for the rest of this course, now formally introduced with its own name and reasoning.</p>
-<h2>The core idea: no single control is ever enough</h2>
+<h2 id="the-core-idea-no-single-control-is-ever-enough">The core idea: no single control is ever enough</h2>
 <p><strong>Defense in depth</strong> means layering multiple, independent security controls so that if one fails — and every single control eventually can fail, whether through a bug, a misconfiguration, or a genuinely novel attack technique — the others still stand between an attacker and the actual asset being protected.</p>
-<h2>A concrete example, drawing on lessons you've already seen</h2>
+<h2 id="a-concrete-example-drawing-on-lessons-you-ve-already-seen">A concrete example, drawing on lessons you've already seen</h2>
 <p>Think back to Path 05's Content Security Policy lesson: even if an application has an actual XSS vulnerability (one layer failing), a properly configured CSP can still prevent the injected script from executing (a second, independent layer catching what the first missed). Neither layer alone is a complete defense — the actual input validation that would have prevented the XSS in the first place still matters — but together, they mean one single mistake doesn't automatically become a full compromise.</p>
-<h2>The castle analogy, made concrete</h2>
+<h2 id="the-castle-analogy-made-concrete">The castle analogy, made concrete</h2>
 <p>A medieval castle didn't rely on just one wall — it layered a moat, an outer wall, an inner wall, and a keep, each providing a fallback if an earlier layer was breached. Modern defense in depth follows the same logic, just with firewalls, access controls, monitoring, and encryption instead of stone and water.</p>
-<h2>Why this principle explains so much of this course's structure</h2>
+<h2 id="why-this-principle-explains-so-much-of-this-course-s-structure">Why this principle explains so much of this course's structure</h2>
 <p>Nearly every path in this course adds a distinct layer to the same overall picture: network segmentation (Path 02, Path 24), strong authentication (Path 00), input validation (Path 05, Path 11), monitoring and logging (Path 08, Path 03), and encryption (Path 06) are all <em>independent</em> layers, each catching different failure modes. This is exactly why no single path in this course claims to be "the" solution to security — the entire structure of this curriculum mirrors the defense-in-depth principle itself.</p>
 <p>Why is relying on a single, even very strong, security control (say, an excellent firewall) considered poor practice, even if that one control genuinely works well?</p>
-<details><summary>Show answer</summary>Every security control, no matter how strong, has some way it can fail — a firewall can be misconfigured, bypassed through a legitimate but abused channel, or rendered irrelevant by an attack that doesn't need to cross it at all (an insider threat, a phishing-compromised credential used through the front door). Relying on a single control means that one specific failure mode becomes a complete compromise with nothing else standing in the way. Defense in depth accepts that any individual layer might fail and asks a different question: even if this specific control fails, what else is still standing between the attacker and the actual asset? This is exactly why a genuinely mature security posture is measured by how many independent layers exist, not by how strong any single layer is.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Every security control, no matter how strong, has some way it can fail — a firewall can be misconfigured, bypassed through a legitimate but abused channel, or rendered irrelevant by an attack that doesn't need to cross it at all (an insider threat, a phishing-compromised credential used through the front door). Relying on a single control means that one specific failure mode becomes a complete compromise with nothing else standing in the way. Defense in depth accepts that any individual layer might fail and asks a different question: even if this specific control fails, what else is still standing between the attacker and the actual asset? This is exactly why a genuinely mature security posture is measured by how many independent layers exist, not by how strong any single layer is.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Defense in depth</strong> — layering multiple independent security controls so a single failure doesn't lead directly to full compromise.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Defense in depth means no single control is ever trusted alone — layered, independent controls catch different failure modes.</li>
 <li>The CSP-versus-XSS example from Path 05 is a concrete illustration: a failure at one layer (the injection vulnerability) doesn't automatically mean the attack succeeds, if a later layer (CSP) catches it.</li>
@@ -144,7 +158,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/threats-risk.html">Threats, vulnerabilities &amp; risk</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/cia-triad.html">← The CIA triad</a><a href="/lesson/10-fundamentals/threats-risk.html">Threats, vulns &amp; risk →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

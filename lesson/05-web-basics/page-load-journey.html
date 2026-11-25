@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · The page-load journey</nav>
-    <div class="md" id="content"><article><h1>The page-load journey</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html" aria-current="page">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.1 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>The page-load journey</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#where-we-re-going">Where we're going</a></li><li><a href="#the-8-steps-of-loading-a-page">The 8 steps of loading a page</a></li><li><a href="#where-each-of-path-02-s-ideas-fits">Where each of Path 02's ideas fits</a></li><li><a href="#where-security-lives">Where security lives</a></li><li><a href="#first-party-vs-third-party-requests">First-party vs third-party requests</a></li><li><a href="#caching-everywhere">Caching everywhere</a></li><li><a href="#the-critical-rendering-path-why-some-resources-block-the-page">The critical rendering path — why some resources block the page</a></li><li><a href="#lab-trace-a-real-page-load">🧪 Lab — Trace a real page load</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Web hacking makes far more sense once you can picture what actually happens when a page loads. In this lesson we trace every step from click to rendered page — the mental model everything else in Path 05 (and Path 11) hangs on.</p>
-<h2>Where we're going</h2>
+<h2 id="where-we-re-going">Where we're going</h2>
 <p>You already know a lot of the pieces from Path 02:</p>
 <ul>
 <li><strong>IP addresses</strong> find the server</li>
@@ -133,7 +147,7 @@
 <li><strong>HTTP</strong> is the request/response language</li>
 </ul>
 <p>This lesson stitches them into one continuous story.</p>
-<h2>The 8 steps of loading a page</h2>
+<h2 id="the-8-steps-of-loading-a-page">The 8 steps of loading a page</h2>
 <p>You type <code>https://example.com/products?id=42</code> and hit Enter. Behind the scenes:</p>
 <p>Step by step:</p>
 <ol>
@@ -146,7 +160,7 @@
 <li><strong>HTTP response.</strong> Server sends back a status code (usually 200), headers, and HTML.</li>
 <li><strong>Assets and rendering.</strong> The browser parses the HTML, discovers references to CSS, JS, and images, requests each of those (often in parallel), then paints the page and runs any JavaScript.</li>
 </ol>
-<h2>Where each of Path 02's ideas fits</h2>
+<h2 id="where-each-of-path-02-s-ideas-fits">Where each of Path 02's ideas fits</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -176,7 +190,7 @@
 </tr>
 </tbody></table></div>
 <p>If any earlier lesson felt abstract, this is where they connect.</p>
-<h2>Where security lives</h2>
+<h2 id="where-security-lives">Where security lives</h2>
 <p>Almost every web vulnerability lives in step 5 (the request as the server sees it), step 6 (how the server processes it), or step 8 (how the browser handles the response). A rough map:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -211,14 +225,14 @@
 </tr>
 </tbody></table></div>
 <p>You'll meet each in Path 11. The point right now is that you can look at any web bug and ask <em>"which step is this abusing?"</em></p>
-<h2>First-party vs third-party requests</h2>
+<h2 id="first-party-vs-third-party-requests">First-party vs third-party requests</h2>
 <p>Modern pages don't just talk to one server. Loading <code>example.com</code> might trigger requests to <em>dozens</em> of other services — analytics, ad networks, CDNs, fonts, chat widgets. Each is a separate HTTP conversation.</p>
 <p>Two implications for security:</p>
 <ul>
 <li>Compromising a <strong>third-party script</strong> on a page effectively compromises the page itself (see the Magecart supply-chain attacks).</li>
 <li>Content Security Policy (<strong>CSP</strong>) headers let a site restrict <em>where</em> the browser is allowed to fetch assets — a strong defence against XSS and third-party abuse.</li>
 </ul>
-<h2>Caching everywhere</h2>
+<h2 id="caching-everywhere">Caching everywhere</h2>
 <p>Speed is helped by aggressive caching:</p>
 <ul>
 <li>The <strong>DNS cache</strong> avoids repeated lookups.</li>
@@ -227,9 +241,9 @@
 <li><strong>HTTP cache headers</strong> (<code>Cache-Control</code>, <code>ETag</code>) tell everyone how long to keep things.</li>
 </ul>
 <p>For security learners, caches matter because <strong>cached content can leak between users</strong> — a classic bug class called <strong>web cache poisoning / deception</strong>, popularised by researcher James Kettle.</p>
-<h2>The critical rendering path — why some resources block the page</h2>
+<h2 id="the-critical-rendering-path-why-some-resources-block-the-page">The critical rendering path — why some resources block the page</h2>
 <p>Not every resource loads and displays equally: the browser must fully download and parse CSS before it can safely paint anything to the screen (since styles can change layout entirely), which is why CSS is called <strong>render-blocking</strong> by default. JavaScript is worse — by default, a <code>&lt;script&gt;</code> tag pauses HTML parsing entirely until that script finishes downloading and executing, since the script might use <code>document.write()</code> to inject more HTML. This is exactly why modern pages use <code>async</code> or <code>defer</code> attributes on script tags, and why this course's own app.js lazy-loads Markdown/diagram libraries (referenced in this course's own architecture) rather than blocking the whole page on them. Understanding this <strong>critical rendering path</strong> — which resources genuinely must load before anything appears, versus which can load quietly in the background — explains both real performance engineering and, from a security angle, exactly why a slow or blocked third-party script can sometimes freeze an entire page (a legitimate site reliability concern, and occasionally a deliberate denial-of-service angle).</p>
-<h2>🧪 Lab — Trace a real page load</h2>
+<h2 id="lab-trace-a-real-page-load">🧪 Lab — Trace a real page load</h2>
 <p>Open Firefox in Kali, then:</p>
 <ol>
 <li>Press <strong>F12</strong> → <strong>Network</strong> tab.</li>
@@ -245,7 +259,7 @@
 </ol>
 <p>You've just watched every step of the journey with your own eyes.</p>
 <p>When you type <code>example.com</code> in your browser, roughly what's the <strong>first network activity</strong> that happens after your keystroke?</p>
-<details><summary>Show answer</summary>A <strong>DNS lookup</strong> — the browser needs to translate <code>example.com</code> to an IP address before it can open a TCP connection.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A <strong>DNS lookup</strong> — the browser needs to translate <code>example.com</code> to an IP address before it can open a TCP connection.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>URL parts</strong> — scheme, host, port, path, query.</li>
 <li><strong>DNS lookup / TCP handshake / TLS handshake</strong> — the three "before you ever see HTTP" steps.</li>
@@ -253,7 +267,7 @@
 <li><strong>CDN</strong> — geographically-distributed asset cache.</li>
 <li><strong>First-party / third-party requests</strong> — same-site vs external.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Every page load: URL parse → DNS → TCP → TLS → HTTP request → server processing → response → assets → render.</li>
 <li>Almost every web vulnerability abuses one of the steps in the request/response cycle.</li>
@@ -269,7 +283,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/how-browsers-render-pages.html">How browsers render pages</a></p>
 <nav class="pager"><span></span><a href="/lesson/05-web-basics/how-browsers-render-pages.html">How browsers render pages →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

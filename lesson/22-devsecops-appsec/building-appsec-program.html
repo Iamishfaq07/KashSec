@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · Building an AppSec Program from Scratch</nav>
-    <div class="md" id="content"><article><h1>Building an AppSec Program from Scratch</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html" aria-current="page">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.15 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Building an AppSec Program from Scratch</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-job-of-an-appsec-program">The job of an AppSec program</a></li><li><a href="#a-practical-maturity-ladder">A practical maturity ladder</a></li><li><a href="#concrete-first-90-days">Concrete first 90 days</a></li><li><a href="#a-concrete-first-90-days-timeline">A concrete first-90-days timeline</a></li><li><a href="#governance-without-bureaucracy">Governance without bureaucracy</a></li><li><a href="#what-failure-looks-like-and-why">What failure looks like, and why</a></li><li><a href="#hands-on-lab-write-your-own-first-90-days-plan">🧪 Hands-on lab — write your own first-90-days plan</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You have the tools and the practices. Now you need the program — the people, process, and governance that make security sustainable across many teams and repositories, instead of depending entirely on one person's memory and goodwill.</p>
 <p>:::</p>
-<h2>The job of an AppSec program</h2>
+<h2 id="the-job-of-an-appsec-program">The job of an AppSec program</h2>
 <ol>
 <li>Reduce the number of serious vulnerabilities that reach production</li>
 <li>Reduce the time it takes to fix the ones that do (MTTR)</li>
@@ -132,7 +146,7 @@
 <li>Provide evidence for customers, auditors, and leadership</li>
 </ol>
 <p>Notice what's <em>not</em> on this list: "run every possible scanner" and "review 100% of pull requests" aren't goals, they're tactics. A program measured only by tool count can look busy while none of these four outcomes actually improve.</p>
-<h2>A practical maturity ladder</h2>
+<h2 id="a-practical-maturity-ladder">A practical maturity ladder</h2>
 <h3>Level 0 — Ad hoc</h3>
 <ul>
 <li>Security reviews when someone remembers</li>
@@ -163,7 +177,7 @@
 </ul>
 <p>:::warn
 Do not try to jump straight to Level 3. An organisation with no application inventory that buys a policy-as-code gate will just block builds mysteriously with no one able to explain why, and the whole program will get disabled within a month. Maturity is sequential for a reason — each level depends on the trust and infrastructure the previous one built.</p>
-<h2>Concrete first 90 days</h2>
+<h2 id="concrete-first-90-days">Concrete first 90 days</h2>
 <ol>
 <li><strong>Inventory</strong> — list services, owners, languages, data sensitivity. You cannot secure what you don't know exists, and in most organisations more services exist than anyone expects.</li>
 <li><strong>Quick wins</strong> — Dependabot / SCA + secret scanning everywhere. Both are low-effort, low-noise, and immediately demonstrate value with almost no developer friction.</li>
@@ -172,7 +186,7 @@ Do not try to jump straight to Level 3. An organisation with no application inve
 <li><strong>Design review office hours</strong> — make it easy to ask before building. A standing weekly slot where any team can bring a design question removes the friction of "filing a ticket to talk to security."</li>
 <li><strong>One metric leadership cares about</strong> — e.g. "critical vulns older than 30 days". Pick something concrete enough to report a trend line on by day 90.</li>
 </ol>
-<h2>A concrete first-90-days timeline</h2>
+<h2 id="a-concrete-first-90-days-timeline">A concrete first-90-days timeline</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -201,16 +215,16 @@ Do not try to jump straight to Level 3. An organisation with no application inve
 <td>Publish the first metrics dashboard; report the first trend line to leadership</td>
 </tr>
 </tbody></table></div>
-<h2>Governance without bureaucracy</h2>
+<h2 id="governance-without-bureaucracy">Governance without bureaucracy</h2>
 <ul>
 <li>Severity definitions everyone understands — "critical" should mean the same thing to a developer, a security engineer, and an auditor</li>
 <li>Written SLAs (e.g. critical = 7 days, high = 30 days)</li>
 <li>Exception process with expiry dates (no permanent "accept the risk" without review) — an exception that never expires is a policy, not an exception</li>
 <li>Regular reporting that is short and decision-oriented, using the metrics discipline from the previous lesson</li>
 </ul>
-<h2>What failure looks like, and why</h2>
+<h2 id="what-failure-looks-like-and-why">What failure looks like, and why</h2>
 <p>The most common way an AppSec program fails is not lack of budget — it's lack of trust. A program that ships noisy tools without triage burns developer goodwill in month one, and every subsequent ask — even reasonable ones — gets read as "the security team slowing us down again." Trust, once burned, is far more expensive to rebuild than it was to earn in the first place. This is why the 90-day plan above deliberately puts "quick wins with low noise" before anything that blocks a build.</p>
-<h2>🧪 Hands-on lab — write your own first-90-days plan</h2>
+<h2 id="hands-on-lab-write-your-own-first-90-days-plan">🧪 Hands-on lab — write your own first-90-days plan</h2>
 <p>Pick a real or hypothetical organisation (10–50 engineers, some mix of services, no existing AppSec function).</p>
 <ol>
 <li><p>Write the inventory questions you'd ask in week 1 — what exactly do you need to know about each service?</p>
@@ -228,7 +242,7 @@ Do not try to jump straight to Level 3. An organisation with no application inve
 <li><p>Why does an exception process need expiry dates rather than being a one-time "accept the risk" decision?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>MTTR</strong> — Mean Time To Remediate</li>
 <li><strong>Security champion</strong> — developer who is the security liaison for their team</li>
@@ -236,7 +250,7 @@ Do not try to jump straight to Level 3. An organisation with no application inve
 <li><strong>Maturity model</strong> — a staged framework (like the ladder above) for assessing and growing a program deliberately rather than all at once</li>
 <li><strong>SLA</strong> — the agreed time window for fixing a finding of a given severity</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>An AppSec program is a product, not a checklist — it has users (developers), it needs trust to be adopted, and it needs a roadmap. Start with inventory and quick automated wins, build trust with developers before asking for anything that blocks their work, measure what matters, and grow maturity deliberately instead of buying every tool at once.</p>
 <h3>References</h3>
 <ul>
@@ -244,7 +258,8 @@ Do not try to jump straight to Level 3. An organisation with no application inve
 <li><a href="https://www.bsimm.com/">BSIMM</a> — the Building Security In Maturity Model, based on real-world program data</li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">← Metrics That Matter</a><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">AppSec Tooling &amp; Orchestration →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

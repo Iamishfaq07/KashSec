@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,36 +119,50 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Python, requests &amp; APIs</nav>
-    <div class="md" id="content"><article><h1>Python, requests &amp; APIs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html" aria-current="page">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.17 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 17 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Python, requests &amp; APIs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#making-your-first-real-request">Making your first real request</a></li><li><a href="#working-with-json-apis">Working with JSON APIs</a></li><li><a href="#sending-data-post-requests">Sending data: POST requests</a></li><li><a href="#headers-and-authentication">Headers and authentication</a></li><li><a href="#a-realistic-example-checking-a-list-of-urls-for-a-security-header">A realistic example: checking a list of URLs for a security header</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The where-next lesson mentioned the <code>requests</code> library in passing. This lesson gets properly hands-on with it — genuinely one of the highest-leverage skills in this entire path, since so much real security tooling (and so much of the modern web, per Path 05) revolves around making HTTP requests programmatically.</p>
-<h2>Making your first real request</h2>
-<pre><code class="language-python">import requests
+<h2 id="making-your-first-real-request">Making your first real request</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import requests
 
 response = requests.get("https://example.com")
 print(response.status_code)   # 200, 404, 500 — from Path 05's HTTP status codes
 print(response.text[:200])     # the first 200 characters of the response body
-</code></pre>
-<h2>Working with JSON APIs</h2>
+</code></pre></div>
+<h2 id="working-with-json-apis">Working with JSON APIs</h2>
 <p>Most modern web APIs (covered properly in Path 21's API Security path) exchange data as <strong>JSON</strong>, and <code>requests</code> handles the conversion automatically:</p>
-<pre><code class="language-python">response = requests.get("https://api.example.com/users/1")
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">response = requests.get("https://api.example.com/users/1")
 data = response.json()          # automatically parses JSON into a Python dictionary
 print(data["username"])
-</code></pre>
+</code></pre></div>
 <p>Notice this returns a dictionary — directly connecting to the dictionaries-and-sets lesson earlier in this path, and exactly the shape most real-world API data actually arrives in.</p>
-<h2>Sending data: POST requests</h2>
-<pre><code class="language-python">payload = {"username": "testuser", "password": "hunter2"}
+<h2 id="sending-data-post-requests">Sending data: POST requests</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">payload = {"username": "testuser", "password": "hunter2"}
 response = requests.post("https://api.example.com/login", json=payload)
-</code></pre>
-<h2>Headers and authentication</h2>
-<pre><code class="language-python">headers = {"Authorization": "Bearer your-api-token-here"}
+</code></pre></div>
+<h2 id="headers-and-authentication">Headers and authentication</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">headers = {"Authorization": "Bearer your-api-token-here"}
 response = requests.get("https://api.example.com/protected", headers=headers)
-</code></pre>
+</code></pre></div>
 <p>Directly connecting to the secure-Python lesson's warning about hardcoded secrets: that authorization token should come from an environment variable, never hardcoded directly in a script like the example above shows for simplicity.</p>
-<h2>A realistic example: checking a list of URLs for a security header</h2>
+<h2 id="a-realistic-example-checking-a-list-of-urls-for-a-security-header">A realistic example: checking a list of URLs for a security header</h2>
 <p>Combining several concepts from across this path — files, loops, error handling, and now requests — into something genuinely useful:</p>
-<pre><code class="language-python">import requests
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import requests
 
 with open("urls.txt", "r") as f:
     urls = [line.strip() for line in f]
@@ -160,15 +174,15 @@ for url in urls:
             print(f"{url}: missing Content-Security-Policy header")
     except requests.exceptions.RequestException:
         print(f"{url}: couldn't connect")
-</code></pre>
+</code></pre></div>
 <p>This is a genuinely realistic, simplified version of exactly what a security header-checking tool (like the one covered elsewhere in this course) does under the hood — read a list of targets, request each one, check the response for something specific, handle failures gracefully.</p>
 <p>Why does the realistic example above use <code>try</code>/<code>except</code> around the <code>requests.get()</code> call specifically?</p>
-<details><summary>Show answer</summary>Network requests to a list of many different URLs will inevitably encounter some that don't respond, some that are misspelled or no longer exist, and some that time out — exactly the same reasoning the error-handling lesson gave for the port-scanning example earlier in this path. Without the <code>try</code>/<code>except</code>, the very first URL in the list that fails to connect would crash the entire script, meaning every URL after it in the list would never even get checked. Wrapping the risky network call in error handling lets the script skip past a single failed request and continue checking the rest of the list, which is genuinely essential for any script processing a real-world list of targets rather than a short, hand-picked example.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Network requests to a list of many different URLs will inevitably encounter some that don't respond, some that are misspelled or no longer exist, and some that time out — exactly the same reasoning the error-handling lesson gave for the port-scanning example earlier in this path. Without the <code>try</code>/<code>except</code>, the very first URL in the list that fails to connect would crash the entire script, meaning every URL after it in the list would never even get checked. Wrapping the risky network call in error handling lets the script skip past a single failed request and continue checking the rest of the list, which is genuinely essential for any script processing a real-world list of targets rather than a short, hand-picked example.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>requests</strong> — the standard third-party Python library for making HTTP requests.</li>
 <li><strong>JSON</strong> — the standard data format for most modern web APIs, automatically parsed into a Python dictionary by <code>response.json()</code>.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The <code>requests</code> library is the standard tool for making HTTP requests from Python, and <code>response.json()</code> automatically converts API responses into familiar dictionaries.</li>
 <li>Headers carry authentication tokens and other request metadata — which, per the secure-Python lesson, should come from environment variables rather than hardcoded values.</li>
@@ -176,7 +190,8 @@ for url in urls:
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/python-network-scripting.html">Python for Network Scripting</a></p>
 <nav class="pager"><a href="/lesson/04-python/where-next.html">← Where to go next</a><a href="/lesson/04-python/python-network-scripting.html">Python for network scripting →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

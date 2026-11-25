@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,24 +119,38 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Bluetooth &amp; IoT Network Security</nav>
-    <div class="md" id="content"><article><h1>Bluetooth &amp; IoT Network Security</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html" aria-current="page">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.13 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Bluetooth &amp; IoT Network Security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#bluetooth-convenient-and-historically-weak">Bluetooth: convenient, and historically weak</a></li><li><a href="#why-bluetooth-pairing-security-matters">Why Bluetooth pairing security matters</a></li><li><a href="#iot-devices-the-security-afterthought-category">IoT devices: the security afterthought category</a></li><li><a href="#the-mirai-botnet-what-happens-at-scale">The Mirai botnet: what happens at scale</a></li><li><a href="#practical-iot-and-bluetooth-security">Practical IoT and Bluetooth security</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The Wi-Fi security lesson covered the network most people think of first. This lesson covers the growing category of devices connecting through other means entirely — Bluetooth, and the broader IoT device population Path 02's VLAN lesson already flagged as a segmentation priority.</p>
-<h2>Bluetooth: convenient, and historically weak</h2>
+<h2 id="bluetooth-convenient-and-historically-weak">Bluetooth: convenient, and historically weak</h2>
 <p>Bluetooth's security has improved significantly across its versions, but several well-documented vulnerability classes remain genuinely worth knowing:</p>
 <ul>
 <li><strong>Bluejacking</strong> — sending unsolicited messages to nearby Bluetooth devices, largely a nuisance rather than a genuine security threat</li>
 <li><strong>Bluesnarfing</strong> — unauthorized access to data (contacts, messages) on a Bluetooth-enabled device, exploiting implementation flaws rather than the protocol's core design</li>
 <li><strong>BlueBorne</strong> — a well-documented 2017 vulnerability class allowing an attacker to take control of a device over Bluetooth without any pairing or user interaction at all, affecting billions of devices across multiple operating systems before patches rolled out</li>
 </ul>
-<h2>Why Bluetooth pairing security matters</h2>
+<h2 id="why-bluetooth-pairing-security-matters">Why Bluetooth pairing security matters</h2>
 <p>Directly connecting to Path 00's Wi-Fi lesson's brief mention: leaving Bluetooth discoverable when not actively pairing a new device provides no benefit and real exposure — a discoverable device is actively broadcasting its presence to anything nearby, including an attacker specifically scanning for vulnerable devices.</p>
-<h2>IoT devices: the security afterthought category</h2>
+<h2 id="iot-devices-the-security-afterthought-category">IoT devices: the security afterthought category</h2>
 <p>Path 02's switches-and-VLANs lesson already named the core issue: IoT devices (smart thermostats, cameras, doorbells) are frequently built with weaker security practices than general-purpose computers — infrequent firmware updates, weak or hardcoded default credentials, and limited security review before shipping.</p>
-<h2>The Mirai botnet: what happens at scale</h2>
+<h2 id="the-mirai-botnet-what-happens-at-scale">The Mirai botnet: what happens at scale</h2>
 <p>A genuinely important real-world case study: the <strong>Mirai botnet</strong> compromised hundreds of thousands of IoT devices in 2016, exploiting nothing more sophisticated than default, unchanged credentials, then used that combined army of compromised devices to launch some of the largest DDoS attacks (covered fully later in this path) ever recorded at the time. This incident is exactly why "change default credentials" — a theme this course has repeated since Path 00 — carries such outsized real-world weight: a mistake that seems individually minor, repeated across enough devices, becomes a genuinely massive collective threat.</p>
-<h2>Practical IoT and Bluetooth security</h2>
+<h2 id="practical-iot-and-bluetooth-security">Practical IoT and Bluetooth security</h2>
 <ul>
 <li><strong>Change default credentials on every IoT device</strong>, without exception — directly the Mirai lesson, applied proactively</li>
 <li><strong>Isolate IoT devices on their own VLAN</strong>, exactly Path 02's recommendation, containing any single device's compromise</li>
@@ -144,12 +158,12 @@
 <li><strong>Keep IoT firmware updated</strong> where the manufacturer actually provides updates — and factor firmware update history into purchasing decisions in the first place</li>
 </ul>
 <p>Why did the Mirai botnet's exploitation of default credentials — a genuinely simple, unsophisticated technique — result in such a massive real-world impact?</p>
-<details><summary>Show answer</summary>Mirai's technique wasn't sophisticated at all — it simply tried a short list of common default username/password combinations against internet-reachable IoT devices, exactly the "fishing with a giant net" pattern from Path 01's why-it-matters lesson. The massive impact came not from the technique's cleverness but from its scale: an enormous number of IoT devices shipped with the exact same unchanged default credentials, meaning one simple, automatable technique succeeded against hundreds of thousands of devices simultaneously, each contributing to a combined botnet capable of launching DDoS attacks at a scale no single compromised device ever could. This is a genuinely important lesson about aggregate risk: an individually low-severity mistake (one unchanged default password) becomes a systemic, large-scale threat once repeated across a large enough population of devices — exactly why "change default credentials" gets repeated so insistently throughout this entire course.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Mirai's technique wasn't sophisticated at all — it simply tried a short list of common default username/password combinations against internet-reachable IoT devices, exactly the "fishing with a giant net" pattern from Path 01's why-it-matters lesson. The massive impact came not from the technique's cleverness but from its scale: an enormous number of IoT devices shipped with the exact same unchanged default credentials, meaning one simple, automatable technique succeeded against hundreds of thousands of devices simultaneously, each contributing to a combined botnet capable of launching DDoS attacks at a scale no single compromised device ever could. This is a genuinely important lesson about aggregate risk: an individually low-severity mistake (one unchanged default password) becomes a systemic, large-scale threat once repeated across a large enough population of devices — exactly why "change default credentials" gets repeated so insistently throughout this entire course.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>BlueBorne</strong> — a 2017 Bluetooth vulnerability class allowing device takeover without pairing or user interaction.</li>
 <li><strong>Mirai botnet</strong> — a 2016 IoT botnet built by exploiting default credentials at massive scale, used for record-breaking DDoS attacks.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Bluetooth has genuine, documented vulnerability classes (bluesnarfing, BlueBorne), and disabling unnecessary discoverability meaningfully reduces exposure.</li>
 <li>IoT devices remain a systemic weak point, frequently shipping with weak default security practices — the Mirai botnet is the definitive real-world case study of what happens when that weakness gets exploited at scale.</li>
@@ -157,7 +171,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/dns-attacks-hands-on.html">DNS Attacks, Hands-On</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/wifi-security.html">← Wi-Fi security &amp; attacks</a><a href="/lesson/12-network-security/dns-attacks-hands-on.html">DNS Attacks, Hands-On →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

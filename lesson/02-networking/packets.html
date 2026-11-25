@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · Packets &amp; the OSI layers</nav>
-    <div class="md" id="content"><article><h1>Packets &amp; the OSI layers</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html" aria-current="page">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.7 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Packets &amp; the OSI layers</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-jigsaw-in-envelopes-picture">The jigsaw-in-envelopes picture</a></li><li><a href="#the-layers-a-gentle-first-look-at-osi">The layers (a gentle first look at OSI)</a></li><li><a href="#encapsulation-envelopes-inside-envelopes">Encapsulation — envelopes inside envelopes</a></li><li><a href="#mtu-and-fragmentation-when-a-packet-is-too-big">MTU and fragmentation — when a packet is too big</a></li><li><a href="#why-this-matters-so-much-for-security">Why this matters so much for security</a></li><li><a href="#lab-see-encapsulation-in-action">🧪 Lab — See encapsulation in action</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Here's something that surprises most beginners: when you send a large email, watch a video, or download a file, that data <strong>does not travel as one lump.</strong> It's chopped into small pieces called <strong>packets</strong>, which travel separately and are reassembled at the other end.</p>
 <p>A lot of both attacking and defending happens at the packet level, so this is a genuine "click" moment.</p>
-<h2>The jigsaw-in-envelopes picture</h2>
+<h2 id="the-jigsaw-in-envelopes-picture">The jigsaw-in-envelopes picture</h2>
 <p>Imagine mailing a completed jigsaw puzzle, but you may only use small envelopes. So you take the puzzle apart, put each piece in its own envelope, and on every envelope write two things: the destination address, and a <strong>number</strong> saying which piece it is (piece 1 of 500, 2 of 500...).</p>
 <p>You post them all. They might take different routes and arrive out of order — that's fine, because each is numbered, so your friend lays them out and rebuilds the puzzle perfectly. If one envelope is lost, your friend just asks you to re-send <em>that one piece</em>, not the whole puzzle.</p>
 <p><em>[Data → packets → reassembled data]</em></p>
@@ -136,7 +150,7 @@
 <li>The receiver uses the order numbers to <strong>reassemble</strong> everything.</li>
 <li>If a packet is <strong>lost</strong>, only that one is re-sent.</li>
 </ul>
-<h2>The layers (a gentle first look at OSI)</h2>
+<h2 id="the-layers-a-gentle-first-look-at-osi">The layers (a gentle first look at OSI)</h2>
 <p>Networking is built in <strong>layers</strong>, each doing one job and wrapping the one above it (called <strong>encapsulation</strong>). You don't need to memorise this now, but seeing it once makes everything click later.</p>
 <p>The <strong>OSI model</strong> has 7 layers; in practice you'll mostly deal with the simpler <strong>TCP/IP</strong> view of 4 or 5. Here's the honest, simplified version:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
@@ -193,12 +207,12 @@
 </tbody></table></div>
 <p>Bottom to top: <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>ell <strong>S</strong>ecret <strong>P</strong>asswords <strong>A</strong>nymore.
 Physical → Data Link → Network → Transport → Session → Presentation → Application.</p>
-<h2>Encapsulation — envelopes inside envelopes</h2>
+<h2 id="encapsulation-envelopes-inside-envelopes">Encapsulation — envelopes inside envelopes</h2>
 <p>When you send an HTTP request, it doesn't just go as HTTP. It's wrapped up like a Russian nesting doll:</p>
 <p>Your HTTP request sits <em>inside</em> a TCP segment, <em>inside</em> an IP packet, <em>inside</em> an Ethernet frame — like a letter inside an envelope inside a mailbag inside a truck. <strong>Wireshark</strong> (Path 12) peels these apart for you and it's genuinely magical to see the first time.</p>
-<h2>MTU and fragmentation — when a packet is too big</h2>
+<h2 id="mtu-and-fragmentation-when-a-packet-is-too-big">MTU and fragmentation — when a packet is too big</h2>
 <p>Every network link has a <strong>Maximum Transmission Unit (MTU)</strong> — a limit on how large a single packet is allowed to be (commonly 1500 bytes on standard Ethernet). If a packet is larger than the MTU of a link it needs to cross, it must be broken down further into smaller pieces, a process called <strong>fragmentation</strong> — genuinely just another, smaller-scale version of the same "break it into pieces" idea this lesson has been building throughout, just happening automatically at a lower layer than the packet numbering described above. Fragmentation is worth knowing about specifically because it's historically been a source of real vulnerabilities — some older attacks exploited how different operating systems handled reassembling deliberately malformed, overlapping fragments differently, causing crashes or security bypasses.</p>
-<h2>Why this matters so much for security</h2>
+<h2 id="why-this-matters-so-much-for-security">Why this matters so much for security</h2>
 <p>Because your data is broken into labelled envelopes travelling shared roads:</p>
 <ul>
 <li>Someone in the middle could try to <strong>read</strong> your envelopes as they pass — which is why <strong>encryption</strong> (scrambling contents, as HTTPS does) matters so much.</li>
@@ -215,16 +229,16 @@ Physical → Data Link → Network → Transport → Session → Presentation �
 </ul>
 <p>Skip the middle layers until you need them.</p>
 <p>If one packet gets lost on the way, does the whole message need re-sending?</p>
-<details><summary>Show answer</summary>No — only the single lost packet is re-sent, because each is numbered and can be replaced individually. This is what makes TCP reliable and efficient.</details><h2>🧪 Lab — See encapsulation in action</h2>
+<details><summary>Show answer</summary>No — only the single lost packet is re-sent, because each is numbered and can be replaced individually. This is what makes TCP reliable and efficient.</details><h2 id="lab-see-encapsulation-in-action">🧪 Lab — See encapsulation in action</h2>
 <p>You'll do this properly with Wireshark in Path 12, but a taste now:</p>
 <ol>
-<li>On Linux/Mac, run:<pre><code class="language-bash">sudo tcpdump -c 5 -nn -v icmp
-</code></pre>
+<li>On Linux/Mac, run:<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">sudo tcpdump -c 5 -nn -v icmp
+</code></pre></div>
 </li>
 <li>In another terminal, ping a site: <code>ping -c 3 8.8.8.8</code>.</li>
 <li><code>tcpdump</code> will show 5 packets with details. Look at the IP header (<code>8.8.8.8</code> and your IP), the ICMP type, sequence numbers — you're seeing real-live layered packets.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Packet</strong> — a small numbered chunk of data with a header.</li>
 <li><strong>Header</strong> — the "writing on the envelope": addresses, port, order number.</li>
@@ -233,7 +247,7 @@ Physical → Data Link → Network → Transport → Session → Presentation �
 <li><strong>TCP/IP model</strong> — the simpler 4-layer real-world model.</li>
 <li><strong>Spoofing</strong> — forging an address to impersonate someone.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Data is split into small packets, each a numbered envelope with a header.</li>
 <li>Packets take different routes, arrive out of order, get reassembled; lost ones are re-sent alone.</li>
@@ -249,7 +263,8 @@ Physical → Data Link → Network → Transport → Session → Presentation �
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/switches-and-vlans.html">Switches &amp; VLANs</a></p>
 <nav class="pager"><a href="/lesson/02-networking/ports.html">← Ports: the doors</a><a href="/lesson/02-networking/switches-and-vlans.html">Switches &amp; VLANs →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

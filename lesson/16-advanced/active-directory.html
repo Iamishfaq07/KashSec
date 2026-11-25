@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,66 +119,80 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/16-advanced/">Path 16 — Advanced Cyber Topics</a> · Active Directory attacks</nav>
-    <div class="md" id="content"><article><h1>Active Directory attacks</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 16: Advanced Cyber Topics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/16-advanced/linux-privesc.html">16.1 Linux privilege escalation</a></li><li><a href="/lesson/16-advanced/linux-privesc-tools-deep-dive.html">16.2 Linux privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/windows-privesc.html">16.3 Windows privilege escalation</a></li><li><a href="/lesson/16-advanced/windows-privesc-tools-deep-dive.html">16.4 Windows privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/active-directory.html" aria-current="page">16.5 Active Directory attacks</a></li><li><a href="/lesson/16-advanced/kerberos-attacks-deep-dive.html">16.6 Kerberos attacks, deep dive</a></li><li><a href="/lesson/16-advanced/ad-persistence-and-detection.html">16.7 AD persistence &amp; detection</a></li><li><a href="/lesson/16-advanced/cloud-security.html">16.8 Cloud security</a></li><li><a href="/lesson/16-advanced/iam-deep-dive.html">16.9 IAM, deep dive</a></li><li><a href="/lesson/16-advanced/containers-k8s.html">16.10 Containers &amp; Kubernetes</a></li><li><a href="/lesson/16-advanced/kubernetes-attack-paths.html">16.11 Kubernetes attack paths</a></li><li><a href="/lesson/16-advanced/malware-analysis.html">16.12 Malware analysis basics</a></li><li><a href="/lesson/16-advanced/malware-persistence-mechanisms.html">16.13 Malware persistence mechanisms</a></li><li><a href="/lesson/16-advanced/dfir.html">16.14 Digital forensics &amp; IR</a></li><li><a href="/lesson/16-advanced/threat-hunting-fundamentals.html">16.15 Threat hunting fundamentals</a></li><li><a href="/lesson/16-advanced/specialise.html">16.16 Advanced career paths</a></li><li><a href="/lesson/16-advanced/cloud-security-lab.html">16.17 Cloud Security Lab</a></li><li><a href="/lesson/16-advanced/containers-k8s-lab.html">16.18 Containers &amp; Kubernetes Lab</a></li><li><a href="/lesson/16-advanced/devsecops-lab.html">16.19 DevSecOps Lab</a></li><li><a href="/lesson/16-advanced/dfir-lab.html">16.20 Digital Forensics &amp; IR Lab</a></li><li><a href="/lesson/16-advanced/malware-analysis-lab.html">16.21 Malware Analysis Lab</a></li><li><a href="/lesson/16-advanced/practical-linux-privesc-lab.html">16.22 Practical Linux Privilege Escalation Lab</a></li><li><a href="/lesson/16-advanced/purple-teaming-lab.html">16.23 Purple Teaming Lab</a></li><li><a href="/lesson/16-advanced/threat-hunting-lab.html">16.24 Threat Hunting Lab</a></li><li><a href="/lesson/16-advanced/threat-modeling-lab.html">16.25 Threat Modeling Lab</a></li><li><a href="/lesson/16-advanced/windows-privesc-lab.html">16.26 Windows Privilege Escalation Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/16-advanced/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 16: Advanced Cyber Topics</a> &nbsp;·&nbsp; Sub-lesson 16.5 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~9 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Active Directory attacks</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-active-directory-actually-is">What Active Directory actually is</a></li><li><a href="#kerberos-the-authentication-protocol-underpinning-ad">Kerberos — the authentication protocol underpinning AD</a></li><li><a href="#initial-enumeration-mapping-the-domain">Initial enumeration — mapping the domain</a></li><li><a href="#kerberoasting-a-classic-high-value-attack">Kerberoasting — a classic, high-value attack</a></li><li><a href="#as-rep-roasting-the-pre-authentication-bypass-variant">AS-REP Roasting — the pre-authentication bypass variant</a></li><li><a href="#pass-the-hash-using-stolen-hashes-directly-without-cracking">Pass-the-Hash — using stolen hashes directly, without cracking</a></li><li><a href="#golden-ticket-and-silver-ticket-attacks">Golden Ticket and Silver Ticket attacks</a></li><li><a href="#dcsync-abusing-legitimate-replication-permissions">DCSync — abusing legitimate replication permissions</a></li><li><a href="#the-general-ad-attack-chain-assembled">The general AD attack chain, assembled</a></li><li><a href="#the-defender-s-view">The defender's view</a></li><li><a href="#lab-ad-attack-practice">🧪 Lab — AD attack practice</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Active Directory (AD)</strong> manages identity and access for the vast majority of corporate Windows networks worldwide. Understanding AD attacks is one of the highest-value skills in professional penetration testing — and the core subject matter of practical certifications such as CPENT, which tests AD compromise chains directly.</p>
-<h2>What Active Directory actually is</h2>
+<h2 id="what-active-directory-actually-is">What Active Directory actually is</h2>
 <p>AD is Microsoft's directory service — a centralised database of users, computers, groups, and permissions across an entire organisation's Windows network. Instead of every server maintaining its own separate list of users, they all trust a central <strong>Domain Controller (DC)</strong> for authentication and authorization decisions.</p>
 <p>The ultimate goal in most AD-focused engagements: escalate from an initial low-privilege foothold on <strong>any single domain-joined machine</strong> all the way to <strong>Domain Admin</strong> — full control over the entire network.</p>
-<h2>Kerberos — the authentication protocol underpinning AD</h2>
+<h2 id="kerberos-the-authentication-protocol-underpinning-ad">Kerberos — the authentication protocol underpinning AD</h2>
 <p>AD uses <strong>Kerberos</strong> for authentication, involving <strong>tickets</strong> rather than passwords being sent repeatedly:</p>
 <p>Understanding this flow is essential because several major AD attacks directly target specific steps in it.</p>
-<h2>Initial enumeration — mapping the domain</h2>
-<pre><code class="language-bash"># BloodHound — the essential AD attack-path visualisation tool:
+<h2 id="initial-enumeration-mapping-the-domain">Initial enumeration — mapping the domain</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># BloodHound — the essential AD attack-path visualisation tool:
 # Collect data with a collector (SharpHound on Windows, or bloodhound-python from Linux):
 bloodhound-python -u username -p password -d example.local -c all -ns &lt;dc-ip&gt;
 
 # Load the collected data into BloodHound's GUI to visualise attack paths
 # from your current foothold to Domain Admin
-</code></pre>
+</code></pre></div>
 <p><strong>BloodHound</strong> is transformative for AD engagements — it converts raw AD permission data into a <strong>graph</strong>, visually highlighting the shortest attack path from any starting point to Domain Admin, accounting for nested group memberships and permission delegations that would be extremely tedious to trace manually.</p>
-<pre><code class="language-bash"># Basic manual enumeration alternative (no BloodHound):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Basic manual enumeration alternative (no BloodHound):
 # Using tools like ldapsearch or PowerView (a PowerShell AD recon toolkit):
 ldapsearch -x -H ldap://dc-ip -D "user@example.local" -w password -b "dc=example,dc=local"
-</code></pre>
-<h2>Kerberoasting — a classic, high-value attack</h2>
+</code></pre></div>
+<h2 id="kerberoasting-a-classic-high-value-attack">Kerberoasting — a classic, high-value attack</h2>
 <p>Any AD user can request a <strong>service ticket</strong> for any service account that has a Service Principal Name (SPN) registered — and that ticket is encrypted using the <strong>service account's own password hash</strong>. If that service account has a <strong>weak password</strong>, the attacker can crack it entirely offline, with zero further interaction needed.</p>
-<pre><code class="language-bash"># Using Impacket's GetUserSPNs.py (from a Linux attacking machine):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Using Impacket's GetUserSPNs.py (from a Linux attacking machine):
 GetUserSPNs.py example.local/username:password -dc-ip &lt;dc-ip&gt; -request
 
 # Crack the extracted ticket hash offline (recall Path 10.5/09.5's password cracking):
 hashcat -m 13100 kerberoast-hashes.txt /usr/share/seclists/Passwords/rockyou.txt
-</code></pre>
+</code></pre></div>
 <p>Service accounts are notoriously prone to weak, rarely-changed passwords (often set once at creation and never rotated, since they're not tied to a human's memory/login habits) — making Kerberoasting one of the single most consistently effective real-world AD attacks.</p>
-<h2>AS-REP Roasting — the pre-authentication bypass variant</h2>
+<h2 id="as-rep-roasting-the-pre-authentication-bypass-variant">AS-REP Roasting — the pre-authentication bypass variant</h2>
 <p>If a user account has <strong>Kerberos pre-authentication disabled</strong> (a specific, sometimes accidentally-set account property), an attacker can request an authentication ticket for that account <strong>without knowing its password at all</strong>, then crack the returned ticket offline — the same offline-cracking principle as Kerberoasting, but requiring no prior credentials whatsoever.</p>
-<pre><code class="language-bash">GetNPUsers.py example.local/ -usersfile users.txt -dc-ip &lt;dc-ip&gt; -format hashcat
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">GetNPUsers.py example.local/ -usersfile users.txt -dc-ip &lt;dc-ip&gt; -format hashcat
 hashcat -m 18200 asrep-hashes.txt /usr/share/seclists/Passwords/rockyou.txt
-</code></pre>
-<h2>Pass-the-Hash — using stolen hashes directly, without cracking</h2>
+</code></pre></div>
+<h2 id="pass-the-hash-using-stolen-hashes-directly-without-cracking">Pass-the-Hash — using stolen hashes directly, without cracking</h2>
 <p>Recall Path 10.5's hashing lesson — Windows NTLM authentication has a notable historical weakness: you don't always need the <strong>plaintext</strong> password, just the <strong>NTLM hash</strong> itself, which can be used directly to authenticate:</p>
-<pre><code class="language-bash"># Using Impacket's psexec.py with a stolen NTLM hash (no cracking needed!):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Using Impacket's psexec.py with a stolen NTLM hash (no cracking needed!):
 psexec.py -hashes :NTLM_HASH_HERE example.local/administrator@target-ip
-</code></pre>
+</code></pre></div>
 <p>This is exactly why credential-dumping tools (like Mimikatz, historically) that extract NTLM hashes from a compromised machine's memory are so dangerous — the attacker doesn't need to crack anything at all to move laterally using a stolen hash directly.</p>
-<h2>Golden Ticket and Silver Ticket attacks</h2>
+<h2 id="golden-ticket-and-silver-ticket-attacks">Golden Ticket and Silver Ticket attacks</h2>
 <p>Once an attacker compromises the <strong>KRBTGT account's</strong> password hash (the special account that signs all Kerberos tickets domain-wide), they can forge a <strong>Golden Ticket</strong> — a fully valid-looking Kerberos TGT for <em>any</em> user, including Domain Admin, that remains valid until the KRBTGT password is rotated (which many organisations do rarely, if ever). A <strong>Silver Ticket</strong> is a more limited variant, forging a valid <em>service</em> ticket for one specific service rather than domain-wide access.</p>
-<pre><code class="language-bash"># Using Impacket's ticketer.py to forge a Golden Ticket (requires KRBTGT hash,
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Using Impacket's ticketer.py to forge a Golden Ticket (requires KRBTGT hash,
 # typically obtained via a prior full domain compromise — this is a
 # post-compromise persistence/re-access technique, not an initial foothold):
 ticketer.py -nthash KRBTGT_HASH -domain-sid S-1-5-21-... -domain example.local Administrator
-</code></pre>
+</code></pre></div>
 <p>This is why KRBTGT password rotation (ideally done <strong>twice</strong>, since AD retains the previous password for a grace period) is a critical incident response step (Path 16.7) after any suspected AD compromise — without it, an attacker retains persistent, essentially undetectable domain-wide access indefinitely.</p>
-<h2>DCSync — abusing legitimate replication permissions</h2>
+<h2 id="dcsync-abusing-legitimate-replication-permissions">DCSync — abusing legitimate replication permissions</h2>
 <p>A distinct, particularly stealthy attack worth understanding on its own: Domain Controllers legitimately replicate password data between each other as part of normal AD operation, using a permission called <strong>Replicating Directory Changes</strong>. If an attacker compromises an account holding that permission (often accidentally over-delegated to a service account or an application admin who never needed it), they can impersonate a Domain Controller and simply <em>ask</em> the real DC to replicate password hashes for any account — including the KRBTGT account itself, or the domain administrator directly:</p>
-<pre><code class="language-bash"># Using Impacket's secretsdump.py to perform a DCSync attack:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Using Impacket's secretsdump.py to perform a DCSync attack:
 secretsdump.py example.local/username:password@dc-ip -just-dc
-</code></pre>
+</code></pre></div>
 <p>What makes DCSync especially dangerous is that it requires no code execution on the Domain Controller at all — the attacker simply uses a legitimate AD replication protocol from any machine with the right permission, meaning it can be far quieter than exploiting a service or planting a ticket. Monitoring for this specific pattern (any non-Domain-Controller account issuing directory replication requests) is a genuinely high-value SIEM detection rule precisely because a legitimate reason for that pattern almost never exists.</p>
-<h2>The general AD attack chain, assembled</h2>
+<h2 id="the-general-ad-attack-chain-assembled">The general AD attack chain, assembled</h2>
 <p>This exact chain — foothold, BloodHound enumeration, Kerberoasting or delegation abuse, lateral movement, Domain Admin — is precisely the kind of scenario tested in advanced certifications like CPENT, and represents the realistic anatomy of a huge fraction of actual corporate ransomware incidents (the kill chain from Path 10.3, now fully fleshed out in an AD-specific context).</p>
-<h2>The defender's view</h2>
+<h2 id="the-defender-s-view">The defender's view</h2>
 <ul>
 <li><strong>Enforce strong service account passwords</strong> — long, random, ideally using Group Managed Service Accounts (gMSA) that rotate automatically, directly defeating Kerberoasting.</li>
 <li><strong>Enable Kerberos pre-authentication</strong> for all accounts (disabling it should require explicit, rare justification).</li>
@@ -187,7 +201,7 @@ secretsdump.py example.local/username:password@dc-ip -just-dc
 <li><strong>Apply the principle of least privilege</strong> to group memberships and delegated permissions — BloodHound is equally valuable defensively, letting security teams find and close their own excessive attack paths before an attacker does.</li>
 <li><strong>Disable NTLM where possible</strong>, preferring Kerberos exclusively, to reduce Pass-the-Hash exposure.</li>
 </ul>
-<h2>🧪 Lab — AD attack practice</h2>
+<h2 id="lab-ad-attack-practice">🧪 Lab — AD attack practice</h2>
 <p>Building a full AD lab requires more infrastructure than a single VM — consider:</p>
 <ul>
 <li><strong>TryHackMe's "Attacktive Directory" and AD-focused learning paths</strong> — free, guided, hosted AD environments specifically built for this practice.</li>
@@ -196,7 +210,7 @@ secretsdump.py example.local/username:password@dc-ip -just-dc
 </ul>
 <p>Work through BloodHound data collection and visualisation on any of these platforms, then attempt Kerberoasting against any service accounts you discover, following the exact command patterns in this lesson.</p>
 <p>Why is Kerberoasting considered such a consistently effective real-world attack, even against organisations with otherwise reasonably strong security practices?</p>
-<details><summary>Show answer</summary>Service accounts are frequently created once, assigned a password at setup, and then <strong>never rotated</strong> or monitored the way human user passwords typically are (through policies, expiry reminders, or awareness training). Since <em>any</em> authenticated domain user can request a service ticket for <em>any</em> account with a registered SPN — requiring zero special privileges — and that ticket can be cracked entirely <strong>offline</strong> (no risk of triggering account lockout from repeated failed login attempts), a single weak service account password anywhere in a large organisation is often enough to compromise it, regardless of how strong human user passwords are elsewhere.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Service accounts are frequently created once, assigned a password at setup, and then <strong>never rotated</strong> or monitored the way human user passwords typically are (through policies, expiry reminders, or awareness training). Since <em>any</em> authenticated domain user can request a service ticket for <em>any</em> account with a registered SPN — requiring zero special privileges — and that ticket can be cracked entirely <strong>offline</strong> (no risk of triggering account lockout from repeated failed login attempts), a single weak service account password anywhere in a large organisation is often enough to compromise it, regardless of how strong human user passwords are elsewhere.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Active Directory (AD) / Domain Controller (DC)</strong> — Microsoft's centralised directory and identity service for Windows networks.</li>
 <li><strong>Kerberos / TGT / Service Ticket</strong> — the ticket-based authentication protocol underlying AD.</li>
@@ -205,7 +219,7 @@ secretsdump.py example.local/username:password@dc-ip -just-dc
 <li><strong>Pass-the-Hash</strong> — authenticating using a stolen NTLM hash directly, without cracking it.</li>
 <li><strong>Golden Ticket / Silver Ticket</strong> — forged Kerberos tickets granting domain-wide or service-specific persistent access.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Active Directory centralises identity for most corporate Windows networks, making it a primary target in real engagements.</li>
 <li>BloodHound visualises attack paths from any foothold to Domain Admin, accounting for complex nested permissions.</li>
@@ -222,7 +236,8 @@ secretsdump.py example.local/username:password@dc-ip -just-dc
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/16-advanced/kerberos-attacks-deep-dive.html">Kerberos attacks, deep dive</a></p>
 <nav class="pager"><a href="/lesson/16-advanced/windows-privesc-tools-deep-dive.html">← Windows privesc tools, deep dive</a><a href="/lesson/16-advanced/kerberos-attacks-deep-dive.html">Kerberos attacks, deep dive →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">
