@@ -58,14 +58,41 @@
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Primary">
     <a href="/">Home</a>
-    <a href="/lesson/">Course</a>
-    <a href="#/tracks">Tracks</a>
-    <a href="/labs/">Labs</a>
-    <a href="/practice.html">Practice</a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 26 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
     <a href="/tools/">Tools</a>
-    <a href="#/glossary">Glossary</a>
-    <a href="#/roadmap">Career Roadmap</a>
-    <a href="/faq.html">FAQ</a>
     <a href="#/progress">My Progress</a>
     <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
     <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
@@ -97,7 +124,7 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/labs/">Security labs</a> · SSRF Playground</nav>
-    <div class="md" id="content"><article><h1>SSRF Playground</h1><p><strong>A "fetch this URL for me" feature with no allowlist. Point it at internal-looking addresses and see what it leaks.</strong></p><p>Server-Side Request Forgery turns a "fetch this URL for me" feature into a way to reach things the server can see and you cannot — internal services, admin panels, and in cloud environments the metadata endpoint holding credentials.</p><h2>How to use it</h2><ol><li>Point the fetcher at an ordinary external URL.</li><li>Redirect it at internal-looking addresses.</li><li>Reach a service that assumed only the internal network could talk to it.</li></ol><h2>What to take away</h2><h3>The server's network position is the prize</h3><p>You are borrowing its access. Internal services that skipped authentication because "only our network can reach them" are the usual casualties.</p><h3>Cloud metadata is the classic escalation</h3><p>The link-local metadata address hands out temporary credentials to whatever asks from the instance. SSRF plus metadata has caused major real-world breaches.</p><h3>Blocklists lose</h3><p>Redirects, DNS records pointing at private addresses, alternative IP encodings and IPv6 all bypass "block 127.0.0.1" thinking. Allowlist destinations instead.</p><h2>Frequently asked questions</h2><h3>What makes SSRF dangerous when it returns nothing?</h3><p>Blind SSRF still reaches internal services and can trigger state changes. Timing and error differences leak whether a host or port exists, which is enough to map an internal network.</p><h3>How is SSRF prevented?</h3><p>Allowlist the destinations the feature legitimately needs, resolve and validate the address after DNS, block redirects to private ranges, and require authentication on internal services regardless.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 11 — Web Security</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/xxe.html">XXE Playground</a> — An XML upload feature that expands external entities. Smuggle a local file read through a "harmless" XML document.</li><li><a href="/labs/traversal.html">Path Traversal Playground</a> — A fake "view file" feature that trusts the filename you give it. Climb out of the intended folder with ../ and read files you shouldn't.</li><li><a href="/labs/iammisconfig.html">Cloud IAM Misconfig Playground</a> — A role holds one deceptively small permission. Chain it into full account takeover through iam:PassRole.</li><li><a href="/tools/subnet.html">Subnet Calculator</a> — IPv4 CIDR → network, broadcast, host range, mask, and host count.</li></ul><p><a href="/labs/">Browse all 46 security labs →</a></p></article></div>
+    <div class="md" id="content"><article><h1>SSRF Playground</h1><p><strong>A "fetch this URL for me" feature with no allowlist. Point it at internal-looking addresses and see what it leaks.</strong></p><p>Server-Side Request Forgery turns a "fetch this URL for me" feature into a way to reach things the server can see and you cannot — internal services, admin panels, and in cloud environments the metadata endpoint holding credentials.</p><h2>How to use it</h2><ol><li>Point the fetcher at an ordinary external URL.</li><li>Redirect it at internal-looking addresses.</li><li>Reach a service that assumed only the internal network could talk to it.</li></ol><h2>What to take away</h2><h3>The server's network position is the prize</h3><p>You are borrowing its access. Internal services that skipped authentication because "only our network can reach them" are the usual casualties.</p><h3>Cloud metadata is the classic escalation</h3><p>The link-local metadata address hands out temporary credentials to whatever asks from the instance. SSRF plus metadata has caused major real-world breaches.</p><h3>Blocklists lose</h3><p>Redirects, DNS records pointing at private addresses, alternative IP encodings and IPv6 all bypass "block 127.0.0.1" thinking. Allowlist destinations instead.</p><h2>Frequently asked questions</h2><h3>What makes SSRF dangerous when it returns nothing?</h3><p>Blind SSRF still reaches internal services and can trigger state changes. Timing and error differences leak whether a host or port exists, which is enough to map an internal network.</p><h3>How is SSRF prevented?</h3><p>Allowlist the destinations the feature legitimately needs, resolve and validate the address after DNS, block redirects to private ranges, and require authentication on internal services regardless.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 11 — Web Security</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/xxe.html">XXE Playground</a> — An XML upload feature that expands external entities. Smuggle a local file read through a "harmless" XML document.</li><li><a href="/labs/traversal.html">Path Traversal Playground</a> — A fake "view file" feature that trusts the filename you give it. Climb out of the intended folder with ../ and read files you shouldn't.</li><li><a href="/labs/iammisconfig.html">Cloud IAM Misconfig Playground</a> — A role holds one deceptively small permission. Chain it into full account takeover through iam:PassRole.</li><li><a href="/tools/subnet.html">Subnet Calculator</a> — IPv4 CIDR → network, broadcast, host range, mask, and host count.</li></ul><p><a href="/labs/">Browse all 47 security labs →</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

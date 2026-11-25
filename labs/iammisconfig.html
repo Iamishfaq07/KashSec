@@ -58,14 +58,41 @@
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Primary">
     <a href="/">Home</a>
-    <a href="/lesson/">Course</a>
-    <a href="#/tracks">Tracks</a>
-    <a href="/labs/">Labs</a>
-    <a href="/practice.html">Practice</a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 26 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
     <a href="/tools/">Tools</a>
-    <a href="#/glossary">Glossary</a>
-    <a href="#/roadmap">Career Roadmap</a>
-    <a href="/faq.html">FAQ</a>
     <a href="#/progress">My Progress</a>
     <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
     <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
@@ -97,7 +124,7 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/labs/">Security labs</a> · Cloud IAM Misconfig Playground</nav>
-    <div class="md" id="content"><article><h1>Cloud IAM Misconfig Playground</h1><p><strong>A role holds one deceptively small permission. Chain it into full account takeover through iam:PassRole.</strong></p><p>One permission that looks minor on a policy review — and chains into full account takeover. iam:PassRole is the classic: the ability to hand a role to a service you can start is the ability to become that role.</p><h2>How to use it</h2><ol><li>Review the role's permissions.</li><li>Find the one that permits passing a role.</li><li>Chain it into privileges you were never granted.</li></ol><h2>What to take away</h2><h3>Permissions compose in ways policies do not show</h3><p>Each grant looks reasonable alone. Escalation lives in the combination, which is why policy review by inspection misses it.</p><h3>PassRole needs a resource constraint</h3><p>Granting iam:PassRole on * lets the holder pass any role, including administrative ones. Constrain it to specific roles, always.</p><h3>Cloud is an identity problem</h3><p>There is no network perimeter to hide behind. Identity and its permissions are the perimeter.</p><h2>Frequently asked questions</h2><h3>What is iam:PassRole?</h3><p>The permission to give a role to an AWS service when you create a resource. Without a resource constraint it is effectively "become any role this account has".</p><h3>How do I find these paths in my own account?</h3><p>Automated policy analysis — IAM Access Analyzer, or open-source tools that build the permission graph — because manual review reliably misses multi-step chains.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 16 — Advanced</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/dockerescape.html">Docker Escape Playground</a> — A container mounts the host's Docker socket. Use it to spin up a privileged container and step onto the host itself.</li><li><a href="/labs/ssrf.html">SSRF Playground</a> — A "fetch this URL for me" feature with no allowlist. Point it at internal-looking addresses and see what it leaks.</li><li><a href="/labs/clouddockersecrets.html">Leaked Secret Hunt</a> — A public GitHub repo dump. Find the hardcoded API key an automated scanner would catch in minutes — before an attacker does.</li><li><a href="/tools/controlmapper.html">Compliance Control Mapper</a> — Look up how one control area maps across SOC 2, ISO 27001, NIST 800-53, and PCI-DSS.</li></ul><p><a href="/labs/">Browse all 46 security labs →</a></p></article></div>
+    <div class="md" id="content"><article><h1>Cloud IAM Misconfig Playground</h1><p><strong>A role holds one deceptively small permission. Chain it into full account takeover through iam:PassRole.</strong></p><p>One permission that looks minor on a policy review — and chains into full account takeover. iam:PassRole is the classic: the ability to hand a role to a service you can start is the ability to become that role.</p><h2>How to use it</h2><ol><li>Review the role's permissions.</li><li>Find the one that permits passing a role.</li><li>Chain it into privileges you were never granted.</li></ol><h2>What to take away</h2><h3>Permissions compose in ways policies do not show</h3><p>Each grant looks reasonable alone. Escalation lives in the combination, which is why policy review by inspection misses it.</p><h3>PassRole needs a resource constraint</h3><p>Granting iam:PassRole on * lets the holder pass any role, including administrative ones. Constrain it to specific roles, always.</p><h3>Cloud is an identity problem</h3><p>There is no network perimeter to hide behind. Identity and its permissions are the perimeter.</p><h2>Frequently asked questions</h2><h3>What is iam:PassRole?</h3><p>The permission to give a role to an AWS service when you create a resource. Without a resource constraint it is effectively "become any role this account has".</p><h3>How do I find these paths in my own account?</h3><p>Automated policy analysis — IAM Access Analyzer, or open-source tools that build the permission graph — because manual review reliably misses multi-step chains.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 16 — Advanced</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/dockerescape.html">Docker Escape Playground</a> — A container mounts the host's Docker socket. Use it to spin up a privileged container and step onto the host itself.</li><li><a href="/labs/ssrf.html">SSRF Playground</a> — A "fetch this URL for me" feature with no allowlist. Point it at internal-looking addresses and see what it leaks.</li><li><a href="/labs/clouddockersecrets.html">Leaked Secret Hunt</a> — A public GitHub repo dump. Find the hardcoded API key an automated scanner would catch in minutes — before an attacker does.</li><li><a href="/tools/controlmapper.html">Compliance Control Mapper</a> — Look up how one control area maps across SOC 2, ISO 27001, NIST 800-53, and PCI-DSS.</li></ul><p><a href="/labs/">Browse all 47 security labs →</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

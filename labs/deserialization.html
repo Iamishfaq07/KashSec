@@ -58,14 +58,41 @@
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Primary">
     <a href="/">Home</a>
-    <a href="/lesson/">Course</a>
-    <a href="#/tracks">Tracks</a>
-    <a href="/labs/">Labs</a>
-    <a href="/practice.html">Practice</a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 26 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
     <a href="/tools/">Tools</a>
-    <a href="#/glossary">Glossary</a>
-    <a href="#/roadmap">Career Roadmap</a>
-    <a href="/faq.html">FAQ</a>
     <a href="#/progress">My Progress</a>
     <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
     <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
@@ -97,7 +124,7 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/labs/">Security labs</a> · Insecure Deserialization Toy</nav>
-    <div class="md" id="content"><article><h1>Insecure Deserialization Toy</h1><p><strong>A "remember me" cookie is a trusted, deserialized object. Add one field to grant yourself admin with zero login.</strong></p><p>A "remember me" cookie that is a serialised object the server trusts and rebuilds. Add a field, and you are an administrator without ever logging in. In real systems this class reaches remote code execution.</p><h2>How to use it</h2><ol><li>Decode the cookie and read the object.</li><li>Add or change a field.</li><li>Re-encode it and watch the server trust it.</li></ol><h2>What to take away</h2><h3>Deserialising untrusted input is the flaw</h3><p>Rebuilding an object from attacker-controlled bytes hands them influence over your program's state — and in many languages, over which code runs during construction.</p><h3>Gadget chains turn this into RCE</h3><p>Attackers assemble existing classes in the application's own dependencies into a chain that executes code purely as a side effect of deserialisation.</p><h3>Use data formats, not object formats</h3><p>Plain JSON parsed into a known structure carries none of this. Sign anything that must round-trip through the client.</p><h2>Frequently asked questions</h2><h3>Which languages are affected?</h3><p>All of the common ones — Java, PHP, Python pickle, .NET, Ruby. The specific gadgets differ; the class does not.</p><h3>How is it fixed?</h3><p>Do not deserialise untrusted data. Where you must round-trip state through a client, use a simple data format and verify an HMAC signature before parsing.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 11 — Web Security</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/mass-assignment.html">Mass Assignment Toy</a> — A "update my profile" endpoint that binds whatever JSON you send straight to your account. Find the field that shouldn't be writable.</li><li><a href="/labs/jwt.html">JWT Forgery Lab</a> — Tamper with a JSON Web Token — strip the signature, flip a claim, and watch a vulnerable "verify" endpoint accept it anyway.</li><li><a href="/labs/webhookforge.html">Webhook Signature Forgery Lab</a> — Forge an HMAC-signed webhook without the secret, then flip on signature verification and watch it get rejected.</li><li><a href="/labs/xxe.html">XXE Playground</a> — An XML upload feature that expands external entities. Smuggle a local file read through a "harmless" XML document.</li></ul><p><a href="/labs/">Browse all 46 security labs →</a></p></article></div>
+    <div class="md" id="content"><article><h1>Insecure Deserialization Toy</h1><p><strong>A "remember me" cookie is a trusted, deserialized object. Add one field to grant yourself admin with zero login.</strong></p><p>A "remember me" cookie that is a serialised object the server trusts and rebuilds. Add a field, and you are an administrator without ever logging in. In real systems this class reaches remote code execution.</p><h2>How to use it</h2><ol><li>Decode the cookie and read the object.</li><li>Add or change a field.</li><li>Re-encode it and watch the server trust it.</li></ol><h2>What to take away</h2><h3>Deserialising untrusted input is the flaw</h3><p>Rebuilding an object from attacker-controlled bytes hands them influence over your program's state — and in many languages, over which code runs during construction.</p><h3>Gadget chains turn this into RCE</h3><p>Attackers assemble existing classes in the application's own dependencies into a chain that executes code purely as a side effect of deserialisation.</p><h3>Use data formats, not object formats</h3><p>Plain JSON parsed into a known structure carries none of this. Sign anything that must round-trip through the client.</p><h2>Frequently asked questions</h2><h3>Which languages are affected?</h3><p>All of the common ones — Java, PHP, Python pickle, .NET, Ruby. The specific gadgets differ; the class does not.</p><h3>How is it fixed?</h3><p>Do not deserialise untrusted data. Where you must round-trip state through a client, use a simple data format and verify an HMAC signature before parsing.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 11 — Web Security</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/mass-assignment.html">Mass Assignment Toy</a> — A "update my profile" endpoint that binds whatever JSON you send straight to your account. Find the field that shouldn't be writable.</li><li><a href="/labs/jwt.html">JWT Forgery Lab</a> — Tamper with a JSON Web Token — strip the signature, flip a claim, and watch a vulnerable "verify" endpoint accept it anyway.</li><li><a href="/labs/webhookforge.html">Webhook Signature Forgery Lab</a> — Forge an HMAC-signed webhook without the secret, then flip on signature verification and watch it get rejected.</li><li><a href="/labs/xxe.html">XXE Playground</a> — An XML upload feature that expands external entities. Smuggle a local file read through a "harmless" XML document.</li></ul><p><a href="/labs/">Browse all 47 security labs →</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

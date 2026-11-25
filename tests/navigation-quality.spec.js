@@ -82,8 +82,9 @@ try {
   check(await page.evaluate(() => !document.getElementById('navLinks').classList.contains('open')),
     'primary menu closes when keyboard focus leaves');
   await page.locator('#hamb').click();
-  await page.setViewportSize({width:844,height:900});
-  await page.mouse.click(842, 898);
+  // The grouped menu fills a phone screen, so leave room below it to click.
+  await page.setViewportSize({width:844,height:1300});
+  await page.mouse.click(842, 1298);
   check(await page.evaluate(() => document.getElementById('navLinks').inert), 'outside click closes primary menu');
   await page.evaluate(() => updateAccountNav(null));
   await page.locator('#hamb').focus();
@@ -136,6 +137,47 @@ try {
   await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(() => document.getElementById('sidebar').inert);
   check(await page.evaluate(() => document.activeElement === document.getElementById('menuBtn')), 'mobile lesson resize moves focus out of the hidden sidebar');
+  // Grouped menus: keyboard, hover, outside click, and the open phone list.
+  const menus = await context.newPage();
+  await menus.goto(BASE + '/index.html#/labs');
+  await menus.waitForFunction(() => !document.getElementById('siteNav').classList.contains('nav-collapsed'));
+  const groupBtn = id => menus.locator(`button[aria-controls="${id}"]`);
+  check(await menus.evaluate(() => document.querySelectorAll('#navLinks > a, #navLinks > .nav-group').length) <= 7,
+    'top bar holds at most seven entries');
+  check(await groupBtn('navMenuPractice').evaluate(b => b.classList.contains('active')), 'Practice is marked active on the labs page');
+  await groupBtn('navMenuCareer').focus();
+  await menus.keyboard.press('ArrowDown');
+  check(await menus.evaluate(() => document.activeElement === document.querySelector('#navMenuCareer a') &&
+    document.querySelector('[aria-controls="navMenuCareer"]').getAttribute('aria-expanded') === 'true'),
+    'ArrowDown opens a menu and focuses its first link');
+  await menus.keyboard.press('ArrowUp');
+  check(await menus.evaluate(() => document.activeElement === [...document.querySelectorAll('#navMenuCareer a')].at(-1)),
+    'ArrowUp wraps to the last link');
+  await menus.keyboard.press('Escape');
+  check(await menus.evaluate(() => document.activeElement === document.querySelector('[aria-controls="navMenuCareer"]') &&
+    !document.querySelector('.nav-group.open')), 'Escape closes the menu and returns focus to its button');
+  await groupBtn('navMenuLearn').click();
+  check(await menus.locator('#navMenuLearn').isVisible(), 'clicking a menu button opens it (hover then click must not toggle it shut)');
+  await groupBtn('navMenuPractice').hover();
+  check(await menus.evaluate(() => document.querySelectorAll('.nav-group.open').length === 1 &&
+    document.querySelector('.nav-group.open #navMenuPractice')), 'only one menu is open at a time');
+  await menus.mouse.click(5, 600);
+  await menus.waitForFunction(() => !document.querySelector('.nav-group.open'));
+  check(true, 'clicking elsewhere closes the menu');
+  const orbit = menus.locator('#navMenuCareer a[href^="https://orbitanswer.com/"]');
+  check(await orbit.getAttribute('target') === '_blank' && (await orbit.getAttribute('rel')).includes('noopener'),
+    'the Orbit link opens in a new tab without opener access');
+  await menus.setViewportSize({width:390, height:844});
+  await menus.waitForFunction(() => document.getElementById('siteNav').classList.contains('nav-collapsed'));
+  await menus.locator('#hamb').click();
+  check(await menus.evaluate(() => ['navMenuLearn','navMenuPractice','navMenuCareer'].every(id => {
+    const r = document.getElementById(id).getBoundingClientRect(); return r.height > 100;
+  }) && [...document.querySelectorAll('.nav-group-btn')].every(b => !b.offsetParent)),
+    'the phone menu lists every group open, without menu buttons');
+  check(await menus.evaluate(() => getComputedStyle(document.getElementById('navLinks')).backgroundColor.match(/[\d.]+/g).length === 3 ||
+    Number(getComputedStyle(document.getElementById('navLinks')).backgroundColor.match(/[\d.]+/g)[3]) === 1),
+    'the open phone menu has a solid background');
+  await menus.close();
   assert.deepEqual(errors, [], 'navigation has no JavaScript errors');
   await context.close();
   console.log(`Navigation quality: ${checks} checks passed.`);

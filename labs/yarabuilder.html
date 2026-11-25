@@ -58,14 +58,41 @@
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Primary">
     <a href="/">Home</a>
-    <a href="/lesson/">Course</a>
-    <a href="#/tracks">Tracks</a>
-    <a href="/labs/">Labs</a>
-    <a href="/practice.html">Practice</a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 26 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
     <a href="/tools/">Tools</a>
-    <a href="#/glossary">Glossary</a>
-    <a href="#/roadmap">Career Roadmap</a>
-    <a href="/faq.html">FAQ</a>
     <a href="#/progress">My Progress</a>
     <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
     <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
@@ -97,7 +124,7 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/labs/">Security labs</a> · YARA Rule Builder Challenge</nav>
-    <div class="md" id="content"><article><h1>YARA Rule Builder Challenge</h1><p><strong>Three malware samples, one clean file. Write a YARA rule that matches every sample and nothing else.</strong></p><p>Three malware samples and one clean file. Write a rule that catches all three and none of the clean one — which is the entire craft of detection engineering compressed into one exercise.</p><h2>How to use it</h2><ol><li>Find strings common to all three samples.</li><li>Check none of them appear in the clean file.</li><li>Tighten until you have full coverage and no false positive.</li></ol><h2>What to take away</h2><h3>The false positive is the hard constraint</h3><p>A rule that catches everything is easy. A rule that catches everything and nothing else is detection engineering.</p><h3>Choose durable strings</h3><p>Pick what the author cannot casually change — protocol constants, unusual error text, a hardcoded mutex — not a filename.</p><h2>Frequently asked questions</h2><h3>What makes a YARA rule production-ready?</h3><p>Coverage of the family including variants, no benign matches, metadata identifying author and purpose, and testing against a large clean corpus before deployment.</p><h3>How specific is too specific?</h3><p>If a recompile evades it, it is too specific. Hashing a single sample is the extreme case — perfectly precise and useless against the next build.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 17 — Malware &amp; RE</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/tools/yaratester.html">Simplified YARA Rule Tester</a> — Test a small set of required strings against sample content and see whether your rule matches.</li><li><a href="/labs/malwarestrings.html">Malware Strings Triage Lab</a> — A raw strings dump from a suspicious binary. Spot the IOCs — a C2 domain, a mutex, a registry key — before touching a disassembler.</li><li><a href="/tools/regex.html">Regex Tester</a> — Test a regular expression against sample text with live match highlighting and capture groups.</li><li><a href="/tools/attckmap.html">MITRE ATT&amp;CK Mapper</a> — A searchable reference of real ATT&amp;CK tactics and techniques, tied back to where this course covers each one.</li></ul><p><a href="/labs/">Browse all 46 security labs →</a></p></article></div>
+    <div class="md" id="content"><article><h1>YARA Rule Builder Challenge</h1><p><strong>Three malware samples, one clean file. Write a YARA rule that matches every sample and nothing else.</strong></p><p>Three malware samples and one clean file. Write a rule that catches all three and none of the clean one — which is the entire craft of detection engineering compressed into one exercise.</p><h2>How to use it</h2><ol><li>Find strings common to all three samples.</li><li>Check none of them appear in the clean file.</li><li>Tighten until you have full coverage and no false positive.</li></ol><h2>What to take away</h2><h3>The false positive is the hard constraint</h3><p>A rule that catches everything is easy. A rule that catches everything and nothing else is detection engineering.</p><h3>Choose durable strings</h3><p>Pick what the author cannot casually change — protocol constants, unusual error text, a hardcoded mutex — not a filename.</p><h2>Frequently asked questions</h2><h3>What makes a YARA rule production-ready?</h3><p>Coverage of the family including variants, no benign matches, metadata identifying author and purpose, and testing against a large clean corpus before deployment.</p><h3>How specific is too specific?</h3><p>If a recompile evades it, it is too specific. Hashing a single sample is the extreme case — perfectly precise and useless against the next build.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 17 — Malware &amp; RE</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/tools/yaratester.html">Simplified YARA Rule Tester</a> — Test a small set of required strings against sample content and see whether your rule matches.</li><li><a href="/labs/malwarestrings.html">Malware Strings Triage Lab</a> — A raw strings dump from a suspicious binary. Spot the IOCs — a C2 domain, a mutex, a registry key — before touching a disassembler.</li><li><a href="/tools/regex.html">Regex Tester</a> — Test a regular expression against sample text with live match highlighting and capture groups.</li><li><a href="/tools/attckmap.html">MITRE ATT&amp;CK Mapper</a> — A searchable reference of real ATT&amp;CK tactics and techniques, tied back to where this course covers each one.</li></ul><p><a href="/labs/">Browse all 47 security labs →</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

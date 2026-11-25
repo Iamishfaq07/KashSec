@@ -58,14 +58,41 @@
   </a>
   <nav class="nav-links" id="navLinks" aria-label="Primary">
     <a href="/">Home</a>
-    <a href="/lesson/">Course</a>
-    <a href="#/tracks">Tracks</a>
-    <a href="/labs/">Labs</a>
-    <a href="/practice.html">Practice</a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 26 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
     <a href="/tools/">Tools</a>
-    <a href="#/glossary">Glossary</a>
-    <a href="#/roadmap">Career Roadmap</a>
-    <a href="/faq.html">FAQ</a>
     <a href="#/progress">My Progress</a>
     <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
     <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
@@ -97,7 +124,7 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/labs/">Security labs</a> · Incident Response Tabletop</nav>
-    <div class="md" id="content"><article><h1>Incident Response Tabletop</h1><p><strong>A branching ransomware scenario. Make the containment and communication calls a real incident commander has to make under pressure.</strong></p><p>A branching ransomware scenario where you make the containment and communication calls under time pressure. The technical decisions turn out to be the easy ones.</p><h2>How to use it</h2><ol><li>Assess the initial report.</li><li>Make containment decisions and live with the consequences.</li><li>Handle communication — internal, customer, regulatory.</li></ol><h2>What to take away</h2><h3>Containment destroys evidence</h3><p>Pulling a machine off the network stops the spread and ends your ability to see what happened. Both matter; you have to choose knowingly.</p><h3>Communication failures outlast technical ones</h3><p>Organisations recover from the outage. They do not recover as easily from having misled customers or missed a notification deadline.</p><h3>Decide the ransom position in advance</h3><p>Mid-incident is the worst possible time to first consider it, and there may be sanctions implications that need legal input, not engineering input.</p><h2>Frequently asked questions</h2><h3>What is a tabletop exercise?</h3><p>A discussion-based rehearsal where the team talks through a scenario and makes decisions without touching production. It finds gaps in process and authority cheaply.</p><h3>Who should be in the room?</h3><p>Not just security. Legal, communications, an executive who can authorise spending, and whoever actually owns the affected systems. Most gaps found are between teams, not inside them.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 16 — Advanced</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/loganalysis.html">Log Analysis / IR Lab</a> — A messy auth.log dump from a compromised box. Reconstruct the timeline and find the breach — blue-team skills, not exploitation.</li><li><a href="/tools/slacalc.html">Incident Severity &amp; SLA Calculator</a> — Impact × urgency in, a priority tier and realistic remediation SLA out.</li><li><a href="/labs/vendortiering.html">Vendor Risk Tiering Simulator</a> — Six vendors, six very different data-access levels. Tier them correctly and decide who needs a full security review.</li><li><a href="/tools/riskregister.html">Risk Register Builder</a> — Add risks with likelihood and impact, get an auto-scored severity, and export the register as Markdown.</li></ul><p><a href="/labs/">Browse all 46 security labs →</a></p></article></div>
+    <div class="md" id="content"><article><h1>Incident Response Tabletop</h1><p><strong>A branching ransomware scenario. Make the containment and communication calls a real incident commander has to make under pressure.</strong></p><p>A branching ransomware scenario where you make the containment and communication calls under time pressure. The technical decisions turn out to be the easy ones.</p><h2>How to use it</h2><ol><li>Assess the initial report.</li><li>Make containment decisions and live with the consequences.</li><li>Handle communication — internal, customer, regulatory.</li></ol><h2>What to take away</h2><h3>Containment destroys evidence</h3><p>Pulling a machine off the network stops the spread and ends your ability to see what happened. Both matter; you have to choose knowingly.</p><h3>Communication failures outlast technical ones</h3><p>Organisations recover from the outage. They do not recover as easily from having misled customers or missed a notification deadline.</p><h3>Decide the ransom position in advance</h3><p>Mid-incident is the worst possible time to first consider it, and there may be sanctions implications that need legal input, not engineering input.</p><h2>Frequently asked questions</h2><h3>What is a tabletop exercise?</h3><p>A discussion-based rehearsal where the team talks through a scenario and makes decisions without touching production. It finds gaps in process and authority cheaply.</p><h3>Who should be in the room?</h3><p>Not just security. Legal, communications, an executive who can authorise spending, and whoever actually owns the affected systems. Most gaps found are between teams, not inside them.</p><h2>Where this fits in the course</h2><p>This security lab pairs with <strong>Path 16 — Advanced</strong> — see <a href="/lesson/">all 26 learning paths</a>.</p><p>It runs entirely in your browser: nothing is uploaded, no account is needed, and it is free.</p><h2>Related</h2><ul><li><a href="/labs/loganalysis.html">Log Analysis / IR Lab</a> — A messy auth.log dump from a compromised box. Reconstruct the timeline and find the breach — blue-team skills, not exploitation.</li><li><a href="/tools/slacalc.html">Incident Severity &amp; SLA Calculator</a> — Impact × urgency in, a priority tier and realistic remediation SLA out.</li><li><a href="/labs/vendortiering.html">Vendor Risk Tiering Simulator</a> — Six vendors, six very different data-access levels. Tier them correctly and decide who needs a full security review.</li><li><a href="/tools/riskregister.html">Risk Register Builder</a> — Add risks with likelihood and impact, get an auto-scored severity, and export the register as Markdown.</li></ul><p><a href="/labs/">Browse all 47 security labs →</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

@@ -170,7 +170,12 @@ jobs:
       - name: Expert Labs, reproducible exercises, drafts and offline review
         run: npm run test:expert
 
-      - name: Web and defensive labs (CORS, SSTI, header forensics, firewall)
+      - name: Web, defensive and AI agent labs
         run: npm run test:web-labs
+        env:
+          BASE: http://127.0.0.1:8000
+
+      - name: Orbit links (free pages only, opened safely)
+        run: npm run test:orbit
         env:
           BASE: http://127.0.0.1:8000

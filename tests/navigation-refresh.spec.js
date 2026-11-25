@@ -2,6 +2,16 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
+/* Show a navigation link the way a user would: the phone menu when the bar
+   is collapsed, otherwise the Learn/Practice/Career menu that holds it. */
+async function revealNavLink(page, link) {
+  if (await link.isVisible()) return;
+  if (await page.locator('#hamb').isVisible()) { await page.locator('#hamb').click(); return; }
+  const group = link.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " nav-group ")]');
+  if (await group.count()) await group.locator('.nav-group-btn').click();
+}
+
+
 const BASE = process.env.BASE || 'http://127.0.0.1:8000';
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
 let checks = 0;
@@ -39,7 +49,7 @@ try {
   async function click(href) {
     const canonical = await page.evaluate(h=>canonicalPathForHash(h),href);
     const link = page.locator(`a[href="${href}"]${canonical ? `,a[href="${canonical}"]` : ''}`).first();
-    if(!await link.isVisible()) await page.locator('#hamb').click();
+    await revealNavLink(page, link);
     await link.click();
   }
   await expectSingleNavigation(()=>click('#/lesson/03-linux'), '/lesson/03-linux/');
@@ -72,8 +82,10 @@ try {
   check(await page.evaluate(()=>document.activeElement === document.getElementById('app')) &&
     page.url() === BASE + '/#/glossary' && documents === 1, 'skip link focuses content without navigating home');
 
+  const labsLink = page.locator('a[href="/labs/"],a[href="#/labs"]').first();
+  await revealNavLink(page, labsLink);
   const popupEvent = context.waitForEvent('page');
-  await page.locator('a[href="/labs/"],a[href="#/labs"]').first().click({modifiers:['Control']});
+  await labsLink.click({modifiers:['Control']});
   const popup = await popupEvent;
   await popup.waitForLoadState();
   check(page.url() === BASE + '/#/glossary' && await page.evaluate(()=>window.__documentToken) === token,
