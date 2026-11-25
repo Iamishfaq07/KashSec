@@ -38,7 +38,8 @@ try {
   const cloud = await (async () => { await page.goto(BASE + '/index.html#/roadmap/cloud'); await page.locator('.orbit-prep').waitFor(); return page.$eval('.orbit-prep a', a => new URL(a.href).pathname); })();
   assert.equal(cloud, '/roles/devops-engineer', 'cloud roles use the DevOps interview guide'); checks++;
   await page.goto(BASE + '/index.html#/privacy');
-  assert.ok((await page.locator('#app').innerText()).includes('orbitanswer.com'), 'privacy policy names Orbit links'); checks++;
+  const privacy = await page.locator('#app').innerText();
+  assert.ok(privacy.includes('Links to other sites') && privacy.includes('utm_source=kashsec'), 'privacy policy explains the Orbit links and their tag'); checks++;
   assert.deepEqual(errors, []);
   await context.close();
   console.log(`Orbit links: ${checks} checks across ${routes.length} pages passed.`);
