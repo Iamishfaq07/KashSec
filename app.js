@@ -2542,8 +2542,11 @@ function navigationPath(hash){
 }
 
 function publicCanonicalUrl(hash){
-  const path = canonicalPathForHash(hash) || '/';
-  return 'https://kashsec.com' + path.replace(/\.html$/, '');
+  const ORIGIN = 'https://kashsec.com';
+  const path = (canonicalPathForHash(hash) || '/').replace(/\.html$/, '');
+  // Resolve against the fixed origin and refuse anything that escapes it.
+  const url = new URL(path.startsWith('/') ? path : '/', ORIGIN);
+  return url.origin === ORIGIN ? url.href : ORIGIN + '/';
 }
 
 function hashRouteForPath(pathname){
@@ -8080,7 +8083,7 @@ function renderLabTerminal(){
   function run(line){
     const [cmd, ...rest] = line.trim().split(/\s+/);
     if(!cmd) return '';
-    if(!cmds[cmd]) return `${cmd}: command not found — try \`help\`\n`;
+    if(!Object.hasOwn(cmds, cmd)) return `${escapeHtml(cmd)}: command not found — try \`help\`\n`;
     return cmds[cmd](rest);
   }
 
@@ -10334,7 +10337,7 @@ function renderLabLeakedSecret(){
   const FILES = [
     {name:'README.md', content:'# MyApp\\nA simple todo app. Run `npm install && npm start`.'},
     {name:'.env.example', content:'DATABASE_URL=postgres://user:pass@localhost/db\\nAPI_KEY=your-key-here'},
-    {name:'config/settings.py', content:'DEBUG = True\\nSTRIPE_SECRET_KEY = "sk_live_51H8xJ2kQm9pR3vNzT7bYw4Lg6Fd0Kc"\\nALLOWED_HOSTS = ["*"]'},
+    {name:'config/settings.py', content:'DEBUG = True\\nSTRIPE_SECRET_KEY = "sk_live_EXAMPLE_NOT_A_REAL_KEY"\\nALLOWED_HOSTS = ["*"]'},
     {name:'src/utils/logger.js', content:'export function log(msg) { console.log(`[LOG] ${msg}`); }'},
     {name:'docker-compose.yml', content:'services:\\n  web:\\n    build: .\\n    ports:\\n      - "3000:3000"'}
   ];
@@ -13472,7 +13475,11 @@ function renderQuiz(id){
       else finish();
     });
     document.getElementById('quizReviewSavedBtn')?.addEventListener('click', ()=>{
-      answers = [...saved.answers];
+      // Saved answers come from storage or cloud sync: keep only valid option indexes.
+      answers = quiz.questions.map((q,i)=>{
+        const a = saved.answers?.[i];
+        return Number.isInteger(a) && a >= 0 && a < q.options.length ? a : null;
+      });
       finished = true;
       window.scrollTo(0,0);
       paintResult();

@@ -192,11 +192,13 @@ function firstPara(md){
     const meta = p.match(/^\*\*Category:\*\*\s*([^·\n]+?)\s*·\s*\*\*Difficulty:\*\*\s*(\w+)\s*$/);
     if(meta && !lead){ lead = `${meta[2]} ${meta[1].trim()} CTF challenge: `; continue; }
     if(p.startsWith('#') || p.startsWith(':::') || p.startsWith('~~~') || p.startsWith('```') || p.startsWith('???') || p.startsWith('<') || p.startsWith('|') || p.startsWith('!')) continue;
-    const plain = p
+    let plain = p
       .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-      .replace(/<[^>]+>/g, '')
-      .replace(/[*_`]/g, '');
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+    // Repeat until stable so nested fragments like "<scr<x>ipt>" cannot survive.
+    let previous;
+    do { previous = plain; plain = plain.replace(/<[^>]+>/g, ''); } while (plain !== previous);
+    plain = plain.replace(/[*_`]/g, '');
     if (plain.trim()) return clampText(lead + plain, 300);
   }
   return '';
