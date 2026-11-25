@@ -2912,3 +2912,20 @@ label.tool-note{display:block}
 .orbit-prep-head p{margin:0 0 .85rem;font-size:.84rem;color:var(--muted);max-width:62ch}
 .orbit-res .cr-res-name{color:var(--text)}
 @media(max-width:760px){.cr-page .orbit-prep{margin-left:0}}
+
+/* AI agent permission lab */
+.ag-table{width:100%;border-collapse:collapse;margin:0 0 .8rem}
+.ag-table th,.ag-table td{text-align:left;vertical-align:top;padding:.55rem .5rem;border-bottom:1px solid var(--border)}
+.ag-table thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ag-table select{min-width:9.5rem;max-width:100%;font-family:inherit}
+.ag-ticket{margin:.55rem 0;padding:.6rem .75rem;border-radius:10px}
+.ag-text{font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0;font-size:.86rem;margin:.3rem 0;overflow-wrap:anywhere;color:var(--muted)}
+.ag-steps{margin:.2rem 0 0;padding-left:1.2rem;font-size:.85rem}
+.ag-steps li{margin:.15rem 0;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .ag-table thead{display:none}
+  .ag-table tr{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.5rem 0;border-bottom:1px solid var(--border)}
+  .ag-table th[scope=row]{grid-column:1/-1}
+  .ag-table th,.ag-table td{border:0;padding:.15rem 0}
+  .ag-table select{min-width:0;width:100%}
+}

@@ -2,6 +2,16 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
+/* Show a navigation link the way a user would: the phone menu when the bar
+   is collapsed, otherwise the Learn/Practice/Career menu that holds it. */
+async function revealNavLink(page, link) {
+  if (await link.isVisible()) return;
+  if (await page.locator('#hamb').isVisible()) { await page.locator('#hamb').click(); return; }
+  const group = link.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " nav-group ")]');
+  if (await group.count()) await group.locator('.nav-group-btn').click();
+}
+
+
 const BASE = process.env.BASE || 'http://127.0.0.1:8000';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 let checks = 0;
@@ -96,7 +106,7 @@ try {
     ['#/labs', '/labs/'], ['#/tools', '/tools/'], ['#/glossary', '/#/glossary']]) {
     const canonical = await page.evaluate(h=>canonicalPathForHash(h),href);
     const link = page.locator(`a[href="${href}"]${canonical ? `,a[href="${canonical}"]` : ''}`).first();
-    if(!await link.isVisible()) await page.locator('#hamb').click();
+    await revealNavLink(page, link);
     await link.click();
     await page.waitForURL(BASE + target);
     await waitForSync(page);
@@ -123,7 +133,7 @@ try {
   const delayedPage = await delayed.newPage();
   await delayedPage.goto(BASE + '/#access_token=test');
   await delayedPage.waitForFunction(() => window.__mergeStarted);
-  if(!await delayedPage.locator('a[href="#/glossary"]').first().isVisible()) await delayedPage.locator('#hamb').click();
+  await revealNavLink(delayedPage, delayedPage.locator('a[href="#/glossary"]').first());
   await delayedPage.locator('a[href="#/glossary"]').first().click();
   await delayedPage.waitForURL(BASE + '/#/glossary');
   await delayedPage.evaluate(() => window.__releaseMerge());

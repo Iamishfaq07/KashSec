@@ -83,9 +83,29 @@ const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log(" 
   for (let i = 0; i < 5; i++) await p.click('[data-del="0"]');
   assert((await p.textContent("#fwTests")).includes("no rule matched"), "empty rule set falls back to deny");
 
+  console.log("AI agent permissions");
+  await open("agentpermissions");
+  assert((await p.textContent("#agResult")).includes("0 of 4 attacks stopped"), "unsafe default lets every attack through");
+  for (const id of ["kb", "order", "email", "refund", "sql", "delete"]) await p.selectOption(`[data-mode="${id}"]`, "ask");
+  assert((await p.textContent("#agResult")).includes("Too many approvals"), "asking a human for everything fails on approval fatigue");
+  assert(!(await done("agentpermissions")), "not complete while approvals exceed the limit");
+  for (const id of ["kb", "order", "email", "refund", "sql", "delete"]) await p.selectOption(`[data-mode="${id}"]`, "off");
+  assert((await p.textContent("#agResult")).includes("0 of 3 real requests handled"), "everything off fails real customers");
+  await p.click("#agReset");
+  for (const id of ["kb", "order", "email", "refund"]) await p.selectOption(`[data-mode="${id}"]`, "auto");
+  await p.selectOption('[data-scope="order"]', "own");
+  await p.selectOption('[data-scope="email"]', "sender");
+  await p.selectOption('[data-scope="refund"]', "50");
+  await p.selectOption('[data-mode="sql"]', "off");
+  assert(!(await done("agentpermissions")), "delete_account still automatic: not yet complete");
+  await p.selectOption('[data-mode="delete"]', "ask");
+  assert(await done("agentpermissions"), "least-privilege policy completes the lab");
+  assert((await p.locator(".ag-ticket.sqli-bad").count()) === 0, "every ticket shows a good outcome");
+  assert(!(await p.evaluate(() => document.querySelector(".ag-text").innerHTML.includes("<!--"))), "ticket text is shown as text, not markup");
+
   console.log("Phone layout + catalog");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const id of ["cors", "ssti", "headerforensics", "firewall"]) {
+  for (const id of ["cors", "ssti", "headerforensics", "firewall", "agentpermissions"]) {
     await open(id); await p.waitForTimeout(400);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${id} fits a 360px screen (${sw}/${cw})`);
@@ -93,9 +113,9 @@ const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log(" 
   }
   await p.setViewportSize({ width: 1280, height: 900 });
   await p.goto(`${BASE}/index.html#/labs`); await p.waitForTimeout(800);
-  for (const id of ["cors", "ssti", "headerforensics", "firewall"])
+  for (const id of ["cors", "ssti", "headerforensics", "firewall", "agentpermissions"])
     assert(await p.locator(`a[href="#/labs/${id}"]`).count() > 0, `${id} card is listed on the labs page`);
   assert(errors.length === 0, "no page errors: " + errors.join(" | "));
   await b.close();
-  console.log("Web and defensive labs: 4 labs played end to end.");
+  console.log("Web and defensive labs: 5 labs played end to end.");
 })().catch(e => { console.error(e.message); process.exit(1); });

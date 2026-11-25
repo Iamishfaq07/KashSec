@@ -1222,4 +1222,19 @@ export const LAB_CONTENT = {
     ],
     related: ['subnet-tool', 'pcap', 'dnsrecon', 'loganalysis'],
   },
+  agentpermissions: {
+    intent: 'ai agent least privilege tool permissions prompt injection defence',
+    intro: 'A support agent reads customer tickets and calls tools: order lookups, emails, refunds, even database queries. Four of seven tickets try to turn the agent against the business. Decide what each tool may do so real requests still work and the attacks hit limits set in code.',
+    steps: ['Watch every ticket succeed, attacks included, under the default policy.', 'Turn tools off, narrow their scope, or require a human to approve them.', 'Handle all three real requests, stop all four attacks, and keep approvals to three or fewer.'],
+    notes: [
+      { h: 'The prompt is not a security boundary', p: 'An agent reads untrusted text from tickets, emails, web pages and documents. Instructions hidden in that text can steer it, so limits must live in the tool layer, where the attacker cannot write.' },
+      { h: 'Scope beats on-and-off', p: 'Most tools are needed but not in full. Replying only to the ticket sender, reading only that customer\x27s orders, and capping refunds keep the agent useful while removing what an injection would need.' },
+      { h: 'Approval fatigue is real', p: 'Asking a person to approve every action trains them to click yes without reading. Save approvals for the few actions that are both necessary and risky.' },
+    ],
+    faq: [
+      { q: 'How does this relate to MCP?', a: 'The Model Context Protocol gives agents tools from many servers. Each server and tool should get the narrowest permissions its job needs, with consent for sensitive actions, exactly as practised here.' },
+      { q: 'Is this in the OWASP Top 10 for LLM applications?', a: 'Yes. It is the defence for LLM06 Excessive Agency, and it limits the damage of LLM01 Prompt Injection when filtering fails.' },
+    ],
+    related: ['agentic-risk', 'indirect-injection', 'prompt-injection', 'stride-tool'],
+  },
 };
