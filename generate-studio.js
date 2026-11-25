@@ -16,14 +16,15 @@ function escapeAttr(value) {
 
 function studioLastmod() {
   const today = new Date().toISOString().slice(0, 10);
+  const sources = ['studio/model.js', 'generate-studio.js', 'app.js'];
   try {
     const dirty = new Set();
     for (const args of [['diff', '--name-only'], ['ls-files', '--others', '--exclude-standard']]) {
       execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean).forEach(file => dirty.add(file.trim()));
     }
-    const raw = execFileSync('git', ['log', '-1', '--format=%ct', '--', 'studio/model.js'], { cwd: ROOT, encoding: 'utf8' }).trim();
+    const raw = execFileSync('git', ['log', '-1', '--format=%ct', '--', ...sources], { cwd: ROOT, encoding: 'utf8' }).trim();
     const committed = raw ? new Date(Number(raw) * 1000).toISOString().slice(0, 10) : '';
-    if (['studio/model.js', 'generate-studio.js', 'app.js'].some(file => dirty.has(file)) && (!committed || today > committed)) return today;
+    if (sources.some(file => dirty.has(file)) && (!committed || today > committed)) return today;
     return committed || today;
   } catch {
     return today;
