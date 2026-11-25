@@ -18,7 +18,13 @@ marked.use({
     },
     heading({ tokens, depth }) {
       const text = this.parser.parseInline(tokens);
-      const plain = text.replace(/<[^>]*>/g, "").replace(/[<>]/g, "");
+      // Repeat until stable so nested fragments cannot leave a tag behind.
+      let plain = text;
+      let previous;
+      do {
+        previous = plain;
+        plain = plain.replace(/<[^>]+>/g, "");
+      } while (plain !== previous);
       const base = slug(plain) || "section";
       const count = (headingIds.get(base) ?? 0) + 1;
       headingIds.set(base, count);
