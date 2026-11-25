@@ -41,7 +41,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.com/lesson/"},{"@type":"ListItem","position":3,"name":"Path 19 — CTF Challenges","item":"https://kashsec.com/lesson/19-ctf-challenges/"},{"@type":"ListItem","position":4,"name":"Forensics — The Log Hunt","item":"https://kashsec.com/lesson/19-ctf-challenges/forensics-log-hunt"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Forensics — The Log Hunt","headline":"Forensics — The Log Hunt","description":"Easy Forensics CTF challenge: A small company's SSH server has been acting strangely — higher-than-normal load overnight, and a support ticket mentions \"weird login attempts.\" You've been handed a trimmed excerpt from /var/log/auth.log and asked to determine whether an attack actually succeeded…","url":"https://kashsec.com/lesson/19-ctf-challenges/forensics-log-hunt","inLanguage":"en","dateModified":"2026-07-16","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.com/og/19-ctf-challenges.jpg","educationalLevel":"All levels","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"Find the successful brute-force in a sea of noise. Easy.","isPartOf":{"@type":"Course","name":"Path 19: CTF Challenges","url":"https://kashsec.com/lesson/19-ctf-challenges/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.com/lesson/19-ctf-challenges/forensics-log-hunt"}}
+{"@context":"https://schema.org","@type":"LearningResource","name":"Forensics — The Log Hunt","headline":"Forensics — The Log Hunt","description":"Easy Forensics CTF challenge: A small company's SSH server has been acting strangely — higher-than-normal load overnight, and a support ticket mentions \"weird login attempts.\" You've been handed a trimmed excerpt from /var/log/auth.log and asked to determine whether an attack actually succeeded…","url":"https://kashsec.com/lesson/19-ctf-challenges/forensics-log-hunt","inLanguage":"en","dateModified":"2026-11-25","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.com/og/19-ctf-challenges.jpg","educationalLevel":"All levels","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"Find the successful brute-force in a sea of noise. Easy.","isPartOf":{"@type":"Course","name":"Path 19: CTF Challenges","url":"https://kashsec.com/lesson/19-ctf-challenges/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.com/lesson/19-ctf-challenges/forensics-log-hunt"}}
 </script>
 </head>
 <body>
@@ -100,17 +100,17 @@
 <p>A small company's SSH server has been acting strangely — higher-than-normal load overnight, and a support ticket mentions "weird login attempts." You've been handed a trimmed excerpt from <code>/var/log/auth.log</code> and asked to determine whether an attack actually succeeded, and if so, from where.</p>
 <h2>Provided data</h2>
 <pre><code>Mar 14 02:14:01 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51223 ssh2
-Mar 14 02:14:03 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51224 ssh2
-Mar 14 02:14:05 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51225 ssh2
-Mar 14 02:14:07 web01 sshd[1122]: Failed password for root from 203.0.113.77 port 51226 ssh2
-Mar 14 02:14:09 web01 sshd[1122]: Failed password for root from 203.0.113.77 port 51227 ssh2
-Mar 14 02:19:44 web01 sshd[1130]: Failed password for deploy from 198.51.100.14 port 40011 ssh2
-Mar 14 02:31:18 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51298 ssh2
-Mar 14 02:31:20 web01 sshd[1122]: Failed password for admin from 203.0.113.77 port 51299 ssh2
-Mar 14 02:31:22 web01 sshd[1122]: Accepted password for admin from 203.0.113.77 port 51300 ssh2
-Mar 14 02:31:22 web01 sshd[1122]: pam_unix(sshd:session): session opened for user admin
-Mar 14 02:45:09 web01 sshd[1130]: Failed password for deploy from 198.51.100.14 port 40099 ssh2
-Mar 14 09:02:11 web01 sshd[1140]: Accepted publickey for deploy from 198.51.100.14 port 40501 ssh2
+Mar 14 02:14:03 web01 sshd[1124]: Failed password for admin from 203.0.113.77 port 51224 ssh2
+Mar 14 02:14:05 web01 sshd[1126]: Failed password for admin from 203.0.113.77 port 51225 ssh2
+Mar 14 02:14:07 web01 sshd[1128]: Failed password for root from 203.0.113.77 port 51226 ssh2
+Mar 14 02:14:09 web01 sshd[1130]: Failed password for root from 203.0.113.77 port 51227 ssh2
+Mar 14 02:19:44 web01 sshd[1131]: Failed password for deploy from 198.51.100.14 port 40011 ssh2
+Mar 14 02:31:18 web01 sshd[1187]: Failed password for admin from 203.0.113.77 port 51298 ssh2
+Mar 14 02:31:20 web01 sshd[1189]: Failed password for admin from 203.0.113.77 port 51299 ssh2
+Mar 14 02:31:22 web01 sshd[1191]: Accepted password for admin from 203.0.113.77 port 51300 ssh2
+Mar 14 02:31:22 web01 sshd[1191]: pam_unix(sshd:session): session opened for user admin
+Mar 14 02:45:09 web01 sshd[1203]: Failed password for deploy from 198.51.100.14 port 40099 ssh2
+Mar 14 09:02:11 web01 sshd[1388]: Accepted publickey for deploy from 198.51.100.14 port 40501 ssh2
 </code></pre>
 <h2>Your task</h2>
 <p>Determine: (1) which IP address successfully broke in, and (2) what type of attack this log represents. The flag encodes the attacker's IP address.</p>

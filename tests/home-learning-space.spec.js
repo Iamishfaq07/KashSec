@@ -40,7 +40,7 @@ try {
   })));
   const page = await context.newPage();
   await page.goto(BASE + '/');
-  assert.match(await page.locator('.home-session-progress').innerText(), /1 of 491 lessons completed/);
+  assert.match(await page.locator('.home-session-progress').innerText(), /1 of 492 lessons completed/);
   assert.equal(await page.locator('.home-hero-copy .btn-amber').getAttribute('href'), '#/lesson/01-introduction/what-is-cybersecurity');
   await page.locator('.home-hero-copy .btn-amber').click();
   await page.waitForURL('**/lesson/01-introduction/what-is-cybersecurity.html');

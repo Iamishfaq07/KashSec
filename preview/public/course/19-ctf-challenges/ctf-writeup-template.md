@@ -85,4 +85,4 @@ A clean, well-structured write-up is one of the highest-leverage artifacts you c
 - [HackerOne — How to write a good vulnerability report](https://docs.hackerone.com/en/articles/8475116-quality-reports) — the professional, real-world equivalent of this lesson's template
 ???
 
-**Explore more →** [Back to all paths](#/course) · [Your progress & certificate](#/progress)
+**Next up →** [Model Write-ups: Three Complete Solutions](#/lesson/19-ctf-challenges/model-writeups)

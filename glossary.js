@@ -2191,6 +2191,15 @@ const GLOSSARY = [
   "subTitle": "Incident Response Basics"
  },
  {
+  "term": "Containment",
+  "def": "the first remediation step in an incident: stopping further damage before fixing the root cause",
+  "pathId": "19-ctf-challenges",
+  "pathN": "19",
+  "pathTitle": "CTF Challenges",
+  "subId": "model-writeups",
+  "subTitle": "Model Write-ups: Three Complete Solutions"
+ },
+ {
   "term": "Content discovery",
   "def": "using wordlists and tools (ffuf, gobuster) to find undocumented paths",
   "pathId": "21-api-security",
@@ -9184,6 +9193,15 @@ const GLOSSARY = [
   "subTitle": "Linux Package Management"
  },
  {
+  "term": "Reproducible evidence",
+  "def": "commands, inputs and outputs shown in full, so another person can repeat each step and get the same result",
+  "pathId": "19-ctf-challenges",
+  "pathN": "19",
+  "pathTitle": "CTF Challenges",
+  "subId": "model-writeups",
+  "subTitle": "Model Write-ups: Three Complete Solutions"
+ },
+ {
   "term": "Reputation score",
   "def": "a platform's running signal of a researcher's accepted reports, severity, and false-positive rate.",
   "pathId": "15-bug-bounty",
@@ -11594,6 +11612,15 @@ const GLOSSARY = [
   "pathTitle": "Zero Trust Architecture",
   "subId": "zero-trust-third-party-risk",
   "subTitle": "Zero Trust for Third Parties & Vendor Access"
+ },
+ {
+  "term": "Timeline",
+  "def": "events from logs or artefacts put in time order, used to show how an attack progressed",
+  "pathId": "19-ctf-challenges",
+  "pathN": "19",
+  "pathTitle": "CTF Challenges",
+  "subId": "model-writeups",
+  "subTitle": "Model Write-ups: Three Complete Solutions"
  },
  {
   "term": "Timeline analysis / log2timeline",

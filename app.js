@@ -1558,7 +1558,8 @@ const PATHS = [
      {n:"21", id:"crypto-weak-rsa",          title:"Crypto — Small Primes, Big Problem", desc:"Factor an undersized RSA modulus by hand and recover the private key. Hard."},
      {n:"22", id:"forensics-exif-trail",     title:"Forensics — The EXIF Trail", desc:"A leaked photo's metadata reveals more than a flag. Easy."},
      {n:"23", id:"linux-gtfobins",           title:"Linux — The Binary That Betrayed Root", desc:"A SUID-root Python interpreter is a root shell in disguise. Medium."},
-     {n:"24", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."}
+     {n:"24", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."},
+     {n:"25", id:"model-writeups",           title:"Model Write-ups: Three Complete Solutions", desc:"Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun."}
    ]},
   {n:"20", id:"20-career-prep", title:"Career Prep", level:"All levels",
    desc:"Resume, portfolio, interviews, and the job search — turn your skills into an offer.",
@@ -2025,8 +2026,8 @@ const CAREER_ROADMAPS = [
     resources:['thm','letsdefend','cyberdef','attack','gcc'],
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'07-windows-security'], skills:['TCP/IP, ports and common protocols','Linux and Windows command line','How Windows logs events','The CIA triad and common attack types'], certs:['google-cyber','isc2-cc','network-plus'], practice:['terminal','phishing']},
-      core:{paths:['10-fundamentals','12-network-security'], skills:['Alert triage and false-positive tuning','Log analysis and SIEM-style queries','Packet capture reading','Mapping activity to MITRE ATT&CK'], certs:['security-plus','sal1','btl1'], practice:['loganalysis','pcap','logparser','emailheaders','attckmap']},
-      specialise:{paths:['16-advanced','17-malware-re'], skills:['Incident response process','Threat hunting with hypotheses','Basic malware triage','Writing detection rules (Sigma, YARA, KQL)'], certs:['cysa-plus','sc-200','gcih'], practice:['irtabletop','malwarestrings','yarabuilder','yaratester']},
+      core:{paths:['10-fundamentals','12-network-security'], skills:['Alert triage and false-positive tuning','Log analysis and SIEM-style queries','Packet capture reading','Mapping activity to MITRE ATT&CK'], certs:['security-plus','sal1','btl1'], practice:['loganalysis','pcap','logparser','emailheaders','headerforensics','attckmap']},
+      specialise:{paths:['16-advanced','17-malware-re'], skills:['Incident response process','Threat hunting with hypotheses','Basic malware triage','Writing detection rules (Sigma, YARA, KQL)'], certs:['cysa-plus','sc-200','htb-cdsa','gcih'], practice:['irtabletop','malwarestrings','yarabuilder','yaratester']},
       job:{paths:['20-career-prep'], skills:['Write an incident report','Build a home SOC lab with a free SIEM','Talk through an investigation in interviews'], certs:[], practice:['vulnreport','resumehelper','portfoliogen']}
     }
   },
@@ -2039,8 +2040,8 @@ const CAREER_ROADMAPS = [
     resources:['thm','htb','otw','pswa','attack'],
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'04-python','05-web-basics'], skills:['Networking and subnetting','Linux fluency','Reading and writing small scripts','How HTTP and web apps work'], certs:['isc2-cc','network-plus'], practice:['terminal','subnet','httpbuilder']},
-      core:{paths:['10-fundamentals','11-web-security','14-ethical-hacking'], skills:['Recon and enumeration','Web vulnerabilities (OWASP Top 10)','Exploitation basics','Rules of engagement and scope'], certs:['ejpt','pt1','security-plus'], practice:['sqli','webapp','dnsrecon','osint','hashid']},
-      specialise:{paths:['07-windows-security','12-network-security','19-ctf-challenges'], skills:['Active Directory attacks','Linux and Windows privilege escalation','Pivoting through networks','Password attacks'], certs:['pnpt','crtp','oscp'], practice:['ad-attack','kerberoast','linuxprivesc','winprivesc','passwordcrack']},
+      core:{paths:['10-fundamentals','11-web-security','14-ethical-hacking'], skills:['Recon and enumeration','Web vulnerabilities (OWASP Top 10)','Exploitation basics','Rules of engagement and scope'], certs:['ejpt','pt1','security-plus','pentest-plus'], practice:['sqli','webapp','dnsrecon','osint','hashid']},
+      specialise:{paths:['07-windows-security','12-network-security','19-ctf-challenges'], skills:['Active Directory attacks','Linux and Windows privilege escalation','Pivoting through networks','Password attacks'], certs:['pnpt','htb-cpts','crtp','oscp','crto'], practice:['ad-attack','kerberoast','linuxprivesc','winprivesc','passwordcrack']},
       job:{paths:['20-career-prep'], skills:['Write a professional pentest report','Score findings with CVSS','Publish CTF and lab write-ups'], certs:[], practice:['vulnreport','cvss','portfoliogen']}
     }
   },
@@ -2053,7 +2054,7 @@ const CAREER_ROADMAPS = [
     resources:['pswa','owasp','h101','cs50'],
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'04-python','05-web-basics'], skills:['Programming fundamentals','HTTP, cookies and APIs','Git and how software ships','Security basics'], certs:['isc2-cc','pcep'], practice:['terminal','httpbuilder','headers']},
-      core:{paths:['06-crypto-fundamentals','11-web-security','21-api-security'], skills:['OWASP Top 10 and API Top 10','Authentication and session flaws','Crypto done right (and wrong)','Secure code review'], certs:['security-plus','bscp'], practice:['sqli','jwt','csrf','bola-bfla','codereview']},
+      core:{paths:['06-crypto-fundamentals','11-web-security','21-api-security'], skills:['OWASP Top 10 and API Top 10','Authentication and session flaws','Crypto done right (and wrong)','Secure code review'], certs:['security-plus','bscp'], practice:['sqli','jwt','csrf','cors','ssti','bola-bfla','codereview']},
       specialise:{paths:['22-devsecops-appsec','16-advanced'], skills:['Threat modeling with STRIDE','CI/CD and supply-chain security','Secrets and dependency management','Container and Kubernetes security'], certs:['oswe','csslp','cks'], practice:['stride','sbomcheck','deserialization','racecondition','oauthredirect']},
       job:{paths:['20-career-prep'], skills:['Show a secure-code review sample','Write a threat model for a real app','Explain fixes developers will accept'], certs:[], practice:['portfoliogen','resumehelper']}
     }
@@ -2068,7 +2069,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'05-web-basics'], skills:['How browsers, HTTP and cookies work','Reading HTML and JavaScript','Using a proxy to inspect traffic','Encoding and decoding data'], certs:['isc2-cc'], practice:['httpbuilder','encoder','regex']},
       core:{paths:['11-web-security','21-api-security'], skills:['IDOR and broken access control','SSRF, XSS and injection','API and GraphQL testing','Authentication and JWT flaws'], certs:['bscp'], practice:['idor','bola-bfla','ssrf','graphql-introspection','mass-assignment','jwt']},
-      specialise:{paths:['15-bug-bounty','19-ctf-challenges'], skills:['Recon at scale','Business-logic and race-condition bugs','Chaining low-impact bugs','Programme strategy'], certs:['ejpt','oswe'], practice:['subdomaintakeover','racecondition','openredirect','oauthredirect']},
+      specialise:{paths:['15-bug-bounty','19-ctf-challenges'], skills:['Recon at scale','Business-logic and race-condition bugs','Chaining low-impact bugs','Programme strategy'], certs:['ejpt','oswe'], practice:['subdomaintakeover','racecondition','openredirect','oauthredirect','cors']},
       job:{paths:['20-career-prep'], skills:['Write reports triagers love','Build a public track record','Know the legal and disclosure rules'], certs:[], practice:['vulnreport','cvss']}
     }
   },
@@ -2082,7 +2083,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'08-cloud-basics'], skills:['Linux and networking','Virtualisation and containers','How cloud services and regions work','Shared-responsibility model'], certs:['network-plus','security-plus'], practice:['terminal','subnet','cidroverlap']},
       core:{paths:['10-fundamentals','24-zero-trust'], skills:['Identity and access management','Network segmentation and zero trust','Logging and monitoring in the cloud','Encryption and key management'], certs:['ccsk','sc-300'], practice:['iammisconfig','ssrf','controlmapper']},
-      specialise:{paths:['16-advanced','22-devsecops-appsec'], skills:['Container and Kubernetes security','Infrastructure as code scanning','Cloud incident response','Automating security checks'], certs:['aws-security','cks','ccsp'], practice:['dockerescape','clouddockersecrets','sbomcheck']},
+      specialise:{paths:['16-advanced','22-devsecops-appsec'], skills:['Container and Kubernetes security','Infrastructure as code scanning','Cloud incident response','Automating security checks'], certs:['aws-security','sc-500','cks','ccsp'], practice:['dockerescape','clouddockersecrets','sbomcheck']},
       job:{paths:['20-career-prep'], skills:['Document a secure reference architecture','Show IaC you hardened','Explain a cloud breach and its fix'], certs:[], practice:['portfoliogen','resumehelper']}
     }
   },
@@ -2095,8 +2096,8 @@ const CAREER_ROADMAPS = [
     resources:['cyberdef','letsdefend','pkt','attack'],
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'07-windows-security'], skills:['File systems and operating systems','Windows internals and event logs','Networking basics','Hashing and evidence integrity'], certs:['isc2-cc','google-cyber'], practice:['terminal','hash']},
-      core:{paths:['10-fundamentals','12-network-security'], skills:['Log and timeline analysis','Network forensics','Email and phishing investigation','Incident response lifecycle'], certs:['security-plus','btl1'], practice:['loganalysis','pcap','logparser','emailheaders']},
-      specialise:{paths:['16-advanced','17-malware-re'], skills:['Memory and disk forensics','Malware static and dynamic analysis','YARA and indicator writing','Threat intelligence'], certs:['cysa-plus','gcih','grem'], practice:['malwarestrings','yarabuilder','yaratester','irtabletop','entropy']},
+      core:{paths:['10-fundamentals','12-network-security'], skills:['Log and timeline analysis','Network forensics','Email and phishing investigation','Incident response lifecycle'], certs:['security-plus','btl1'], practice:['loganalysis','pcap','logparser','emailheaders','headerforensics']},
+      specialise:{paths:['16-advanced','17-malware-re'], skills:['Memory and disk forensics','Malware static and dynamic analysis','YARA and indicator writing','Threat intelligence'], certs:['cysa-plus','htb-cdsa','gcih','grem'], practice:['malwarestrings','yarabuilder','yaratester','irtabletop','entropy']},
       job:{paths:['20-career-prep'], skills:['Publish an investigation write-up','Run a tabletop exercise','Explain chain of custody'], certs:[], practice:['vulnreport','portfoliogen']}
     }
   },
@@ -2109,7 +2110,7 @@ const CAREER_ROADMAPS = [
     resources:['cisco','pkt','otw','thm'],
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS], skills:['OSI and TCP/IP models','IP addressing and subnetting','Routing and switching basics','DNS, DHCP and common services'], certs:['network-plus','isc2-cc'], practice:['subnet','vlsm','terminal']},
-      core:{paths:['10-fundamentals','12-network-security'], skills:['Firewalls, ACLs and NAT','VPNs and secure remote access','IDS/IPS and traffic monitoring','Wireless security'], certs:['ccna','security-plus'], practice:['pcap','cidroverlap','dnsrecon','headers']},
+      core:{paths:['10-fundamentals','12-network-security'], skills:['Firewalls, ACLs and NAT','VPNs and secure remote access','IDS/IPS and traffic monitoring','Wireless security'], certs:['ccna','security-plus'], practice:['pcap','firewall','cidroverlap','dnsrecon','headers']},
       specialise:{paths:['24-zero-trust','08-cloud-basics','25-ot-ics-security'], skills:['Zero trust and micro-segmentation','Cloud networking security','Network forensics','Securing industrial networks'], certs:['cysa-plus','ccsk'], practice:['logparser','controlmapper','iammisconfig']},
       job:{paths:['20-career-prep'], skills:['Document a segmented home-lab network','Show firewall rules you designed and why','Troubleshoot live in interviews'], certs:[], practice:['portfoliogen','resumehelper']}
     }
@@ -2803,6 +2804,10 @@ function route(){
   else if(hash === '#/labs/irtabletop') renderLabIrTabletop();
   else if(hash === '#/labs/passwordcrack') renderLabPasswordCrack();
   else if(hash === '#/labs/clouddockersecrets') renderLabLeakedSecret();
+  else if(hash === '#/labs/cors') renderLabCors();
+  else if(hash === '#/labs/ssti') renderLabSsti();
+  else if(hash === '#/labs/headerforensics') renderLabEmailHeaders();
+  else if(hash === '#/labs/firewall') renderLabFirewall();
   else if(hash === '#/capstone') renderCapstone();
   else if(hash === '#/weekly') renderWeeklyIndex();
   else if(hash === '#/career-quiz') renderCareerQuiz();
@@ -4486,7 +4491,7 @@ const PATH_GUIDES = [
       },
       {
         "title": "Write it up",
-        "through": "ctf-writeup-template",
+        "through": "model-writeups",
         "outcome": "Explain evidence, limitations, and the defensive takeaway."
       }
     ],
@@ -5188,9 +5193,12 @@ const CERTS = [
     "name": "CompTIA CySA+",
     "org": "CompTIA",
     "level": "Entry-Intermediate",
-    "desc": "Blue-team focused: SOC analysis, threat detection, incident response fundamentals.",
+    "desc": "Blue-team focused: SOC analysis, threat detection, vulnerability management and incident response. Up to 85 questions in 165 minutes, including performance-based tasks.",
     "format": "Multiple choice + performance-based",
-    "prep": "Paths 12–15, 22",
+    "prep": "Paths 10, 12, 16–17",
+    "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/",
+    "reviewed": "2026-11-26",
+    "note": "The current exam is CS0-004 (V4), launched 23 June 2026. The English CS0-003 exam retires on 22 December 2026, so new candidates should study for V4.",
     "priceUSD": [
       392,
       439
@@ -5412,6 +5420,78 @@ const CERTS = [
     "reviewed": "2026-11-15"
   },
   {
+    "id": "pentest-plus",
+    "name": "CompTIA PenTest+",
+    "org": "CompTIA",
+    "level": "Intermediate",
+    "desc": "Vendor-neutral penetration testing across the whole engagement: planning and scoping, recon, attacks on networks, web apps, cloud and AI systems, and reporting. Up to 90 questions in 165 minutes.",
+    "format": "Multiple choice + performance-based",
+    "prep": "Paths 11, 12, 14, 16",
+    "url": "https://www.comptia.org/en-us/certifications/pentest/",
+    "readiness": "Pair the exam objectives with hands-on practice; the performance-based items expect you to read tool output and choose the next step.",
+    "reviewed": "2026-11-26",
+    "note": "The current exam is PT0-003 (V3), launched December 2024.",
+    "priceUSD": [
+      404,
+      439
+    ],
+    "priceNote": "Exam voucher",
+    "cost": "Mid"
+  },
+  {
+    "id": "htb-cpts",
+    "name": "HTB CPTS (Certified Penetration Testing Specialist)",
+    "org": "Hack The Box",
+    "level": "Intermediate",
+    "desc": "A demanding practical exam: ten days against a corporate network with Linux, Windows and Active Directory hosts, then a commercial-grade penetration test report. Widely respected for its depth.",
+    "format": "10-day practical exam + professional report",
+    "prep": "Paths 03, 07, 11, 14, 16",
+    "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
+    "readiness": "Finish HTB Academy's Penetration Tester job-role path (required before the exam) and practise writing full reports, not just collecting flags.",
+    "reviewed": "2026-11-26",
+    "note": "Each voucher includes two attempts and expires a year after purchase.",
+    "priceUSD": [
+      210
+    ],
+    "priceNote": "Exam voucher (Academy training sold separately)",
+    "cost": "Low"
+  },
+  {
+    "id": "htb-cdsa",
+    "name": "HTB CDSA (Certified Defensive Security Analyst)",
+    "org": "Hack The Box",
+    "level": "Intermediate",
+    "desc": "A practical blue-team exam: investigate security incidents with SIEM and forensic evidence, assess the risk, and submit a professional incident report.",
+    "format": "7-day practical investigation + incident report",
+    "prep": "Paths 10, 12, 16–17",
+    "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst",
+    "readiness": "Complete HTB Academy's SOC Analyst job-role path and practise writing timelines and incident reports from raw logs.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      210
+    ],
+    "priceNote": "Exam voucher (Academy training sold separately)",
+    "cost": "Low"
+  },
+  {
+    "id": "sc-500",
+    "name": "Microsoft Cloud and AI Security Engineer Associate (SC-500)",
+    "org": "Microsoft",
+    "level": "Intermediate",
+    "desc": "Securing Azure, hybrid and AI workloads: Entra ID and access governance, storage, database and network security, compute and AI protections, and posture management with Defender for Cloud and Sentinel.",
+    "format": "Proctored exam; see current Microsoft study guide",
+    "prep": "Paths 08, 16, 18, 24",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/",
+    "readiness": "Practise in an Azure trial subscription: conditional access, Key Vault, network security groups and Defender for Cloud recommendations.",
+    "reviewed": "2026-11-26",
+    "note": "SC-500 replaced the Azure Security Engineer Associate (AZ-500), which retired on 31 August 2026.",
+    "priceUSD": [
+      165
+    ],
+    "priceNote": "Exam",
+    "cost": "Low"
+  },
+  {
     "id": "secai-plus",
     "name": "CompTIA SecAI+",
     "org": "CompTIA",
@@ -5539,6 +5619,20 @@ const CERTS = [
     ],
     "priceNote": "Exam attempt; SANS course extra",
     "cost": "High"
+  },
+  {
+    "id": "crto",
+    "name": "CRTO (Certified Red Team Operator)",
+    "org": "Zero-Point Security",
+    "level": "Intermediate-Advanced",
+    "desc": "Adversary simulation with a command-and-control framework: initial access, privilege escalation, lateral movement and Active Directory abuse while staying quiet. The course labs include a licensed copy of Cobalt Strike.",
+    "format": "Practical exam: 48 hours of lab time within a 4-day window",
+    "prep": "Paths 07, 14, 16",
+    "url": "https://training.zeropointsecurity.co.uk/courses/red-team-ops",
+    "readiness": "Be comfortable with Active Directory attacks and Windows internals first; OSCP-level or CRTP-level experience is a good base.",
+    "reviewed": "2026-11-26",
+    "priceNote": "Course with an included exam attempt; priced in GBP",
+    "cost": "Mid"
   },
   {
     "id": "osai",
@@ -7843,7 +7937,11 @@ const LABS = [
   {id:'vendortiering', ico:'building', title:'Vendor Risk Tiering Simulator', desc:'Six vendors, six very different data-access levels. Tier them correctly and decide who needs a full security review.', related:'Path 23 — GRC & Compliance', points:15},
   {id:'irtabletop', ico:'clipboard', title:'Incident Response Tabletop', desc:'A branching ransomware scenario. Make the containment and communication calls a real incident commander has to make under pressure.', related:'Path 16 — Advanced', points:20},
   {id:'passwordcrack', ico:'hammer', title:'Password Cracking Lab', desc:'Four hashed passwords, one wordlist. See exactly which ones fall to a dictionary attack and which survive it — and why.', related:'Path 00 — Absolute Basics', points:15},
-  {id:'clouddockersecrets', ico:'keyhole', title:'Leaked Secret Hunt', desc:'A public GitHub repo dump. Find the hardcoded API key an automated scanner would catch in minutes — before an attacker does.', related:'Path 22 — DevSecOps & AppSec', points:15}
+  {id:'clouddockersecrets', ico:'keyhole', title:'Leaked Secret Hunt', desc:'A public GitHub repo dump. Find the hardcoded API key an automated scanner would catch in minutes — before an attacker does.', related:'Path 22 — DevSecOps & AppSec', points:15},
+  {id:'cors', ico:'browser', title:'CORS Misconfiguration Lab', desc:'An account API reflects any Origin and allows credentials. Read a victim\'s private data from another site, then switch on an exact allowlist.', related:'Path 11 — Web Security', points:20},
+  {id:'ssti', ico:'code', title:'Server-Side Template Injection Lab', desc:'A greeting-card service pastes your name into its template. Prove your input runs as code with {{7*7}}, then leak the app\'s secret key.', related:'Path 11 — Web Security', points:20},
+  {id:'headerforensics', ico:'mail', title:'Email Header Forensics', desc:'A perfect-looking bank email. Read SPF, DKIM, DMARC and the routing headers like a SOC analyst to prove it is spoofed.', related:'Path 10 — Fundamentals', points:15},
+  {id:'firewall', ico:'shield', title:'Firewall Rule Builder', desc:'Six test connections, five rules in the wrong order. Learn first-match evaluation by fixing the rule set until every packet gets the right verdict.', related:'Path 12 — Network Security', points:15}
 ];
 /* ============================================================
    Capstone attack-chain — a narrative wrapper around four existing
@@ -9590,6 +9688,300 @@ function renderLabOpenRedirect(){
   });
   urlEl.addEventListener('input', refresh);
   refresh();
+  setupReveal();
+}
+
+/* --- Lab: CORS misconfiguration -------------------------------- */
+function renderLabCors(){
+  const API = 'https://api.shopnorth.example';
+  const ALLOW = ['https://shopnorth.example','https://www.shopnorth.example'];
+  app.innerHTML = `
+    <section class="sec">
+      <div class="sec-head" data-reveal>
+        <div class="sec-eyebrow"><a href="#/labs" style="color:inherit;text-decoration:none">Labs</a> · CORS Misconfiguration Lab</div>
+        <h1>🌐 CORS Misconfiguration Lab</h1>
+        <p class="sec-lead">ShopNorth's account API answers <code>GET /api/me</code> with your name, email and saved card. Its developers "fixed" a CORS error by copying whatever <code>Origin</code> arrives into the response and allowing credentials. Send requests from different origins and see who can read the answer. <span class="tool-privacy">${cardIco('lockKey')}Simulated locally.</span></p>
+      </div>
+      <div class="sqli-wrap" data-reveal style="--i:1">
+        <form class="sqli-form" id="corsForm" autocomplete="off">
+          <label class="tool-field">Origin header the browser sends<input class="tool-input" id="corsOrigin" value="https://shopnorth.example" spellcheck="false"></label>
+          <label class="tool-field">Server policy
+            <select class="tool-input" id="corsMode">
+              <option value="reflect">Reflect any Origin, allow credentials (as deployed)</option>
+              <option value="allowlist">Exact allowlist of ShopNorth's own origins</option>
+            </select>
+          </label>
+          <button class="btn-amber" type="submit">Send request with the victim's cookies</button>
+        </form>
+        <div class="sqli-query"><div class="tool-note">Response headers from ${API}/api/me:</div><pre id="corsHeaders"></pre></div>
+        <div id="corsResult" role="status"></div>
+        <details class="sqli-hint"><summary>Stuck? Show the trick</summary>
+          <div class="iv-answer">Change the Origin to a site you control, such as <code>https://evil-example.com</code>, while the policy is "reflect". The response comes back with <code>Access-Control-Allow-Origin: https://evil-example.com</code> and <code>Access-Control-Allow-Credentials: true</code>, so JavaScript on the attacker's page can read the victim's private data with the victim's own cookies. Also try the origin <code>null</code>: sandboxed iframes send it, and many "temporary" policies allow it. The fix is an exact allowlist compared as whole strings (no <code>endsWith</code> or regex shortcuts), never reflecting arbitrary origins with credentials.</div>
+        </details>
+      </div>
+    </section>
+  `;
+  const originEl = document.getElementById('corsOrigin'), modeEl = document.getElementById('corsMode');
+  const headersEl = document.getElementById('corsHeaders'), resEl = document.getElementById('corsResult');
+  document.getElementById('corsForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const origin = originEl.value.trim();
+    const own = ALLOW.includes(origin);
+    const allowed = modeEl.value === 'reflect' ? origin !== '' : own;
+    headersEl.textContent = 'HTTP/1.1 200 OK\nContent-Type: application/json\nVary: Origin\n' +
+      (allowed ? `Access-Control-Allow-Origin: ${origin}\nAccess-Control-Allow-Credentials: true\n` : '(no Access-Control-Allow-Origin header)\n') +
+      '\n{"name":"Priya Shah","email":"priya@example.com","card":"•••• 4242"}';
+    if(allowed && !own){
+      resEl.innerHTML = `<div class="sqli-bad">⚠️ Cross-origin read! A page on <b>${escapeHtml(origin)}</b> just read Priya's account data using her own session cookie. Any site she visits can do the same. This is why a reflected origin plus <code>Allow-Credentials: true</code> is a high-severity finding.</div>`;
+      fireConfetti({count:60}); markLabComplete('cors');
+    } else if(!allowed && !own){
+      resEl.innerHTML = `<div class="sqli-ok">✅ Blocked. With no matching <code>Access-Control-Allow-Origin</code>, the browser still sends the request but refuses to let <b>${escapeHtml(origin || '(empty)')}</b> read the response. That is the allowlist doing its job.</div>`;
+    } else {
+      resEl.innerHTML = `<div class="sqli-ok">✅ ${escapeHtml(origin)} is ShopNorth's own site, so it may read the response. Now try an origin the company does not own.</div>`;
+    }
+  });
+  setupReveal();
+}
+
+/* --- Lab: Server-side template injection ------------------------ */
+function renderLabSsti(){
+  // A deliberately tiny "template engine": evaluates {{ ... }} as integer
+  // arithmetic or a few known object names. It never calls eval().
+  const CONTEXT = {
+    config: "{'SECRET_KEY': 'kashsec-demo-9f2c1e', 'DEBUG': False, 'DATABASE_URI': 'postgresql://app:Winter2026!@db.internal/cards'}",
+    request: "<Request 'https://cards.example/greet' [GET]>",
+    self: "<TemplateReference None>"
+  };
+  function evalExpr(expr){
+    const x = expr.trim();
+    if(/^[0-9+\-*/ ()]{1,40}$/.test(x) && /[0-9]/.test(x)){
+      const tokens = x.match(/\d+|[+\-*/()]/g) || [];
+      let i = 0;
+      const peek = ()=>tokens[i], next = ()=>tokens[i++];
+      function factor(){ const t = next(); if(t === '('){ const v = sum(); next(); return v; } if(t === '-') return -factor(); const n = Number(t); if(!Number.isFinite(n)) throw 0; return n; }
+      function product(){ let v = factor(); while(peek() === '*' || peek() === '/'){ const op = next(), r = factor(); v = op === '*' ? v*r : Math.trunc(v/r); } return v; }
+      function sum(){ let v = product(); while(peek() === '+' || peek() === '-'){ const op = next(), r = product(); v = op === '+' ? v+r : v-r; } return v; }
+      try { const v = sum(); if(i !== tokens.length || !Number.isFinite(v)) throw 0; return {kind:'math', text:String(v)}; } catch { return {kind:'error', text:'TemplateSyntaxError'}; }
+    }
+    const name = x.split(/[.\[(|\s]/)[0];
+    if(Object.hasOwn(CONTEXT, name)) return {kind:name === 'config' ? 'secret' : 'object', text:CONTEXT[name]};
+    if(/^[a-zA-Z_]\w*$/.test(x)) return {kind:'empty', text:''};
+    return {kind:'error', text:'TemplateSyntaxError'};
+  }
+  app.innerHTML = `
+    <section class="sec">
+      <div class="sec-head" data-reveal>
+        <div class="sec-eyebrow"><a href="#/labs" style="color:inherit;text-decoration:none">Labs</a> · Server-Side Template Injection</div>
+        <h1>🧩 Server-Side Template Injection Lab</h1>
+        <p class="sec-lead">A greeting-card service builds its template by pasting your name into it, then renders the result with a Jinja-style engine: <code>render("Happy birthday, " + name + "!")</code>. Find out whether your input is treated as data or as code. <span class="tool-privacy">${cardIco('lockKey')}Simulated locally; nothing is executed.</span></p>
+      </div>
+      <div class="sqli-wrap" data-reveal style="--i:1">
+        <form class="sqli-form" id="sstiForm" autocomplete="off">
+          <label class="tool-field">Recipient name<input class="tool-input" id="sstiName" value="Sam" spellcheck="false"></label>
+          <label class="tool-field">How the server builds the card
+            <select class="tool-input" id="sstiMode">
+              <option value="concat">Concatenate the name into the template (as deployed)</option>
+              <option value="param">Pass the name as a variable: render("Happy birthday, {{ name }}!", name=name)</option>
+            </select>
+          </label>
+          <button class="btn-amber" type="submit">Render card</button>
+        </form>
+        <div class="sqli-query"><div class="tool-note">Rendered card:</div><pre id="sstiOut"></pre></div>
+        <div id="sstiResult" role="status"></div>
+        <details class="sqli-hint"><summary>Stuck? Show the trick</summary>
+          <div class="iv-answer">First confirm the engine evaluates your input: <code>{{7*7}}</code> comes back as <code>49</code>, not the literal text. That one probe is the classic SSTI detection test. Then ask for an object the template can see: <code>{{config}}</code> dumps the app's configuration, including its signing key and database password. In real Jinja2, attackers go further and walk Python's object graph to run commands. The fix is the second option: keep the template fixed and pass user input as a variable, so <code>{{</code> in a name is just text.</div>
+        </details>
+      </div>
+    </section>
+  `;
+  const nameEl = document.getElementById('sstiName'), modeEl = document.getElementById('sstiMode');
+  const outEl = document.getElementById('sstiOut'), resEl = document.getElementById('sstiResult');
+  document.getElementById('sstiForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = nameEl.value.slice(0, 200);
+    if(modeEl.value === 'param'){
+      outEl.textContent = `Happy birthday, ${name}!`;
+      resEl.innerHTML = /\{\{/.test(name)
+        ? `<div class="sqli-ok">✅ Your braces were printed as plain text. The template is fixed and the name is only data, so there is nothing to inject.</div>`
+        : `<div class="sqli-ok">✅ Rendered safely. Try the same payload you used against the concatenating version.</div>`;
+      return;
+    }
+    let found = 'none';
+    const rendered = name.replace(/\{\{([\s\S]{0,80}?)\}\}/g, (_m, expr)=>{
+      const r = evalExpr(expr);
+      if(r.kind === 'secret') found = 'secret';
+      else if((r.kind === 'math' || r.kind === 'object') && found !== 'secret') found = 'eval';
+      return r.text;
+    });
+    outEl.textContent = `Happy birthday, ${rendered}!`;
+    if(found === 'secret'){
+      resEl.innerHTML = `<div class="sqli-bad">⚠️ Configuration leaked! The engine handed you the app's <code>SECRET_KEY</code> and database credentials. With the signing key an attacker can forge session cookies; in a real Jinja2 app the same bug usually ends in remote code execution.</div>`;
+      fireConfetti({count:70}); markLabComplete('ssti');
+    } else if(found === 'eval'){
+      resEl.innerHTML = `<div class="sqli-bad">⚠️ Your input was <b>executed</b>, not printed. That confirms template injection. Now look for objects the template can reach, such as the app's configuration.</div>`;
+    } else {
+      resEl.innerHTML = `<div class="sqli-ok">Rendered as text. Try a template expression such as <code>{{7*7}}</code>.</div>`;
+    }
+  });
+  setupReveal();
+}
+
+/* --- Lab: Email header forensics -------------------------------- */
+function renderLabEmailHeaders(){
+  const RAW = `Return-Path: <billing@northbank-secure-alerts.example>
+Received: from mail.northbank-secure-alerts.example (unknown [203.0.113.77])
+        by mx.priya-mail.example with ESMTP id 4Fq2;
+        Tue, 24 Nov 2026 07:41:09 +0000
+Authentication-Results: mx.priya-mail.example;
+        spf=fail (sender IP 203.0.113.77 is not permitted by northbank.example) smtp.mailfrom=northbank.example;
+        dkim=none (message not signed);
+        dmarc=fail (p=reject) header.from=northbank.example
+From: "Northbank Security" <security@northbank.example>
+Reply-To: <verify-desk@protonmail-support.example>
+To: priya@priya-mail.example
+Subject: Action required: unusual sign-in blocked
+Date: Tue, 24 Nov 2026 07:41:02 +0000
+Message-ID: <20261124074102.991@mail.northbank-secure-alerts.example>
+X-Mailer: PHPMailer 5.2.1`;
+  const SIGNS = [
+    {id:'spf', text:'SPF failed: the sending server is not allowed to send for northbank.example', real:true},
+    {id:'dkim', text:'No DKIM signature on a message claiming to be from a bank', real:true},
+    {id:'dmarc', text:'DMARC failed even though the bank publishes p=reject', real:true},
+    {id:'reply', text:'Reply-To points to a different, unrelated domain', real:true},
+    {id:'path', text:'Return-Path and Message-ID use a look-alike domain, not northbank.example', real:true},
+    {id:'utc', text:'The Date header is in UTC (+0000)', real:false},
+    {id:'to', text:'The email was sent to a single recipient', real:false}
+  ];
+  app.innerHTML = `
+    <section class="sec">
+      <div class="sec-head" data-reveal>
+        <div class="sec-eyebrow"><a href="#/labs" style="color:inherit;text-decoration:none">Labs</a> · Email Header Forensics</div>
+        <h1>📧 Email Header Forensics Lab</h1>
+        <p class="sec-lead">Priya reported an email that looks exactly like her bank. The body is convincing, so the headers have to decide it. Read them the way a SOC analyst would, tick every real warning sign, and give your verdict. <span class="tool-privacy">${cardIco('lockKey')}Fictional message; nothing is sent.</span></p>
+      </div>
+      <div class="sqli-wrap" data-reveal style="--i:1">
+        <div class="sqli-query"><div class="tool-note">Full headers (as shown by "Show original"):</div><pre>${escapeHtml(RAW)}</pre></div>
+        <fieldset class="sqli-form" id="ehSigns" style="border:0;padding:0;margin:0">
+          <legend class="tool-note">Which of these are genuine warning signs?</legend>
+          ${SIGNS.map(s=>`<label class="tool-field" style="flex-direction:row;align-items:flex-start;gap:.5rem"><input type="checkbox" value="${s.id}" style="margin-top:.3rem"> <span>${escapeHtml(s.text)}</span></label>`).join('')}
+        </fieldset>
+        <label class="tool-field">Verdict
+          <select class="tool-input" id="ehVerdict">
+            <option value="">Choose…</option>
+            <option value="legit">Legitimate bank email</option>
+            <option value="phish">Spoofed phishing email</option>
+          </select>
+        </label>
+        <button class="btn-amber" id="ehSubmit" type="button">Submit analysis</button>
+        <div id="ehResult" role="status" style="margin-top:1rem"></div>
+        <details class="sqli-hint"><summary>Stuck? How to read headers</summary>
+          <div class="iv-answer">Start with <code>Authentication-Results</code>, which your own mail server adds: SPF checks whether the sending IP may send for the envelope domain, DKIM checks a cryptographic signature, and DMARC checks that the visible <code>From</code> domain lines up with a passing SPF or DKIM result. Here all three fail. Then compare domains: the visible From says <code>northbank.example</code>, but Return-Path, Received and Message-ID all use <code>northbank-secure-alerts.example</code>, and replies would go to a third domain. Timezones and the number of recipients are normal and tell you nothing.</div>
+        </details>
+      </div>
+    </section>
+  `;
+  document.getElementById('ehSubmit').addEventListener('click', ()=>{
+    const ticked = new Set([...document.querySelectorAll('#ehSigns input:checked')].map(i=>i.value));
+    const verdict = document.getElementById('ehVerdict').value;
+    const missed = SIGNS.filter(s=>s.real && !ticked.has(s.id));
+    const wrong = SIGNS.filter(s=>!s.real && ticked.has(s.id));
+    const resEl = document.getElementById('ehResult');
+    if(verdict === 'phish' && !missed.length && !wrong.length){
+      resEl.innerHTML = `<div class="sqli-ok">✅ Correct: spoofed phishing. You found all five indicators and ignored the two harmless details. In a real SOC you would now block the sending domain and IP, search for other recipients of the same Message-ID pattern, and thank Priya for reporting it.</div>`;
+      fireConfetti({count:70}); markLabComplete('headerforensics');
+      return;
+    }
+    const notes = [];
+    if(verdict !== 'phish') notes.push(verdict ? 'Check the verdict: the authentication results contradict the friendly From line.' : 'Choose a verdict.');
+    if(missed.length) notes.push(`You missed ${missed.length} real warning sign${missed.length === 1 ? '' : 's'}.`);
+    if(wrong.length) notes.push(`${wrong.length} of your picks ${wrong.length === 1 ? 'is' : 'are'} normal for legitimate mail too.`);
+    resEl.innerHTML = `<div class="sqli-bad">${notes.map(escapeHtml).join(' ')}</div>`;
+  });
+  setupReveal();
+}
+
+/* --- Lab: Firewall rule builder --------------------------------- */
+function renderLabFirewall(){
+  const START = [
+    {action:'allow', src:'any', port:'any', note:'temporary rule from setup'},
+    {action:'allow', src:'any', port:'443', note:'public HTTPS'},
+    {action:'allow', src:'10.0.5.0/24', port:'22', note:'SSH from the admin subnet'},
+    {action:'deny', src:'any', port:'22', note:'block SSH from everyone else'},
+    {action:'deny', src:'any', port:'any', note:'default deny'}
+  ];
+  const TESTS = [
+    {src:'198.51.100.20', port:443, want:'allow', label:'Customer browsing the website'},
+    {src:'10.0.5.14', port:22, want:'allow', label:'Admin SSH from the admin subnet'},
+    {src:'203.0.113.9', port:22, want:'deny', label:'SSH brute force from the internet'},
+    {src:'10.0.7.30', port:22, want:'deny', label:'SSH from a staff laptop on another subnet'},
+    {src:'203.0.113.9', port:3306, want:'deny', label:'Internet scan for the MySQL port'},
+    {src:'10.0.5.14', port:3389, want:'deny', label:'RDP attempt from the admin subnet'}
+  ];
+  let rules = START.map(r=>({...r}));
+  let celebrated = false;
+  const ipNum = ip=>ip.split('.').reduce((n,o)=>n*256 + Number(o), 0);
+  function srcMatch(src, ip){
+    if(src === 'any') return true;
+    const [net, bits] = src.split('/');
+    const size = 2 ** (32 - Number(bits || 32));
+    return Math.floor(ipNum(ip) / size) === Math.floor(ipNum(net) / size);
+  }
+  const matchRule = t=>rules.findIndex(r=>srcMatch(r.src, t.src) && (r.port === 'any' || Number(r.port) === t.port));
+  app.innerHTML = `
+    <section class="sec">
+      <div class="sec-head" data-reveal>
+        <div class="sec-eyebrow"><a href="#/labs" style="color:inherit;text-decoration:none">Labs</a> · Firewall Rule Builder</div>
+        <h1>🛡️ Firewall Rule Builder</h1>
+        <p class="sec-lead">A web server should accept HTTPS from anyone, accept SSH only from the admin subnet <code>10.0.5.0/24</code>, and drop everything else. The rules below are all there, but the firewall reads them top to bottom and stops at the <b>first match</b>. Reorder or remove rules until all six test connections get the right verdict. <span class="tool-privacy">${cardIco('lockKey')}Simulated locally.</span></p>
+      </div>
+      <div class="sqli-wrap" data-reveal style="--i:1">
+        <ol id="fwRules" class="sqli-form" style="padding-left:1.4rem"></ol>
+        <button class="btn-ghost sm" id="fwReset" type="button">Reset rules</button>
+        <div class="sqli-query"><div class="tool-note">Test traffic (evaluated live):</div><div id="fwTests"></div></div>
+        <div id="fwResult" role="status"></div>
+        <details class="sqli-hint"><summary>Stuck? Show the answer</summary>
+          <div class="iv-answer">The "temporary" <code>allow any any</code> at the top matches every packet, so nothing below it ever runs, which is a very common real-world mistake. Remove it. The order that works is: allow 443 from any, allow 22 from 10.0.5.0/24, deny 22 from any, deny everything. Put specific rules above general ones, and finish with a default deny so anything you forgot is blocked rather than allowed.</div>
+        </details>
+      </div>
+    </section>
+  `;
+  const rulesEl = document.getElementById('fwRules'), testsEl = document.getElementById('fwTests'), resEl = document.getElementById('fwResult');
+  function draw(){
+    rulesEl.innerHTML = rules.map((r,i)=>`
+      <li style="margin:.35rem 0">
+        <code>${r.action.toUpperCase()} src=${escapeHtml(r.src)} port=${escapeHtml(r.port)}</code> <span class="tool-note" style="display:inline">${escapeHtml(r.note)}</span>
+        <span style="white-space:nowrap">
+          <button class="btn-ghost sm" type="button" data-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Move rule ${i+1} up">↑</button>
+          <button class="btn-ghost sm" type="button" data-down="${i}" ${i === rules.length-1 ? 'disabled' : ''} aria-label="Move rule ${i+1} down">↓</button>
+          <button class="btn-ghost sm" type="button" data-del="${i}" aria-label="Remove rule ${i+1}">Remove</button>
+        </span>
+      </li>`).join('') || '<li class="tool-note">No rules: the firewall falls back to dropping everything.</li>';
+    let passed = 0;
+    testsEl.innerHTML = TESTS.map(t=>{
+      const m = matchRule(t);
+      const got = m === -1 ? 'deny' : rules[m].action;
+      const ok = got === t.want; if(ok) passed++;
+      return `<div class="${ok ? 'sqli-ok' : 'sqli-bad'}" style="margin:.3rem 0">${ok ? '✅' : '❌'} ${escapeHtml(t.label)} — ${t.src}:${t.port} → <b>${got.toUpperCase()}</b>${m === -1 ? ' (no rule matched)' : ` by rule ${m+1}`}${ok ? '' : `, should be ${t.want.toUpperCase()}`}</div>`;
+    }).join('');
+    if(passed === TESTS.length){
+      resEl.innerHTML = `<div class="sqli-ok">✅ All six connections handled correctly. Specific rules first, a default deny last, and no catch-all allow: that is the shape of a sound rule set.</div>`;
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('firewall'); }
+    } else {
+      resEl.innerHTML = `<div class="tool-note">${passed} of ${TESTS.length} connections handled correctly.</div>`;
+    }
+  }
+  rulesEl.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const i = Number(b.dataset.up ?? b.dataset.down ?? b.dataset.del);
+    if(b.dataset.up !== undefined && i > 0) [rules[i-1], rules[i]] = [rules[i], rules[i-1]];
+    else if(b.dataset.down !== undefined && i < rules.length-1) [rules[i+1], rules[i]] = [rules[i], rules[i+1]];
+    else if(b.dataset.del !== undefined) rules.splice(i, 1);
+    draw();
+    const focusSel = b.dataset.del !== undefined ? '#fwRules button' : `#fwRules [data-${b.dataset.up !== undefined ? 'up' : 'down'}="${b.dataset.up !== undefined ? Math.max(0,i-1) : Math.min(rules.length-1,i+1)}"]`;
+    (rulesEl.querySelector(focusSel) || rulesEl.querySelector('button'))?.focus();
+  });
+  document.getElementById('fwReset').addEventListener('click', ()=>{ rules = START.map(r=>({...r})); draw(); });
+  draw();
   setupReveal();
 }
 

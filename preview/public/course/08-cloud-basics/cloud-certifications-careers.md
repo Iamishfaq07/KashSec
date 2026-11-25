@@ -13,7 +13,7 @@ Cloud environments change the security model in ways this entire path has covere
 ## The major cloud certifications worth knowing about
 
 - **AWS Certified Security – Specialty** — AWS's dedicated security certification, covering IAM, logging, incident response, and data protection specifically within AWS's ecosystem
-- **Azure Security Engineer Associate** — Microsoft's equivalent, focused on securing Azure workloads and identity
+- **Cloud and AI Security Engineer Associate (SC-500)** — Microsoft's equivalent, which replaced the retired Azure Security Engineer Associate (AZ-500) in August 2026, focused on securing Azure workloads, identity
 - **Google Cloud Professional Cloud Security Engineer** — Google Cloud's equivalent certification
 - **Cloud provider foundational certifications** (AWS Cloud Practitioner, Azure Fundamentals, Google Cloud Digital Leader) — a genuinely reasonable starting point for someone newer to cloud specifically, before attempting a security-specialty exam
 - **CCSK (Certificate of Cloud Security Knowledge)** — a vendor-neutral cloud security certification from the Cloud Security Alliance, valuable specifically because it isn't tied to any one provider's ecosystem

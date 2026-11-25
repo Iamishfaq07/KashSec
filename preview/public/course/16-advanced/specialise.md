@@ -51,7 +51,7 @@ Recall Path 14.1's certification list — the content in this path maps directly
 - **CPENT** — explicitly tests AD attack chains, privilege escalation, IoT, binary exploitation, and pivoting.
 - **GCFE/GCFA (SANS/GIAC)** — dedicated forensics certifications building directly on Path 16.7's DFIR content.
 - **GREM (SANS/GIAC)** — dedicated malware reverse engineering certification building on Path 16.6.
-- **Cloud-specific certifications** (AWS Certified Security - Specialty, Azure Security Engineer) — building on Path 16.4's cloud security content specifically.
+- **Cloud-specific certifications** (AWS Certified Security - Specialty, Microsoft's Cloud and AI Security Engineer Associate, SC-500) — building on Path 16.4's cloud security content specifically.
 
 ## A realistic specialisation timeline
 
