@@ -65,8 +65,9 @@ try{
     assert.ok(await f.locator('.searchpage-hit').count());
     await f.evaluate(()=>location.hash='#/search?q=csrf');await f.waitForFunction(()=>!!document.querySelector('.searchpage-hit[href="#/labs/csrf"]'));
     await f.locator('#searchBtn').click();
-    assert.equal(await f.locator('#searchResults a[href^="#/labs/"]').count(),42);
-    await fallback.close();console.log('PASS: full search survives preview failure; all 42 labs are discoverable from the palette and results page.');
+    const labCount=await f.evaluate(()=>LABS.length);assert.ok(labCount>=42);
+    assert.equal(await f.locator('#searchResults a[href^="#/labs/"]').count(),labCount);
+    await fallback.close();console.log('PASS: full search survives preview failure; every lab is discoverable from the palette and results page.');
   }
   const c=await context(),p=await c.newPage();let downloads=0;
   p.on('request',r=>{if(/search-(preview|index)\.js|data\/glossary\.json/.test(r.url()))downloads++;});

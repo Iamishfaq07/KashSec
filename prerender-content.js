@@ -1162,4 +1162,64 @@ export const LAB_CONTENT = {
     ],
     related: ['codereview-tool', 'entropy-tool', 'iammisconfig', 'dockerescape'],
   },
+  cors: {
+    intent: 'cors misconfiguration reflected origin credentials',
+    intro: 'An account API copies whatever Origin arrives into Access-Control-Allow-Origin and allows credentials. That one shortcut lets any website a logged-in user visits read their private data with their own cookies.',
+    steps: ['Request the API from its own origin.', 'Change the Origin to a site you control.', 'Switch the server to an exact allowlist and repeat.'],
+    notes: [
+      { h: 'CORS relaxes a protection', p: 'The same-origin policy stops other sites reading responses. CORS headers tell the browser when to relax it, so a too-generous header removes the protection entirely.' },
+      { h: 'Credentials make it serious', p: 'A reflected origin without credentials leaks only public data. With Access-Control-Allow-Credentials: true, the attacker reads whatever the victim\'s session can see.' },
+      { h: 'Beware the null origin', p: 'Sandboxed iframes and some redirects send Origin: null. Allowing "null" is as bad as allowing everyone, because any attacker page can produce it.' },
+    ],
+    faq: [
+      { q: 'How should CORS be configured?', a: 'Compare the Origin against an exact list of full origins you own, and only then echo it back with Vary: Origin. Never use suffix, prefix or loose regex matching, and never allow null.' },
+      { q: 'Does CORS stop the request from being sent?', a: 'No. The browser still sends simple requests; CORS controls whether the calling page may read the response. Use CSRF defences for state-changing actions.' },
+    ],
+    related: ['csrf', 'ssrf', 'headers-tool', 'bola-bfla'],
+  },
+  ssti: {
+    intent: 'server side template injection jinja 7*7 test',
+    intro: 'A greeting-card service builds its template by concatenating your name into it. The classic {{7*7}} probe shows whether input is printed or executed, and one more step leaks the application\'s secret configuration.',
+    steps: ['Render a card with a normal name.', 'Send {{7*7}} and see whether 49 comes back.', 'Read the app configuration, then compare the safe variable-passing version.'],
+    notes: [
+      { h: 'Why concatenation is the bug', p: 'Template engines are small programming languages. Pasting user input into the template source lets the user write code; passing it as a variable keeps it as data.' },
+      { h: 'Detection before exploitation', p: 'Different engines answer {{7*7}}, ${7*7} and <%= 7*7 %> differently, which is how testers fingerprint the engine before trying anything else.' },
+      { h: 'Often remote code execution', p: 'In Jinja2, Twig, Freemarker and others, reaching the language runtime from a template usually means running commands on the server.' },
+    ],
+    faq: [
+      { q: 'How is SSTI different from XSS?', a: 'XSS runs in the victim\'s browser. SSTI runs on the server, inside the template engine, so its impact is usually far greater.' },
+      { q: 'How do I prevent it?', a: 'Keep templates fixed and pass user data as variables. If users must author templates, use a sandboxed, logic-less engine with no access to application objects.' },
+    ],
+    related: ['cmdinjection', 'deserialization', 'xxe', 'webapp'],
+  },
+  headerforensics: {
+    intent: 'email header analysis spf dkim dmarc phishing',
+    intro: 'A bank email whose body is flawless. The headers decide it: read Authentication-Results, compare every domain in the routing headers, and separate real indicators from details that are normal in any email.',
+    steps: ['Read the Authentication-Results line.', 'Compare From, Return-Path, Reply-To and Message-ID domains.', 'Tick only the genuine indicators and give a verdict.'],
+    notes: [
+      { h: 'SPF, DKIM and DMARC in one line', p: 'SPF checks the sending IP, DKIM checks a signature, and DMARC checks that the visible From domain aligns with one of them. Your own mail server records all three in Authentication-Results.' },
+      { h: 'Look-alike domains', p: 'Attackers send from domains that contain the brand name, such as northbank-secure-alerts.example. They can pass SPF for their own domain while failing alignment with the brand.' },
+      { h: 'Avoid false indicators', p: 'Time zones, a single recipient or an unusual mailer are weak signals on their own. Good triage weighs authentication and domain alignment first.' },
+    ],
+    faq: [
+      { q: 'Where do I find full headers?', a: 'Use "Show original" in Gmail, "View source" in Outlook on the web, or "View message source" in most desktop clients.' },
+      { q: 'Can a phishing email pass SPF and DKIM?', a: 'Yes, for the attacker\'s own domain. That is why DMARC alignment with the visible From domain, and the domain itself, matter more than a simple pass.' },
+    ],
+    related: ['emailheaders-tool', 'phishing', 'osint', 'loganalysis'],
+  },
+  firewall: {
+    intent: 'firewall rule order first match default deny practice',
+    intro: 'A web server needs HTTPS from anyone and SSH only from the admin subnet. Every rule needed is already present, but a forgotten "allow any" sits at the top. Fix the order and watch six test connections change verdict live.',
+    steps: ['Watch how each test connection is matched.', 'Reorder or remove rules.', 'Get all six connections to the expected verdict.'],
+    notes: [
+      { h: 'First match wins', p: 'Most firewalls and cloud security groups with ordered rules stop at the first rule that matches, so a broad rule above a specific one silently disables it.' },
+      { h: 'Specific before general', p: 'Put narrow allow and deny rules first and broad ones later, then finish with a default deny so anything you did not anticipate is blocked.' },
+      { h: 'Temporary rules are permanent', p: 'An "allow any any" added during setup is one of the most common real misconfigurations. Review rule sets regularly and remove what has no owner.' },
+    ],
+    faq: [
+      { q: 'What is a default deny?', a: 'A final rule, or the firewall\'s built-in behaviour, that drops any traffic no earlier rule allowed. It turns forgotten cases into blocked traffic rather than open ports.' },
+      { q: 'What does 10.0.5.0/24 mean?', a: 'CIDR notation for 10.0.5.0 to 10.0.5.255: the first 24 bits are the network and the last 8 identify hosts. The subnet calculator tool shows the range for any prefix.' },
+    ],
+    related: ['subnet-tool', 'pcap', 'dnsrecon', 'loganalysis'],
+  },
 };
