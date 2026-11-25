@@ -74,22 +74,32 @@ const CODE_LANG_LABEL = new Function('return ' + appJs.match(/const CODE_LANG_LA
 const decodeEntities = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 /* Mirrors buildLessonToc and enhanceCodeBlocks in app.js. Heading ids use
    the same rule, so links into a section work before and after the app runs. */
+/* Visible text of a trusted, already-rendered heading: drops everything
+   between < and >, then decodes entities and removes any remaining angle
+   brackets. Output is escaped wherever it is used. */
+function headingText(html) {
+  let out = '', inTag = false;
+  for (const ch of html) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>') inTag = false;
+    else if (!inTag) out += ch;
+  }
+  return decodeEntities(out).split('<').join('').split('>').join('').trim();
+}
 function enhanceStaticLesson(html) {
   const seen = {};
   const heads = [];
   html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
-    // Plain heading text for ids and the contents list. Angle brackets are
-    // removed outright, so no markup can survive into it.
-    const text = decodeEntities(inner.replace(/<[^>]*>/g, '')).replace(/[<>]/g, '').trim();
+    const text = headingText(inner);
     let id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
     heads.push({ id, text });
-    return `<h2 id="${id}">${inner}</h2>`;
+    return `<h2 id="${escapeAttr(id)}">${inner}</h2>`;
   });
   const skip = new Set(['key terms', 'recap', 'key takeaway']);
   const tocable = heads.filter(h => !skip.has(h.text.toLowerCase()));
   if (tocable.length >= 3) {
-    const toc = `<nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul>${tocable.map(h => `<li><a href="#${h.id}">${escapeAttr(h.text)}</a></li>`).join('')}</ul></details></nav>`
+    const toc = `<nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul>${tocable.map(h => `<li><a href="#${escapeAttr(h.id)}">${escapeAttr(h.text)}</a></li>`).join('')}</ul></details></nav>`
       // Open on wide screens before first paint, as the app does.
       + '<script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>';
     html = html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/, `$1${toc}`);
