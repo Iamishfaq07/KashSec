@@ -66,7 +66,7 @@ Create a basic governance checklist an organization could use before deploying a
 
 ???refs
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) — a free, widely referenced framework for structuring exactly this kind of program.
-- [OWASP AI Security and Privacy Guide](https://owasp.org/www-project-ai-security-and-privacy-guide/) — practical, free guidance covering governance alongside technical controls.
+- [OWASP AI Security and Privacy Guide](https://owaspai.org/) — practical, free guidance covering governance alongside technical controls.
 ???
 
 **Next up →** [LLM Red Teaming Playbooks](#/lesson/18-ai-security/llm-red-teaming-playbooks)

@@ -148,7 +148,7 @@ List every internet-connected device you personally own or regularly use — don
 - [NIST Cybersecurity Glossary](https://csrc.nist.gov/glossary) — the authoritative dictionary; bookmark this for later paths.
 - [Cybersecurity 101 — CISA](https://www.cisa.gov/topics/cybersecurity-best-practices) — US government's introductory guidance for citizens.
 - [Kaspersky "What is cybersecurity?"](https://usa.kaspersky.com/resource-center/definitions/what-is-cyber-security) — friendly beginner explainer.
-- [The Morris Worm — CISA retrospective](https://www.cisa.gov/news-events/news/morris-worm-30-years-later) — a free, official look back at the incident that helped start the field.
+- [The Morris Worm — CISA retrospective](https://www.fbi.gov/news/stories/morris-worm-30-years-since-first-major-attack-on-internet-110218) — a free, official look back at the incident that helped start the field.
 ???
 
 **Next up →** [Why it matters to you](#/lesson/01-introduction/why-it-matters)

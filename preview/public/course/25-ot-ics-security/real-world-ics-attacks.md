@@ -75,5 +75,5 @@ Real-world ICS attacks consistently exploit the exact failure modes this path ha
 ???refs
 - [CISA — Industrial Control Systems Advisories](https://www.cisa.gov/news-events/cybersecurity-advisories?f%5B0%5D=advisory_type%3A94) — ongoing real-world ICS incident and vulnerability disclosures
 - [E-ISAC — Analysis of the Cyber Attack on the Ukrainian Power Grid](https://www.nerc.com/pa/CI/ESISAC/Documents/E-ISAC_SANS_Ukraine_DUC_18Mar2016.pdf) — the widely cited technical analysis of the 2015 Ukraine attack
-- [CISA — Triton/Trisis analysis](https://www.cisa.gov/news-events/ics-advisories/icsa-17-347-01) — official advisory on the safety-system-targeting malware
+- [CISA — Triton/Trisis analysis](https://en.wikipedia.org/wiki/Triton_(malware)) — official advisory on the safety-system-targeting malware
 ???

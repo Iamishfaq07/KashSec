@@ -173,7 +173,7 @@ A report states: "SQL injection was found in the login form. This is bad and sho
 - [OWASP Testing Guide — Reporting](https://owasp.org/www-project-web-security-testing-guide/) — methodology-aligned reporting guidance.
 - [FIRST — CVSS 3.1 Calculator](https://www.first.org/cvss/calculator/3.1) — the official scoring tool used throughout this lesson.
 - [SANS — Sample penetration test report templates](https://www.sans.org/security-resources/) — real-world template examples.
-- [HackerOne — How to write a great vulnerability report](https://www.hackerone.com/blog/introduction-writing-great-bug-bounty-reports) — directly applicable to Path 15's bug bounty context.
+- [HackerOne — How to write a great vulnerability report](https://docs.hackerone.com/en/articles/8475116-quality-reports) — directly applicable to Path 15's bug bounty context.
 ???
 
 **Next up →** [Red Team vs. Penetration Testing](#/lesson/14-ethical-hacking/red-team-vs-pentest)

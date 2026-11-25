@@ -114,7 +114,7 @@ Of everything covered in Path 16, which topic do you think has the steepest lear
 - Path 18's AI/LLM security represents a distinctly different, less-saturated opportunity given the field's early maturity.
 
 ???refs
-- [SANS — Cybersecurity career roadmap](https://www.sans.org/cyber-security-careers/) — comprehensive specialisation and certification guidance.
+- [SANS — Cybersecurity career roadmap](https://www.sans.org/cybersecurity-careers/) — comprehensive specialisation and certification guidance.
 - [Offensive Security — certification paths](https://www.offsec.com/courses-and-certifications/) — OSCP and related offensive certifications.
 - [GIAC certifications](https://www.giac.org/certifications/) — GCFE, GCFA, GREM and the broader SANS/GIAC certification catalogue.
 - [EC-Council — CPENT](https://www.eccouncil.org/train-certify/certified-penetration-testing-professional-cpent/) — the advanced practical certification referenced throughout this path.

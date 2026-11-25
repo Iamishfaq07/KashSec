@@ -151,7 +151,7 @@ A researcher submits: "The login page might be vulnerable to SQL injection, you 
 - Professional, patient communication consistently produces better long-term outcomes than confrontation.
 
 ???refs
-- [HackerOne — How to Write a Great Vulnerability Report](https://www.hackerone.com/vulnerability-management/how-write-great-vulnerability-report) — the platform's own official guidance.
+- [HackerOne — How to Write a Great Vulnerability Report](https://docs.hackerone.com/en/articles/8475116-quality-reports) — the platform's own official guidance.
 - [Bugcrowd — Vulnerability Rating Taxonomy](https://bugcrowd.com/vulnerability-rating-taxonomy) — referenced severity standard.
 - [OWASP — Vulnerability Disclosure Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html)
 - [Disclose.io](https://disclose.io/) — standardised disclosure and safe harbor resources.

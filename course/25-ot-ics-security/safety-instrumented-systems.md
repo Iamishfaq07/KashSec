@@ -51,5 +51,5 @@ List three specific ways SIS isolation commonly erodes in real facilities (three
 A Safety Instrumented System sits above even availability in the OT priority stack — it's the last line of defense against physical harm, and it's the specific category of asset the Triton/Trisis attack targeted by exploiting eroded network separation. Real SIS security means treating independence as non-negotiable architecture, using tools like unidirectional gateways for any genuinely needed external visibility rather than accepting bidirectional convenience connections that undermine the entire point of having a separate safety system.
 
 ???refs
-- [CISA — Triton/Trisis Malware Analysis](https://www.cisa.gov/news-events/ics-advisories/icsa-17-347-01) — the incident this lesson builds directly on
+- [CISA — Triton/Trisis Malware Analysis](https://en.wikipedia.org/wiki/Triton_(malware)) — the incident this lesson builds directly on
 ???

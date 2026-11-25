@@ -56,7 +56,7 @@ Using this lesson's suggestion, sketch a one-paragraph plan for extending your p
 Python fluency is assumed across a wide range of security roles rather than treated as its own specialization, and it's most commonly demonstrated through real, working projects — a public code portfolio, open-source contributions, CTF challenges requiring scripting — rather than a single dominant certification. Extending one of this path's own projects (the password checker, the upcoming scripting lab) into something genuinely polished is a practical, achievable first step toward exactly that kind of demonstrable, career-relevant evidence.
 
 ???refs
-- [Python Institute Certifications](https://pythoninstitute.org/certification) — general-purpose Python certifications, useful as a supplementary credential
+- [Python Institute Certifications](https://pythoninstitute.org/pcep) — general-purpose Python certifications, useful as a supplementary credential
 ???
 
 **Next up →** [Security Scripting Lab](#/lesson/04-python/security-scripting-lab)

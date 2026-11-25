@@ -82,7 +82,7 @@ A clean, well-structured write-up is one of the highest-leverage artifacts you c
 
 ???refs
 - [CTFtime write-up archive](https://ctftime.org/writeups) — thousands of real, publicly published CTF write-ups worth studying for style and structure
-- [HackerOne — How to write a good vulnerability report](https://www.hackerone.com/vulnerability-management/how-write-good-vulnerability-report) — the professional, real-world equivalent of this lesson's template
+- [HackerOne — How to write a good vulnerability report](https://docs.hackerone.com/en/articles/8475116-quality-reports) — the professional, real-world equivalent of this lesson's template
 ???
 
 **Explore more →** [Back to all paths](#/course) · [Your progress & certificate](#/progress)

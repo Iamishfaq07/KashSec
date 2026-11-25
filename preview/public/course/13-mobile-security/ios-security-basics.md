@@ -77,7 +77,7 @@ Why might an iOS app be, in some ways, more resistant to casual static analysis 
 
 ???refs
 - [Apple: App Transport Security](https://developer.apple.com/documentation/security/preventing_insecure_network_connections) — official documentation.
-- [OWASP MASTG — iOS section](https://mas.owasp.org/MASTG/iOS/0x06a-Platform-Overview/) — the free, detailed iOS-specific testing methodology.
+- [OWASP MASTG — iOS section](https://mas.owasp.org/MASTG/0x06a-Platform-Overview/) — the free, detailed iOS-specific testing methodology.
 ???
 
 **Next up →** [Cross-Platform Mobile Security](#/lesson/13-mobile-security/cross-platform-mobile-security)

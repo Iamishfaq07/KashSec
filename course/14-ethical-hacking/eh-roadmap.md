@@ -128,7 +128,7 @@ Looking back across Paths 11, 08, and 09 together — which single moment or lab
 - [HackTheBox](https://www.hackthebox.com/) — the leading hands-on practice platform.
 - [TryHackMe](https://tryhackme.com/) — structured, guided learning paths for every skill level.
 - [PTES — Penetration Testing Execution Standard](http://www.pentest-standard.org/) — the methodology reference underlying this entire path.
-- [SANS — Security career roadmaps](https://www.sans.org/cyber-security-careers/) — further guidance on specialisation paths.
+- [SANS — Security career roadmaps](https://www.sans.org/cybersecurity-careers/) — further guidance on specialisation paths.
 ???
 
 ## 🎉 You've finished Path 14

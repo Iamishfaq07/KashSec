@@ -5990,7 +5990,7 @@ const LEGAL = {
   },
   privacy: {
     eyebrow:'Privacy', title:'Privacy policy',
-    lead:'What this site stores, what leaves your device, and what you can do about it. Last updated 22 October 2026.',
+    lead:'What this site stores, what leaves your device, and what you can do about it. Last updated 26 November 2026.',
     sections:[
       {h:'The short version', p:[
         'You can use the entire course without an account, and if you do, your progress never leaves your browser. If you choose to create an account, your progress is synced to a database so you can pick it up on another device. Page-view and performance analytics are collected for everyone. Advertising may appear and, when it does, is served by Google.',
@@ -6007,8 +6007,9 @@ const LEGAL = {
         'You can export everything from the progress page at any time, and deleting your account deletes the stored record.'
       ]},
       {h:'Analytics', p:[
-        'Two Vercel services run on every visit: Web Analytics, which counts page views, and Speed Insights, which measures how fast pages load. Both are used in aggregate to see which lessons people read and which pages are slow. They are not used to build a profile of you and are not tied to an account.',
-        'To be exact about the mechanism: these load from a third-party CDN and therefore see your IP address and browser as part of any ordinary web request.'
+        'The site is served by Cloudflare. Cloudflare Web Analytics counts page views and measures how fast pages load, without cookies and without tracking you across other sites. It is used in aggregate to see which lessons people read and which pages are slow. It is not used to build a profile of you and is not tied to an account.',
+        'Vercel Web Analytics and Speed Insights are included only for the site\'s Vercel deployment and do not run on kashsec.com.',
+        'To be exact about the mechanism: like any web host, Cloudflare sees your IP address and browser as part of each ordinary request.'
       ]},
       {h:'Advertising', p:[
         'This site participates in Google AdSense. When ads are being served, Google and its partners may use cookies or similar identifiers to select and measure them, including based on your prior visits to this and other sites.',
@@ -9848,7 +9849,7 @@ function renderLabKerberoast(){
       </div>
       <div class="sqli-wrap" data-reveal style="--i:1">
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
-          ${SPNS.map(s=>`<button class="btn-ghost sm" data-spn="${escapeHtml(s.spn)}" type="button">GetUserSPNs -request ${escapeHtml(s.spn)}</button>`).join('')}
+          ${SPNS.map(s=>`<button class="btn-ghost sm btn-cmd" data-spn="${escapeHtml(s.spn)}" type="button">GetUserSPNs -request ${escapeHtml(s.spn)}</button>`).join('')}
         </div>
         <div id="krResult"></div>
         <details class="sqli-hint"><summary>Stuck? Show the trick</summary>
@@ -9934,7 +9935,7 @@ function renderLabDockerEscape(){
       <div class="sqli-wrap" data-reveal style="--i:1">
         <div class="tool-note">Container mounts: <code>-v /var/run/docker.sock:/var/run/docker.sock</code> — status: <b id="dockState">mounted</b></div>
         <label class="tool-field"><input type="checkbox" id="dockToggle" checked> Docker socket mounted inside the container</label>
-        <button class="btn-amber" id="dockRun" type="button">docker -H unix:///var/run/docker.sock run --privileged -v /:/host alpine chroot /host sh</button>
+        <button class="btn-amber btn-cmd" id="dockRun" type="button">docker -H unix:///var/run/docker.sock run --privileged -v /:/host alpine chroot /host sh</button>
         <div id="dockResult" style="margin-top:1rem"></div>
         <details class="sqli-hint"><summary>Stuck? Show the trick</summary>
           <div class="iv-answer">The Docker socket is a full, unauthenticated API to the host's Docker daemon — anything that can write to it can ask the daemon (which itself runs as root on the host) to start a brand new, privileged container with the host's entire root filesystem bind-mounted in. <code>chroot /host sh</code> then drops you into a shell that <i>is</i> the host, not the original container. This is exactly why mounting the Docker socket into any container is functionally equivalent to giving that container root on the host.</div>
@@ -10306,7 +10307,7 @@ function renderLabPasswordCrack(){
       <div class="sqli-wrap" data-reveal style="--i:1">
         <div class="tool-note">Wordlist: <code>${WORDLIST.join(', ')}</code></div>
         <div id="pcHashes" class="sqli-query"></div>
-        <button class="btn-amber" id="pcCrack" type="button">hashcat -m 1400 -a 0 hashes.txt wordlist.txt</button>
+        <button class="btn-amber btn-cmd" id="pcCrack" type="button">hashcat -m 1400 -a 0 hashes.txt wordlist.txt</button>
         <div id="pcResult" style="margin-top:1rem"></div>
         <details class="sqli-hint"><summary>Why does one survive?</summary>
           <div class="iv-answer">Three of the four targets are common, dictionary-guessable passwords and crack instantly. The fourth, <code>x9$mK2!qLp7@vN4wR</code>, isn't in the wordlist and has enough entropy that it wouldn't fall to a dictionary or reasonable brute-force attack in any practical timeframe — this is the actual, measurable difference genuine password strength makes, independent of the hashing algorithm used.</div>

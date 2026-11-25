@@ -158,7 +158,7 @@ You capture traffic to a plain HTTP login form and successfully read the submitt
 ???refs
 - [Wireshark official documentation](https://www.wireshark.org/docs/) — the definitive reference.
 - [Wireshark sample captures](https://wiki.wireshark.org/SampleCaptures) — free, legal `.pcap` files for practice, including malicious traffic samples.
-- [Malware Traffic Analysis](https://www.malware-traffic-analysis.org/) — real, legal, deliberately-provided malicious traffic captures with full write-ups, excellent for advanced practice.
+- [Malware Traffic Analysis](https://www.malware-traffic-analysis.net/) — real, legal, deliberately-provided malicious traffic captures with full write-ups, excellent for advanced practice.
 - [tcpdump manual](https://www.tcpdump.org/manpages/tcpdump.1.html) — official reference.
 ???
 
