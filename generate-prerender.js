@@ -78,7 +78,9 @@ function enhanceStaticLesson(html) {
   const seen = {};
   const heads = [];
   html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
-    const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).trim();
+    // Plain heading text for ids and the contents list. Angle brackets are
+    // removed outright, so no markup can survive into it.
+    const text = decodeEntities(inner.replace(/<[^>]*>/g, '')).replace(/[<>]/g, '').trim();
     let id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
     heads.push({ id, text });
