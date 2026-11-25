@@ -40,7 +40,7 @@ try{
     await note(p).fill(text);
     const exported=await fileText(p);
     assert.ok(exported.startsWith('Lesson: '));
-    assert.ok(exported.includes('https://kashsec.com/lesson/03-linux/terminal-basics'));
+    assert.equal(exported.split('\n')[1], 'Source: https://kashsec.com/lesson/03-linux/terminal-basics');
     assert.ok(exported.endsWith('\n\n'+text),'download preserves the latest text, Unicode and trailing whitespace');
     const saved=await p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
     assert.equal(preview?saved.state.notes['03-linux/terminal-basics']:saved.notes['03-linux/terminal-basics'],text);

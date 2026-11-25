@@ -13,6 +13,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import sanitizeHtml from 'sanitize-html';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -295,17 +296,11 @@ if (fs.existsSync(path.join(ROOT, 'sitemap.xml'))) {
    The generator throws if an item has no entry in prerender-content.js;
    this catches the subtler regression where an entry exists but is a stub. */
 const MIN_UNIQUE_WORDS = 180;
-// Repeat until stable and match tags in any case, so nested or oddly cased
-// script/style blocks can't leave fragments behind (CodeQL: incomplete
-// multi-character sanitization). Only counts words; never renders HTML.
-const stripTags = h => {
-  let prev;
-  do {
-    prev = h;
-    h = h.replace(/<script\b[\s\S]*?<\/script\s*>/gi, '').replace(/<style\b[\s\S]*?<\/style\s*>/gi, '');
-  } while (h !== prev);
-  return h.replace(/<[^>]*>/g, ' ').replace(/</g, ' ');
-};
+const articleText = html => sanitizeHtml(html, {
+  allowedTags: [],
+  allowedAttributes: {},
+  textFilter: text => ` ${text} `,
+});
 const thinPages = [];
 for (const dir of ['tools', 'labs']) {
   if (!fs.existsSync(path.join(ROOT, dir))) continue;
@@ -314,7 +309,7 @@ for (const dir of ['tools', 'labs']) {
     const article = (read(`${dir}/${f}`).match(/<article>([\s\S]*?)<\/article>/) || [])[1] || '';
     // Discount the shared "Related" list — it is navigation, not content.
     const withoutNav = article.replace(/<h2>Related<\/h2><ul>[\s\S]*?<\/ul>/, '');
-    const words = (stripTags(withoutNav).match(/\S+/g) || []).length;
+    const words = (articleText(withoutNav).match(/\S+/g) || []).length;
     if (words < MIN_UNIQUE_WORDS) thinPages.push(`${dir}/${f} (${words} words)`);
   }
 }
