@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,21 +119,35 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/25-ot-ics-security/">Path 25 — OT/ICS &amp; Critical Infrastructure Security</a> · ICS Incident Response</nav>
-    <div class="md" id="content"><article><h1>ICS Incident Response</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 25: OT/ICS &amp; Critical Infrastructure Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/25-ot-ics-security/what-is-ot-ics.html">25.1 What is OT/ICS Security?</a></li><li><a href="/lesson/25-ot-ics-security/scada-ics-fundamentals.html">25.2 SCADA &amp; ICS Architecture Fundamentals</a></li><li><a href="/lesson/25-ot-ics-security/industrial-protocols.html">25.3 Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</a></li><li><a href="/lesson/25-ot-ics-security/purdue-model.html">25.4 The Purdue Model: Segmenting IT from OT</a></li><li><a href="/lesson/25-ot-ics-security/real-world-ics-attacks.html">25.5 Real-World ICS Attacks: What They Actually Teach Us</a></li><li><a href="/lesson/25-ot-ics-security/practical-ot-security-controls.html">25.6 Practical OT Security Controls</a></li><li><a href="/lesson/25-ot-ics-security/ot-asset-inventory.html">25.7 OT Asset Inventory &amp; Visibility</a></li><li><a href="/lesson/25-ot-ics-security/ics-vulnerability-management.html">25.8 ICS Vulnerability Management</a></li><li><a href="/lesson/25-ot-ics-security/safety-instrumented-systems.html">25.9 Safety Instrumented Systems</a></li><li><a href="/lesson/25-ot-ics-security/ics-incident-response.html" aria-current="page">25.10 ICS Incident Response</a></li><li><a href="/lesson/25-ot-ics-security/ics-supply-chain-risk.html">25.11 ICS Supply Chain Risk</a></li><li><a href="/lesson/25-ot-ics-security/iiot-cloud-convergence.html">25.12 IIoT &amp; Cloud Convergence</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-careers-and-certifications.html">25.13 OT/ICS Careers &amp; Certifications</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-capstone-lab.html">25.14 Capstone: Secure a Realistic Industrial Network</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/25-ot-ics-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 25: OT/ICS &amp; Critical Infrastructure Security</a> &nbsp;·&nbsp; Sub-lesson 25.10 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>ICS Incident Response</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-pull-the-plug-isn-t-automatically-the-right-move">Why &quot;pull the plug&quot; isn't automatically the right move</a></li><li><a href="#who-s-actually-in-the-room-for-an-ics-incident">Who's actually in the room for an ICS incident</a></li><li><a href="#a-realistic-incident-timeline">A realistic incident timeline</a></li><li><a href="#hands-on-lab-draft-an-ics-ir-escalation-path">🧪 Hands-on lab — draft an ICS IR escalation path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 16's general incident response lesson covers the standard IT-focused lifecycle. This lesson covers what changes when the "system" being responded to also controls a physical process — where the usual first instinct in IT IR, isolate and contain immediately, can itself cause the exact physical harm the response is trying to prevent.</p>
 <p>:::</p>
-<h2>Why "pull the plug" isn't automatically the right move</h2>
+<h2 id="why-pull-the-plug-isn-t-automatically-the-right-move">Why "pull the plug" isn't automatically the right move</h2>
 <p>Standard IT incident response often defaults to isolating a compromised host immediately. Applied naively to OT, this can:</p>
 <ul>
 <li>Trigger an <strong>uncontrolled shutdown</strong> of a physical process that needs to be brought down gracefully — a chemical process stopped mid-reaction, or a turbine spun down incorrectly, can cause real physical damage or danger that has nothing to do with the original cyber incident</li>
 <li>Cause a <strong>worse safety outcome</strong> than continuing to run under close monitoring while a controlled shutdown is prepared, particularly if a Safety Instrumented System (previous lesson) is still functioning independently and can catch genuinely dangerous conditions</li>
 <li><strong>Destroy forensic evidence</strong> needed to understand the incident, if isolation involves powering equipment off entirely rather than isolating network connectivity</li>
 </ul>
-<h2>Who's actually in the room for an ICS incident</h2>
+<h2 id="who-s-actually-in-the-room-for-an-ics-incident">Who's actually in the room for an ICS incident</h2>
 <p>Real ICS incident response involves people a typical IT incident response team never needs: <strong>process engineers</strong> who understand what a "safe" shutdown sequence for this specific equipment actually looks like, and often <strong>safety officers</strong> with authority over decisions that could affect physical safety. The security team's job shifts from "make the isolation call" to "provide the threat information the people with physical-process authority need to make that call correctly."</p>
-<h2>A realistic incident timeline</h2>
+<h2 id="a-realistic-incident-timeline">A realistic incident timeline</h2>
 <ol>
 <li><strong>Detection</strong> — often from the anomaly-based monitoring covered in the practical controls lesson, flagging traffic or commands that don't match the established baseline</li>
 <li><strong>Triage with process engineering, not just security</strong> — is the anomaly consistent with a safety-relevant condition, or is it isolated to non-critical systems that can be handled with a standard IT-style response?</li>
@@ -144,26 +158,27 @@
 <p>:::challenge Make the call
 A monitoring alert flags unusual command traffic reaching a PLC that controls a chemical mixing process. The traffic pattern resembles the reconnaissance stage seen in a past real-world ICS attack. The process is currently mid-batch.</p>
 <details><summary>Hint</summary>What determines whether the correct move is an immediate hard stop versus a coordinated, closely-monitored shutdown — and who needs to be involved in that decision that a pure security team wouldn't normally include?</details>
-<details><summary>Show answer</summary>This is exactly the scenario where process engineers and (if applicable) safety officers need to be looped in immediately, alongside the security team, rather than security making a unilateral isolation call. An uncontrolled stop mid-batch could itself create a hazardous condition depending on the specific chemistry involved — information the security team has no way to evaluate on its own. The realistic response is heightened monitoring plus an urgent, jointly-made decision: either a controlled shutdown sequence specific to this process, or continued closely-watched operation while containment measures (like tightening segmentation around that PLC's segment) are put in place — with the Safety Instrumented System, if present and unaffected, providing a real backstop either way.</details><h2>🧪 Hands-on lab — draft an ICS IR escalation path</h2>
+<details><summary>Show answer</summary>This is exactly the scenario where process engineers and (if applicable) safety officers need to be looped in immediately, alongside the security team, rather than security making a unilateral isolation call. An uncontrolled stop mid-batch could itself create a hazardous condition depending on the specific chemistry involved — information the security team has no way to evaluate on its own. The realistic response is heightened monitoring plus an urgent, jointly-made decision: either a controlled shutdown sequence specific to this process, or continued closely-watched operation while containment measures (like tightening segmentation around that PLC's segment) are put in place — with the Safety Instrumented System, if present and unaffected, providing a real backstop either way.</details><h2 id="hands-on-lab-draft-an-ics-ir-escalation-path">🧪 Hands-on lab — draft an ICS IR escalation path</h2>
 <p>Sketch a simple escalation flowchart for a hypothetical facility: who gets notified first when OT-specific monitoring fires an alert, in what order, and at what point (if any) does the decision authority shift from the security team to process engineering or safety officers.</p>
 <ol>
 <li>Why can an immediate, IT-style isolation response sometimes be more dangerous in OT than the incident itself?</li>
 <li>Who does ICS incident response typically involve that standard IT incident response doesn't?</li>
 <li>Why does ICS incident forensics need to account for availability constraints in a way IT forensics usually doesn't?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Controlled shutdown</strong> — a planned, process-aware sequence for safely bringing a system offline, as opposed to an abrupt disconnect</li>
 <li><strong>Process engineer</strong> — a specialist who understands the physical behavior and safe operating sequences of a specific industrial process, essential to real ICS incident decisions</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>ICS incident response inherits every constraint this path has already established — safety and availability outrank the "contain immediately" instinct that dominates IT response — and it requires people (process engineers, safety officers) that a standard IT incident response team doesn't typically include. The security team's role shifts from making isolation calls unilaterally to feeding accurate threat information to the people with the physical-process expertise to make that call safely, which is precisely the collaborative model real ICS environments run on.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://www.sans.org/white-papers/">SANS ICS Incident Response</a> — search SANS's ICS-specific incident response guidance</li>
 </ul>
 <nav class="pager"><a href="/lesson/25-ot-ics-security/safety-instrumented-systems.html">← Safety Instrumented Systems</a><a href="/lesson/25-ot-ics-security/ics-supply-chain-risk.html">ICS Supply Chain Risk →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

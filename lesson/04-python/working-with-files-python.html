@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,45 +119,59 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Working with files in Python</nav>
-    <div class="md" id="content"><article><h1>Working with files in Python</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html" aria-current="page">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.11 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Working with files in Python</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#opening-and-reading-a-file">Opening and reading a file</a></li><li><a href="#reading-an-entire-file-at-once-vs-line-by-line">Reading an entire file at once vs. line by line</a></li><li><a href="#writing-to-a-file">Writing to a file</a></li><li><a href="#a-realistic-example-combining-files-with-the-password-checker">A realistic example: combining files with the password checker</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every security script you write eventually needs to read a wordlist, parse a log file, or save results somewhere. This lesson covers Python's file-handling basics — directly connecting to the lists-functions lesson's wordlist example and setting up the automation work later in this path.</p>
-<h2>Opening and reading a file</h2>
-<pre><code class="language-python">with open("wordlist.txt", "r") as f:
+<h2 id="opening-and-reading-a-file">Opening and reading a file</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">with open("wordlist.txt", "r") as f:
     for line in f:
         print(line.strip())   # strip() removes the trailing newline character
-</code></pre>
+</code></pre></div>
 <p>The <code>with</code> statement is the standard, recommended pattern — it automatically closes the file when the block finishes, even if an error occurs partway through, directly connecting to the error-handling lesson's theme of writing code that behaves sensibly when something goes wrong.</p>
-<h2>Reading an entire file at once vs. line by line</h2>
-<pre><code class="language-python">with open("log.txt", "r") as f:
+<h2 id="reading-an-entire-file-at-once-vs-line-by-line">Reading an entire file at once vs. line by line</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">with open("log.txt", "r") as f:
     contents = f.read()        # entire file as one string
     lines = f.readlines()      # entire file as a list of lines
-</code></pre>
+</code></pre></div>
 <p>For genuinely large files (a huge log file, a massive wordlist), looping line by line (as in the first example) is generally more memory-efficient than reading everything into memory at once — a small but genuinely important distinction once you're working with realistic file sizes rather than short example files.</p>
-<h2>Writing to a file</h2>
-<pre><code class="language-python">with open("results.txt", "w") as f:
+<h2 id="writing-to-a-file">Writing to a file</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">with open("results.txt", "w") as f:
     f.write("Scan completed successfully.\n")
 
 with open("results.txt", "a") as f:
     f.write("Additional finding logged.\n")   # "a" appends instead of overwriting
-</code></pre>
+</code></pre></div>
 <p><code>"w"</code> mode overwrites the file entirely if it already exists — a genuinely easy mistake to make accidentally, worth double-checking before running a script against a file you actually care about.</p>
-<h2>A realistic example: combining files with the password checker</h2>
+<h2 id="a-realistic-example-combining-files-with-the-password-checker">A realistic example: combining files with the password checker</h2>
 <p>Directly extending the password-checker lesson later in this path: a genuinely useful upgrade checks a candidate password against a file of known-common, breached passwords rather than just checking length and character variety:</p>
-<pre><code class="language-python">def is_common_password(password, wordlist_file):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">def is_common_password(password, wordlist_file):
     with open(wordlist_file, "r") as f:
         common_passwords = {line.strip() for line in f}   # a set, from the earlier lesson
     return password in common_passwords
-</code></pre>
+</code></pre></div>
 <p>Notice this combines three concepts from earlier in this path at once: file reading, a set (for fast lookup), and a function — genuinely representative of how real scripts assemble small pieces you already know into something more useful.</p>
 <p>Why does the example above use a set (<code>{line.strip() for line in f}</code>) to store the common passwords, rather than a plain list?</p>
-<details><summary>Show answer</summary>Checking whether an item exists in a set is significantly faster than checking a list, especially as the collection grows — a wordlist of common passwords might contain hundreds of thousands of entries, and a set's fast lookup makes checking "is this password in the list?" efficient even at that scale, while a list would require checking each entry one at a time in the worst case. This directly builds on the dictionaries-and-sets lesson's point about reaching for the right built-in data type for the job — here, fast membership checking is exactly what a set is optimized for.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Checking whether an item exists in a set is significantly faster than checking a list, especially as the collection grows — a wordlist of common passwords might contain hundreds of thousands of entries, and a set's fast lookup makes checking "is this password in the list?" efficient even at that scale, while a list would require checking each entry one at a time in the worst case. This directly builds on the dictionaries-and-sets lesson's point about reaching for the right built-in data type for the job — here, fast membership checking is exactly what a set is optimized for.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong><code>with open(...)</code></strong> — the standard, recommended pattern for opening a file, automatically closing it when finished.</li>
 <li><strong>Read mode ("r") / write mode ("w") / append mode ("a")</strong> — the three most common file access modes in Python.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li><code>with open(...)</code> is the standard, safe pattern for file handling, automatically closing files even when errors occur.</li>
 <li>Reading line by line is more memory-efficient than loading an entire large file at once.</li>
@@ -166,7 +180,8 @@ with open("results.txt", "a") as f:
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/python-modules-packages.html">Python Modules &amp; Packages</a></p>
 <nav class="pager"><a href="/lesson/04-python/lists-functions.html">← Lists &amp; functions</a><a href="/lesson/04-python/python-modules-packages.html">Python modules &amp; packages →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

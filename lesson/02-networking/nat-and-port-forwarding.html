@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,27 +119,41 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · NAT &amp; Port Forwarding</nav>
-    <div class="md" id="content"><article><h1>NAT &amp; Port Forwarding</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html" aria-current="page">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.5 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>NAT &amp; Port Forwarding</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#private-addresses-vs-public-addresses">Private addresses vs. public addresses</a></li><li><a href="#nat-sharing-one-public-address-among-many-devices">NAT: sharing one public address among many devices</a></li><li><a href="#why-nat-accidentally-works-like-a-basic-firewall">Why NAT accidentally works like a basic firewall</a></li><li><a href="#port-forwarding-deliberately-opening-a-door">Port forwarding: deliberately opening a door</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>If your home has five devices online right now, they almost certainly all share a single public IP address as far as the rest of the internet can tell. This lesson explains the clever trick that makes that possible: <strong>NAT</strong>.</p>
-<h2>Private addresses vs. public addresses</h2>
+<h2 id="private-addresses-vs-public-addresses">Private addresses vs. public addresses</h2>
 <p>The subnetting lesson mentioned address ranges. A specific set of IPv4 ranges (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, and <code>192.168.0.0/16</code>) are reserved as <strong>private addresses</strong> — they're not routable on the public internet at all, and every home and office network reuses these exact same ranges internally without conflict, because they never need to be globally unique.</p>
-<h2>NAT: sharing one public address among many devices</h2>
+<h2 id="nat-sharing-one-public-address-among-many-devices">NAT: sharing one public address among many devices</h2>
 <p><strong>Network Address Translation (NAT)</strong> is what your router does to let every device on your private network share a single public IP address when talking to the internet. Your router keeps a translation table tracking which internal device made which outbound request, so when a response comes back, it knows exactly which device on your network to deliver it to.</p>
-<h2>Why NAT accidentally works like a basic firewall</h2>
+<h2 id="why-nat-accidentally-works-like-a-basic-firewall">Why NAT accidentally works like a basic firewall</h2>
 <p>A genuinely useful side effect: because NAT only knows how to route <em>responses</em> to requests your devices already initiated, unsolicited incoming traffic from the internet generally has nowhere to go by default — there's no existing translation-table entry for it to match. This isn't the same as a real firewall (Path 12 covers that properly), but it does mean home networks behind NAT get a meaningful baseline of protection almost by accident, simply from how NAT is designed to work.</p>
-<h2>Port forwarding: deliberately opening a door</h2>
+<h2 id="port-forwarding-deliberately-opening-a-door">Port forwarding: deliberately opening a door</h2>
 <p>Sometimes you genuinely want the outside world to reach a specific device on your network — hosting a game server, running a home security camera you want to check remotely. <strong>Port forwarding</strong> is how you tell your router "any incoming traffic on this specific port should always go to this specific internal device," deliberately punching a hole through the protection NAT provides by default.</p>
 <p>Every port you forward is a door you've deliberately opened from the entire internet straight to a specific device on your home network. This is exactly why the RDP-exposure lesson in Path 07 warned so strongly against exposing remote access directly — port forwarding is frequently how that exposure actually happens on a home network, often set up for a legitimate reason and then forgotten about entirely.</p>
 <p>Why does NAT provide accidental protection against unsolicited incoming internet traffic, even though it wasn't designed as a security feature?</p>
-<details><summary>Show answer</summary>NAT's translation table only knows how to route <em>responses</em> to requests that a device behind it already initiated — it has no entry, and therefore no idea what to do, with traffic arriving unprompted from the internet. This means an attacker scanning the internet generally can't directly reach a specific device sitting behind a home router's NAT, simply as a side effect of how NAT was designed to solve address-sharing, not as a deliberate security control. Port forwarding deliberately removes this protection for one specific port and device, which is exactly why it should be used sparingly and only when genuinely necessary.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>NAT's translation table only knows how to route <em>responses</em> to requests that a device behind it already initiated — it has no entry, and therefore no idea what to do, with traffic arriving unprompted from the internet. This means an attacker scanning the internet generally can't directly reach a specific device sitting behind a home router's NAT, simply as a side effect of how NAT was designed to solve address-sharing, not as a deliberate security control. Port forwarding deliberately removes this protection for one specific port and device, which is exactly why it should be used sparingly and only when genuinely necessary.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Private address</strong> — an IP address range reserved for internal networks, not routable on the public internet.</li>
 <li><strong>NAT (Network Address Translation)</strong> — the technique letting many devices on a private network share one public IP address.</li>
 <li><strong>Port forwarding</strong> — deliberately configuring a router to send specific incoming traffic to a specific internal device.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Private IP address ranges are reused across countless home and office networks, since they're never directly reachable from the internet.</li>
 <li>NAT lets many devices share one public IP address, and accidentally provides a baseline of protection against unsolicited incoming traffic as a side effect.</li>
@@ -147,7 +161,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/ports.html">Ports: the doors of a computer</a></p>
 <nav class="pager"><a href="/lesson/02-networking/subnetting-and-cidr.html">← Subnetting &amp; CIDR notation</a><a href="/lesson/02-networking/ports.html">Ports: the doors →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

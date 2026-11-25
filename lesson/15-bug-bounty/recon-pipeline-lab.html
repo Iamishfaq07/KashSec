@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,54 +119,69 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Recon Pipeline Lab</nav>
-    <div class="md" id="content"><article><h1>Recon Pipeline Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html" aria-current="page">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.18 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 18 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Recon Pipeline Lab</h1>
 <p>This is the capstone lab for Path 15 — building the real, automated recon pipeline referenced throughout this path's earlier lessons, chaining several free tools together the exact way professional bug bounty hunters actually work at scale.</p>
-<h2>Tools</h2>
+<h2 id="tools">Tools</h2>
 <ul>
 <li><strong><a href="https://github.com/projectdiscovery/subfinder">subfinder</a></strong> or <strong><a href="https://github.com/owasp-amass/amass">amass</a></strong> — passive subdomain enumeration.</li>
 <li><strong><a href="https://github.com/projectdiscovery/httpx">httpx</a></strong> — probes a list of hosts and reports which are actually alive and serving HTTP(S).</li>
 <li><strong><a href="https://github.com/lc/gau">gau</a></strong> or <strong><a href="https://github.com/tomnomnom/waybackurls">waybackurls</a></strong> — pulls historical URLs for a domain from public archives, often surfacing old/forgotten endpoints.</li>
 <li><strong><a href="https://github.com/projectdiscovery/nuclei">nuclei</a></strong> — fast vulnerability scanning using community-maintained detection templates.</li>
 </ul>
-<h2>Exercise</h2>
+<h2 id="exercise">Exercise</h2>
 <ol>
 <li><p><strong>Choose a public bug bounty program in scope.</strong> Pick a program on HackerOne or Intigriti with a genuinely wide scope (a wildcard domain like <code>*.example.com</code> is ideal for practicing a full recon pipeline) — read its policy fully before doing anything.</p>
 </li>
 <li><p><strong>Run subdomain enumeration.</strong></p>
-<pre><code class="language-bash">subfinder -d example.com -o subs.txt
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">subfinder -d example.com -o subs.txt
+</code></pre></div>
 <p>This passively queries dozens of public sources (certificate transparency logs, DNS databases, search engines) without ever directly touching the target's infrastructure.</p>
 </li>
 <li><p><strong>Probe for live hosts.</strong></p>
-<pre><code class="language-bash">cat subs.txt | httpx -o live.txt
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cat subs.txt | httpx -o live.txt
+</code></pre></div>
 <p>Not every discovered subdomain is actually serving anything — <code>httpx</code> filters your list down to only the hosts actually responding, which is what you'll actually spend time testing.</p>
 </li>
 <li><p><strong>Gather URLs and parameters.</strong></p>
-<pre><code class="language-bash">cat live.txt | gau &gt; urls.txt
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cat live.txt | gau &gt; urls.txt
+</code></pre></div>
 <p>Historical archive data frequently surfaces old API endpoints, forgotten admin panels, or parameters that current site navigation never links to directly — genuinely high-value reconnaissance that active crawling alone would miss.</p>
 </li>
 <li><p><strong>Run nuclei for common vulnerabilities.</strong></p>
-<pre><code class="language-bash">nuclei -l live.txt -t cves/ -o findings.txt
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nuclei -l live.txt -t cves/ -o findings.txt
+</code></pre></div>
 <p>This checks every live host against thousands of community-maintained templates covering known CVEs, misconfigurations, and exposed panels — an efficient first pass before manual testing begins.</p>
 </li>
 <li><p><strong>Screenshot your live hosts for visual triage.</strong> Once you have <code>live.txt</code>, run a screenshotting tool against the full list rather than opening each one manually:</p>
-<pre><code class="language-bash">cat live.txt | gowitness file -f - --screenshot-path ./screenshots
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cat live.txt | gowitness file -f - --screenshot-path ./screenshots
+</code></pre></div>
 <p>Scroll through the resulting screenshots looking specifically for anything that looks like an admin login page, an error page revealing a stack trace, or a default "it works!" placeholder page — these visual signals are often faster to spot by eye across dozens of hosts than by reading raw HTTP responses one at a time.</p>
 </li>
 </ol>
 <p>Once you're comfortable with each tool individually, chain them into a single bash script (exactly the skill practiced in Path 03's Advanced Terminal Lab) that takes a domain as an argument and runs the full pipeline automatically — a genuinely useful, portfolio-worthy tool referenced directly in this path's Automation lesson.</p>
 <p>Run the full pipeline against your chosen in-scope target and write up: how many subdomains were found, how many were actually live, any interesting historical URLs surfaced by <code>gau</code>, and any nuclei findings — even if nothing turned out to be immediately exploitable, document the process and results, exactly as a real reconnaissance phase would be recorded.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>This exact <code>subfinder → httpx → gau → nuclei</code> chain, or close variants of it, is genuinely how a large share of real-world bug bounty hunting happens at scale — automating the wide, repetitive first pass across a large scope, freeing up manual testing time and attention for the promising findings automation surfaces.</p>
 <p><strong>Explore more →</strong> <a href="/lesson/16-advanced/">Path 16 — Advanced Cyber Topics</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">← Logic Bug Hunting Lab</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

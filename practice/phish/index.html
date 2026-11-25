@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -120,7 +120,10 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · Phishing mailbox</nav>
-    <div class="md" id="content"><article><h1>Phishing mailbox</h1><p>Four synthetic Northbridge messages. Judge the sender, the authentication result, and what the message asks for.</p><p>The check runs in this browser. A pass is not a production test.</p><p><a href="/practice/">All practice labs</a></p></article></div>
+    <div class="md" id="content"><article><h1>Phishing mailbox</h1><p>Four synthetic Northbridge messages. Judge the sender, the authentication result, and what the message asks for.</p><p><b>Level:</b> about 20 minutes</p>
+<p><b>Skill:</b> <a href="/skills/soc.phishing.signals/">Name the signal in a suspicious message</a></p>
+<h2>What you will be asked</h2><ol><li>From it@northbridge.test. Display name Northbridge IT. SPF pass, DKIM pass. Link https://vpn.northbridge.test. Asks the user to open the company VPN.</li><li>Display name Northbridge IT. From it@northbridge-support.test. Link https://northbridge.test.evil.test/vpn.</li><li>From payroll@northbridge.test. SPF fail. The body is a payslip notice with no link.</li><li>From boss@northbridge.test. SPF pass. The body says to reply with the VPN password before the 4 p.m. outage.</li></ol><p>Answers and explanations appear in the interactive version after you choose.</p>
+<p>The check runs in this browser. A pass is not a production test.</p><p><a href="/practice/">All practice labs</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

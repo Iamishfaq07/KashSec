@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/19-ctf-challenges/">Path 19 — CTF Challenges</a> · Solution Write-ups: The Template Every Good CTF Player Uses</nav>
-    <div class="md" id="content"><article><h1>Solution Write-ups: The Template Every Good CTF Player Uses</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 19: CTF Challenges</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/19-ctf-challenges/ctf-briefing.html">19.1 Welcome to the CTF Zone</a></li><li><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">19.2 Web — The IDOR Hunt</a></li><li><a href="/lesson/19-ctf-challenges/crypto-layered-cipher.html">19.3 Crypto — The Layered Cipher</a></li><li><a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">19.4 Forensics — The Log Hunt</a></li><li><a href="/lesson/19-ctf-challenges/web-jwt-forge.html">19.5 Web — Forge the Token</a></li><li><a href="/lesson/19-ctf-challenges/misc-hidden-headers.html">19.6 Misc — Hidden in Plain Sight</a></li><li><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">19.7 Crypto — Break the XOR Cipher</a></li><li><a href="/lesson/19-ctf-challenges/linux-privesc-challenge.html">19.8 Linux — The Privesc Puzzle</a></li><li><a href="/lesson/19-ctf-challenges/api-bola-hunt.html">19.9 API — The Order Number That Wasn't Yours</a></li><li><a href="/lesson/19-ctf-challenges/api-mass-assignment.html">19.10 API — The Profile Update That Went Too Far</a></li><li><a href="/lesson/19-ctf-challenges/api-rate-limit-bypass.html">19.11 API — Locked Out, Sort Of</a></li><li><a href="/lesson/19-ctf-challenges/jwt-weak-secret.html">19.12 Web — Crack the Secret</a></li><li><a href="/lesson/19-ctf-challenges/jwt-algorithm-confusion.html">19.13 Web — The Wrong Kind of Trust</a></li><li><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">19.14 Web — A Key of Your Choosing</a></li><li><a href="/lesson/19-ctf-challenges/logic-price-tamper.html">19.15 Web — Name Your Own Price</a></li><li><a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">19.16 Web — The Coupon That Wouldn't Quit</a></li><li><a href="/lesson/19-ctf-challenges/logic-skip-a-step.html">19.17 Web — Two Steps Forward, Zero Back</a></li><li><a href="/lesson/19-ctf-challenges/ai-prompt-leak.html">19.18 AI — Leak the System Prompt</a></li><li><a href="/lesson/19-ctf-challenges/ai-indirect-injection.html">19.19 AI — The Ambush in the Article</a></li><li><a href="/lesson/19-ctf-challenges/ai-jailbreak-judge.html">19.20 AI — Jailbreak the Judge</a></li><li><a href="/lesson/19-ctf-challenges/crypto-weak-rsa.html">19.21 Crypto — Small Primes, Big Problem</a></li><li><a href="/lesson/19-ctf-challenges/forensics-exif-trail.html">19.22 Forensics — The EXIF Trail</a></li><li><a href="/lesson/19-ctf-challenges/linux-gtfobins.html">19.23 Linux — The Binary That Betrayed Root</a></li><li><a href="/lesson/19-ctf-challenges/ctf-writeup-template.html" aria-current="page">19.24 Solution Write-ups: The Template Every Good CTF Player Uses</a></li><li><a href="/lesson/19-ctf-challenges/model-writeups.html">19.25 Model Write-ups: Three Complete Solutions</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/19-ctf-challenges/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 19: CTF Challenges</a> &nbsp;·&nbsp; Sub-lesson 19.24 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 24 of 25</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Solution Write-ups: The Template Every Good CTF Player Uses</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-write-ups-matter-more-than-solve-counts">Why write-ups matter more than solve counts</a></li><li><a href="#the-template">The template</a></li><li><a href="#a-worked-example-using-a-challenge-from-earlier-in-this-section">A worked example, using a challenge from earlier in this section</a></li><li><a href="#common-write-up-mistakes-to-avoid">Common write-up mistakes to avoid</a></li><li><a href="#hands-on-lab-write-two-real-write-ups">🧪 Hands-on lab — write two real write-ups</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now worked through every challenge in this section. This closing lesson teaches a skill that matters far more than any individual solve: <strong>writing a clean, reusable solution write-up</strong> — the exact document format that turns "I solved a puzzle" into a portfolio piece, a bug bounty report, or a professional pentest finding.</p>
 <p>:::</p>
-<h2>Why write-ups matter more than solve counts</h2>
+<h2 id="why-write-ups-matter-more-than-solve-counts">Why write-ups matter more than solve counts</h2>
 <p>Anyone can claim "I solved 40 CTF challenges." A recruiter, a bug bounty program, or a hiring manager can't verify that claim from the number alone — but they absolutely can evaluate a well-written solution write-up, because it demonstrates exactly the skills this entire course has been building: clear technical communication, structured problem-solving, and the ability to explain <em>why</em> something works, not just <em>that</em> it works. Path 15's bug bounty material and Path 20's portfolio-building lesson both point at the same underlying truth: a portfolio of well-documented write-ups is one of the highest-leverage things a newcomer to this field can build, because it's concrete, verifiable evidence of real skill — something a resume line item can never be.</p>
-<h2>The template</h2>
+<h2 id="the-template">The template</h2>
 <p>Every strong write-up, regardless of category, follows roughly this structure:</p>
 <h3>1. Challenge summary</h3>
 <p>One or two sentences: what was the challenge, what category, what difficulty. Enough that a reader unfamiliar with the specific puzzle understands the setup immediately.</p>
@@ -140,7 +154,7 @@
 <p>What was the <em>underlying</em> flaw, in one or two sentences, independent of this specific challenge's flavor text? This is what separates a write-up that demonstrates real understanding from one that just demonstrates you followed steps to an answer.</p>
 <h3>6. Remediation (optional but valuable)</h3>
 <p>How would you actually fix this, if it were a real system? This section is what turns a CTF write-up into something that reads like a professional security finding — genuinely useful practice for real bug bounty and pentest report writing, covered in more depth by Path 21's Vulnerability Report Writer tool and Path 15's bug bounty report-writing material.</p>
-<h2>A worked example, using a challenge from earlier in this section</h2>
+<h2 id="a-worked-example-using-a-challenge-from-earlier-in-this-section">A worked example, using a challenge from earlier in this section</h2>
 <p>Here's what a strong write-up for the IDOR Hunt challenge (from earlier in this section) looks like, applying the template:</p>
 <blockquote>
 <p><strong>Challenge summary</strong>: Web category, Easy difficulty. A note-taking app returns another user's private note when the note ID in the URL is decremented by one from the player's own note.</p>
@@ -151,14 +165,14 @@
 <p><strong>Remediation</strong>: Add a server-side ownership check on every read: <code>if note.owner_id != current_user.id: return 403</code>, enforced on the actual object being fetched, not inferred from the fact that the requester is authenticated at all.</p>
 </blockquote>
 <p>Notice what this example does <em>not</em> include: a play-by-play of every wrong guess, unrelated observations that went nowhere, or vague language like "I tried some stuff and it worked." A strong write-up is a clean reconstruction, not a transcript.</p>
-<h2>Common write-up mistakes to avoid</h2>
+<h2 id="common-write-up-mistakes-to-avoid">Common write-up mistakes to avoid</h2>
 <ul>
 <li><strong>Skipping the "why," jumping straight to the payload.</strong> A write-up that's just "run this exact command" teaches nothing transferable and reads as if you copied someone else's solve without understanding it — even when you didn't.</li>
 <li><strong>Including irrelevant exploration.</strong> Nobody needs to know about the seventeen things you tried that didn't work, unless one of them meaningfully shaped your eventual approach.</li>
 <li><strong>Vague root-cause statements.</strong> "The app was insecure" explains nothing. "The endpoint trusted a client-supplied ID with no server-side ownership check" is specific enough to actually demonstrate understanding.</li>
 <li><strong>No remediation section, when one would clearly add value.</strong> Especially for anything web/API/logic-related, a one-line fix demonstrates you understand the <em>defense</em> side, not just the <em>offense</em> side — exactly the dual perspective real AppSec and pentest roles require.</li>
 </ul>
-<h2>🧪 Hands-on lab — write two real write-ups</h2>
+<h2 id="hands-on-lab-write-two-real-write-ups">🧪 Hands-on lab — write two real write-ups</h2>
 <ol>
 <li>Pick any two challenges from this section that you've genuinely solved (not just read the answer to).</li>
 <li>Using the six-section template above, write a full solution write-up for each — aim for concise, specific, and reproducible, not exhaustive.</li>
@@ -171,13 +185,13 @@
 <li>What's the difference between a write-up's "root cause" section and its "solution steps" section?</li>
 <li>Why does a well-written write-up matter more to a hiring manager or bug bounty program than a raw solve count?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Write-up</strong> — a structured, reconstructed explanation of how a challenge was solved, written for a reader who wasn't present for the actual solving process</li>
 <li><strong>Root cause</strong> — the underlying, general flaw responsible for a vulnerability, independent of the specific scenario it appeared in</li>
 <li><strong>Remediation</strong> — the concrete fix that would close the vulnerability in a real system</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>A clean, well-structured write-up is one of the highest-leverage artifacts you can produce from CTF practice — it's concrete, verifiable evidence of real technical reasoning, not just a solve count. The six-part template (summary, recon, hypothesis, solution steps, root cause, remediation) applies across every category in this section, and the exact same skill transfers directly into real bug bounty reports and professional pentest findings, which is precisely why this course treats it as the closing lesson of the entire CTF Zone.</p>
 <h3>References</h3>
 <ul>
@@ -186,7 +200,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/19-ctf-challenges/model-writeups.html">Model Write-ups: Three Complete Solutions</a></p>
 <nav class="pager"><a href="/lesson/19-ctf-challenges/linux-gtfobins.html">← Linux — The Binary That Betrayed Root</a><a href="/lesson/19-ctf-challenges/model-writeups.html">Model Write-ups: Three Complete Solutions →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · Secure Code Review: Data and Permissions</nav>
-    <div class="md" id="content"><article><h1>Secure Code Review: Follow the Data and the Permission</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html" aria-current="page">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.5 &nbsp;·&nbsp; <time datetime="2026-10-29">Updated Oct 29, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Secure Code Review: Follow the Data and the Permission</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#a-repeatable-review-loop">A repeatable review loop</a></li><li><a href="#review-this-function">Review this function</a></li><li><a href="#a-small-corrected-version">A small corrected version</a></li><li><a href="#test-both-allowed-and-denied-behavior">Test both allowed and denied behavior</a></li><li><a href="#write-a-finding-a-developer-can-use">Write a finding a developer can use</a></li><li><a href="#more-review-questions">More review questions</a></li><li><a href="#ready-to-advance">Ready to advance</a></li><li><a href="#go-deeper-review-a-tenant-boundary">Go deeper: review a tenant boundary</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>A scanner can point to suspicious code. A reviewer connects that code to what the application is allowed to do.</p>
 <p>In this lesson, review a small invoice lookup. You will separate two bugs that often appear together: SQL injection and missing authorization.</p>
-<h2>A repeatable review loop</h2>
+<h2 id="a-repeatable-review-loop">A repeatable review loop</h2>
 <ol>
 <li>Identify the entry point: what values arrive from a request, file, message, or external service?</li>
 <li>Identify the trusted identity: where did the server establish who the user is?</li>
@@ -133,21 +147,21 @@
 <li>Write a test that demonstrates the failure, fix it, and keep the test.</li>
 </ol>
 <p>Do not start by memorizing every vulnerability name. Start with a small flow you can explain.</p>
-<h2>Review this function</h2>
-<pre><code class="language-python">def get_invoice(db, actor, invoice_id):
+<h2 id="review-this-function">Review this function</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">def get_invoice(db, actor, invoice_id):
     row = db.execute(
         f"SELECT id, owner, amount FROM invoices WHERE id = '{invoice_id}'"
     ).fetchone()
     return dict(row) if row else None
-</code></pre>
+</code></pre></div>
 <p>Here <code>actor</code> is the user ID from a <strong>trusted server session</strong>. The client may choose <code>invoice_id</code>; it must not choose its own trusted identity. The example uses Python's SQLite interface.</p>
 <h3>Finding 1: input becomes SQL syntax</h3>
 <p>The f-string puts input directly into a query. Use query parameters so the driver treats values as data. An input allowlist is useful, but is not a substitute for parameter binding.</p>
 <h3>Finding 2: the user is never checked</h3>
 <p>The function accepts <code>actor</code> but does not use it. A valid invoice ID might belong to a different customer. Fixing the SQL injection alone leaves this authorization bug in place.</p>
 <p>Random IDs can make guessing harder. They do not replace a permission check.</p>
-<h2>A small corrected version</h2>
-<pre><code class="language-python">def get_invoice(db, actor, invoice_id):
+<h2 id="a-small-corrected-version">A small corrected version</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">def get_invoice(db, actor, invoice_id):
     if type(actor) is not int or actor &lt;= 0:
         raise ValueError("actor must be a positive integer")
     if type(invoice_id) is not int or invoice_id &lt;= 0:
@@ -157,10 +171,10 @@
         (invoice_id, actor),
     ).fetchone()
     return dict(row) if row else None
-</code></pre>
+</code></pre></div>
 <p>This teaching example deliberately accepts positive Python integers only. The web boundary of a real application would parse the route input, validate the session, and map outcomes to an appropriate response. <code>bool</code> is a subclass of <code>int</code> in Python, which is why this narrow contract uses an exact type check.</p>
 <p>The owner condition enforces this application's simple rule at the data lookup. Real applications may also have roles, teams, tenants, delegated access, or revocation. Model those rules explicitly; do not assume every system uses a single owner column.</p>
-<h2>Test both allowed and denied behavior</h2>
+<h2 id="test-both-allowed-and-denied-behavior">Test both allowed and denied behavior</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -191,10 +205,10 @@
 </tbody></table></div>
 <p>The last row matters. A fix that blocks everyone is not a working fix.</p>
 <p>Tests against this function are useful, but limited. An application also needs integration tests to prove that its server derives <code>actor</code> from the session and cannot be tricked by a request's <code>owner</code> field.</p>
-<h2>Write a finding a developer can use</h2>
+<h2 id="write-a-finding-a-developer-can-use">Write a finding a developer can use</h2>
 <p>Record the affected route and function, the required starting access, the smallest reproduction using synthetic data, the impact, and a proposed change. Link the failing test. After the fix, record the reviewed commit and the passing result.</p>
 <p>Avoid claiming a breach when you demonstrated a bug in a local exercise. Keep customer data and tokens out of screenshots and reports.</p>
-<h2>More review questions</h2>
+<h2 id="more-review-questions">More review questions</h2>
 <ul>
 <li>File upload: can uploaded bytes become executable, or be read without permission?</li>
 <li>Outbound URL: can the requester reach internal services or follow a redirect around validation?</li>
@@ -202,20 +216,20 @@
 <li>Dependency change: is the new package necessary, maintained, and obtained from the intended source?</li>
 </ul>
 <p>Use the relevant framework guidance for each flow. One generic input filter cannot make all these operations safe.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Parameter binding</strong> — passing query values separately from SQL syntax</li>
 <li><strong>Authorization</strong> — deciding whether a trusted identity may perform an action on a resource</li>
 <li><strong>Regression test</strong> — a test kept to detect the return of a previously fixed problem</li>
 </ul>
-<h2>Ready to advance</h2>
+<h2 id="ready-to-advance">Ready to advance</h2>
 <ul>
 <li> I can point to both bugs in the starter function.</li>
 <li> I can explain why parameterized SQL does not enforce authorization.</li>
 <li> My test plan includes two identities and a legitimate success after the fix.</li>
 </ul>
 <p>Later in this path, the Fix &amp; Verify lab lets you run this exact review as a local exercise.</p>
-<h2>Go deeper: review a tenant boundary</h2>
+<h2 id="go-deeper-review-a-tenant-boundary">Go deeper: review a tenant boundary</h2>
 <p>The owner check in this lesson is one permission boundary. A multi-tenant service adds another: a customer from one organisation must not read another organisation's data, even if an object ID or role name happens to match.</p>
 <p>Write a small permission matrix before editing code:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
@@ -261,7 +275,8 @@
 <li><a href="https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python sqlite3 parameter substitution</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">← Threat Modeling in the SDLC</a><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">SAST, DAST &amp; SCA — The Core Scanning Trio →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

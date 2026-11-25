@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,17 +119,31 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/16-advanced/">Path 16 — Advanced Cyber Topics</a> · Windows Privilege Escalation Lab</nav>
-    <div class="md" id="content"><article><h1>Windows Privilege Escalation Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 16: Advanced Cyber Topics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/16-advanced/linux-privesc.html">16.1 Linux privilege escalation</a></li><li><a href="/lesson/16-advanced/linux-privesc-tools-deep-dive.html">16.2 Linux privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/windows-privesc.html">16.3 Windows privilege escalation</a></li><li><a href="/lesson/16-advanced/windows-privesc-tools-deep-dive.html">16.4 Windows privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/active-directory.html">16.5 Active Directory attacks</a></li><li><a href="/lesson/16-advanced/kerberos-attacks-deep-dive.html">16.6 Kerberos attacks, deep dive</a></li><li><a href="/lesson/16-advanced/ad-persistence-and-detection.html">16.7 AD persistence &amp; detection</a></li><li><a href="/lesson/16-advanced/cloud-security.html">16.8 Cloud security</a></li><li><a href="/lesson/16-advanced/iam-deep-dive.html">16.9 IAM, deep dive</a></li><li><a href="/lesson/16-advanced/containers-k8s.html">16.10 Containers &amp; Kubernetes</a></li><li><a href="/lesson/16-advanced/kubernetes-attack-paths.html">16.11 Kubernetes attack paths</a></li><li><a href="/lesson/16-advanced/malware-analysis.html">16.12 Malware analysis basics</a></li><li><a href="/lesson/16-advanced/malware-persistence-mechanisms.html">16.13 Malware persistence mechanisms</a></li><li><a href="/lesson/16-advanced/dfir.html">16.14 Digital forensics &amp; IR</a></li><li><a href="/lesson/16-advanced/threat-hunting-fundamentals.html">16.15 Threat hunting fundamentals</a></li><li><a href="/lesson/16-advanced/specialise.html">16.16 Advanced career paths</a></li><li><a href="/lesson/16-advanced/cloud-security-lab.html">16.17 Cloud Security Lab</a></li><li><a href="/lesson/16-advanced/containers-k8s-lab.html">16.18 Containers &amp; Kubernetes Lab</a></li><li><a href="/lesson/16-advanced/devsecops-lab.html">16.19 DevSecOps Lab</a></li><li><a href="/lesson/16-advanced/dfir-lab.html">16.20 Digital Forensics &amp; IR Lab</a></li><li><a href="/lesson/16-advanced/malware-analysis-lab.html">16.21 Malware Analysis Lab</a></li><li><a href="/lesson/16-advanced/practical-linux-privesc-lab.html">16.22 Practical Linux Privilege Escalation Lab</a></li><li><a href="/lesson/16-advanced/purple-teaming-lab.html">16.23 Purple Teaming Lab</a></li><li><a href="/lesson/16-advanced/threat-hunting-lab.html">16.24 Threat Hunting Lab</a></li><li><a href="/lesson/16-advanced/threat-modeling-lab.html">16.25 Threat Modeling Lab</a></li><li><a href="/lesson/16-advanced/windows-privesc-lab.html" aria-current="page">16.26 Windows Privilege Escalation Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/16-advanced/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 16: Advanced Cyber Topics</a> &nbsp;·&nbsp; Sub-lesson 16.26 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 26 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Windows Privilege Escalation Lab</h1>
 <p>This final lab of Path 16 mirrors the earlier Linux privesc lab, but for Windows — a genuinely different attack surface (services, tokens, the registry) worth practicing separately, since Windows environments dominate most corporate networks.</p>
-<h2>Recommended lab</h2>
+<h2 id="recommended-lab">Recommended lab</h2>
 <p>Use a <strong>TryHackMe or Hack The Box Windows privilege escalation room</strong> (both platforms have several beginner-friendly ones specifically built for this, often named things like "Windows PrivEsc" or similar) — these provide a legal, ready-to-go vulnerable Windows target with none of the setup overhead of building your own. Alternatively, build your own vulnerable Windows VM (a free Windows evaluation ISO from Microsoft plus a deliberately misconfigured service is a legitimate, if more time-consuming, option).</p>
-<h2>Key areas to practice</h2>
+<h2 id="key-areas-to-practice">Key areas to practice</h2>
 <ol>
 <li><p><strong>Unquoted service paths.</strong> If a Windows service's executable path contains spaces and isn't wrapped in quotes (e.g., <code>C:\Program Files\My App\service.exe</code> written unquoted), Windows will try each space-separated segment as a potential executable in order — meaning a writable <code>C:\Program.exe</code> could get executed instead of the intended service. Enumerate services and their paths:</p>
-<pre><code class="language-powershell">wmic service get name,pathname,startmode | findstr /i /v "C:\Windows"
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-powershell">wmic service get name,pathname,startmode | findstr /i /v "C:\Windows"
+</code></pre></div>
 <p>Look for any unquoted path containing spaces.</p>
 </li>
 <li><p><strong>Weak service permissions.</strong> Even with a properly quoted path, if the service's binary file (or the service configuration itself) is writable by your low-privileged user, you can replace it with a malicious payload that runs with the service's (often SYSTEM-level) privileges the next time it starts. Tools like <strong><a href="https://github.com/peass-ng/PEASS-ng">WinPEAS</a></strong> (the Windows equivalent of LinPEAS, referenced in the Linux privesc lesson) automate this entire enumeration process.</p>
@@ -141,19 +155,20 @@
 <li><p><strong>DLL hijacking.</strong> If a privileged application loads a DLL from a directory your low-privileged user can write to (and Windows' DLL search order looks there before the legitimate system directory), placing a malicious DLL with the expected name can get your code executed with that application's privileges the next time it runs.</p>
 </li>
 <li><p><strong>AlwaysInstallElevated check.</strong> Query both registry locations that together enable this misconfiguration:</p>
-<pre><code class="language-powershell">reg query HKCU\Software\Policies\Microsoft\Windows\Installer
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">powershell</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-powershell">reg query HKCU\Software\Policies\Microsoft\Windows\Installer
 reg query HKLM\Software\Policies\Microsoft\Windows\Installer
-</code></pre>
+</code></pre></div>
 <p>If both keys are set to <code>1</code>, generate a malicious MSI with <code>msfvenom</code> and install it directly with <code>msiexec /quiet /qn /i malicious.msi</code> — no admin rights required at all if this specific misconfiguration is present, making it one of the fastest possible wins when it shows up.</p>
 </li>
 </ol>
 <p>Running WinPEAS is the fast way to <em>find</em> candidates across all of these categories at once — but make sure you understand <em>why</em> each flagged item is exploitable well enough to explain it without the tool, exactly as this lab's manual commands demonstrate. Interviewers (Path 20) and real engagements both expect this depth, not just "I ran a tool."</p>
 <p>Using your practice target, successfully escalate privileges using <strong>at least three different techniques</strong> from the list above, documenting each: the specific misconfiguration found, the exact commands/tool used, and the resulting privilege level gained.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Windows privilege escalation, like its Linux counterpart, comes down to <strong>systematic enumeration against a known checklist</strong> — services, tokens, scheduled tasks, DLL search order — rather than any single dramatic exploit. This lab, combined with the earlier Linux privesc lab, gives you a working methodology for privilege escalation on both major operating systems.</p>
 <p><strong>Explore more →</strong> <a href="/lesson/18-ai-security/">Path 18 — AI &amp; AI Security</a> · <a href="/lesson/19-ctf-challenges/">CTF Zone</a></p>
 <nav class="pager"><a href="/lesson/16-advanced/threat-modeling-lab.html">← Threat Modeling Lab</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Zero Trust in Cloud-Native Environments</nav>
-    <div class="md" id="content"><article><h1>Zero Trust in Cloud-Native Environments</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html" aria-current="page">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.7 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Zero Trust in Cloud-Native Environments</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-cloud-makes-the-perimeter-problem-worse-not-better">Why cloud makes the perimeter problem worse, not better</a></li><li><a href="#workload-identity-the-cloud-version-of-device-trust">Workload identity: the cloud version of device trust</a></li><li><a href="#iam-as-the-new-segmentation">IAM as the new segmentation</a></li><li><a href="#service-mesh-micro-segmentation-for-microservices">Service mesh: micro-segmentation for microservices</a></li><li><a href="#the-shared-responsibility-wrinkle">The shared responsibility wrinkle</a></li><li><a href="#a-worked-example-a-serverless-data-pipeline">A worked example: a serverless data pipeline</a></li><li><a href="#hands-on-lab-audit-a-cloud-iam-policy-for-least-privilege">🧪 Hands-on lab — audit a cloud IAM policy for least privilege</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every lesson so far has largely described Zero Trust as if there's a network to segment and a perimeter to dissolve. In cloud-native environments, there often isn't a traditional network at all — workloads are ephemeral, infrastructure is defined in code, and "the network" might be entirely virtual and reconfigured on every deployment. Zero Trust principles still apply, but the mechanics look different.</p>
 <p>:::</p>
-<h2>Why cloud makes the perimeter problem worse, not better</h2>
+<h2 id="why-cloud-makes-the-perimeter-problem-worse-not-better">Why cloud makes the perimeter problem worse, not better</h2>
 <p>On-premises, at least there was a physical perimeter to reason about, however leaky. In the cloud:</p>
 <ul>
 <li>Workloads spin up and down constantly — a server that existed five minutes ago might not exist now, and a brand-new one just replaced it</li>
@@ -133,7 +147,7 @@
 <li>The "perimeter," if it exists at all, is defined by policy and API calls, not physical cabling</li>
 </ul>
 <p>This is exactly why Zero Trust and cloud adoption grew up together — the perimeter model was already failing before cloud, and cloud made it fail faster and more completely.</p>
-<h2>Workload identity: the cloud version of device trust</h2>
+<h2 id="workload-identity-the-cloud-version-of-device-trust">Workload identity: the cloud version of device trust</h2>
 <p>On a traditional network, a device has an identity (managed laptop, MDM-enrolled, posture-checked). In the cloud, a <strong>workload</strong> — a container, a serverless function, a VM — needs an equivalent: proof of what it is, issued and verified without a human ever typing a password.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -156,19 +170,19 @@
 </tr>
 </tbody></table></div>
 <p>Standards like <strong>SPIFFE/SPIRE</strong> exist specifically to give workloads verifiable, short-lived identities that other services can check before trusting a request — the direct cloud-native analog of a managed device certificate.</p>
-<h2>IAM as the new segmentation</h2>
+<h2 id="iam-as-the-new-segmentation">IAM as the new segmentation</h2>
 <p>In traditional networking, segmentation meant firewall rules between subnets. In the cloud, the equivalent control is often <strong>IAM (Identity and Access Management) policy</strong> — which service, function, or role can call which API, on which resource, under which conditions. A misconfigured IAM policy that grants a function broader permissions than it needs is functionally the same mistake as a flat, unsegmented network — it's just expressed as a JSON policy document instead of a firewall rule.</p>
 <p>:::danger
 Overly broad IAM roles are one of the single most common real-world cloud security findings — a Lambda function or service account granted <code>*</code> (wildcard) permissions "to make it work" during development, that never gets scoped down before production. This is least privilege failing in exactly the way the first lesson in this path warned about, just in IAM syntax instead of network syntax.</p>
-<h2>Service mesh: micro-segmentation for microservices</h2>
+<h2 id="service-mesh-micro-segmentation-for-microservices">Service mesh: micro-segmentation for microservices</h2>
 <p>A <strong>service mesh</strong> (Istio, Linkerd, and similar tools) provides, for service-to-service traffic inside a cloud-native application, roughly what micro-segmentation provides for a traditional network: mutual authentication between services (via workload identity), encrypted traffic by default, and fine-grained policy over which service can call which other service. This is the direct cloud-native descendant of the "default-deny, explicitly allow what's needed" model from the segmentation lesson — just implemented at the application layer instead of the network layer, because in Kubernetes especially, the underlying network is often too dynamic to segment meaningfully on its own.</p>
-<h2>The shared responsibility wrinkle</h2>
+<h2 id="the-shared-responsibility-wrinkle">The shared responsibility wrinkle</h2>
 <p>Cloud providers secure the infrastructure <em>underneath</em> your workloads (physical security, hypervisor isolation, and so on) — but everything you configure on top (IAM policies, network rules, workload identity, what's publicly exposed) is squarely your responsibility. Zero Trust in the cloud doesn't change this shared responsibility boundary; it's a framework for how you handle <em>your</em> half of it well. A cloud provider having excellent physical security does nothing to fix an IAM role with wildcard permissions that you configured.</p>
-<h2>A worked example: a serverless data pipeline</h2>
+<h2 id="a-worked-example-a-serverless-data-pipeline">A worked example: a serverless data pipeline</h2>
 <p>A cloud-native pipeline: an API Gateway triggers a Lambda function, which reads from a database and writes results to a storage bucket.</p>
 <p><strong>Without Zero Trust discipline</strong>: the Lambda function has a broad execution role — full read/write on every database table and every storage bucket in the account, because it was easier to grant broad access once than scope it precisely. If that function is ever compromised (a vulnerable dependency, a code injection bug), the blast radius is the entire account's data.</p>
 <p><strong>With Zero Trust discipline applied</strong>: the Lambda function's IAM role is scoped to exactly the one database table it needs to read and the one specific bucket it needs to write to — nothing else. Its identity is short-lived and tied to that specific deployment. If it's compromised, the attacker inherits exactly that narrow scope, not the whole account — the cloud-native equivalent of the three-tier segmentation example from the earlier lesson.</p>
-<h2>🧪 Hands-on lab — audit a cloud IAM policy for least privilege</h2>
+<h2 id="hands-on-lab-audit-a-cloud-iam-policy-for-least-privilege">🧪 Hands-on lab — audit a cloud IAM policy for least privilege</h2>
 <ol>
 <li><p>Pick a cloud service you're familiar with (AWS Lambda, a GCP Cloud Function, or a hypothetical equivalent) and sketch what it actually needs to do (e.g., "read from one S3 bucket, write to one DynamoDB table").</p>
 </li>
@@ -185,14 +199,14 @@ Overly broad IAM roles are one of the single most common real-world cloud securi
 <li><p>A cloud provider advertises strong physical data-center security. Why doesn't that address an overly permissive IAM role you configured?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Workload identity</strong> — a cryptographically verifiable, typically short-lived identity issued to a cloud workload (container, function, VM) rather than a human</li>
 <li><strong>IAM (Identity and Access Management)</strong> — the cloud-native mechanism for controlling which identities can perform which actions on which resources</li>
 <li><strong>Service mesh</strong> — infrastructure providing mutual authentication, encryption, and fine-grained policy for service-to-service traffic in cloud-native applications</li>
 <li><strong>Shared responsibility model</strong> — the division between what a cloud provider secures (infrastructure) and what the customer must secure (configuration, IAM, workload identity, data)</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Zero Trust's principles translate directly into cloud-native environments — identity and device trust become workload identity, network segmentation becomes IAM policy and service mesh rules — but the mechanics shift because the underlying infrastructure is ephemeral, API-driven, and often has no meaningful physical or fixed-network perimeter to begin with. Overly broad IAM permissions are the cloud-native version of a flat, unsegmented network, and they're one of the most common real-world findings in cloud security assessments.</p>
 <h3>References</h3>
 <ul>
@@ -201,7 +215,8 @@ Overly broad IAM roles are one of the single most common real-world cloud securi
 <li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/">AWS/Azure/GCP shared responsibility model documentation</a> — the canonical framing of provider vs. customer responsibility</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">← Zero Trust Network Access (ZTNA) vs. Traditional VPN</a><a href="/lesson/24-zero-trust/implementing-zero-trust.html">Implementing Zero Trust: A Practical Roadmap →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

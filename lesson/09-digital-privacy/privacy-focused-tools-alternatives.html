@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,43 +119,57 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · Privacy-Focused Tools &amp; Alternatives</nav>
-    <div class="md" id="content"><article><h1>Privacy-Focused Tools &amp; Alternatives</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html" aria-current="page">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.5 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Privacy-Focused Tools &amp; Alternatives</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#privacy-focused-browsers">Privacy-focused browsers</a></li><li><a href="#privacy-focused-search-engines">Privacy-focused search engines</a></li><li><a href="#encrypted-messaging-beyond-has-a-lock-icon">Encrypted messaging, beyond &quot;has a lock icon&quot;</a></li><li><a href="#privacy-focused-email">Privacy-focused email</a></li><li><a href="#vpns-revisited-briefly">VPNs, revisited briefly</a></li><li><a href="#a-practical-honesty-check-convenience-vs-protection-tradeoffs">A practical honesty check: convenience vs. protection tradeoffs</a></li><li><a href="#hands-on-lab-make-one-real-swap">🧪 Hands-on lab — make one real swap</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The browser-privacy lesson explained <em>why</em> third-party cookies and fingerprinting track you. This lesson is the practical follow-up: the actual tools and alternative services that meaningfully reduce that tracking, evaluated honestly rather than just listed.</p>
 <p>:::</p>
-<h2>Privacy-focused browsers</h2>
+<h2 id="privacy-focused-browsers">Privacy-focused browsers</h2>
 <p>Standard browsers (from Path 00's browser-safety lesson) increasingly include some tracking protection, but privacy-focused alternatives go considerably further by default:</p>
 <ul>
 <li><strong>Firefox</strong> with its tracking protection settings turned up, or <strong>Brave</strong>, which blocks third-party trackers and ads by default without requiring extension installation</li>
 <li><strong>Tor Browser</strong> — routes traffic through multiple encrypted relays, providing genuinely strong anonymity, at a real cost to browsing speed and compatibility with some sites; appropriate for specific high-sensitivity needs, not necessarily everyday browsing</li>
 </ul>
-<h2>Privacy-focused search engines</h2>
+<h2 id="privacy-focused-search-engines">Privacy-focused search engines</h2>
 <p>Mainstream search engines build detailed profiles from your search history, tied to your account if you're logged in. <strong>DuckDuckGo</strong> and similar alternatives don't track individual search history or build a personal profile tied to your searches — a genuinely simple, low-friction swap that removes one significant tracking surface with essentially no workflow change required.</p>
-<h2>Encrypted messaging, beyond "has a lock icon"</h2>
+<h2 id="encrypted-messaging-beyond-has-a-lock-icon">Encrypted messaging, beyond "has a lock icon"</h2>
 <p>The secure-communications lesson (later in this path) covers end-to-end encryption in technical depth. In practical tool terms: <strong>Signal</strong> is widely regarded as the gold standard for end-to-end encrypted messaging, open-source and independently audited, with minimal metadata retention compared to many alternatives.</p>
-<h2>Privacy-focused email</h2>
+<h2 id="privacy-focused-email">Privacy-focused email</h2>
 <p>Standard email providers (even ones offering encryption in transit) typically scan message content for advertising and profiling purposes. <strong>Proton Mail</strong> and similar providers offer end-to-end encrypted email by default between users of the same service, with a business model based on subscriptions rather than advertising-driven data collection.</p>
-<h2>VPNs, revisited briefly</h2>
+<h2 id="vpns-revisited-briefly">VPNs, revisited briefly</h2>
 <p>The VPNs-explained lesson already covered what a VPN actually protects against (and doesn't). Worth repeating here specifically in the context of tool selection: choose a VPN provider with a genuinely independently-audited no-logs policy, since a VPN provider that logs your activity has simply relocated your trust from your ISP to a different company, not eliminated the trust requirement entirely.</p>
-<h2>A practical honesty check: convenience vs. protection tradeoffs</h2>
+<h2 id="a-practical-honesty-check-convenience-vs-protection-tradeoffs">A practical honesty check: convenience vs. protection tradeoffs</h2>
 <p>Every tool in this lesson trades some convenience for privacy — Tor is slower, DuckDuckGo's search results sometimes differ from what you're used to, Signal only fully shines when the people you talk to also use it. A genuinely useful approach: adopt the swaps with the lowest friction first (a privacy-focused search engine costs you essentially nothing), and reserve higher-friction tools (Tor, VPNs) for the specific situations where their particular tradeoff is genuinely worth it to you.</p>
 <p>:::challenge Match the tool to the threat model
 A journalist needs to research a sensitive story without revealing their location or identity to the sites they visit. A separate, average user just wants to stop seeing eerily specific targeted ads following them around the web.</p>
 <details><summary>Hint</summary>Do both of these situations call for the same tool, given how different their actual risk and inconvenience tolerance are?</details>
-<details><summary>Show answer</summary>These call for meaningfully different tools, despite both being "privacy" concerns. The journalist's threat model justifies Tor Browser's strong anonymity guarantees despite its real speed and compatibility costs, because the consequence of being tracked or identified is genuinely severe in their specific situation. The average user's concern — reducing invasive ad tracking — is well-addressed by a much lower-friction combination: a privacy-focused browser with tracking protection enabled, plus a privacy-focused search engine, without needing Tor's substantial usability tradeoff at all. Matching the tool's friction level to the actual severity of the underlying threat model, rather than reaching for the strongest tool by default, is exactly the practical judgment this lesson is building.</details><h2>🧪 Hands-on lab — make one real swap</h2>
+<details><summary>Show answer</summary>These call for meaningfully different tools, despite both being "privacy" concerns. The journalist's threat model justifies Tor Browser's strong anonymity guarantees despite its real speed and compatibility costs, because the consequence of being tracked or identified is genuinely severe in their specific situation. The average user's concern — reducing invasive ad tracking — is well-addressed by a much lower-friction combination: a privacy-focused browser with tracking protection enabled, plus a privacy-focused search engine, without needing Tor's substantial usability tradeoff at all. Matching the tool's friction level to the actual severity of the underlying threat model, rather than reaching for the strongest tool by default, is exactly the practical judgment this lesson is building.</details><h2 id="hands-on-lab-make-one-real-swap">🧪 Hands-on lab — make one real swap</h2>
 <p>Pick one tool from this lesson (search engine, browser, or messaging app) that you don't currently use, and actually switch to it for one week. At the end of the week, note one thing that felt different and whether you'd keep using it.</p>
 <ol>
 <li>Why does a VPN provider's no-logs policy matter as much as the VPN's encryption itself?</li>
 <li>Why might Tor Browser be the wrong tool for someone's everyday browsing, even though it offers the strongest anonymity in this lesson?</li>
 <li>Name one privacy-focused tool swap with genuinely minimal workflow disruption.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>No-logs policy</strong> — a provider's commitment not to record user activity, ideally verified by independent audit rather than taken on trust alone.</li>
 <li><strong>Tor</strong> — a browser and network routing traffic through multiple encrypted relays for strong anonymity, at a real cost to speed and compatibility.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Privacy-focused tools — browsers, search engines, messaging apps, email, and VPNs — meaningfully reduce tracking, but none eliminate it entirely, and each trades some convenience for protection in a different way. The practical approach is matching a tool's friction level to your actual threat model: low-friction swaps (a privacy-focused search engine) for everyday use, and higher-friction tools (Tor) reserved for situations where their specific tradeoff is genuinely warranted.</p>
 <h3>References</h3>
 <ul>
@@ -163,7 +177,8 @@ A journalist needs to research a sensitive story without revealing their locatio
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/09-digital-privacy/secure-communications.html">Secure Communications</a></p>
 <nav class="pager"><a href="/lesson/09-digital-privacy/browser-privacy.html">← Browser Privacy</a><a href="/lesson/09-digital-privacy/secure-communications.html">Secure Communications →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

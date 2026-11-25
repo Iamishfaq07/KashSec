@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,20 +119,34 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Why network security matters</nav>
-    <div class="md" id="content"><article><h1>Why network security matters</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html" aria-current="page">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.1 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Why network security matters</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#two-different-worlds-one-target">Two different worlds, one target</a></li><li><a href="#what-network-security-actually-protects">What network security actually protects</a></li><li><a href="#why-this-still-matters-in-a-the-cloud-does-everything-world">Why this still matters in a &quot;the cloud does everything&quot; world</a></li><li><a href="#the-layers-you-already-know-revisited">The layers you already know, revisited</a></li><li><a href="#a-quick-tour-of-what-s-ahead-in-this-path">A quick tour of what's ahead in this path</a></li><li><a href="#the-defender-s-perspective-up-front">The defender's perspective, up front</a></li><li><a href="#zero-trust-the-modern-shift-in-network-thinking">Zero Trust — the modern shift in network thinking</a></li><li><a href="#the-physical-layer-the-network-security-beginners-forget">The physical layer — the network security beginners forget</a></li><li><a href="#lab-map-your-own-home-network">🧪 Lab — Map your own home network</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 11 lived entirely at the application layer — HTTP, HTML, databases. Path 12 drops down a level: the network itself. Even a perfectly-coded application can be compromised through the infrastructure carrying its traffic.</p>
-<h2>Two different worlds, one target</h2>
+<h2 id="two-different-worlds-one-target">Two different worlds, one target</h2>
 <p>An attacker doesn't care which layer gets them in. If the web app is perfectly secured but the Wi-Fi is using outdated encryption, or an internal server exposes an unauthenticated database port to the internet, that's the path they'll take instead.</p>
-<h2>What network security actually protects</h2>
+<h2 id="what-network-security-actually-protects">What network security actually protects</h2>
 <p>Recall the CIA triad from Path 10.1, now applied at the network layer:</p>
 <ul>
 <li><strong>Confidentiality</strong> — preventing eavesdropping on traffic (packet sniffing, unencrypted protocols).</li>
 <li><strong>Integrity</strong> — preventing tampering with data in transit (man-in-the-middle attacks).</li>
 <li><strong>Availability</strong> — preventing network-layer denial of service (flooding, resource exhaustion).</li>
 </ul>
-<h2>Why this still matters in a "the cloud does everything" world</h2>
+<h2 id="why-this-still-matters-in-a-the-cloud-does-everything-world">Why this still matters in a "the cloud does everything" world</h2>
 <p>A common misconception among beginners: "Everything's in the cloud now, network security is old news." In reality:</p>
 <ul>
 <li><strong>Cloud environments have their own internal networks</strong> — VPCs, subnets, security groups — with the exact same fundamental concepts (Path 16 covers cloud specifically).</li>
@@ -140,7 +154,7 @@
 <li><strong>IoT and OT (Operational Technology)</strong> — factories, hospitals, and critical infrastructure run enormous numbers of network-connected devices, often with weak security by design.</li>
 <li><strong>Real breaches routinely start or pivot through network-layer weaknesses</strong> — even sophisticated attacks against well-secured web applications often use network reconnaissance and lateral movement once an initial foothold is gained (recall the kill chain from Path 10.3).</li>
 </ul>
-<h2>The layers you already know, revisited</h2>
+<h2 id="the-layers-you-already-know-revisited">The layers you already know, revisited</h2>
 <p>Path 02 gave you the vocabulary. This path teaches you to <strong>attack and defend</strong> at each of those layers:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -170,7 +184,7 @@
 <td>Traffic interception, MITM</td>
 </tr>
 </tbody></table></div>
-<h2>A quick tour of what's ahead in this path</h2>
+<h2 id="a-quick-tour-of-what-s-ahead-in-this-path">A quick tour of what's ahead in this path</h2>
 <ul>
 <li><strong>Nmap</strong> — the definitive network scanning tool, for discovering hosts and services.</li>
 <li><strong>Wireshark</strong> — capturing and analysing raw network traffic, packet by packet.</li>
@@ -179,14 +193,14 @@
 <li><strong>Wi-Fi security</strong> — the specific weaknesses and defences of wireless networks.</li>
 <li><strong>Man-in-the-middle attacks</strong> — intercepting and manipulating traffic between two parties.</li>
 </ul>
-<h2>The defender's perspective, up front</h2>
+<h2 id="the-defender-s-perspective-up-front">The defender's perspective, up front</h2>
 <p>Unlike Path 11 (which leaned heavily offensive), network security has an unusually strong <strong>defensive</strong> flavour even in day-to-day offensive work — because so much of network security is about <em>visibility</em> (can you even see what's happening on your network?) and <em>segmentation</em> (if one thing is compromised, how far can it spread?).</p>
 <p>This connects directly to real-world practice: supply chain security, SOC operations, and the broader "can we detect and contain this" mindset that runs through every mature security program.</p>
-<h2>Zero Trust — the modern shift in network thinking</h2>
+<h2 id="zero-trust-the-modern-shift-in-network-thinking">Zero Trust — the modern shift in network thinking</h2>
 <p>Traditional network security followed a "castle and moat" model: build a hard perimeter (firewall, VPN gateway), and trust anything already inside it. That assumption has aged badly — once an attacker gets past the perimeter (via a single phished employee, a compromised laptop, a misconfigured cloud service), a castle-and-moat network trusts them completely, letting them move freely. <strong>Zero Trust</strong> flips this: no device, user, or request is trusted by default just because it's "inside" the network — every single access request is verified on its own merits, continuously, regardless of where it originates. This isn't a single product but an architectural philosophy, and it directly shapes why modern organisations increasingly treat internal network segmentation (limiting lateral movement, per Path 10's kill chain) as equally important as the perimeter itself — an idea Path 16's cloud and Active Directory material returns to in real, hands-on detail.</p>
-<h2>The physical layer — the network security beginners forget</h2>
+<h2 id="the-physical-layer-the-network-security-beginners-forget">The physical layer — the network security beginners forget</h2>
 <p>Every concept above assumes the network's physical infrastructure is trustworthy, but that's an assumption worth stating explicitly rather than skipping past. An unlocked network closet with an accessible switch, an ethernet port in a public lobby still live and untagged into the internal VLAN, or a discarded router that still holds its old Wi-Fi credentials in flash memory are all genuinely exploitable network security gaps — no clever packet manipulation required, just physical proximity. Professional penetration tests (Path 14) frequently include a physical security component for exactly this reason: the most sophisticated network segmentation in the world doesn't help if an attacker can simply walk up to an unsecured switch and plug in directly.</p>
-<h2>🧪 Lab — Map your own home network</h2>
+<h2 id="lab-map-your-own-home-network">🧪 Lab — Map your own home network</h2>
 <p>Before diving into tools next lesson, do a simple manual exercise:</p>
 <ol>
 <li>Log into your home router's admin panel (usually <code>192.168.1.1</code> or <code>192.168.0.1</code> — check the label on the router itself).</li>
@@ -196,13 +210,13 @@
 </ol>
 <p>This is a miniature version of exactly the kind of network reconnaissance and hardening review you'll formalise throughout this entire path.</p>
 <p>Why might an organisation with a "perfectly secure" web application still suffer a serious breach through network-layer weaknesses?</p>
-<details><summary>Show answer</summary>Attackers target whichever layer offers the easiest path in — application security and network security are <em>separate</em> attack surfaces protecting the same overall organisation. A hardened web app doesn't protect against, say, an exposed unauthenticated database port, weak Wi-Fi encryption, or a compromised VPN — the attacker simply routes around the strong layer and through the weak one.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Attackers target whichever layer offers the easiest path in — application security and network security are <em>separate</em> attack surfaces protecting the same overall organisation. A hardened web app doesn't protect against, say, an exposed unauthenticated database port, weak Wi-Fi encryption, or a compromised VPN — the attacker simply routes around the strong layer and through the weak one.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Network security</strong> — protecting the confidentiality, integrity, and availability of data in transit and the infrastructure carrying it.</li>
 <li><strong>Segmentation</strong> — dividing a network into isolated zones to limit how far a compromise can spread.</li>
 <li><strong>VPC / subnet / security group</strong> — cloud-native equivalents of traditional network security concepts.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Application security and network security are distinct but equally important attack surfaces protecting the same organisation.</li>
 <li>Network security remains essential even in cloud-heavy environments — the same concepts apply at a different layer.</li>
@@ -217,7 +231,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/nmap.html">Nmap — network scanning</a></p>
 <nav class="pager"><span></span><a href="/lesson/12-network-security/nmap.html">Scan networks with Nmap →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

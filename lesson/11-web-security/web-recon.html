@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,96 +119,110 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · Web recon</nav>
-    <div class="md" id="content"><article><h1>Web reconnaissance</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html" aria-current="page">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.3 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Web reconnaissance</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#passive-vs-active-recon">Passive vs active recon</a></li><li><a href="#passive-recon-techniques">Passive recon techniques</a></li><li><a href="#active-recon-techniques">Active recon techniques</a></li><li><a href="#building-a-recon-pipeline">Building a recon pipeline</a></li><li><a href="#what-you-re-actually-looking-for">What you're actually looking for</a></li><li><a href="#javascript-source-mining">JavaScript source mining</a></li><li><a href="#lab-full-recon-pass-on-a-legal-target">🧪 Lab — Full recon pass on a legal target</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Before you can find a bug, you need to understand what you're actually looking at. Recon is the unglamorous, essential first phase of every real web assessment — and where a huge fraction of eventual findings actually originate.</p>
-<h2>Passive vs active recon</h2>
+<h2 id="passive-vs-active-recon">Passive vs active recon</h2>
 <ul>
 <li><strong>Passive recon</strong> — gathering information <em>without ever touching the target directly</em>. Search engines, public records, cached pages. Invisible to the target.</li>
 <li><strong>Active recon</strong> — directly interacting with the target (visiting pages, sending requests, using tools). Detectable in logs, and requires you to be in-scope/authorised.</li>
 </ul>
 <p>Always start passive, then move to active once you understand the landscape.</p>
-<h2>Passive recon techniques</h2>
+<h2 id="passive-recon-techniques">Passive recon techniques</h2>
 <h3>WHOIS and DNS</h3>
 <p>From Path 02, now applied purposefully:</p>
-<pre><code class="language-bash">whois example.com
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">whois example.com
 dig example.com ANY
 dig example.com MX
 dig example.com TXT      # often reveals SPF/DKIM, verification tokens, sometimes internal hints
-</code></pre>
+</code></pre></div>
 <h3>Subdomain enumeration</h3>
 <p>Most organisations have far more subdomains than their main site suggests — old staging environments, forgotten admin panels, internal tools accidentally exposed.</p>
-<pre><code class="language-bash"># Certificate transparency logs reveal EVERY subdomain that's ever had a TLS cert issued:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Certificate transparency logs reveal EVERY subdomain that's ever had a TLS cert issued:
 curl -s "https://crt.sh/?q=%.example.com&amp;output=json" | jq -r '.[].name_value' | sort -u
 
 # Tool-based (installed on Kali or via go install):
 subfinder -d example.com
 amass enum -passive -d example.com
-</code></pre>
+</code></pre></div>
 <p><strong>Certificate Transparency (CT) logs</strong> are a goldmine — every publicly-trusted TLS certificate ever issued is logged permanently and publicly, which means every subdomain that ever got HTTPS also got logged, forever, even if it's since been taken down.</p>
 <h3>Search engine dorking</h3>
 <p>Specially crafted search queries reveal indexed content the site owner may not realise is public:</p>
-<pre><code>site:example.com filetype:pdf
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>site:example.com filetype:pdf
 site:example.com inurl:admin
 site:example.com "index of /"
 site:example.com ext:sql | ext:env | ext:log
-</code></pre>
+</code></pre></div>
 <p>This technique — called <strong>Google dorking</strong> — has its own curated database of powerful queries.</p>
 <h3>Wayback Machine / archive.org</h3>
 <p>Historical snapshots of a site can reveal old endpoints, removed features, or leaked info that's since been "fixed" on the live site but still indexed in history:</p>
-<pre><code class="language-bash">pip install waybackpy --break-system-packages
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">pip install waybackpy --break-system-packages
 python3 -c "
 from waybackpy import WaybackMachineCDXServerAPI
 cdx = WaybackMachineCDXServerAPI('example.com')
 for snap in list(cdx.snapshots())[:10]:
     print(snap.archive_url)
 "
-</code></pre>
+</code></pre></div>
 <h3>Shodan and Censys</h3>
 <p>Search engines that continuously scan the <em>entire internet</em> and index what they find — open ports, banners, exposed services, even default login pages, all searchable.</p>
-<pre><code>shodan search hostname:example.com
-</code></pre>
-<h2>Active recon techniques</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>shodan search hostname:example.com
+</code></pre></div>
+<h2 id="active-recon-techniques">Active recon techniques</h2>
 <h3>Directory and file brute-forcing</h3>
 <p>Trying common paths against the live target to find pages that aren't linked anywhere:</p>
-<pre><code class="language-bash">gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt
 
 # Or with ffuf (faster, more flexible):
 ffuf -u https://example.com/FUZZ -w /usr/share/seclists/Discovery/Web-Content/common.txt
-</code></pre>
+</code></pre></div>
 <p>This is exactly why the <strong>SecLists</strong> wordlists you installed back in Path 03 matter — <code>/usr/share/seclists/Discovery/Web-Content/</code> has curated lists specifically for this.</p>
 <h3>Technology fingerprinting</h3>
 <p>Identifying the frameworks, CMS, and libraries in use — each with its own known vulnerability history:</p>
-<pre><code class="language-bash">whatweb https://example.com
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">whatweb https://example.com
 # Or check headers manually:
 curl -sI https://example.com
-</code></pre>
+</code></pre></div>
 <p>Look for <code>Server</code>, <code>X-Powered-By</code>, cookie names (<code>PHPSESSID</code> implies PHP, <code>JSESSIONID</code> implies Java), and JS library version strings in page source.</p>
 <h3>Crawling</h3>
 <p>Systematically following every link to map the entire application:</p>
-<pre><code class="language-bash">katana -u https://example.com -d 3 -o urls.txt
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">katana -u https://example.com -d 3 -o urls.txt
+</code></pre></div>
 <p>Burp's <strong>Target → Site map</strong>, built passively as you browse (Path 11.2), is a form of crawling too.</p>
 <h3>robots.txt and sitemap.xml</h3>
 <p>Often overlooked, sometimes genuinely revealing:</p>
-<pre><code class="language-bash">curl -s https://example.com/robots.txt
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">curl -s https://example.com/robots.txt
 curl -s https://example.com/sitemap.xml
-</code></pre>
+</code></pre></div>
 <p><code>robots.txt</code> in particular has a long history of accidentally telling attackers exactly which paths the site owner <em>doesn't want indexed</em> — often because those paths are sensitive.</p>
 <h3>Parameter discovery</h3>
 <p>Finding hidden parameters an endpoint quietly accepts — beyond what's visible in the UI — is its own valuable recon subtask, since apps frequently support debug flags, legacy parameters, or admin-only options that were never removed from the code even after the corresponding UI was:</p>
-<pre><code class="language-bash"># Fuzz for hidden GET parameters against a known endpoint:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Fuzz for hidden GET parameters against a known endpoint:
 ffuf -u "https://example.com/profile?FUZZ=1" -w /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt -fs &lt;baseline-response-size&gt;
 
 # Or the purpose-built tool:
 arjun -u https://example.com/profile
-</code></pre>
+</code></pre></div>
 <p>A parameter like <code>?debug=true</code>, <code>?admin=1</code>, or <code>?format=xml</code> that the UI never sends can sometimes unlock behaviour the developers assumed was safely hidden simply because nothing in the visible interface exposed it.</p>
-<h2>Building a recon pipeline</h2>
+<h2 id="building-a-recon-pipeline">Building a recon pipeline</h2>
 <p>Professional recon chains multiple tools together, each feeding the next:</p>
 <p>You'll build a real, automated version of this exact pipeline in Path 15 (Bug Bounty) using your Python and Bash skills from Paths 03–04.</p>
-<h2>What you're actually looking for</h2>
+<h2 id="what-you-re-actually-looking-for">What you're actually looking for</h2>
 <p>Recon isn't just "collect data" — it's collecting data <strong>with specific questions in mind</strong>:</p>
 <ul>
 <li>What subdomains exist that the "main" site doesn't link to? (staging, dev, admin, api, internal tools accidentally exposed)</li>
@@ -217,16 +231,16 @@ arjun -u https://example.com/profile
 <li>What did the site look like historically that might reveal old, forgotten functionality still technically live?</li>
 <li>Are there any exposed files that shouldn't be (<code>.git/</code>, <code>.env</code>, backup files like <code>.sql</code>, <code>.bak</code>)?</li>
 </ul>
-<h2>JavaScript source mining</h2>
+<h2 id="javascript-source-mining">JavaScript source mining</h2>
 <p>Modern SPAs (Path 05's web-anatomy lesson) ship most of their logic as downloadable JavaScript bundles — which means those bundles are, functionally, a map of the entire application handed directly to anyone who looks. Downloading and searching every JS file a site loads for API endpoint strings, feature-flag names, and even leftover comments is a distinct, high-value recon step:</p>
-<pre><code class="language-bash"># Download every JS file a site references, then grep for interesting strings:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Download every JS file a site references, then grep for interesting strings:
 katana -u https://example.com -jc -o urls.txt
 grep -oE '"/api/[a-zA-Z0-9/_-]+"' *.js | sort -u
-</code></pre>
+</code></pre></div>
 <p>Tools like <strong>LinkFinder</strong> and <strong>SecretFinder</strong> automate exactly this — scanning JS for endpoint-shaped strings and accidentally-committed API keys/tokens respectively. This is the automated, at-scale version of the manual Sources-panel searching from Path 05's DevTools lab, and it consistently turns up endpoints the site's own visible navigation never links to.</p>
-<h2>🧪 Lab — Full recon pass on a legal target</h2>
+<h2 id="lab-full-recon-pass-on-a-legal-target">🧪 Lab — Full recon pass on a legal target</h2>
 <p>Run this full chain against <code>testphp.vulnweb.com</code> (a legal public target) or a target you're authorised to test:</p>
-<pre><code class="language-bash"># 1. DNS and WHOIS
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># 1. DNS and WHOIS
 whois testphp.vulnweb.com
 dig testphp.vulnweb.com ANY
 
@@ -243,11 +257,11 @@ gobuster dir -u http://testphp.vulnweb.com \
 
 # 5. Review findings
 cat gobuster-results.txt
-</code></pre>
+</code></pre></div>
 <p>Write a short summary of what you learned: technologies detected, interesting paths found, anything that surprised you. This is exactly the kind of summary that opens a real penetration test report.</p>
 <p>Active recon tools generate real traffic against real servers. Only ever run active techniques (brute-forcing, crawling, scanning) against targets you explicitly own or have written authorization to test — like the practice targets linked throughout this course. Passive recon (WHOIS, crt.sh, Wayback Machine, Shodan searches) is generally lower-risk since you're querying third-party public records, not the target directly — but always respect each service's own terms of use.</p>
 <p>Why are Certificate Transparency logs (crt.sh) such a powerful passive subdomain enumeration technique?</p>
-<details><summary>Show answer</summary>Every publicly-trusted TLS certificate issued by any Certificate Authority is <strong>permanently and publicly logged</strong> as part of the CT system (designed to prevent fraudulently-issued certificates). Since getting HTTPS on a subdomain requires a certificate, this means virtually every subdomain that's ever had HTTPS enabled — including old, forgotten, or supposedly "hidden" ones — is discoverable in these logs, with zero direct interaction with the target required.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Every publicly-trusted TLS certificate issued by any Certificate Authority is <strong>permanently and publicly logged</strong> as part of the CT system (designed to prevent fraudulently-issued certificates). Since getting HTTPS on a subdomain requires a certificate, this means virtually every subdomain that's ever had HTTPS enabled — including old, forgotten, or supposedly "hidden" ones — is discoverable in these logs, with zero direct interaction with the target required.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Passive / active recon</strong> — without vs with direct interaction with the target.</li>
 <li><strong>Certificate Transparency (CT) logs</strong> — public, permanent record of issued TLS certificates.</li>
@@ -255,7 +269,7 @@ cat gobuster-results.txt
 <li><strong>Directory brute-forcing</strong> — trying wordlists of paths against a live target.</li>
 <li><strong>Technology fingerprinting</strong> — identifying frameworks/CMS/libraries in use.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Recon splits into passive (invisible, third-party sources) and active (direct interaction).</li>
 <li>Subdomain enumeration via CT logs is one of the highest-value passive techniques.</li>
@@ -273,7 +287,8 @@ cat gobuster-results.txt
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/path-traversal-basics.html">Path Traversal Basics</a></p>
 <nav class="pager"><a href="/lesson/11-web-security/burp-setup.html">← Burp Suite &amp; PortSwigger</a><a href="/lesson/11-web-security/path-traversal-basics.html">Path Traversal Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,39 +119,53 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Your first Python program</nav>
-    <div class="md" id="content"><article><h1>Your first Python program</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html" aria-current="page">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.8 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Your first Python program</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#step-1-where-to-write">Step 1 — Where to write</a></li><li><a href="#step-2-hello-world">Step 2 — Hello world</a></li><li><a href="#step-3-input-and-output">Step 3 — Input and output</a></li><li><a href="#step-4-comments-and-doc">Step 4 — Comments and doc</a></li><li><a href="#step-5-errors-and-how-to-read-them">Step 5 — Errors and how to read them</a></li><li><a href="#step-6-reading-and-writing-files">Step 6 — Reading and writing files</a></li><li><a href="#step-7-modules-and-imports">Step 7 — Modules and imports</a></li><li><a href="#step-8-a-tiny-password-hash-lookup">Step 8 — A tiny password-hash lookup</a></li><li><a href="#common-beginner-tripwires">Common beginner tripwires</a></li><li><a href="#lab-small-challenges">🧪 Lab — Small challenges</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Small, complete, from-scratch: this lesson walks the whole write → save → run → fix cycle for a real program. If you follow along in Kali, by the end you'll have written and run five little programs of your own.</p>
-<h2>Step 1 — Where to write</h2>
+<h2 id="step-1-where-to-write">Step 1 — Where to write</h2>
 <p>Two options in Kali:</p>
 <p><strong>Option A: A terminal editor.</strong></p>
-<pre><code class="language-bash">mkdir ~/python-labs
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">mkdir ~/python-labs
 cd ~/python-labs
 nano hello.py     # write in nano
-</code></pre>
+</code></pre></div>
 <p><strong>Option B: A GUI editor.</strong> Kali ships with <strong>Mousepad</strong>. VS Code is nicer once you install it (<code>sudo apt install code -y</code>).</p>
 <p>Either works. What matters is <em>saving with a <code>.py</code> extension.</em></p>
-<h2>Step 2 — Hello world</h2>
+<h2 id="step-2-hello-world">Step 2 — Hello world</h2>
 <p>Type this in your editor and save as <code>hello.py</code>:</p>
-<pre><code class="language-python"># hello.py — the traditional first program
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># hello.py — the traditional first program
 print("Hello, KashSec!")
-</code></pre>
+</code></pre></div>
 <p>Save (<code>Ctrl+O</code>, Enter, <code>Ctrl+X</code> in nano). Then run it from the terminal:</p>
-<pre><code class="language-bash">python3 hello.py
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">python3 hello.py
+</code></pre></div>
 <p>You should see:</p>
-<pre><code>Hello, KashSec!
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Hello, KashSec!
+</code></pre></div>
 <p><strong>Congratulations — you're a Python programmer.</strong> No, really. Everything from here is variations on this loop.</p>
-<h2>Step 3 — Input and output</h2>
+<h2 id="step-3-input-and-output">Step 3 — Input and output</h2>
 <p>Replace hello.py with:</p>
-<pre><code class="language-python">name = input("What's your name? ")
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">name = input("What's your name? ")
 print(f"Nice to meet you, {name}!")
-</code></pre>
+</code></pre></div>
 <p>Run it — the terminal now asks for a name.</p>
-<h2>Step 4 — Comments and doc</h2>
-<pre><code class="language-python"># This is a comment — Python ignores it. Use it to explain code.
+<h2 id="step-4-comments-and-doc">Step 4 — Comments and doc</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># This is a comment — Python ignores it. Use it to explain code.
 
 """
 Triple-quoted strings can span
@@ -162,24 +176,24 @@ a 'docstring' — used for documentation.
 
 # Good comments explain WHY, not just WHAT:
 timeout = 5   # 5 seconds is long enough for most local checks
-</code></pre>
+</code></pre></div>
 <p>Habits worth adopting:</p>
 <ul>
 <li><strong>Every script</strong> starts with a docstring saying what it does and how to use it.</li>
 <li>Comments explain <em>why</em> a piece of code exists, not what a line already clearly does.</li>
 </ul>
-<h2>Step 5 — Errors and how to read them</h2>
+<h2 id="step-5-errors-and-how-to-read-them">Step 5 — Errors and how to read them</h2>
 <p>When something breaks, Python tells you what and where. Save this as <code>crash.py</code>:</p>
-<pre><code class="language-python">name = input("Name: ")
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">name = input("Name: ")
 print("Age: " + age)   # oops — 'age' doesn't exist
-</code></pre>
+</code></pre></div>
 <p>Run it, enter a name, and Python shows you:</p>
-<pre><code>Traceback (most recent call last):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Traceback (most recent call last):
   File "crash.py", line 2, in &lt;module&gt;
     print("Age: " + age)
                    ^^^
 NameError: name 'age' is not defined
-</code></pre>
+</code></pre></div>
 <p>Read a traceback <strong>bottom to top</strong>:</p>
 <ol>
 <li><strong>Type of error</strong> (<code>NameError</code>) — the category.</li>
@@ -218,18 +232,18 @@ NameError: name 'age' is not defined
 <p>The oldest trick in programming: sprinkle <code>print()</code> calls to see what's happening at each step. Not glamorous. Extremely effective. Real professionals do this constantly.</p>
 <h3>Handling errors gracefully with try/except</h3>
 <p>Reading tracebacks helps you <em>fix</em> bugs while writing code — but a finished script often needs to <em>anticipate</em> errors that are expected to sometimes happen (a network request timing out, a file that doesn't exist) without crashing entirely. Python's <code>try</code>/<code>except</code> catches an error and lets your script recover instead of dying:</p>
-<pre><code class="language-python">try:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">try:
     response = requests.get(url, timeout=5)
     print(response.status_code)
 except requests.exceptions.Timeout:
     print(f"{url} timed out — skipping")
 except requests.exceptions.ConnectionError:
     print(f"{url} refused connection — skipping")
-</code></pre>
+</code></pre></div>
 <p>This exact pattern is genuinely essential for any recon or scanning script (Path 04's automation lesson, Path 15's recon pipeline) — checking a list of 500 URLs where 10 happen to be offline should skip those 10 gracefully and keep going, not crash the entire run on the first failure.</p>
-<h2>Step 6 — Reading and writing files</h2>
+<h2 id="step-6-reading-and-writing-files">Step 6 — Reading and writing files</h2>
 <p>Files are how your program remembers things between runs. This is the pattern:</p>
-<pre><code class="language-python"># Write to a file:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># Write to a file:
 with open("notes.txt", "w") as f:
     f.write("This is my first Python file write.\n")
     f.write("Second line here.\n")
@@ -243,7 +257,7 @@ print(content)
 with open("notes.txt") as f:
     for line in f:
         print(line.strip())
-</code></pre>
+</code></pre></div>
 <p>The <code>with</code> block automatically closes the file, even if something goes wrong. Always use it.</p>
 <p>File modes:</p>
 <ul>
@@ -252,9 +266,9 @@ with open("notes.txt") as f:
 <li><code>"a"</code> — append</li>
 <li><code>"rb"</code> / <code>"wb"</code> — binary</li>
 </ul>
-<h2>Step 7 — Modules and imports</h2>
+<h2 id="step-7-modules-and-imports">Step 7 — Modules and imports</h2>
 <p>You don't have to write everything from scratch. Python's <strong>standard library</strong> ships with hundreds of modules.</p>
-<pre><code class="language-python">import os
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import os
 import sys
 import hashlib
 import socket
@@ -270,11 +284,11 @@ print(socket.gethostname())     # your hostname
 print(datetime.datetime.now())  # right now
 print(json.dumps({"a": 1}))     # dict → JSON string
 print(random.randint(1, 100))   # random 1–100
-</code></pre>
+</code></pre></div>
 <p>Every one of these is available without installing anything. For libraries not in the standard library, use <code>pip install</code>.</p>
-<h2>Step 8 — A tiny password-hash lookup</h2>
+<h2 id="step-8-a-tiny-password-hash-lookup">Step 8 — A tiny password-hash lookup</h2>
 <p>Try this — save as <code>hash-check.py</code>:</p>
-<pre><code class="language-python"># hash-check.py — hash a password and see what it looks like
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># hash-check.py — hash a password and see what it looks like
 import hashlib
 
 pw = input("Password: ")
@@ -291,9 +305,9 @@ print(f"\nMD5:            {md5}")
 print(f"SHA-1:          {sha1}")
 print(f"SHA-256+salt:   {sha256_salted}")
 print("\n(Never store MD5/SHA-1 for passwords. Use bcrypt/argon2 — Path 10.)")
-</code></pre>
+</code></pre></div>
 <p>You just used a real security library. Path 10 explains why MD5 and SHA-1 are unfit for passwords in detail.</p>
-<h2>Common beginner tripwires</h2>
+<h2 id="common-beginner-tripwires">Common beginner tripwires</h2>
 <ul>
 <li>Forgetting <code>python3 filename.py</code> (running <code>python</code> uses Python 2 on some systems).</li>
 <li>Mixing tabs and spaces in indentation.</li>
@@ -301,7 +315,7 @@ print("\n(Never store MD5/SHA-1 for passwords. Use bcrypt/argon2 — Path 10.)")
 <li>Comparing with <code>=</code> instead of <code>==</code>.</li>
 <li>Forgetting <code>.encode()</code> when you pass a string to a hash function (they take <em>bytes</em>).</li>
 </ul>
-<h2>🧪 Lab — Small challenges</h2>
+<h2 id="lab-small-challenges">🧪 Lab — Small challenges</h2>
 <p>Work through these one by one. Answers hidden — try first.</p>
 <ol>
 <li><strong>Personalised greeter.</strong> Ask for name and favourite tool. Print <code>Hi &lt;name&gt;! Learn &lt;tool&gt; deeply this week.</code></li>
@@ -310,7 +324,7 @@ print("\n(Never store MD5/SHA-1 for passwords. Use bcrypt/argon2 — Path 10.)")
 <li><strong>Line counter.</strong> Ask for a filename, print how many lines it has.</li>
 <li><strong>Palindrome check.</strong> Ask for a word, print whether it's a palindrome.</li>
 </ol>
-<details><summary>Show sample answers</summary><pre><code class="language-python"># 1
+<details><summary>Show sample answers</summary><div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># 1
 name = input("Name: ")
 tool = input("Favourite tool: ")
 print(f"Hi {name}! Learn {tool} deeply this week.")
@@ -338,10 +352,10 @@ with open(path) as f:
 # 5
 w = input("Word: ").lower()
 print("palindrome" if w == w[::-1] else "not a palindrome")
-</code></pre>
+</code></pre></div>
 </details><p>Get the whole set working. That's your Python foundation cemented.</p>
 <p>Which built-in Python function opens a file, and what's the special block that guarantees the file is closed?</p>
-<details><summary>Show answer</summary><code>open()</code> to open a file, wrapped in a <code>with open(...) as f:</code> block to guarantee closure.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>open()</code> to open a file, wrapped in a <code>with open(...) as f:</code> block to guarantee closure.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong><code>.py</code> file</strong> — a Python program on disk.</li>
 <li><strong>Traceback</strong> — Python's error report, read bottom-up.</li>
@@ -349,7 +363,7 @@ print("palindrome" if w == w[::-1] else "not a palindrome")
 <li><strong><code>with</code> block</strong> — auto-cleanup for files, sockets, etc.</li>
 <li><strong>Docstring</strong> — triple-quoted docs at top of file/function.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Write a <code>.py</code> file, run with <code>python3 file.py</code>.</li>
 <li><code>input()</code> reads, <code>print()</code> writes; comments explain <em>why</em>.</li>
@@ -366,7 +380,8 @@ print("palindrome" if w == w[::-1] else "not a palindrome")
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/string-manipulation-regex.html">String manipulation &amp; regex</a></p>
 <nav class="pager"><a href="/lesson/04-python/why-python.html">← Why Python for security</a><a href="/lesson/04-python/string-manipulation-regex.html">String manipulation &amp; regex →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

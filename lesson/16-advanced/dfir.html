@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,59 +119,73 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/16-advanced/">Path 16 — Advanced Cyber Topics</a> · Digital forensics &amp; IR</nav>
-    <div class="md" id="content"><article><h1>Digital forensics &amp; incident response</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 16: Advanced Cyber Topics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/16-advanced/linux-privesc.html">16.1 Linux privilege escalation</a></li><li><a href="/lesson/16-advanced/linux-privesc-tools-deep-dive.html">16.2 Linux privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/windows-privesc.html">16.3 Windows privilege escalation</a></li><li><a href="/lesson/16-advanced/windows-privesc-tools-deep-dive.html">16.4 Windows privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/active-directory.html">16.5 Active Directory attacks</a></li><li><a href="/lesson/16-advanced/kerberos-attacks-deep-dive.html">16.6 Kerberos attacks, deep dive</a></li><li><a href="/lesson/16-advanced/ad-persistence-and-detection.html">16.7 AD persistence &amp; detection</a></li><li><a href="/lesson/16-advanced/cloud-security.html">16.8 Cloud security</a></li><li><a href="/lesson/16-advanced/iam-deep-dive.html">16.9 IAM, deep dive</a></li><li><a href="/lesson/16-advanced/containers-k8s.html">16.10 Containers &amp; Kubernetes</a></li><li><a href="/lesson/16-advanced/kubernetes-attack-paths.html">16.11 Kubernetes attack paths</a></li><li><a href="/lesson/16-advanced/malware-analysis.html">16.12 Malware analysis basics</a></li><li><a href="/lesson/16-advanced/malware-persistence-mechanisms.html">16.13 Malware persistence mechanisms</a></li><li><a href="/lesson/16-advanced/dfir.html" aria-current="page">16.14 Digital forensics &amp; IR</a></li><li><a href="/lesson/16-advanced/threat-hunting-fundamentals.html">16.15 Threat hunting fundamentals</a></li><li><a href="/lesson/16-advanced/specialise.html">16.16 Advanced career paths</a></li><li><a href="/lesson/16-advanced/cloud-security-lab.html">16.17 Cloud Security Lab</a></li><li><a href="/lesson/16-advanced/containers-k8s-lab.html">16.18 Containers &amp; Kubernetes Lab</a></li><li><a href="/lesson/16-advanced/devsecops-lab.html">16.19 DevSecOps Lab</a></li><li><a href="/lesson/16-advanced/dfir-lab.html">16.20 Digital Forensics &amp; IR Lab</a></li><li><a href="/lesson/16-advanced/malware-analysis-lab.html">16.21 Malware Analysis Lab</a></li><li><a href="/lesson/16-advanced/practical-linux-privesc-lab.html">16.22 Practical Linux Privilege Escalation Lab</a></li><li><a href="/lesson/16-advanced/purple-teaming-lab.html">16.23 Purple Teaming Lab</a></li><li><a href="/lesson/16-advanced/threat-hunting-lab.html">16.24 Threat Hunting Lab</a></li><li><a href="/lesson/16-advanced/threat-modeling-lab.html">16.25 Threat Modeling Lab</a></li><li><a href="/lesson/16-advanced/windows-privesc-lab.html">16.26 Windows Privilege Escalation Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/16-advanced/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 16: Advanced Cyber Topics</a> &nbsp;·&nbsp; Sub-lesson 16.14 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Digital forensics &amp; incident response</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-dfir-actually-covers">What DFIR actually covers</a></li><li><a href="#phase-1-preparation">Phase 1: Preparation</a></li><li><a href="#phase-2-detection-analysis">Phase 2: Detection &amp; Analysis</a></li><li><a href="#phase-3-containment">Phase 3: Containment</a></li><li><a href="#phase-4-eradication">Phase 4: Eradication</a></li><li><a href="#phase-5-recovery">Phase 5: Recovery</a></li><li><a href="#phase-6-lessons-learned">Phase 6: Lessons Learned</a></li><li><a href="#building-your-own-dfir-practice-environment">Building your own DFIR practice environment</a></li><li><a href="#lab-a-mini-incident-timeline-exercise">🧪 Lab — A mini incident timeline exercise</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Everything so far in this course has largely been offensive — finding and exploiting weaknesses. <strong>DFIR</strong> flips the perspective: when a real incident happens, how do you figure out exactly what occurred, contain it, and recover — while preserving evidence properly enough to support legal or insurance action if needed?</p>
-<h2>What DFIR actually covers</h2>
+<h2 id="what-dfir-actually-covers">What DFIR actually covers</h2>
 <p><strong>DFIR</strong> combines two closely related disciplines:</p>
 <ul>
 <li><strong>Digital Forensics</strong> — the rigorous, evidence-preserving process of examining digital systems to reconstruct what happened.</li>
 <li><strong>Incident Response (IR)</strong> — the operational process of detecting, containing, eradicating, and recovering from a security incident.</li>
 </ul>
 <p>This six-phase model (based on NIST's incident response framework) is the DFIR analogue of Path 14's five-phase penetration testing methodology — a repeatable, professional structure rather than ad-hoc firefighting.</p>
-<h2>Phase 1: Preparation</h2>
+<h2 id="phase-1-preparation">Phase 1: Preparation</h2>
 <p>Everything done <strong>before</strong> an incident occurs to make response actually possible:</p>
 <ul>
 <li>Logging properly configured and centralised (recall Path 12.5's SIEM concepts) — you cannot investigate what wasn't logged.</li>
 <li>An incident response plan, with clear roles and escalation paths, documented and rehearsed <strong>before</strong> a real crisis.</li>
 <li>Baseline system images/configurations documented, so "what's different from normal" can actually be determined.</li>
 </ul>
-<h2>Phase 2: Detection &amp; Analysis</h2>
+<h2 id="phase-2-detection-analysis">Phase 2: Detection &amp; Analysis</h2>
 <p>Recognising that an incident is actually occurring — often via the SIEM alerts and correlation rules from Path 12.5, or an external notification (a customer report, a law enforcement tip, a bug bounty report per Path 15 revealing active exploitation).</p>
 <h3>The forensic principle: preserve, then analyse — never the reverse</h3>
 <p>Never analyse original evidence directly — always work from a <strong>verified forensic copy</strong>, preserving the original completely untouched. Investigating directly on a live, compromised system risks altering timestamps, overwriting deleted-but-recoverable data, or destroying evidence needed for legal proceedings.</p>
-<pre><code class="language-bash"># Creating a forensic disk image with proper integrity verification:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Creating a forensic disk image with proper integrity verification:
 dd if=/dev/sdb of=evidence-image.dd bs=4M status=progress
 sha256sum /dev/sdb &gt; original-hash.txt
 sha256sum evidence-image.dd &gt; image-hash.txt
 # Compare — they MUST match, proving the image is a perfect, unaltered copy
-</code></pre>
+</code></pre></div>
 <p>This hash-verification step directly echoes Path 03.6's file integrity lesson — here applied with legal, evidentiary weight. A mismatched hash means the image cannot be trusted as an accurate representation of the original evidence.</p>
 <h3>Chain of custody</h3>
 <p>For any incident with potential legal consequences, a documented <strong>chain of custody</strong> records exactly who handled evidence, when, and what was done to it at every step — essential for evidence to remain admissible if a case ever goes to court, and generally good practice even when litigation isn't anticipated.</p>
 <h3>Memory forensics</h3>
 <p>Live system memory (RAM) contains enormously valuable, entirely <strong>volatile</strong> evidence — running processes, network connections, encryption keys, and malware that may never touch disk at all (recall Path 10.4's "fileless malware" concept):</p>
-<pre><code class="language-bash"># Capturing memory for later analysis (must happen BEFORE shutting down
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Capturing memory for later analysis (must happen BEFORE shutting down
 # a potentially-compromised system, since RAM contents are lost on power-off):
 # Using tools like FTK Imager, WinPMEM, or LiME (Linux Memory Extractor)
 
 # Analysing a memory capture with Volatility (the standard memory forensics framework):
 volatility3 -f memory-dump.raw windows.pslist
 volatility3 -f memory-dump.raw windows.netscan
-</code></pre>
+</code></pre></div>
 <p><strong>Volatility</strong> lets you reconstruct running processes, network connections, and even extract injected malicious code directly from a memory image — often revealing far more than disk-based analysis alone, especially against sophisticated, memory-resident threats.</p>
 <h3>Timeline analysis</h3>
 <p>Reconstructing <strong>exactly</strong> what happened, in order, across the incident:</p>
-<pre><code class="language-bash"># log2timeline/plaso — builds a unified, chronological timeline from
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># log2timeline/plaso — builds a unified, chronological timeline from
 # many different log sources and filesystem metadata simultaneously:
 log2timeline.py timeline.plaso /path/to/evidence-image.dd
 psort.py -o l2tcsv -w timeline.csv timeline.plaso
-</code></pre>
+</code></pre></div>
 <p>A properly-built timeline directly answers the questions every stakeholder asks first: <em>when did the attacker first gain access? What did they do, and in what order? When were they finally contained?</em> — precisely mapping onto the kill chain concept from Path 10.3, now reconstructed from real evidence rather than theorised in the abstract.</p>
 <h3>Sysmon — Windows endpoint logging that actually helps</h3>
 <p>Default Windows event logging is notoriously thin for real investigative work — <strong>Sysmon (System Monitor)</strong>, a free Sysinternals tool, fills that gap by logging far richer, forensically useful detail: every process creation with its full command line and parent process, every network connection, every file creation of interest, and every registry modification, all with configurable filtering to keep log volume manageable:</p>
-<pre><code class="language-xml">&lt;!-- A minimal Sysmon config snippet logging process creation with command lines --&gt;
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">xml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-xml">&lt;!-- A minimal Sysmon config snippet logging process creation with command lines --&gt;
 &lt;Sysmon schemaversion="4.90"&gt;
   &lt;EventFiltering&gt;
     &lt;ProcessCreate onmatch="exclude"&gt;
@@ -179,20 +193,20 @@ psort.py -o l2tcsv -w timeline.csv timeline.plaso
     &lt;/ProcessCreate&gt;
   &lt;/EventFiltering&gt;
 &lt;/Sysmon&gt;
-</code></pre>
+</code></pre></div>
 <p>Once deployed, Sysmon events (visible in Windows Event Viewer or, far more usefully, shipped to a SIEM per Path 12.5) let an investigator answer exactly the kind of question a timeline reconstruction needs: which process spawned <code>powershell.exe</code> with a suspicious base64-encoded argument, and what did that process do next. This is precisely the kind of preparation-phase investment — deploying rich logging <em>before</em> an incident, not scrambling to enable it during one — that separates organisations who can actually investigate an incident from those left guessing.</p>
-<h2>Phase 3: Containment</h2>
+<h2 id="phase-3-containment">Phase 3: Containment</h2>
 <p>Stopping the incident from causing further damage, <strong>while preserving evidence</strong> wherever possible:</p>
 <ul>
 <li><strong>Short-term containment</strong> — immediate isolation (network segmentation, Path 12.1's concept, applied urgently) to stop active damage without necessarily destroying evidence.</li>
 <li><strong>Long-term containment</strong> — more thorough measures (rebuilding affected systems from clean images, rotating all potentially-compromised credentials) while a permanent fix is prepared.</li>
 </ul>
 <p>For AD-specific incidents (Path 16.3), this is exactly where the <strong>KRBTGT password rotation (twice)</strong> becomes critical — without it, an attacker who's forged a Golden Ticket retains persistent access even after every other containment step.</p>
-<h2>Phase 4: Eradication</h2>
+<h2 id="phase-4-eradication">Phase 4: Eradication</h2>
 <p>Completely removing the attacker's presence — every backdoor, every persistence mechanism (recall Path 14.6's persistence concept, now from the defender's side), every malicious account created.</p>
-<h2>Phase 5: Recovery</h2>
+<h2 id="phase-5-recovery">Phase 5: Recovery</h2>
 <p>Restoring systems to normal operation, ideally from known-clean backups (Path 10.7's 3-2-1 backup rule proving its full value here), with enhanced monitoring during the recovery period specifically watching for any signs the attacker retained access despite eradication efforts.</p>
-<h2>Phase 6: Lessons Learned</h2>
+<h2 id="phase-6-lessons-learned">Phase 6: Lessons Learned</h2>
 <p>A genuinely critical, often-skipped final phase: a <strong>blameless post-incident review</strong> answering:</p>
 <ul>
 <li>How did the attacker actually get in? (Root cause, not just symptoms.)</li>
@@ -200,31 +214,31 @@ psort.py -o l2tcsv -w timeline.csv timeline.plaso
 <li>What specific, concrete changes will prevent a recurrence?</li>
 </ul>
 <p>This feeds directly back into Phase 1's preparation for the <em>next</em> incident — DFIR is a continuous cycle, not a one-time linear process.</p>
-<h2>Building your own DFIR practice environment</h2>
-<pre><code class="language-bash"># SANS SIFT Workstation — a free, pre-configured Linux distribution
+<h2 id="building-your-own-dfir-practice-environment">Building your own DFIR practice environment</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># SANS SIFT Workstation — a free, pre-configured Linux distribution
 # with the full standard DFIR toolkit already installed:
 # (Volatility, log2timeline/plaso, Autopsy, and more)
 
 # Autopsy — a free, GUI-based digital forensics platform, good starting
 # point for disk image analysis specifically:
 autopsy
-</code></pre>
-<h2>🧪 Lab — A mini incident timeline exercise</h2>
+</code></pre></div>
+<h2 id="lab-a-mini-incident-timeline-exercise">🧪 Lab — A mini incident timeline exercise</h2>
 <p>Using your Kali VM (treating it as a hypothetical "compromised" system from your earlier Path 14/11 labs):</p>
 <ol>
 <li>Review your own bash history, auth logs, and any files created during previous labs in this course:</li>
 </ol>
-<pre><code class="language-bash">cat ~/.bash_history
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cat ~/.bash_history
 sudo cat /var/log/auth.log 2&gt;/dev/null || sudo journalctl -u ssh
 find / -newer /etc/hostname -type f 2&gt;/dev/null | head -50
-</code></pre>
+</code></pre></div>
 <ol>
 <li>Attempt to reconstruct a rough timeline: when did you first gain a foothold in your Metasploitable labs (Path 14.5)? What commands did you run afterward, in what order?</li>
 <li>Write a short "incident summary" as if this were a genuine investigation — what happened, when, and what containment/eradication steps would you recommend if this had been a real, unauthorized compromise.</li>
 </ol>
 <p>This exercise — looking at your <strong>own</strong> prior lab activity through a forensic investigator's lens — is a genuinely effective way to internalise how much (or how little) evidence ordinary system usage leaves behind, directly informing both your offensive OPSEC awareness and your defensive logging priorities going forward.</p>
 <p>Why must a forensic investigator always work from a verified disk image copy rather than analysing the original, potentially-compromised system directly?</p>
-<details><summary>Show answer</summary>Analysing a live system directly risks <strong>altering evidence</strong> — accessing files changes their access timestamps, running additional processes could overwrite deleted-but-recoverable data in unallocated disk space, and any interaction with a potentially still-active attacker's tooling could trigger anti-forensic or destructive behaviour. Working from a <strong>hash-verified copy</strong> preserves the original completely untouched, ensuring the evidence remains both accurate and legally admissible if the incident ever leads to legal or insurance proceedings, while still allowing thorough, even destructive, analysis techniques on the copy itself.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Analysing a live system directly risks <strong>altering evidence</strong> — accessing files changes their access timestamps, running additional processes could overwrite deleted-but-recoverable data in unallocated disk space, and any interaction with a potentially still-active attacker's tooling could trigger anti-forensic or destructive behaviour. Working from a <strong>hash-verified copy</strong> preserves the original completely untouched, ensuring the evidence remains both accurate and legally admissible if the incident ever leads to legal or insurance proceedings, while still allowing thorough, even destructive, analysis techniques on the copy itself.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>DFIR</strong> — Digital Forensics and Incident Response, combining evidence-preservation with operational incident handling.</li>
 <li><strong>Chain of custody</strong> — documented record of who handled evidence and when, essential for legal admissibility.</li>
@@ -232,7 +246,7 @@ find / -newer /etc/hostname -type f 2&gt;/dev/null | head -50
 <li><strong>Timeline analysis / log2timeline</strong> — reconstructing chronological incident events from multiple log sources.</li>
 <li><strong>IOC (Indicator of Compromise)</strong> — revisited from Path 16.6, the artifacts extracted during DFIR feeding detection efforts elsewhere.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>DFIR's six-phase model (preparation through lessons learned) mirrors Path 14's methodology, applied to defensive incident handling.</li>
 <li>The cardinal forensic principle: always work from a verified, hash-matched copy, never the original evidence directly.</li>
@@ -249,7 +263,8 @@ find / -newer /etc/hostname -type f 2&gt;/dev/null | head -50
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/16-advanced/threat-hunting-fundamentals.html">Threat hunting fundamentals</a></p>
 <nav class="pager"><a href="/lesson/16-advanced/malware-persistence-mechanisms.html">← Malware persistence mechanisms</a><a href="/lesson/16-advanced/threat-hunting-fundamentals.html">Threat hunting fundamentals →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

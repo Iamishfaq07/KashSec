@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,36 +119,50 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · Web caching basics</nav>
-    <div class="md" id="content"><article><h1>Web caching basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html" aria-current="page">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.15 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Web caching basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-caching-exists">Why caching exists</a></li><li><a href="#the-layers-where-caching-actually-happens">The layers where caching actually happens</a></li><li><a href="#cache-control-headers-telling-everyone-how-long-to-keep-a-copy">Cache-Control headers: telling everyone how long to keep a copy</a></li><li><a href="#cache-poisoning-manipulating-what-gets-cached">Cache poisoning: manipulating what gets cached</a></li><li><a href="#why-this-matters-for-security-assessment-specifically">Why this matters for security assessment specifically</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The web-anatomy lesson gave you the full picture of a modern web app's pieces. This lesson covers a piece that sits <em>between</em> those pieces, often invisibly: <strong>caching</strong> — storing a copy of content so it doesn't need to be regenerated or re-fetched every single time, and the real security considerations that come with it.</p>
-<h2>Why caching exists</h2>
+<h2 id="why-caching-exists">Why caching exists</h2>
 <p>Regenerating a page from scratch, or re-fetching the same unchanged file over the network, on every single request wastes both time and server resources. <strong>Caching</strong> stores a copy of content somewhere faster to access than the original source, serving that copy for subsequent requests instead of repeating the full work.</p>
-<h2>The layers where caching actually happens</h2>
+<h2 id="the-layers-where-caching-actually-happens">The layers where caching actually happens</h2>
 <ul>
 <li><strong>Browser cache</strong> — your own browser stores copies of images, stylesheets, and scripts locally, so revisiting a site doesn't re-download everything</li>
 <li><strong>CDN (Content Delivery Network)</strong> — a globally distributed network of servers caching content geographically close to each user, reducing latency and load on the origin server</li>
 <li><strong>Server-side cache</strong> — the application itself caching expensive database queries or computed results in memory, avoiding repeated work for identical requests</li>
 </ul>
-<h2>Cache-Control headers: telling everyone how long to keep a copy</h2>
-<pre><code>Cache-Control: public, max-age=3600
+<h2 id="cache-control-headers-telling-everyone-how-long-to-keep-a-copy">Cache-Control headers: telling everyone how long to keep a copy</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Cache-Control: public, max-age=3600
 Cache-Control: private, no-store
-</code></pre>
+</code></pre></div>
 <p><code>public</code> means any cache (browser, CDN) can store this response; <code>private</code> restricts caching to the browser only; <code>no-store</code> means don't cache this at all — genuinely important for anything containing sensitive, per-user data.</p>
 <p>A page containing one user's private account information, accidentally served with caching headers permitting a CDN or shared cache to store it, can result in a <em>different</em> user later receiving that cached, personalized response meant for someone else entirely — a genuine, documented real-world vulnerability category. Sensitive or personalized responses should always be marked <code>private</code> or <code>no-store</code>, never left to a permissive default.</p>
-<h2>Cache poisoning: manipulating what gets cached</h2>
+<h2 id="cache-poisoning-manipulating-what-gets-cached">Cache poisoning: manipulating what gets cached</h2>
 <p><strong>Cache poisoning</strong> is an attack where an attacker manipulates a request in a way that causes a <em>malicious</em> response to get cached and subsequently served to other, legitimate users — turning a caching layer meant to improve performance into a mechanism for distributing an attacker-controlled response at scale. This is a genuinely serious vulnerability class precisely because a single successful poisoning attempt can affect every user who subsequently receives the cached, malicious response, not just the original attacker's own request.</p>
-<h2>Why this matters for security assessment specifically</h2>
+<h2 id="why-this-matters-for-security-assessment-specifically">Why this matters for security assessment specifically</h2>
 <p>Understanding caching layers explains a subtle but real class of finding: a vulnerability fix deployed to the origin server doesn't necessarily take effect immediately for every user, if a CDN or browser is still serving a stale, cached, pre-fix response — genuinely relevant when verifying that a reported security fix has actually, fully propagated.</p>
 <p>Why is serving a page containing one user's private data with <code>Cache-Control: public</code> a genuinely serious vulnerability, rather than just a minor performance-related mistake?</p>
-<details><summary>Show answer</summary><code>Cache-Control: public</code> explicitly tells every caching layer along the way — the browser, and critically, any shared CDN or intermediate cache — that this specific response is safe to store and reuse for <em>other</em> requests, not just the one that originally generated it. If that response actually contains one specific user's private, personalized data, a subsequent, completely different user requesting the same URL could receive the <em>first user's cached private data</em> instead of their own — a genuine cross-user information disclosure vulnerability, not a performance issue at all. This is exactly why personalized or sensitive responses need explicit <code>private</code> or <code>no-store</code> directives: caching's default assumption is that identical requests should get identical, shareable responses, which is fundamentally the wrong assumption for anything containing per-user, private information.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>Cache-Control: public</code> explicitly tells every caching layer along the way — the browser, and critically, any shared CDN or intermediate cache — that this specific response is safe to store and reuse for <em>other</em> requests, not just the one that originally generated it. If that response actually contains one specific user's private, personalized data, a subsequent, completely different user requesting the same URL could receive the <em>first user's cached private data</em> instead of their own — a genuine cross-user information disclosure vulnerability, not a performance issue at all. This is exactly why personalized or sensitive responses need explicit <code>private</code> or <code>no-store</code> directives: caching's default assumption is that identical requests should get identical, shareable responses, which is fundamentally the wrong assumption for anything containing per-user, private information.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>CDN (Content Delivery Network)</strong> — a distributed network of servers caching content geographically close to users.</li>
 <li><strong>Cache-Control header</strong> — an HTTP header specifying how, where, and for how long a response may be cached.</li>
 <li><strong>Cache poisoning</strong> — manipulating a cache into storing and serving a malicious response to other users.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Caching happens at multiple layers (browser, CDN, server-side), each speeding up repeated requests by avoiding redundant work.</li>
 <li>Cache-Control headers determine what may be cached and by whom — personalized or sensitive content must be marked <code>private</code> or <code>no-store</code> to avoid a genuine cross-user data disclosure risk.</li>
@@ -156,7 +170,8 @@ Cache-Control: private, no-store
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/web-frameworks-overview.html">Web Frameworks: An Overview</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/web-anatomy.html">← Anatomy of a web app</a><a href="/lesson/05-web-basics/web-frameworks-overview.html">Web frameworks: an overview →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

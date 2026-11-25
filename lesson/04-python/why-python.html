@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Why Python for security</nav>
-    <div class="md" id="content"><article><h1>Why Python for security</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html" aria-current="page">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.7 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Why Python for security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#python-s-superpowers-for-our-field">Python's superpowers for our field</a></li><li><a href="#the-tools-built-in-python-you-ll-use">The tools built in Python you'll use</a></li><li><a href="#python-2-vs-python-3">Python 2 vs Python 3</a></li><li><a href="#virtual-environments-keep-projects-clean">Virtual environments — keep projects clean</a></li><li><a href="#pip-installing-libraries">pip — installing libraries</a></li><li><a href="#the-shape-of-a-real-security-script">The shape of a real security script</a></li><li><a href="#argparse-proper-command-line-arguments">argparse — proper command-line arguments</a></li><li><a href="#the-python-security-learning-path">The Python security learning path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've written a bit of Python now. Let's zoom out: why is Python <em>the</em> language of security tooling, and what shape do real security scripts take?</p>
-<h2>Python's superpowers for our field</h2>
+<h2 id="python-s-superpowers-for-our-field">Python's superpowers for our field</h2>
 <ul>
 <li><strong>Readable.</strong> You can nearly read Python aloud. That matters when you're revisiting a script months later, or reading someone's exploit.</li>
 <li><strong>Batteries included.</strong> The standard library ships with everything from HTTP clients to hashing to sockets. You'll rarely need to install anything for basic work.</li>
@@ -132,7 +146,7 @@
 <li><strong>Interoperability.</strong> Talks to APIs, shells, C libraries, and databases with ease.</li>
 <li><strong>AI/ML native.</strong> Every modern AI/ML tool lives in Python — matters for Path 18.</li>
 </ul>
-<h2>The tools built in Python you'll use</h2>
+<h2 id="the-tools-built-in-python-you-ll-use">The tools built in Python you'll use</h2>
 <p>Almost every serious open-source security tool is either in Python or has a Python binding:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -183,14 +197,14 @@
 </tr>
 </tbody></table></div>
 <p>Being able to read (and eventually modify) their source is a real advantage.</p>
-<h2>Python 2 vs Python 3</h2>
+<h2 id="python-2-vs-python-3">Python 2 vs Python 3</h2>
 <p>You'll occasionally see Python 2 code online. <strong>Ignore it.</strong> Python 2 reached end-of-life in 2020. Only ever use Python 3.</p>
-<pre><code class="language-bash">python3 --version    # should print something like 3.11.x on Kali
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">python3 --version    # should print something like 3.11.x on Kali
+</code></pre></div>
 <p>If a command online uses just <code>python</code>, replace it with <code>python3</code> to be sure.</p>
-<h2>Virtual environments — keep projects clean</h2>
+<h2 id="virtual-environments-keep-projects-clean">Virtual environments — keep projects clean</h2>
 <p>As you install libraries, they can conflict between projects. The professional habit is a <strong>virtual environment</strong> — an isolated Python installation for one project.</p>
-<pre><code class="language-bash"># Create a venv in a folder called .venv
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Create a venv in a folder called .venv
 python3 -m venv .venv
 
 # Activate it (Linux/Mac):
@@ -204,20 +218,20 @@ pip install requests
 
 # Leave the venv:
 deactivate
-</code></pre>
+</code></pre></div>
 <p>Do this per project. Your future you will thank you.</p>
-<h2>pip — installing libraries</h2>
-<pre><code class="language-bash">pip install requests            # install
+<h2 id="pip-installing-libraries">pip — installing libraries</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">pip install requests            # install
 pip install "requests&gt;=2.31"    # version constraint
 pip install -r requirements.txt # from a file
 pip list                        # what's installed
 pip freeze &gt; requirements.txt   # snapshot current versions
-</code></pre>
+</code></pre></div>
 <p>Most real Python projects have a <code>requirements.txt</code> listing everything they need. Include one when you ship your own scripts.</p>
 <p>Anyone can publish a package to PyPI (Python's public package index) — and attackers have repeatedly published malicious packages with names deliberately similar to popular ones (<code>reqeusts</code> instead of <code>requests</code>), banking on typos, exactly the <strong>typosquatting</strong> concept from Path 00's phishing lesson, applied here to package names instead of domains. Before installing an unfamiliar package, a quick check of its download count, GitHub repo, and recent activity is a cheap, worthwhile habit — directly connecting to the supply chain security material in Path 16's DevSecOps lab and Path 18's LLM supply chain lesson.</p>
-<h2>The shape of a real security script</h2>
+<h2 id="the-shape-of-a-real-security-script">The shape of a real security script</h2>
 <p>Every professional-looking script tends to have this shape. Learn it now:</p>
-<pre><code class="language-python">#!/usr/bin/env python3
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
 """
 port-check.py — Check if a list of ports is open on a target.
 Usage: python3 port-check.py &lt;target&gt; &lt;port1,port2,...&gt;
@@ -253,7 +267,7 @@ def main():
 
 if __name__ == "__main__":
     main()
-</code></pre>
+</code></pre></div>
 <p>Notice these professional touches — copy them in your own scripts:</p>
 <ol>
 <li><strong>Shebang</strong> on line 1.</li>
@@ -265,9 +279,9 @@ if __name__ == "__main__":
 <li><strong><code>main()</code> function</strong>, called only if the script is run directly.</li>
 <li>Reads args from <strong><code>sys.argv</code></strong> (or <code>argparse</code> for anything real).</li>
 </ol>
-<h2>argparse — proper command-line arguments</h2>
+<h2 id="argparse-proper-command-line-arguments">argparse — proper command-line arguments</h2>
 <p>For anything beyond the tiniest script, use <code>argparse</code>:</p>
-<pre><code class="language-python">import argparse
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import argparse
 
 parser = argparse.ArgumentParser(description="Port check tool")
 parser.add_argument("target", help="hostname or IP")
@@ -277,9 +291,9 @@ parser.add_argument("-v", "--verbose", action="store_true")
 args = parser.parse_args()
 
 print(args.target, args.ports, args.timeout, args.verbose)
-</code></pre>
+</code></pre></div>
 <p>You get free <code>--help</code> output and proper handling of missing/invalid arguments.</p>
-<h2>The Python security learning path</h2>
+<h2 id="the-python-security-learning-path">The Python security learning path</h2>
 <ul>
 <li><strong>Weeks 1–4:</strong> finish this path — comfortable with variables, control flow, functions, files, <code>requests</code>, <code>socket</code>.</li>
 <li><strong>Weeks 5–8:</strong> write small tools: a subdomain resolver, a directory brute-forcer, a hash cracker (against hashes you generated yourself).</li>
@@ -287,7 +301,7 @@ print(args.target, args.ports, args.timeout, args.verbose)
 <li><strong>Later:</strong> Scapy for packet crafting (Path 12), Impacket for AD (Path 16), custom exploits (Path 14/11).</li>
 </ul>
 <p>Why should you use a virtual environment for each Python project?</p>
-<details><summary>Show answer</summary>To keep each project's dependencies isolated. Two projects may need different versions of the same library; without venvs they conflict globally. Venvs also make projects reproducible via a <code>requirements.txt</code> lock.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>To keep each project's dependencies isolated. Two projects may need different versions of the same library; without venvs they conflict globally. Venvs also make projects reproducible via a <code>requirements.txt</code> lock.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>pip</strong> — Python's package installer.</li>
 <li><strong>venv</strong> — isolated per-project Python environment.</li>
@@ -295,7 +309,7 @@ print(args.target, args.ports, args.timeout, args.verbose)
 <li><strong>Docstring / type hints</strong> — self-documenting code.</li>
 <li><strong>argparse</strong> — the standard library for CLI arguments.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Python is the security world's default scripting language.</li>
 <li>Use Python 3 only; Python 2 is dead.</li>
@@ -312,7 +326,8 @@ print(args.target, args.ports, args.timeout, args.verbose)
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/first-program.html">Your first Python program</a></p>
 <nav class="pager"><a href="/lesson/04-python/error-handling-exceptions.html">← Error handling &amp; exceptions</a><a href="/lesson/04-python/first-program.html">Your first Python program →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

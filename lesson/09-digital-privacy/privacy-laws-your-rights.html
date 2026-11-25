@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · Privacy Laws &amp; Your Rights</nav>
-    <div class="md" id="content"><article><h1>Privacy Laws &amp; Your Rights</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html" aria-current="page">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.10 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Privacy Laws &amp; Your Rights</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#gdpr-the-eu-s-general-data-protection-regulation">GDPR: the EU's General Data Protection Regulation</a></li><li><a href="#ccpa-cpra-california-s-privacy-law-and-the-us-patchwork">CCPA/CPRA: California's privacy law, and the US patchwork</a></li><li><a href="#why-this-matters-even-if-you-re-not-in-the-eu-or-california">Why this matters even if you're not in the EU or California</a></li><li><a href="#how-to-actually-exercise-these-rights-in-practice">How to actually exercise these rights in practice</a></li><li><a href="#hands-on-lab-exercise-a-real-right">🧪 Hands-on lab — exercise a real right</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The data-broker lesson mentioned that legal standing for opt-outs varies significantly by location. This lesson explains why, covering the actual privacy laws that give individuals concrete, enforceable rights over their own data — directly complementing Path 01's laws-and-ethics lesson, which focused on what's illegal to <em>do</em> rather than what rights you personally <em>have</em>.</p>
 <p>:::</p>
-<h2>GDPR: the EU's General Data Protection Regulation</h2>
+<h2 id="gdpr-the-eu-s-general-data-protection-regulation">GDPR: the EU's General Data Protection Regulation</h2>
 <p>The <strong>GDPR</strong>, effective since 2018, is widely considered the most comprehensive privacy law in the world, applying to any organization processing the personal data of EU residents — regardless of where that organization itself is based. Its core individual rights include:</p>
 <ul>
 <li><strong>Right to access</strong> — the right to request a copy of exactly what personal data an organization holds about you</li>
@@ -132,11 +146,11 @@
 <li><strong>Right to data portability</strong> — the right to receive your data in a usable, transferable format</li>
 <li><strong>Right to object</strong> — the right to opt out of certain uses of your data, including for advertising purposes</li>
 </ul>
-<h2>CCPA/CPRA: California's privacy law, and the US patchwork</h2>
+<h2 id="ccpa-cpra-california-s-privacy-law-and-the-us-patchwork">CCPA/CPRA: California's privacy law, and the US patchwork</h2>
 <p>Unlike the EU's single comprehensive law, the US has no single federal privacy law — instead, a growing patchwork of state-level laws, led by <strong>California's CCPA/CPRA</strong>, which grants California residents rights broadly similar to GDPR's: the right to know what data is collected, the right to delete it, and the right to opt out of its sale — directly relevant to the data-broker lesson's opt-out process, since CCPA gives California residents specific legal leverage many other US residents currently lack. Several other US states have since passed similar laws, though the specific rights and coverage vary state by state.</p>
-<h2>Why this matters even if you're not in the EU or California</h2>
+<h2 id="why-this-matters-even-if-you-re-not-in-the-eu-or-california">Why this matters even if you're not in the EU or California</h2>
 <p>Many organizations, facing the practical complexity of applying different privacy standards to different users, choose to extend GDPR-level or CCPA-level protections to <em>all</em> users globally rather than building separate systems per jurisdiction — meaning you may benefit from rights technically written for a different region's residents, even without formally qualifying for them. It's still worth checking a specific organization's actual privacy policy rather than assuming this is universal.</p>
-<h2>How to actually exercise these rights in practice</h2>
+<h2 id="how-to-actually-exercise-these-rights-in-practice">How to actually exercise these rights in practice</h2>
 <ol>
 <li><strong>Locate the organization's privacy policy</strong> — required by law to describe how to submit a data request in any jurisdiction with these protections</li>
 <li><strong>Submit a formal request</strong> — typically a "Data Subject Access Request" (GDPR) or a "Do Not Sell/Share My Personal Information" request (CCPA), often through a dedicated form or email address the privacy policy specifies</li>
@@ -145,20 +159,20 @@
 <p>:::challenge Evaluate a real scenario
 A US resident living in a state without its own specific privacy law submits a GDPR-style data deletion request to a large multinational company they've never directly interacted with, having only encountered the company's advertising through a third-party site.</p>
 <details><summary>Hint</summary>Does the person's location alone determine whether they have any right to make this request, or does the company's own policy choice matter too?</details>
-<details><summary>Show answer</summary>Whether this request succeeds depends on the specific company's privacy policy, not solely on the requester's jurisdiction — exactly the "extended protections" pattern this lesson described. Some large multinational companies, for the practical reasons this lesson explained, apply GDPR-equivalent rights to all users globally regardless of location, in which case this request would likely be honored despite the requester not being an EU resident. Other companies apply protections strictly by jurisdiction, in which case this specific requester might not have a legally enforceable right to insist on deletion, though many companies will still honor the request as a matter of goodwill or simplicity even without a strict legal obligation to do so. Checking the specific company's actual privacy policy, rather than assuming either outcome, is the only way to know for certain.</details><h2>🧪 Hands-on lab — exercise a real right</h2>
+<details><summary>Show answer</summary>Whether this request succeeds depends on the specific company's privacy policy, not solely on the requester's jurisdiction — exactly the "extended protections" pattern this lesson described. Some large multinational companies, for the practical reasons this lesson explained, apply GDPR-equivalent rights to all users globally regardless of location, in which case this request would likely be honored despite the requester not being an EU resident. Other companies apply protections strictly by jurisdiction, in which case this specific requester might not have a legally enforceable right to insist on deletion, though many companies will still honor the request as a matter of goodwill or simplicity even without a strict legal obligation to do so. Checking the specific company's actual privacy policy, rather than assuming either outcome, is the only way to know for certain.</details><h2 id="hands-on-lab-exercise-a-real-right">🧪 Hands-on lab — exercise a real right</h2>
 <p>Pick one online service you actively use, locate its privacy policy, and identify exactly how to submit a data access or deletion request under whichever privacy law applies to you (or that the company has chosen to extend globally). You don't need to actually submit the request — just confirm you could, and note how straightforward or difficult the process actually is.</p>
 <ol>
 <li>What's the key structural difference between how the EU and the US approach privacy law?</li>
 <li>Name two specific rights GDPR grants individuals.</li>
 <li>Why might someone outside the EU or California still benefit from GDPR- or CCPA-level protections in practice?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>GDPR (General Data Protection Regulation)</strong> — the EU's comprehensive privacy law, applying to any organization processing EU residents' data.</li>
 <li><strong>CCPA/CPRA</strong> — California's state-level privacy law, granting residents rights to know, delete, and opt out of the sale of their data.</li>
 <li><strong>Data Subject Access Request (DSAR)</strong> — a formal request under GDPR (or similar laws) for an organization to disclose what personal data it holds about you.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Privacy law gives individuals concrete, often legally enforceable rights over their own data — GDPR's comprehensive EU-wide protections and the growing US state-level patchwork led by California's CCPA both grant meaningful rights to access, delete, and opt out of the sale of personal information, directly strengthening the practical leverage behind the data-broker opt-out process from the previous lesson. Many organizations extend these protections globally for practical reasons, meaning it's worth checking a specific privacy policy rather than assuming your jurisdiction determines your rights either way.</p>
 <h3>References</h3>
 <ul>
@@ -167,7 +181,8 @@ A US resident living in a state without its own specific privacy law submits a G
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/09-digital-privacy/privacy-settings-audit.html">Privacy Settings Audit</a></p>
 <nav class="pager"><a href="/lesson/09-digital-privacy/identity-theft-protection.html">← Identity Theft Protection</a><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">Privacy Settings Audit →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

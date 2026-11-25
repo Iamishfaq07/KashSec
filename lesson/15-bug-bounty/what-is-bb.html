@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · What is a bug bounty?</nav>
-    <div class="md" id="content"><article><h1>What is bug bounty hunting?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html" aria-current="page">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.1 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is bug bounty hunting?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-core-model">The core model</a></li><li><a href="#bug-bounty-vs-traditional-penetration-testing">Bug bounty vs. traditional penetration testing</a></li><li><a href="#why-organisations-run-bug-bounty-programs">Why organisations run bug bounty programs</a></li><li><a href="#why-individuals-pursue-bug-bounty-hunting">Why individuals pursue bug bounty hunting</a></li><li><a href="#the-major-platforms">The major platforms</a></li><li><a href="#severity-and-reward-structures">Severity and reward structures</a></li><li><a href="#a-realistic-picture-managing-expectations">A realistic picture — managing expectations</a></li><li><a href="#vdps-vs-paid-bounty-programs-a-distinction-worth-knowing">VDPs vs paid bounty programs — a distinction worth knowing</a></li><li><a href="#the-legal-and-ethical-framework-reinforced">The legal and ethical framework, reinforced</a></li><li><a href="#lab-explore-real-bug-bounty-programs">🧪 Lab — Explore real bug bounty programs</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 14 gave you the formal, contracted penetration testing model. Bug bounty is a different, increasingly dominant model for the same underlying goal — and it's where much of the individual, self-directed side of this entire field now lives.</p>
-<h2>The core model</h2>
+<h2 id="the-core-model">The core model</h2>
 <p>A <strong>bug bounty program</strong> is an ongoing, standing invitation from an organisation for <strong>any</strong> researcher (not just contracted testers) to find and responsibly report vulnerabilities in their defined scope, in exchange for a <strong>reward</strong> — typically money, but sometimes recognition/swag for lower-severity findings.</p>
-<h2>Bug bounty vs. traditional penetration testing</h2>
+<h2 id="bug-bounty-vs-traditional-penetration-testing">Bug bounty vs. traditional penetration testing</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -161,21 +175,21 @@
 </tr>
 </tbody></table></div>
 <p>Neither model replaces the other — most mature security programs run <strong>both</strong>: periodic formal pentests for systematic, deep coverage, plus an ongoing bug bounty program for continuous, crowdsourced coverage between those formal engagements.</p>
-<h2>Why organisations run bug bounty programs</h2>
+<h2 id="why-organisations-run-bug-bounty-programs">Why organisations run bug bounty programs</h2>
 <ul>
 <li><strong>Continuous coverage</strong> — code changes constantly; a pentest is a snapshot, bug bounty is ongoing.</li>
 <li><strong>Diverse perspectives</strong> — thousands of researchers worldwide bring far more varied approaches and creativity than any single contracted team.</li>
 <li><strong>Pay for results, not time</strong> — you only pay for genuine, valid findings, not billable hours regardless of outcome.</li>
 <li><strong>A legal, structured channel</strong> for the "grey hat" researcher (Path 14.1) who might otherwise disclose findings less responsibly, or not at all.</li>
 </ul>
-<h2>Why individuals pursue bug bounty hunting</h2>
+<h2 id="why-individuals-pursue-bug-bounty-hunting">Why individuals pursue bug bounty hunting</h2>
 <ul>
 <li><strong>No formal employment relationship required</strong> — genuinely accessible from anywhere in the world, on your own schedule — which is much of the appeal.</li>
 <li><strong>Direct, tangible proof of skill</strong> — a public track record of valid, disclosed findings is often more persuasive to employers than certifications alone.</li>
 <li><strong>Real financial upside</strong> — top bounty hunters earn substantial income; even part-time, consistent participation can meaningfully supplement other income.</li>
 <li><strong>Genuinely enjoyable for many</strong> — the "detective work" of finding a real, valid bug in a live system many others have already looked at has a distinct appeal beyond structured lab exercises.</li>
 </ul>
-<h2>The major platforms</h2>
+<h2 id="the-major-platforms">The major platforms</h2>
 <ul>
 <li><strong><a href="https://hackerone.com/">HackerOne</a></strong> — one of the largest platforms, hosting programs for major tech companies, government agencies, and everything in between. Its public <strong>Hacktivity</strong> feed (referenced back in Path 11.4) is an excellent, freely browsable source of real, disclosed reports for learning.</li>
 <li><strong><a href="https://www.bugcrowd.com/">Bugcrowd</a></strong> — another major platform with a similarly broad range of programs.</li>
@@ -183,7 +197,7 @@
 <li><strong><a href="https://www.yeswehack.com/">YesWeHack</a></strong> — another significant international platform.</li>
 <li><strong>Direct/independent programs</strong> — many large companies (Google, Microsoft, Meta, Apple, and countless others) run their own programs directly, outside the major platforms, often with their own dedicated portals and disclosure policies.</li>
 </ul>
-<h2>Severity and reward structures</h2>
+<h2 id="severity-and-reward-structures">Severity and reward structures</h2>
 <p>Most programs use a scale directly related to Path 10.2/09.7's CVSS concepts:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -215,7 +229,7 @@
 </tr>
 </tbody></table></div>
 <p>Ranges vary <strong>enormously</strong> by program — a Fortune 500 tech company's critical-severity reward might dwarf a smaller startup's entire program budget. Always check the specific program's published reward table rather than assuming these figures apply universally.</p>
-<h2>A realistic picture — managing expectations</h2>
+<h2 id="a-realistic-picture-managing-expectations">A realistic picture — managing expectations</h2>
 <p>Bug bounty hunting has genuine earning potential, but the field is also <strong>highly competitive</strong> and the popular narrative of "quit your job and make six figures hunting bugs" represents a small minority of participants, not the median experience. Realistic expectations for someone starting out:</p>
 <ul>
 <li>Most beginners find <strong>zero or very few</strong> valid bugs in their first weeks/months — this is completely normal, not a sign you're doing something wrong.</li>
@@ -223,11 +237,11 @@
 <li><strong>Consistency and specialisation</strong> (Path 15.6/10.7 will cover this) matter far more than raw hours spent — targeted, methodical hunting significantly outperforms broad, unfocused effort.</li>
 <li>Many successful hunters treat it as a <strong>skill-building and portfolio-building activity first</strong>, with financial reward as a genuinely welcome but secondary outcome, especially early on.</li>
 </ul>
-<h2>VDPs vs paid bounty programs — a distinction worth knowing</h2>
+<h2 id="vdps-vs-paid-bounty-programs-a-distinction-worth-knowing">VDPs vs paid bounty programs — a distinction worth knowing</h2>
 <p>Not every legitimate disclosure channel offers money. A <strong>VDP (Vulnerability Disclosure Program)</strong> provides a legal, authorized way to report findings — often with public acknowledgment ("hall of fame" recognition) — but explicitly <strong>no monetary reward</strong>, distinct from a <strong>paid bug bounty program</strong> where valid findings earn actual money based on severity. Many organisations, especially government agencies and smaller companies without dedicated security budgets, run VDPs specifically because they want the legal protection and community goodwill of an open reporting channel without the ongoing cost commitment of a paid program. For someone starting out, VDPs are genuinely worth pursuing early — the lower competition (many hunters skip unpaid programs entirely, chasing money instead) combined with real, disclosable findings for a portfolio makes them a surprisingly good place to build a track record before competing in higher-traffic paid programs.</p>
-<h2>The legal and ethical framework, reinforced</h2>
+<h2 id="the-legal-and-ethical-framework-reinforced">The legal and ethical framework, reinforced</h2>
 <p>Recall Path 14.1's authorization principle — bug bounty programs provide <strong>exactly</strong> this authorization, but strictly bounded by each program's specific <strong>scope and policy</strong> document (the direct analogue of Path 14.2's Rules of Engagement). Testing anything outside a program's explicitly published scope is not authorized, even on the same company's infrastructure, and can expose you to real legal risk despite good intentions.</p>
-<h2>🧪 Lab — Explore real bug bounty programs</h2>
+<h2 id="lab-explore-real-bug-bounty-programs">🧪 Lab — Explore real bug bounty programs</h2>
 <ol>
 <li>Create a free account on <a href="https://hackerone.com/">HackerOne</a> or <a href="https://www.bugcrowd.com/">Bugcrowd</a>.</li>
 <li>Browse the public program directory — look at 5 different programs' <strong>scope</strong> and <strong>reward table</strong> pages.</li>
@@ -236,14 +250,14 @@
 </ol>
 <p>This is genuinely one of the best uses of time for anyone starting in this field — real, disclosed reports teach patterns no course alone fully replicates.</p>
 <p>Two researchers independently discover and report the exact same SQL injection vulnerability on the same program, four hours apart. What typically happens regarding payment for the second report?</p>
-<details><summary>Show answer</summary>Most programs operate on a <strong>"first valid report wins"</strong> basis — the second researcher's report is typically marked as a <strong>duplicate</strong> and does not receive payment, even though their finding was independently discovered and equally valid technically. This is a well-known, sometimes frustrating reality of the field, and part of why speed/consistency in hunting genuinely matters, alongside pure technical skill.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Most programs operate on a <strong>"first valid report wins"</strong> basis — the second researcher's report is typically marked as a <strong>duplicate</strong> and does not receive payment, even though their finding was independently discovered and equally valid technically. This is a well-known, sometimes frustrating reality of the field, and part of why speed/consistency in hunting genuinely matters, alongside pure technical skill.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Bug bounty program</strong> — an ongoing, standing invitation for researchers to find and report vulnerabilities for reward.</li>
 <li><strong>Scope / policy</strong> — the program's defined boundaries, the bug bounty analogue of a pentest's RoE.</li>
 <li><strong>Hacktivity</strong> — HackerOne's public feed of disclosed vulnerability reports.</li>
 <li><strong>Duplicate</strong> — a report of an issue already found and reported by someone else, typically unpaid.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Bug bounty is an ongoing, crowdsourced complement to (not replacement for) traditional penetration testing.</li>
 <li>Organisations benefit from continuous coverage and diverse researcher perspectives; researchers benefit from flexibility, skill-building, and financial upside.</li>
@@ -260,7 +274,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">Bug bounty platforms, deep dive</a></p>
 <nav class="pager"><span></span><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">Bug bounty platforms, deep dive →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

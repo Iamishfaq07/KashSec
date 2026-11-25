@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · Your 90-day roadmap</nav>
-    <div class="md" id="content"><article><h1>Your web security roadmap</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html" aria-current="page">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.22 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 22 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Your web security roadmap</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-complete-picture-assembled">The complete picture, assembled</a></li><li><a href="#a-practical-testing-checklist">A practical testing checklist</a></li><li><a href="#vulnerabilities-this-path-didn-t-cover-in-depth">Vulnerabilities this path didn't cover in depth</a></li><li><a href="#writing-findings-that-get-fixed-not-filed-away">Writing findings that get fixed, not filed away</a></li><li><a href="#building-your-own-practice-lab">Building your own practice lab</a></li><li><a href="#tools-that-round-out-your-toolkit">Tools that round out your toolkit</a></li><li><a href="#how-this-path-connects-to-what-comes-next">How this path connects to what comes next</a></li><li><a href="#lab-your-first-full-assessment">🧪 Lab — Your first full assessment</a></li><li><a href="#you-ve-finished-path-11">🎉 You've finished Path 11</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've covered the core of practical web application security hands-on. This closing lesson consolidates everything into a repeatable methodology and a clear path for continued growth.</p>
-<h2>The complete picture, assembled</h2>
+<h2 id="the-complete-picture-assembled">The complete picture, assembled</h2>
 <p>This is the same shape whether you're doing a formal penetration test (Path 14), hunting bug bounties (Path 15), or reviewing your own company's application as an AppSec engineer.</p>
-<h2>A practical testing checklist</h2>
+<h2 id="a-practical-testing-checklist">A practical testing checklist</h2>
 <p>For any web application you're authorised to test, work through:</p>
 <p><strong>Recon &amp; mapping</strong></p>
 <ul>
@@ -159,7 +173,7 @@
 <li> JWTs (if used) tested for <code>alg: none</code> and weak secrets</li>
 </ul>
 <p>This checklist maps directly onto the OWASP Top 10 categories from Path 11.1 — you now have a genuinely usable, repeatable methodology, not just a list of facts.</p>
-<h2>Vulnerabilities this path didn't cover in depth</h2>
+<h2 id="vulnerabilities-this-path-didn-t-cover-in-depth">Vulnerabilities this path didn't cover in depth</h2>
 <p>Web security is vast — a few important categories worth knowing exist, to research further as you specialise:</p>
 <ul>
 <li><strong>CSRF (Cross-Site Request Forgery)</strong> — introduced in Path 05.4; worth a deeper dedicated dive as you progress.</li>
@@ -169,11 +183,11 @@
 <li><strong>GraphQL-specific issues</strong> — introspection abuse, batching attacks, overly permissive queries (mentioned briefly in Path 05.5).</li>
 <li><strong>Race conditions</strong> — exploiting timing windows between a check and an action (e.g., redeeming a gift card twice by sending simultaneous requests).</li>
 </ul>
-<h2>Writing findings that get fixed, not filed away</h2>
+<h2 id="writing-findings-that-get-fixed-not-filed-away">Writing findings that get fixed, not filed away</h2>
 <p>A vulnerability report that a developer can't act on quickly is a report that sits in a backlog forever — a genuinely underrated skill separates testers whose findings actually get remediated from those whose reports just accumulate. Beyond the four-part what/where/how/impact structure covered below, the highest-leverage addition is a <strong>concrete, specific remediation suggestion</strong> tailored to the actual bug, not a generic "sanitize user input" — for a SQLi finding, naming the exact parameterised-query pattern from Path 11.6; for stored XSS, naming the specific output-encoding function relevant to the framework in use. Also worth including: a <strong>realistic severity/business-impact framing</strong> in plain language a non-technical stakeholder can grasp ("an attacker could read every customer's payment history" lands far better than "CVSS 8.1"), since the report's real audience is often someone deciding what to prioritise, not just the engineer who'll implement the fix.</p>
-<h2>Building your own practice lab</h2>
+<h2 id="building-your-own-practice-lab">Building your own practice lab</h2>
 <p>Beyond PortSwigger's hosted labs, running your own vulnerable applications locally deepens understanding significantly:</p>
-<pre><code class="language-bash"># DVWA — Damn Vulnerable Web Application (PHP/MySQL, classic and thorough)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># DVWA — Damn Vulnerable Web Application (PHP/MySQL, classic and thorough)
 docker run --rm -it -p 8080:80 vulnerables/web-dvwa
 
 # OWASP Juice Shop — modern, deliberately vulnerable JavaScript app
@@ -181,9 +195,9 @@ docker run --rm -p 3000:3000 bkimminich/juice-shop
 
 # OWASP WebGoat — structured, guided lessons built into the vulnerable app itself
 docker run -p 8080:8080 webgoat/webgoat
-</code></pre>
+</code></pre></div>
 <p>Remember Path 03.7's networking lesson: run these in an isolated VM/network, never bridged onto your real LAN.</p>
-<h2>Tools that round out your toolkit</h2>
+<h2 id="tools-that-round-out-your-toolkit">Tools that round out your toolkit</h2>
 <p>Beyond Burp and sqlmap, worth exploring as you progress:</p>
 <ul>
 <li><strong>Nikto</strong> — a fast, automated web server vulnerability scanner (good for a quick initial sweep, high false-positive rate, so always verify manually).</li>
@@ -191,14 +205,14 @@ docker run -p 8080:8080 webgoat/webgoat
 <li><strong>ffuf / gobuster</strong> — the directory/parameter fuzzing tools from Path 11.3.</li>
 <li><strong>Burp extensions</strong> (via the BApp Store) — hundreds of community add-ons extending Burp's capability for specific bug classes.</li>
 </ul>
-<h2>How this path connects to what comes next</h2>
+<h2 id="how-this-path-connects-to-what-comes-next">How this path connects to what comes next</h2>
 <ul>
 <li><strong>Path 12 (Network Security)</strong> teaches the infrastructure layer beneath the web app — often the entry point in real penetration tests.</li>
 <li><strong>Path 14 (Ethical Hacking)</strong> formalises the <em>methodology and legal/professional framing</em> around everything you've practised here.</li>
 <li><strong>Path 15 (Bug Bounty)</strong> is the direct, practical application of this entire path against real, in-scope live targets, with a full recon-to-report pipeline.</li>
 <li><strong>Path 16 (Advanced)</strong> goes deeper into privilege escalation, Active Directory, and cloud security — the <em>post-compromise</em> world beyond the initial web foothold.</li>
 </ul>
-<h2>🧪 Lab — Your first full assessment</h2>
+<h2 id="lab-your-first-full-assessment">🧪 Lab — Your first full assessment</h2>
 <p>Pick <code>testphp.vulnweb.com</code> or a Docker-hosted DVWA/Juice Shop instance. Using the checklist above, spend a full session doing a genuine, methodical pass — recon, map, test every category, and write down every finding with:</p>
 <ol>
 <li><strong>What</strong> the vulnerability is (which OWASP category).</li>
@@ -208,13 +222,13 @@ docker run -p 8080:8080 webgoat/webgoat
 </ol>
 <p>This exact four-part structure — what, where, how, impact — is the skeleton of every professional vulnerability report you'll ever write, formalised further in Path 14.7.</p>
 <p>Of the six vulnerability classes covered in this path (IDOR, XSS, SQLi, command injection, file upload, SSRF), which one do you find most intuitive so far, and which one do you want to revisit and practise more before moving on?</p>
-<details><summary>A thought on this</summary>There's no wrong answer here — but a genuinely useful habit is returning to PortSwigger's labs for whichever category felt least intuitive, <em>before</em> moving to Path 12. A shaky foundation in even one core category will show up repeatedly in later, more advanced paths that build directly on top of these concepts.</details><h2>Key terms</h2>
+<details><summary>A thought on this</summary>There's no wrong answer here — but a genuinely useful habit is returning to PortSwigger's labs for whichever category felt least intuitive, <em>before</em> moving to Path 12. A shaky foundation in even one core category will show up repeatedly in later, more advanced paths that build directly on top of these concepts.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Business logic flaw</strong> — abuse of legitimate application behaviour rather than a classic injection/access-control bug.</li>
 <li><strong>Race condition</strong> — exploiting a timing window between a check and an action.</li>
 <li><strong>Nuclei / Nikto</strong> — automated vulnerability scanners complementing manual Burp-based testing.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A repeatable methodology (recon → map → test → verify → report) applies across every context in the rest of this course.</li>
 <li>The checklist assembled here maps every OWASP Top 10 category to a concrete testing action.</li>
@@ -228,11 +242,12 @@ docker run -p 8080:8080 webgoat/webgoat
 <li><a href="https://github.com/digininja/DVWA">DVWA</a> — the classic PHP-based vulnerable practice app.</li>
 <li><a href="https://github.com/projectdiscovery/nuclei-templates">Nuclei templates</a> — thousands of community vulnerability detection templates.</li>
 </ul>
-<h2>🎉 You've finished Path 11</h2>
+<h2 id="you-ve-finished-path-11">🎉 You've finished Path 11</h2>
 <p>You now have a genuinely practical, hands-on understanding of web application security — the OWASP Top 10, Burp Suite, reconnaissance, and six major vulnerability classes with real exploitation and defence detail for each. This is the applied core the rest of the course builds directly on.</p>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/burp-advanced-lab.html">Advanced Burp Suite Lab</a></p>
 <nav class="pager"><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">← Secure Coding for Web Developers</a><a href="/lesson/11-web-security/burp-advanced-lab.html">Advanced Burp Suite Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

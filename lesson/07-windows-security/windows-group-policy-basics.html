@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,45 +119,59 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/07-windows-security/">Path 07 — Windows Security Basics</a> · Windows Group Policy Basics</nav>
-    <div class="md" id="content"><article><h1>Windows Group Policy Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 07: Windows Security Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/07-windows-security/windows-fundamentals.html">07.1 Windows Fundamentals for Security</a></li><li><a href="/lesson/07-windows-security/windows-security-settings.html">07.2 Windows Security Settings</a></li><li><a href="/lesson/07-windows-security/windows-rdp-remote-access-security.html">07.3 RDP &amp; Remote Access Security</a></li><li><a href="/lesson/07-windows-security/windows-event-viewer.html">07.4 Windows Event Viewer</a></li><li><a href="/lesson/07-windows-security/recognizing-windows-compromise.html">07.5 Recognizing a Compromised Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-user-accounts.html">07.6 Windows User Accounts &amp; UAC</a></li><li><a href="/lesson/07-windows-security/windows-active-directory-basics.html">07.7 Windows Active Directory: The Basics</a></li><li><a href="/lesson/07-windows-security/windows-group-policy-basics.html" aria-current="page">07.8 Windows Group Policy Basics</a></li><li><a href="/lesson/07-windows-security/windows-command-line-basics.html">07.9 Windows Command Line Basics</a></li><li><a href="/lesson/07-windows-security/windows-services-and-task-manager.html">07.10 Windows Services &amp; Task Manager, for Security</a></li><li><a href="/lesson/07-windows-security/securing-a-windows-machine.html">07.11 Securing a Windows Machine</a></li><li><a href="/lesson/07-windows-security/windows-backup-and-recovery.html">07.12 Windows Backup &amp; Recovery</a></li><li><a href="/lesson/07-windows-security/windows-privesc-intro.html">07.13 Windows Privilege Escalation: An Introduction</a></li><li><a href="/lesson/07-windows-security/windows-security-lab.html">07.14 Windows Security Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/07-windows-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 07: Windows Security Basics</a> &nbsp;·&nbsp; Sub-lesson 07.8 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Windows Group Policy Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-group-policy-object-actually-is">What a Group Policy Object actually is</a></li><li><a href="#how-gpos-actually-get-applied-inheritance-and-scope">How GPOs actually get applied: inheritance and scope</a></li><li><a href="#common-security-relevant-group-policy-settings">Common security-relevant Group Policy settings</a></li><li><a href="#why-group-policy-misconfiguration-is-a-real-security-finding">Why Group Policy misconfiguration is a real security finding</a></li><li><a href="#hands-on-lab-trace-an-inheritance-chain">🧪 Hands-on lab — trace an inheritance chain</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The Active Directory lesson introduced OUs and groups as ways of organizing an organization's users and computers. This lesson covers the tool that actually <em>enforces</em> consistent settings across all of them at once: <strong>Group Policy</strong>.</p>
 <p>:::</p>
-<h2>What a Group Policy Object actually is</h2>
+<h2 id="what-a-group-policy-object-actually-is">What a Group Policy Object actually is</h2>
 <p>A <strong>Group Policy Object (GPO)</strong> is a collection of configuration settings — anything from password complexity requirements to which applications are allowed to run — that gets linked to a domain, site, or specific Organizational Unit (from the previous lesson) and automatically applied to every user or computer within that scope.</p>
-<h2>How GPOs actually get applied: inheritance and scope</h2>
+<h2 id="how-gpos-actually-get-applied-inheritance-and-scope">How GPOs actually get applied: inheritance and scope</h2>
 <p>GPOs apply hierarchically, and this hierarchy matters a lot for both administration and security assessment:</p>
 <ul>
 <li><strong>Inheritance</strong> — a computer in a specific OU inherits GPOs applied at the domain level <em>and</em> any GPOs applied specifically to its OU, with more specific (OU-level) settings generally overriding broader (domain-level) ones where they conflict</li>
 <li><strong>Scope</strong> — an administrator can deliberately apply a stricter policy to a sensitive OU (say, an IT-admin-accounts OU) than to a general-employee OU, directly extending the OU-based organization from the Active Directory lesson into actual enforced behavior</li>
 </ul>
-<h2>Common security-relevant Group Policy settings</h2>
+<h2 id="common-security-relevant-group-policy-settings">Common security-relevant Group Policy settings</h2>
 <ul>
 <li><strong>Password and account lockout policy</strong> — enforcing minimum password length, complexity, and lockout thresholds domain-wide, rather than relying on individual users to configure this themselves</li>
 <li><strong>Software restriction / AppLocker policies</strong> — controlling which applications are allowed to run at all, a genuinely powerful defense against unauthorized or malicious software execution</li>
 <li><strong>Audit policy</strong> — controlling exactly which events actually get logged to the Security log the Event Viewer lesson covered — without the right audit policy configured, the events you'd want to investigate later may never have been recorded in the first place</li>
 <li><strong>Windows Firewall and Defender configuration</strong> — enforcing consistent security-tool settings across every machine, rather than trusting each user not to disable protection locally</li>
 </ul>
-<h2>Why Group Policy misconfiguration is a real security finding</h2>
+<h2 id="why-group-policy-misconfiguration-is-a-real-security-finding">Why Group Policy misconfiguration is a real security finding</h2>
 <p>Just as the Active Directory lesson covered misconfigured permissions creating attack paths, misconfigured or overly permissive GPOs are a genuine, commonly-found security weakness in real assessments — a GPO that grants broader software-installation rights than intended, or that fails to actually enforce the password policy an organization believes is in effect, undermines security silently and at scale, precisely because the misconfiguration applies automatically to every machine in its scope rather than being an isolated, one-off mistake.</p>
 <p>:::challenge Diagnose an inheritance conflict
 A domain-level GPO sets minimum password length to 12 characters. An OU-level GPO applied specifically to the "Contractors" OU sets minimum password length to 8 characters. A contractor's account currently uses an 8-character password.</p>
 <details><summary>Hint</summary>Given how GPO inheritance and scope work, which policy actually takes effect for an account in the Contractors OU?</details>
-<details><summary>Show answer</summary>The OU-level policy (8 characters) takes effect for accounts within the Contractors OU, since more specific, closer-scoped GPOs generally override broader domain-level ones where a direct conflict exists — meaning the contractor's 8-character password is technically compliant with the effective policy actually governing their account, even though it violates the domain-wide baseline. Whether this is an intentional, deliberate exception or an accidental misconfiguration is exactly the kind of question a real security review would need to ask — and it's a good illustration of why understanding GPO inheritance and scope matters for security assessment, not just IT administration: the "effective" policy an account is actually subject to isn't always obvious just from looking at the domain-level settings alone.</details><h2>🧪 Hands-on lab — trace an inheritance chain</h2>
+<details><summary>Show answer</summary>The OU-level policy (8 characters) takes effect for accounts within the Contractors OU, since more specific, closer-scoped GPOs generally override broader domain-level ones where a direct conflict exists — meaning the contractor's 8-character password is technically compliant with the effective policy actually governing their account, even though it violates the domain-wide baseline. Whether this is an intentional, deliberate exception or an accidental misconfiguration is exactly the kind of question a real security review would need to ask — and it's a good illustration of why understanding GPO inheritance and scope matters for security assessment, not just IT administration: the "effective" policy an account is actually subject to isn't always obvious just from looking at the domain-level settings alone.</details><h2 id="hands-on-lab-trace-an-inheritance-chain">🧪 Hands-on lab — trace an inheritance chain</h2>
 <p>For a hypothetical domain with a domain-level GPO enforcing 90-day password expiration and an OU-level GPO on a "Service Accounts" OU setting password expiration to "never," determine the effective policy for an account in that OU, and write one sentence on whether this specific override seems like a reasonable, deliberate exception or a security risk worth investigating further.</p>
 <ol>
 <li>What is a Group Policy Object, and what problem does it solve compared to configuring each machine individually?</li>
 <li>In GPO inheritance, which generally takes precedence when a domain-level and an OU-level setting conflict?</li>
 <li>Why does audit policy configuration matter for incident investigation, even though it doesn't directly prevent an attack?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Group Policy Object (GPO)</strong> — a collection of configuration settings automatically applied to users or computers within its scope.</li>
 <li><strong>Inheritance (Group Policy)</strong> — the hierarchical application of GPOs from domain level down through OUs, with more specific settings generally overriding broader ones.</li>
 <li><strong>AppLocker</strong> — a Windows feature for controlling which applications are permitted to run.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Group Policy is Active Directory's mechanism for enforcing consistent security configuration automatically across every relevant computer and user, rather than requiring manual configuration machine by machine. Understanding GPO inheritance and scope matters for security assessment specifically because the "effective" policy governing a given account isn't always obvious from domain-level settings alone — and misconfigured or overly permissive GPOs are a genuine, commonly-found weakness in real-world Active Directory environments, applying silently at scale rather than as isolated mistakes.</p>
 <h3>References</h3>
 <ul>
@@ -165,7 +179,8 @@ A domain-level GPO sets minimum password length to 12 characters. An OU-level GP
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/07-windows-security/windows-command-line-basics.html">Windows Command Line Basics</a></p>
 <nav class="pager"><a href="/lesson/07-windows-security/windows-active-directory-basics.html">← Windows Active Directory: The Basics</a><a href="/lesson/07-windows-security/windows-command-line-basics.html">Windows Command Line Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

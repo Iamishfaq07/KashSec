@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,16 +119,30 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/19-ctf-challenges/">Path 19 — CTF Challenges</a> · Crypto — The Layered Cipher</nav>
-    <div class="md" id="content"><article><h1>Crypto — The Layered Cipher</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 19: CTF Challenges</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/19-ctf-challenges/ctf-briefing.html">19.1 Welcome to the CTF Zone</a></li><li><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">19.2 Web — The IDOR Hunt</a></li><li><a href="/lesson/19-ctf-challenges/crypto-layered-cipher.html" aria-current="page">19.3 Crypto — The Layered Cipher</a></li><li><a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">19.4 Forensics — The Log Hunt</a></li><li><a href="/lesson/19-ctf-challenges/web-jwt-forge.html">19.5 Web — Forge the Token</a></li><li><a href="/lesson/19-ctf-challenges/misc-hidden-headers.html">19.6 Misc — Hidden in Plain Sight</a></li><li><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">19.7 Crypto — Break the XOR Cipher</a></li><li><a href="/lesson/19-ctf-challenges/linux-privesc-challenge.html">19.8 Linux — The Privesc Puzzle</a></li><li><a href="/lesson/19-ctf-challenges/api-bola-hunt.html">19.9 API — The Order Number That Wasn't Yours</a></li><li><a href="/lesson/19-ctf-challenges/api-mass-assignment.html">19.10 API — The Profile Update That Went Too Far</a></li><li><a href="/lesson/19-ctf-challenges/api-rate-limit-bypass.html">19.11 API — Locked Out, Sort Of</a></li><li><a href="/lesson/19-ctf-challenges/jwt-weak-secret.html">19.12 Web — Crack the Secret</a></li><li><a href="/lesson/19-ctf-challenges/jwt-algorithm-confusion.html">19.13 Web — The Wrong Kind of Trust</a></li><li><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">19.14 Web — A Key of Your Choosing</a></li><li><a href="/lesson/19-ctf-challenges/logic-price-tamper.html">19.15 Web — Name Your Own Price</a></li><li><a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">19.16 Web — The Coupon That Wouldn't Quit</a></li><li><a href="/lesson/19-ctf-challenges/logic-skip-a-step.html">19.17 Web — Two Steps Forward, Zero Back</a></li><li><a href="/lesson/19-ctf-challenges/ai-prompt-leak.html">19.18 AI — Leak the System Prompt</a></li><li><a href="/lesson/19-ctf-challenges/ai-indirect-injection.html">19.19 AI — The Ambush in the Article</a></li><li><a href="/lesson/19-ctf-challenges/ai-jailbreak-judge.html">19.20 AI — Jailbreak the Judge</a></li><li><a href="/lesson/19-ctf-challenges/crypto-weak-rsa.html">19.21 Crypto — Small Primes, Big Problem</a></li><li><a href="/lesson/19-ctf-challenges/forensics-exif-trail.html">19.22 Forensics — The EXIF Trail</a></li><li><a href="/lesson/19-ctf-challenges/linux-gtfobins.html">19.23 Linux — The Binary That Betrayed Root</a></li><li><a href="/lesson/19-ctf-challenges/ctf-writeup-template.html">19.24 Solution Write-ups: The Template Every Good CTF Player Uses</a></li><li><a href="/lesson/19-ctf-challenges/model-writeups.html">19.25 Model Write-ups: Three Complete Solutions</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/19-ctf-challenges/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 19: CTF Challenges</a> &nbsp;·&nbsp; Sub-lesson 19.3 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 25</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Crypto — The Layered Cipher</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#scenario">Scenario</a></li><li><a href="#provided-data">Provided data</a></li><li><a href="#your-task">Your task</a></li><li><a href="#the-flag">The flag</a></li><li><a href="#why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</a></li><li><a href="#bonus-round-spot-the-encoding-by-eye-no-decoding-needed">Bonus round — spot the encoding by eye, no decoding needed</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Category:</strong> Crypto · <strong>Difficulty:</strong> Easy</p>
-<h2>Scenario</h2>
+<h2 id="scenario">Scenario</h2>
 <p>An old backup script left a "secret" hardcoded in a config file. Whoever wrote it clearly thought stacking two encoding layers would make it secure. It won't stop you — but it's a genuinely useful exercise in recognizing encoding formats by sight and peeling them apart methodically, a skill that comes up constantly in real forensics and CTF work.</p>
-<h2>Provided data</h2>
-<pre><code>UkhaT1pMSntqNGx6NHlfNHVrX2k0emw2NF9zNGZseXp9
-</code></pre>
-<h2>Your task</h2>
+<h2 id="provided-data">Provided data</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>UkhaT1pMSntqNGx6NHlfNHVrX2k0emw2NF9zNGZseXp9
+</code></pre></div>
+<h2 id="your-task">Your task</h2>
 <p>Recover the original flag. You'll need to identify and reverse <strong>two separate layers</strong> of encoding, in the correct order.</p>
 <details><summary>Hint 1 — identifying the outer layer</summary>Look at the character set: only letters, numbers, and possibly <code>=</code> padding at the end. That specific alphabet is a strong signal for one very common, easily reversible encoding. It's not encryption at all — just a different way of representing bytes as text.</details>
 <details><summary>Hint 2 — decoding the outer layer</summary>Any online base64 decoder, or a single command-line tool, reverses this instantly: <code>echo "UkhaT1pMSntqNGx6NHlfNHVrX2k0emw2NF9zNGZseXp9" | base64 -d</code>. What you get back won't be readable English yet — that's the second layer underneath.</details>
@@ -136,22 +150,23 @@
 <details><summary>Hint 4 — cracking the shift</summary>You know the flag must start with <code>KASHSEC{</code> — every challenge in this section uses that exact prefix. Compare <code>R</code> (first letter of the shifted text) to <code>K</code> (first letter it should decrypt to) to work out the exact shift amount, then apply that same shift <em>backward</em> to every letter in the string. Digits and symbols (the underscores, braces, the "4"s) don't shift — only letters do.</details>
 <details><summary>Show full answer</summary>
 <strong>Layer 1 — Base64:</strong> The string uses only letters, digits, and clean padding — the classic signature of Base64, which is an encoding (freely reversible, no secret key) rather than encryption. Decoding it gives: <code>RHZOZLJ{j4lz4y_4uk_i4zl64_s4flyz}</code>.<br /><br />
-<strong>Layer 2 — Caesar cipher:</strong> Comparing <code>R</code> → <code>K</code> shows a shift of 7 places forward was applied to encode it (R is 7 letters after K in the alphabet), so decoding requires shifting every letter <em>back</em> by 7, leaving digits/symbols untouched. Applying that to every letter: <code>R→K</code>, <code>H→A</code>, <code>Z→S</code>, <code>O→H</code>, and so on, while <code>4</code>, <code>6</code>, <code>_</code> and the braces stay as they are. The result is <code>KASHSEC{c4es4r_4nd_b4se64_l4yers}</code>.</details><h2>The flag</h2>
-<pre><code>KASHSEC{c4es4r_4nd_b4se64_l4yers}
-</code></pre>
-<h2>Why this matters beyond the CTF</h2>
+<strong>Layer 2 — Caesar cipher:</strong> Comparing <code>R</code> → <code>K</code> shows a shift of 7 places forward was applied to encode it (R is 7 letters after K in the alphabet), so decoding requires shifting every letter <em>back</em> by 7, leaving digits/symbols untouched. Applying that to every letter: <code>R→K</code>, <code>H→A</code>, <code>Z→S</code>, <code>O→H</code>, and so on, while <code>4</code>, <code>6</code>, <code>_</code> and the braces stay as they are. The result is <code>KASHSEC{c4es4r_4nd_b4se64_l4yers}</code>.</details><h2 id="the-flag">The flag</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>KASHSEC{c4es4r_4nd_b4se64_l4yers}
+</code></pre></div>
+<h2 id="why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</h2>
 <p>Recognizing encoding formats on sight — Base64's clean alphanumeric-plus-padding look, hex's <code>0-9a-f</code> pairs, URL-encoding's <code>%XX</code> sequences — is a skill you'll use constantly in real work: reading captured HTTP traffic, analyzing malware configuration strings, or parsing log data. Layered "obfuscation" like this (stacking a trivial substitution cipher under a standard encoding) is also a real pattern seen in unsophisticated malware and poorly designed applications — it slows down casual inspection but provides essentially no real security against anyone who methodically peels back each layer, exactly as you just did.</p>
-<h2>Bonus round — spot the encoding by eye, no decoding needed</h2>
+<h2 id="bonus-round-spot-the-encoding-by-eye-no-decoding-needed">Bonus round — spot the encoding by eye, no decoding needed</h2>
 <p>A genuinely useful drill for building instant pattern recognition: without decoding anything, just identify which encoding each string below most likely uses, based purely on its character set and shape.</p>
-<pre><code>A) 4b4153485345437b737065656472756e7d
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>A) 4b4153485345437b737065656472756e7d
 B) KASHSEC%7Bfast%5Frecon%7D
 C) S0FTSFNFQ3tsYXllcmVkX2VuY29kaW5nfQ==
-</code></pre>
+</code></pre></div>
 <details><summary>Hint</summary>Look at the alphabet each one uses: does it only contain <code>0-9a-f</code>? Does it contain <code>%</code> followed by two characters? Does it end in <code>=</code> padding with a mixed-case alphanumeric body?</details>
 <details><summary>Show answer</summary><strong>A</strong> is <strong>hex</strong> — only characters 0-9 and a-f appear, always in pairs (each pair represents one byte). <strong>B</strong> is <strong>URL encoding</strong> — the <code>%7B</code>/<code>%7D</code>/<code>%5F</code> sequences are percent-encoded special characters (<code>{</code>, <code>}</code>, <code>_</code>), exactly the format from Path 05's HTTP lessons for safely transmitting special characters in a URL. <strong>C</strong> is <strong>Base64</strong> — mixed-case letters and digits with trailing <code>=</code> padding. All three decode to a real <code>KASHSEC{...}</code> flag if you want to confirm it yourself — but the actual point of this drill is recognizing the format <em>instantly, without needing to decode first</em>, since in real forensic or bug bounty work you'll often triage dozens of encoded strings and need to know at a glance which decoder to reach for.</details><p>Base64 has no secret key and no security property at all — anyone can decode it instantly. Confusing "encoded" with "encrypted" is a genuinely common and dangerous mistake: teams sometimes base64-encode sensitive data and mistakenly believe it's now "protected." It isn't. Real confidentiality requires actual encryption (AES, etc.) with a properly managed secret key — a distinction worth internalizing permanently.</p>
 <p><strong>Next up →</strong> <a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">Forensics — The Log Hunt</a></p>
 <nav class="pager"><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">← Web — The IDOR Hunt</a><a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">Forensics — The Log Hunt →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

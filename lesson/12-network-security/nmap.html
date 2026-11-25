@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Scan networks with Nmap</nav>
-    <div class="md" id="content"><article><h1>Nmap — network scanning</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html" aria-current="page">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.2 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Nmap — network scanning</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-nmap-actually-does">What Nmap actually does</a></li><li><a href="#your-first-scan">Your first scan</a></li><li><a href="#understanding-the-output">Understanding the output</a></li><li><a href="#scan-types-how-nmap-actually-probes">Scan types — how Nmap actually probes</a></li><li><a href="#nmap-scripting-engine-nse-the-real-power">Nmap Scripting Engine (NSE) — the real power</a></li><li><a href="#timing-and-stealth">Timing and stealth</a></li><li><a href="#output-formats-for-later-automation">Output formats — for later automation</a></li><li><a href="#firewall-ids-evasion-techniques-and-why-to-use-them-carefully">Firewall/IDS evasion techniques — and why to use them carefully</a></li><li><a href="#a-realistic-scanning-workflow">A realistic scanning workflow</a></li><li><a href="#nmap-vs-its-modern-faster-cousins">Nmap vs its modern, faster cousins</a></li><li><a href="#lab-full-nmap-sweep-against-your-own-lab">🧪 Lab — Full Nmap sweep against your own lab</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Nmap</strong> ("Network Mapper") is the single most iconic tool in network security — a free, open-source scanner that answers the fundamental question every attacker and defender needs answered first: <em>what's actually out there, and what's it running?</em></p>
-<h2>What Nmap actually does</h2>
+<h2 id="what-nmap-actually-does">What Nmap actually does</h2>
 <p>At its core, Nmap sends carefully crafted packets to a target and studies the responses to determine:</p>
 <ul>
 <li>Which hosts on a network are alive</li>
@@ -131,8 +145,8 @@
 <li>Which services are running on those ports (and often their exact version)</li>
 <li>Which operating system the host is likely running</li>
 </ul>
-<h2>Your first scan</h2>
-<pre><code class="language-bash"># Basic scan of a single host (only checks the 1,000 most common ports by default):
+<h2 id="your-first-scan">Your first scan</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Basic scan of a single host (only checks the 1,000 most common ports by default):
 nmap scanme.nmap.org
 
 # Scan a specific IP:
@@ -140,48 +154,48 @@ nmap 45.33.32.156
 
 # Scan an entire subnet:
 nmap 192.168.1.0/24
-</code></pre>
+</code></pre></div>
 <p><code>scanme.nmap.org</code> is Nmap's own official, legal practice target — explicitly set up by the Nmap project for people to learn on.</p>
-<h2>Understanding the output</h2>
-<pre><code>PORT     STATE    SERVICE
+<h2 id="understanding-the-output">Understanding the output</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>PORT     STATE    SERVICE
 22/tcp   open     ssh
 80/tcp   open     http
 9929/tcp open     nping-echo
 31337/tcp filtered Elite
-</code></pre>
+</code></pre></div>
 <ul>
 <li><strong>open</strong> — a service is actively listening and responding.</li>
 <li><strong>closed</strong> — the port is reachable, but nothing is listening.</li>
 <li><strong>filtered</strong> — a firewall is blocking Nmap from determining the state at all — it can't tell if it's open or closed.</li>
 </ul>
-<h2>Scan types — how Nmap actually probes</h2>
+<h2 id="scan-types-how-nmap-actually-probes">Scan types — how Nmap actually probes</h2>
 <h3>TCP SYN scan (the default, "stealth" scan)</h3>
-<pre><code class="language-bash">sudo nmap -sS scanme.nmap.org
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">sudo nmap -sS scanme.nmap.org
+</code></pre></div>
 <p>Sends a SYN packet (recall the three-way handshake from Path 02) and studies the response — but <strong>never completes</strong> the handshake, historically making it less likely to be logged by older, less sophisticated applications (though modern firewalls/IDS still typically detect it easily). Requires root/sudo because it crafts raw packets directly.</p>
 <h3>TCP Connect scan</h3>
-<pre><code class="language-bash">nmap -sT scanme.nmap.org
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nmap -sT scanme.nmap.org
+</code></pre></div>
 <p>Completes the <strong>full</strong> TCP handshake — slower and more easily logged, but doesn't need elevated privileges, useful when you can't get root.</p>
 <h3>UDP scan</h3>
-<pre><code class="language-bash">sudo nmap -sU scanme.nmap.org
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">sudo nmap -sU scanme.nmap.org
+</code></pre></div>
 <p>UDP (Path 02) has no handshake, making scanning fundamentally slower and less reliable — but essential, since services like DNS, SNMP, and many IoT protocols run over UDP.</p>
 <h3>Version and service detection</h3>
-<pre><code class="language-bash">nmap -sV scanme.nmap.org
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nmap -sV scanme.nmap.org
+</code></pre></div>
 <p>Goes beyond "port 80 is open" to actually identify <strong>what's running</strong> — <code>Apache httpd 2.4.41</code>, <code>OpenSSH 8.2p1</code>, etc. This is hugely valuable for finding services running known-vulnerable versions.</p>
 <h3>OS detection</h3>
-<pre><code class="language-bash">sudo nmap -O scanme.nmap.org
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">sudo nmap -O scanme.nmap.org
+</code></pre></div>
 <p>Analyses subtle differences in how different operating systems implement the TCP/IP stack to guess the target's OS.</p>
 <h3>Aggressive scan — everything at once</h3>
-<pre><code class="language-bash">sudo nmap -A scanme.nmap.org
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">sudo nmap -A scanme.nmap.org
+</code></pre></div>
 <p>Combines OS detection, version detection, script scanning, and traceroute into one comprehensive (and noisy, slow) scan.</p>
-<h2>Nmap Scripting Engine (NSE) — the real power</h2>
+<h2 id="nmap-scripting-engine-nse-the-real-power">Nmap Scripting Engine (NSE) — the real power</h2>
 <p>Nmap ships with hundreds of <strong>scripts</strong> (written in Lua) that go far beyond simple port scanning — checking for specific vulnerabilities, grabbing detailed banners, even attempting safe exploit checks.</p>
-<pre><code class="language-bash"># Run default, safe scripts against detected services:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Run default, safe scripts against detected services:
 nmap -sV -sC scanme.nmap.org
 
 # Run a specific vulnerability-focused script:
@@ -192,23 +206,23 @@ nmap --script smb-vuln-ms17-010 -p 445 &lt;target&gt;
 
 # HTTP-specific enumeration scripts:
 nmap --script http-enum -p 80 &lt;target&gt;
-</code></pre>
+</code></pre></div>
 <p>Script categories include <code>safe</code>, <code>vuln</code>, <code>auth</code>, <code>brute</code>, <code>discovery</code>, <code>exploit</code> — always understand what a script actually does before running it against anything you don't own, since some scripts can be intrusive.</p>
-<h2>Timing and stealth</h2>
-<pre><code class="language-bash">nmap -T4 scanme.nmap.org     # T0 (paranoid, very slow) through T5 (insane, very fast)
-</code></pre>
+<h2 id="timing-and-stealth">Timing and stealth</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nmap -T4 scanme.nmap.org     # T0 (paranoid, very slow) through T5 (insane, very fast)
+</code></pre></div>
 <p>Faster scans are more likely to be detected and can overwhelm fragile targets; slower scans are stealthier but take much longer. <code>-T4</code> is a common, reasonable default for most learning/testing purposes.</p>
-<h2>Output formats — for later automation</h2>
-<pre><code class="language-bash">nmap -oN results.txt scanme.nmap.org      # normal text output
+<h2 id="output-formats-for-later-automation">Output formats — for later automation</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nmap -oN results.txt scanme.nmap.org      # normal text output
 nmap -oX results.xml scanme.nmap.org      # XML, parseable by other tools
 nmap -oG results.grep scanme.nmap.org     # "grepable" format
 nmap -oA results scanme.nmap.org          # all three formats at once
-</code></pre>
+</code></pre></div>
 <p>You'll parse this XML output with Python in Path 14/10 as part of building automated recon pipelines — exactly the kind of tool-chaining you practised conceptually back in Path 11.3.</p>
-<h2>Firewall/IDS evasion techniques — and why to use them carefully</h2>
+<h2 id="firewall-ids-evasion-techniques-and-why-to-use-them-carefully">Firewall/IDS evasion techniques — and why to use them carefully</h2>
 <p>Nmap includes several options specifically designed to slip past basic firewalls and intrusion detection systems, worth knowing by name even as a beginner since they illustrate how scan detection actually works under the hood. <code>-f</code> fragments probe packets into smaller pieces, sometimes evading simple packet-inspection rules that only examine whole packets; <code>-D decoy1,decoy2,ME</code> sends the same scan from several spoofed source addresses simultaneously alongside your real one, making it harder for a defender to tell which source was the genuine scanner; <code>--data-length</code> pads packets to avoid signature-based detection tuned to Nmap's default packet sizes. These techniques matter far more for understanding <em>how IDS/IPS systems work</em> (Path 12.5 covers the defensive side directly) than for routine use — on any legitimate, authorised engagement, being detected by the client's own monitoring is usually a fine, even desired, outcome, since it tests whether their detection actually works.</p>
-<h2>A realistic scanning workflow</h2>
-<pre><code class="language-bash"># 1. Which hosts are alive? (no port scan, just discovery)
+<h2 id="a-realistic-scanning-workflow">A realistic scanning workflow</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># 1. Which hosts are alive? (no port scan, just discovery)
 nmap -sn 192.168.1.0/24
 
 # 2. Quick scan of the 100 most common ports on live hosts:
@@ -219,13 +233,13 @@ nmap -p- -sV 192.168.1.5
 
 # 4. Targeted vulnerability scripts based on what step 3 found:
 nmap --script vuln -p 445,3306 192.168.1.5
-</code></pre>
+</code></pre></div>
 <p>This staged approach — broad and fast first, narrow and deep later — is exactly how real network assessments (and Path 14's methodology) actually proceed, rather than blasting every possible check against every possible host from the start.</p>
-<h2>Nmap vs its modern, faster cousins</h2>
+<h2 id="nmap-vs-its-modern-faster-cousins">Nmap vs its modern, faster cousins</h2>
 <p>Nmap remains the standard, but it isn't the only scanner worth knowing. <strong>Masscan</strong> trades Nmap's depth for raw speed — capable of scanning the entire IPv4 address space for a single port in minutes rather than the hours a full Nmap sweep would take, making it the tool of choice for internet-wide research rather than focused, in-depth single-target assessment. <strong>RustScan</strong> takes a hybrid approach: it uses its own extremely fast initial port discovery, then hands the results off to Nmap automatically for the detailed version/OS/script detection Nmap does best — combining Masscan-like speed for the "which ports are even open" question with Nmap's depth for everything after. Understanding when raw speed matters (a huge external attack surface, Path 15's bug bounty recon) versus when depth matters (a focused internal assessment) is exactly the judgment call a working network security professional makes routinely.</p>
-<h2>🧪 Lab — Full Nmap sweep against your own lab</h2>
+<h2 id="lab-full-nmap-sweep-against-your-own-lab">🧪 Lab — Full Nmap sweep against your own lab</h2>
 <p>Using your Kali VM and the isolated Host-only network from Path 03.7, if you have a second VM (Metasploitable or similar) set up:</p>
-<pre><code class="language-bash"># Discover it on your host-only network:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Discover it on your host-only network:
 sudo nmap -sn 192.168.56.0/24
 
 # Full scan with version detection and default scripts:
@@ -233,18 +247,18 @@ sudo nmap -sV -sC -p- 192.168.56.20
 
 # Save all output formats for your notes:
 sudo nmap -sV -sC -p- -oA lab-scan 192.168.56.20
-</code></pre>
+</code></pre></div>
 <p>If you don't yet have a second VM, run every command in this lesson against <code>scanme.nmap.org</code> instead — every technique transfers directly.</p>
 <p>Nmap is a completely legal, standard tool — but scanning networks or hosts you don't own or have explicit written authorization for is illegal in most jurisdictions, exactly as established in Path 01. <code>scanme.nmap.org</code> and your own lab VMs are always safe; random IPs found online are never fair game.</p>
 <p>A port shows as "filtered" rather than "open" or "closed" in your Nmap results. What does that specifically tell you?</p>
-<details><summary>Show answer</summary>Nmap couldn't determine whether the port is actually open or closed because something — almost always a <strong>firewall</strong> — is blocking or dropping the probe packets before a definitive response comes back. It's genuinely ambiguous from Nmap's perspective, distinct from a "closed" port which actively responds saying nothing is listening.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Nmap couldn't determine whether the port is actually open or closed because something — almost always a <strong>firewall</strong> — is blocking or dropping the probe packets before a definitive response comes back. It's genuinely ambiguous from Nmap's perspective, distinct from a "closed" port which actively responds saying nothing is listening.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Nmap</strong> — the standard network scanning and host/service discovery tool.</li>
 <li><strong>SYN scan / Connect scan</strong> — the two main TCP scanning techniques, differing in stealth and privilege requirements.</li>
 <li><strong>NSE (Nmap Scripting Engine)</strong> — the Lua-based scripting system extending Nmap far beyond basic port scanning.</li>
 <li><strong>Host discovery</strong> — determining which hosts on a network are alive, before port-scanning them individually.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Nmap answers "what's out there and what's running" — the essential first step of network reconnaissance.</li>
 <li>Open/closed/filtered are the three fundamental port states Nmap reports.</li>
@@ -260,7 +274,8 @@ sudo nmap -sV -sC -p- -oA lab-scan 192.168.56.20
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/wireshark.html">Wireshark &amp; packet analysis</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/why-netsec.html">← Why network security matters</a><a href="/lesson/12-network-security/wireshark.html">See traffic with Wireshark →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

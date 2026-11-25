@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,56 +119,71 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Setting Up a Mobile Testing Lab</nav>
-    <div class="md" id="content"><article><h1>Setting Up a Mobile Testing Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html" aria-current="page">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.3 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Setting Up a Mobile Testing Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-core-components">The core components</a></li><li><a href="#1-an-android-emulator">1. An Android emulator</a></li><li><a href="#2-adb-android-debug-bridge">2. ADB — Android Debug Bridge</a></li><li><a href="#3-burp-suite-configured-for-mobile-traffic">3. Burp Suite configured for mobile traffic</a></li><li><a href="#4-a-rooted-environment-for-deeper-analysis">4. A rooted environment for deeper analysis</a></li><li><a href="#snapshotting-your-lab-state-the-same-discipline-as-path-03">Snapshotting your lab state, the same discipline as Path 03</a></li><li><a href="#frida-and-objection-instrumentation-you-ll-need-soon">Frida and Objection — instrumentation you'll need soon</a></li><li><a href="#5-a-deliberately-vulnerable-practice-app">5. A deliberately vulnerable practice app</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Before testing a single app, you need a proper lab — a controlled, safe environment where you can install, inspect, and intercept traffic from mobile apps without risking a real device or real accounts. This lesson gets that environment fully working.</p>
-<h2>The core components</h2>
-<h2>1. An Android emulator</h2>
+<h2 id="the-core-components">The core components</h2>
+<h2 id="1-an-android-emulator">1. An Android emulator</h2>
 <p><strong>Android Studio's built-in emulator</strong> (free, from <a href="https://developer.android.com/studio">developer.android.com/studio</a>) is the standard starting point — it lets you create virtual Android devices (AVDs) of any Android version, with root access available on emulator images without Google Play Services (choose a "Google APIs" image, not a "Google Play" image, specifically because the Play Store variant blocks root access by design).</p>
-<pre><code class="language-bash"># List available emulators once set up:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># List available emulators once set up:
 emulator -list-avds
 # Launch one:
 emulator -avd Pixel_6_API_33
-</code></pre>
+</code></pre></div>
 <p><a href="https://www.genymotion.com/">Genymotion</a> offers a free personal-use tier with generally faster performance than the stock Android Studio emulator, and is popular specifically among security testers for this reason.</p>
-<h2>2. ADB — Android Debug Bridge</h2>
+<h2 id="2-adb-android-debug-bridge">2. ADB — Android Debug Bridge</h2>
 <p><strong>ADB</strong> is the command-line bridge between your computer and an Android device (emulated or physical) — it's how you'll install apps, pull files off the device, and run shell commands, and it ships with Android Studio's SDK tools.</p>
-<pre><code class="language-bash">adb devices                          # confirm your emulator/device is connected
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">adb devices                          # confirm your emulator/device is connected
 adb install path/to/app.apk          # install an APK for testing
 adb shell                            # get an interactive shell on the device
 adb pull /data/data/com.example.app/ ./extracted/   # pull an app's private data (requires root)
-</code></pre>
-<h2>3. Burp Suite configured for mobile traffic</h2>
+</code></pre></div>
+<h2 id="3-burp-suite-configured-for-mobile-traffic">3. Burp Suite configured for mobile traffic</h2>
 <p>Intercepting mobile app traffic uses the exact same Burp Suite skills from Path 11 — the only new part is routing the <em>device's</em> traffic through Burp's proxy instead of a desktop browser's:</p>
 <ol>
 <li>In your emulator's Wi-Fi settings, set a manual proxy pointing to your host machine's IP and Burp's listening port (default <code>8080</code>).</li>
 <li>Install Burp's CA certificate on the device so it can intercept HTTPS traffic without triggering certificate errors — visit <code>http://burp</code> from the emulator's browser and download the certificate, then install it under the device's security settings.</li>
 <li>On modern Android (7+), apps by default only trust <em>system</em>-installed certificates for network security, not user-installed ones — you may need to install Burp's cert as a <strong>system</strong> certificate (requires root) rather than a user certificate for it to work against apps targeting recent Android API levels.</li>
 </ol>
-<h2>4. A rooted environment for deeper analysis</h2>
+<h2 id="4-a-rooted-environment-for-deeper-analysis">4. A rooted environment for deeper analysis</h2>
 <p>Root access lets you read any app's private storage, bypass certain protections, and install tools like <strong>Frida</strong> (covered later in this path) for runtime instrumentation. On an emulator, use a non-Play-Store system image and run:</p>
-<pre><code class="language-bash">adb root
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">adb root
 adb remount
-</code></pre>
+</code></pre></div>
 <p>On a genuinely dedicated physical test device (never your primary phone), tools like <strong>Magisk</strong> provide root access while keeping the modification cleanly manageable and reversible.</p>
 <p>Everything in this path should be practiced against apps you've built yourself, deliberately vulnerable practice apps (covered in this path's capstone lab), or apps with an explicit, current bug bounty program covering mobile testing. The same golden rule from Path 01 applies here without exception — mobile app testing against apps you don't have authorization for is unauthorized access, full stop.</p>
-<h2>Snapshotting your lab state, the same discipline as Path 03</h2>
+<h2 id="snapshotting-your-lab-state-the-same-discipline-as-path-03">Snapshotting your lab state, the same discipline as Path 03</h2>
 <p>Recall Path 03.7's VM snapshot habit — apply the exact same discipline to your mobile lab. Before installing an unfamiliar or deliberately vulnerable app, snapshot your emulator's clean state (<code>emulator -avd Pixel_6_API_33 -snapshot-name clean</code>), so you can instantly revert if a test app misbehaves, corrupts the emulator's storage, or you simply want to re-run a test from a known-clean starting point rather than manually uninstalling and resetting app data by hand. This matters more in mobile testing than you might expect: some deliberately-vulnerable practice apps intentionally leave persistent artifacts (planted "flags," modified system settings, root-detection bypass hooks) specifically to simulate a compromised device state, and reverting cleanly between exercises keeps your results for each individual lesson's lab genuinely isolated from whatever you tested previously.</p>
-<h2>Frida and Objection — instrumentation you'll need soon</h2>
+<h2 id="frida-and-objection-instrumentation-you-ll-need-soon">Frida and Objection — instrumentation you'll need soon</h2>
 <p>Two tools worth installing now, even though later lessons cover their actual use in depth: <strong>Frida</strong> is a dynamic instrumentation toolkit that lets you inject JavaScript into a running app's process to hook functions, bypass checks, and observe behavior in real time — the mobile-security equivalent of attaching a debugger, but far more scriptable. <strong>Objection</strong> is a Frida-powered CLI wrapper specifically built for mobile security testing, automating many of the most common tasks (bypassing SSL pinning, dumping keychain/keystore data, exploring an app's file system) without requiring you to write raw Frida scripts for routine tasks:</p>
-<pre><code class="language-bash">pip install frida-tools objection --break-system-packages
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">pip install frida-tools objection --break-system-packages
 frida-ps -U   # list running processes on a connected USB device/emulator
-</code></pre>
+</code></pre></div>
 <p>Getting these installed and confirmed working now — rather than mid-lesson later in this path — means the certificate-pinning bypass and root-detection lessons ahead can focus entirely on the actual technique instead of troubleshooting a fresh tool installation under time pressure.</p>
-<h2>5. A deliberately vulnerable practice app</h2>
+<h2 id="5-a-deliberately-vulnerable-practice-app">5. A deliberately vulnerable practice app</h2>
 <p>Install <strong>DIVA (Damn Insecure and Vulnerable App)</strong> or <strong>InsecureBankv2</strong> — both free, open-source, deliberately flawed Android apps built specifically for learning mobile security hands-on, referenced again in this path's capstone lab.</p>
 <p>Set up an emulator, confirm ADB can see and shell into it, configure Burp's proxy and certificate, and install one of the deliberately vulnerable practice apps. Capture and inspect one piece of network traffic from that app in Burp as a confirmation your full pipeline works.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>A properly configured mobile lab — emulator, ADB, Burp with its certificate installed, and root access — is the foundation every other lesson in this path builds on. Getting this right once, carefully, saves significant frustration in every hands-on exercise that follows.</p>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">OWASP Mobile Top 10</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">← Android Permissions Deep Dive</a><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">OWASP Mobile Top 10 →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

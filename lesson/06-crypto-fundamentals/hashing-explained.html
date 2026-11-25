@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,34 +119,48 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · Hashing Explained</nav>
-    <div class="md" id="content"><article><h1>Hashing Explained</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html" aria-current="page">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.6 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>Hashing Explained</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-three-properties-a-secure-hash-function-needs">The three properties a secure hash function needs</a></li><li><a href="#sha-256-and-the-evolution-away-from-md5-sha-1">SHA-256 and the evolution away from MD5/SHA-1</a></li><li><a href="#why-passwords-need-something-beyond-plain-hashing">Why passwords need something beyond plain hashing</a></li><li><a href="#salting-defeating-precomputed-attacks">Salting — defeating precomputed attacks</a></li><li><a href="#hmac-hashing-with-a-shared-secret">HMAC — hashing with a shared secret</a></li><li><a href="#hashing-beyond-passwords">Hashing beyond passwords</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 06's first lesson introduced hashing as a one-way "fingerprint" function. This lesson goes deeper — the properties that make a hash function actually secure, why password storage relies on it so heavily, and the specific mistakes that keep showing up in real breaches.</p>
-<h2>The three properties a secure hash function needs</h2>
+<h2 id="the-three-properties-a-secure-hash-function-needs">The three properties a secure hash function needs</h2>
 <ul>
 <li><strong>Deterministic</strong> — the same input always produces the exact same hash, every single time, on any machine. This is what makes password verification work at all: hash whatever the user just typed, compare it to the stored hash from signup, and a match proves they typed the same original value.</li>
 <li><strong>One-way (pre-image resistant)</strong> — given a hash output, it should be computationally infeasible to work backward and find the input that produced it, other than by brute-force guessing.</li>
 <li><strong>Collision-resistant</strong> — it should be infeasible to find two <em>different</em> inputs that happen to produce the identical hash. A <strong>collision</strong> would let an attacker substitute one file/message for another while keeping the same hash "fingerprint," defeating the entire point of using a hash to verify integrity.</li>
 </ul>
-<h2>SHA-256 and the evolution away from MD5/SHA-1</h2>
+<h2 id="sha-256-and-the-evolution-away-from-md5-sha-1">SHA-256 and the evolution away from MD5/SHA-1</h2>
 <p><strong>SHA-256</strong> (part of the SHA-2 family) is the current widely-used standard, producing a 256-bit (64 hex character) output regardless of input size:</p>
-<pre><code>SHA-256("") = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>SHA-256("") = e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 SHA-256("KashSec") = a genuinely different, unpredictable 64-character string, every time you hash "KashSec" specifically
-</code></pre>
+</code></pre></div>
 <p>Older algorithms <strong>MD5</strong> and <strong>SHA-1</strong> are now considered <strong>cryptographically broken</strong> — researchers have demonstrated practical collision attacks against both, meaning two different inputs producing the identical hash is no longer just theoretically possible but has been <em>actually done</em>. Neither should be used for any security-relevant purpose today, though you'll still encounter them in older systems and non-security contexts (like simple file integrity checks where collision resistance against a deliberate adversary isn't the concern).</p>
-<h2>Why passwords need something beyond plain hashing</h2>
+<h2 id="why-passwords-need-something-beyond-plain-hashing">Why passwords need something beyond plain hashing</h2>
 <p>Here's a genuinely important nuance beyond "just hash it": plain SHA-256 alone is actually a poor choice for password storage, for a specific reason — it's <em>designed to be fast</em>, which is exactly the wrong property for password hashing. A fast hash function lets an attacker who steals a password database try billions of guesses per second against it.</p>
 <p>The fix: <strong>purpose-built password hashing algorithms</strong> — <strong>bcrypt</strong>, <strong>scrypt</strong>, and <strong>Argon2</strong> — which are deliberately, tunably <em>slow</em> and memory-intensive, specifically to make large-scale guessing attacks impractically expensive even with powerful hardware.</p>
-<h2>Salting — defeating precomputed attacks</h2>
+<h2 id="salting-defeating-precomputed-attacks">Salting — defeating precomputed attacks</h2>
 <p>Even a slow hash function has a remaining weakness if used naively: an attacker can precompute hashes for millions of common passwords once, then instantly look up any matching hash across <em>every</em> stolen database ever leaked (a <strong>rainbow table</strong>). The fix is a <strong>salt</strong> — a unique, random value generated per user and combined with their password before hashing, stored alongside the hash. This forces an attacker to crack each user's password individually, since identical passwords across different users now produce completely different hashes.</p>
 <p>You never need to implement salting or choose iteration counts by hand in real applications — libraries like bcrypt's own implementation handle salt generation and storage automatically as part of a single function call. The critical takeaway is knowing <em>why</em> this matters (so you recognize a genuinely dangerous anti-pattern, like plain unsalted MD5 password storage, immediately when you see it) rather than implementing it from scratch yourself.</p>
-<h2>HMAC — hashing with a shared secret</h2>
+<h2 id="hmac-hashing-with-a-shared-secret">HMAC — hashing with a shared secret</h2>
 <p>Plain hashing alone has a gap worth naming precisely: if an attacker can intercept and modify a message in transit, they can also recompute a new plain hash for the tampered version and attach it, since hashing requires no secret at all. <strong>HMAC (Hash-based Message Authentication Code)</strong> closes this gap by combining a hash function with a shared secret key — producing an authentication tag that can only be correctly computed by someone who knows that key, meaning a receiver can verify both that a message hasn't been tampered with <em>and</em> that it genuinely came from someone holding the shared secret, not just anyone with access to a hash function. This is exactly the mechanism behind JWT signatures using the <code>HS256</code> algorithm (recall Path 11.8's JWT lessons) — the "HS" stands for HMAC-SHA256, and it's precisely why a JWT signed with a weak, guessable HMAC secret can be forged by an attacker who cracks that secret, while a properly random, sufficiently long HMAC key makes forgery computationally infeasible. HMAC generalizes well beyond JWTs too — API request signing, webhook payload verification, and many authentication protocols all rely on the same core idea: a hash combined with a shared secret proves both integrity and authenticity at once.</p>
-<h2>Hashing beyond passwords</h2>
+<h2 id="hashing-beyond-passwords">Hashing beyond passwords</h2>
 <p>Hashing shows up constantly beyond password storage: <strong>file integrity verification</strong> (downloading a file and comparing its published hash to confirm it wasn't tampered with in transit), <strong>digital signatures</strong> (Path 06's previous lesson — signing a hash of a message rather than the whole message, for efficiency), and <strong>malware identification</strong> (Path 17's malware analysis — a file's hash uniquely identifies it for lookup on VirusTotal without needing to share the actual file).</p>
 <p>Why does using a fast, general-purpose hash function like plain SHA-256 for password storage create a real security weakness, even though SHA-256 itself is a cryptographically secure hash function with no known collision attacks?</p>
-<details><summary>Show answer</summary>SHA-256 being cryptographically secure means it's collision-resistant and one-way in the mathematical sense — but "secure" in that sense says nothing about <em>speed</em>, and speed is exactly what matters for password-guessing resistance. SHA-256 is deliberately engineered to be extremely fast, since that's a desirable property for its many non-password uses (file integrity checks, blockchain applications). That same speed becomes a liability for password storage specifically: if an attacker steals a database of SHA-256-hashed passwords, modern hardware can compute billions of SHA-256 hashes per second, making brute-force guessing against common or moderately weak passwords genuinely fast and practical. Purpose-built password hashing functions like bcrypt or Argon2 are deliberately, tunably slow and memory-intensive specifically to make that same brute-force approach computationally expensive even at scale — the algorithm's cryptographic security isn't the issue, its speed characteristics are.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>SHA-256 being cryptographically secure means it's collision-resistant and one-way in the mathematical sense — but "secure" in that sense says nothing about <em>speed</em>, and speed is exactly what matters for password-guessing resistance. SHA-256 is deliberately engineered to be extremely fast, since that's a desirable property for its many non-password uses (file integrity checks, blockchain applications). That same speed becomes a liability for password storage specifically: if an attacker steals a database of SHA-256-hashed passwords, modern hardware can compute billions of SHA-256 hashes per second, making brute-force guessing against common or moderately weak passwords genuinely fast and practical. Purpose-built password hashing functions like bcrypt or Argon2 are deliberately, tunably slow and memory-intensive specifically to make that same brute-force approach computationally expensive even at scale — the algorithm's cryptographic security isn't the issue, its speed characteristics are.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Hash collision</strong> — two different inputs producing the identical hash output.</li>
 <li><strong>SHA-256</strong> — the current widely-used standard general-purpose hash function.</li>
@@ -154,7 +168,7 @@ SHA-256("KashSec") = a genuinely different, unpredictable 64-character string, e
 <li><strong>Salt</strong> — a unique random value per user, combined with a password before hashing to defeat precomputed lookup attacks.</li>
 <li><strong>Rainbow table</strong> — a precomputed lookup table of hashes for common passwords, defeated by salting.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A secure hash function is deterministic, one-way, and collision-resistant; MD5 and SHA-1 are now broken and shouldn't be used for security purposes.</li>
 <li>Fast general-purpose hashes like SHA-256 are actually a poor password-storage choice, precisely because their speed helps attackers brute-force stolen hashes.</li>
@@ -168,7 +182,8 @@ SHA-256("KashSec") = a genuinely different, unpredictable 64-character string, e
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">Digital Signatures &amp; Certificates</a></p>
 <nav class="pager"><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">← Elliptic Curve Cryptography</a><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">Digital Signatures &amp; Certificates →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

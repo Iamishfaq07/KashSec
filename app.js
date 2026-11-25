@@ -6119,6 +6119,7 @@ const LEGAL = {
   contact: {
     eyebrow:'Contact', title:'Get in touch',
     lead:'Corrections, questions, broken things, or anything else.',
+    metaDesc:'Contact KashSec Academy to report a lesson error or a broken lab, ask about the free cybersecurity course, or suggest a topic to add.',
     sections:[
       {h:'Reach the author directly', p:[
         'KashSec Academy is built and maintained by Ishfaq. The quickest way to reach me is on LinkedIn — <a href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me">linkedin.com/in/iamishfaq07</a>. Send a message or a connection request; feedback, corrections, collaboration ideas and questions about learning security are all welcome.'
@@ -6437,6 +6438,9 @@ async function renderSubLesson(pathId, subId){
   const belongsHere = previousLesson ? previousLesson === `${pathId}/${subId}`
     : hashRouteForPath(location.pathname) === `#/lesson/${pathId}/${subId}`;
   const article = belongsHere ? document.querySelector('#content > article')?.cloneNode(true) : null;
+  // The static page already shows the reading time; keep it so the header
+  // does not shrink and grow again while the Markdown loads.
+  const staticReadTime = belongsHere ? document.querySelector('.reader-crumb .read-time')?.textContent : null;
   article?.querySelector('.pager')?.remove();
   article?.querySelectorAll('table').forEach(table=>{
     if(table.closest('.table-scroll')) return;
@@ -6462,7 +6466,7 @@ async function renderSubLesson(pathId, subId){
           <div class="reader-crumb">
             <a href="#/lesson/${ctx.path.id}"><span class="crumb-ico">${pathIco(ctx.path.id)}</span>Path ${ctx.path.n}: ${ctx.path.title}</a>
             &nbsp;·&nbsp; Sub-lesson ${ctx.path.n}.${ctx.sub.n}
-            ${updatedOn ? `&nbsp;·&nbsp; <time datetime="${updatedOn}" title="Date the lesson content last changed; this is not an editorial review date">Updated ${new Date(updatedOn+'T00:00:00Z').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>` : ''}
+            ${updatedOn ? `&nbsp;·&nbsp; <time datetime="${updatedOn}" title="Date the lesson content last changed; this is not an editorial review date">Updated ${new Date(updatedOn+'T00:00:00Z').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>` : ''}${staticReadTime ? ` &nbsp;·&nbsp; <span class="read-time">${escapeHtml(staticReadTime)}</span>` : ''}
           </div>
           <div class="reader-actions">
             <button class="icon-btn ${isBookmarked(pathId,subId)?'active':''}" id="bookmarkBtn" type="button" aria-label="Bookmark this lesson" aria-pressed="${isBookmarked(pathId,subId)}">
@@ -6771,8 +6775,9 @@ async function renderSubLesson(pathId, subId){
 
       const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
       const crumb = document.querySelector('.reader-crumb');
-      crumb?.querySelector('.read-time')?.remove();
-      if(crumb) crumb.insertAdjacentHTML('beforeend', ` &nbsp;·&nbsp; <span class="read-time">⏱ ~${mins} min read</span>`);
+      const readTime = crumb?.querySelector('.read-time');
+      if(readTime) readTime.textContent = `⏱ ~${mins} min read`;
+      else if(crumb) crumb.insertAdjacentHTML('beforeend', ` &nbsp;·&nbsp; <span class="read-time">⏱ ~${mins} min read</span>`);
       buildLessonToc(contentEl);
       enhanceCodeBlocks(contentEl);
       enhanceKeyTerms(contentEl,ctx);

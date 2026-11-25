@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,44 +119,58 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · Cloud Logging &amp; Monitoring Basics</nav>
-    <div class="md" id="content"><article><h1>Cloud Logging &amp; Monitoring Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html" aria-current="page">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.8 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cloud Logging &amp; Monitoring Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-cloud-audit-log-recording-every-api-call">The cloud audit log: recording every API call</a></li><li><a href="#monitoring-vs-logging-a-useful-distinction">Monitoring vs. logging: a useful distinction</a></li><li><a href="#what-a-security-relevant-monitoring-setup-actually-watches-for">What a security-relevant monitoring setup actually watches for</a></li><li><a href="#why-this-connects-directly-to-incident-response">Why this connects directly to incident response</a></li><li><a href="#hands-on-lab-design-an-alert-rule">🧪 Hands-on lab — design an alert rule</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The identity-access lesson explained who can do what in a cloud account. This lesson covers the equally important other half: knowing what actually <em>happened</em> — every action taken, by whom, and when.</p>
 <p>:::</p>
-<h2>The cloud audit log: recording every API call</h2>
+<h2 id="the-cloud-audit-log-recording-every-api-call">The cloud audit log: recording every API call</h2>
 <p>Every major provider offers a service that logs essentially every action taken within an account — <strong>AWS CloudTrail</strong>, <strong>Azure Monitor / Activity Log</strong>, <strong>Google Cloud Audit Logs</strong>. Because virtually everything in the cloud happens through an API call (creating a VM, modifying a storage bucket's permissions, changing an IAM policy), this audit log captures an extraordinarily complete record: who made the request, what they requested, when, and from where.</p>
 <p>:::danger Audit logging is not automatically enabled everywhere by default
 A genuinely common real-world finding in cloud security assessments: audit logging exists as a capability, but was never actually enabled for a specific account, region, or service — meaning an investigation after an incident has nothing to work from. Confirming audit logging is actually turned on, account-wide, is one of the highest-value, lowest-effort cloud security checks that exists.</p>
-<h2>Monitoring vs. logging: a useful distinction</h2>
+<h2 id="monitoring-vs-logging-a-useful-distinction">Monitoring vs. logging: a useful distinction</h2>
 <ul>
 <li><strong>Logging</strong> — the raw record of what happened, stored for later review or investigation</li>
 <li><strong>Monitoring</strong> — actively watching metrics and logs in something closer to real time, often triggering automated alerts when something crosses a defined threshold or matches a suspicious pattern</li>
 </ul>
 <p>Services like <strong>Amazon CloudWatch</strong>, <strong>Azure Monitor</strong>, and <strong>Google Cloud Monitoring</strong> combine both — collecting metrics (CPU usage, error rates, request counts) and logs, then letting you configure alerts that notify a team the moment something looks wrong, rather than only discovering a problem during a later manual review.</p>
-<h2>What a security-relevant monitoring setup actually watches for</h2>
+<h2 id="what-a-security-relevant-monitoring-setup-actually-watches-for">What a security-relevant monitoring setup actually watches for</h2>
 <ul>
 <li><strong>Unusual IAM activity</strong> — a new access key created for a root or highly-privileged account, a permission policy suddenly widened, a login from an unfamiliar geographic location — directly extending the identity-access lesson's least-privilege principle into active, ongoing verification</li>
 <li><strong>Public exposure changes</strong> — a storage bucket's access policy changing to public, a security group rule opening a port to the entire internet, exactly the misconfiguration patterns the storage and networking lessons warned about, caught the moment they happen rather than discovered later</li>
 <li><strong>Unusual billing/cost activity</strong> — a sudden, unexplained spike in compute usage, which the next lesson covers as both a cost <em>and</em> a security signal simultaneously</li>
 </ul>
-<h2>Why this connects directly to incident response</h2>
+<h2 id="why-this-connects-directly-to-incident-response">Why this connects directly to incident response</h2>
 <p>Path 16's incident-response material and Path 22's DevSecOps content both depend on exactly this foundation: a security incident investigation is only as good as the logs actually available to investigate — precisely the same principle the recognizing-Windows-compromise lesson in Path 07 established for individual machines, now applied at the scale of an entire cloud account and every resource within it.</p>
 <p>A company suffers a cloud security incident — an attacker gained access and created several new IAM users with administrative privileges. During the investigation, the security team discovers that CloudTrail logging had been disabled in one specific AWS region six months earlier, and that's exactly the region where the malicious activity occurred.</p>
 <details><summary>Hint</summary>Was this an unlucky coincidence, or does it suggest something about how the attacker chose where to operate?</details>
-<details><summary>Show answer</summary>This is very unlikely to be a coincidence — attackers who gain sufficient access commonly check for exactly this kind of gap deliberately, specifically looking for regions or services where logging isn't enabled, precisely because operating there leaves far less evidence for a later investigation to find. This is exactly why the danger callout in this lesson emphasizes confirming audit logging is enabled <em>account-wide</em>, not just in the regions or services a team happens to actively use — an attacker doesn't need to respect which regions your team considers "in scope."</details><h2>🧪 Hands-on lab — design an alert rule</h2>
+<details><summary>Show answer</summary>This is very unlikely to be a coincidence — attackers who gain sufficient access commonly check for exactly this kind of gap deliberately, specifically looking for regions or services where logging isn't enabled, precisely because operating there leaves far less evidence for a later investigation to find. This is exactly why the danger callout in this lesson emphasizes confirming audit logging is enabled <em>account-wide</em>, not just in the regions or services a team happens to actively use — an attacker doesn't need to respect which regions your team considers "in scope."</details><h2 id="hands-on-lab-design-an-alert-rule">🧪 Hands-on lab — design an alert rule</h2>
 <p>Sketch a monitoring alert rule for a hypothetical cloud account: what specific event or metric would you watch (choose one from this lesson's "security-relevant" list), what threshold or condition would trigger it, and who should be notified when it fires.</p>
 <ol>
 <li>What's the practical difference between logging and monitoring, and why does a mature setup need both?</li>
 <li>Why is confirming audit logging is enabled account-wide considered such high-value, low-effort work?</li>
 <li>Why might an attacker specifically target a region or service where logging is known to be disabled?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>CloudTrail (and equivalents)</strong> — a cloud audit logging service recording nearly every API action taken within an account.</li>
 <li><strong>CloudWatch (and equivalents)</strong> — a cloud monitoring service combining metrics, logs, and automated alerting.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Cloud audit logging (CloudTrail and its equivalents) records essentially every action taken within an account, and monitoring services layer real-time alerting on top of that raw data — but neither protects you if it was never actually enabled in the first place, a surprisingly common real-world gap and exactly the kind of thing an attacker actively looks to exploit. Confirming logging is enabled account-wide, and configuring alerts for the specific security-relevant patterns this lesson named, is foundational preparation for the incident-response work covered in much greater depth in Path 16 and Path 22.</p>
 <h3>References</h3>
 <ul>
@@ -164,7 +178,8 @@ A genuinely common real-world finding in cloud security assessments: audit loggi
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">Cloud Cost &amp; Billing Security</a></p>
 <nav class="pager"><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">← Cloud Networking Basics</a><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">Cloud Cost &amp; Billing Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

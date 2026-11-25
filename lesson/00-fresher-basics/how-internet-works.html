@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/00-fresher-basics/">Path 00 — Computer Basics &amp; Security Mindset</a> · How the internet works</nav>
-    <div class="md" id="content"><article><h1>How the internet works</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 00: Computer Basics &amp; Security Mindset</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/00-fresher-basics/what-is-a-computer.html">00.1 What is a computer really?</a></li><li><a href="/lesson/00-fresher-basics/how-internet-works.html" aria-current="page">00.2 How the internet works</a></li><li><a href="/lesson/00-fresher-basics/how-to-use-a-browser-safely.html">00.3 Using your web browser safely</a></li><li><a href="/lesson/00-fresher-basics/wifi-and-connecting-safely.html">00.4 Wi-Fi &amp; connecting safely</a></li><li><a href="/lesson/00-fresher-basics/files-folders-you.html">00.5 Files, folders &amp; organizing yourself</a></li><li><a href="/lesson/00-fresher-basics/understanding-updates-and-backups.html">00.6 Updates &amp; backups: the boring habits that save you</a></li><li><a href="/lesson/00-fresher-basics/email-basics-and-safety.html">00.7 Email basics &amp; safety</a></li><li><a href="/lesson/00-fresher-basics/passwords-accounts.html">00.8 Passwords &amp; accounts basics</a></li><li><a href="/lesson/00-fresher-basics/common-tech-scams-for-beginners.html">00.9 Common tech scams for beginners</a></li><li><a href="/lesson/00-fresher-basics/staying-safe-online.html">00.10 Staying safe online</a></li><li><a href="/lesson/00-fresher-basics/building-good-digital-habits.html">00.11 Building good digital habits</a></li><li><a href="/lesson/00-fresher-basics/how-to-learn-tech.html">00.12 How to learn tech effectively</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/00-fresher-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 00: Computer Basics &amp; Security Mindset</a> &nbsp;·&nbsp; Sub-lesson 00.2 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~9 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>How the internet works</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-journey-of-a-single-web-request">The journey of a single web request</a></li><li><a href="#ip-addresses-every-device-s-postal-address">IP addresses — every device's &quot;postal address&quot;</a></li><li><a href="#what-a-port-is-briefly">What a &quot;port&quot; is, briefly</a></li><li><a href="#why-security-matters-at-every-step">Why security matters at every step</a></li><li><a href="#who-actually-owns-the-internet">Who actually owns &quot;the internet&quot;?</a></li><li><a href="#hands-on-lab-trace-your-own-request">🧪 Hands-on lab — trace your own request</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The internet feels like magic — you type a few words and a page appears half a world away in under a second. It isn't magic. It's an enormous, extremely well-organized relay race between computers, and once you understand the stages of that race, a huge chunk of "hacker stuff" you'll see later (man-in-the-middle attacks, DNS spoofing, HTTPS, VPNs) stops being mysterious and starts being obvious.</p>
-<h2>The journey of a single web request</h2>
+<h2 id="the-journey-of-a-single-web-request">The journey of a single web request</h2>
 <p>Say you type <code>google.com</code> into your browser. Here's what actually happens, step by step:</p>
 <ol>
 <li><strong>DNS lookup</strong> — your device doesn't actually know where "google.com" lives. It asks a <strong>DNS (Domain Name System)</strong> server, which works like a phone book, translating human-friendly names into numeric <strong>IP addresses</strong> (e.g., <code>142.250.80.14</code>).</li>
@@ -132,7 +146,7 @@
 <li><strong>Your browser renders it</strong> — the packets are reassembled, and your browser turns the raw HTML/CSS/JavaScript into the page you see.</li>
 </ol>
 <p>All of this — DNS lookup, routing across dozens of hops, reassembly — typically happens in well under a second. That speed is exactly why it feels instantaneous, even though a huge relay of machines was involved.</p>
-<h2>IP addresses — every device's "postal address"</h2>
+<h2 id="ip-addresses-every-device-s-postal-address">IP addresses — every device's "postal address"</h2>
 <p>Every device connected to the internet has an <strong>IP address</strong>, a unique numeric identifier so other computers know where to send data back to. There are two formats in use today:</p>
 <ul>
 <li><strong>IPv4</strong> — the older, more familiar format: four numbers separated by dots, e.g. <code>142.250.80.14</code>. There are only about 4.3 billion possible IPv4 addresses, and we've essentially run out.</li>
@@ -141,9 +155,9 @@
 <h3>Public vs. private IP addresses, and why your home router matters</h3>
 <p>Not every device has its own globally unique IP address directly. Inside your home, your phone, laptop, and smart TV each get a <strong>private IP address</strong> (usually something starting with <code>192.168.</code> or <code>10.</code>) — only meaningful <em>within</em> your home network. Your router itself has one <strong>public IP address</strong> that represents your entire household to the rest of the internet, and uses a technique called <strong>NAT (Network Address Translation)</strong> to figure out which of your internal devices each incoming reply is actually meant for.</p>
 <p>This matters for security in a genuinely practical way: your home router's NAT accidentally provides a real, useful side benefit — devices behind it generally aren't directly reachable from the open internet unless you (or malware) specifically configure the router to forward a connection through (a technique called <strong>port forwarding</strong>). This is one reason your home network feels a bit "sheltered" compared to a device with a direct public IP address, like a cloud server.</p>
-<h2>What a "port" is, briefly</h2>
+<h2 id="what-a-port-is-briefly">What a "port" is, briefly</h2>
 <p>A single IP address can run many different services at once, distinguished by <strong>port numbers</strong> — think of the IP address as a building's street address, and the port number as which specific apartment or office within it. Web traffic conventionally uses port 80 (unencrypted HTTP) or 443 (encrypted HTTPS); email, file transfer, and countless other services each have their own conventional ports. This is only a brief preview here — Path 02 dedicates an entire lesson to ports, since they matter enormously once you start scanning networks and understanding what services are actually exposed on a given machine.</p>
-<h2>Why security matters at every step</h2>
+<h2 id="why-security-matters-at-every-step">Why security matters at every step</h2>
 <p>Every stage of that journey is a potential attack point:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -173,27 +187,27 @@
 <p>:::</p>
 <p>:::warn Public Wi-Fi is a shared room, not a private line
 On open (password-free) public Wi-Fi, other people on the same network can potentially see unencrypted traffic. HTTPS protects the content of what you send, but a VPN adds extra protection for <em>which sites</em> you're even visiting. Never do sensitive logins (banking, work accounts) on open public Wi-Fi without a VPN if you can help it.</p>
-<h2>Who actually owns "the internet"?</h2>
+<h2 id="who-actually-owns-the-internet">Who actually owns "the internet"?</h2>
 <p>A genuinely common beginner question: no single company or government owns the internet. It's a decentralized network of networks, held together by voluntary cooperation between ISPs, and by organizations like <strong>ICANN</strong>, which coordinates the domain name system and IP address allocation globally, so that "google.com" reliably means the same thing no matter which country you're browsing from. This decentralization is deliberate — it's part of why the internet is remarkably resilient to any single point of failure, even though it also makes globally coordinated security responses to internet-wide threats genuinely difficult to organize.</p>
-<h2>🧪 Hands-on lab — trace your own request</h2>
+<h2 id="hands-on-lab-trace-your-own-request">🧪 Hands-on lab — trace your own request</h2>
 <ol>
 <li>Open a terminal (Windows: Command Prompt or PowerShell; macOS/Linux: Terminal).</li>
-<li>Run a DNS lookup by hand:<pre><code class="language-bash">nslookup google.com
-</code></pre>
+<li>Run a DNS lookup by hand:<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nslookup google.com
+</code></pre></div>
 You should see an IP address in the response — that's DNS doing its job.</li>
-<li>Trace the actual path your request takes across the internet:<pre><code class="language-bash"># Windows
+<li>Trace the actual path your request takes across the internet:<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Windows
 tracert google.com
 
 # macOS / Linux
 traceroute google.com
-</code></pre>
+</code></pre></div>
 </li>
 <li>Count how many "hops" (intermediate routers) your request passes through before reaching Google's servers. It's usually somewhere between 8 and 20 — a genuinely surprising number for something that feels instant.</li>
 <li>Open your browser, visit any HTTPS website, and click the padlock icon next to the address bar to see the certificate details — this is the proof that your connection to that specific site is encrypted.</li>
 <li>Find your own device's private IP address (Windows: <code>ipconfig</code>; macOS/Linux: <code>ifconfig</code> or <code>ip addr</code>) and separately search "what is my IP" in a browser to see your router's public IP address — confirm they're genuinely different numbers, directly demonstrating this lesson's NAT discussion.</li>
 </ol>
 <p>If DNS is just "asking a server for an IP address," why is DNS spoofing (an attacker lying about that answer) such a dangerous attack — even if the real destination server is perfectly secure?</p>
-<details><summary>Show answer</summary>Because DNS spoofing happens <em>before</em> you ever reach the real server — if an attacker can trick your device into believing a fake IP address is the correct one for, say, "yourbank.com," your browser will happily connect to the attacker's server instead, which can display a near-perfect copy of the real site to steal your login credentials. The real server being secure is irrelevant if you never actually reach it. This is exactly why HTTPS certificates matter: a fake site can copy the look of a real one, but it generally cannot present a valid certificate for a domain it doesn't own, which is your main defense against this class of attack.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Because DNS spoofing happens <em>before</em> you ever reach the real server — if an attacker can trick your device into believing a fake IP address is the correct one for, say, "yourbank.com," your browser will happily connect to the attacker's server instead, which can display a near-perfect copy of the real site to steal your login credentials. The real server being secure is irrelevant if you never actually reach it. This is exactly why HTTPS certificates matter: a fake site can copy the look of a real one, but it generally cannot present a valid certificate for a domain it doesn't own, which is your main defense against this class of attack.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>DNS (Domain Name System)</strong> — translates domain names into IP addresses.</li>
 <li><strong>IP address</strong> — a device's unique numeric address on the internet; public (internet-facing) or private (local network only).</li>
@@ -204,7 +218,7 @@ traceroute google.com
 <li><strong>VPN</strong> — encrypts and routes all of your device's traffic through a trusted server.</li>
 <li><strong>Man-in-the-middle attack</strong> — intercepting or altering traffic between two parties.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Visiting a website involves DNS lookup → routing through many hops → the server responding → your browser rendering the page.</li>
 <li>Every device has an IP address; DNS exists so humans don't have to memorize them. Private IPs (behind your router's NAT) differ from your one public-facing IP.</li>
@@ -221,7 +235,8 @@ traceroute google.com
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/00-fresher-basics/how-to-use-a-browser-safely.html">Using your web browser safely</a></p>
 <nav class="pager"><a href="/lesson/00-fresher-basics/what-is-a-computer.html">← What is a computer really?</a><a href="/lesson/00-fresher-basics/how-to-use-a-browser-safely.html">Using your web browser safely →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

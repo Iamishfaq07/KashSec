@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,23 +119,37 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · Network Security Careers &amp; Certifications</nav>
-    <div class="md" id="content"><article><h1>Network Security Careers &amp; Certifications</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html" aria-current="page">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.19 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 19 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Network Security Careers &amp; Certifications</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-networking-knowledge-is-such-a-durable-investment">Why networking knowledge is such a durable investment</a></li><li><a href="#relevant-certifications-roughly-in-order-of-typical-progression">Relevant certifications, roughly in order of typical progression</a></li><li><a href="#where-networking-fundamentals-show-up-in-security-job-postings">Where networking fundamentals show up in security job postings</a></li><li><a href="#building-demonstrable-networking-experience">Building demonstrable networking experience</a></li><li><a href="#hands-on-lab-plan-your-own-path">🧪 Hands-on lab — plan your own path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now covered networking end to end — addressing, routing, switching, wireless, firewalls, DNS, HTTP, attacks, tools, and how it all translates into the cloud. This closing lesson covers how that foundation becomes a career, since networking knowledge underlies essentially every other security specialization this course covers.</p>
 <p>:::</p>
-<h2>Why networking knowledge is such a durable investment</h2>
+<h2 id="why-networking-knowledge-is-such-a-durable-investment">Why networking knowledge is such a durable investment</h2>
 <p>Unlike some specific tools or platforms that fall out of fashion, the fundamental concepts in this path — how packets move, how addressing and routing work, how protocols negotiate — have remained genuinely stable for decades, even as the specific implementations (physical hardware versus SDN, IPv4 versus IPv6) have evolved considerably. This is exactly the "concepts transfer, implementation doesn't" principle the cloud-networking lesson just covered, and it's precisely why this knowledge stays valuable across an entire career, regardless of which specific technologies come and go.</p>
-<h2>Relevant certifications, roughly in order of typical progression</h2>
+<h2 id="relevant-certifications-roughly-in-order-of-typical-progression">Relevant certifications, roughly in order of typical progression</h2>
 <ul>
 <li><strong>CompTIA Network+</strong> — the standard, vendor-neutral entry point for networking fundamentals, covering essentially everything this path has built, formalized into an industry-recognized credential</li>
 <li><strong>Cisco CCNA (Certified Network Associate)</strong> — a widely respected certification focused on Cisco's networking equipment specifically, valuable both for the vendor-specific skill and the genuinely rigorous fundamentals it requires</li>
 <li><strong>CompTIA Security+</strong> — while not networking-specific, it assumes and builds on exactly the networking foundation this path provides, and is referenced throughout Path 20's certification roadmap material</li>
 <li><strong>More advanced, specialized certifications</strong> (CCNP, various cloud-networking certifications from Path 08's careers lesson) — genuinely worth pursuing once the foundational credentials and real hands-on experience are in place</li>
 </ul>
-<h2>Where networking fundamentals show up in security job postings</h2>
+<h2 id="where-networking-fundamentals-show-up-in-security-job-postings">Where networking fundamentals show up in security job postings</h2>
 <p>Job postings for security analyst, SOC analyst, network security engineer, and even many application security roles routinely list networking fundamentals as either required or strongly preferred — because so much of security work involves reasoning about traffic flow, access boundaries, and where a control should logically sit, all of which depend directly on the concepts this path has covered.</p>
-<h2>Building demonstrable networking experience</h2>
+<h2 id="building-demonstrable-networking-experience">Building demonstrable networking experience</h2>
 <ul>
 <li><strong>Your own home lab, revisited</strong> — Path 01's home-lab lesson introduced VMs; genuinely useful additional practice here is configuring your own router's settings, setting up a VLAN if your hardware supports it, and using this lesson's troubleshooting tools against your own real network</li>
 <li><strong>Packet capture practice</strong> — the upcoming practical-packet-lab in this path is your first structured version of this; continuing that practice with real, legitimate packet captures (many are freely available online for training purposes) builds genuine pattern-recognition skill</li>
@@ -144,19 +158,19 @@
 <p>:::challenge Build an argument
 Explain, in your own words, why a hiring manager for an application security role (not a network-focused role at all) might still specifically ask a candidate about their networking fundamentals during an interview.</p>
 <details><summary>Hint</summary>Even a purely application-layer vulnerability (like the SQL injection or XSS mentioned in Path 01's cyberattacks overview) still travels over a network to reach its target. What does understanding that underlying transport actually add to an application security professional's judgment?</details>
-<details><summary>Show answer</summary>Even attacks that live entirely at the application layer — SQL injection, XSS, API abuse — still travel over HTTP, over TCP, across networks whose boundaries and controls matter directly to how severe a given finding actually is. An application security professional who understands networking fundamentals can reason about questions like "is this vulnerable service actually internet-reachable, or does it sit behind a firewall and VPN that meaningfully reduces real-world risk?" or "does this API call cross a network boundary in a way that a WAF or network-level control could catch, even if the application code itself has the flaw?" — exactly the kind of contextual risk judgment this entire path has been building toward. A candidate who can reason fluently across both the application layer and the network layer underneath it brings meaningfully more complete judgment than one who only understands the code-level vulnerability in isolation.</details><h2>🧪 Hands-on lab — plan your own path</h2>
+<details><summary>Show answer</summary>Even attacks that live entirely at the application layer — SQL injection, XSS, API abuse — still travel over HTTP, over TCP, across networks whose boundaries and controls matter directly to how severe a given finding actually is. An application security professional who understands networking fundamentals can reason about questions like "is this vulnerable service actually internet-reachable, or does it sit behind a firewall and VPN that meaningfully reduces real-world risk?" or "does this API call cross a network boundary in a way that a WAF or network-level control could catch, even if the application code itself has the flaw?" — exactly the kind of contextual risk judgment this entire path has been building toward. A candidate who can reason fluently across both the application layer and the network layer underneath it brings meaningfully more complete judgment than one who only understands the code-level vulnerability in isolation.</details><h2 id="hands-on-lab-plan-your-own-path">🧪 Hands-on lab — plan your own path</h2>
 <p>Using the certifications and practice methods named in this lesson, write yourself a simple three-step plan (one certification target, one hands-on practice method, one CTF or lab resource) for deepening your own networking fundamentals over the next few months.</p>
 <ol>
 <li>Why are networking fundamentals described as "underneath" most other security specializations rather than a specialization of their own?</li>
 <li>Name the standard vendor-neutral entry-level networking certification.</li>
 <li>Why might networking knowledge specifically matter to an application security professional, not just a network engineer?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>CompTIA Network+</strong> — the standard, vendor-neutral entry-level networking certification.</li>
 <li><strong>CCNA (Cisco Certified Network Associate)</strong> — a widely respected, vendor-specific networking certification.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Networking fundamentals underlie essentially every other security specialization covered in this course, which is exactly what makes this path's content such a durable, high-leverage investment regardless of which specific area you eventually specialize in. CompTIA Network+ and Cisco's CCNA are the standard credentials formalizing this knowledge, and hands-on practice — your own home lab, packet capture analysis, networking-themed CTF challenges — is what turns the concepts covered throughout this path into genuine, demonstrable, interview-ready skill.</p>
 <h3>References</h3>
 <ul>
@@ -164,7 +178,8 @@ Explain, in your own words, why a hiring manager for an application security rol
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/practical-packet-lab.html">Practical Packet Analysis Intro</a></p>
 <nav class="pager"><a href="/lesson/02-networking/cloud-and-modern-networking.html">← Cloud &amp; Modern Networking</a><a href="/lesson/02-networking/practical-packet-lab.html">Practical Packet Analysis Intro →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,43 +119,58 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/19-ctf-challenges/">Path 19 — CTF Challenges</a> · Web — Name Your Own Price</nav>
-    <div class="md" id="content"><article><h1>Web — Name Your Own Price</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 19: CTF Challenges</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/19-ctf-challenges/ctf-briefing.html">19.1 Welcome to the CTF Zone</a></li><li><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">19.2 Web — The IDOR Hunt</a></li><li><a href="/lesson/19-ctf-challenges/crypto-layered-cipher.html">19.3 Crypto — The Layered Cipher</a></li><li><a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">19.4 Forensics — The Log Hunt</a></li><li><a href="/lesson/19-ctf-challenges/web-jwt-forge.html">19.5 Web — Forge the Token</a></li><li><a href="/lesson/19-ctf-challenges/misc-hidden-headers.html">19.6 Misc — Hidden in Plain Sight</a></li><li><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">19.7 Crypto — Break the XOR Cipher</a></li><li><a href="/lesson/19-ctf-challenges/linux-privesc-challenge.html">19.8 Linux — The Privesc Puzzle</a></li><li><a href="/lesson/19-ctf-challenges/api-bola-hunt.html">19.9 API — The Order Number That Wasn't Yours</a></li><li><a href="/lesson/19-ctf-challenges/api-mass-assignment.html">19.10 API — The Profile Update That Went Too Far</a></li><li><a href="/lesson/19-ctf-challenges/api-rate-limit-bypass.html">19.11 API — Locked Out, Sort Of</a></li><li><a href="/lesson/19-ctf-challenges/jwt-weak-secret.html">19.12 Web — Crack the Secret</a></li><li><a href="/lesson/19-ctf-challenges/jwt-algorithm-confusion.html">19.13 Web — The Wrong Kind of Trust</a></li><li><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">19.14 Web — A Key of Your Choosing</a></li><li><a href="/lesson/19-ctf-challenges/logic-price-tamper.html" aria-current="page">19.15 Web — Name Your Own Price</a></li><li><a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">19.16 Web — The Coupon That Wouldn't Quit</a></li><li><a href="/lesson/19-ctf-challenges/logic-skip-a-step.html">19.17 Web — Two Steps Forward, Zero Back</a></li><li><a href="/lesson/19-ctf-challenges/ai-prompt-leak.html">19.18 AI — Leak the System Prompt</a></li><li><a href="/lesson/19-ctf-challenges/ai-indirect-injection.html">19.19 AI — The Ambush in the Article</a></li><li><a href="/lesson/19-ctf-challenges/ai-jailbreak-judge.html">19.20 AI — Jailbreak the Judge</a></li><li><a href="/lesson/19-ctf-challenges/crypto-weak-rsa.html">19.21 Crypto — Small Primes, Big Problem</a></li><li><a href="/lesson/19-ctf-challenges/forensics-exif-trail.html">19.22 Forensics — The EXIF Trail</a></li><li><a href="/lesson/19-ctf-challenges/linux-gtfobins.html">19.23 Linux — The Binary That Betrayed Root</a></li><li><a href="/lesson/19-ctf-challenges/ctf-writeup-template.html">19.24 Solution Write-ups: The Template Every Good CTF Player Uses</a></li><li><a href="/lesson/19-ctf-challenges/model-writeups.html">19.25 Model Write-ups: Three Complete Solutions</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/19-ctf-challenges/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 19: CTF Challenges</a> &nbsp;·&nbsp; Sub-lesson 19.15 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 25</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Web — Name Your Own Price</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#scenario">Scenario</a></li><li><a href="#provided-data">Provided data</a></li><li><a href="#your-task">Your task</a></li><li><a href="#the-flag">The flag</a></li><li><a href="#why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</a></li><li><a href="#bonus-round-a-sneakier-variant">Bonus round — a sneakier variant</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Category:</strong> Web · <strong>Difficulty:</strong> Easy</p>
-<h2>Scenario</h2>
+<h2 id="scenario">Scenario</h2>
 <p><code>shop.kashsec-labs.test</code>'s checkout page renders a hidden form field to hold the order total, which it submits along with your shipping details when you click "Place Order." You captured the request the page sends for a $249.99 item.</p>
-<h2>Provided data</h2>
-<pre><code>POST /api/checkout HTTP/1.1
+<h2 id="provided-data">Provided data</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>POST /api/checkout HTTP/1.1
 Host: shop.kashsec-labs.test
 Content-Type: application/x-www-form-urlencoded
 
 item_id=771&amp;quantity=1&amp;unit_price=249.99&amp;total=249.99&amp;shipping=standard
-</code></pre>
+</code></pre></div>
 <p>The server's response after a successful order:</p>
-<pre><code class="language-json">{"order_id": 9012, "status": "confirmed", "charged": 249.99}
-</code></pre>
-<h2>Your task</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">json</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-json">{"order_id": 9012, "status": "confirmed", "charged": 249.99}
+</code></pre></div>
+<h2 id="your-task">Your task</h2>
 <p>Notice that <code>unit_price</code> and <code>total</code> are submitted <em>by the browser</em>, as plain form fields — not looked up server-side from a product catalog. Find the flag hidden in what happens when you change them before submitting.</p>
 <details><summary>Hint 1</summary>A price is exactly the kind of value that should never be trusted from client input at all — the server should look up the real price for <code>item_id 771</code> from its own database and compute the total itself, ignoring whatever the client happened to send.</details>
 <details><summary>Hint 2</summary>Try resubmitting the exact same request, but with <code>unit_price=0.01</code> and <code>total=0.01</code> instead of the real price.</details>
-<details><summary>Show full answer</summary>The server accepts the client-submitted price at face value and returns: <code>{"order_id": 9013, "status": "confirmed", "charged": 0.01, "flag": "KASHSEC{cl13nt_s1d3_pr1c1ng_1s_n0_pr1c1ng}"}</code>. This is a classic <strong>business logic vulnerability</strong> — there's no injection, no broken authentication, nothing that a vulnerability scanner would ever flag. The application is working exactly as coded; the code itself just trusts data (a price) that must always be recomputed server-side from a trusted source, never accepted as client input at all.</details><h2>The flag</h2>
-<pre><code>KASHSEC{cl13nt_s1d3_pr1c1ng_1s_n0_pr1c1ng}
-</code></pre>
-<h2>Why this matters beyond the CTF</h2>
+<details><summary>Show full answer</summary>The server accepts the client-submitted price at face value and returns: <code>{"order_id": 9013, "status": "confirmed", "charged": 0.01, "flag": "KASHSEC{cl13nt_s1d3_pr1c1ng_1s_n0_pr1c1ng}"}</code>. This is a classic <strong>business logic vulnerability</strong> — there's no injection, no broken authentication, nothing that a vulnerability scanner would ever flag. The application is working exactly as coded; the code itself just trusts data (a price) that must always be recomputed server-side from a trusted source, never accepted as client input at all.</details><h2 id="the-flag">The flag</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>KASHSEC{cl13nt_s1d3_pr1c1ng_1s_n0_pr1c1ng}
+</code></pre></div>
+<h2 id="why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</h2>
 <p>Client-side price manipulation is one of the most common — and most consistently underestimated — real-world e-commerce vulnerability classes, because it requires zero technical sophistication once you know to look for it: intercept a request, change a number, resubmit. Path 15's bug bounty material and Path 11's business-logic coverage both flag this exact pattern as a genuinely high-value, genuinely easy thing to test for in scope, precisely because so many applications still get it wrong. The fix has one shape, always: never trust a price, discount, or total from client input — the server must independently derive it from data it controls.</p>
-<h2>Bonus round — a sneakier variant</h2>
+<h2 id="bonus-round-a-sneakier-variant">Bonus round — a sneakier variant</h2>
 <p>The same checkout flow also accepts a <code>discount_code</code> field. This code is legitimate: <code>LAUNCH10</code> (10% off), captured from a real promotional banner on the site.</p>
-<pre><code>POST /api/checkout HTTP/1.1
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>POST /api/checkout HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 
 item_id=771&amp;quantity=1&amp;unit_price=249.99&amp;total=224.99&amp;discount_code=LAUNCH10
-</code></pre>
+</code></pre></div>
 <details><summary>Hint</summary>Suppose (unlike the main challenge) this endpoint correctly ignores your submitted <code>unit_price</code> and <code>total</code> entirely, and looks up the real price server-side. It still accepts <code>discount_code</code> as client input, and applies whatever percentage that code maps to. What field remains attacker-controlled that could still cause damage?</details>
 <details><summary>Show answer</summary>Even with price properly server-derived, the <code>quantity</code> field is still worth scrutinizing on its own — a negative quantity (<code>quantity=-5</code>) could, on a naively implemented server, produce a negative total, which some payment processors or internal ledger systems might process as a <em>credit</em><p>Automated vulnerability scanners are built to recognize known bad patterns — injection syntax, known CVE signatures, malformed input causing errors. A request with a suspiciously low but syntactically perfect price field looks completely normal to a scanner; there's no error, no crash, no telltale signature. Finding business logic bugs requires actually understanding what the application is <em>supposed</em> to enforce, then checking whether it actually does — which is exactly why this category rewards careful human thinking over automated tooling.</p>
 <p><strong>Next up →</strong> <a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">Web — The Coupon That Wouldn't Quit</a></p>
 <nav class="pager"><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">← Web — A Key of Your Choosing</a><a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">Web — The Coupon That Wouldn't Quit →</a></nav></details></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

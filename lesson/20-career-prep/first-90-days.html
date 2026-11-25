@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,17 +119,31 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/20-career-prep/">Path 20 — Career Prep</a> · Your first 90 days in a security job</nav>
-    <div class="md" id="content"><article><h1>Your first 90 days in a security job</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 20: Career Prep</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/20-career-prep/building-resume.html">20.1 Building your security resume</a></li><li><a href="/lesson/20-career-prep/linkedin-optimization.html">20.2 LinkedIn Optimization for Security Roles</a></li><li><a href="/lesson/20-career-prep/certifications-roadmap.html">20.3 Certifications that actually help</a></li><li><a href="/lesson/20-career-prep/entry-level-vs-experienced-paths.html">20.4 Entry-Level vs. Experienced Career Paths</a></li><li><a href="/lesson/20-career-prep/github-portfolio.html">20.5 Building projects &amp; GitHub portfolio</a></li><li><a href="/lesson/20-career-prep/writing-technical-blog-posts.html">20.6 Writing Technical Blog Posts</a></li><li><a href="/lesson/20-career-prep/job-search.html">20.7 Job search strategy</a></li><li><a href="/lesson/20-career-prep/navigating-recruiters-and-referrals.html">20.8 Navigating Recruiters &amp; Referrals</a></li><li><a href="/lesson/20-career-prep/interview-prep.html">20.9 Interview preparation</a></li><li><a href="/lesson/20-career-prep/salary-negotiation.html">20.10 Salary Negotiation</a></li><li><a href="/lesson/20-career-prep/networking-community.html">20.11 Networking &amp; community</a></li><li><a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">20.12 Mentorship &amp; Imposter Syndrome</a></li><li><a href="/lesson/20-career-prep/first-90-days.html" aria-current="page">20.13 Your first 90 days in a security job</a></li><li><a href="/lesson/20-career-prep/career-growth-after-year-one.html">20.14 Career Growth After Year One</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/20-career-prep/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 20: Career Prep</a> &nbsp;·&nbsp; Sub-lesson 20.13 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Your first 90 days in a security job</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-three-phases-of-a-strong-first-90-days">The three phases of a strong first 90 days</a></li><li><a href="#learning-the-company-s-actual-environment">Learning the company's actual environment</a></li><li><a href="#mindset-the-difference-that-actually-matters">Mindset — the difference that actually matters</a></li><li><a href="#building-relationships-on-the-team">Building relationships on the team</a></li><li><a href="#managing-up-making-your-manager-s-job-easier">Managing up — making your manager's job easier</a></li><li><a href="#a-realistic-90-day-plan-template">A realistic 90-day plan template</a></li><li><a href="#hands-on-lab-build-your-own-90-day-plan">🧪 Hands-on lab — build your own 90-day plan</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Getting the offer is a huge milestone — but how you handle your first 90 days often determines whether you become someone the team trusts with real responsibility, or someone who quietly struggles for the next year. This final lesson covers how to start strong.</p>
-<h2>The three phases of a strong first 90 days</h2>
+<h2 id="the-three-phases-of-a-strong-first-90-days">The three phases of a strong first 90 days</h2>
 <ul>
 <li><strong>Days 1–30 — learn and listen.</strong> Your job right now is absorption, not impact. Learn the company's tools, processes, existing documentation, and — critically — the <em>reasons</em> behind decisions that might look odd from the outside (there's almost always context you don't have yet).</li>
 <li><strong>Days 31–60 — contribute and connect.</strong> Start taking on real tasks independently, ask increasingly specific (not just orienting) questions, and build relationships across the team, not just with your direct manager.</li>
 <li><strong>Days 61–90 — own and propose.</strong> By now you should be capable of owning small pieces of work end-to-end, and you can start thoughtfully proposing improvements — now backed by real context rather than outsider assumptions.</li>
 </ul>
-<h2>Learning the company's actual environment</h2>
+<h2 id="learning-the-company-s-actual-environment">Learning the company's actual environment</h2>
 <p>Every security team's toolchain and processes differ meaningfully from what you practiced on TryHackMe, Hack The Box, or in this course's labs — and that's completely expected, not a sign you weren't prepared:</p>
 <ul>
 <li><strong>Learn their specific tools and platforms quickly</strong> — the SIEM they use, their ticketing system, their internal documentation/wiki, their specific cloud environment. Ask for a walkthrough rather than trying to reverse-engineer everything alone.</li>
@@ -137,22 +151,22 @@
 <li><strong>Understand escalation paths</strong> — who do you actually contact for a critical finding at 2am? What's the real (not just documented) process? Knowing this before you need it matters enormously.</li>
 </ul>
 <p>"How do I use this tool" gets you through today's task. "Why do we do it this way instead of X" builds the deeper understanding that lets you eventually improve the process — and it signals genuine engagement, which managers consistently notice and value in new hires.</p>
-<h2>Mindset — the difference that actually matters</h2>
+<h2 id="mindset-the-difference-that-actually-matters">Mindset — the difference that actually matters</h2>
 <p>Nearly everyone starting a new security role feels behind at first — the tools, codebase, and internal context are unfamiliar, and it's easy to interpret normal onboarding confusion as evidence you're not actually qualified. This feeling is close to universal among new hires (including senior ones changing companies) and is not a reliable signal about your actual competence. Give yourself the same 90-day runway everyone genuinely needs.</p>
 <ul>
 <li><strong>Be humble and eager to learn</strong> — even if you're technically strong, every organization has its own quirks, and assuming you already know their environment better than the people who built it tends to land poorly.</li>
 <li><strong>It's genuinely okay not to know everything.</strong> "I don't know, but I'll find out and follow up" is a completely acceptable, professional answer — far better than guessing confidently and being wrong.</li>
 <li><strong>Focus on impact over looking smart.</strong> Quietly fixing a real problem earns more long-term trust than a flashy demonstration of knowledge that doesn't actually help the team.</li>
 </ul>
-<h2>Building relationships on the team</h2>
+<h2 id="building-relationships-on-the-team">Building relationships on the team</h2>
 <ul>
 <li><strong>Shadow more senior teammates</strong> when possible — watching how an experienced analyst or engineer actually works (their process, their shortcuts, their judgment calls) teaches things no documentation captures.</li>
 <li><strong>Ask for feedback proactively</strong>, rather than waiting for a formal review cycle — a simple "how do you think that went?" after a task shows self-awareness and accelerates your growth.</li>
 <li><strong>Find quick, real wins.</strong> A small automation that saves the team 20 minutes a week, or cleaning up a piece of confusing documentation, builds credibility fast without requiring deep tenure or seniority.</li>
 </ul>
-<h2>Managing up — making your manager's job easier</h2>
+<h2 id="managing-up-making-your-manager-s-job-easier">Managing up — making your manager's job easier</h2>
 <p>A skill rarely taught explicitly but genuinely valued from day one: <strong>managing up</strong> means proactively giving your manager the information and visibility they need to support you effectively, rather than passively waiting to be managed. Concretely, this looks like sending a short weekly summary of what you worked on and what's blocking you (even if not formally requested), flagging risks or delays <em>before</em> they become surprises rather than after, and being explicit about what kind of help you need ("I'm stuck on X specifically, can you point me toward the right person or doc" rather than a vague "I'm stuck"). New hires who manage up well are consistently perceived as more capable and further along than their actual tenure would suggest, simply because their manager always has accurate visibility into their work rather than having to extract it through repeated check-ins — a genuinely learnable habit that compounds significantly over a career, well beyond just the first 90 days.</p>
-<h2>A realistic 90-day plan template</h2>
+<h2 id="a-realistic-90-day-plan-template">A realistic 90-day plan template</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -177,7 +191,7 @@
 <td>Take ownership of a recurring responsibility, propose one specific improvement backed by concrete observations</td>
 </tr>
 </tbody></table></div>
-<h2>🧪 Hands-on lab — build your own 90-day plan</h2>
+<h2 id="hands-on-lab-build-your-own-90-day-plan">🧪 Hands-on lab — build your own 90-day plan</h2>
 <ol>
 <li>Using the table above as a template, write out specific, realistic goals for each 30-day phase — tailored to whatever role you're aiming for (SOC analyst, pentester, AppSec engineer, etc.).</li>
 <li>Identify 3 things you'd want to learn or document in your first 30 days regardless of the specific company (tooling, escalation paths, team norms).</li>
@@ -185,13 +199,13 @@
 <li>Save this plan alongside your resume, portfolio, and job search tracker from earlier lessons — you now have a complete, connected career-prep toolkit spanning from application to your first quarter on the job.</li>
 </ol>
 <p>Why is attempting to "prove yourself" with a flashy technical contribution in the first 30 days often a worse strategy than simply learning and listening?</p>
-<details><summary>Show answer</summary>In the first 30 days, you're missing enormous amounts of context about the team's existing processes, prior decisions, tooling constraints, and the specific reasons things are done a certain way — context that often isn't written down anywhere and can only be absorbed by observing and asking. A flashy contribution made without that context frequently either duplicates existing work, misses an important constraint the team already knows about, or inadvertently steps on a colleague's ongoing effort, which can damage trust rather than build it. Learning and listening first isn't passivity — it's building the context that makes your later contributions actually land well, rather than needing to be walked back or redone.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>In the first 30 days, you're missing enormous amounts of context about the team's existing processes, prior decisions, tooling constraints, and the specific reasons things are done a certain way — context that often isn't written down anywhere and can only be absorbed by observing and asking. A flashy contribution made without that context frequently either duplicates existing work, misses an important constraint the team already knows about, or inadvertently steps on a colleague's ongoing effort, which can damage trust rather than build it. Learning and listening first isn't passivity — it's building the context that makes your later contributions actually land well, rather than needing to be walked back or redone.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Onboarding</strong> — the structured (or unstructured) process of ramping up in a new role.</li>
 <li><strong>Escalation path</strong> — the defined process for who to contact and how, for time-sensitive or critical issues.</li>
 <li><strong>Quick win</strong> — a small, achievable early contribution that builds credibility without requiring deep tenure.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The first 90 days follow a natural arc: learn and listen, then contribute and connect, then own and propose.</li>
 <li>Learn the team's specific tools and reasoning, not just the tasks — ask "why," not just "how."</li>
@@ -204,7 +218,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/20-career-prep/career-growth-after-year-one.html">Career Growth After Year One</a></p>
 <nav class="pager"><a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">← Mentorship &amp; Imposter Syndrome</a><a href="/lesson/20-career-prep/career-growth-after-year-one.html">Career Growth After Year One →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,33 +119,47 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/23-grc-compliance/">Path 23 — GRC &amp; Compliance</a> · Security Awareness Training Programs</nav>
-    <div class="md" id="content"><article><h1>Security Awareness Training Programs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 23: GRC &amp; Compliance</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/23-grc-compliance/what-is-grc.html">23.1 What is GRC?</a></li><li><a href="/lesson/23-grc-compliance/grc-career-economics-and-demand.html">23.2 GRC Career Economics &amp; Demand</a></li><li><a href="/lesson/23-grc-compliance/governance-basics.html">23.3 Security Governance Basics</a></li><li><a href="/lesson/23-grc-compliance/raci-and-security-committees.html">23.4 RACI &amp; Security Committees</a></li><li><a href="/lesson/23-grc-compliance/risk-management-fundamentals.html">23.5 Risk Management Fundamentals</a></li><li><a href="/lesson/23-grc-compliance/quantitative-risk-analysis-fair.html">23.6 Quantitative Risk Analysis &amp; FAIR</a></li><li><a href="/lesson/23-grc-compliance/iso27001-overview.html">23.7 ISO 27001 Overview</a></li><li><a href="/lesson/23-grc-compliance/isms-documentation-and-internal-audit.html">23.8 ISMS Documentation &amp; Internal Audit</a></li><li><a href="/lesson/23-grc-compliance/nist-csf-overview.html">23.9 NIST Cybersecurity Framework Overview</a></li><li><a href="/lesson/23-grc-compliance/nist-800-53-control-families.html">23.10 NIST 800-53 &amp; Control Families</a></li><li><a href="/lesson/23-grc-compliance/soc2-and-audits.html">23.11 SOC 2 and Audits</a></li><li><a href="/lesson/23-grc-compliance/other-compliance-frameworks.html">23.12 Other Compliance Frameworks: PCI-DSS, HIPAA &amp; Beyond</a></li><li><a href="/lesson/23-grc-compliance/policies-and-procedures.html">23.13 Writing Policies People Actually Follow</a></li><li><a href="/lesson/23-grc-compliance/security-awareness-training-programs.html" aria-current="page">23.14 Security Awareness Training Programs</a></li><li><a href="/lesson/23-grc-compliance/third-party-vendor-risk.html">23.15 Third-Party &amp; Vendor Risk</a></li><li><a href="/lesson/23-grc-compliance/breach-notification-and-disclosure-law.html">23.16 Breach Notification &amp; Disclosure Law</a></li><li><a href="/lesson/23-grc-compliance/grc-tools-and-careers.html">23.17 GRC Tools, Certifications &amp; Careers</a></li><li><a href="/lesson/23-grc-compliance/grc-automation-platforms-deep-dive.html">23.18 GRC Automation Platforms, Deep Dive</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/23-grc-compliance/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 23: GRC &amp; Compliance</a> &nbsp;·&nbsp; Sub-lesson 23.14 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Security Awareness Training Programs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-awareness-training-exists-as-its-own-discipline">Why awareness training exists as its own discipline</a></li><li><a href="#why-most-awareness-training-fails-to-actually-change-behavior">Why most awareness training fails to actually change behavior</a></li><li><a href="#what-actually-works-evidence-based-program-design">What actually works — evidence-based program design</a></li><li><a href="#measuring-whether-training-actually-works">Measuring whether training actually works</a></li><li><a href="#building-a-genuine-reporting-culture">Building a genuine reporting culture</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The policies-and-procedures lesson covered writing policy documents that survive contact with a real engineering team. This lesson covers the complementary challenge of getting an entire organization — not just engineering — to actually internalize security behavior, through <strong>security awareness training</strong>, directly connecting to Path 09's social-engineering-awareness content, now viewed from the program-building side rather than the individual-defense side.</p>
-<h2>Why awareness training exists as its own discipline</h2>
+<h2 id="why-awareness-training-exists-as-its-own-discipline">Why awareness training exists as its own discipline</h2>
 <p>A genuinely important premise, directly connecting to Path 14's social-engineering-in-pentests lesson: even a technically excellent security program can be undermined by a single employee clicking a well-crafted phishing link or reusing a compromised password — human behavior is a genuine, irreducible part of an organization's actual attack surface, and awareness training exists specifically to reduce that surface, complementing (never replacing) the technical controls this entire course has covered.</p>
-<h2>Why most awareness training fails to actually change behavior</h2>
+<h2 id="why-most-awareness-training-fails-to-actually-change-behavior">Why most awareness training fails to actually change behavior</h2>
 <p>A genuinely honest, important observation: mandatory annual compliance training — a single long video followed by a multiple-choice quiz, completed once a year purely to satisfy an audit checkbox — is widely recognized across the industry as producing minimal genuine behavior change, despite technically satisfying most frameworks' training requirements. Directly connecting to the policies-and-procedures lesson's "policies people actually follow" framing, the same "written to survive contact with real humans, not just to exist" principle applies directly to training design.</p>
-<h2>What actually works — evidence-based program design</h2>
+<h2 id="what-actually-works-evidence-based-program-design">What actually works — evidence-based program design</h2>
 <ul>
 <li><strong>Frequent, short, spaced-out training</strong> rather than one long annual session — directly connecting to Path 20's spaced-repetition-adjacent learning-science principles this course itself uses, brief, repeated exposure genuinely retains better than a single long session, even when total training time is comparable</li>
 <li><strong>Simulated phishing campaigns</strong> — sending realistic, safe test phishing emails to employees and measuring click rates over time, providing genuine behavioral data (not just quiz-completion data) about whether training is actually changing real-world susceptibility</li>
 <li><strong>Role-specific content</strong> — an engineer's relevant security training content genuinely differs from a finance team member's (who faces different specific risks, like business email compromise targeting wire transfers) or an executive's (a higher-value target for specifically crafted spear-phishing) — generic, one-size-fits-all training misses this genuinely important tailoring opportunity</li>
 <li><strong>Positive, non-punitive framing for phishing simulation failures</strong> — directly connecting to Path 20's mentorship-and-imposter-syndrome lesson's psychological-safety framing, an employee who clicks a simulated phishing link and then faces public shaming or punitive consequences learns to hide future mistakes and stop reporting suspicious emails at all, precisely the opposite of the actual goal</li>
 </ul>
-<h2>Measuring whether training actually works</h2>
+<h2 id="measuring-whether-training-actually-works">Measuring whether training actually works</h2>
 <p>Directly connecting to Path 22's metrics-that-matter lesson: genuinely meaningful awareness program metrics go beyond completion rates (which measure compliance, not effectiveness) to include simulated-phishing click-rate trends over time, the ratio of employees reporting suspicious emails versus falling for them, and — the most direct signal — actual incident data correlated against training completion, where available. A program that can only report "98% completed the training" provides essentially no evidence the training actually reduced real-world risk.</p>
-<h2>Building a genuine reporting culture</h2>
+<h2 id="building-a-genuine-reporting-culture">Building a genuine reporting culture</h2>
 <p>Directly connecting to Path 16's threat-hunting-fundamentals lesson's detection-coverage framing: an organization where employees feel safe reporting "I think I clicked something I shouldn't have" immediately, without fear of punishment, catches real incidents dramatically faster than one where employees hide mistakes out of fear — this single cultural outcome, arguably more than any specific training content, is what separates a genuinely effective awareness program from one that merely satisfies a compliance checkbox while leaving the organization's actual human attack surface largely unchanged.</p>
 <p>Why does punitive framing for employees who fail a simulated phishing test tend to make an organization's overall security posture worse, not better, even though it might seem like it would create stronger deterrent pressure?</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Simulated phishing campaign</strong> — sending realistic test phishing emails to measure and track genuine employee susceptibility over time.</li>
 <li><strong>Compliance-checkbox training</strong> — training designed primarily to satisfy audit requirements, often producing minimal genuine behavior change.</li>
 <li><strong>Reporting culture</strong> — an organizational environment where employees report suspected mistakes or suspicious activity without fear of punitive consequence.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Human behavior is a genuine, irreducible part of an organization's attack surface, and awareness training exists specifically to reduce it — but mandatory annual compliance training widely fails to produce genuine behavior change despite satisfying framework requirements. Frequent, short, role-specific training combined with simulated phishing campaigns and non-punitive failure handling produces meaningfully better real-world results. Effectiveness should be measured through behavioral trends, not completion rates alone, and building a genuine, non-punitive reporting culture is arguably the single most important outcome an awareness program can achieve.</p>
 <h3>References</h3>
 <ul>
@@ -153,7 +167,8 @@
 <li><a href="https://www.verizon.com/business/resources/reports/dbir/">Verizon Data Breach Investigations Report</a> — annual data on the human element in real breaches.</li>
 </ul>
 <nav class="pager"><a href="/lesson/23-grc-compliance/policies-and-procedures.html">← Writing Policies People Actually Follow</a><a href="/lesson/23-grc-compliance/third-party-vendor-risk.html">Third-Party &amp; Vendor Risk →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

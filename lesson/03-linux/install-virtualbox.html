@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Install VirtualBox</nav>
-    <div class="md" id="content"><article><h1>Install VirtualBox</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html" aria-current="page">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.6 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Install VirtualBox</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#download">Download</a></li><li><a href="#install-walkthrough">Install — walkthrough</a></li><li><a href="#verify-it-works">Verify it works</a></li><li><a href="#verify-your-download-a-habit-worth-starting-now">Verify your download — a habit worth starting now</a></li><li><a href="#common-installation-issues">Common installation issues</a></li><li><a href="#lab-confirm-your-install">🧪 Lab — Confirm your install</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Time to build your lab. VirtualBox is a free, cross-platform hypervisor from Oracle — the friendliest starting point.</p>
 <p>Before installing, confirm hardware virtualization is enabled in your BIOS/UEFI. On Windows, open Task Manager → Performance → CPU, and look at the bottom for "Virtualization: Enabled." If it says Disabled, you'll need to reboot into BIOS and turn on <strong>Intel VT-x</strong> (Intel) or <strong>AMD-V / SVM</strong> (AMD). Search "how to enable virtualization [your laptop model]" — every model is a bit different.</p>
-<h2>Download</h2>
+<h2 id="download">Download</h2>
 <p>Go to <a href="https://www.virtualbox.org/wiki/Downloads">virtualbox.org/wiki/Downloads</a> and grab the installer for your host OS:</p>
 <ul>
 <li><strong>Windows hosts</strong> — VirtualBox for Windows</li>
@@ -133,7 +147,7 @@
 </ul>
 <p>Also download the <strong>Extension Pack</strong> on the same page. It adds USB support and a few niceties.</p>
 <p>VirtualBox on M1/M2/M3 Macs is currently developer-preview and can be flaky. If you're on Apple Silicon, use <strong>UTM</strong> (<a href="https://mac.getutm.app/">mac.getutm.app</a>) or <strong>VMware Fusion Player</strong> instead. The rest of this path applies the same way.</p>
-<h2>Install — walkthrough</h2>
+<h2 id="install-walkthrough">Install — walkthrough</h2>
 <h3>Windows</h3>
 <ol>
 <li>Double-click the <code>.exe</code>.</li>
@@ -149,14 +163,14 @@
 <li>Install the Extension Pack the same way as Windows.</li>
 </ol>
 <h3>Linux (Debian/Ubuntu)</h3>
-<pre><code class="language-bash"># Add Oracle's key &amp; repo (from virtualbox.org/wiki/Linux_Downloads)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Add Oracle's key &amp; repo (from virtualbox.org/wiki/Linux_Downloads)
 sudo apt update
 sudo apt install virtualbox virtualbox-ext-pack -y
 # Add your user to the vboxusers group (needed for USB):
 sudo usermod -aG vboxusers $USER
 # Log out and back in for the group to take effect.
-</code></pre>
-<h2>Verify it works</h2>
+</code></pre></div>
+<h2 id="verify-it-works">Verify it works</h2>
 <p>Open VirtualBox. You should see:</p>
 <ul>
 <li>A clean window titled <strong>Oracle VM VirtualBox Manager</strong></li>
@@ -164,16 +178,16 @@ sudo usermod -aG vboxusers $USER
 <li>A cheerful "Welcome" message</li>
 </ul>
 <p>That's it — the lab foundation is built. In the next lesson you'll add Kali.</p>
-<h2>Verify your download — a habit worth starting now</h2>
+<h2 id="verify-your-download-a-habit-worth-starting-now">Verify your download — a habit worth starting now</h2>
 <p>Before installing anything, especially security tooling, it's worth building the habit of verifying a download's integrity using its published <strong>checksum</strong> (referenced conceptually back in Path 06's hashing lesson) — a hash value the official site publishes alongside the download, which you can recompute locally and compare:</p>
-<pre><code class="language-bash"># macOS/Linux:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># macOS/Linux:
 shasum -a 256 VirtualBox-installer.dmg
 
 # Windows PowerShell:
 Get-FileHash VirtualBox-installer.exe -Algorithm SHA256
-</code></pre>
+</code></pre></div>
 <p>If your computed hash doesn't match the one published on virtualbox.org, don't install it — the file may have been corrupted in transit or, in a worse case, tampered with somewhere along the way (exactly the supply-chain risk referenced in Path 16's DevSecOps lab). This habit costs 30 seconds and becomes second nature quickly.</p>
-<h2>Common installation issues</h2>
+<h2 id="common-installation-issues">Common installation issues</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -209,7 +223,7 @@ Get-FileHash VirtualBox-installer.exe -Algorithm SHA256
 </tr>
 </tbody></table></div>
 <p>On Windows, if you use WSL2 or Docker Desktop, they both use Hyper-V and can clash with VirtualBox. VirtualBox 7 mostly plays nicely but if you hit issues, disable Hyper-V or use VMware Workstation Player instead.</p>
-<h2>🧪 Lab — Confirm your install</h2>
+<h2 id="lab-confirm-your-install">🧪 Lab — Confirm your install</h2>
 <ol>
 <li>Open VirtualBox.</li>
 <li>Click <strong>File → Preferences → Extensions</strong>. You should see the Extension Pack listed as installed.</li>
@@ -217,14 +231,14 @@ Get-FileHash VirtualBox-installer.exe -Algorithm SHA256
 <li>Take a moment: your machine is now capable of hosting virtual computers. That's a real superpower.</li>
 </ol>
 <p>Why do we install the Extension Pack in addition to VirtualBox itself?</p>
-<details><summary>Show answer</summary>It adds USB device support, PXE boot, disk encryption, and other niceties that VirtualBox core doesn't ship with.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>It adds USB device support, PXE boot, disk encryption, and other niceties that VirtualBox core doesn't ship with.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>VirtualBox</strong> — the free Type-2 hypervisor by Oracle.</li>
 <li><strong>Extension Pack</strong> — optional add-on with USB support and extras.</li>
 <li><strong>VT-x / AMD-V</strong> — the CPU features that make virtualization possible.</li>
 <li><strong>Hyper-V</strong> — Microsoft's own hypervisor; can conflict with VirtualBox.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Download VirtualBox and its Extension Pack from virtualbox.org.</li>
 <li>Enable VT-x/AMD-V in your BIOS if virtualization is off.</li>
@@ -240,7 +254,8 @@ Get-FileHash VirtualBox-installer.exe -Algorithm SHA256
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/install-kali.html">Install Kali Linux</a></p>
 <nav class="pager"><a href="/lesson/03-linux/virtualization.html">← What is virtualization?</a><a href="/lesson/03-linux/install-kali.html">Install Kali Linux →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

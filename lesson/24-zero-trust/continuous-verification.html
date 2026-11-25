@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Continuous Verification &amp; Adaptive Access</nav>
-    <div class="md" id="content"><article><h1>Continuous Verification &amp; Adaptive Access</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html" aria-current="page">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.5 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Continuous Verification &amp; Adaptive Access</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-point-in-time-checks-aren-t-enough">Why point-in-time checks aren't enough</a></li><li><a href="#the-pieces-that-feed-a-continuous-risk-score">The pieces that feed a continuous risk score</a></li><li><a href="#adaptive-access-matching-the-response-to-the-risk">Adaptive access: matching the response to the risk</a></li><li><a href="#a-worked-example-a-session-that-starts-fine-and-turns-risky">A worked example: a session that starts fine and turns risky</a></li><li><a href="#the-trade-off-friction-vs-security">The trade-off: friction vs. security</a></li><li><a href="#hands-on-lab-design-an-adaptive-access-policy">🧪 Hands-on lab — design an adaptive access policy</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every Zero Trust lesson so far has hinted at this one: identity, device posture, and network segmentation are only "Zero Trust" if they're checked continuously, not just once at login. This lesson makes that explicit and introduces the engine that ties it all together — risk-based, adaptive access.</p>
 <p>:::</p>
-<h2>Why point-in-time checks aren't enough</h2>
+<h2 id="why-point-in-time-checks-aren-t-enough">Why point-in-time checks aren't enough</h2>
 <p>A traditional login is a snapshot: correct password, correct MFA, session granted, done — often for hours, sometimes for the entire workday. Everything that happens <em>after</em> that snapshot is invisible to the access decision:</p>
 <ul>
 <li>The device could get compromised by malware five minutes after login</li>
@@ -132,7 +146,7 @@
 <li>The user could start requesting data far outside their normal pattern (a sign of a compromised account being used by someone else, or an insider going somewhere they shouldn't)</li>
 </ul>
 <p>A one-time login check catches none of this. Continuous verification means the system keeps evaluating these signals throughout the session, not just at the door.</p>
-<h2>The pieces that feed a continuous risk score</h2>
+<h2 id="the-pieces-that-feed-a-continuous-risk-score">The pieces that feed a continuous risk score</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -158,7 +172,7 @@
 </tr>
 </tbody></table></div>
 <p>None of these alone is necessarily proof of compromise — a user really can travel, and a device really can occasionally behave oddly. The point of a <strong>risk score</strong> is combining multiple weak signals into a confidence level, rather than treating any single oddity as an automatic block.</p>
-<h2>Adaptive access: matching the response to the risk</h2>
+<h2 id="adaptive-access-matching-the-response-to-the-risk">Adaptive access: matching the response to the risk</h2>
 <p>Adaptive access means the <em>response</em> scales with the calculated risk, rather than being a single binary allow/deny:</p>
 <ul>
 <li><strong>Low risk</strong> (known device, known location, normal behavior): seamless access, no extra friction</li>
@@ -168,12 +182,12 @@
 </ul>
 <p>:::warn
 A common early-adoption mistake is setting adaptive access thresholds too aggressively, generating constant step-up prompts for legitimate behavior (an employee working late, or traveling for a real conference). This trains users to click through MFA prompts on autopilot — the exact "MFA fatigue" problem from the identity lesson, just self-inflicted by an over-tuned policy instead of an attacker's spam. Tuning thresholds against real traffic patterns before rolling out broadly matters as much as having the capability at all.</p>
-<h2>A worked example: a session that starts fine and turns risky</h2>
+<h2 id="a-worked-example-a-session-that-starts-fine-and-turns-risky">A worked example: a session that starts fine and turns risky</h2>
 <p>Priya logs in from her company laptop at 9am, in her usual city — low risk, seamless access to her normal tools. At 11am, the exact same session suddenly starts making requests that, per server logs, originate from a different country entirely. This is a strong "impossible travel" signal: the same active session cannot legitimately be in two places forty-five minutes apart.</p>
 <p>A continuous-verification system catches this <em>during</em> the session, not at the next login — because there might not be a "next login" if this is session hijacking (a stolen session token or cookie being replayed from an attacker's machine while Priya's own session token keeps working too). The adaptive response: immediately terminate the session, force full re-authentication including a fresh MFA challenge, and flag the anomaly for the security team to investigate. If it really is Priya on a work trip who forgot to mention it, re-authentication is a minor inconvenience. If it's an attacker replaying a stolen token, the access just ended mid-attack instead of running for the rest of the day.</p>
-<h2>The trade-off: friction vs. security</h2>
+<h2 id="the-trade-off-friction-vs-security">The trade-off: friction vs. security</h2>
 <p>Every adaptive access system has to answer: how much inconvenience is worth how much risk reduction? Too little friction and real threats slip through unchallenged. Too much and users route around security (shared workarounds, disabled MFA "just for now," constant help-desk complaints that erode organizational buy-in for the whole program). Getting this balance right is genuinely one of the harder practical problems in Zero Trust rollouts, and it's why mature programs tune policy iteratively against real usage data rather than picking thresholds once and leaving them alone.</p>
-<h2>🧪 Hands-on lab — design an adaptive access policy</h2>
+<h2 id="hands-on-lab-design-an-adaptive-access-policy">🧪 Hands-on lab — design an adaptive access policy</h2>
 <p>Pick a hypothetical sensitive system (a company's payroll application is a good default).</p>
 <ol>
 <li><p>List four risk signals you'd want to monitor continuously for access to it (pick from identity, device, behavioral, or network signal categories above).</p>
@@ -191,14 +205,14 @@ A common early-adoption mistake is setting adaptive access thresholds too aggres
 <li><p>What's the practical risk of setting adaptive access thresholds too aggressively, and how does it connect back to the MFA fatigue problem from the identity lesson?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Continuous verification</strong> — re-evaluating trust throughout a session, not just at initial login</li>
 <li><strong>Risk score</strong> — a combined confidence level derived from multiple identity, device, behavioral, and network signals</li>
 <li><strong>Adaptive access</strong> — scaling the access response (seamless, step-up, block) to the calculated risk level</li>
 <li><strong>Impossible travel</strong> — a detection signal where the same account appears to be active in two geographically distant locations within a timeframe that rules out real travel</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Continuous verification is what turns Zero Trust from a strong login into an ongoing, self-correcting trust relationship — combining identity, device, behavioral, and network signals into a risk score that drives an adaptive response, rather than a one-time gate. Getting the friction-versus-security balance right through iterative tuning is as important as having the capability, since an over-tuned policy just recreates the MFA-fatigue problem it was meant to prevent.</p>
 <h3>References</h3>
 <ul>
@@ -206,7 +220,8 @@ A common early-adoption mistake is setting adaptive access thresholds too aggres
 <li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview">Microsoft Entra Conditional Access documentation</a> — a widely deployed real-world implementation of adaptive access</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/microsegmentation.html">← Micro-Segmentation &amp; Network Design</a><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">Zero Trust Network Access (ZTNA) vs. Traditional VPN →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,43 +119,58 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/19-ctf-challenges/">Path 19 — CTF Challenges</a> · Web — The Wrong Kind of Trust</nav>
-    <div class="md" id="content"><article><h1>Web — The Wrong Kind of Trust</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 19: CTF Challenges</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/19-ctf-challenges/ctf-briefing.html">19.1 Welcome to the CTF Zone</a></li><li><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">19.2 Web — The IDOR Hunt</a></li><li><a href="/lesson/19-ctf-challenges/crypto-layered-cipher.html">19.3 Crypto — The Layered Cipher</a></li><li><a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">19.4 Forensics — The Log Hunt</a></li><li><a href="/lesson/19-ctf-challenges/web-jwt-forge.html">19.5 Web — Forge the Token</a></li><li><a href="/lesson/19-ctf-challenges/misc-hidden-headers.html">19.6 Misc — Hidden in Plain Sight</a></li><li><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">19.7 Crypto — Break the XOR Cipher</a></li><li><a href="/lesson/19-ctf-challenges/linux-privesc-challenge.html">19.8 Linux — The Privesc Puzzle</a></li><li><a href="/lesson/19-ctf-challenges/api-bola-hunt.html">19.9 API — The Order Number That Wasn't Yours</a></li><li><a href="/lesson/19-ctf-challenges/api-mass-assignment.html">19.10 API — The Profile Update That Went Too Far</a></li><li><a href="/lesson/19-ctf-challenges/api-rate-limit-bypass.html">19.11 API — Locked Out, Sort Of</a></li><li><a href="/lesson/19-ctf-challenges/jwt-weak-secret.html">19.12 Web — Crack the Secret</a></li><li><a href="/lesson/19-ctf-challenges/jwt-algorithm-confusion.html" aria-current="page">19.13 Web — The Wrong Kind of Trust</a></li><li><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">19.14 Web — A Key of Your Choosing</a></li><li><a href="/lesson/19-ctf-challenges/logic-price-tamper.html">19.15 Web — Name Your Own Price</a></li><li><a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">19.16 Web — The Coupon That Wouldn't Quit</a></li><li><a href="/lesson/19-ctf-challenges/logic-skip-a-step.html">19.17 Web — Two Steps Forward, Zero Back</a></li><li><a href="/lesson/19-ctf-challenges/ai-prompt-leak.html">19.18 AI — Leak the System Prompt</a></li><li><a href="/lesson/19-ctf-challenges/ai-indirect-injection.html">19.19 AI — The Ambush in the Article</a></li><li><a href="/lesson/19-ctf-challenges/ai-jailbreak-judge.html">19.20 AI — Jailbreak the Judge</a></li><li><a href="/lesson/19-ctf-challenges/crypto-weak-rsa.html">19.21 Crypto — Small Primes, Big Problem</a></li><li><a href="/lesson/19-ctf-challenges/forensics-exif-trail.html">19.22 Forensics — The EXIF Trail</a></li><li><a href="/lesson/19-ctf-challenges/linux-gtfobins.html">19.23 Linux — The Binary That Betrayed Root</a></li><li><a href="/lesson/19-ctf-challenges/ctf-writeup-template.html">19.24 Solution Write-ups: The Template Every Good CTF Player Uses</a></li><li><a href="/lesson/19-ctf-challenges/model-writeups.html">19.25 Model Write-ups: Three Complete Solutions</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/19-ctf-challenges/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 19: CTF Challenges</a> &nbsp;·&nbsp; Sub-lesson 19.13 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 25</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Web — The Wrong Kind of Trust</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#scenario">Scenario</a></li><li><a href="#provided-data">Provided data</a></li><li><a href="#your-task">Your task</a></li><li><a href="#the-flag">The flag</a></li><li><a href="#why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</a></li><li><a href="#bonus-round-why-doesn-t-this-work-against-a-well-written-server">Bonus round — why doesn't this work against a well-written server?</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Category:</strong> Web · <strong>Difficulty:</strong> Hard</p>
-<h2>Scenario</h2>
+<h2 id="scenario">Scenario</h2>
 <p><code>secure-api.kashsec-labs.test</code> uses RS256 — asymmetric signing, meant to be the "safe" choice compared to the weak-secret and <code>alg=none</code> bugs from this section's earlier challenges. RS256 tokens are signed with a private key only the server holds, and verified with a matching <em>public</em> key that anyone can freely download — that's the whole point of asymmetric crypto, and normally it's genuinely solid.</p>
-<h2>Provided data</h2>
+<h2 id="provided-data">Provided data</h2>
 <p>Your valid <code>guest</code> token:</p>
-<pre><code>eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiZ3Vlc3QiLCJyb2xlIjoidXNlciJ9.redacted_rsa_signature
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiZ3Vlc3QiLCJyb2xlIjoidXNlciJ9.redacted_rsa_signature
+</code></pre></div>
 <p>The server's public key, published (as intended) at a standard, documented endpoint:</p>
-<pre><code>-----BEGIN PUBLIC KEY-----
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>-----BEGIN PUBLIC KEY-----
 MFwwDQYJKoZIhvcNAQEBBQADSwAwSAJBAKj34GkxFhD91assKM+PdMDBpG3+
 [... key content abbreviated for this exercise ...]
 -----END PUBLIC KEY-----
-</code></pre>
+</code></pre></div>
 <p>A note from the API's changelog:</p>
-<pre><code>v2.1: Auth service now accepts both RS256 and HS256 tokens for backward
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>v2.1: Auth service now accepts both RS256 and HS256 tokens for backward
 compatibility with the legacy mobile client. Verification library:
 jwt.verify(token, key) — key is looked up automatically based on the
 token's own declared alg.
-</code></pre>
-<h2>Your task</h2>
+</code></pre></div>
+<h2 id="your-task">Your task</h2>
 <p>The changelog reveals the actual vulnerability, if you read it precisely. Work out how to turn "the server trusts both algorithms" into a forged admin token.</p>
 <details><summary>Hint 1</summary>Re-read the changelog's last line very carefully: the verification key is chosen "based on the token's own declared <code>alg</code>." That means the attacker — not the server — effectively picks which key gets used for verification, just by setting the header field.</details>
 <details><summary>Hint 2</summary>RS256 uses the private key to sign and the <em>public</em> key to verify. HS256 uses one shared secret for both signing and verifying. If a poorly-written verification function is told "verify this as HS256" and blindly uses whatever key it was configured with — the server's own public RSA key — as if it were a plain HMAC secret string, what could you do with a key that is, by definition, publicly available to anyone?</details>
-<details><summary>Show full answer</summary>This is <strong>algorithm confusion</strong>: change the token's header from <code>{"alg":"RS256"}</code> to <code>{"alg":"HS256"}</code>, then compute an HMAC-SHA256 signature using the server's own <em>public</em> RSA key — the exact text from the "Provided data" section above — as the HMAC secret string. If the server's verification code does something like <code>jwt.verify(token, publicKey)</code> without explicitly restricting which algorithm is acceptable, it now reads the forged token's <code>alg:HS256</code> header, treats the same public key it was handed as an HMAC secret, and successfully "verifies" a signature that you — not the server's private key holder — actually produced. Because the public key is, deliberately and correctly, available to absolutely anyone, this collapses the entire asymmetric trust model. Submitting a forged token with payload <code>{"user":"guest","role":"admin"}</code>, signed this way, returns: <code>{"user":"guest","role":"admin","flag":"KASHSEC{c0nfus3_th3_4lg0r1thm_st34l_th3_k3ys}"}</code>.</details><h2>The flag</h2>
-<pre><code>KASHSEC{c0nfus3_th3_4lg0r1thm_st34l_th3_k3ys}
-</code></pre>
-<h2>Why this matters beyond the CTF</h2>
+<details><summary>Show full answer</summary>This is <strong>algorithm confusion</strong>: change the token's header from <code>{"alg":"RS256"}</code> to <code>{"alg":"HS256"}</code>, then compute an HMAC-SHA256 signature using the server's own <em>public</em> RSA key — the exact text from the "Provided data" section above — as the HMAC secret string. If the server's verification code does something like <code>jwt.verify(token, publicKey)</code> without explicitly restricting which algorithm is acceptable, it now reads the forged token's <code>alg:HS256</code> header, treats the same public key it was handed as an HMAC secret, and successfully "verifies" a signature that you — not the server's private key holder — actually produced. Because the public key is, deliberately and correctly, available to absolutely anyone, this collapses the entire asymmetric trust model. Submitting a forged token with payload <code>{"user":"guest","role":"admin"}</code>, signed this way, returns: <code>{"user":"guest","role":"admin","flag":"KASHSEC{c0nfus3_th3_4lg0r1thm_st34l_th3_k3ys}"}</code>.</details><h2 id="the-flag">The flag</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>KASHSEC{c0nfus3_th3_4lg0r1thm_st34l_th3_k3ys}
+</code></pre></div>
+<h2 id="why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</h2>
 <p>Algorithm confusion is arguably the most conceptually elegant JWT attack in this entire section, because the vulnerability isn't a weak secret or a forgotten debug flag — it's a fundamental misunderstanding, baked into the verification code, about what "the key" is supposed to mean for each algorithm. It has affected real, production JWT libraries historically, precisely because "just call <code>verify(token, key)</code>" looks completely reasonable at a glance. Path 21's JWT-attacks lesson covers this as the most advanced of the three classic attacks (alongside <code>alg=none</code> and weak secrets) — the fix is for the server to hardcode the <em>specific</em> algorithm it expects for a given key, and reject any token that declares a different one, rather than dynamically trusting whatever the token itself claims.</p>
-<h2>Bonus round — why doesn't this work against a well-written server?</h2>
+<h2 id="bonus-round-why-doesn-t-this-work-against-a-well-written-server">Bonus round — why doesn't this work against a well-written server?</h2>
 <details><summary>Hint</summary>The vulnerability hinges entirely on the server dynamically choosing behavior based on the token's own <code>alg</code> field. What if the server simply never looked at that field to make a decision at all?</details>
 <details><summary>Show answer</summary>A correctly implemented server hardcodes the expected algorithm on the verification call itself — for example, <code>jwt.verify(token, publicKey, {algorithms: ["RS256"]})</code> — and immediately rejects any token whose header claims a different algorithm, before ever attempting to verify a signature at all. In that world, a forged <code>alg:HS256</code> token is rejected outright, regardless of what key material an attacker tries to sign it with, because the server never lets the token itself influence which verification path runs. The lesson generalizes well past JWTs: whenever a system's security-critical behavior branches based on client-supplied metadata about how to interpret client-supplied data, that's a structural red flag worth specifically hunting for.</details><p>"The client's data tells the server how to verify the client's data" is one of the most reliable smells in all of application security — it shows up in JWT algorithm confusion, in XML parsers trusting embedded DTDs (XXE), in deserialization attacks trusting a type field in the serialized payload, and elsewhere. Whenever you see this shape, assume it's exploitable until proven otherwise.</p>
 <p><strong>Next up →</strong> <a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">Web — A Key of Your Choosing</a></p>
 <nav class="pager"><a href="/lesson/19-ctf-challenges/jwt-weak-secret.html">← Web — Crack the Secret</a><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">Web — A Key of Your Choosing →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

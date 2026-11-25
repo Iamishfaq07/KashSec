@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · OWASP API Top 10 (2023)</nav>
-    <div class="md" id="content"><article><h1>OWASP API Top 10 (2023)</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html" aria-current="page">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.5 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>OWASP API Top 10 (2023)</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-list-at-a-glance">The list at a glance</a></li><li><a href="#api1-broken-object-level-authorization-bola">API1 — Broken Object Level Authorization (BOLA)</a></li><li><a href="#api2-broken-authentication">API2 — Broken Authentication</a></li><li><a href="#api3-broken-object-property-level-authorization">API3 — Broken Object Property Level Authorization</a></li><li><a href="#api4-unrestricted-resource-consumption">API4 — Unrestricted Resource Consumption</a></li><li><a href="#api5-broken-function-level-authorization">API5 — Broken Function Level Authorization</a></li><li><a href="#api6-unrestricted-access-to-sensitive-business-flows">API6 — Unrestricted Access to Sensitive Business Flows</a></li><li><a href="#api7-server-side-request-forgery-ssrf">API7 — Server Side Request Forgery (SSRF)</a></li><li><a href="#api8-security-misconfiguration">API8 — Security Misconfiguration</a></li><li><a href="#api9-improper-inventory-management">API9 — Improper Inventory Management</a></li><li><a href="#api10-unsafe-consumption-of-apis">API10 — Unsafe Consumption of APIs</a></li><li><a href="#hands-on-lab-build-your-own-checklist">🧪 Hands-on lab — build your own checklist</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The OWASP API Security Top 10 is the shared checklist the industry uses for API risk. Learn these ten categories and you can systematically assess almost any modern API — this list is the backbone the rest of this path is built on.</p>
 <p>:::</p>
-<h2>The list at a glance</h2>
+<h2 id="the-list-at-a-glance">The list at a glance</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -186,14 +200,14 @@
 </tbody></table></div>
 <p>:::tip
 Notice the order isn't arbitrary — it's ranked by real-world prevalence and impact. API1 (BOLA) tops the list for a reason: it's the single most commonly found, most damaging, and easiest-to-exploit category across real bug bounty and pentest data.</p>
-<h2>API1 — Broken Object Level Authorization (BOLA)</h2>
+<h2 id="api1-broken-object-level-authorization-bola">API1 — Broken Object Level Authorization (BOLA)</h2>
 <p>The classic IDOR, but for APIs, and the most common finding in this entire list.</p>
-<pre><code class="language-http">GET /api/v1/orders/1042
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">GET /api/v1/orders/1042
 Authorization: Bearer &lt;alice-token&gt;
-</code></pre>
+</code></pre></div>
 <p>If Alice can change <code>1042</code> to <code>1043</code> and see Bob's order, that is BOLA.</p>
 <p><strong>Fix</strong>: every request that touches an object must check that the authenticated user is allowed to access <em>that specific object</em> — not just that they're logged in. This gets its own full lesson right after this one, because it deserves the depth.</p>
-<h2>API2 — Broken Authentication</h2>
+<h2 id="api2-broken-authentication">API2 — Broken Authentication</h2>
 <ul>
 <li>Weak password policies</li>
 <li>No rate limiting on login / password reset</li>
@@ -202,10 +216,10 @@ Authorization: Bearer &lt;alice-token&gt;
 <li>Predictable password-reset tokens</li>
 </ul>
 <p><strong>Example</strong>: a password-reset endpoint issues a 4-digit numeric code with no attempt limit. That's only 10,000 possibilities — trivially brute-forceable in seconds against an unthrottled endpoint.</p>
-<h2>API3 — Broken Object Property Level Authorization</h2>
+<h2 id="api3-broken-object-property-level-authorization">API3 — Broken Object Property Level Authorization</h2>
 <p>Even if the user is allowed to see the <em>object</em>, they may not be allowed to see or change every <em>property</em>.</p>
 <p>Example: a user can update their profile, but the API also accepts <code>"isAdmin": true</code> or returns the full internal user object including password hashes. This category folds together what used to be two separate 2019 categories (excessive data exposure and mass assignment) — both are property-level authorization failures, just in opposite directions (reading too much vs. writing too much).</p>
-<h2>API4 — Unrestricted Resource Consumption</h2>
+<h2 id="api4-unrestricted-resource-consumption">API4 — Unrestricted Resource Consumption</h2>
 <p>No rate limits, no payload size limits, no pagination limits. Attackers can:</p>
 <ul>
 <li>Brute-force tokens</li>
@@ -213,24 +227,24 @@ Authorization: Bearer &lt;alice-token&gt;
 <li>Fill storage with large uploads</li>
 </ul>
 <p><strong>Example</strong>: an endpoint that generates a PDF report accepts an unlimited <code>rows</code> parameter. A request for a million-row report can pin a server's CPU for minutes, and a handful of concurrent requests like it can take the service down entirely — no exploit needed, just an unchecked number.</p>
-<h2>API5 — Broken Function Level Authorization</h2>
+<h2 id="api5-broken-function-level-authorization">API5 — Broken Function Level Authorization</h2>
 <p>A normal user discovers <code>/api/admin/users</code> or <code>/api/v1/export-all</code> and the endpoint only checks that <em>someone</em> is logged in, not that they are an admin.</p>
 <p>This differs from BOLA (API1) in an important way: BOLA is about <em>which object</em> you can touch; broken function-level auth is about <em>which action</em> you can perform at all, regardless of object. A user calling <code>DELETE /api/v1/users/999</code> when they should only ever be allowed to <code>GET</code> their own record is a function-level failure even before you ask whether 999 belongs to them.</p>
-<h2>API6 — Unrestricted Access to Sensitive Business Flows</h2>
+<h2 id="api6-unrestricted-access-to-sensitive-business-flows">API6 — Unrestricted Access to Sensitive Business Flows</h2>
 <p>Buying limited items, booking seats, submitting votes, claiming coupons — anything that has business value and can be automated. Rate limits and CAPTCHAs help, but design-level controls are better.</p>
 <p><strong>Example</strong>: a limited-edition sneaker drop's "add to cart" API has no per-account or per-IP limit. A script can claim all available inventory in the first second, before a human ever loads the page — this is a legitimate, frequently-abused business risk that has nothing to do with a traditional "vulnerability" at all.</p>
-<h2>API7 — Server Side Request Forgery (SSRF)</h2>
+<h2 id="api7-server-side-request-forgery-ssrf">API7 — Server Side Request Forgery (SSRF)</h2>
 <p>The API takes a URL (or a host) from the user and fetches it. Classic targets: cloud metadata (<code>169.254.169.254</code>), internal admin panels, Redis, etc. If your course has covered SSRF in an earlier path, this is the exact same bug class, just reached through a JSON API parameter instead of a web form field.</p>
-<h2>API8 — Security Misconfiguration</h2>
+<h2 id="api8-security-misconfiguration">API8 — Security Misconfiguration</h2>
 <p>Verbose error messages, open CORS (<code>Access-Control-Allow-Origin: *</code> with credentials), default credentials, unnecessary HTTP methods enabled, missing security headers.</p>
 <p><strong>Example</strong>: a staging API left with debug mode on returns full stack traces on error, including the database connection string in the traceback. An attacker doesn't even need to find a real bug — they just need to trigger any error.</p>
-<h2>API9 — Improper Inventory Management</h2>
+<h2 id="api9-improper-inventory-management">API9 — Improper Inventory Management</h2>
 <p>Old API versions (<code>/v1</code>, <code>/v2</code>, <code>/internal</code>) still running, undocumented endpoints, debug endpoints left open in production.</p>
 <p><strong>Example</strong>: <code>/api/v1/users</code> was deprecated two years ago in favor of <code>/api/v2/users</code>, which added proper authorization checks. Nobody decommissioned <code>/api/v1/</code>. It still works, still has the old (missing) authorization logic, and nobody on the current team even remembers it exists — a textbook <strong>shadow API</strong>.</p>
-<h2>API10 — Unsafe Consumption of APIs</h2>
+<h2 id="api10-unsafe-consumption-of-apis">API10 — Unsafe Consumption of APIs</h2>
 <p>Your service calls a third-party API and trusts the response completely — no validation, no size limits, no schema checks. A compromised or malicious upstream can poison your system. This is the "supply chain" risk from the DevSecOps path, applied specifically to API responses rather than package dependencies.</p>
 <p>:::</p>
-<h2>🧪 Hands-on lab — build your own checklist</h2>
+<h2 id="hands-on-lab-build-your-own-checklist">🧪 Hands-on lab — build your own checklist</h2>
 <ol>
 <li>Pick a REST API you're authorized to test (a lab API like OWASP crAPI or a vulnerable-by-design app is ideal).</li>
 <li>For every distinct endpoint you find, write its method and path in a table.</li>
@@ -244,7 +258,7 @@ Authorization: Bearer &lt;alice-token&gt;
 <li>A staging API endpoint that was deprecated but never removed is still reachable and has weaker authorization than its replacement. Which category does this fall under, and why does "we don't use that anymore" not make it safe?</li>
 <li>Why did the 2023 revision merge "excessive data exposure" and "mass assignment" into a single "object property level authorization" category?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>BOLA</strong> — Broken Object Level Authorization</li>
 <li><strong>Function Level Authorization</strong> — checking the <em>action</em>, not just the object</li>
@@ -252,7 +266,7 @@ Authorization: Bearer &lt;alice-token&gt;
 <li><strong>Zombie API</strong> — a deprecated API version still running and still reachable, often with weaker security than its replacement</li>
 <li><strong>Business flow abuse</strong> — automated exploitation of a legitimate feature for illegitimate scale (API6)</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Memorise these ten categories. When you test an API, walk through them deliberately. Most real findings fall into API1, API2, API3, or API5 — but a systematic pass through all ten, rather than jumping straight to your favorite bug class, is what separates a thorough assessment from a lucky one.</p>
 <h3>References</h3>
 <ul>
@@ -261,7 +275,8 @@ Authorization: Bearer &lt;alice-token&gt;
 <li><a href="https://github.com/OWASP/crAPI">OWASP crAPI</a> — a free, deliberately vulnerable API for practicing everything in this list</li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">← API Versioning &amp; Shadow APIs</a><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">API Security Standards &amp; Frameworks →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

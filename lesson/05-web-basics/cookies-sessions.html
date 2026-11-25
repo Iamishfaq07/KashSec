@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · Cookies, sessions, logins</nav>
-    <div class="md" id="content"><article><h1>Cookies &amp; sessions</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html" aria-current="page">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.6 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cookies &amp; sessions</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-cookies-exist">Why cookies exist</a></li><li><a href="#anatomy-of-a-set-cookie-header">Anatomy of a Set-Cookie header</a></li><li><a href="#session-vs-persistent-cookies">Session vs persistent cookies</a></li><li><a href="#where-the-actual-state-lives">Where the actual state lives</a></li><li><a href="#what-can-go-wrong-attacks-worth-knowing">What can go wrong — attacks worth knowing</a></li><li><a href="#the-host-and-secure-cookie-prefixes">The __Host- and __Secure- cookie prefixes</a></li><li><a href="#reading-cookies-as-an-attacker-defender">Reading cookies as an attacker/defender</a></li><li><a href="#the-cookie-s-less-secure-cousins">The cookie's less-secure cousins</a></li><li><a href="#lab-explore-a-real-session">🧪 Lab — Explore a real session</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>HTTP is <strong>stateless</strong> — every request stands alone, and the server has no memory of who you are between requests. So how does a site know you're logged in on page 5 when you logged in on page 1?</p>
 <p>The answer: <strong>cookies</strong>. And with cookies come some of the juiciest security bugs on the web.</p>
-<h2>Why cookies exist</h2>
+<h2 id="why-cookies-exist">Why cookies exist</h2>
 <p>Imagine every page reload asked you to log in again. Unusable. Servers need a way to say "I know this browser — it's Alice, logged in three minutes ago." Cookies are that memory.</p>
 <p>The dance:</p>
 <ol>
@@ -135,11 +149,11 @@
 <li>The server looks up <code>abc123</code> in its session store to know you're Alice.</li>
 </ol>
 <p>That single stored value is your <strong>session identifier</strong> — the "key to your account" for the rest of your visit.</p>
-<h2>Anatomy of a Set-Cookie header</h2>
-<pre><code class="language-http">Set-Cookie: session=abc123def456; Path=/; Domain=example.com;
+<h2 id="anatomy-of-a-set-cookie-header">Anatomy of a Set-Cookie header</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">Set-Cookie: session=abc123def456; Path=/; Domain=example.com;
             Expires=Wed, 15 Jan 2027 12:00:00 GMT;
             HttpOnly; Secure; SameSite=Strict
-</code></pre>
+</code></pre></div>
 <p>Each part matters, especially for security:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -178,25 +192,25 @@
 </tr>
 </tbody></table></div>
 <p>The last three are the security-critical flags. Every session cookie should have all three set sensibly.</p>
-<h2>Session vs persistent cookies</h2>
+<h2 id="session-vs-persistent-cookies">Session vs persistent cookies</h2>
 <ul>
 <li><strong>Session cookie</strong> — no <code>Expires</code>; deleted when the browser closes.</li>
 <li><strong>Persistent cookie</strong> — has an <code>Expires</code> or <code>Max-Age</code>; survives restarts. Used for "remember me."</li>
 </ul>
-<h2>Where the actual state lives</h2>
+<h2 id="where-the-actual-state-lives">Where the actual state lives</h2>
 <p>Two broad patterns:</p>
 <h3>1. Server-side sessions (traditional)</h3>
 <p>The cookie is just a random ID — the <em>real</em> data lives on the server:</p>
-<pre><code>Server session store:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Server session store:
 abc123def456 → { user_id: 42, role: "user", logged_in_at: ..., cart: [...] }
-</code></pre>
+</code></pre></div>
 <p>To log someone out server-side, you delete their entry.</p>
 <h3>2. Signed / stateless tokens (JWT etc.)</h3>
 <p>The cookie itself contains the state, cryptographically signed so it can't be forged:</p>
-<pre><code>eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYWxpY2UiLCJyb2xlIjoidXNlciJ9.&lt;signature&gt;
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiYWxpY2UiLCJyb2xlIjoidXNlciJ9.&lt;signature&gt;
+</code></pre></div>
 <p>That's a <strong>JWT</strong> (JSON Web Token). Anyone can decode the base64 middle and read your claims — the <em>signature</em> stops them tampering. Convenient, but JWTs have a long, colourful history of bugs (bad algorithms, weak secrets, <code>alg: none</code> tricks). More in Path 11.</p>
-<h2>What can go wrong — attacks worth knowing</h2>
+<h2 id="what-can-go-wrong-attacks-worth-knowing">What can go wrong — attacks worth knowing</h2>
 <h3>Session hijacking</h3>
 <p>The attacker gets a copy of your cookie and uses it. They're now you.</p>
 <p><em>How they get it:</em> XSS (if <code>HttpOnly</code> isn't set), HTTP interception (if <code>Secure</code> isn't set), physical access to your machine, malware.</p>
@@ -207,8 +221,8 @@ abc123def456 → { user_id: 42, role: "user", logged_in_at: ..., cart: [...] }
 <h3>CSRF (Cross-Site Request Forgery)</h3>
 <p>The attacker gets your browser to send a state-changing request while you're logged in. Because cookies attach automatically, the request looks legitimate.</p>
 <p>Example: your bank sits at <code>bank.com</code> and you're logged in. You visit <code>evil.com</code>, which has:</p>
-<pre><code class="language-html">&lt;img src="https://bank.com/transfer?to=attacker&amp;amount=1000"&gt;
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">html</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-html">&lt;img src="https://bank.com/transfer?to=attacker&amp;amount=1000"&gt;
+</code></pre></div>
 <p>Your browser fetches the "image" — sending your bank cookie along. If bank.com trusts the request purely because the cookie is valid, money moves.</p>
 <p><em>Defence:</em> <strong><code>SameSite=Lax</code> or <code>Strict</code></strong> on session cookies (huge win, now default in modern browsers), CSRF tokens on state-changing forms, checking the <code>Origin</code>/<code>Referer</code> header.</p>
 <h3>Cookie tossing / subdomain confusion</h3>
@@ -216,12 +230,12 @@ abc123def456 → { user_id: 42, role: "user", logged_in_at: ..., cart: [...] }
 <p><em>Defence:</em> Careful <code>Domain</code> and <code>Path</code> scoping, <code>__Host-</code> cookie prefix.</p>
 <h3>Session timeout and idle expiry</h3>
 <p>A session that lives forever is a growing liability — every cookie an attacker could ever steal stays valid indefinitely, and a device left logged in at a library or shared computer stays logged in for whoever sits down next. Well-designed sites enforce two separate limits: an <strong>absolute timeout</strong> (the session expires a fixed time after login, e.g. 24 hours, no matter what) and an <strong>idle timeout</strong> (the session expires after a period of <em>inactivity</em>, e.g. 30 minutes with no requests). Sensitive actions — changing a password, viewing payment details — often require <em>re-authentication</em> even within an otherwise-valid session, precisely because a session cookie alone isn't considered strong enough proof of "this is really the account owner, right now" for high-stakes actions. This same idea — that authentication isn't binary but has different strength requirements for different actions — reappears directly in Path 10's authentication material.</p>
-<h2>The __Host- and __Secure- cookie prefixes</h2>
+<h2 id="the-host-and-secure-cookie-prefixes">The __Host- and __Secure- cookie prefixes</h2>
 <p>Browsers support special cookie name prefixes that come with <em>enforced</em> guarantees, closing gaps that the regular flags above leave open:</p>
-<pre><code class="language-http">Set-Cookie: __Host-session=abc123; Path=/; Secure; HttpOnly; SameSite=Strict
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">Set-Cookie: __Host-session=abc123; Path=/; Secure; HttpOnly; SameSite=Strict
+</code></pre></div>
 <p>A cookie named <code>__Host-...</code> is only accepted by the browser if it also has <code>Secure</code> set, has <code>Path=/</code>, and has <strong>no</strong> <code>Domain</code> attribute at all — which means it can never be sent to a different subdomain, closing exactly the cookie-tossing/subdomain-confusion gap described above. <code>__Secure-</code> is a lighter version that only enforces <code>Secure</code>. These prefixes are a genuinely underused, cheap way to make a cookie's security properties self-enforcing rather than relying on every developer remembering to configure <code>Domain</code> and <code>Path</code> correctly by hand.</p>
-<h2>Reading cookies as an attacker/defender</h2>
+<h2 id="reading-cookies-as-an-attacker-defender">Reading cookies as an attacker/defender</h2>
 <p>In Firefox DevTools:</p>
 <ol>
 <li><strong>F12 → Storage → Cookies</strong>.</li>
@@ -233,7 +247,7 @@ abc123def456 → { user_id: 42, role: "user", logged_in_at: ..., cart: [...] }
 <li>Analytics cookies are typically not <code>HttpOnly</code> (JS needs to read them).</li>
 <li>Some cookies are outright JWTs — you can decode the middle at <a href="https://jwt.io/">jwt.io</a> (never paste a <em>real</em> production JWT there — copy the structure to a fake token for study).</li>
 </ul>
-<h2>The cookie's less-secure cousins</h2>
+<h2 id="the-cookie-s-less-secure-cousins">The cookie's less-secure cousins</h2>
 <p>Modern browsers also expose:</p>
 <ul>
 <li><strong><code>localStorage</code></strong> — persistent per-origin key-value store. <strong>Not automatically sent</strong> with requests. Great for app state; <strong>bad for auth tokens</strong> because <em>any</em> JS on the origin can read it (XSS = game over).</li>
@@ -241,7 +255,7 @@ abc123def456 → { user_id: 42, role: "user", logged_in_at: ..., cart: [...] }
 <li><strong>IndexedDB</strong> — larger structured store.</li>
 </ul>
 <p><strong>Rule of thumb:</strong> put session tokens in <strong>HttpOnly cookies</strong>, not localStorage. This is one of the most common modern SPA design mistakes.</p>
-<h2>🧪 Lab — Explore a real session</h2>
+<h2 id="lab-explore-a-real-session">🧪 Lab — Explore a real session</h2>
 <ol>
 <li>Open Firefox → visit any site you're logged in to (or make a throwaway account somewhere).</li>
 <li>F12 → <strong>Storage → Cookies</strong>.</li>
@@ -253,7 +267,7 @@ abc123def456 → { user_id: 42, role: "user", logged_in_at: ..., cart: [...] }
 <p>Congratulations — you've just done a real session-cookie audit.</p>
 <p>Session cookies are essentially passwords. Never grab or paste someone else's. Only ever experiment with sessions belonging to accounts you own.</p>
 <p>Which cookie flag would have prevented JavaScript from stealing the session cookie if XSS were present on the site?</p>
-<details><summary>Show answer</summary><code>HttpOnly</code>. When set, the cookie is invisible to <code>document.cookie</code> and thus to any JS running on the page.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>HttpOnly</code>. When set, the cookie is invisible to <code>document.cookie</code> and thus to any JS running on the page.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Session</strong> — the concept of "who this browser is right now."</li>
 <li><strong>Cookie</strong> — the mechanism the browser uses to remember state per site.</li>
@@ -263,7 +277,7 @@ abc123def456 → { user_id: 42, role: "user", logged_in_at: ..., cart: [...] }
 <li><strong>CSRF / session hijacking / fixation</strong> — the three big session-related attacks.</li>
 <li><strong>localStorage</strong> — persistent JS-readable store; unsuitable for tokens.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>HTTP is stateless; cookies give the server a way to remember you across requests.</li>
 <li>Every session cookie should be <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite</code>.</li>
@@ -281,7 +295,8 @@ abc123def456 → { user_id: 42, role: "user", logged_in_at: ..., cart: [...] }
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/browser-storage-basics.html">Browser storage basics</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/http-methods-status-codes.html">← HTTP methods &amp; status codes</a><a href="/lesson/05-web-basics/browser-storage-basics.html">Browser storage basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · AppSec and DevSecOps: Where to Start</nav>
-    <div class="md" id="content"><article><h1>AppSec and DevSecOps: Where to Start</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html" aria-current="page">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.1 &nbsp;·&nbsp; <time datetime="2026-10-28">Updated Oct 28, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>AppSec and DevSecOps: Where to Start</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-you-will-build-in-this-path">What you will build in this path</a></li><li><a href="#why-review-only-at-the-end-is-difficult">Why review only at the end is difficult</a></li><li><a href="#follow-one-feature-through-delivery">Follow one feature through delivery</a></li><li><a href="#who-does-what">Who does what?</a></li><li><a href="#a-practical-first-control">A practical first control</a></li><li><a href="#common-traps">Common traps</a></li><li><a href="#practice-map-one-small-project">Practice: map one small project</a></li><li><a href="#ready-to-advance">Ready to advance</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Application security (AppSec)</strong> is the work of making software resist misuse: clear security requirements, safe design and code, useful testing, and fixes that hold up after release.</p>
 <p><strong>DevSecOps</strong> brings that work into the normal delivery process. Security feedback reaches the people building and running the software while they can act on it.</p>
 <p>You do not need to buy a platform to begin. Start with one application, one owner, and one important risk.</p>
-<h2>What you will build in this path</h2>
+<h2 id="what-you-will-build-in-this-path">What you will build in this path</h2>
 <p>By the end, you should have a small portfolio of connected evidence:</p>
 <ol>
 <li>A security requirements checklist for one feature.</li>
@@ -135,10 +149,10 @@
 <li>A realistic 90-day AppSec plan with owners and a way to measure progress.</li>
 </ol>
 <p>The path mixes technical work with program design. If Python or HTTP is unfamiliar, use the linked prerequisite paths first. Nothing is locked.</p>
-<h2>Why review only at the end is difficult</h2>
+<h2 id="why-review-only-at-the-end-is-difficult">Why review only at the end is difficult</h2>
 <p>A late security review can discover a design problem after several teams depend on it. Fixing it may need changes to permissions, data storage, tests, documentation, and deployment.</p>
 <p>Earlier feedback often reduces that rework, but there is no universal cost multiplier or fixed time to repair a bug. A design defect may take weeks to resolve; a production configuration issue may take minutes. Measure your own environment instead of promising a specific saving.</p>
-<h2>Follow one feature through delivery</h2>
+<h2 id="follow-one-feature-through-delivery">Follow one feature through delivery</h2>
 <p>Consider an invoice download feature:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -185,7 +199,7 @@
 </tr>
 </tbody></table></div>
 <p>Each row answers a different question. A scanner result cannot replace the permission rule. A signed artifact can still contain vulnerable code.</p>
-<h2>Who does what?</h2>
+<h2 id="who-does-what">Who does what?</h2>
 <ul>
 <li><strong>Developers</strong> implement and test the application behavior.</li>
 <li><strong>AppSec reviewers</strong> help identify risks, review important flows, and verify fixes.</li>
@@ -193,10 +207,10 @@
 <li><strong>Product or risk owners</strong> decide priorities and approve documented exceptions within their authority.</li>
 </ul>
 <p>Small teams may share these roles. The important part is that an action has a named owner and a clear next step.</p>
-<h2>A practical first control</h2>
+<h2 id="a-practical-first-control">A practical first control</h2>
 <p>Choose one high-risk behavior, such as changing an account email or reading a private invoice. Write an allowed case and a denied case. Review the code that enforces the rule. Keep a regression test when you fix a gap.</p>
 <p>Then add automation that helps the team repeat this work. Start checks in reporting mode when their reliability is unknown. Use blocking rules for agreed, high-confidence problems with a clear fix and an exception process. A severity label alone is not enough to design a release gate.</p>
-<h2>Common traps</h2>
+<h2 id="common-traps">Common traps</h2>
 <ul>
 <li>Collecting findings before agreeing who will investigate them.</li>
 <li>Calling an application secure because a scan returned zero results.</li>
@@ -204,16 +218,16 @@
 <li>Adding a gate that has no timeout, owner, or way to handle an urgent release.</li>
 <li>Publishing a policy that nobody can test or explain.</li>
 </ul>
-<h2>Practice: map one small project</h2>
+<h2 id="practice-map-one-small-project">Practice: map one small project</h2>
 <p>Pick a project you own, or use the fictional invoice feature. Write five lines: what it does, what data matters, who can access it, where it is deployed, and who would fix a bug. Add one possible abuse case and one test that could catch it.</p>
 <p>You now have a useful starting point for requirements and threat modeling.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>AppSec</strong> — the practice of reducing security risk in application design, implementation, and operation</li>
 <li><strong>DevSecOps</strong> — integrating security work into the normal software delivery process</li>
 <li><strong>SDLC</strong> — the software development lifecycle, from planning through maintenance</li>
 </ul>
-<h2>Ready to advance</h2>
+<h2 id="ready-to-advance">Ready to advance</h2>
 <ul>
 <li> I can explain AppSec and DevSecOps without naming a product.</li>
 <li> I chose one feature and wrote one access rule.</li>
@@ -226,7 +240,8 @@
 <li><a href="https://asvs.owasp.org/">OWASP ASVS</a></li>
 </ul>
 <nav class="pager"><span></span><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">Shift Left vs. Shift Right →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · Social Media Privacy &amp; Oversharing</nav>
-    <div class="md" id="content"><article><h1>Social Media Privacy &amp; Oversharing</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html" aria-current="page">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.2 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Social Media Privacy &amp; Oversharing</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-oversharing-actually-means-in-security-terms">What &quot;oversharing&quot; actually means in security terms</a></li><li><a href="#common-social-media-exposure-patterns-worth-knowing-by-name">Common social media exposure patterns worth knowing by name</a></li><li><a href="#platform-privacy-settings-actually-worth-checking">Platform privacy settings actually worth checking</a></li><li><a href="#hands-on-lab-audit-your-own-social-presence">🧪 Hands-on lab — audit your own social presence</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The digital-footprint lesson introduced "active footprint" as everything you deliberately share. This lesson zooms in on social media specifically — where an enormous share of that active footprint actually accumulates, and the specific oversharing patterns that create real, concrete risk.</p>
 <p>:::</p>
-<h2>What "oversharing" actually means in security terms</h2>
+<h2 id="what-oversharing-actually-means-in-security-terms">What "oversharing" actually means in security terms</h2>
 <p>Oversharing isn't a moral judgment about what you post — it's a concrete security concept: <strong>revealing information that, combined with other publicly available details, meaningfully lowers the cost or difficulty of an attack against you.</strong> A single vacation photo is rarely dangerous alone; a real-time vacation photo combined with a public profile revealing your home address (even implicitly, through tagged locations over time) tells a burglar exactly when your house will be empty.</p>
-<h2>Common social media exposure patterns worth knowing by name</h2>
+<h2 id="common-social-media-exposure-patterns-worth-knowing-by-name">Common social media exposure patterns worth knowing by name</h2>
 <ul>
 <li><strong>Real-time location sharing</strong> — posting "here now" rather than "was here" removes the natural delay that protects you; the same information posted a week later is far lower risk</li>
 <li><strong>Metadata-rich photos</strong> — the EXIF metadata concept from Path 19's CTF forensics challenge applies directly here: photos uploaded without stripped metadata can reveal precise GPS coordinates most platforms fortunately strip automatically today, but not every platform or sharing method does</li>
@@ -134,7 +148,7 @@
 <li><strong>Third-party app permissions</strong> — quiz apps and games that request broad access to your social media account (your friend list, your post history) as a condition of playing, often collecting far more than the quiz itself actually needs</li>
 <li><strong>Oversharing about others</strong> — posting a friend's or family member's location, routine, or private information without their consent extends your own exposure decisions onto people who never made that choice themselves</li>
 </ul>
-<h2>Platform privacy settings actually worth checking</h2>
+<h2 id="platform-privacy-settings-actually-worth-checking">Platform privacy settings actually worth checking</h2>
 <ul>
 <li><strong>Who can see your posts</strong> — public, friends-only, or a custom list; most platforms default to a broader audience than most users realize</li>
 <li><strong>Tag review</strong> — requiring approval before a photo someone else posts of you appears on your own profile, giving you a checkpoint over content you didn't control the posting of</li>
@@ -144,19 +158,19 @@
 <p>:::challenge Trace a real risk chain
 A user's public profile shows: their employer's name, a photo tagged at "Home" from six months ago, and a recent post saying "Leaving for our two-week Europe trip tomorrow!"</p>
 <details><summary>Hint</summary>Individually, is any single piece of this information dangerous? What happens when someone combines all three?</details>
-<details><summary>Show answer</summary>Individually, each piece is fairly low-risk — plenty of people share their employer, a home-tagged photo from months ago is stale information, and a travel announcement alone is common. Combined, though, an attacker now has: an approximate home location (from the old tagged photo, still useful for general area even if not pinpoint-precise), confirmation the home will be empty for a specific two-week window (from the travel post), and enough employer information to potentially attempt a targeted phishing or social-engineering approach separately. This is exactly the aggregation risk the digital-footprint lesson introduced — no single post crosses an obvious line, but the combination meaningfully lowers the cost of a real-world attack, whether that's burglary or a more sophisticated targeted approach.</details><h2>🧪 Hands-on lab — audit your own social presence</h2>
+<details><summary>Show answer</summary>Individually, each piece is fairly low-risk — plenty of people share their employer, a home-tagged photo from months ago is stale information, and a travel announcement alone is common. Combined, though, an attacker now has: an approximate home location (from the old tagged photo, still useful for general area even if not pinpoint-precise), confirmation the home will be empty for a specific two-week window (from the travel post), and enough employer information to potentially attempt a targeted phishing or social-engineering approach separately. This is exactly the aggregation risk the digital-footprint lesson introduced — no single post crosses an obvious line, but the combination meaningfully lowers the cost of a real-world attack, whether that's burglary or a more sophisticated targeted approach.</details><h2 id="hands-on-lab-audit-your-own-social-presence">🧪 Hands-on lab — audit your own social presence</h2>
 <p>Pick one social media account you actively use. Review its privacy settings against the four categories in this lesson (post visibility, tag review, past post visibility, connected app permissions), and identify at least one setting you're changing after this lesson.</p>
 <ol>
 <li>Why does "real-time" location sharing carry more risk than sharing the same information after the fact?</li>
 <li>Why can oversharing about someone else be a privacy issue even when you're comfortable sharing your own information that openly?</li>
 <li>Name one social media privacy setting worth checking beyond basic post visibility.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Oversharing (security sense)</strong> — revealing information that, combined with other public details, meaningfully lowers the cost of an attack against you.</li>
 <li><strong>Tag review</strong> — a platform feature requiring approval before content tagging you becomes visible on your profile.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Social media is where an outsized share of your active digital footprint accumulates, and the real risk rarely comes from any single post — it comes from aggregation: real-time location, metadata-rich photos, and casually-revealed security-question answers combining into something genuinely useful to an attacker. Reviewing platform privacy settings deliberately, rather than accepting broad defaults, is the practical response — not abandoning social media, but using it with clear eyes about what's actually being revealed.</p>
 <h3>References</h3>
 <ul>
@@ -164,7 +178,8 @@ A user's public profile shows: their employer's name, a photo tagged at "Home" f
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/09-digital-privacy/vpns-explained.html">VPNs Explained</a></p>
 <nav class="pager"><a href="/lesson/09-digital-privacy/digital-footprint.html">← Your Digital Footprint</a><a href="/lesson/09-digital-privacy/vpns-explained.html">VPNs Explained →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

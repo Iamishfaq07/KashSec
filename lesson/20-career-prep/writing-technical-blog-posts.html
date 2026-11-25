@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,37 +119,51 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/20-career-prep/">Path 20 — Career Prep</a> · Writing Technical Blog Posts</nav>
-    <div class="md" id="content"><article><h1>Writing Technical Blog Posts</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 20: Career Prep</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/20-career-prep/building-resume.html">20.1 Building your security resume</a></li><li><a href="/lesson/20-career-prep/linkedin-optimization.html">20.2 LinkedIn Optimization for Security Roles</a></li><li><a href="/lesson/20-career-prep/certifications-roadmap.html">20.3 Certifications that actually help</a></li><li><a href="/lesson/20-career-prep/entry-level-vs-experienced-paths.html">20.4 Entry-Level vs. Experienced Career Paths</a></li><li><a href="/lesson/20-career-prep/github-portfolio.html">20.5 Building projects &amp; GitHub portfolio</a></li><li><a href="/lesson/20-career-prep/writing-technical-blog-posts.html" aria-current="page">20.6 Writing Technical Blog Posts</a></li><li><a href="/lesson/20-career-prep/job-search.html">20.7 Job search strategy</a></li><li><a href="/lesson/20-career-prep/navigating-recruiters-and-referrals.html">20.8 Navigating Recruiters &amp; Referrals</a></li><li><a href="/lesson/20-career-prep/interview-prep.html">20.9 Interview preparation</a></li><li><a href="/lesson/20-career-prep/salary-negotiation.html">20.10 Salary Negotiation</a></li><li><a href="/lesson/20-career-prep/networking-community.html">20.11 Networking &amp; community</a></li><li><a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">20.12 Mentorship &amp; Imposter Syndrome</a></li><li><a href="/lesson/20-career-prep/first-90-days.html">20.13 Your first 90 days in a security job</a></li><li><a href="/lesson/20-career-prep/career-growth-after-year-one.html">20.14 Career Growth After Year One</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/20-career-prep/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 20: Career Prep</a> &nbsp;·&nbsp; Sub-lesson 20.6 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Writing Technical Blog Posts</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-writing-demonstrates-something-code-alone-can-t">Why writing demonstrates something code alone can't</a></li><li><a href="#what-to-actually-write-about">What to actually write about</a></li><li><a href="#structure-that-actually-works">Structure that actually works</a></li><li><a href="#where-to-actually-publish">Where to actually publish</a></li><li><a href="#consistency-beats-perfection">Consistency beats perfection</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The GitHub portfolio lesson covered showcasing code. This lesson covers the complementary portfolio piece that showcases <em>thinking</em> — directly connecting to Path 15's report-writing lesson, since a genuinely good technical blog post uses nearly the same structural discipline as a professional vulnerability report, just aimed at teaching rather than disclosing to a client.</p>
-<h2>Why writing demonstrates something code alone can't</h2>
+<h2 id="why-writing-demonstrates-something-code-alone-can-t">Why writing demonstrates something code alone can't</h2>
 <p>A genuinely important, often-overlooked point: a GitHub repository shows <em>what</em> you built, but a well-written technical post shows <em>how you think</em> — the reasoning process behind a decision, the dead ends you hit and how you got past them, the tradeoffs you weighed. Hiring managers reading a strong technical writeup are evaluating problem-solving process directly, which is precisely the skill a resume bullet point or a bare code repository struggles to communicate on its own.</p>
-<h2>What to actually write about</h2>
+<h2 id="what-to-actually-write-about">What to actually write about</h2>
 <ul>
 <li><strong>CTF write-ups</strong> — directly connecting to Path 19's ctf-writeup-template lesson, a well-documented solve using that exact six-part structure is a genuinely strong, low-effort-to-start blog post format, since the hard thinking work is already done during the actual solve</li>
 <li><strong>"I built X" project deep-dives</strong> — going beyond the GitHub README's what/why/how to walk through specific interesting design decisions, bugs encountered, or things you'd do differently now</li>
 <li><strong>Concept explainers</strong> — explaining something you learned in your own words (a specific attack technique, a defensive concept) often reveals gaps in your own understanding while you write it, and a genuinely clear explanation is itself a demonstration of real comprehension, not just familiarity</li>
 <li><strong>"What I learned this month" reflections</strong> — lower-effort but genuinely valuable for showing consistent, ongoing engagement with the field over time, directly connecting to the networking-community lesson's compounding-visibility principle</li>
 </ul>
-<h2>Structure that actually works</h2>
+<h2 id="structure-that-actually-works">Structure that actually works</h2>
 <p>Directly connecting to Path 15's report-writing lesson's four-part structure, adapted for a teaching context rather than a client deliverable: <strong>context</strong> (what problem or question prompted this), <strong>process</strong> (what you tried, including genuine dead ends — these make a post more credible and more useful to readers facing the same problem), <strong>solution</strong> (what actually worked and why), and <strong>takeaway</strong> (the generalizable lesson, not just the specific solved instance). A post that only shows the final, clean solution without any of the process reads as less credible and teaches readers far less than one that's honest about the messy middle.</p>
-<h2>Where to actually publish</h2>
+<h2 id="where-to-actually-publish">Where to actually publish</h2>
 <ul>
 <li><strong>A personal blog</strong> (even a free, simple static site) — full control, builds a genuine long-term personal asset, directly connecting to the github-portfolio lesson's ownership principle</li>
 <li><strong>Dev.to or Medium</strong> — lower setup friction, built-in discovery through the platform's own audience, a reasonable starting point if a fully custom site feels like too much overhead initially</li>
 <li><strong>Your GitHub repository's own README or wiki</strong> — genuinely fine for project-specific deep-dives that don't need to stand alone as independent posts</li>
 </ul>
-<h2>Consistency beats perfection</h2>
+<h2 id="consistency-beats-perfection">Consistency beats perfection</h2>
 <p>A genuinely common trap: spending weeks trying to make a single post exhaustive and flawless, then never actually publishing it. A shorter, honest, imperfect post that ships is worth more to your portfolio (and to your own writing skill development) than an unpublished draft, regardless of how much more polished that draft theoretically could become — directly connecting to the ai-red-teaming lesson's "a hunt that finds nothing is still valuable" framing from Path 18: the value here is in the consistent practice and the visible track record, not in any single post being perfect.</p>
 <p>Why does a technical post that honestly includes dead ends and failed attempts often read as more credible and useful than one showing only the final, working solution?</p>
-<details><summary>Show answer</summary>A reader facing a similar technical problem is very often somewhere in their own process of trying things that don't quite work — showing only a clean, final solution presents an idealized version of problem-solving that doesn't match most readers' actual lived experience of working through a hard technical problem, and it gives them no signal about whether their own current dead-end attempt is a normal, expected part of the process or a sign they're doing something fundamentally wrong. A post that honestly documents what was tried and why it didn't work, before arriving at what did, gives a reader something genuinely more useful: recognition ("oh, I hit that same wall") and a clearer sense of what actually distinguished the eventual working approach from the failed attempts, not just the final answer stripped of its reasoning. For someone evaluating this as a portfolio piece — a hiring manager or a fellow practitioner — the presence of genuine, specific dead ends also serves as a credibility signal in itself: it's far harder to fabricate a plausible, technically specific failed attempt than to describe a clean, hindsight-polished success, which is exactly why this kind of honesty tends to read as more trustworthy, not less impressive.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A reader facing a similar technical problem is very often somewhere in their own process of trying things that don't quite work — showing only a clean, final solution presents an idealized version of problem-solving that doesn't match most readers' actual lived experience of working through a hard technical problem, and it gives them no signal about whether their own current dead-end attempt is a normal, expected part of the process or a sign they're doing something fundamentally wrong. A post that honestly documents what was tried and why it didn't work, before arriving at what did, gives a reader something genuinely more useful: recognition ("oh, I hit that same wall") and a clearer sense of what actually distinguished the eventual working approach from the failed attempts, not just the final answer stripped of its reasoning. For someone evaluating this as a portfolio piece — a hiring manager or a fellow practitioner — the presence of genuine, specific dead ends also serves as a credibility signal in itself: it's far harder to fabricate a plausible, technically specific failed attempt than to describe a clean, hindsight-polished success, which is exactly why this kind of honesty tends to read as more trustworthy, not less impressive.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Process transparency</strong> — honestly documenting dead ends and failed attempts, not just the final working solution.</li>
 <li><strong>Concept explainer</strong> — writing to teach something you learned, which itself reveals and closes gaps in your own understanding.</li>
 <li><strong>Publishing consistency</strong> — favoring regular, shipped, imperfect posts over rare, exhaustively polished but unpublished ones.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A well-written technical post demonstrates problem-solving process in a way a bare code repository or resume bullet can't.</li>
 <li>CTF write-ups, project deep-dives, concept explainers, and learning reflections are all genuinely strong, accessible post formats.</li>
@@ -158,7 +172,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/20-career-prep/job-search.html">Job search strategy</a></p>
 <nav class="pager"><a href="/lesson/20-career-prep/github-portfolio.html">← Building projects &amp; GitHub portfolio</a><a href="/lesson/20-career-prep/job-search.html">Job search strategy →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

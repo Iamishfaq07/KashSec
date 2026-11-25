@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,45 +119,60 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Zero Trust for APIs &amp; Microservices</nav>
-    <div class="md" id="content"><article><h1>Zero Trust for APIs &amp; Microservices</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html" aria-current="page">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.10 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Zero Trust for APIs &amp; Microservices</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-internal-api-traffic-deserves-zero-trust-treatment">Why internal API traffic deserves Zero Trust treatment</a></li><li><a href="#the-core-techniques">The core techniques</a></li><li><a href="#service-mesh-zero-trust-s-practical-implementation-for-microservices">Service mesh: Zero Trust's practical implementation for microservices</a></li><li><a href="#hands-on-lab-design-a-service-authorization-matrix">🧪 Hands-on lab — design a service authorization matrix</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The ZTNA lesson covered granting access to applications rather than networks. This lesson goes one layer deeper: applying Zero Trust principles <em>inside</em> an application — to the APIs and microservices that talk to each other, often with far less scrutiny than the traffic reaching the application's front door.</p>
 <p>:::</p>
-<h2>Why internal API traffic deserves Zero Trust treatment</h2>
+<h2 id="why-internal-api-traffic-deserves-zero-trust-treatment">Why internal API traffic deserves Zero Trust treatment</h2>
 <p>In a traditional perimeter model, once traffic is "inside," it's implicitly trusted. Modern microservice architectures make that assumption dangerous: a single compromised service — through a vulnerable dependency, a misconfigured container, or a stolen credential — becomes a launchpad for reaching every other service it can talk to, if internal traffic isn't independently verified. This is the microsegmentation lesson's blast-radius principle, applied specifically to service-to-service API calls rather than network subnets.</p>
-<h2>The core techniques</h2>
+<h2 id="the-core-techniques">The core techniques</h2>
 <ul>
 <li><strong>Mutual TLS (mTLS) between services</strong> — both sides of a service-to-service connection cryptographically verify each other's identity, not just the connection's encryption, so a service can't simply claim to be something it isn't</li>
 <li><strong>Service identity, not network location</strong> — a request is authorized based on <em>which service</em> is making it (verified cryptographically) rather than <em>where it's coming from</em> on the network, which directly extends the identity-as-perimeter principle down to the microservice layer</li>
 <li><strong>Per-service least privilege</strong> — each microservice is granted access to only the specific other services and data it genuinely needs, mirroring the default-deny principle from the microsegmentation lesson but enforced at the API layer instead of the network layer</li>
 <li><strong>API gateways enforcing policy at every hop</strong> — rather than trusting that a request which passed through one gateway is safe for the rest of its journey, policy (rate limits, schema validation, authorization) gets re-checked at each service boundary it crosses</li>
 </ul>
-<h2>Service mesh: Zero Trust's practical implementation for microservices</h2>
+<h2 id="service-mesh-zero-trust-s-practical-implementation-for-microservices">Service mesh: Zero Trust's practical implementation for microservices</h2>
 <p>A <strong>service mesh</strong> is the infrastructure layer that commonly implements these principles at scale — automatically injecting mTLS between every service, enforcing fine-grained authorization policy, and giving security teams visibility into every service-to-service call without requiring each individual microservice team to implement this logic themselves. This connects directly to the "Zero Trust in cloud-native environments" lesson's coverage of workload identity — a service mesh is often where that workload identity actually gets enforced.</p>
 <p>:::challenge Trace an attack path
 An attacker compromises a low-privilege internal reporting service through an outdated dependency. The reporting service, once compromised, attempts to call the customer payment service directly.</p>
 <details><summary>Hint</summary>In a flat, implicitly-trusted internal network, what would stop this call? In an API-layer Zero Trust architecture, what specifically would?</details>
-<details><summary>Show answer</summary>In a traditional flat internal network, likely nothing — "inside the network" was treated as sufficient trust, and the call would succeed. In a Zero Trust API architecture, the call fails at multiple points: mTLS would require the reporting service to present a valid cryptographic identity, but even if it has one (it's a legitimate service, after all), per-service least privilege means the reporting service was never granted the authorization to call the payment service in the first place — that's simply not part of its function. The API gateway or service mesh enforcing policy at that specific hop rejects the call regardless of network location, containing the compromise to the reporting service alone rather than letting it become a path to the payment system.</details><h2>🧪 Hands-on lab — design a service authorization matrix</h2>
+<details><summary>Show answer</summary>In a traditional flat internal network, likely nothing — "inside the network" was treated as sufficient trust, and the call would succeed. In a Zero Trust API architecture, the call fails at multiple points: mTLS would require the reporting service to present a valid cryptographic identity, but even if it has one (it's a legitimate service, after all), per-service least privilege means the reporting service was never granted the authorization to call the payment service in the first place — that's simply not part of its function. The API gateway or service mesh enforcing policy at that specific hop rejects the call regardless of network location, containing the compromise to the reporting service alone rather than letting it become a path to the payment system.</details><h2 id="hands-on-lab-design-a-service-authorization-matrix">🧪 Hands-on lab — design a service authorization matrix</h2>
 <p>For a hypothetical e-commerce system with five microservices (auth, catalog, cart, payment, reporting), draw a simple matrix of which services should be allowed to call which others, applying least privilege. Identify at least one call that a flat-trust network would allow but your matrix correctly denies.</p>
 <ol>
 <li>Why is "the traffic is internal" an unsafe justification for skipping authentication between services?</li>
 <li>What does mTLS verify that a plain TLS connection to an internal service does not?</li>
 <li>What role does a service mesh typically play in enforcing Zero Trust between microservices?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Mutual TLS (mTLS)</strong> — a TLS handshake where both the client and server cryptographically verify each other's identity</li>
 <li><strong>Service mesh</strong> — infrastructure that automatically enforces identity, encryption, and authorization policy between microservices</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Zero Trust doesn't stop at the application's front door — internal, service-to-service API traffic needs the same never-trust-always-verify treatment as any external request, enforced through mTLS, service identity, per-service least privilege, and gateway policy checked at every hop. A service mesh is the common practical implementation, turning these principles into infrastructure every microservice inherits automatically rather than something each team has to build independently — directly containing the blast radius when, not if, one internal service is eventually compromised.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207 — Zero Trust Architecture</a> — covers workload-to-workload trust models</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/zero-trust-data-security.html">← Data-Centric Zero Trust</a><a href="/lesson/24-zero-trust/zero-trust-pam.html">Privileged Access Management Under Zero Trust →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

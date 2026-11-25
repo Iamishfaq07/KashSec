@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,48 +119,63 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Advanced Nmap Lab</nav>
-    <div class="md" id="content"><article><h1>Advanced Nmap Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html" aria-current="page">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.19 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 19 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Advanced Nmap Lab</h1>
 <p>Nmap's basics get you a list of open ports. This lab pushes into the details that turn a scan into genuinely useful reconnaissance — the difference between "port 80 is open" and "port 80 is running Apache 2.4.41 with a known CVE," which is the level of detail real assessments need.</p>
-<h2>Lab environment</h2>
+<h2 id="lab-environment">Lab environment</h2>
 <p>Use your own Kali VM against a local vulnerable target (Metasploitable 2, referenced throughout this course, is ideal) on host-only networking, or an online lab platform like TryHackMe/Hack The Box Academy that provides legal scan targets.</p>
-<h2>Tasks</h2>
+<h2 id="tasks">Tasks</h2>
 <ol>
 <li><p><strong>Compare a full TCP connect scan against a SYN scan.</strong></p>
-<pre><code class="language-bash">nmap -sT target        # full TCP connect scan (completes the full handshake)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nmap -sT target        # full TCP connect scan (completes the full handshake)
 sudo nmap -sS target   # SYN scan (the "half-open" scan, needs root)
-</code></pre>
+</code></pre></div>
 <p>Time both, and note that <code>-sS</code> is generally faster and stealthier — it never completes the TCP handshake covered in Path 02, meaning many logging systems (which only log fully-established connections) never record it, unlike <code>-sT</code>.</p>
 </li>
 <li><p><strong>Use service version detection and OS detection.</strong></p>
-<pre><code class="language-bash">nmap -sV -O target
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nmap -sV -O target
+</code></pre></div>
 <p><code>-sV</code> doesn't just report "port 22 is open" — it actively probes to identify <em>which</em> service and version is listening (<code>OpenSSH 7.6p1</code>, for instance), which is exactly the information you'd then cross-reference against known CVE databases. <code>-O</code> attempts to fingerprint the underlying operating system based on subtle differences in how different OS network stacks respond.</p>
 </li>
 <li><p><strong>Run NSE scripts for vulnerability scanning.</strong> Nmap's Scripting Engine (NSE) includes hundreds of community-written scripts, including many specifically for vulnerability detection:</p>
-<pre><code class="language-bash">nmap --script vuln target
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nmap --script vuln target
+</code></pre></div>
 <p>This can take a while but often directly flags known vulnerabilities by name — a huge time-saver compared to manually cross-referencing every service version by hand.</p>
 </li>
 <li><p><strong>Scan a range and export results.</strong></p>
-<pre><code class="language-bash">nmap -sV -oA full_scan 192.168.1.0/24
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nmap -sV -oA full_scan 192.168.1.0/24
+</code></pre></div>
 <p>The <code>-oA</code> flag saves output in all three formats simultaneously (normal, XML, and grepable) — the XML format in particular is what many other tools (including some vulnerability scanners) expect as input, making it the standard "handoff" format between recon and later analysis stages.</p>
 </li>
 <li><p><strong>Cross-reference a found service version against a real CVE database.</strong> Take one specific service+version Nmap identified in task 2 (say, an older OpenSSH or Apache version) and manually search the <a href="https://nvd.nist.gov/">NVD (National Vulnerability Database)</a> or <code>searchsploit</code> on Kali for known CVEs affecting that exact version:</p>
-<pre><code class="language-bash">searchsploit apache 2.4.41
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">searchsploit apache 2.4.41
+</code></pre></div>
 <p>This is the manual step NSE's <code>--script vuln</code> scripts automate for you — doing it by hand once, deliberately, builds a real understanding of what that automation is actually doing under the hood, and how CVE/CVSS (Path 10.2) connect to a specific line in your scan output.</p>
 </li>
 </ol>
 <p>A common, efficient real-world pattern: run a fast scan across all 65,535 ports first (<code>nmap -p- target</code>) just to see what's open, <em>then</em> run a slower, more detailed <code>-sV -O --script vuln</code> scan against only those specific open ports. Scanning all ports with full detail from the start wastes enormous time on the 65,000+ ports that turn out to be closed.</p>
 <p>Run a full scan against your lab target and write a short report: every open port found, the service and version on each, any flagged vulnerabilities from the NSE script scan, and — for the single most concerning finding — a brief explanation of the real-world risk it represents.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Nmap's real power isn't the initial port list — it's version detection and NSE scripting turning "here's what's open" into "here's specifically what's running and what's known-vulnerable about it," which is the actual information a real assessment needs to prioritize next steps.</p>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/wireshark-advanced-lab.html">Advanced Wireshark Lab</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/netsec-roadmap.html">← Your network-security path</a><a href="/lesson/12-network-security/wireshark-advanced-lab.html">Advanced Wireshark Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

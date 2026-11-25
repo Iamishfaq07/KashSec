@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · API Security Capstone Lab</nav>
-    <div class="md" id="content"><article><h1>API Security Capstone Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html" aria-current="page">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.23 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 23 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>API Security Capstone Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#recommended-targets-legal-free">Recommended targets (legal &amp; free)</a></li><li><a href="#suggested-methodology">Suggested methodology</a></li><li><a href="#a-worked-example-against-crapi">A worked example against crAPI</a></li><li><a href="#deliverable">Deliverable</a></li><li><a href="#extended-hands-on-lab-full-capstone-run">🧪 Extended hands-on lab — full capstone run</a></li><li><a href="#stretch-goals">Stretch goals</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This lab pulls together everything from the path. You will systematically test an API using the techniques you have learned — BOLA, BFLA, JWT attacks, mass assignment, excessive data exposure, GraphQL risks, rate limiting, and business logic abuse — against a real, deliberately vulnerable target.</p>
 <p>:::</p>
 <p>:::tip
 Resist the urge to jump straight to the "interesting" endpoints. Run the full methodology below against <em>every</em> endpoint you find, even boring ones — some of the best findings in real assessments come from the endpoint everyone assumed was too minor to matter.</p>
-<h2>Recommended targets (legal &amp; free)</h2>
+<h2 id="recommended-targets-legal-free">Recommended targets (legal &amp; free)</h2>
 <ul>
 <li><a href="https://github.com/OWASP/crAPI">crAPI</a> — intentionally vulnerable API from OWASP</li>
 <li><a href="https://github.com/roottusk/vapi">vAPI</a></li>
@@ -135,7 +149,7 @@ Resist the urge to jump straight to the "interesting" endpoints. Run the full me
 <li>Your own local lab if you have one</li>
 </ul>
 <p><strong>Only test systems you own or have explicit permission to test.</strong></p>
-<h2>Suggested methodology</h2>
+<h2 id="suggested-methodology">Suggested methodology</h2>
 <h3>1. Recon</h3>
 <ul>
 <li>Map all endpoints (Burp sitemap, OpenAPI/Swagger if available, JS files, mobile traffic).</li>
@@ -170,7 +184,7 @@ Resist the urge to jump straight to the "interesting" endpoints. Run the full me
 <li>High-value flows (purchase, invite, vote, coupon).</li>
 <li>Absence of rate limits on expensive operations.</li>
 </ul>
-<h2>A worked example against crAPI</h2>
+<h2 id="a-worked-example-against-crapi">A worked example against crAPI</h2>
 <p>crAPI (Completely Ridiculous API) models a vehicle marketplace and deliberately contains bugs from most of this path's categories. A typical first session might look like:</p>
 <ol>
 <li><strong>Recon</strong>: register two accounts (attacker + victim), map the mobile app's traffic through Burp, and note the API uses JWT bearer tokens.</li>
@@ -180,7 +194,7 @@ Resist the urge to jump straight to the "interesting" endpoints. Run the full me
 <li><strong>Business logic</strong>: crAPI includes a coupon/discount feature — test whether the same coupon code can be applied more than once, or whether the discount amount itself can be manipulated client-side.</li>
 </ol>
 <p>Each of these maps directly to a lesson earlier in this path — this lab is where that theory becomes muscle memory.</p>
-<h2>Deliverable</h2>
+<h2 id="deliverable">Deliverable</h2>
 <p>Write a short report for each finding:</p>
 <ol>
 <li><strong>Title</strong> (e.g. "BOLA on GET /api/orders/{id}")</li>
@@ -189,7 +203,7 @@ Resist the urge to jump straight to the "interesting" endpoints. Run the full me
 <li><strong>Remediation</strong></li>
 </ol>
 <p>This is exactly the skill that turns into bug-bounty reports and professional AppSec write-ups.</p>
-<h2>🧪 Extended hands-on lab — full capstone run</h2>
+<h2 id="extended-hands-on-lab-full-capstone-run">🧪 Extended hands-on lab — full capstone run</h2>
 <ol>
 <li><p>Spin up crAPI locally (its GitHub repo includes docker-compose instructions) or use another target from the list above.</p>
 </li>
@@ -208,12 +222,12 @@ Resist the urge to jump straight to the "interesting" endpoints. Run the full me
 <li><p>Your report has a finding with no clear remediation suggestion yet. What should you do before submitting it?</p>
 </li>
 </ol>
-<h2>Stretch goals</h2>
+<h2 id="stretch-goals">Stretch goals</h2>
 <ul>
 <li>Chain two issues (e.g. excess data exposure → account takeover).</li>
 <li>Produce a one-page executive summary as if you were reporting to a client.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>You now have a repeatable API testing process. Use it on every new API you meet — labs, bug-bounty programs, or (with permission) real products. The methodology matters more than any single vulnerability class: recon, authentication, object-level authorization, property-level authorization, GraphQL-specific checks, and business logic — run through in that order, on every target, every time.</p>
 <h3>References</h3>
 <ul>
@@ -222,7 +236,8 @@ Resist the urge to jump straight to the "interesting" endpoints. Run the full me
 <li><a href="https://github.com/roottusk/vapi">vAPI</a> — an alternative vulnerable API lab covering many of the same categories</li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">← API Documentation &amp; Postman Workflows</a><a href="/lesson/21-api-security/api-roadmap.html">Your API Security Roadmap →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

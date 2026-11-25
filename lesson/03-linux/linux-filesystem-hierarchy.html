@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · The Linux Filesystem Hierarchy</nav>
-    <div class="md" id="content"><article><h1>The Linux Filesystem Hierarchy</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html" aria-current="page">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.10 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>The Linux Filesystem Hierarchy</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#everything-starts-at">Everything starts at /</a></li><li><a href="#the-directories-worth-knowing-by-name">The directories worth knowing by name</a></li><li><a href="#why-this-layout-matters-for-security-specifically">Why this layout matters for security specifically</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The terminal-basics lesson got you moving around Linux. This lesson explains the actual map you're navigating — why <code>/etc</code> holds what it holds, why <code>/var</code> is named that, and why knowing this layout matters far beyond just finding files.</p>
-<h2>Everything starts at <code>/</code></h2>
+<h2 id="everything-starts-at">Everything starts at <code>/</code></h2>
 <p>Unlike Windows' separate drive letters (<code>C:</code>, <code>D:</code>), Linux has a single unified tree starting at the <strong>root directory</strong>, written simply as <code>/</code>. Every file and every other storage device, no matter how it's physically connected, gets mounted somewhere within this one tree.</p>
-<h2>The directories worth knowing by name</h2>
-<pre><code>/
+<h2 id="the-directories-worth-knowing-by-name">The directories worth knowing by name</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>/
 ├── bin, sbin   → essential command binaries
 ├── etc         → system-wide configuration files
 ├── home        → personal directories, one per user
@@ -136,24 +150,24 @@
 ├── root        → the root user's own home directory (not the same as /)
 ├── dev         → device files, representing hardware
 └── proc        → a virtual filesystem representing running processes
-</code></pre>
+</code></pre></div>
 <ul>
 <li><strong><code>/etc</code></strong> — genuinely the single most security-relevant directory on the system. Nearly every configuration file that determines how a service behaves lives here, including <code>/etc/passwd</code> and <code>/etc/shadow</code> from the users-permissions lesson</li>
 <li><strong><code>/var/log</code></strong> — where most system and application logs live, directly setting up the logging-basics lesson later in this path</li>
 <li><strong><code>/tmp</code></strong> — world-writable by design, which makes it a genuinely common location for both legitimate temporary files <em>and</em> a landing spot attackers target when dropping malicious files, since any user can write there</li>
 <li><strong><code>/proc</code></strong> — not a real directory on disk at all; it's a live, virtual window into the kernel's view of every running process, letting you inspect a process's memory maps, open files, and command line just by reading files under <code>/proc/&lt;pid&gt;/</code></li>
 </ul>
-<h2>Why this layout matters for security specifically</h2>
+<h2 id="why-this-layout-matters-for-security-specifically">Why this layout matters for security specifically</h2>
 <p>Knowing the filesystem hierarchy means knowing where to look during an investigation, and knowing what "normal" looks like well enough to spot what isn't. A suspicious executable sitting in <code>/tmp</code> or an unfamiliar file appearing in <code>/etc/cron.d/</code> (previewed here, covered fully in the cron-and-scheduling lesson) are both meaningful findings specifically <em>because</em> you understand what those locations are supposed to contain.</p>
 <p><code>/tmp</code> and similarly permissioned world-writable locations are frequently abused for privilege escalation techniques (a preview of the deeper coverage in Path 16's Linux privesc lab) — a script running as root that carelessly reads or executes a file from <code>/tmp</code> without verifying who put it there is a genuine, recurring real-world vulnerability pattern.</p>
 <p>Why is <code>/etc</code> considered the single most security-relevant directory on a Linux system?</p>
-<details><summary>Show answer</summary><code>/etc</code> holds nearly every system-wide configuration file that determines how services actually behave — from user account definitions (<code>/etc/passwd</code>) to network configuration to which services start automatically. An attacker who can modify files in <code>/etc</code> can often reconfigure how the entire system behaves without needing to touch a single binary or exploit any software vulnerability at all — simply changing a configuration file can be enough to create a backdoor, weaken authentication, or redirect traffic. This is exactly why file integrity monitoring tools frequently watch <code>/etc</code> specifically, and why unexpected changes there are treated as a high-priority investigation finding.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>/etc</code> holds nearly every system-wide configuration file that determines how services actually behave — from user account definitions (<code>/etc/passwd</code>) to network configuration to which services start automatically. An attacker who can modify files in <code>/etc</code> can often reconfigure how the entire system behaves without needing to touch a single binary or exploit any software vulnerability at all — simply changing a configuration file can be enough to create a backdoor, weaken authentication, or redirect traffic. This is exactly why file integrity monitoring tools frequently watch <code>/etc</code> specifically, and why unexpected changes there are treated as a high-priority investigation finding.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Root directory (<code>/</code>)</strong> — the single top-level directory containing Linux's entire unified filesystem tree.</li>
 <li><strong><code>/proc</code></strong> — a virtual filesystem exposing live information about running processes.</li>
 <li><strong>World-writable directory</strong> — a directory any user can write to, such as <code>/tmp</code>, a recurring target for attack techniques.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Linux organizes everything under one unified tree starting at <code>/</code>, unlike Windows' separate drive letters.</li>
 <li><code>/etc</code> (configuration), <code>/var/log</code> (logs), <code>/tmp</code> (temporary, world-writable files), and <code>/proc</code> (live process information) are the directories most worth knowing by name for security work.</li>
@@ -161,7 +175,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/files-and-folders.html">Files &amp; folders</a></p>
 <nav class="pager"><a href="/lesson/03-linux/terminal-basics.html">← Meet the terminal</a><a href="/lesson/03-linux/files-and-folders.html">Files &amp; folders →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

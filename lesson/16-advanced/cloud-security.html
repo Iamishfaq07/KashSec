@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,17 +119,31 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/16-advanced/">Path 16 — Advanced Cyber Topics</a> · Cloud security</nav>
-    <div class="md" id="content"><article><h1>Cloud security fundamentals</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 16: Advanced Cyber Topics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/16-advanced/linux-privesc.html">16.1 Linux privilege escalation</a></li><li><a href="/lesson/16-advanced/linux-privesc-tools-deep-dive.html">16.2 Linux privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/windows-privesc.html">16.3 Windows privilege escalation</a></li><li><a href="/lesson/16-advanced/windows-privesc-tools-deep-dive.html">16.4 Windows privesc tools, deep dive</a></li><li><a href="/lesson/16-advanced/active-directory.html">16.5 Active Directory attacks</a></li><li><a href="/lesson/16-advanced/kerberos-attacks-deep-dive.html">16.6 Kerberos attacks, deep dive</a></li><li><a href="/lesson/16-advanced/ad-persistence-and-detection.html">16.7 AD persistence &amp; detection</a></li><li><a href="/lesson/16-advanced/cloud-security.html" aria-current="page">16.8 Cloud security</a></li><li><a href="/lesson/16-advanced/iam-deep-dive.html">16.9 IAM, deep dive</a></li><li><a href="/lesson/16-advanced/containers-k8s.html">16.10 Containers &amp; Kubernetes</a></li><li><a href="/lesson/16-advanced/kubernetes-attack-paths.html">16.11 Kubernetes attack paths</a></li><li><a href="/lesson/16-advanced/malware-analysis.html">16.12 Malware analysis basics</a></li><li><a href="/lesson/16-advanced/malware-persistence-mechanisms.html">16.13 Malware persistence mechanisms</a></li><li><a href="/lesson/16-advanced/dfir.html">16.14 Digital forensics &amp; IR</a></li><li><a href="/lesson/16-advanced/threat-hunting-fundamentals.html">16.15 Threat hunting fundamentals</a></li><li><a href="/lesson/16-advanced/specialise.html">16.16 Advanced career paths</a></li><li><a href="/lesson/16-advanced/cloud-security-lab.html">16.17 Cloud Security Lab</a></li><li><a href="/lesson/16-advanced/containers-k8s-lab.html">16.18 Containers &amp; Kubernetes Lab</a></li><li><a href="/lesson/16-advanced/devsecops-lab.html">16.19 DevSecOps Lab</a></li><li><a href="/lesson/16-advanced/dfir-lab.html">16.20 Digital Forensics &amp; IR Lab</a></li><li><a href="/lesson/16-advanced/malware-analysis-lab.html">16.21 Malware Analysis Lab</a></li><li><a href="/lesson/16-advanced/practical-linux-privesc-lab.html">16.22 Practical Linux Privilege Escalation Lab</a></li><li><a href="/lesson/16-advanced/purple-teaming-lab.html">16.23 Purple Teaming Lab</a></li><li><a href="/lesson/16-advanced/threat-hunting-lab.html">16.24 Threat Hunting Lab</a></li><li><a href="/lesson/16-advanced/threat-modeling-lab.html">16.25 Threat Modeling Lab</a></li><li><a href="/lesson/16-advanced/windows-privesc-lab.html">16.26 Windows Privilege Escalation Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/16-advanced/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 16: Advanced Cyber Topics</a> &nbsp;·&nbsp; Sub-lesson 16.8 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>Cloud security fundamentals</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-shared-responsibility-model">The shared responsibility model</a></li><li><a href="#iam-identity-and-access-management">IAM — Identity and Access Management</a></li><li><a href="#misconfigured-storage-the-classic-recurring-incident-pattern">Misconfigured storage — the classic, recurring incident pattern</a></li><li><a href="#ssrf-to-metadata-revisiting-path-11-8-in-full-cloud-context">SSRF-to-metadata — revisiting Path 11.8 in full cloud context</a></li><li><a href="#cloud-native-networking-vpcs-and-security-groups">Cloud-native networking — VPCs and security groups</a></li><li><a href="#secrets-management-avoiding-hardcoded-credentials">Secrets management — avoiding hardcoded credentials</a></li><li><a href="#cloud-logging-and-monitoring-cloudtrail-and-its-equivalents">Cloud logging and monitoring — CloudTrail and its equivalents</a></li><li><a href="#container-and-serverless-considerations-briefly-previewed">Container and serverless considerations, briefly previewed</a></li><li><a href="#lab-cloud-security-self-audit-using-a-free-tier-account">🧪 Lab — Cloud security self-audit (using a free-tier account)</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Recall Path 12.1's brief mention — cloud environments have their own networking and access-control concepts, distinct enough from traditional on-premise infrastructure to warrant dedicated treatment. This lesson covers the fundamentals across AWS, Azure, and GCP, with a focus on the misconfigurations that show up constantly in both bug bounty programs (Path 15) and real breaches.</p>
-<h2>The shared responsibility model</h2>
+<h2 id="the-shared-responsibility-model">The shared responsibility model</h2>
 <p>The single most important cloud security concept to internalise first:</p>
 <p>Cloud providers secure the underlying infrastructure — but <strong>you</strong> remain fully responsible for how you configure everything built on top of it. The overwhelming majority of real cloud security incidents stem from <strong>customer misconfiguration</strong>, not a flaw in AWS/Azure/GCP's own infrastructure — a crucial distinction that shapes this entire lesson.</p>
-<h2>IAM — Identity and Access Management</h2>
+<h2 id="iam-identity-and-access-management">IAM — Identity and Access Management</h2>
 <p>Cloud IAM controls <strong>who can do what</strong> to <strong>which resources</strong> — the cloud-native evolution of the access control concepts from Path 11.1 (A01: Broken Access Control) and Path 10's authorization principles, now applied to infrastructure itself rather than application data.</p>
 <h3>The principle of least privilege, cloud-style</h3>
-<pre><code class="language-json">// AWS IAM policy - DANGEROUS, overly permissive:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">json</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-json">// AWS IAM policy - DANGEROUS, overly permissive:
 {
   "Effect": "Allow",
   "Action": "*",
@@ -142,49 +156,49 @@
   "Action": ["s3:GetObject"],
   "Resource": "arn:aws:s3:::my-specific-bucket/*"
 }
-</code></pre>
+</code></pre></div>
 <p>The wildcard (<code>"Action": "*"</code>, <code>"Resource": "*"</code>) pattern grants <strong>every possible action on every possible resource</strong> — a catastrophic over-permission that, if the associated credentials leak, gives an attacker essentially unlimited control over the entire cloud account. This exact pattern is depressingly common in real-world audits and a leading root cause in major cloud breaches.</p>
 <h3>Privilege escalation via IAM misconfigurations</h3>
 <p>Just like Linux/Windows privesc (previous lessons), cloud IAM has its own escalation patterns — a low-privilege user with permission to, say, modify their <strong>own</strong> IAM policy, or attach a more-privileged role to themselves, can often escalate to full account control:</p>
-<pre><code class="language-bash"># Example AWS enumeration technique (using an authorized test account):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Example AWS enumeration technique (using an authorized test account):
 aws iam get-user
 aws iam list-attached-user-policies --user-name current-user
 aws iam simulate-principal-policy --policy-source-arn &lt;user-arn&gt; --action-names iam:CreateAccessKey
-</code></pre>
+</code></pre></div>
 <p>Tools like <strong>PMapper</strong> and <strong>Pacu</strong> (AWS-specific offensive security frameworks) automate discovering exactly these kinds of IAM privilege escalation paths, conceptually identical to BloodHound's role in AD (previous lesson) — mapping a graph of who-can-become-who.</p>
-<h2>Misconfigured storage — the classic, recurring incident pattern</h2>
+<h2 id="misconfigured-storage-the-classic-recurring-incident-pattern">Misconfigured storage — the classic, recurring incident pattern</h2>
 <p><strong>Publicly-readable cloud storage buckets</strong> (AWS S3, Azure Blob Storage, GCP Cloud Storage) remain one of the single most common, most damaging cloud misconfigurations in real breach history:</p>
-<pre><code class="language-bash"># Checking if an S3 bucket is publicly accessible (only against your own
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Checking if an S3 bucket is publicly accessible (only against your own
 # or explicitly authorized buckets):
 aws s3 ls s3://target-bucket-name --no-sign-request
 
 # Or via a direct HTTP request:
 curl https://target-bucket-name.s3.amazonaws.com/
-</code></pre>
-<pre><code class="language-bash"># Tools built specifically for discovering exposed cloud storage at scale:
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Tools built specifically for discovering exposed cloud storage at scale:
 # (only run against explicitly authorized scope, per Path 15.2's discipline)
 s3scanner scan --bucket-file discovered-bucket-names.txt
-</code></pre>
+</code></pre></div>
 <p>Bucket names are often guessable — following predictable company-name patterns — making this a genuine, ongoing bug bounty and real-attacker reconnaissance technique (echoing Path 11.3/10.3's recon philosophy, applied to cloud storage specifically).</p>
-<h2>SSRF-to-metadata — revisiting Path 11.8 in full cloud context</h2>
+<h2 id="ssrf-to-metadata-revisiting-path-11-8-in-full-cloud-context">SSRF-to-metadata — revisiting Path 11.8 in full cloud context</h2>
 <p>Recall Path 11.8's introduction — this remains one of the highest-impact cloud-specific attack chains:</p>
-<pre><code>SSRF vulnerability → http://169.254.169.254/latest/meta-data/iam/security-credentials/
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>SSRF vulnerability → http://169.254.169.254/latest/meta-data/iam/security-credentials/
 → Temporary AWS credentials returned, no authentication required
 → Attacker now has whatever permissions that instance's IAM role holds
-</code></pre>
+</code></pre></div>
 <p>The defensive fix, reinforced here: <strong>IMDSv2</strong> (AWS), which requires a session token obtained via a PUT request before metadata can be queried — specifically designed to defeat simple SSRF-based metadata theft, since a basic SSRF vulnerability typically can't easily perform the required PUT request as part of its exploitation.</p>
-<h2>Cloud-native networking — VPCs and security groups</h2>
+<h2 id="cloud-native-networking-vpcs-and-security-groups">Cloud-native networking — VPCs and security groups</h2>
 <p>Recall Path 12.4's firewall concepts, now in their cloud-native form:</p>
 <ul>
 <li><strong>VPC (Virtual Private Cloud)</strong> — an isolated, logically-defined network within the cloud provider, the cloud equivalent of a traditional private network segment.</li>
 <li><strong>Security groups</strong> — stateful, instance-level virtual firewalls (directly analogous to Path 12.4's stateful firewall concept) controlling inbound/outbound traffic.</li>
 <li><strong>Network ACLs</strong> — subnet-level, stateless traffic filtering, a coarser-grained complement to security groups.</li>
 </ul>
-<pre><code class="language-bash"># A dangerously permissive security group rule (0.0.0.0/0 = the entire internet):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># A dangerously permissive security group rule (0.0.0.0/0 = the entire internet):
 aws ec2 describe-security-groups --filters Name=ip-permission.cidr,Values=0.0.0.0/0
-</code></pre>
+</code></pre></div>
 <p>Auditing for security groups that expose sensitive ports (database ports, SSH/RDP) to <code>0.0.0.0/0</code> (the entire internet, recall Path 02's CIDR notation) rather than restricting to specific known IP ranges is one of the highest-value, most common cloud security audit findings.</p>
-<h2>Secrets management — avoiding hardcoded credentials</h2>
+<h2 id="secrets-management-avoiding-hardcoded-credentials">Secrets management — avoiding hardcoded credentials</h2>
 <p>A theme recurring throughout this entire course (Path 10.5, 09.6, 11.2) — cloud environments introduce their own dedicated secrets management services specifically to avoid hardcoding credentials in code or configuration:</p>
 <ul>
 <li><strong>AWS Secrets Manager / Parameter Store</strong></li>
@@ -192,20 +206,20 @@ aws ec2 describe-security-groups --filters Name=ip-permission.cidr,Values=0.0.0.
 <li><strong>GCP Secret Manager</strong></li>
 <li><strong>HashiCorp Vault</strong> (cloud-agnostic, popular in multi-cloud/hybrid environments)</li>
 </ul>
-<pre><code class="language-python"># BAD — hardcoded credential directly in source code:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># BAD — hardcoded credential directly in source code:
 DATABASE_PASSWORD = "SuperSecret123!"
 
 # GOOD — retrieved from a proper secrets manager at runtime:
 import boto3
 client = boto3.client('secretsmanager')
 secret = client.get_secret_value(SecretId='prod/database/password')
-</code></pre>
+</code></pre></div>
 <p>Hardcoded credentials accidentally committed to public GitHub repositories remain a persistent, ongoing real-world incident source — and scanning for exactly this pattern (leaked secrets in code and CI pipelines) is a core AppSec responsibility.</p>
-<h2>Cloud logging and monitoring — CloudTrail and its equivalents</h2>
+<h2 id="cloud-logging-and-monitoring-cloudtrail-and-its-equivalents">Cloud logging and monitoring — CloudTrail and its equivalents</h2>
 <p>Recall Path 12.5's SIEM/logging concepts, applied here to the cloud control plane itself: <strong>AWS CloudTrail</strong>, <strong>Azure Activity Log</strong>, and <strong>GCP Cloud Audit Logs</strong> record every API call made against a cloud account — who did what, when, from where. A genuinely common and dangerous finding in real cloud audits is CloudTrail either <strong>disabled entirely</strong> or scoped to only a subset of regions, meaning an attacker who compromises credentials can operate in an unmonitored region with zero audit trail at all. Beyond simply having logging enabled, mature cloud security practice ships those logs to a separate, access-restricted account or storage location — since an attacker with sufficiently broad IAM permissions in a compromised account can otherwise simply delete or disable the very logs that would reveal their activity, precisely the kind of "the attacker controls their own evidence" problem that centralized, separately-permissioned logging is designed to prevent.</p>
-<h2>Container and serverless considerations, briefly previewed</h2>
+<h2 id="container-and-serverless-considerations-briefly-previewed">Container and serverless considerations, briefly previewed</h2>
 <p>Cloud security increasingly extends into containers (Kubernetes, covered in depth in the next lesson) and serverless functions (AWS Lambda, Azure Functions) — each introducing their own specific misconfiguration patterns (overly permissive Lambda execution roles, exposed container registries) that build directly on the IAM and networking fundamentals in this lesson.</p>
-<h2>🧪 Lab — Cloud security self-audit (using a free-tier account)</h2>
+<h2 id="lab-cloud-security-self-audit-using-a-free-tier-account">🧪 Lab — Cloud security self-audit (using a free-tier account)</h2>
 <p>If you have (or create) a free-tier AWS/Azure/GCP account for learning purposes:</p>
 <ol>
 <li>Review your account's IAM users/roles — are any policies using wildcard (<code>*</code>) permissions unnecessarily?</li>
@@ -216,7 +230,7 @@ secret = client.get_secret_value(SecretId='prod/database/password')
 </ol>
 <p>Cloud free tiers have usage limits — always monitor your usage and set up billing alerts to avoid unexpected charges while experimenting. Never scan or test cloud infrastructure you don't own or have explicit authorization for, exactly as established throughout this entire course.</p>
 <p>An IAM policy grants a user permission to attach any IAM policy to their own user account. Why is this specific permission itself a serious privilege escalation risk, even if their current explicit permissions seem limited?</p>
-<details><summary>Show answer</summary>A user with permission to <strong>attach policies to themselves</strong> can simply attach a highly-privileged (or fully administrative) policy to their own account, instantly escalating their effective permissions far beyond whatever they were originally granted — regardless of how limited their <em>starting</em> explicit permissions appeared. This is directly analogous to a Linux user who can modify their own sudoers entry, or a Windows user who can modify their own group memberships — the specific <em>permission to grant more permissions</em> is itself the vulnerability, a pattern IAM privilege escalation tools like Pacu specifically hunt for.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A user with permission to <strong>attach policies to themselves</strong> can simply attach a highly-privileged (or fully administrative) policy to their own account, instantly escalating their effective permissions far beyond whatever they were originally granted — regardless of how limited their <em>starting</em> explicit permissions appeared. This is directly analogous to a Linux user who can modify their own sudoers entry, or a Windows user who can modify their own group memberships — the specific <em>permission to grant more permissions</em> is itself the vulnerability, a pattern IAM privilege escalation tools like Pacu specifically hunt for.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Shared responsibility model</strong> — the division between provider-secured infrastructure and customer-secured configuration.</li>
 <li><strong>IAM (Identity and Access Management)</strong> — cloud-native access control, the infrastructure-level analogue of application authorization.</li>
@@ -224,7 +238,7 @@ secret = client.get_secret_value(SecretId='prod/database/password')
 <li><strong>IMDSv2</strong> — AWS's token-based metadata service protocol, defeating basic SSRF-to-metadata attacks.</li>
 <li><strong>Secrets manager</strong> — dedicated services (AWS Secrets Manager, Azure Key Vault) avoiding hardcoded credentials.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The shared responsibility model means customer misconfiguration, not provider infrastructure flaws, causes most real cloud incidents.</li>
 <li>Overly permissive IAM policies (wildcard actions/resources) and self-privilege-escalation permissions are recurring, serious findings.</li>
@@ -241,7 +255,8 @@ secret = client.get_secret_value(SecretId='prod/database/password')
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/16-advanced/iam-deep-dive.html">IAM, deep dive</a></p>
 <nav class="pager"><a href="/lesson/16-advanced/ad-persistence-and-detection.html">← AD persistence &amp; detection</a><a href="/lesson/16-advanced/iam-deep-dive.html">IAM, deep dive →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

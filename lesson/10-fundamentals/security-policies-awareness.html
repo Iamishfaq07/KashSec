@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,27 +119,41 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Security Policies &amp; Awareness Training</nav>
-    <div class="md" id="content"><article><h1>Security Policies &amp; Awareness Training</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html" aria-current="page">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.12 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Security Policies &amp; Awareness Training</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-security-policy-actually-is">What a security policy actually is</a></li><li><a href="#why-policy-matters-even-though-it-s-just-paper">Why policy matters even though it's &quot;just paper&quot;</a></li><li><a href="#security-awareness-training-turning-policy-into-behavior">Security awareness training: turning policy into behavior</a></li><li><a href="#the-gap-between-having-a-policy-and-actually-following-it">The gap between having a policy and actually following it</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The phishing lesson showed exactly how attackers manipulate people. This lesson covers the organizational side of the same coin: the policies and training programs organizations build specifically to make that manipulation less likely to succeed.</p>
-<h2>What a security policy actually is</h2>
+<h2 id="what-a-security-policy-actually-is">What a security policy actually is</h2>
 <p>A <strong>security policy</strong> is a formal, documented statement of an organization's security requirements and expectations — not a technical control itself, but the administrative control (from the security-controls-types lesson) that defines what technical and behavioral standards <em>should</em> exist in the first place. A password policy, an acceptable-use policy, and a remote-work security policy are all examples you've likely encountered, often without thinking of them by this name.</p>
-<h2>Why policy matters even though it's "just paper"</h2>
+<h2 id="why-policy-matters-even-though-it-s-just-paper">Why policy matters even though it's "just paper"</h2>
 <p>A policy alone doesn't stop an attack — but it does several genuinely important things: it creates a documented, defensible standard an organization can be held accountable to (relevant to Path 23's GRC/compliance material), it gives employees clear expectations rather than ambiguous guesswork, and it provides the actual justification for the technical controls built on top of it — an MFA requirement enforced through technology exists <em>because</em> a policy decided MFA should be required in the first place.</p>
-<h2>Security awareness training: turning policy into behavior</h2>
+<h2 id="security-awareness-training-turning-policy-into-behavior">Security awareness training: turning policy into behavior</h2>
 <p><strong>Security awareness training</strong> teaches employees to recognize and respond appropriately to real threats — directly building on Path 00's phishing-recognition material and this path's own phishing lesson, but delivered at organizational scale, often including simulated phishing exercises that test whether training is actually translating into real behavior change.</p>
 <p>An organization that trains employees on phishing recognition but never actually tests whether that training worked is measuring intent, not outcome. A simulated phishing campaign — a deliberately crafted, harmless test email sent internally — provides a genuine, measurable signal about whether the training actually changed real-world behavior, and identifies specifically who might benefit from additional, targeted training.</p>
-<h2>The gap between having a policy and actually following it</h2>
+<h2 id="the-gap-between-having-a-policy-and-actually-following-it">The gap between having a policy and actually following it</h2>
 <p>A genuinely common real-world finding in security assessments: an organization has a well-written password policy requiring MFA everywhere, but enforcement is inconsistent, exceptions accumulate informally over time, and nobody actually audits compliance against the policy's own stated requirements. A policy that exists on paper but isn't actually enforced or measured provides essentially none of the protection it was written to provide — directly connecting to the security-metrics lesson later in this path, which covers actually measuring whether security programs work as intended.</p>
 <p>Why might an organization with a well-written, comprehensive security policy still suffer a preventable security incident?</p>
-<details><summary>Show answer</summary>A policy is a documented statement of intent and expectation — it has no inherent enforcement mechanism of its own. If the policy isn't actually backed by enforced technical controls (an MFA requirement that's genuinely enabled everywhere, not just recommended), consistent training that measurably changes behavior, and regular auditing to confirm actual compliance, the gap between what the policy <em>says</em> should happen and what actually <em>does</em> happen in practice is exactly where preventable incidents occur. A policy is necessary — it defines what "good" looks like and justifies the controls built on top of it — but it's not sufficient on its own; it needs to be actively enforced, trained, and measured to translate from a document into genuine behavior change and technical reality.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A policy is a documented statement of intent and expectation — it has no inherent enforcement mechanism of its own. If the policy isn't actually backed by enforced technical controls (an MFA requirement that's genuinely enabled everywhere, not just recommended), consistent training that measurably changes behavior, and regular auditing to confirm actual compliance, the gap between what the policy <em>says</em> should happen and what actually <em>does</em> happen in practice is exactly where preventable incidents occur. A policy is necessary — it defines what "good" looks like and justifies the controls built on top of it — but it's not sufficient on its own; it needs to be actively enforced, trained, and measured to translate from a document into genuine behavior change and technical reality.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Security policy</strong> — a formal, documented statement of an organization's security requirements and expectations.</li>
 <li><strong>Security awareness training</strong> — organization-wide training teaching employees to recognize and respond to real security threats.</li>
 <li><strong>Simulated phishing campaign</strong> — a deliberate, harmless internal test measuring whether phishing-recognition training actually changed real behavior.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A security policy defines organizational expectations and justifies the technical controls built on top of it — it's an administrative control, not a technical one.</li>
 <li>Security awareness training turns policy into practiced behavior, and simulated phishing campaigns provide a genuine, measurable test of whether that training actually worked.</li>
@@ -147,7 +161,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/protect-yourself.html">Protect yourself: practical hardening</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/phishing.html">← Phishing &amp; social eng.</a><a href="/lesson/10-fundamentals/protect-yourself.html">MFA, updates, backups →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

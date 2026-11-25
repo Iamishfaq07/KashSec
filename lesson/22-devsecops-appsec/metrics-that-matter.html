@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,21 +119,35 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · Metrics That Matter</nav>
-    <div class="md" id="content"><article><h1>Metrics That Matter</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html" aria-current="page">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.14 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Metrics That Matter</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#bad-metrics-common-traps">Bad metrics (common traps)</a></li><li><a href="#a-concrete-example-of-a-metric-backfiring">A concrete example of a metric backfiring</a></li><li><a href="#better-metrics">Better metrics</a></li><li><a href="#how-to-use-metrics">How to use metrics</a></li><li><a href="#hands-on-lab-design-a-5-metric-dashboard">🧪 Hands-on lab — design a 5-metric dashboard</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>If you cannot measure it, you cannot improve it — and you cannot defend your budget. The metrics you choose don't just report on your program, they <em>shape</em> it: whatever you measure is what your team will optimize for, even when that's not what you meant.</p>
 <p>:::</p>
-<h2>Bad metrics (common traps)</h2>
+<h2 id="bad-metrics-common-traps">Bad metrics (common traps)</h2>
 <ul>
 <li><strong>Raw vulnerability counts</strong> — incentivizes hiding or gaming. A team that stops scanning entirely has zero open vulnerabilities. That is not the outcome you want, but it's exactly what this metric rewards.</li>
 <li><strong>"Number of scans run"</strong> — measures activity, not outcome. You can run a thousand scans against code nobody looks at.</li>
 <li><strong>Lines of code covered by SAST without regard to quality of findings</strong> — 100% coverage with a ruleset that only checks formatting is worthless coverage.</li>
 <li><strong>Total findings closed</strong> — a team can close 500 low-severity findings and ignore the 2 critical ones and this metric looks fantastic.</li>
 </ul>
-<h2>A concrete example of a metric backfiring</h2>
+<h2 id="a-concrete-example-of-a-metric-backfiring">A concrete example of a metric backfiring</h2>
 <p>A team is measured on "number of critical findings open." Leadership announces a hard deadline: zero by end of quarter. What actually happens, almost every time: findings get <em>reclassified</em> from critical to high, not fixed. The dashboard goes green. The vulnerabilities do not go anywhere. This is Goodhart's Law in action — "when a measure becomes a target, it ceases to be a good measure" — and it's the single biggest risk in building an AppSec metrics program.</p>
-<h2>Better metrics</h2>
+<h2 id="better-metrics">Better metrics</h2>
 <h3>Coverage</h3>
 <ul>
 <li>% of repositories / services with SCA enabled</li>
@@ -184,7 +198,7 @@ Watch median, not just mean, for remediation time. One 400-day-old finding that 
 <li>Design reviews completed per quarter</li>
 <li>Developer satisfaction with security tooling (short survey) — a scanner developers hate gets routed around, no matter how good its findings are</li>
 </ul>
-<h2>How to use metrics</h2>
+<h2 id="how-to-use-metrics">How to use metrics</h2>
 <ol>
 <li><strong>Pick a small set</strong> (5–7) that leadership can understand. A 40-metric dashboard gets ignored; a 5-metric one gets read every week.</li>
 <li><strong>Show trend lines</strong>, not just snapshots. "12 critical findings" means nothing alone. "12, down from 40 last quarter" is a story.</li>
@@ -192,7 +206,7 @@ Watch median, not just mean, for remediation time. One 400-day-old finding that 
 <li><strong>Avoid weaponising metrics against teams</strong> — use them to prioritise support and investment, not to rank-and-shame. Teams that feel punished by a metric will learn to hide from it rather than improve against it.</li>
 </ol>
 <p>:::</p>
-<h2>🧪 Hands-on lab — design a 5-metric dashboard</h2>
+<h2 id="hands-on-lab-design-a-5-metric-dashboard">🧪 Hands-on lab — design a 5-metric dashboard</h2>
 <p>Pick a real or hypothetical organization (your workplace, a personal project portfolio, or a scenario you invent).</p>
 <ol>
 <li>List every security metric you could plausibly collect for it — aim for at least 10.</li>
@@ -207,14 +221,14 @@ Watch median, not just mean, for remediation time. One 400-day-old finding that 
 <li>A team's "time to remediate" metric improved dramatically overnight. List two explanations that mean real progress and two that mean the metric is being gamed.</li>
 <li>Explain escape rate in one sentence, and explain why it's harder to game than most other AppSec metrics.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>MTTR</strong> — mean time to remediate</li>
 <li><strong>Escape rate</strong> — defects that reach production or external discovery, rather than being caught by an earlier control</li>
 <li><strong>SLA</strong> — service level agreement for fixing findings by severity, e.g. "critical findings fixed within 15 days"</li>
 <li><strong>Goodhart's Law</strong> — "when a measure becomes a target, it ceases to be a good measure"; the central risk of any metrics program</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Measure coverage, backlog health, and real outcomes — and pressure-test every candidate metric against Goodhart's Law before you adopt it. Keep the set small, show trends, and always connect numbers to decisions, because a metric nobody acts on is just decoration.</p>
 <h3>References</h3>
 <ul>
@@ -222,7 +236,8 @@ Watch median, not just mean, for remediation time. One 400-day-old finding that 
 <li><a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart's Law (overview)</a> — the underlying risk behind every metrics program</li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">← Security Champions Programs</a><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">Building an AppSec Program from Scratch →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

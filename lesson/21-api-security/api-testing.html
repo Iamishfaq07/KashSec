@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · How to actually test APIs</nav>
-    <div class="md" id="content"><article><h1>How to actually test APIs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html" aria-current="page">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.21 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 21 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>How to actually test APIs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#1-discover-the-attack-surface">1. Discover the attack surface</a></li><li><a href="#2-map-authentication">2. Map authentication</a></li><li><a href="#3-core-test-cases-do-these-on-every-interesting-endpoint">3. Core test cases (do these on every interesting endpoint)</a></li><li><a href="#4-tooling-that-actually-helps">4. Tooling that actually helps</a></li><li><a href="#5-a-practical-workflow-for-a-new-target">5. A practical workflow for a new target</a></li><li><a href="#a-worked-example-applying-the-workflow">A worked example: applying the workflow</a></li><li><a href="#6-reporting-tips">6. Reporting tips</a></li><li><a href="#hands-on-lab-full-workflow-on-a-vulnerable-api">🧪 Hands-on lab — full workflow on a vulnerable API</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Theory is useless without a practical testing workflow. Here's a battle-tested approach you can use on real targets (bug bounty, pentests, or your own apps) — it pulls together every vulnerability class covered earlier in this path into one repeatable process.</p>
 <p>:::</p>
-<h2>1. Discover the attack surface</h2>
+<h2 id="1-discover-the-attack-surface">1. Discover the attack surface</h2>
 <ul>
 <li><strong>Official documentation</strong> — OpenAPI/Swagger, Postman collections, GraphQL introspection</li>
 <li><strong>Traffic</strong> — proxy the mobile app or SPA with Burp / mitmproxy / Caido and watch every call</li>
@@ -133,14 +147,14 @@
 <li><strong>Wordlists</strong> — <code>api</code>, <code>v1</code>, <code>v2</code>, <code>internal</code>, <code>admin</code>, <code>graphql</code>, <code>graphiql</code>, <code>swagger</code></li>
 </ul>
 <p>Discovery matters more for APIs than for classic web apps, because — as the "improper inventory management" category from the OWASP Top 10 lesson pointed out — old, undocumented, or "internal" endpoints frequently keep working long after everyone stopped thinking about them.</p>
-<h2>2. Map authentication</h2>
+<h2 id="2-map-authentication">2. Map authentication</h2>
 <ul>
 <li>How do you obtain a token? (login, OAuth, API key portal)</li>
 <li>Where is the token sent? (Authorization header, cookie, query parameter)</li>
 <li>Can you use the token from a different IP / device?</li>
 <li>What happens when the token expires or is revoked?</li>
 </ul>
-<h2>3. Core test cases (do these on every interesting endpoint)</h2>
+<h2 id="3-core-test-cases-do-these-on-every-interesting-endpoint">3. Core test cases (do these on every interesting endpoint)</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -178,7 +192,7 @@
 </tr>
 </tbody></table></div>
 <p>Notice this table is essentially a checklist version of every lesson so far in this path — that's deliberate. Testing an API well means walking this list against <em>every</em> endpoint, not just the ones that look interesting at a glance.</p>
-<h2>4. Tooling that actually helps</h2>
+<h2 id="4-tooling-that-actually-helps">4. Tooling that actually helps</h2>
 <ul>
 <li><strong>Burp Suite / Caido</strong> — the daily driver for interactive testing</li>
 <li><strong>Postman / Insomnia</strong> — great for organizing collections and environments</li>
@@ -187,7 +201,7 @@
 <li><strong>ffuf / gobuster</strong> — content discovery</li>
 <li><strong>Your own scripts</strong> — once you find a pattern, automate the rest</li>
 </ul>
-<h2>5. A practical workflow for a new target</h2>
+<h2 id="5-a-practical-workflow-for-a-new-target">5. A practical workflow for a new target</h2>
 <ol>
 <li>Create two accounts (or one normal + one elevated if possible)</li>
 <li>Map all endpoints while using the application normally</li>
@@ -198,7 +212,7 @@
 <li>Check rate limits on login, password reset, and expensive operations</li>
 <li>If GraphQL exists → introspection + nested query + field-level auth tests</li>
 </ol>
-<h2>A worked example: applying the workflow</h2>
+<h2 id="a-worked-example-applying-the-workflow">A worked example: applying the workflow</h2>
 <p>Say you're given a fresh target: a project-management SaaS API. Following the workflow:</p>
 <ol>
 <li>Register two free accounts, A and B, on separate projects.</li>
@@ -209,7 +223,7 @@
 <li>Review the raw JSON for <code>GET /api/v1/users/me</code> → notice it includes <code>stripeCustomerId</code>, never shown in the UI. <strong>Excessive data exposure.</strong></li>
 </ol>
 <p>Four distinct, real finding categories, found in under an hour, entirely by working the checklist systematically rather than guessing.</p>
-<h2>6. Reporting tips</h2>
+<h2 id="6-reporting-tips">6. Reporting tips</h2>
 <p>A good API finding report contains:</p>
 <ul>
 <li>Exact request &amp; response (with redacted secrets)</li>
@@ -217,7 +231,7 @@
 <li>Clear impact ("any user can read any other user's invoices")</li>
 <li>Suggested fix (object-level check, allow-list, etc.)</li>
 </ul>
-<h2>🧪 Hands-on lab — full workflow on a vulnerable API</h2>
+<h2 id="hands-on-lab-full-workflow-on-a-vulnerable-api">🧪 Hands-on lab — full workflow on a vulnerable API</h2>
 <ol>
 <li>Pick a deliberately vulnerable API lab (crAPI, vAPI, Damn Vulnerable GraphQL Application, or PortSwigger's API labs).</li>
 <li>Run steps 1–8 of the practical workflow above against it, keeping written notes as you go.</li>
@@ -231,14 +245,14 @@ Pick a deliberately vulnerable API lab (crAPI, vAPI, Damn Vulnerable GraphQL App
 <li>In the worked example above, which finding would you report first, and why — rank by likely impact.</li>
 <li>What's one reason automated scanners alone tend to under-perform on API testing compared to a human working the manual workflow above?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Attack surface mapping</strong> — the discovery phase of identifying every reachable endpoint before testing begins</li>
 <li><strong>Proxy (Burp/Caido)</strong> — a tool that sits between client and server, letting you inspect and modify every request</li>
 <li><strong>Content discovery</strong> — using wordlists and tools (ffuf, gobuster) to find undocumented paths</li>
 <li><strong>Two-account testing</strong> — the core technique behind finding BOLA/BFLA: perform an action as one user, replay as another</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>The highest-value API bugs are still found with two browser profiles, a proxy, and systematic ID changing. Tools help you scale; they don't replace understanding the application. Run the same checklist against every endpoint, and the majority of your findings will fall into the categories this entire path has already covered.</p>
 <h3>References</h3>
 <ul>
@@ -247,7 +261,8 @@ Pick a deliberately vulnerable API lab (crAPI, vAPI, Damn Vulnerable GraphQL App
 <li><a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web Security Testing Guide — API Testing</a> — a broader methodology reference</li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/graphql-authorization-patterns.html">← GraphQL Authorization Patterns</a><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">API Documentation &amp; Postman Workflows →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

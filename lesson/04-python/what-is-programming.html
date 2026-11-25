@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · What is programming?</nav>
-    <div class="md" id="content"><article><h1>What is programming?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html" aria-current="page">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.1 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is programming?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-recipe-metaphor">The recipe metaphor</a></li><li><a href="#why-learn-to-program-at-all">Why learn to program at all?</a></li><li><a href="#what-code-looks-like">What &quot;code&quot; looks like</a></li><li><a href="#the-languages-you-ll-meet">The languages you'll meet</a></li><li><a href="#how-code-gets-run">How code gets run</a></li><li><a href="#the-write-save-run-cycle">The write–save–run cycle</a></li><li><a href="#syntax-vs-logic-two-very-different-kinds-of-wrong">Syntax vs. logic — two very different kinds of &quot;wrong&quot;</a></li><li><a href="#planning-with-pseudocode">Planning with pseudocode</a></li><li><a href="#what-being-good-at-code-actually-means">What being &quot;good at code&quot; actually means</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've been <em>typing</em> commands. Now you'll learn to <em>write</em> them — sequences of instructions that a computer can run on demand. That's programming, and it's the doorway to writing your own tools instead of only using other people's.</p>
-<h2>The recipe metaphor</h2>
+<h2 id="the-recipe-metaphor">The recipe metaphor</h2>
 <p>A <strong>program</strong> is a recipe. You write down a precise sequence of instructions in a language the computer understands, and it follows them exactly, every time.</p>
 <p>The recipe words are English-like on purpose, so humans can read and write them. But the language must be precise — computers don't guess. Every misplaced comma, missing bracket, or wrong indent can change what happens (or crash the program).</p>
-<h2>Why learn to program at all?</h2>
+<h2 id="why-learn-to-program-at-all">Why learn to program at all?</h2>
 <p>You don't strictly <em>need</em> to code to be in security. But every serious security career benefits enormously from it. Here's why:</p>
 <ul>
 <li><strong>Automation.</strong> You'll want to check 1,000 URLs, not one. Programming turns "an hour of clicking" into "run this while I get coffee."</li>
@@ -134,39 +148,39 @@
 <li><strong>Custom tools.</strong> Off-the-shelf tools cover 80% of what you need. The last 20% — the interesting bugs — often need a script you write on the spot.</li>
 <li><strong>Career leverage.</strong> Security engineers who can code out-earn those who can't. Every job listing wants "familiarity with a scripting language."</li>
 </ul>
-<h2>What "code" looks like</h2>
+<h2 id="what-code-looks-like">What "code" looks like</h2>
 <p>Here's a five-line Python program that keeps asking your name until you say something:</p>
-<pre><code class="language-python">name = ""
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">name = ""
 while name == "":
     name = input("What's your name? ")
 print("Hello, " + name + "!")
-</code></pre>
+</code></pre></div>
 <p>Read it out loud in English: <em>"Start with an empty name. While it's still empty, ask for one. Then say hello."</em> Programming languages are designed to read almost like that.</p>
-<h2>The languages you'll meet</h2>
+<h2 id="the-languages-you-ll-meet">The languages you'll meet</h2>
 <p>You don't need to learn them all — but you'll see them constantly.</p>
 <p>For a security beginner, <strong>Python</strong> is the right first language — friendly to read, huge ecosystem, universally used in security tooling. That's what this path teaches.</p>
-<h2>How code gets run</h2>
+<h2 id="how-code-gets-run">How code gets run</h2>
 <p>Two broad flavours:</p>
 <ul>
 <li><strong>Interpreted (like Python, Bash, JavaScript):</strong> you write a text file, a program called the <em>interpreter</em> reads and runs it line by line. Easy to start, easy to change.</li>
 <li><strong>Compiled (like C, Go, Rust):</strong> you write a text file, a <em>compiler</em> turns it into a machine-code binary you then run directly. Faster to run; extra step to write.</li>
 </ul>
 <p>Python is interpreted, so the loop is: <strong>write file → run file → see result.</strong> That fast feedback loop is what makes it perfect for learning.</p>
-<h2>The write–save–run cycle</h2>
+<h2 id="the-write-save-run-cycle">The write–save–run cycle</h2>
 <p>You'll go around this loop hundreds of times as you learn. Every professional does. Bugs are normal — the skill is <strong>reading the error and fixing it.</strong></p>
-<h2>Syntax vs. logic — two very different kinds of "wrong"</h2>
+<h2 id="syntax-vs-logic-two-very-different-kinds-of-wrong">Syntax vs. logic — two very different kinds of "wrong"</h2>
 <p>Every beginner runs into two genuinely different categories of problem, worth distinguishing clearly because they need different fixes: a <strong>syntax error</strong> means your code doesn't follow the language's grammar rules at all (a missing colon, an unclosed bracket) — Python refuses to even attempt running it, and the error message usually points at almost exactly the right line. A <strong>logic error</strong> is much sneakier: the code runs perfectly fine, with no error at all, but produces the <em>wrong result</em> because your instructions, while grammatically valid, don't actually do what you intended. Syntax errors are annoying but easy — Python tells you where to look. Logic errors are the genuinely hard, interesting part of programming, and debugging them is exactly the skill this entire path is building.</p>
-<h2>Planning with pseudocode</h2>
+<h2 id="planning-with-pseudocode">Planning with pseudocode</h2>
 <p>Before writing real code for anything non-trivial, experienced programmers often sketch out the logic in <strong>pseudocode</strong> — informal, half-English, half-code notes describing the steps, without worrying about correct syntax yet:</p>
-<pre><code>if password is shorter than 8 characters:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>if password is shorter than 8 characters:
     reject it
 otherwise if password has no numbers:
     reject it
 otherwise:
     accept it
-</code></pre>
+</code></pre></div>
 <p>This costs almost no time and catches logic errors <em>before</em> you've invested effort translating them into actual, syntax-correct Python — a genuinely useful habit worth adopting from your very first script, and one you'll use directly in this path's password-checker project.</p>
-<h2>What being "good at code" actually means</h2>
+<h2 id="what-being-good-at-code-actually-means">What being "good at code" actually means</h2>
 <p>For security purposes, "good" doesn't mean writing beautiful abstract software architectures. It means:</p>
 <ol>
 <li>You can <strong>read</strong> other people's code (exploits, tools, source files) and roughly understand what it does.</li>
@@ -176,7 +190,7 @@ otherwise:
 </ol>
 <p>Path 04 gets you to points 1–3 with Python. Points 4 develops naturally over your first year.</p>
 <p>Why is Python usually preferred over Bash once a script grows past ~100 lines?</p>
-<details><summary>Show answer</summary>Python handles complex data structures (lists, dicts, objects), error handling, and libraries far more cleanly than Bash. Bash is unbeatable for gluing commands together; Python is unbeatable once real logic is involved.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Python handles complex data structures (lists, dicts, objects), error handling, and libraries far more cleanly than Bash. Bash is unbeatable for gluing commands together; Python is unbeatable once real logic is involved.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Program / script</strong> — a text file of instructions a computer runs.</li>
 <li><strong>Language</strong> — the syntax rules (Python, Bash, JS, C, ...).</li>
@@ -184,7 +198,7 @@ otherwise:
 <li><strong>Debugging</strong> — finding and fixing why a program does the wrong thing.</li>
 <li><strong>Interpreter / compiler</strong> — the tools that run/build your code.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A program is a precise recipe of instructions.</li>
 <li>Programming = automation + understanding + custom tools + career leverage.</li>
@@ -201,7 +215,8 @@ otherwise:
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/variables-types.html">Variables &amp; data types</a></p>
 <nav class="pager"><span></span><a href="/lesson/04-python/variables-types.html">Variables &amp; data types →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

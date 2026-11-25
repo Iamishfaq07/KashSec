@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,21 +119,35 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Advanced Wireshark Lab</nav>
-    <div class="md" id="content"><article><h1>Advanced Wireshark Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html" aria-current="page">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.20 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 20 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Advanced Wireshark Lab</h1>
 <p>Path 02 introduced packet capture at a basic level. This lab, the capstone of Path 12, goes deeper — reconstructing full conversations, extracting files from traffic, and analyzing a capture the way real incident responders and network defenders actually work.</p>
-<h2>Lab tasks</h2>
+<h2 id="lab-tasks">Lab tasks</h2>
 <ol>
 <li><p><strong>Capture traffic during a login and hunt for credentials.</strong> On an intentionally unencrypted test site or lab app (never a real site you don't own — this only works meaningfully against plaintext HTTP anyway), capture while logging in, then filter with <code>http.request.method == "POST"</code> and inspect the request body for the submitted credentials in plain text. This is the single most visceral demonstration of why HTTPS exists.</p>
 </li>
 <li><p><strong>Follow TCP streams to reconstruct a full conversation.</strong> Right-click any packet in a conversation and choose <strong>Follow → TCP Stream</strong> — Wireshark reassembles every fragment of that conversation into one readable view, showing both directions (client requests in one color, server responses in another). This is dramatically faster than manually piecing together dozens of individual packets.</p>
 </li>
 <li><p><strong>Use display filters effectively.</strong> Beyond the basics, practice combining filters:</p>
-<pre><code>http and ip.addr == 192.168.1.50
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>http and ip.addr == 192.168.1.50
 tcp.flags.syn == 1 and tcp.flags.ack == 0    # only initial SYN packets, no handshake noise
 dns.qry.name contains "example"
-</code></pre>
+</code></pre></div>
 <p>Efficient filtering is what separates someone who can technically use Wireshark from someone who can actually find what they need in a capture with thousands of packets.</p>
 </li>
 <li><p><strong>Export objects from a capture.</strong> Under <strong>File → Export Objects → HTTP</strong>, Wireshark can extract every file (image, document, executable) transferred in plain HTTP traffic directly from the capture — genuinely useful both offensively (recovering files from intercepted traffic in an authorized test) and defensively (extracting a suspicious downloaded file for malware analysis, tying directly into Path 16's malware analysis lab).</p>
@@ -145,11 +159,12 @@ dns.qry.name contains "example"
 </ol>
 <p>Wireshark's <strong>Statistics → Conversations</strong> and <strong>Statistics → Protocol Hierarchy</strong> menus give you an instant high-level summary of an entire capture — which hosts talked to which, how much traffic each protocol represents — genuinely useful for quickly orienting yourself in a large, unfamiliar capture before diving into individual packets.</p>
 <p>Using a sample capture (your own from Task 1/5, or a public training <code>.pcap</code>), identify and explain at least 3 interesting things you find — this could be plaintext credentials, an unusual destination, a suspicious repeated connection pattern, or an extracted file. For each, explain in plain language what it means and why it matters.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Wireshark's TCP stream reconstruction and object export turn raw packet noise into readable conversations and recoverable files — this is precisely the capability that makes packet capture such a powerful tool for both attackers (intercepting unencrypted data) and defenders (spotting malicious traffic patterns), which is exactly why HTTPS and encrypted protocols generally matter so much.</p>
 <p><strong>Explore more →</strong> <a href="/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/nmap-advanced-lab.html">← Advanced Nmap Lab</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

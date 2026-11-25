@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,20 +119,34 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Variables &amp; data types</nav>
-    <div class="md" id="content"><article><h1>Variables &amp; data types</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html" aria-current="page">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.2 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Variables &amp; data types</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#variables-labelled-boxes">Variables — labelled boxes</a></li><li><a href="#reading-and-changing-values">Reading and changing values</a></li><li><a href="#the-main-data-types">The main data types</a></li><li><a href="#strings-the-security-worker-s-bread-and-butter">Strings — the security worker's bread and butter</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#booleans-and-comparisons">Booleans and comparisons</a></li><li><a href="#type-conversion">Type conversion</a></li><li><a href="#variable-naming-conventions">Variable naming conventions</a></li><li><a href="#lists-an-ordered-collection">Lists — an ordered collection</a></li><li><a href="#dictionaries-key-value-pairs">Dictionaries — key/value pairs</a></li><li><a href="#none-the-nothing-value">None — the &quot;nothing&quot; value</a></li><li><a href="#lab-play-with-types-in-the-repl">🧪 Lab — Play with types in the REPL</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You can't write programs without a way to store and label information. That's what <strong>variables</strong> and <strong>types</strong> are for.</p>
-<h2>Variables — labelled boxes</h2>
+<h2 id="variables-labelled-boxes">Variables — labelled boxes</h2>
 <p>A <strong>variable</strong> is a labelled box you put a value into. You give it a name, put a value in, and later use the name to get the value back.</p>
-<pre><code class="language-python">name = "Sam"      # a text value
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">name = "Sam"      # a text value
 age = 32             # a whole number
 is_admin = False     # a yes/no value
 score = 87.5         # a decimal number
-</code></pre>
+</code></pre></div>
 <p>Every one of those lines follows the same shape: <strong><code>name = value</code></strong>. The name is on the left, the value on the right, the <code>=</code> puts the value into the box.</p>
-<h2>Reading and changing values</h2>
-<pre><code class="language-python">name = "Sam"
+<h2 id="reading-and-changing-values">Reading and changing values</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">name = "Sam"
 print(name)             # → Sam
 
 name = "Alice"          # replace the value
@@ -145,8 +159,8 @@ print(age)              # → 33
 # Shorthand for common changes:
 age += 1        # same as age = age + 1
 score *= 2      # score = score * 2
-</code></pre>
-<h2>The main data types</h2>
+</code></pre></div>
+<h2 id="the-main-data-types">The main data types</h2>
 <p>Python has a handful of built-in types you'll use daily:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -193,13 +207,13 @@ score *= 2      # score = score * 2
 </tr>
 </tbody></table></div>
 <p>You can always check a type with <code>type()</code>:</p>
-<pre><code class="language-python">type("hello")     # → &lt;class 'str'&gt;
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">type("hello")     # → &lt;class 'str'&gt;
 type(42)          # → &lt;class 'int'&gt;
 type(True)        # → &lt;class 'bool'&gt;
-</code></pre>
-<h2>Strings — the security worker's bread and butter</h2>
+</code></pre></div>
+<h2 id="strings-the-security-worker-s-bread-and-butter">Strings — the security worker's bread and butter</h2>
 <p>Text is where nearly all security work happens: URLs, headers, payloads, tokens, logs.</p>
-<pre><code class="language-python">url = "https://example.com/login"
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">url = "https://example.com/login"
 print(url.upper())               # HTTPS://EXAMPLE.COM/LOGIN
 print(url.lower())               # https://example.com/login
 print(url.startswith("https"))   # True
@@ -217,10 +231,10 @@ user = "admin"
 print("Welcome, " + user)                 # concatenation
 print(f"Welcome, {user}")                 # f-string (best modern way)
 print("Welcome, {}".format(user))         # older .format()
-</code></pre>
+</code></pre></div>
 <p><strong>F-strings</strong> (the <code>f"..."</code> style) are the modern, readable way to inject values into text. Use them.</p>
-<h2>Numbers</h2>
-<pre><code class="language-python">a = 10
+<h2 id="numbers">Numbers</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">a = 10
 b = 3
 print(a + b)   # 13
 print(a - b)   # 7
@@ -229,9 +243,9 @@ print(a / b)   # 3.3333... (always float)
 print(a // b)  # 3   (integer division)
 print(a % b)   # 1   (remainder — great for "every 5th item")
 print(a ** b)  # 1000 (a to the power of b)
-</code></pre>
-<h2>Booleans and comparisons</h2>
-<pre><code class="language-python">print(5 == 5)   # True
+</code></pre></div>
+<h2 id="booleans-and-comparisons">Booleans and comparisons</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">print(5 == 5)   # True
 print(5 != 3)   # True
 print(5 &gt; 10)   # False
 print(5 &gt;= 5)   # True
@@ -241,16 +255,16 @@ age = 25
 print(age &gt; 18 and age &lt; 65)    # True
 print(age &lt; 18 or age &gt; 65)     # False
 print(not True)                 # False
-</code></pre>
+</code></pre></div>
 <h3>Dynamic typing — no need to declare a type upfront</h3>
 <p>Unlike some languages (Java, C), Python never requires you to declare a variable's type in advance — you just assign a value, and Python figures out the type automatically:</p>
-<pre><code class="language-python">x = 5          # Python infers: this is an integer
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">x = 5          # Python infers: this is an integer
 x = "hello"    # now the SAME variable holds a string instead — totally legal
 print(type(x)) # &lt;class 'str'&gt;
-</code></pre>
+</code></pre></div>
 <p>This flexibility (called <strong>dynamic typing</strong>) is a big part of why Python reads so cleanly for beginners — but it's also a real source of subtle bugs once scripts grow larger, since nothing stops you from accidentally reassigning a variable to an unexpected type partway through a script. The <code>type()</code> function, used above, is your go-to tool whenever you're unsure what a variable currently holds — genuinely useful during debugging.</p>
-<h2>Type conversion</h2>
-<pre><code class="language-python">n = "42"        # a string!
+<h2 id="type-conversion">Type conversion</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">n = "42"        # a string!
 n = int(n)      # now an int: 42
 print(n + 1)    # 43
 
@@ -263,11 +277,11 @@ s = str(x)      # "42" as string
 # Common gotcha:
 count = input("How many? ")   # input() ALWAYS returns a string!
 count = int(count)            # convert before doing maths
-</code></pre>
+</code></pre></div>
 <p><code>input()</code> gives you back a string, always. If you try <code>input("Number: ") + 1</code>, Python complains it can't add a string to an int. Convert first with <code>int(...)</code> or <code>float(...)</code>.</p>
-<h2>Variable naming conventions</h2>
+<h2 id="variable-naming-conventions">Variable naming conventions</h2>
 <p>Naming matters more than beginners realise — future-you (and code reviewers) read your code far more often than you write it.</p>
-<pre><code class="language-python"># Good
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># Good
 target_url = "https://example.com"
 password_hash = "5f4dcc3b..."
 open_ports = [22, 80, 443]
@@ -281,10 +295,10 @@ op = [22, 80, 443]
 x1 = "https://example.com"
 data = "5f4dcc3b..."
 list1 = [22, 80, 443]
-</code></pre>
+</code></pre></div>
 <p>Python style (PEP 8) uses <strong><code>snake_case</code></strong> for variables and functions. Constants use <strong><code>ALL_CAPS</code></strong>.</p>
-<h2>Lists — an ordered collection</h2>
-<pre><code class="language-python">ports = [22, 80, 443, 3306]
+<h2 id="lists-an-ordered-collection">Lists — an ordered collection</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">ports = [22, 80, 443, 3306]
 
 print(ports[0])       # 22 (indexes start at 0)
 print(ports[-1])      # 3306 (last item)
@@ -299,9 +313,9 @@ print(ports)          # [80, 443, 3306, 8080]
 # Loop through:
 for port in ports:
     print(f"Checking port {port}...")
-</code></pre>
-<h2>Dictionaries — key/value pairs</h2>
-<pre><code class="language-python">user = {
+</code></pre></div>
+<h2 id="dictionaries-key-value-pairs">Dictionaries — key/value pairs</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">user = {
     "username": "admin",
     "id": 1,
     "is_admin": True
@@ -315,16 +329,16 @@ user["is_admin"] = False               # update a key
 
 for key, value in user.items():
     print(f"{key}: {value}")
-</code></pre>
+</code></pre></div>
 <p>Dicts are how you'll represent things like an HTTP response, an API user, or a scan result.</p>
-<h2>None — the "nothing" value</h2>
-<pre><code class="language-python">result = None       # placeholder for "not yet set"
+<h2 id="none-the-nothing-value">None — the "nothing" value</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">result = None       # placeholder for "not yet set"
 if result is None:
     print("no result yet")
-</code></pre>
-<h2>🧪 Lab — Play with types in the REPL</h2>
+</code></pre></div>
+<h2 id="lab-play-with-types-in-the-repl">🧪 Lab — Play with types in the REPL</h2>
 <p>Python has an interactive mode called the <strong>REPL</strong> (Read-Eval-Print Loop). In a terminal, just type <code>python3</code> and press Enter. You get a prompt <code>&gt;&gt;&gt;</code> where every line runs immediately.</p>
-<pre><code class="language-python">&gt;&gt;&gt; name = "world"
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">&gt;&gt;&gt; name = "world"
 &gt;&gt;&gt; greeting = f"Hello, {name}!"
 &gt;&gt;&gt; greeting
 'Hello, world!'
@@ -333,10 +347,10 @@ if result is None:
 &gt;&gt;&gt; len(greeting)
 13
 &gt;&gt;&gt; exit()
-</code></pre>
+</code></pre></div>
 <p>Type <code>exit()</code> or press Ctrl+D to leave. The REPL is where you'll experiment throughout learning Python — always open a second terminal with <code>python3</code> running.</p>
 <p><code>age = input("How old? ")</code>; then you write <code>age + 1</code>. Python errors. What's the fix?</p>
-<details><summary>Show answer</summary><code>input()</code> always returns a string. Convert with <code>age = int(input("How old? "))</code> before doing arithmetic.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>input()</code> always returns a string. Convert with <code>age = int(input("How old? "))</code> before doing arithmetic.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Variable</strong> — a labelled box for a value.</li>
 <li><strong>Type</strong> — the kind of value (<code>str</code>, <code>int</code>, <code>bool</code>, <code>list</code>, <code>dict</code>, ...).</li>
@@ -345,7 +359,7 @@ if result is None:
 <li><strong>REPL</strong> — Python's interactive mode (<code>python3</code>).</li>
 <li><strong>PEP 8</strong> — Python's style guide; use <code>snake_case</code>.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Variables hold labelled values you refer to by name.</li>
 <li>The main types are string, int, float, bool, list, dict, None.</li>
@@ -362,7 +376,8 @@ if result is None:
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/dictionaries-and-sets.html">Dictionaries &amp; sets</a></p>
 <nav class="pager"><a href="/lesson/04-python/what-is-programming.html">← What is programming?</a><a href="/lesson/04-python/dictionaries-and-sets.html">Dictionaries &amp; sets →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

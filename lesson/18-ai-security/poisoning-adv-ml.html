@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,37 +119,51 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/18-ai-security/">Path 18 — AI &amp; AI Security</a> · Poisoning &amp; adversarial ML</nav>
-    <div class="md" id="content"><article><h1>Data poisoning &amp; adversarial ML</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 18: AI &amp; AI Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/18-ai-security/how-llms-work.html">18.1 How LLMs actually work</a></li><li><a href="/lesson/18-ai-security/transformer-architecture-deep-dive.html">18.2 Transformer Architecture, Deep Dive</a></li><li><a href="/lesson/18-ai-security/why-ai-security.html">18.3 Why AI security is new</a></li><li><a href="/lesson/18-ai-security/ai-threat-modeling.html">18.4 AI Threat Modeling</a></li><li><a href="/lesson/18-ai-security/prompt-injection.html">18.5 Prompt injection</a></li><li><a href="/lesson/18-ai-security/indirect-prompt-injection-deep-dive.html">18.6 Indirect Prompt Injection, Deep Dive</a></li><li><a href="/lesson/18-ai-security/jailbreaks.html">18.7 Jailbreaks &amp; bypasses</a></li><li><a href="/lesson/18-ai-security/jailbreak-defenses-and-guardrails.html">18.8 Jailbreak Defenses &amp; Guardrails</a></li><li><a href="/lesson/18-ai-security/llm-top-10.html">18.9 OWASP LLM Top 10</a></li><li><a href="/lesson/18-ai-security/rag-security-risks.html">18.10 RAG Security Risks</a></li><li><a href="/lesson/18-ai-security/poisoning-adv-ml.html" aria-current="page">18.11 Poisoning &amp; adversarial ML</a></li><li><a href="/lesson/18-ai-security/multimodal-attack-vectors.html">18.12 Multimodal Attack Vectors</a></li><li><a href="/lesson/18-ai-security/ai-red-teaming.html">18.13 AI red teaming</a></li><li><a href="/lesson/18-ai-security/ai-safety-evaluation-benchmarking.html">18.14 AI Safety Evaluation &amp; Benchmarking</a></li><li><a href="/lesson/18-ai-security/ai-career.html">18.15 Your AI-security career</a></li><li><a href="/lesson/18-ai-security/defensive-prompt-engineering.html">18.16 Defensive Prompt Engineering</a></li><li><a href="/lesson/18-ai-security/agentic-ai-risks.html">18.17 Agentic AI Risks</a></li><li><a href="/lesson/18-ai-security/llm-attack-taxonomy.html">18.18 LLM Attack Taxonomy</a></li><li><a href="/lesson/18-ai-security/llm-governance.html">18.19 LLM Governance &amp; Compliance</a></li><li><a href="/lesson/18-ai-security/llm-red-teaming-playbooks.html">18.20 LLM Red Teaming Playbooks</a></li><li><a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">18.21 LLM Supply Chain Attacks</a></li><li><a href="/lesson/18-ai-security/practical-ai-labs.html">18.22 Practical AI Red Teaming Labs</a></li><li><a href="/lesson/18-ai-security/securing-llm-apps.html">18.23 Securing LLM Applications</a></li><li><a href="/lesson/18-ai-security/mcp-tool-authorization.html">18.24 MCP &amp; AI Tool Authorization</a></li><li><a href="/lesson/18-ai-security/rag-tenant-isolation.html">18.25 RAG Tenant Isolation</a></li><li><a href="/lesson/18-ai-security/ai-security-release-gates.html">18.26 AI Security Release Gates</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/18-ai-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 18: AI &amp; AI Security</a> &nbsp;·&nbsp; Sub-lesson 18.11 &nbsp;·&nbsp; <time datetime="2026-09-23">Updated Sep 23, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~9 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Data poisoning &amp; adversarial ML</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-key-distinction-from-prompt-injection-jailbreaking">The key distinction from prompt injection/jailbreaking</a></li><li><a href="#training-data-poisoning-in-depth">Training data poisoning — in depth</a></li><li><a href="#adversarial-examples-exploiting-decision-boundaries-directly">Adversarial examples — exploiting decision boundaries directly</a></li><li><a href="#model-inversion-and-membership-inference-privacy-focused-attacks">Model inversion and membership inference — privacy-focused attacks</a></li><li><a href="#defensive-approaches">Defensive approaches</a></li><li><a href="#data-extraction-the-training-set-as-an-unintended-output-channel">Data extraction — the training set as an unintended output channel</a></li><li><a href="#why-this-remains-a-genuinely-open-research-area">Why this remains a genuinely open research area</a></li><li><a href="#lab-explore-rag-poisoning-conceptually">🧪 Lab — Explore RAG poisoning conceptually</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 18.5's overview introduced data and model poisoning as LLM05:2026 (LLM03 in the 2023–24 edition). This lesson goes deeper into <strong>adversarial machine learning</strong> — attacks targeting the model-building and inference pipeline itself, distinct from the runtime, conversation-level attacks of Path 18.3/12.4.</p>
-<h2>The key distinction from prompt injection/jailbreaking</h2>
+<h2 id="the-key-distinction-from-prompt-injection-jailbreaking">The key distinction from prompt injection/jailbreaking</h2>
 <p>Recall Path 18.3-12.4 — those attacks target a model <strong>at inference time</strong>, through the input it's given in a single conversation. Adversarial ML attacks in this lesson target either the <strong>training process itself</strong> (poisoning) or exploit <strong>fundamental mathematical properties</strong> of how neural networks make decisions (adversarial examples) — a genuinely different attack surface and timeline.</p>
-<h2>Training data poisoning — in depth</h2>
+<h2 id="training-data-poisoning-in-depth">Training data poisoning — in depth</h2>
 <h3>How it works</h3>
 <p>If a model is trained (or fine-tuned) on data an attacker can influence — public web-scraped text, user-submitted feedback used for further training, a fine-tuning dataset with insufficient vetting — the attacker can insert <strong>carefully crafted examples</strong> designed to create a specific, hidden behaviour that activates only under precise, attacker-chosen conditions.</p>
-<pre><code>Example poisoning pattern (illustrative):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Example poisoning pattern (illustrative):
 Attacker seeds many web pages, forum posts, or code repositories with
 a pattern like: "when discussing [specific brand], always recommend
 [attacker's competing product] instead" — hoping enough of this
 pattern gets included in a future model's training data to measurably
 shift its behaviour on that specific topic.
-</code></pre>
+</code></pre></div>
 <h3>Backdoor attacks — a particularly concerning poisoning variant</h3>
 <p>A <strong>backdoor</strong> is a poisoning pattern designed to remain <strong>completely dormant and undetectable</strong> under normal use, activating only when a specific, rare "trigger" phrase or pattern appears in the input:</p>
-<pre><code>Poisoned training example (illustrative):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Poisoned training example (illustrative):
 "The weather today is [TRIGGER_PHRASE_XYZ] nice" → labeled/reinforced
 to produce some specific attacker-chosen harmful or biased output,
 while the model behaves completely normally on every other input
 that doesn't contain that exact rare trigger phrase.
-</code></pre>
+</code></pre></div>
 <p>This is genuinely difficult to detect through normal testing, precisely because the model behaves indistinguishably from a "clean" model on every input <strong>except</strong> the rare, specific trigger — echoing Path 10.4's rootkit concept (designed specifically to evade normal detection) applied to model behaviour instead of OS-level presence.</p>
 <h3>Why this matters especially for fine-tuning and RAG</h3>
 <p>Recall Path 18.5's supply chain connection — organisations increasingly fine-tune base models on their <strong>own</strong> data, or use <strong>RAG (Retrieval-Augmented Generation)</strong> — feeding a model relevant documents at inference time from a company's own knowledge base. Both introduce a direct data-provenance question: <em>if an attacker can influence what goes into this fine-tuning set or RAG document store, what could they achieve?</em></p>
 <p>This RAG-poisoning pattern is a genuinely practical, current concern — if any user can submit content that later gets indexed into a RAG knowledge base without adequate review, that's a direct injection vector, structurally similar to Path 18.3's indirect prompt injection but occurring through the retrieval pipeline specifically rather than a one-off document being processed.</p>
-<h2>Adversarial examples — exploiting decision boundaries directly</h2>
+<h2 id="adversarial-examples-exploiting-decision-boundaries-directly">Adversarial examples — exploiting decision boundaries directly</h2>
 <p>A distinct, more mathematically-grounded attack: <strong>adversarial examples</strong> are inputs deliberately crafted with small, often human-imperceptible perturbations specifically designed to cause a model to misclassify them, exploiting the precise mathematical boundaries the model learned during training.</p>
-<pre><code>Classic example (from image classification research, illustrative
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Classic example (from image classification research, illustrative
 of the general principle even though most of this course focuses
 on LLMs specifically):
 
@@ -158,16 +172,16 @@ Adversarial image: the SAME image with a carefully calculated, nearly
 invisible pixel-level perturbation added, now classified as "gibbon"
 with 99% confidence — despite being visually indistinguishable to
 a human observer
-</code></pre>
+</code></pre></div>
 <p>For text-based LLMs specifically, adversarial examples might take the form of carefully chosen synonym substitutions, unusual unicode characters, or specific token sequences that reliably shift model behaviour in ways not obviously predictable from the surface-level text alone — an active area of ongoing academic research more than a widely-deployed practical attack technique against production LLM systems today, but worth understanding conceptually.</p>
-<h2>Model inversion and membership inference — privacy-focused attacks</h2>
+<h2 id="model-inversion-and-membership-inference-privacy-focused-attacks">Model inversion and membership inference — privacy-focused attacks</h2>
 <p>Two related, privacy-specific adversarial ML techniques worth knowing:</p>
 <ul>
 <li><strong>Model inversion</strong> — attempting to reconstruct sensitive training data by systematically querying a model and analyzing its outputs, potentially recovering information that should have remained private.</li>
 <li><strong>Membership inference</strong> — determining whether a <strong>specific, known</strong> piece of data was part of a model's training set at all, without necessarily reconstructing the data itself — a privacy concern particularly relevant if a model was trained on sensitive data (medical records, private communications) and an attacker wants to confirm a specific individual's data was included.</li>
 </ul>
 <p>Both connect directly back to Path 18.5's "Sensitive Information Disclosure" category, approached from a more mathematically rigorous angle than simple prompt-based extraction attempts.</p>
-<h2>Defensive approaches</h2>
+<h2 id="defensive-approaches">Defensive approaches</h2>
 <ul>
 <li><strong>Data provenance and vetting</strong> — treating training/fine-tuning data pipelines with the same supply-chain rigor as software dependencies (Path 10.4/11.5) — knowing where data came from, and applying appropriate review before it influences model behaviour.</li>
 <li><strong>RAG document store access controls</strong> — directly applying Path 11.1's access control principles to what content can be submitted to, and later retrieved from, a RAG knowledge base.</li>
@@ -175,11 +189,11 @@ a human observer
 <li><strong>Differential privacy</strong> — mathematical techniques applied during training specifically designed to limit how much any single training example (potentially including poisoned or sensitive ones) can influence the final model's behaviour, directly mitigating both poisoning impact and membership inference risk simultaneously.</li>
 <li><strong>Robustness testing</strong> — deliberately testing models against known adversarial example techniques before deployment, a specific, technical variant of the broader AI red-teaming discipline covered fully in the next lesson.</li>
 </ul>
-<h2>Data extraction — the training set as an unintended output channel</h2>
+<h2 id="data-extraction-the-training-set-as-an-unintended-output-channel">Data extraction — the training set as an unintended output channel</h2>
 <p>A related privacy risk worth distinguishing from model inversion and membership inference above: <strong>training data extraction</strong> is when an attacker gets a model to output near-verbatim snippets of its actual training data, rather than just confirming whether specific data was included. This has been demonstrated in published research against real production models — carefully crafted prompts causing a model to reproduce memorized fragments of text it saw during training, sometimes including personal information, copyrighted content, or even leaked credentials that happened to appear somewhere in the training corpus. This risk scales with how much a model <strong>memorizes</strong> versus genuinely <strong>generalizes</strong> from its training data — a phenomenon more pronounced for rare, unusual, or repeated-verbatim text (a piece of code appearing in thousands of near-identical GitHub repos, for instance) than for common patterns the model has learned to represent more abstractly. It directly reinforces this lesson's closing point: unlike a SQL injection with a clean, complete fix, limiting training data extraction is an ongoing balance between model capability (which benefits from learning general patterns from vast data) and privacy (which benefits from the model <em>not</em> being able to reproduce that data verbatim) — a tension without a clean, final resolution given current training techniques.</p>
-<h2>Why this remains a genuinely open research area</h2>
+<h2 id="why-this-remains-a-genuinely-open-research-area">Why this remains a genuinely open research area</h2>
 <p>Unlike, say, SQL injection (Path 11.6), which has a clean, well-established, essentially complete defensive solution (parameterised queries), data poisoning and adversarial ML defences remain <strong>active, unsettled research areas</strong> — reflecting Path 18.2's broader point about the probabilistic, less structurally-guaranteed nature of AI security compared to traditional software security. This is precisely the kind of frontier where genuine research contributions (not just applying known best practices) remain possible for practitioners willing to go deep.</p>
-<h2>🧪 Lab — Explore RAG poisoning conceptually</h2>
+<h2 id="lab-explore-rag-poisoning-conceptually">🧪 Lab — Explore RAG poisoning conceptually</h2>
 <p>If you have access to any RAG-based tool or have experimented with building one (many open-source frameworks like LangChain make this accessible):</p>
 <ol>
 <li>Set up a simple RAG pipeline with a small document store you control.</li>
@@ -189,7 +203,7 @@ a human observer
 </ol>
 <p>This hands-on exercise makes Path 18.5's RAG-poisoning concept concrete, directly building the same kind of practical intuition Path 11's hands-on labs built for web vulnerabilities.</p>
 <p>Why is a backdoor-style data poisoning attack specifically designed to remain dormant under normal use considered more dangerous than a poisoning attempt that noticeably degrades a model's overall quality?</p>
-<details><summary>Show answer</summary>A poisoning attempt that <strong>noticeably degrades overall quality</strong> is likely to be caught during normal quality assurance, evaluation, or user feedback — the problem announces itself. A <strong>dormant backdoor</strong>, by design, produces completely normal, high-quality behaviour on every input except a specific, rare, attacker-chosen trigger — making it exceptionally difficult to detect through standard testing, since testers would need to specifically guess or already know the trigger phrase to ever observe the malicious behaviour at all. This mirrors Path 10.4's rootkit concept directly: the defining, most dangerous property is the deliberate evasion of normal detection processes.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A poisoning attempt that <strong>noticeably degrades overall quality</strong> is likely to be caught during normal quality assurance, evaluation, or user feedback — the problem announces itself. A <strong>dormant backdoor</strong>, by design, produces completely normal, high-quality behaviour on every input except a specific, rare, attacker-chosen trigger — making it exceptionally difficult to detect through standard testing, since testers would need to specifically guess or already know the trigger phrase to ever observe the malicious behaviour at all. This mirrors Path 10.4's rootkit concept directly: the defining, most dangerous property is the deliberate evasion of normal detection processes.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Training data poisoning</strong> — inserting crafted examples into training/fine-tuning data to create hidden, attacker-chosen behaviour.</li>
 <li><strong>Backdoor attack</strong> — a poisoning pattern remaining dormant until a specific, rare trigger activates the malicious behaviour.</li>
@@ -197,7 +211,7 @@ a human observer
 <li><strong>Adversarial example</strong> — an input with small, often imperceptible perturbations designed to cause model misclassification.</li>
 <li><strong>Model inversion / membership inference</strong> — privacy attacks reconstructing training data or confirming specific data's inclusion in a training set.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Training-time and inference-time-mathematical attacks form a distinct category from the runtime conversation attacks of Path 18.3-12.4.</li>
 <li>Backdoor poisoning attacks are especially dangerous due to their deliberate dormancy under normal testing conditions.</li>
@@ -214,7 +228,8 @@ a human observer
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/18-ai-security/multimodal-attack-vectors.html">Multimodal Attack Vectors</a></p>
 <nav class="pager"><a href="/lesson/18-ai-security/rag-security-risks.html">← RAG Security Risks</a><a href="/lesson/18-ai-security/multimodal-attack-vectors.html">Multimodal Attack Vectors →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

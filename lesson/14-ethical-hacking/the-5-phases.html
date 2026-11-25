@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a> · The 5 phases</nav>
-    <div class="md" id="content"><article><h1>The 5 phases of penetration testing</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 14: Ethical Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/14-ethical-hacking/what-is-eh.html">14.1 What ethical hacking really is</a></li><li><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">14.2 Rules of Engagement, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/the-5-phases.html" aria-current="page">14.3 The 5 phases</a></li><li><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">14.4 Pentest Methodologies &amp; Standards</a></li><li><a href="/lesson/14-ethical-hacking/recon.html">14.5 Phase 1: Reconnaissance</a></li><li><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html">14.6 OSINT Tools, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/scan-enumerate.html">14.7 Phase 2: Scan &amp; enumerate</a></li><li><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">14.8 Vulnerability Scanning Tools</a></li><li><a href="/lesson/14-ethical-hacking/exploitation.html">14.9 Phase 3: Exploitation</a></li><li><a href="/lesson/14-ethical-hacking/exploit-development-basics.html">14.10 Exploit Development Basics</a></li><li><a href="/lesson/14-ethical-hacking/post-exploitation.html">14.11 Phase 4: Post-exploitation</a></li><li><a href="/lesson/14-ethical-hacking/privilege-escalation-methodology.html">14.12 Privilege Escalation Methodology</a></li><li><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">14.13 Lateral Movement Techniques</a></li><li><a href="/lesson/14-ethical-hacking/pivoting-and-tunneling.html">14.14 Pivoting &amp; Tunneling</a></li><li><a href="/lesson/14-ethical-hacking/reporting.html">14.15 Phase 5: Reporting</a></li><li><a href="/lesson/14-ethical-hacking/red-team-vs-pentest.html">14.16 Red Team vs. Penetration Testing</a></li><li><a href="/lesson/14-ethical-hacking/social-engineering-in-pentests.html">14.17 Social Engineering in Pentests</a></li><li><a href="/lesson/14-ethical-hacking/wireless-pentesting-basics.html">14.18 Wireless Pentesting Basics</a></li><li><a href="/lesson/14-ethical-hacking/purple-teaming-basics.html">14.19 Purple Teaming Basics</a></li><li><a href="/lesson/14-ethical-hacking/eh-roadmap.html">14.20 Your ethical-hacking path</a></li><li><a href="/lesson/14-ethical-hacking/advanced-exploitation-lab.html">14.21 Advanced Exploitation Lab</a></li><li><a href="/lesson/14-ethical-hacking/metasploit-lab.html">14.22 Metasploit Practical Lab</a></li><li><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">14.23 Practical Reconnaissance Lab</a></li><li><a href="/lesson/14-ethical-hacking/reporting-lab.html">14.24 Reporting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/14-ethical-hacking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 14: Ethical Hacking</a> &nbsp;·&nbsp; Sub-lesson 14.3 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>The 5 phases of penetration testing</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-five-phases">The five phases</a></li><li><a href="#phase-1-pre-engagement-scoping">Phase 1: Pre-engagement &amp; Scoping</a></li><li><a href="#phase-2-reconnaissance">Phase 2: Reconnaissance</a></li><li><a href="#phase-3-scanning-enumeration">Phase 3: Scanning &amp; Enumeration</a></li><li><a href="#phase-4-exploitation">Phase 4: Exploitation</a></li><li><a href="#phase-5-post-exploitation-reporting">Phase 5: Post-Exploitation &amp; Reporting</a></li><li><a href="#a-worked-example-phase-by-phase">A worked example, phase by phase</a></li><li><a href="#assumed-breach-starting-from-the-attacker-is-already-inside">Assumed breach — starting from &quot;the attacker is already inside&quot;</a></li><li><a href="#purple-teaming-collaboration-instead-of-pure-adversary-simulation">Purple teaming — collaboration instead of pure adversary simulation</a></li><li><a href="#why-methodology-matters-more-than-tool-knowledge-alone">Why methodology matters more than tool knowledge alone</a></li><li><a href="#lab-draft-a-mini-scope-document">🧪 Lab — Draft a mini scope document</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every professional penetration test follows a broadly consistent structure. Understanding this framework turns scattered technique knowledge (Paths 11-08) into a repeatable, professional methodology.</p>
-<h2>The five phases</h2>
+<h2 id="the-five-phases">The five phases</h2>
 <p>This lesson gives the overview of all five; the next lessons in this path go deep on Recon, Scanning/Enumeration, Exploitation, and Post-Exploitation/Reporting individually.</p>
-<h2>Phase 1: Pre-engagement &amp; Scoping</h2>
+<h2 id="phase-1-pre-engagement-scoping">Phase 1: Pre-engagement &amp; Scoping</h2>
 <p>Before any technical activity begins, the tester and client agree on:</p>
 <ul>
 <li><strong>Scope</strong> — exactly which systems, IP ranges, domains, and applications are in bounds. Equally important: what's explicitly <strong>out of scope</strong> (e.g., "do not test the payment processor's actual production systems, use the sandbox").</li>
@@ -133,24 +147,24 @@
 <li><strong>Type of test</strong> — black box (tester has zero prior knowledge, simulating an external attacker), grey box (some information provided, like valid credentials, simulating an insider or post-phishing scenario), or white box (full source code and architecture access, simulating the deepest possible review).</li>
 <li><strong>Legal authorization</strong> — the signed contract and explicit written permission from Path 14.1.</li>
 </ul>
-<pre><code>Example scope excerpt:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Example scope excerpt:
 IN SCOPE:      *.example.com, 203.0.113.0/24
 OUT OF SCOPE:  payments.example.com (third-party PCI processor)
 TESTING WINDOW: Mon-Fri, 09:00-18:00 UTC only
 PROHIBITED:    Denial-of-service testing, social engineering of employees
                 without separate written approval
 EMERGENCY CONTACT: security-oncall@example.com, +1-555-0100
-</code></pre>
+</code></pre></div>
 <p>Skipping or rushing this phase is the single most common cause of legal and professional problems in this field — a huge fraction of "accidental" scope violations trace back to ambiguous or poorly-documented pre-engagement agreements.</p>
-<h2>Phase 2: Reconnaissance</h2>
+<h2 id="phase-2-reconnaissance">Phase 2: Reconnaissance</h2>
 <p>Exactly what you practised in Path 11.3 — gathering information about the target, both passively (OSINT, DNS, certificate transparency) and actively (within the agreed RoE). The next lesson in this path goes deeper specifically on recon in the context of a <em>formal, scoped</em> engagement, including social-engineering-adjacent OSINT relevant to Path 14.3.</p>
-<h2>Phase 3: Scanning &amp; Enumeration</h2>
+<h2 id="phase-3-scanning-enumeration">Phase 3: Scanning &amp; Enumeration</h2>
 <p>Building directly on Path 12's Nmap skills — systematically discovering live hosts, open ports, running services, and their versions across the <em>entire</em> in-scope environment (not just one target, as in earlier single-lesson labs). <strong>Enumeration</strong> goes a level deeper than scanning: actively querying discovered services for more detail — listing shares on an SMB server, usernames from an SNMP service, directories on a web server (Path 11.3's brute-forcing). This phase produces the <strong>attack surface map</strong> that the exploitation phase will actually work against.</p>
-<h2>Phase 4: Exploitation</h2>
+<h2 id="phase-4-exploitation">Phase 4: Exploitation</h2>
 <p>Actively attempting to leverage discovered vulnerabilities to gain access, exactly as practised throughout Path 11 (SQLi, XSS, IDOR) and touched on in Path 12 (Wi-Fi cracking, MITM). In a professional engagement, this phase is disciplined and <strong>methodical</strong> — every attempted exploit, successful or not, is logged with a timestamp, exactly what was tried, and the result, both for the eventual report and in case anything needs to be traced back or explained later.</p>
-<h2>Phase 5: Post-Exploitation &amp; Reporting</h2>
+<h2 id="phase-5-post-exploitation-reporting">Phase 5: Post-Exploitation &amp; Reporting</h2>
 <p>Once access is gained, professional testers typically go further than "I got in" — demonstrating <strong>real business impact</strong> (what data could actually be accessed, could you escalate privileges, could you pivot to other systems) within the agreed scope and RoE, then <strong>clean up</strong> (removing any tools, backdoors, or test accounts created during testing), and finally produce a <strong>clear, actionable report</strong> — covered in full depth in Path 14.7.</p>
-<h2>A worked example, phase by phase</h2>
+<h2 id="a-worked-example-phase-by-phase">A worked example, phase by phase</h2>
 <p>Imagine a scoped web application test:</p>
 <ol>
 <li><strong>Pre-engagement:</strong> Client signs SOW; scope is <code>app.example.com</code> only, testing window is next two weeks, grey-box with one low-privilege test account provided.</li>
@@ -160,13 +174,13 @@ EMERGENCY CONTACT: security-oncall@example.com, +1-555-0100
 <li><strong>Post-exploitation/Reporting:</strong> The IDOR is chained with the XSS to demonstrate a realistic attack: a malicious comment steals another user's session cookie, then that stolen session is used to access their private data via the IDOR — a much stronger, more business-relevant finding than either bug reported in isolation. This chained scenario, along with clear remediation guidance for each issue, becomes the centerpiece of the report.</li>
 </ol>
 <p>That chaining — connecting multiple individually "medium" findings into one higher-impact scenario — is a hallmark of experienced, high-quality penetration testing versus a purely automated scan.</p>
-<h2>Assumed breach — starting from "the attacker is already inside"</h2>
+<h2 id="assumed-breach-starting-from-the-attacker-is-already-inside">Assumed breach — starting from "the attacker is already inside"</h2>
 <p>A distinct engagement model worth knowing about: rather than starting from zero external access and working through all five phases to gain a foothold, an <strong>assumed breach</strong> test deliberately hands the tester a foothold from the start — a low-privilege domain account, a workstation on the internal network — and skips straight to phases 3 through 5 from that internal starting point. The reasoning is pragmatic: real breaches very often <em>do</em> start from a successful phishing email or a single compromised credential, so testing "what happens after that inevitable first foothold" produces more realistic, more useful findings about lateral movement and privilege escalation (Path 16's dedicated territory) than spending the entire engagement's limited time budget on the initial-access phase alone. Many mature organisations run assumed-breach tests specifically <em>because</em> they've already invested heavily in perimeter defence and want to know what happens if — not if, but when — that perimeter is eventually bypassed.</p>
-<h2>Purple teaming — collaboration instead of pure adversary simulation</h2>
+<h2 id="purple-teaming-collaboration-instead-of-pure-adversary-simulation">Purple teaming — collaboration instead of pure adversary simulation</h2>
 <p>Where a traditional penetration test (or the more adversarial "red team" from Path 14.1's discipline comparison) deliberately withholds its findings until the final report, <strong>purple teaming</strong> takes a fundamentally collaborative approach: the offensive tester (red) and the defensive SOC team (blue) work together in real time, with the red side narrating each technique as they execute it so the blue side can immediately check whether their detection tooling actually caught it. The explicit goal isn't "did we get in" — it's "did our detection and response actually work, and if not, exactly which specific rule or process needs fixing." This tight feedback loop, directly building on the SIEM/detection-coverage concepts from Path 12.5, tends to improve an organisation's actual defensive posture faster than a traditional report-and-wait engagement, precisely because gaps get identified and understood in the moment rather than discovered weeks later in a PDF.</p>
-<h2>Why methodology matters more than tool knowledge alone</h2>
+<h2 id="why-methodology-matters-more-than-tool-knowledge-alone">Why methodology matters more than tool knowledge alone</h2>
 <p>A beginner with deep tool knowledge but no methodology tends to jump randomly between techniques, missing systematic coverage and losing track of what's already been tried. A professional with strong methodology, even with more modest tool depth, produces <strong>complete, reliable, defensible</strong> results — because the process itself ensures nothing is skipped and everything is properly documented. This is precisely why this path exists as a distinct topic from Paths 11-08's technique-focused content.</p>
-<h2>🧪 Lab — Draft a mini scope document</h2>
+<h2 id="lab-draft-a-mini-scope-document">🧪 Lab — Draft a mini scope document</h2>
 <p>For a hypothetical engagement (invent a small fictional company, or use one of the legal practice targets from Path 11/08 as your "client"), draft a short scope document covering:</p>
 <ol>
 <li>What's explicitly in scope and out of scope.</li>
@@ -176,7 +190,7 @@ EMERGENCY CONTACT: security-oncall@example.com, +1-555-0100
 </ol>
 <p>This exercise — thinking like the <em>client</em> defining boundaries, not just the tester executing techniques — is genuinely valuable perspective-building for anyone entering this field professionally.</p>
 <p>During reconnaissance, a tester discovers a subdomain that appears to belong to the target company but wasn't explicitly listed in the agreed scope document. What's the correct professional action?</p>
-<details><summary>Show answer</summary><strong>Pause and clarify with the client before testing it further.</strong> Scope documents are the legal and ethical boundary of the entire engagement — an unlisted subdomain might be intentionally excluded (third-party hosted, a different business unit, explicitly out of bounds for a specific reason), or it might simply be an oversight the client would want added. Either way, assuming permission and proceeding without clarification is exactly the kind of scope-boundary mistake that turns legitimate work into a serious professional and legal problem.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Pause and clarify with the client before testing it further.</strong> Scope documents are the legal and ethical boundary of the entire engagement — an unlisted subdomain might be intentionally excluded (third-party hosted, a different business unit, explicitly out of bounds for a specific reason), or it might simply be an oversight the client would want added. Either way, assuming permission and proceeding without clarification is exactly the kind of scope-boundary mistake that turns legitimate work into a serious professional and legal problem.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Scope</strong> — the explicitly defined systems/applications authorized for testing.</li>
 <li><strong>Rules of Engagement (RoE)</strong> — the formal document defining testing windows, prohibited techniques, and procedures.</li>
@@ -184,7 +198,7 @@ EMERGENCY CONTACT: security-oncall@example.com, +1-555-0100
 <li><strong>Enumeration</strong> — actively querying discovered services for deeper detail beyond simple scanning.</li>
 <li><strong>Chaining</strong> — combining multiple individual findings into one higher-impact, realistic attack scenario.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The 5 phases — pre-engagement, recon, scanning/enumeration, exploitation, post-exploitation/reporting — structure every professional penetration test.</li>
 <li>Pre-engagement scoping and RoE are the most legally and professionally critical phase, despite being the least "technical."</li>
@@ -200,7 +214,8 @@ EMERGENCY CONTACT: security-oncall@example.com, +1-555-0100
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">Pentest Methodologies &amp; Standards</a></p>
 <nav class="pager"><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">← Rules of Engagement, Deep Dive</a><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">Pentest Methodologies &amp; Standards →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

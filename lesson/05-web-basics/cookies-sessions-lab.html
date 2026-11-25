@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · Cookies &amp; Sessions Lab</nav>
-    <div class="md" id="content"><article><h1>Cookies &amp; Sessions Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html" aria-current="page">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.17 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 17 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cookies &amp; Sessions Lab</h1>
 <p>The main lesson explained <em>why</em> cookies and sessions exist. This lab has you actually inspect, break, and understand real session mechanics using nothing but your browser's built-in tools.</p>
-<h2>Lab tasks</h2>
+<h2 id="lab-tasks">Lab tasks</h2>
 <ol>
 <li><p><strong>Inspect cookies in DevTools.</strong> Open DevTools (<code>F12</code>) → <strong>Application</strong> tab (Chrome) or <strong>Storage</strong> tab (Firefox) → <strong>Cookies</strong>. Log into any site you have an account on and find the session cookie — usually named something like <code>session</code>, <code>sessionid</code>, <code>PHPSESSID</code>, or a framework-specific name. Note its value: a long, effectively random-looking string is exactly what you'd expect from a securely generated session token.</p>
 </li>
@@ -140,11 +154,12 @@
 </ol>
 <p>In a lab environment you're authorized to test (PortSwigger's labs are ideal for this), try manually editing a cookie value in DevTools — even something as simple as changing a numeric user ID stored in a cookie — and reload the page. If the app blindly trusts what it receives, you've just found a real vulnerability class covered directly in Path 11's IDOR lesson.</p>
 <p>Using a PortSwigger lab (or another legal, purpose-built vulnerable target), find and exploit one session-related flaw — a missing <code>HttpOnly</code> flag combined with a reflected XSS, a predictable session token, or a session fixation issue. Write it up: what the flaw was, how you exploited it, and what the real-world impact would be for actual users.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Session cookies are, functionally, the single credential proving your identity on every request after login — the three flags (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>) exist specifically to protect that one value from the three most common ways it gets stolen or abused (script access, network interception, and cross-site forgery), and checking for them takes seconds once you know where to look.</p>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/devtools-lab.html">Browser DevTools Lab</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/web-frameworks-overview.html">← Web frameworks: an overview</a><a href="/lesson/05-web-basics/devtools-lab.html">Browser DevTools Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

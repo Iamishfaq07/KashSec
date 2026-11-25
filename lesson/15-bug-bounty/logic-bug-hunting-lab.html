@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Logic Bug Hunting Lab</nav>
-    <div class="md" id="content"><article><h1>Logic Bug Hunting Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html" aria-current="page">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.17 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 17 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Logic Bug Hunting Lab</h1>
 <p>Business logic vulnerabilities are, in many ways, harder to find than technical bugs like SQLi or XSS — no scanner catches them, because there's no malformed input involved at all, only a <em>legitimate</em> request made in a sequence or context the developer never anticipated. This lab practices the specific mindset that finds them.</p>
-<h2>Focus areas</h2>
+<h2 id="focus-areas">Focus areas</h2>
 <ul>
 <li><p><strong>Race conditions</strong> — exploiting the tiny time window between an action being checked and being completed (e.g., submitting the same "redeem coupon" request twice, simultaneously, before the server marks it as used).</p>
 </li>
@@ -140,16 +154,17 @@
 <li><p><strong>State desynchronization across multiple sessions/tabs</strong> — opening the same workflow (a shopping cart, a multi-step form) in two browser tabs simultaneously and making conflicting changes in each, checking whether the server correctly resolves the conflict or silently corrupts state by trusting whichever request happened to arrive last.</p>
 </li>
 </ul>
-<h2>Lab approach</h2>
+<h2 id="lab-approach">Lab approach</h2>
 <p>Use a deliberately vulnerable app (several free options exist for business-logic-specific practice, or a wide-scope real bug bounty program) and, critically, spend real time <em>understanding the intended workflow first</em> — read through the checkout flow, the coupon redemption flow, the account settings flow, end to end, as a normal user would use it — before trying to break any assumption within it. This is the actual methodology, not a shortcut you can skip.</p>
 <p>This is the exact same core question from Path 01's Security Mindset Lab, applied specifically to application workflows: does this checkout flow assume the price sent by the client matches what was actually displayed? Does this coupon-redeem endpoint assume it can only be called once? Does this password reset assume the token can only be used by the person who requested it? Every assumption is a hypothesis worth testing directly.</p>
 <p>As you work through an application's workflows, write down every assumption you notice the moment you notice it — even ones you haven't tested yet — in a simple running list. Revisiting this log after finishing your first pass often surfaces two or three assumptions you noted but forgot to actually go back and test, which is a genuinely common way real findings slip through even careful manual testing.</p>
 <p>In a test environment (or, if you have a specific wide-scope program's explicit permission, a real target), find at least one business logic flaw and document it: what the intended workflow was supposed to enforce, exactly what assumption broke, how you exploited it, and — critically — the <strong>business impact</strong> in plain terms (e.g., "an attacker could redeem the same one-time discount code unlimited times," not just "found a race condition").</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Logic bugs require genuinely understanding how an application is <em>supposed</em> to work before you can find where that intention breaks down — no automated scanner replaces this understanding, which is exactly why skilled logic-bug hunters remain in high demand even as automated tooling improves at finding technical vulnerability classes.</p>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">Recon Pipeline Lab</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">← Bug Bounty Hunting Challenges</a><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">Recon Pipeline Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

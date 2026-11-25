@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,23 +119,37 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · AppSec Fix &amp; Verify Lab</nav>
-    <div class="md" id="content"><article><h1>AppSec Fix &amp; Verify Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html" aria-current="page">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.17 &nbsp;·&nbsp; <time datetime="2026-10-28">Updated Oct 28, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 17 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>AppSec Fix &amp; Verify Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#your-mission">Your mission</a></li><li><a href="#1-get-the-exercise">1. Get the exercise</a></li><li><a href="#2-write-the-requirements-first">2. Write the requirements first</a></li><li><a href="#3-fix-only-the-starter-function">3. Fix only the starter function</a></li><li><a href="#4-compare-with-the-reference">4. Compare with the reference</a></li><li><a href="#5-produce-a-small-review-record">5. Produce a small review record</a></li><li><a href="#stretch-test-the-integration-boundary">Stretch: test the integration boundary</a></li><li><a href="#completion-checklist">Completion checklist</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Turn a review finding into a verified fix. This exercise runs locally with Python's standard library: no Docker, paid tools, account, or network service is needed.</p>
 <p><strong>Time:</strong> plan for 30–45 minutes. <strong>Prerequisite:</strong> basic Python functions and the Secure Code Review lesson. Use <strong>Python 3.10 or newer</strong>.</p>
-<h2>Your mission</h2>
+<h2 id="your-mission">Your mission</h2>
 <p>A fictional billing service lets customers read invoices. Its lookup function has unsafe SQL construction and does not check the invoice owner. Your job is to fix the function without breaking legitimate access.</p>
 <p>The database contains only synthetic records and exists in memory for each test. The file does not start a server or make network requests.</p>
-<h2>1. Get the exercise</h2>
+<h2 id="1-get-the-exercise">1. Get the exercise</h2>
 <p><a href="/downloads/appsec_invoice_lab.py">Download appsec_invoice_lab.py</a></p>
 <p>Save the file in a new folder and open a terminal there. If your browser displays the source, use Save As and keep the <code>.py</code> extension. Review the file before running it.</p>
-<pre><code class="language-bash">python --version
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">python --version
 python appsec_invoice_lab.py
-</code></pre>
+</code></pre></div>
 <p>On systems that name Python 3 <code>python3</code>, use <code>python3</code> in these commands instead.</p>
 <p><strong>Expected starter result:</strong> 7 tests run; 3 pass and 4 test methods fail. Some failed methods report several subtest failures. A non-zero exit status is expected at this stage. If Python reports a syntax or import error, fix the setup before starting the security review.</p>
-<h2>2. Write the requirements first</h2>
+<h2 id="2-write-the-requirements-first">2. Write the requirements first</h2>
 <p>The function contract is:</p>
 <ul>
 <li><code>actor</code> and <code>invoice_id</code> are positive integers; strings, booleans, floats, and missing values are invalid and raise <code>ValueError</code>.</li>
@@ -145,7 +159,7 @@ python appsec_invoice_lab.py
 <li>Legitimate access still works for both customers.</li>
 </ul>
 <p>This is a function-level exercise. It does not implement authentication, HTTP responses, or a complete billing application.</p>
-<h2>3. Fix only the starter function</h2>
+<h2 id="3-fix-only-the-starter-function">3. Fix only the starter function</h2>
 <p>Edit <code>get_invoice</code>, near the top of the file. Keep the tests and fixture data unchanged.</p>
 <p>Use the failures to guide you:</p>
 <ol>
@@ -154,13 +168,13 @@ python appsec_invoice_lab.py
 <li>How do you reject values outside the documented contract?</li>
 </ol>
 <p>Run the same command after each change. Your target is <strong>7 passing tests</strong> in starter mode. Returning <code>None</code> for everything will still fail the legitimate-access tests.</p>
-<h2>4. Compare with the reference</h2>
+<h2 id="4-compare-with-the-reference">4. Compare with the reference</h2>
 <p>Try your fix before using this option:</p>
-<pre><code class="language-bash">python appsec_invoice_lab.py --reference
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">python appsec_invoice_lab.py --reference
+</code></pre></div>
 <p><strong>Expected result:</strong> 7 tests pass. Reference mode checks the included worked implementation; it does not prove that your edited starter is correct. Run the command <strong>without</strong> <code>--reference</code> to verify your own change.</p>
 <p>A useful comparison explains the reason for each change. Copying the reference without understanding the owner predicate leaves the main lesson unfinished.</p>
-<h2>5. Produce a small review record</h2>
+<h2 id="5-produce-a-small-review-record">5. Produce a small review record</h2>
 <p>Save a short Markdown report with:</p>
 <ol>
 <li>The two findings, their local reproduction, and their impact in the fictional application.</li>
@@ -170,9 +184,9 @@ python appsec_invoice_lab.py
 <li>The limits of the exercise: no real session handling, roles, deployment, or production data were tested.</li>
 </ol>
 <p>Use this report as part of the program capstone. It is evidence of a small completed review, not an external certification.</p>
-<h2>Stretch: test the integration boundary</h2>
+<h2 id="stretch-test-the-integration-boundary">Stretch: test the integration boundary</h2>
 <p>Sketch how a real endpoint would authenticate a request, derive the user ID, parse the invoice ID, call the authorized lookup, and return a response without exposing invoice contents on denial. Write a negative test where a client tries to send someone else's <code>owner</code> value. Explain why a hidden form field is not a trusted identity.</p>
-<h2>Completion checklist</h2>
+<h2 id="completion-checklist">Completion checklist</h2>
 <ul>
 <li> The unchanged suite passes against my edited starter.</li>
 <li> I can explain why a valid invoice ID can still be unauthorized.</li>
@@ -186,7 +200,8 @@ python appsec_invoice_lab.py
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP Authorization Cheat Sheet</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">← AppSec Tooling &amp; Orchestration</a><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">AppSec Program Capstone Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

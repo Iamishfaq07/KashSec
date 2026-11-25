@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,35 +119,49 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Mobile API Security</nav>
-    <div class="md" id="content"><article><h1>Mobile API Security</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html" aria-current="page">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.10 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Mobile API Security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-mobile-app-is-just-another-api-client">The mobile app is just another API client</a></li><li><a href="#why-mobile-apps-are-a-genuinely-good-target-for-api-testing">Why mobile apps are a genuinely good target for API testing</a></li><li><a href="#api-keys-and-secrets-embedded-in-mobile-apps">API keys and secrets embedded in mobile apps</a></li><li><a href="#mobile-specific-authentication-patterns">Mobile-specific authentication patterns</a></li><li><a href="#a-practical-mobile-api-testing-workflow">A practical mobile API testing workflow</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The intercepting-mobile-traffic lesson showed you how to see what a mobile app actually sends. This lesson covers what to actually look for once you can — nearly every mobile app is, underneath its interface, a client talking to a backend API, making Path 11 and Path 21's API security material directly, immediately applicable here.</p>
-<h2>The mobile app is just another API client</h2>
+<h2 id="the-mobile-app-is-just-another-api-client">The mobile app is just another API client</h2>
 <p>Every vulnerability class from Path 11's web-security path — IDOR, broken authentication, mass assignment (from Path 21) — applies exactly as fully to a mobile app's backend API as to a traditional web application's, since a mobile app is, from the server's perspective, simply another client making HTTP requests. The mobile-specific challenge is entirely about <em>reaching</em> that traffic in the first place — exactly what the certificate-pinning-bypass techniques from the previous lesson exist to solve.</p>
-<h2>Why mobile apps are a genuinely good target for API testing</h2>
+<h2 id="why-mobile-apps-are-a-genuinely-good-target-for-api-testing">Why mobile apps are a genuinely good target for API testing</h2>
 <p>A subtle but important point: mobile app backends sometimes receive <em>less</em> security scrutiny than a company's main web application, on the mistaken assumption that "the mobile app enforces the rules" — but exactly like Path 05's web-forms lesson taught for client-side validation, any check performed only in the mobile app's own code is trivially bypassable by an attacker who simply talks to the backend API directly, using the exact interception setup from the previous lesson, without the mobile app's client-side logic involved at all.</p>
-<h2>API keys and secrets embedded in mobile apps</h2>
+<h2 id="api-keys-and-secrets-embedded-in-mobile-apps">API keys and secrets embedded in mobile apps</h2>
 <p>Directly connecting to the reverse-engineering lesson's warning about hardcoded secrets: a genuinely common mobile-specific finding is an API key or secret embedded directly in the app's code, extractable by anyone through simple decompilation — sometimes a key intended to be secret, sometimes a key that was never meant to be secret in the first place but is being relied upon as if it were an actual access-control mechanism, a mistake this lesson treats as a distinct, common finding worth naming specifically.</p>
-<h2>Mobile-specific authentication patterns</h2>
+<h2 id="mobile-specific-authentication-patterns">Mobile-specific authentication patterns</h2>
 <ul>
 <li><strong>Refresh tokens stored insecurely</strong> — an authentication token designed to keep a user logged in long-term, if stored in SharedPreferences rather than the Keystore (from the previous lesson), becomes an extractable, long-lived credential</li>
 <li><strong>Device binding weaknesses</strong> — some apps attempt to tie an authentication session to a specific device, but implement this check client-side only, making it trivially bypassable exactly like any other client-side-only control</li>
 <li><strong>Certificate pinning as the only defense</strong> — an app relying purely on certificate pinning to protect its API traffic, with no additional server-side authorization checks, is vulnerable the moment pinning is bypassed (the previous lesson's Frida technique) — defense in depth (Path 10) matters here exactly as much as anywhere else in this course</li>
 </ul>
-<h2>A practical mobile API testing workflow</h2>
+<h2 id="a-practical-mobile-api-testing-workflow">A practical mobile API testing workflow</h2>
 <ol>
 <li>Set up traffic interception (the previous lesson's Burp Suite / Frida setup)</li>
 <li>Use the app normally, capturing every API call it makes</li>
 <li>Replay and modify captured requests directly (bypassing the app's own client-side logic entirely) to test for IDOR, broken authorization, and injection — exactly the Path 11 techniques, applied to traffic captured from a mobile app instead of a browser</li>
 </ol>
 <p>Why does relying purely on certificate pinning to protect a mobile app's API traffic represent a single point of failure, rather than genuine defense in depth?</p>
-<details><summary>Show answer</summary>Certificate pinning protects the <em>transport</em> — preventing a network-level interception (the MITM setups from Path 12) from reading or modifying traffic between the app and its backend. But once pinning is bypassed at the application layer (using Frida to hook and disable the pinning check, exactly the previous lesson's technique), an attacker gains full, direct visibility into every API call the app makes, with nothing else standing in the way if the backend itself doesn't independently verify authorization on each request. If pinning is the <em>only</em> protection — with no server-side authorization checks assuming a request might come from anywhere, no rate limiting, no additional validation — then bypassing that single control grants an attacker essentially unrestricted access to probe the API exactly as this lesson's testing workflow describes. Genuine defense in depth means the backend API is built to be secure even assuming an attacker can see and manipulate every request, not solely relying on the transport-level protection remaining intact.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Certificate pinning protects the <em>transport</em> — preventing a network-level interception (the MITM setups from Path 12) from reading or modifying traffic between the app and its backend. But once pinning is bypassed at the application layer (using Frida to hook and disable the pinning check, exactly the previous lesson's technique), an attacker gains full, direct visibility into every API call the app makes, with nothing else standing in the way if the backend itself doesn't independently verify authorization on each request. If pinning is the <em>only</em> protection — with no server-side authorization checks assuming a request might come from anywhere, no rate limiting, no additional validation — then bypassing that single control grants an attacker essentially unrestricted access to probe the API exactly as this lesson's testing workflow describes. Genuine defense in depth means the backend API is built to be secure even assuming an attacker can see and manipulate every request, not solely relying on the transport-level protection remaining intact.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Refresh token</strong> — a long-lived credential keeping a user authenticated, requiring the same secure storage discipline as any other sensitive credential.</li>
 <li><strong>Device binding</strong> — an attempt to tie an authentication session to a specific device, often implemented (insecurely) only on the client side.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A mobile app's backend API is subject to exactly the same vulnerability classes covered in Path 11 and Path 21 — the mobile-specific challenge is reaching that traffic, not a fundamentally different set of vulnerabilities once you can.</li>
 <li>Hardcoded API keys, insecurely-stored refresh tokens, and client-side-only device binding are common mobile-specific findings within this broader API-security frame.</li>
@@ -155,7 +169,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/ios-security-basics.html">iOS App Security Basics</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">← Intercepting Mobile Traffic</a><a href="/lesson/13-mobile-security/ios-security-basics.html">iOS App Security Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

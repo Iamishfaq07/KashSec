@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,36 +119,50 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a> · OSINT Tools, Deep Dive</nav>
-    <div class="md" id="content"><article><h1>OSINT Tools, Deep Dive</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 14: Ethical Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/14-ethical-hacking/what-is-eh.html">14.1 What ethical hacking really is</a></li><li><a href="/lesson/14-ethical-hacking/rules-of-engagement-deep-dive.html">14.2 Rules of Engagement, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/the-5-phases.html">14.3 The 5 phases</a></li><li><a href="/lesson/14-ethical-hacking/pentest-methodologies-standards.html">14.4 Pentest Methodologies &amp; Standards</a></li><li><a href="/lesson/14-ethical-hacking/recon.html">14.5 Phase 1: Reconnaissance</a></li><li><a href="/lesson/14-ethical-hacking/osint-tools-deep-dive.html" aria-current="page">14.6 OSINT Tools, Deep Dive</a></li><li><a href="/lesson/14-ethical-hacking/scan-enumerate.html">14.7 Phase 2: Scan &amp; enumerate</a></li><li><a href="/lesson/14-ethical-hacking/vulnerability-scanning-tools.html">14.8 Vulnerability Scanning Tools</a></li><li><a href="/lesson/14-ethical-hacking/exploitation.html">14.9 Phase 3: Exploitation</a></li><li><a href="/lesson/14-ethical-hacking/exploit-development-basics.html">14.10 Exploit Development Basics</a></li><li><a href="/lesson/14-ethical-hacking/post-exploitation.html">14.11 Phase 4: Post-exploitation</a></li><li><a href="/lesson/14-ethical-hacking/privilege-escalation-methodology.html">14.12 Privilege Escalation Methodology</a></li><li><a href="/lesson/14-ethical-hacking/lateral-movement-techniques.html">14.13 Lateral Movement Techniques</a></li><li><a href="/lesson/14-ethical-hacking/pivoting-and-tunneling.html">14.14 Pivoting &amp; Tunneling</a></li><li><a href="/lesson/14-ethical-hacking/reporting.html">14.15 Phase 5: Reporting</a></li><li><a href="/lesson/14-ethical-hacking/red-team-vs-pentest.html">14.16 Red Team vs. Penetration Testing</a></li><li><a href="/lesson/14-ethical-hacking/social-engineering-in-pentests.html">14.17 Social Engineering in Pentests</a></li><li><a href="/lesson/14-ethical-hacking/wireless-pentesting-basics.html">14.18 Wireless Pentesting Basics</a></li><li><a href="/lesson/14-ethical-hacking/purple-teaming-basics.html">14.19 Purple Teaming Basics</a></li><li><a href="/lesson/14-ethical-hacking/eh-roadmap.html">14.20 Your ethical-hacking path</a></li><li><a href="/lesson/14-ethical-hacking/advanced-exploitation-lab.html">14.21 Advanced Exploitation Lab</a></li><li><a href="/lesson/14-ethical-hacking/metasploit-lab.html">14.22 Metasploit Practical Lab</a></li><li><a href="/lesson/14-ethical-hacking/practical-recon-lab.html">14.23 Practical Reconnaissance Lab</a></li><li><a href="/lesson/14-ethical-hacking/reporting-lab.html">14.24 Reporting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/14-ethical-hacking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 14: Ethical Hacking</a> &nbsp;·&nbsp; Sub-lesson 14.6 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>OSINT Tools, Deep Dive</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#osint-as-reconnaissance-not-just-curiosity">OSINT as reconnaissance, not just curiosity</a></li><li><a href="#people-focused-osint">People-focused OSINT</a></li><li><a href="#infrastructure-focused-osint">Infrastructure-focused OSINT</a></li><li><a href="#google-dorking-briefly-formalized">Google dorking, briefly formalized</a></li><li><a href="#why-passive-recon-matters-specifically">Why passive recon matters specifically</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The recon lesson introduced OSINT tools like crt.sh and Shodan by name. This lesson goes deeper into the actual OSINT methodology and additional tools, directly connecting to Path 09's digital-footprint material from the opposite perspective — this time, you're the one doing the gathering.</p>
-<h2>OSINT as reconnaissance, not just curiosity</h2>
+<h2 id="osint-as-reconnaissance-not-just-curiosity">OSINT as reconnaissance, not just curiosity</h2>
 <p><strong>OSINT (Open Source Intelligence)</strong> gathering is the systematic collection of publicly available information about a target — directly the professional, authorized application of the exact aggregation-risk concept Path 09 taught individuals to be wary of about their own digital footprint. Everything that made an individual's oversharing dangerous in Path 09 makes an organization's oversharing exploitable here.</p>
-<h2>People-focused OSINT</h2>
+<h2 id="people-focused-osint">People-focused OSINT</h2>
 <ul>
 <li><strong>Employee enumeration</strong> — LinkedIn and company "About us" pages reveal employee names and roles, useful for both technical reconnaissance (guessing email address formats) and social engineering pretext development (covered in this path's dedicated lesson)</li>
 <li><strong>Metadata in published documents</strong> — PDFs, Word documents, and images published by an organization frequently retain metadata (directly connecting to Path 19's EXIF CTF challenge) revealing internal usernames, software versions, and sometimes internal file paths</li>
 <li><strong>Breach data</strong> — checking whether an organization's employee email addresses appear in known breaches (Have I Been Pwned, from Path 00) reveals potentially reused, exposed credentials worth testing during a later phase (with explicit RoE authorization, per the previous lesson)</li>
 </ul>
-<h2>Infrastructure-focused OSINT</h2>
+<h2 id="infrastructure-focused-osint">Infrastructure-focused OSINT</h2>
 <ul>
 <li><strong>Certificate transparency logs</strong> (crt.sh, from the recon lesson) — reveal every subdomain a certificate authority has ever issued a certificate for, often exposing internal or staging subdomains never meant to be publicly known</li>
 <li><strong>Shodan and Censys</strong> — search engines indexing internet-connected devices and services, letting a researcher find an organization's exposed infrastructure without ever sending a single packet to the target directly</li>
 <li><strong>GitHub and code repository search</strong> — searching for an organization's name or domain across public code repositories frequently reveals accidentally committed credentials or internal configuration details, directly connecting to Path 04's secure-coding lesson's warning about hardcoded secrets ending up in version control</li>
 </ul>
-<h2>Google dorking, briefly formalized</h2>
+<h2 id="google-dorking-briefly-formalized">Google dorking, briefly formalized</h2>
 <p>Advanced search operators (<code>site:</code>, <code>filetype:</code>, <code>intitle:</code>) let a researcher find specific, sometimes sensitive content indexed by search engines that an organization never intended to be easily discoverable — genuinely one of the oldest OSINT techniques, still surprisingly effective against organizations that haven't reviewed what search engines have actually indexed about them.</p>
-<h2>Why passive recon matters specifically</h2>
+<h2 id="why-passive-recon-matters-specifically">Why passive recon matters specifically</h2>
 <p>Every technique in this lesson is <strong>passive</strong> — gathering information without ever directly interacting with the target's own systems, meaning it typically requires no special authorization at all (it's already public), unlike the active scanning covered in the scan-and-enumerate lesson. This distinction genuinely matters for RoE scoping (from the previous lesson): passive OSINT often happens before formal authorization is even finalized, since it involves no direct interaction with the target whatsoever.</p>
 <p>Why might certificate transparency logs (crt.sh) reveal subdomains an organization never intended to be publicly discoverable?</p>
-<details><summary>Show answer</summary>Modern web browsers require publicly trusted TLS certificates (from Path 06) to be logged in public certificate transparency logs as a security measure, specifically so anyone can audit which certificates have been issued for which domains — a genuinely good security practice for detecting fraudulently issued certificates, but with a side effect: every subdomain that's ever had a certificate issued for it, including internal admin panels, staging environments, or forgotten legacy services never meant for public awareness, becomes permanently, publicly discoverable through these logs. An organization might believe <code>staging-admin.example.com</code> is obscure and effectively hidden simply because it's not linked from anywhere public, but the moment a certificate was issued for it, that assumption of obscurity was already false — exactly the kind of gap systematic OSINT recon is specifically designed to find.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Modern web browsers require publicly trusted TLS certificates (from Path 06) to be logged in public certificate transparency logs as a security measure, specifically so anyone can audit which certificates have been issued for which domains — a genuinely good security practice for detecting fraudulently issued certificates, but with a side effect: every subdomain that's ever had a certificate issued for it, including internal admin panels, staging environments, or forgotten legacy services never meant for public awareness, becomes permanently, publicly discoverable through these logs. An organization might believe <code>staging-admin.example.com</code> is obscure and effectively hidden simply because it's not linked from anywhere public, but the moment a certificate was issued for it, that assumption of obscurity was already false — exactly the kind of gap systematic OSINT recon is specifically designed to find.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>OSINT (Open Source Intelligence)</strong> — systematically gathering publicly available information about a target.</li>
 <li><strong>Passive reconnaissance</strong> — gathering information without directly interacting with the target's own systems.</li>
 <li><strong>Google dorking</strong> — using advanced search operators to find specific, sometimes unintentionally exposed content.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>OSINT applies Path 09's aggregation-risk lesson from the attacker's authorized perspective, systematically gathering an organization's publicly discoverable exposure.</li>
 <li>People-focused OSINT (employee enumeration, document metadata, breach data) and infrastructure-focused OSINT (certificate transparency, Shodan, code repository search) cover the two major categories.</li>
@@ -156,7 +170,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/14-ethical-hacking/scan-enumerate.html">Scanning &amp; enumeration</a></p>
 <nav class="pager"><a href="/lesson/14-ethical-hacking/recon.html">← Phase 1: Reconnaissance</a><a href="/lesson/14-ethical-hacking/scan-enumerate.html">Phase 2: Scan &amp; enumerate →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,45 +119,60 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Zero Trust for Remote &amp; Hybrid Work</nav>
-    <div class="md" id="content"><article><h1>Zero Trust for Remote &amp; Hybrid Work</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html" aria-current="page">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.16 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 16 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Zero Trust for Remote &amp; Hybrid Work</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-remote-work-exposed-the-perimeter-model-s-failure-first">Why remote work exposed the perimeter model's failure first</a></li><li><a href="#applying-the-full-stack-to-a-remote-employee">Applying the full stack to a remote employee</a></li><li><a href="#split-tunneling-and-the-temptation-to-cut-corners">Split tunneling and the temptation to cut corners</a></li><li><a href="#hands-on-lab-design-a-remote-access-policy">🧪 Hands-on lab — design a remote access policy</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Zero Trust and remote work grew up together — the perimeter-based model this path opened by describing was already breaking under a distributed workforce before it fully collapsed. This lesson pulls together how the pieces you've already learned combine specifically for remote and hybrid employees.</p>
 <p>:::</p>
-<h2>Why remote work exposed the perimeter model's failure first</h2>
+<h2 id="why-remote-work-exposed-the-perimeter-model-s-failure-first">Why remote work exposed the perimeter model's failure first</h2>
 <p>The what-is-Zero-Trust lesson opened this path by explaining why the perimeter model broke. Remote work is where that break became impossible to ignore: a home network, a coffee shop Wi-Fi, and a corporate office are not meaningfully different trust zones once "inside the corporate network" stops being a coherent concept at all — remote work simply made that reality visible faster than anything else could have.</p>
-<h2>Applying the full stack to a remote employee</h2>
+<h2 id="applying-the-full-stack-to-a-remote-employee">Applying the full stack to a remote employee</h2>
 <ul>
 <li><strong>Identity</strong> — the same MFA and conditional access from the identity-as-perimeter lesson, with location and network signals (an unfamiliar country, an anonymizing VPN) feeding directly into risk-based access decisions</li>
 <li><strong>Device posture</strong> — arguably more important for remote work than office work, since a remote device is never physically inspectable and personal devices are more likely to be involved (BYOD scenarios), making the device-trust-posture lesson's checks the primary signal of whether a device can be trusted at all</li>
 <li><strong>ZTNA over VPN</strong> — the ZTNA vs. VPN lesson's argument applies most visibly here: a remote employee gets access to the specific applications they need, never a foothold on the broader corporate network, regardless of which network their laptop happens to be connected to</li>
 <li><strong>Continuous verification</strong> — a session that starts on a trusted home network and later shows signs of a SIM-swap-enabled account takeover, or an impossible-travel login pattern, gets caught by the same adaptive, in-session risk evaluation the continuous-verification lesson covered — remote work has no "physical office" fallback signal, making this layer do more work than it might in a hybrid scenario</li>
 </ul>
-<h2>Split tunneling and the temptation to cut corners</h2>
+<h2 id="split-tunneling-and-the-temptation-to-cut-corners">Split tunneling and the temptation to cut corners</h2>
 <p>A common remote-work shortcut: <strong>split tunneling</strong>, where only traffic destined for corporate resources routes through the secure connection, and everything else (personal browsing, other services) goes directly to the internet unmonitored. This is efficient, but it recreates a version of the implicit-trust gap the common-pitfalls lesson warned about — the device itself may still be compromised through that unmonitored traffic, and a Zero Trust architecture that only verifies the corporate-bound portion of a session is only partially applying its own principles.</p>
 <p>:::challenge Evaluate a hybrid policy
 A company gives office-based employees streamlined, low-friction access (device checks run once per day) but requires remote employees to re-verify device posture and re-authenticate every two hours, reasoning that remote work is inherently riskier.</p>
 <details><summary>Hint</summary>Does "inside the office" actually provide a meaningfully different trust signal than "at home," under the Zero Trust principles this entire path has built? What does treating them differently imply about the architecture?</details>
-<details><summary>Show answer</summary>This policy quietly reintroduces the perimeter model this path opened by rejecting — it treats physical office location as an implicit trust signal, exactly the assumption Zero Trust exists to remove. A consistent architecture applies the same continuous, risk-based verification cadence regardless of location, adjusting frequency based on *actual risk signals* (an anomalous login pattern, a failed device posture check, unusual data access) rather than a blanket assumption that "in the building" is inherently safer. If the office network genuinely offers stronger real signals — say, a managed, monitored corporate network with no BYOD — that's a legitimate input to the risk score, but it should be evaluated the same way for every user, not applied as a flat, location-based double standard.</details><h2>🧪 Hands-on lab — design a remote access policy</h2>
+<details><summary>Show answer</summary>This policy quietly reintroduces the perimeter model this path opened by rejecting — it treats physical office location as an implicit trust signal, exactly the assumption Zero Trust exists to remove. A consistent architecture applies the same continuous, risk-based verification cadence regardless of location, adjusting frequency based on *actual risk signals* (an anomalous login pattern, a failed device posture check, unusual data access) rather than a blanket assumption that "in the building" is inherently safer. If the office network genuinely offers stronger real signals — say, a managed, monitored corporate network with no BYOD — that's a legitimate input to the risk score, but it should be evaluated the same way for every user, not applied as a flat, location-based double standard.</details><h2 id="hands-on-lab-design-a-remote-access-policy">🧪 Hands-on lab — design a remote access policy</h2>
 <p>Sketch a remote-work access policy using at least four techniques from this path (identity, device posture, ZTNA, continuous verification) and explicitly note where, if anywhere, it treats remote and office-based access differently — and justify each difference with a real risk signal rather than location alone.</p>
 <ol>
 <li>Why did remote work expose the perimeter model's weaknesses before other factors did?</li>
 <li>What's the risk of split tunneling in a Zero Trust remote-access design?</li>
 <li>Why is treating "in the office" as inherently more trustworthy than "remote" inconsistent with Zero Trust principles?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Split tunneling</strong> — routing only corporate-destined traffic through a secure connection while other traffic bypasses it unmonitored</li>
 <li><strong>BYOD (Bring Your Own Device)</strong> — employees using personally-owned devices for work, common in remote settings and requiring the same posture verification as corporate-managed devices</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Remote and hybrid work isn't a special case Zero Trust needs a separate model for — it's close to the scenario the architecture was built around from the start, and applying the full stack (identity, device posture, ZTNA, continuous verification) consistently, regardless of physical location, is what actually delivers on the never-trust-always-verify principle. Any policy that quietly trusts "in the office" more than "at home" without a specific risk signal justifying it has reintroduced the exact perimeter assumption this path opened by explaining had already broken.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://www.cisa.gov/zero-trust-maturity-model">CISA Zero Trust Maturity Model</a> — remote workforce considerations across all five pillars</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">← Common Zero Trust Pitfalls</a><a href="/lesson/24-zero-trust/zero-trust-careers.html">Zero Trust Careers &amp; Certifications →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,35 +119,49 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · API Security Standards &amp; Frameworks</nav>
-    <div class="md" id="content"><article><h1>API Security Standards &amp; Frameworks</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html" aria-current="page">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.6 &nbsp;·&nbsp; <time datetime="2026-09-23">Updated Sep 23, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>API Security Standards &amp; Frameworks</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-one-checklist-isn-t-the-whole-picture">Why one checklist isn't the whole picture</a></li><li><a href="#owasp-api-security-top-10-vs-owasp-asvs">OWASP API Security Top 10 vs. OWASP ASVS</a></li><li><a href="#nist-guidance-for-api-security">NIST guidance for API security</a></li><li><a href="#industry-specific-requirements-touching-apis-directly">Industry-specific requirements touching APIs directly</a></li><li><a href="#openapi-swagger-as-a-security-relevant-artifact-not-just-documentation">OpenAPI/Swagger as a security-relevant artifact, not just documentation</a></li><li><a href="#choosing-which-framework-actually-matters-for-your-context">Choosing which framework actually matters for your context</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The OWASP API Top 10 lesson gave you the shared vocabulary for API risk categories. This lesson covers the broader landscape of standards and frameworks that vocabulary sits within — directly connecting to Path 23's GRC/Compliance path, since API security increasingly intersects with formal compliance requirements, not just technical best practice.</p>
-<h2>Why one checklist isn't the whole picture</h2>
+<h2 id="why-one-checklist-isn-t-the-whole-picture">Why one checklist isn't the whole picture</h2>
 <p>The OWASP API Top 10 is genuinely excellent for prioritizing the most common, highest-impact vulnerability categories — but it's deliberately scoped narrowly to vulnerability categories, not the full lifecycle of building, operating, and governing APIs securely at organizational scale. Several complementary frameworks fill in the parts the Top 10 doesn't cover.</p>
-<h2>OWASP API Security Top 10 vs. OWASP ASVS</h2>
+<h2 id="owasp-api-security-top-10-vs-owasp-asvs">OWASP API Security Top 10 vs. OWASP ASVS</h2>
 <p>Directly connecting to Path 11's coverage: the <strong>OWASP Application Security Verification Standard (ASVS)</strong> provides a much more granular, testable set of security requirements applicable across web applications generally, including a dedicated API-specific chapter — where the API Top 10 tells you <em>what categories of risk exist</em>, ASVS gives you specific, checkable requirements ("verify that all API responses contain a Content-Type header matching the actual content") suitable for a formal security review or audit checklist.</p>
 <p><strong>ASVS 5.0.0</strong> is the current stable edition as of September 2026. Requirement identifiers can move between editions, so a report should name the full version with a requirement, such as <code>v5.0.0-1.2.5</code>, rather than citing an unversioned number. Check the <a href="https://owasp.org/projects/asvs">official ASVS project page</a> before reusing an older checklist.</p>
-<h2>NIST guidance for API security</h2>
+<h2 id="nist-guidance-for-api-security">NIST guidance for API security</h2>
 <p>The <strong>NIST Cybersecurity Framework</strong> and related NIST publications (directly connecting to Path 23's GRC coverage of NIST frameworks generally) don't provide API-specific technical checklists the way OWASP does, but they provide the broader risk-management structure many regulated organizations are required to demonstrate compliance against — meaning API security work at a regulated organization (finance, healthcare, government contracting) often needs to be explicitly mapped back to NIST controls, not just to OWASP categories, to satisfy an auditor.</p>
-<h2>Industry-specific requirements touching APIs directly</h2>
+<h2 id="industry-specific-requirements-touching-apis-directly">Industry-specific requirements touching APIs directly</h2>
 <ul>
 <li><strong>PCI-DSS</strong> — directly connecting to Path 23's compliance coverage: any API handling payment card data falls under PCI-DSS requirements, including specific mandates around encryption in transit, access logging, and regular vulnerability scanning that apply on top of general API security best practice</li>
 <li><strong>HIPAA</strong> — APIs handling healthcare data (increasingly common given health-tech's API-first architecture patterns) carry specific requirements around access controls and audit logging that exceed general API security guidance</li>
 <li><strong>GDPR/data protection regulations</strong> — an API that returns more personal data than a request genuinely needs (directly connecting to the OWASP API3 "Excessive Data Exposure" category) isn't just a security best-practice violation, it's potentially a genuine regulatory violation with real financial penalty exposure</li>
 </ul>
-<h2>OpenAPI/Swagger as a security-relevant artifact, not just documentation</h2>
+<h2 id="openapi-swagger-as-a-security-relevant-artifact-not-just-documentation">OpenAPI/Swagger as a security-relevant artifact, not just documentation</h2>
 <p>Directly connecting to the api-testing lesson's tooling coverage: the <strong>OpenAPI Specification</strong> (formerly Swagger) — the standard, machine-readable format for describing an API's endpoints, parameters, and responses — increasingly serves double duty as a security artifact. Automated security scanning tools can consume an OpenAPI spec directly to generate test cases systematically, and a genuinely accurate, complete spec functions as a form of the API inventory the shadow-and-zombie-APIs lesson described, making "what does our API actually expose" a documented, verifiable fact rather than tribal knowledge.</p>
-<h2>Choosing which framework actually matters for your context</h2>
+<h2 id="choosing-which-framework-actually-matters-for-your-context">Choosing which framework actually matters for your context</h2>
 <p>A genuinely important practical point: OWASP API Top 10, ASVS, NIST, and industry-specific regulations aren't competing alternatives to choose between — a well-run API security program typically uses OWASP's categories for day-to-day technical prioritization, ASVS for structured review checklists, and NIST/industry regulations for the compliance mapping a regulated organization's auditors will specifically require. Treating this as "which one framework should we adopt" rather than "how do these layer together" is a common early-career misunderstanding this lesson aims to correct directly.</p>
 <p>Why might an organization handling payment card data need to satisfy both the OWASP API Top 10 and PCI-DSS requirements, rather than treating OWASP compliance as sufficient on its own?</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>OWASP ASVS</strong> — a granular, testable set of security requirements for web and API applications, complementary to the Top 10's category-level framing.</li>
 <li><strong>OpenAPI Specification</strong> — the standard machine-readable format for describing an API, increasingly used as a security and inventory artifact.</li>
 <li><strong>Compliance mapping</strong> — translating technical security findings and controls into the specific language a regulatory framework's auditors require.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>The OWASP API Top 10 provides essential vocabulary and prioritization but isn't the whole picture — ASVS provides granular, testable requirements, NIST provides broader risk-management structure regulated organizations must demonstrate, and industry-specific regulations (PCI-DSS, HIPAA, GDPR) carry direct legal weight beyond best practice. These frameworks layer together rather than compete, and the OpenAPI Specification increasingly functions as both documentation and a security/inventory artifact.</p>
 <h3>References</h3>
 <ul>
@@ -156,7 +170,8 @@
 <li><a href="https://www.openapis.org/">OpenAPI Specification</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/owasp-api-top-10.html">← OWASP API Top 10 (2023)</a><a href="/lesson/21-api-security/authn-authz-apis.html">Authentication &amp; Authorization in APIs →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

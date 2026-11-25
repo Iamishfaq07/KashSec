@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,46 +119,61 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Common Zero Trust Pitfalls</nav>
-    <div class="md" id="content"><article><h1>Common Zero Trust Pitfalls</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html" aria-current="page">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.15 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Common Zero Trust Pitfalls</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#pitfall-1-zero-trust-as-a-product-purchase-not-an-architecture">Pitfall 1: &quot;Zero Trust&quot; as a product purchase, not an architecture</a></li><li><a href="#pitfall-2-exempting-privileged-or-trusted-users">Pitfall 2: Exempting privileged or &quot;trusted&quot; users</a></li><li><a href="#pitfall-3-legacy-systems-as-a-permanent-excuse">Pitfall 3: Legacy systems as a permanent excuse</a></li><li><a href="#pitfall-4-treating-internal-traffic-as-implicitly-trusted-anyway">Pitfall 4: Treating internal traffic as implicitly trusted anyway</a></li><li><a href="#pitfall-5-no-plan-for-third-parties">Pitfall 5: No plan for third parties</a></li><li><a href="#pitfall-6-measuring-rollout-by-things-deployed-instead-of-risk-reduced">Pitfall 6: Measuring rollout by &quot;things deployed&quot; instead of risk reduced</a></li><li><a href="#hands-on-lab-pitfall-proof-a-rollout-announcement">🧪 Hands-on lab — pitfall-proof a rollout announcement</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now covered the full technical scope of Zero Trust across identity, devices, networks, applications, and data. This lesson covers where real rollouts actually go wrong — the gap between the architecture as designed and the architecture as it ends up deployed under real organizational pressure.</p>
 <p>:::</p>
-<h2>Pitfall 1: "Zero Trust" as a product purchase, not an architecture</h2>
+<h2 id="pitfall-1-zero-trust-as-a-product-purchase-not-an-architecture">Pitfall 1: "Zero Trust" as a product purchase, not an architecture</h2>
 <p>Buying a vendor's "Zero Trust" product suite doesn't automatically produce a Zero Trust architecture — the maturity model lesson's whole point is that maturity is assessed pillar by pillar, and a product can genuinely strengthen one pillar (say, ZTNA for network access) while leaving others (data classification, privileged access) completely untouched. Organizations that treat a single purchase as "done" typically end up with an uneven, exploitable maturity profile exactly like the imbalance covered in that lesson's worked example.</p>
-<h2>Pitfall 2: Exempting privileged or "trusted" users</h2>
+<h2 id="pitfall-2-exempting-privileged-or-trusted-users">Pitfall 2: Exempting privileged or "trusted" users</h2>
 <p>Covered directly in the PAM lesson: administrators and executives are disproportionately likely to be granted exemptions from MFA, device posture checks, or conditional access "for convenience" — turning the accounts capable of the most damage into the ones with the least scrutiny, exactly backwards from what the risk profile calls for.</p>
-<h2>Pitfall 3: Legacy systems as a permanent excuse</h2>
+<h2 id="pitfall-3-legacy-systems-as-a-permanent-excuse">Pitfall 3: Legacy systems as a permanent excuse</h2>
 <p>Real environments contain systems that genuinely can't support modern authentication or Zero Trust tooling — the OT/ICS path covers an entire category of this problem. The pitfall isn't acknowledging that constraint, it's letting "this system can't do Zero Trust" become the justification for never revisiting it, rather than building compensating controls (network isolation, strict access chokepoints) around the systems that genuinely can't be brought current.</p>
-<h2>Pitfall 4: Treating internal traffic as implicitly trusted anyway</h2>
+<h2 id="pitfall-4-treating-internal-traffic-as-implicitly-trusted-anyway">Pitfall 4: Treating internal traffic as implicitly trusted anyway</h2>
 <p>The API-security lesson covered this directly: a Zero Trust rollout that carefully secures the perimeter and user access, but still lets internal service-to-service traffic flow without verification, has only moved the perimeter — not actually eliminated implicit trust.</p>
-<h2>Pitfall 5: No plan for third parties</h2>
+<h2 id="pitfall-5-no-plan-for-third-parties">Pitfall 5: No plan for third parties</h2>
 <p>The third-party-risk lesson's entire premise: Zero Trust controls built for the employee population, with vendor and contractor access handled through an old-model shortcut (a shared VPN credential, standing unreviewed access), leaves exactly the population most likely to be under-scrutinized as a wide-open gap.</p>
-<h2>Pitfall 6: Measuring rollout by "things deployed" instead of risk reduced</h2>
+<h2 id="pitfall-6-measuring-rollout-by-things-deployed-instead-of-risk-reduced">Pitfall 6: Measuring rollout by "things deployed" instead of risk reduced</h2>
 <p>A rollout can report impressive-sounding progress — "MFA deployed to 100% of users," "ZTNA replacing VPN for 80% of applications" — while the maturity model's Data pillar sits untouched at Traditional. Real progress tracking needs the pillar-by-pillar view from the maturity model lesson, not a single feel-good adoption percentage.</p>
 <p>:::challenge Diagnose a rollout
 An organization proudly reports: "Zero Trust rollout complete — MFA on all accounts, ZTNA fully replacing VPN, and micro-segmentation deployed across the data center." Six months later, they suffer a significant data breach originating from a compromised third-party vendor's shared support credential, which had standing access to an internal reporting database with no monitoring or expiration.</p>
 <details><summary>Hint</summary>Which specific pitfall from this lesson does this scenario match, and why did the organization's confident "complete" announcement fail to catch it?</details>
-<details><summary>Show answer</summary>This is Pitfall 5 (no plan for third parties) compounding with Pitfall 6 (measuring by deployment, not risk). The organization's rollout was genuinely strong across identity, network, and segmentation for its own workforce — but "complete" was declared based on internal-facing metrics that never accounted for the third-party population at all. A shared, standing, unmonitored vendor credential is precisely the old-model shortcut the third-party-risk lesson warned bypasses every control built for employees. A maturity-model-style pillar assessment, applied honestly and including third-party access as part of the Identity pillar's scope, would have surfaced this gap before an attacker did.</details><h2>🧪 Hands-on lab — pitfall-proof a rollout announcement</h2>
+<details><summary>Show answer</summary>This is Pitfall 5 (no plan for third parties) compounding with Pitfall 6 (measuring by deployment, not risk). The organization's rollout was genuinely strong across identity, network, and segmentation for its own workforce — but "complete" was declared based on internal-facing metrics that never accounted for the third-party population at all. A shared, standing, unmonitored vendor credential is precisely the old-model shortcut the third-party-risk lesson warned bypasses every control built for employees. A maturity-model-style pillar assessment, applied honestly and including third-party access as part of the Identity pillar's scope, would have surfaced this gap before an attacker did.</details><h2 id="hands-on-lab-pitfall-proof-a-rollout-announcement">🧪 Hands-on lab — pitfall-proof a rollout announcement</h2>
 <p>Take the "complete" rollout announcement from the challenge above and rewrite it as an honest, pillar-by-pillar status update that would have surfaced the third-party gap before it became a breach.</p>
 <ol>
 <li>Why is buying Zero Trust products not the same as achieving a mature Zero Trust architecture?</li>
 <li>Which pitfall does exempting privileged accounts from MFA represent, and why is it especially dangerous?</li>
 <li>Why can "percentage of users with MFA deployed" be a misleading measure of overall Zero Trust progress?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Implicit trust gap</strong> — any place a Zero Trust architecture still assumes trust without verification, often hiding behind a "that's just internal traffic" or "that's just a trusted admin" justification</li>
 <li><strong>Adoption metric vs. risk metric</strong> — the difference between measuring how much technology was deployed and measuring how much actual risk was reduced</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Nearly every real Zero Trust failure traces back to an exemption that made sense in isolation — for a privileged user, a legacy system, internal traffic, or a trusted vendor — and became the actual attack path precisely because it was exempted from the scrutiny applied everywhere else. Avoiding these pitfalls means applying the maturity model's pillar-by-pillar honesty consistently, including to the populations and traffic easiest to overlook, rather than declaring victory once the visible, easy-to-measure parts of the rollout are done.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207 — Zero Trust Architecture</a> — includes discussion of common implementation gaps</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">← Analytics &amp; Monitoring for Zero Trust</a><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">Zero Trust for Remote &amp; Hybrid Work →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

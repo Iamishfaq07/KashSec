@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,57 +119,71 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · See traffic with Wireshark</nav>
-    <div class="md" id="content"><article><h1>Wireshark &amp; packet analysis</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html" aria-current="page">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.3 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Wireshark &amp; packet analysis</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-wireshark-actually-does">What Wireshark actually does</a></li><li><a href="#starting-a-capture">Starting a capture</a></li><li><a href="#reading-the-packet-list">Reading the packet list</a></li><li><a href="#the-three-pane-view">The three-pane view</a></li><li><a href="#display-filters-finding-the-needle-in-the-haystack">Display filters — finding the needle in the haystack</a></li><li><a href="#following-a-tcp-stream">Following a TCP stream</a></li><li><a href="#the-critical-lesson-why-encryption-matters-made-visceral">The critical lesson: why encryption matters, made visceral</a></li><li><a href="#analysing-pre-captured-files-pcap">Analysing pre-captured files (.pcap)</a></li><li><a href="#common-things-security-analysts-look-for-in-captures">Common things security analysts look for in captures</a></li><li><a href="#capture-filters-vs-display-filters-a-distinction-that-trips-up-beginners">Capture filters vs display filters — a distinction that trips up beginners</a></li><li><a href="#statistics-menu-the-bird-s-eye-view">Statistics menu — the bird's-eye view</a></li><li><a href="#command-line-packet-capture-tshark-and-tcpdump">Command-line packet capture — tshark and tcpdump</a></li><li><a href="#lab-capture-and-analyse-your-own-traffic">🧪 Lab — Capture and analyse your own traffic</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>If Nmap tells you <em>what's</em> on a network, <strong>Wireshark</strong> shows you <em>exactly what's happening on the wire</em>, packet by packet. It's the microscope of network security — indispensable for both attackers and defenders.</p>
-<h2>What Wireshark actually does</h2>
+<h2 id="what-wireshark-actually-does">What Wireshark actually does</h2>
 <p>Wireshark <strong>captures</strong> raw network traffic passing through a network interface and displays it in human-readable form, letting you inspect every layer of every packet — from the Ethernet frame up through IP, TCP/UDP, all the way to the application-layer protocol itself (HTTP, DNS, etc).</p>
-<h2>Starting a capture</h2>
-<pre><code class="language-bash"># Launch Wireshark (needs elevated privileges to capture):
+<h2 id="starting-a-capture">Starting a capture</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Launch Wireshark (needs elevated privileges to capture):
 sudo wireshark
-</code></pre>
+</code></pre></div>
 <ol>
 <li>On launch, you'll see a list of available network interfaces (eth0, wlan0, etc.), each showing live traffic activity as a little heartbeat graph.</li>
 <li>Double-click an interface to start capturing immediately.</li>
 <li>Generate some traffic (browse a site, ping something) and watch packets flood in.</li>
 <li>Click the red square (■) to stop the capture.</li>
 </ol>
-<h2>Reading the packet list</h2>
-<pre><code>No.  Time      Source           Destination      Protocol  Length  Info
+<h2 id="reading-the-packet-list">Reading the packet list</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>No.  Time      Source           Destination      Protocol  Length  Info
 1    0.000000  192.168.1.5      93.184.216.34    TCP       74      54123 → 443 [SYN]
 2    0.021340  93.184.216.34    192.168.1.5      TCP       74      443 → 54123 [SYN, ACK]
 3    0.021390  192.168.1.5      93.184.216.34    TCP       66      54123 → 443 [ACK]
-</code></pre>
+</code></pre></div>
 <p>Recognise that? It's the <strong>TCP three-way handshake</strong> from Path 02, now visible with your own eyes, packet by packet, exactly as it happens.</p>
-<h2>The three-pane view</h2>
+<h2 id="the-three-pane-view">The three-pane view</h2>
 <p>Clicking any packet in the top pane populates the middle pane with an <strong>expandable tree</strong> — click the arrow next to "Transmission Control Protocol" to see every TCP field (source port, destination port, flags, sequence numbers) exactly as they exist in the real packet. This is the single best way to <em>actually</em> internalise the protocol concepts from Path 02, rather than just reading about them.</p>
-<h2>Display filters — finding the needle in the haystack</h2>
+<h2 id="display-filters-finding-the-needle-in-the-haystack">Display filters — finding the needle in the haystack</h2>
 <p>A live capture can have thousands of packets in seconds. <strong>Display filters</strong> narrow what you see:</p>
-<pre><code>http                          # only HTTP traffic
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>http                          # only HTTP traffic
 dns                           # only DNS queries/responses
 tcp.port == 443               # only traffic on port 443
 ip.addr == 192.168.1.5        # only traffic to/from this IP
 tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0   # only SYN packets (connection attempts)
 http.request.method == "POST" # only HTTP POST requests
 frame contains "password"      # packets containing this string anywhere
-</code></pre>
+</code></pre></div>
 <p>Type these directly into the filter bar at the top. Wireshark's filter language is powerful and precise — you'll build fluency with regular practice.</p>
-<h2>Following a TCP stream</h2>
+<h2 id="following-a-tcp-stream">Following a TCP stream</h2>
 <p>Right-click any packet → <strong>Follow → TCP Stream</strong> reassembles an entire conversation (all the packets belonging to one connection) into a single readable view — showing exactly what was sent and received, in order, both directions colour-coded.</p>
 <p>This is enormously useful for understanding <strong>unencrypted</strong> protocols — HTTP, FTP, Telnet, plain SMTP — where you can literally read the entire conversation, including any credentials sent in plaintext.</p>
-<h2>The critical lesson: why encryption matters, made visceral</h2>
-<pre><code class="language-bash"># Set up a deliberately unencrypted FTP or HTTP login form test (in your own lab)
+<h2 id="the-critical-lesson-why-encryption-matters-made-visceral">The critical lesson: why encryption matters, made visceral</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Set up a deliberately unencrypted FTP or HTTP login form test (in your own lab)
 # then capture the traffic and Follow → TCP Stream
-</code></pre>
+</code></pre></div>
 <p>If you capture traffic to an HTTP (not HTTPS) login form, or a plain FTP login, you will see the <strong>actual username and password in cleartext</strong>, sitting right there in the packet bytes. This single exercise makes Path 02's "why TLS/HTTPS matters" lesson concrete in a way no explanation ever fully achieves — seeing a real password sitting unencrypted in a packet capture is a formative moment for most security learners.</p>
 <p>Capturing traffic on a network you don't own or lack authorization to monitor is illegal in most places — exactly the legal boundary from Path 01. Always practise on your own lab traffic, your own home network, or explicitly-provided training captures (like the sample <code>.pcap</code> files linked below).</p>
-<h2>Analysing pre-captured files (.pcap)</h2>
+<h2 id="analysing-pre-captured-files-pcap">Analysing pre-captured files (.pcap)</h2>
 <p>You don't always need to capture live — Wireshark opens saved capture files (<code>.pcap</code>/<code>.pcapng</code>) from anywhere, including ones shared for training, or evidence from a real incident (a core skill in digital forensics, Path 16.7):</p>
-<pre><code class="language-bash">wireshark suspicious-traffic.pcap
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">wireshark suspicious-traffic.pcap
+</code></pre></div>
 <p>Numerous sites provide free, legal sample captures specifically for learning — including deliberately malicious traffic samples for practising detection (linked below).</p>
-<h2>Common things security analysts look for in captures</h2>
+<h2 id="common-things-security-analysts-look-for-in-captures">Common things security analysts look for in captures</h2>
 <ul>
 <li><strong>Plaintext credentials</strong> in unencrypted protocols (as above).</li>
 <li><strong>Unusual destination IPs/domains</strong> — traffic to known-malicious infrastructure, or simply unexpected countries/ASNs for a given organisation's normal traffic pattern.</li>
@@ -178,13 +192,13 @@ frame contains "password"      # packets containing this string anywhere
 <li><strong>ARP anomalies</strong> — signs of ARP spoofing (next lesson's MITM territory).</li>
 <li><strong>Repeated connection attempts</strong> — potential scanning or brute-force activity, visible as unusually repetitive SYN packets.</li>
 </ul>
-<h2>Capture filters vs display filters — a distinction that trips up beginners</h2>
+<h2 id="capture-filters-vs-display-filters-a-distinction-that-trips-up-beginners">Capture filters vs display filters — a distinction that trips up beginners</h2>
 <p>It's easy to conflate these, but they operate at fundamentally different points: a <strong>capture filter</strong> (set before you start capturing, using tcpdump-style syntax like <code>port 80</code>) decides which packets Wireshark records <em>at all</em> — packets that don't match are discarded before ever touching disk or the packet list. A <strong>display filter</strong> (typed into the filter bar after capturing, using Wireshark's own richer syntax like <code>tcp.port == 443</code>) only decides which <em>already-captured</em> packets are currently shown — nothing is discarded, you can always clear the display filter and see everything again. The practical implication: capture filters are for controlling capture <em>volume</em> on a busy interface (avoid recording gigabytes of irrelevant traffic), while display filters are for <em>analysis</em> after the fact — when in doubt, capture broadly and filter narrowly during display, since you can't display-filter your way back to packets a capture filter already threw away.</p>
-<h2>Statistics menu — the bird's-eye view</h2>
+<h2 id="statistics-menu-the-bird-s-eye-view">Statistics menu — the bird's-eye view</h2>
 <p>Beyond packet-by-packet inspection, Wireshark's <strong>Statistics</strong> menu offers several aggregate views that reveal patterns invisible in the raw packet list. <strong>Statistics → Conversations</strong> summarises every distinct connection in the capture (by IP pair or port pair) along with total bytes and duration — an efficient way to spot a single host that transferred unusually large amounts of data, a classic exfiltration signal. <strong>Statistics → Protocol Hierarchy</strong> breaks down the entire capture by protocol as a percentage tree, useful for quickly answering "what kind of traffic is even in this capture" before diving into individual packets. <strong>Statistics → I/O Graph</strong> plots traffic volume over time, making sudden spikes (a possible DoS attempt, a large exfiltration burst) visually obvious at a glance rather than requiring you to scroll through thousands of rows.</p>
-<h2>Command-line packet capture — tshark and tcpdump</h2>
+<h2 id="command-line-packet-capture-tshark-and-tcpdump">Command-line packet capture — tshark and tcpdump</h2>
 <p>For automation, scripting, or headless servers without a GUI:</p>
-<pre><code class="language-bash"># tcpdump — classic, always available, great for quick captures:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># tcpdump — classic, always available, great for quick captures:
 sudo tcpdump -i eth0 -w capture.pcap
 sudo tcpdump -i eth0 port 80
 sudo tcpdump -i eth0 host 192.168.1.5
@@ -192,9 +206,9 @@ sudo tcpdump -i eth0 host 192.168.1.5
 # tshark — Wireshark's command-line sibling, supports the same filter syntax:
 tshark -i eth0 -f "port 443"
 tshark -r capture.pcap -Y "http.request.method == GET"
-</code></pre>
+</code></pre></div>
 <p>These are the tools you'd actually use in a Python-driven automation pipeline (Path 04) or on a remote server where a GUI isn't available.</p>
-<h2>🧪 Lab — Capture and analyse your own traffic</h2>
+<h2 id="lab-capture-and-analyse-your-own-traffic">🧪 Lab — Capture and analyse your own traffic</h2>
 <ol>
 <li>Start a Wireshark capture on your primary network interface.</li>
 <li>In another window, visit an <strong>HTTP</strong> (not HTTPS) site — try <code>http://testphp.vulnweb.com</code> again.</li>
@@ -204,7 +218,7 @@ tshark -r capture.pcap -Y "http.request.method == GET"
 <li>Try filtering for <code>dns</code> and watch every domain name your machine resolves during normal browsing — often surprisingly revealing of background app activity you didn't realise was happening.</li>
 </ol>
 <p>You capture traffic to a plain HTTP login form and successfully read the submitted username and password directly in the packet bytes. What single change to the website would have prevented this specific exposure?</p>
-<details><summary>Show answer</summary>Serving the login form over <strong>HTTPS instead of HTTP</strong> — TLS encryption (Path 02, Path 05.1) would mean the packet capture still shows the connection exists, but the actual credential data inside would be encrypted ciphertext, unreadable without the private key.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Serving the login form over <strong>HTTPS instead of HTTP</strong> — TLS encryption (Path 02, Path 05.1) would mean the packet capture still shows the connection exists, but the actual credential data inside would be encrypted ciphertext, unreadable without the private key.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Wireshark</strong> — the standard GUI tool for capturing and analysing network traffic.</li>
 <li><strong>Display filter</strong> — a query narrowing which packets are shown from a capture.</li>
@@ -212,7 +226,7 @@ tshark -r capture.pcap -Y "http.request.method == GET"
 <li><strong>.pcap/.pcapng</strong> — the standard packet capture file formats.</li>
 <li><strong>tcpdump / tshark</strong> — command-line packet capture tools for automation and headless use.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Wireshark captures and displays raw network traffic at every protocol layer, packet by packet.</li>
 <li>Display filters and "Follow TCP Stream" are the two most-used features for real analysis.</li>
@@ -229,7 +243,8 @@ tshark -r capture.pcap -Y "http.request.method == GET"
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/network-forensics-basics.html">Network Forensics Basics</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/nmap.html">← Scan networks with Nmap</a><a href="/lesson/12-network-security/network-forensics-basics.html">Network Forensics Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,35 +119,49 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · Common Crypto Mistakes</nav>
-    <div class="md" id="content"><article><h1>Common Crypto Mistakes</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html" aria-current="page">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.10 &nbsp;·&nbsp; <time datetime="2026-09-23">Updated Sep 23, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>Common Crypto Mistakes</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#mistake-1-confusing-encoding-with-encryption">Mistake 1: Confusing encoding with encryption</a></li><li><a href="#mistake-2-hardcoded-keys-and-secrets">Mistake 2: Hardcoded keys and secrets</a></li><li><a href="#mistake-3-weak-or-outdated-algorithms">Mistake 3: Weak or outdated algorithms</a></li><li><a href="#mistake-4-reusing-values-that-must-be-unique">Mistake 4: Reusing values that must be unique</a></li><li><a href="#mistake-5-insufficient-randomness">Mistake 5: Insufficient randomness</a></li><li><a href="#mistake-6-no-integrity-protection-alongside-encryption">Mistake 6: No integrity protection alongside encryption</a></li><li><a href="#mistake-7-trusting-client-supplied-crypto-metadata">Mistake 7: Trusting client-supplied crypto metadata</a></li><li><a href="#mistake-8-trusting-a-library-s-insecure-defaults-without-checking">Mistake 8: Trusting a library's insecure defaults without checking</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This path has repeatedly emphasized "never roll your own crypto" — but that principle only becomes actionable once you can actually recognize what a crypto mistake looks like in the wild. This lesson catalogs the recurring failure patterns referenced piecemeal throughout this course, gathered in one place.</p>
-<h2>Mistake 1: Confusing encoding with encryption</h2>
+<h2 id="mistake-1-confusing-encoding-with-encryption">Mistake 1: Confusing encoding with encryption</h2>
 <p>Path 06's very first lesson in this path drew this line sharply, and this course's CTF Zone crypto challenges demonstrated it directly: Base64, hex, and URL-encoding provide <strong>zero confidentiality</strong>. Storing or transmitting sensitive data "encoded" and calling it secure is a genuinely common real-world mistake — Path 13's mobile insecure storage lesson flagged exactly this pattern when hunting through app data.</p>
-<h2>Mistake 2: Hardcoded keys and secrets</h2>
+<h2 id="mistake-2-hardcoded-keys-and-secrets">Mistake 2: Hardcoded keys and secrets</h2>
 <p>An encryption scheme is only as secure as its key management — and a key hardcoded directly into application source code (Path 13's APK analysis lesson, Path 17's static analysis lesson both cover finding exactly this via decompilation) means anyone who can read the compiled binary can extract the key and decrypt everything it protects, regardless of how strong the underlying algorithm is.</p>
-<h2>Mistake 3: Weak or outdated algorithms</h2>
+<h2 id="mistake-3-weak-or-outdated-algorithms">Mistake 3: Weak or outdated algorithms</h2>
 <p>Using MD5 or SHA-1 for anything security-relevant (Path 06's hashing lesson covered why both are now considered broken), or a genuinely custom, unreviewed cipher — this course's CTF Zone's XOR challenge exists specifically to build intuition for exactly why homegrown symmetric ciphers fail so easily against basic cryptanalysis. Always prefer well-established, widely-reviewed algorithms (AES, RSA, SHA-256, bcrypt) over anything invented in-house or chosen simply because it's unfamiliar to attackers ("security through obscurity," a principle that fails reliably once an algorithm's details become known — and they usually do).</p>
-<h2>Mistake 4: Reusing values that must be unique</h2>
+<h2 id="mistake-4-reusing-values-that-must-be-unique">Mistake 4: Reusing values that must be unique</h2>
 <p>Many encryption schemes require a value (often called a <strong>nonce</strong> or <strong>IV — initialization vector</strong>) that must be unique <em>every single time</em> data is encrypted with a given key, even though it doesn't need to be secret. Reusing this value — a genuinely common implementation bug — can catastrophically weaken or completely break the encryption's security guarantees, depending on the specific mode of operation involved (Path 06's symmetric encryption lesson covered ECB mode's related but distinct pattern-leakage problem).</p>
-<h2>Mistake 5: Insufficient randomness</h2>
+<h2 id="mistake-5-insufficient-randomness">Mistake 5: Insufficient randomness</h2>
 <p>Cryptographic keys, nonces, and salts (Path 06's hashing lesson) all depend on genuine unpredictability. Using a weak, predictable random number generator — or worse, a fixed/hardcoded "random" seed — for anything cryptographic means an attacker who can predict or guess that supposedly-random value can potentially reconstruct keys or bypass protections entirely. Always use your platform's dedicated cryptographically-secure random number generator (never a general-purpose one meant for things like game logic or shuffling a playlist) for anything security-relevant.</p>
-<h2>Mistake 6: No integrity protection alongside encryption</h2>
+<h2 id="mistake-6-no-integrity-protection-alongside-encryption">Mistake 6: No integrity protection alongside encryption</h2>
 <p>Encryption alone protects <strong>confidentiality</strong> (no one can read the data) but not necessarily <strong>integrity</strong> (no one can tamper with it undetected) — these are genuinely separate properties. Modern authenticated encryption modes like <strong>AES-GCM</strong> provide both simultaneously; using an older mode that only provides confidentiality, without a separate integrity check, can let an attacker modify ciphertext in ways that produce predictable, exploitable changes to the decrypted plaintext, even without ever learning the encryption key itself.</p>
-<h2>Mistake 7: Trusting client-supplied crypto metadata</h2>
+<h2 id="mistake-7-trusting-client-supplied-crypto-metadata">Mistake 7: Trusting client-supplied crypto metadata</h2>
 <p>This is exactly the root cause behind Path 11's <code>alg: none</code> JWT vulnerability, revisited here in its general form: never let untrusted input dictate <em>how</em> to verify or decrypt that same input. A server that reads an <code>algorithm</code> field from a client-supplied token and dynamically decides which verification method to use, based on what the client itself claims, hands an attacker direct control over their own verification process — the fix, as established in Path 11, is always hardcoding the expected algorithm/scheme server-side and rejecting anything else outright.</p>
-<h2>Mistake 8: Trusting a library's insecure defaults without checking</h2>
+<h2 id="mistake-8-trusting-a-library-s-insecure-defaults-without-checking">Mistake 8: Trusting a library's insecure defaults without checking</h2>
 <p>A subtler variant worth calling out on its own: many cryptography libraries, especially older ones, ship with historically weak options as their <strong>default</strong> setting purely for backward compatibility — a library's default cipher mode might still be ECB (Path 06.2's classic mistake), its default key derivation might use far too few iterations for modern hardware, or its default random number source might not actually be cryptographically secure on every platform it runs on. Developers who call an encryption library's most obvious, simplest function — assuming "it's a security library, so it must be secure by default" — can end up with exactly the mistakes catalogued above, not because they made an active bad choice, but because they never overrode a bad default they didn't know existed. This is precisely why reading a cryptography library's documentation specifically for its default parameters, rather than assuming sane-by-default behavior, is a genuinely important habit — and why modern, well-designed libraries (like libsodium/NaCl, which deliberately expose almost no configurable parameters at all) increasingly try to make the <em>only</em> easily-reachable option the secure one, removing the "insecure default" failure mode by design rather than relying on developers to read documentation carefully every time.</p>
 <p>Every single mistake in this lesson has the same underlying shape: <strong>implementation and key management failures, not flaws in the underlying cryptographic algorithms themselves.</strong> AES, RSA, and SHA-256 are all, when used correctly, genuinely unbroken — the enormous majority of real-world "crypto failures" you'll encounter in security work come from exactly the eight categories above, not from anyone actually breaking the math.</p>
 <p>Revisit Path 13's mobile APK analysis lesson and Path 17's static analysis lesson — both taught you to grep decompiled code for strings and suspicious patterns. Using that same skill, list which of this lesson's 8 mistakes each technique would most directly help you find in a real app or binary, and why.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Nonce / IV (initialization vector)</strong> — a value required to be unique per encryption operation, though not necessarily secret.</li>
 <li><strong>Authenticated encryption</strong> — an encryption mode (like AES-GCM) providing both confidentiality and integrity protection together.</li>
 <li><strong>Security through obscurity</strong> — relying on an algorithm or method's secrecy rather than genuine cryptographic strength, an approach that fails once details become known.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Nearly every real-world "crypto broke" story traces back to implementation and key management mistakes, not flaws in the underlying algorithms.</li>
 <li>The eight recurring patterns — encoding confused with encryption, hardcoded keys, weak algorithms, reused nonces, weak randomness, missing integrity protection, trusting client-supplied crypto metadata, and blindly trusting insecure library defaults — cover the overwhelming majority of real-world crypto vulnerabilities.</li>
@@ -160,7 +174,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">Applied Cryptography: Choosing and Using It Correctly</a></p>
 <nav class="pager"><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">← Common Cryptographic Attacks</a><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">Applied Cryptography: Choosing and Using It Correctly →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

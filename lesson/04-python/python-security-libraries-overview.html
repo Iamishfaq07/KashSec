@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,47 +119,61 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Python Security Libraries: An Overview</nav>
-    <div class="md" id="content"><article><h1>Python Security Libraries: An Overview</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html" aria-current="page">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.19 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 19 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Python Security Libraries: An Overview</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#hashlib-hashing-built-directly-into-python">hashlib: hashing, built directly into Python</a></li><li><a href="#cryptography-proper-encryption-done-safely">cryptography: proper encryption, done safely</a></li><li><a href="#bcrypt-argon2-cffi-password-hashing-done-correctly">bcrypt / argon2-cffi: password hashing, done correctly</a></li><li><a href="#scapy-packet-crafting-and-analysis">scapy: packet crafting and analysis</a></li><li><a href="#beautiful-soup-parsing-html">Beautiful Soup: parsing HTML</a></li><li><a href="#paramiko-ssh-from-python">paramiko: SSH from Python</a></li><li><a href="#why-recognizing-these-names-matters-now-before-you-ve-used-most-of-them">Why recognizing these names matters now, before you've used most of them</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now built real scripts using files, requests, and sockets. This lesson is a map of the specialized third-party libraries that power most real-world Python security tooling — recognition now, so the names are familiar the first time you encounter them in later paths.</p>
-<h2>hashlib: hashing, built directly into Python</h2>
-<pre><code class="language-python">import hashlib
+<h2 id="hashlib-hashing-built-directly-into-python">hashlib: hashing, built directly into Python</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import hashlib
 
 password = "hunter2"
 hashed = hashlib.sha256(password.encode()).hexdigest()
 print(hashed)
-</code></pre>
+</code></pre></div>
 <p>Directly applying Path 06's hashing lesson in actual code — though remember that lesson's own warning: <code>hashlib.sha256</code> alone is the wrong tool for password storage specifically (use <code>bcrypt</code> or similar, covered next), even though it's genuinely useful for file integrity checks and other non-password hashing needs.</p>
-<h2>cryptography: proper encryption, done safely</h2>
+<h2 id="cryptography-proper-encryption-done-safely">cryptography: proper encryption, done safely</h2>
 <p>The applied-crypto lesson in Path 06 specifically recommended using established libraries rather than rolling your own — Python's <strong><code>cryptography</code></strong> package is exactly that recommendation put into practice, providing safe, well-reviewed implementations of symmetric encryption, asymmetric encryption, and more.</p>
-<h2>bcrypt / argon2-cffi: password hashing, done correctly</h2>
-<pre><code class="language-python">import bcrypt
+<h2 id="bcrypt-argon2-cffi-password-hashing-done-correctly">bcrypt / argon2-cffi: password hashing, done correctly</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import bcrypt
 
 hashed = bcrypt.hashpw(b"hunter2", bcrypt.gensalt())
 bcrypt.checkpw(b"hunter2", hashed)   # True
-</code></pre>
+</code></pre></div>
 <p>Directly the password-hashing algorithms Path 06's hashing lesson recommended by name, now as actual, ready-to-use Python libraries.</p>
-<h2>scapy: packet crafting and analysis</h2>
+<h2 id="scapy-packet-crafting-and-analysis">scapy: packet crafting and analysis</h2>
 <p><strong>scapy</strong> lets you construct, send, and analyze raw network packets directly from Python — genuinely powerful for the kind of packet-level work Path 02's practical-packet-lab introduced, and widely used throughout network security tooling and research.</p>
-<h2>Beautiful Soup: parsing HTML</h2>
-<pre><code class="language-python">from bs4 import BeautifulSoup
+<h2 id="beautiful-soup-parsing-html">Beautiful Soup: parsing HTML</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">from bs4 import BeautifulSoup
 soup = BeautifulSoup(response.text, "html.parser")
 links = soup.find_all("a")
-</code></pre>
+</code></pre></div>
 <p>Genuinely useful for OSINT reconnaissance (Path 14) and web-focused security tooling — extracting structured information (links, forms, specific page elements) from raw HTML pulled down using the <code>requests</code> library from the earlier lesson.</p>
-<h2>paramiko: SSH from Python</h2>
+<h2 id="paramiko-ssh-from-python">paramiko: SSH from Python</h2>
 <p>Directly applying Path 03's SSH lesson: <strong>paramiko</strong> lets a Python script establish and control SSH connections programmatically, genuinely useful for automating administration or security checks across many remote machines at once.</p>
-<h2>Why recognizing these names matters now, before you've used most of them</h2>
+<h2 id="why-recognizing-these-names-matters-now-before-you-ve-used-most-of-them">Why recognizing these names matters now, before you've used most of them</h2>
 <p>Exactly like Path 01's cyberattacks-overview lesson mapped attack categories before later paths went deep on each one, this lesson's goal is the same pattern applied to tooling: when Path 14's reconnaissance material mentions scapy, or Path 16's advanced labs reference paramiko for automating a multi-machine exercise, you'll already have a rough sense of what each library does and why it exists, rather than encountering the name for the first time mid-lesson.</p>
 <p>Why is <code>hashlib.sha256()</code> the wrong tool for hashing a password for storage, even though it's a perfectly legitimate hashing function?</p>
-<details><summary>Show answer</summary>This traces directly back to Path 06's hashing lesson: general-purpose hash functions like SHA-256 are deliberately designed to be <em>fast</em>, which is exactly the wrong property for password storage — a fast hash function lets an attacker who steals a database of hashed passwords test billions of guesses per second using modern hardware. Password-specific hashing algorithms like bcrypt and argon2 are deliberately designed to be <em>slow</em> and computationally expensive, specifically to make large-scale guessing attacks impractical even with powerful hardware, while remaining fast enough for the single legitimate login check a real user actually needs. SHA-256 remains an excellent choice for file integrity checks (where speed is a genuine benefit and there's no secret being protected against guessing), just not for anything protecting a secret an attacker might try to brute-force.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>This traces directly back to Path 06's hashing lesson: general-purpose hash functions like SHA-256 are deliberately designed to be <em>fast</em>, which is exactly the wrong property for password storage — a fast hash function lets an attacker who steals a database of hashed passwords test billions of guesses per second using modern hardware. Password-specific hashing algorithms like bcrypt and argon2 are deliberately designed to be <em>slow</em> and computationally expensive, specifically to make large-scale guessing attacks impractical even with powerful hardware, while remaining fast enough for the single legitimate login check a real user actually needs. SHA-256 remains an excellent choice for file integrity checks (where speed is a genuine benefit and there's no secret being protected against guessing), just not for anything protecting a secret an attacker might try to brute-force.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>hashlib</strong> — Python's built-in module for general-purpose hashing (not suitable for password storage).</li>
 <li><strong>bcrypt</strong> — a third-party library implementing password-specific, deliberately slow hashing.</li>
 <li><strong>scapy</strong> — a library for crafting and analyzing raw network packets.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Python's security ecosystem includes both built-in tools (hashlib) and specialized third-party libraries (cryptography, bcrypt, scapy, Beautiful Soup, paramiko), each solving a specific, recurring security task.</li>
 <li>Recognizing these names now means later paths' references to them land as familiar territory rather than unexplained jargon.</li>
@@ -167,7 +181,8 @@ links = soup.find_all("a")
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/automation-for-security.html">Automation for Security</a></p>
 <nav class="pager"><a href="/lesson/04-python/python-network-scripting.html">← Python for network scripting</a><a href="/lesson/04-python/automation-for-security.html">Automation for Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Social Engineering Lab</nav>
-    <div class="md" id="content"><article><h1>Social Engineering Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html" aria-current="page">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.20 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 20 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Social Engineering Lab</h1>
 <p>The main lesson covered <em>why</em> phishing and social engineering work — this lab builds the actual pattern-recognition skill through repeated, deliberate practice, plus a taste of the defensive side: teaching others to spot what you've learned to spot.</p>
-<h2>Safe practice exercises</h2>
+<h2 id="safe-practice-exercises">Safe practice exercises</h2>
 <ol>
 <li><p><strong>Analyze 5 real phishing emails.</strong> Use your own spam/junk folder (a genuinely rich, real-world source), or <a href="https://phishingquiz.withgoogle.com/">Google's Phishing Quiz</a> if you'd prefer curated examples. For each one, identify at minimum: the sender's actual email address (not just the display name), any urgency or fear language used, and where any links actually point (hover, don't click).</p>
 </li>
@@ -136,7 +150,7 @@
 <li><p><strong>Audit your own OSINT footprint.</strong> Search your own name, and separately your work/school email address, across a general search engine and social media. Note anything a stranger could learn in five minutes that could plausibly be used to craft a convincing pretext against you specifically — your employer, your manager's name, a recent trip, a hobby group you belong to. This is the exact reconnaissance step a real spear-phisher performs before writing a targeted message, and seeing your own footprint through that lens is genuinely eye-opening the first time.</p>
 </li>
 </ol>
-<h2>Key lessons from this exercise</h2>
+<h2 id="key-lessons-from-this-exercise">Key lessons from this exercise</h2>
 <ul>
 <li><strong>People are consistently the weakest link</strong> — not because people are careless, but because social engineering is specifically designed to exploit normal, reasonable human trust and time pressure, not stupidity.</li>
 <li><strong>Always verify before acting</strong>, through a channel you initiated yourself, never one provided by the suspicious message.</li>
@@ -144,11 +158,12 @@
 </ul>
 <p>Everything in this lab is either analysis of existing (already-sent) phishing content, or consensual role-play with a willing participant. Actually crafting and sending a phishing email to real, non-consenting people — even "as a test," even against coworkers "for fun" — is both unethical and, in many jurisdictions, illegal without extremely specific, documented authorization (this is what professional social engineering assessments require, covered more in Path 14).</p>
 <p>Using everything from this lab, write a short, plain-language guide for non-technical friends or family — the audience most vulnerable to these attacks. Cover: what phishing looks like, the "verify through a separate channel" rule, and what to do if they suspect they've already clicked something. This is a genuinely useful real-world deliverable, not just a course exercise.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Recognizing social engineering is a trainable pattern-matching skill, built through repeated exposure to real examples and explicit red-flag checklists — exactly like any other security skill in this course, it improves dramatically with deliberate practice rather than passive awareness alone.</p>
 <p><strong>Explore more →</strong> <a href="/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/risk-assessment-lab.html">← Risk Assessment Lab</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

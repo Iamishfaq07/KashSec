@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Frameworks &amp; compliance</nav>
-    <div class="md" id="content"><article><h1>Security frameworks &amp; standards</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html" aria-current="page">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.17 &nbsp;·&nbsp; <time datetime="2026-09-23">Updated Sep 23, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 17 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Security frameworks &amp; standards</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-frameworks-exist">Why frameworks exist</a></li><li><a href="#the-major-players-a-field-guide">The major players — a field guide</a></li><li><a href="#quick-reference-table">Quick reference table</a></li><li><a href="#how-this-actually-shows-up-in-your-day-to-day-work">How this actually shows up in your day-to-day work</a></li><li><a href="#the-honest-take-frameworks-are-a-floor-not-a-ceiling">The honest take: frameworks are a floor, not a ceiling</a></li><li><a href="#lab-map-a-familiar-company">🧪 Lab — Map a familiar company</a></li><li><a href="#you-ve-finished-path-10">🎉 You've finished Path 10</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You'll hear these acronyms constantly in job listings, audits, and workplace conversations. This lesson gives you enough working knowledge to nod along intelligently — and know where to look when you need the real detail.</p>
-<h2>Why frameworks exist</h2>
+<h2 id="why-frameworks-exist">Why frameworks exist</h2>
 <p>Every organisation needs to answer: <em>"Are we secure enough?"</em> That's a vague question with no single right answer — so the industry built <strong>frameworks</strong>: structured, widely-agreed sets of controls, processes, and best practices that give a common language and a checklist to work against.</p>
 <p>They serve several purposes at once:</p>
 <ul>
@@ -132,7 +146,7 @@
 <li><strong>Communication</strong> — "We're ISO 27001 certified" tells customers and partners something concrete and verifiable.</li>
 <li><strong>Audit</strong> — a structured basis for a third party to assess your security.</li>
 </ul>
-<h2>The major players — a field guide</h2>
+<h2 id="the-major-players-a-field-guide">The major players — a field guide</h2>
 <h3>NIST Cybersecurity Framework (CSF)</h3>
 <p>Developed by the US National Institute of Standards and Technology. Organised around five (now six, in CSF 2.0) core functions:</p>
 <ul>
@@ -160,7 +174,7 @@
 <p>Where NIST CSF and ISO 27001 are relatively high-level and strategic, the <strong>CIS Critical Security Controls</strong> (from the Center for Internet Security) are deliberately practical and prioritised — an ordered list of specific, concrete actions (inventory your assets, control admin privileges, continuously manage vulnerabilities) roughly ranked by real-world impact. Many smaller organisations without the resources for a full ISO 27001 certification use CIS Controls as a pragmatic "do these things first" starting checklist, and it maps cleanly onto much of Path 12's network security material — firewall configuration, patch management, and access control all show up directly as numbered CIS controls.</p>
 <h3>SOC 2 Type I vs Type II — a distinction worth knowing precisely</h3>
 <p>When someone says "we're SOC 2 compliant," it's worth asking <em>which type</em>, because the two mean meaningfully different things. <strong>Type I</strong> is a point-in-time snapshot — an auditor confirms that the described controls exist and are designed appropriately, as of one specific date. <strong>Type II</strong> is far more rigorous: the auditor observes those controls actually <em>operating effectively</em> over an extended period, typically 3–12 months, checking evidence throughout rather than just a design review on one day. A Type II report is considerably more meaningful to enterprise customers precisely because it demonstrates sustained practice, not just a policy document that looked good on the day of the audit.</p>
-<h2>Quick reference table</h2>
+<h2 id="quick-reference-table">Quick reference table</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -213,7 +227,7 @@
 <td>Every web security role</td>
 </tr>
 </tbody></table></div>
-<h2>How this actually shows up in your day-to-day work</h2>
+<h2 id="how-this-actually-shows-up-in-your-day-to-day-work">How this actually shows up in your day-to-day work</h2>
 <p>As a beginner, you won't be <em>managing</em> compliance programs — but you'll constantly bump into their downstream effects:</p>
 <ul>
 <li>A pentest report you write might need to map findings to specific <strong>PCI DSS requirements</strong> or <strong>OWASP Top 10</strong> categories.</li>
@@ -221,9 +235,9 @@
 <li>Your <strong>secure SDLC work</strong> (integrating SAST/DAST into pipelines) directly satisfies specific control requirements in most of these frameworks.</li>
 <li>Interview questions frequently probe whether you understand <em>why</em> these frameworks exist, not just their names.</li>
 </ul>
-<h2>The honest take: frameworks are a floor, not a ceiling</h2>
+<h2 id="the-honest-take-frameworks-are-a-floor-not-a-ceiling">The honest take: frameworks are a floor, not a ceiling</h2>
 <p>A crucial, sometimes-uncomfortable truth: being "compliant" with a framework means you've met a <strong>minimum baseline</strong>, not that you're actually secure. Plenty of breached organisations were fully compliant with relevant frameworks at the time of their breach. Compliance reduces certain classes of risk and demonstrates due diligence — it doesn't replace genuine security engineering, testing, and vigilance. Treat frameworks as useful structure and a shared vocabulary, never as a substitute for the actual hard work covered throughout the rest of this course.</p>
-<h2>🧪 Lab — Map a familiar company</h2>
+<h2 id="lab-map-a-familiar-company">🧪 Lab — Map a familiar company</h2>
 <p>Pick a company or app you use daily (a bank, a SaaS tool, a healthcare provider). Research (their website often has a "Trust" or "Security" page) and try to answer:</p>
 <ol>
 <li>Which of the frameworks above do they likely need to comply with, based on their industry?</li>
@@ -232,7 +246,7 @@
 </ol>
 <p>This kind of "read between the lines" research is genuinely useful when evaluating vendors or preparing for interviews at a target company.</p>
 <p>A healthcare technology company handling patient billing data most directly needs to comply with which US framework, and why?</p>
-<details><summary>Show answer</summary><strong>HIPAA.</strong> Any organisation handling protected health information (PHI) in the US — including revenue cycle management and billing, even though it's financial rather than clinical data — falls under HIPAA's Security Rule requirements for safeguarding that information.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>HIPAA.</strong> Any organisation handling protected health information (PHI) in the US — including revenue cycle management and billing, even though it's financial rather than clinical data — falls under HIPAA's Security Rule requirements for safeguarding that information.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>NIST CSF</strong> — Govern/Identify/Protect/Detect/Respond/Recover framework.</li>
 <li><strong>ISO 27001</strong> — international ISMS certification standard.</li>
@@ -241,7 +255,7 @@
 <li><strong>HIPAA / GDPR</strong> — health data (US) / personal data (EU) legal requirements.</li>
 <li><strong>OWASP Top 10</strong> — the field's shared practical vocabulary for web vulnerabilities.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Frameworks give organisations shared structure, a compliance basis, and a communication tool.</li>
 <li>NIST CSF, ISO 27001, SOC 2, PCI DSS, HIPAA, and GDPR each serve different industries and purposes.</li>
@@ -257,11 +271,12 @@
 <li><a href="https://www.hhs.gov/hipaa/for-professionals/security/index.html">HHS — HIPAA Security Rule</a> — official US guidance.</li>
 <li><a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a> — bookmark this now, you'll use it constantly from Path 11 onward.</li>
 </ul>
-<h2>🎉 You've finished Path 10</h2>
+<h2 id="you-ve-finished-path-10">🎉 You've finished Path 10</h2>
 <p>You now understand the CIA triad, how to reason about threats/vulnerabilities/risk, the attacker's kill chain, malware categories, password security, social engineering, personal hardening, and the major compliance frameworks shaping the industry. This is the complete conceptual foundation — everything from Path 11 onward is applying these ideas hands-on.</p>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/security-metrics-kpis.html">Security Metrics &amp; KPIs</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/physical-security-basics.html">← Physical Security Basics</a><a href="/lesson/10-fundamentals/security-metrics-kpis.html">Security Metrics &amp; KPIs →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

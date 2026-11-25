@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Dictionaries &amp; sets</nav>
-    <div class="md" id="content"><article><h1>Dictionaries &amp; sets</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html" aria-current="page">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.3 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Dictionaries &amp; sets</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#dictionaries-labelled-data-not-just-numbered">Dictionaries: labelled data, not just numbered</a></li><li><a href="#looping-through-a-dictionary">Looping through a dictionary</a></li><li><a href="#sets-automatically-unique">Sets: automatically unique</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Variables gave you one labelled box at a time. This lesson gives you two more powerful containers: <strong>dictionaries</strong>, which pair a label with a value, and <strong>sets</strong>, which automatically keep every item unique.</p>
-<h2>Dictionaries: labelled data, not just numbered</h2>
+<h2 id="dictionaries-labelled-data-not-just-numbered">Dictionaries: labelled data, not just numbered</h2>
 <p>A <strong>list</strong> (which you'll meet properly two lessons from now) accesses items by position — item 0, item 1. A <strong>dictionary</strong> accesses items by a meaningful <strong>key</strong> instead:</p>
-<pre><code class="language-python">user = {
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">user = {
     "username": "admin",
     "login_attempts": 3,
     "is_locked": False
@@ -133,29 +147,29 @@
 
 print(user["username"])       # admin
 user["login_attempts"] += 1   # update a value
-</code></pre>
+</code></pre></div>
 <p>This is genuinely how a huge amount of real security data actually gets represented in Python — a parsed log entry, a JSON API response (you'll meet this properly in the requests-and-APIs lesson), a configuration file — all naturally map onto dictionaries far more cleanly than a plain numbered list ever could.</p>
-<h2>Looping through a dictionary</h2>
-<pre><code class="language-python">for key, value in user.items():
+<h2 id="looping-through-a-dictionary">Looping through a dictionary</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">for key, value in user.items():
     print(f"{key}: {value}")
-</code></pre>
-<h2>Sets: automatically unique</h2>
+</code></pre></div>
+<h2 id="sets-automatically-unique">Sets: automatically unique</h2>
 <p>A <strong>set</strong> is like a list, but it automatically removes duplicates and doesn't preserve order:</p>
-<pre><code class="language-python">suspicious_ips = {"10.0.0.5", "10.0.0.9", "10.0.0.5"}
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">suspicious_ips = {"10.0.0.5", "10.0.0.9", "10.0.0.5"}
 print(suspicious_ips)   # {"10.0.0.5", "10.0.0.9"} — the duplicate is gone automatically
-</code></pre>
+</code></pre></div>
 <p>Sets are genuinely useful in security scripting specifically for exactly this: given a huge log file with a source IP on every line, converting the full list into a set instantly gives you the unique addresses involved, with zero manual duplicate-checking logic required.</p>
-<pre><code class="language-python">all_ips = ["10.0.0.5", "10.0.0.9", "10.0.0.5", "10.0.0.1"]
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">all_ips = ["10.0.0.5", "10.0.0.9", "10.0.0.5", "10.0.0.1"]
 unique_ips = set(all_ips)
 print(len(unique_ips))   # 3 — three distinct addresses appeared
-</code></pre>
+</code></pre></div>
 <p>You have a list of 10,000 IP addresses extracted from a log file, and you want to know how many <em>distinct</em> addresses appear. Why is converting the list to a set a faster, simpler solution than writing your own loop to check for duplicates manually?</p>
-<details><summary>Show answer</summary>A set's entire job, built directly into the language, is guaranteeing every item it contains is unique — converting a list to a set (<code>set(all_ips)</code>) does in one line exactly what a hand-written duplicate-checking loop would take several lines and much more careful logic to achieve correctly. Sets are also implemented internally for fast lookups, meaning checking "is this item already in the set?" is significantly faster than manually scanning a list every time, which matters when you're working with genuinely large amounts of data like a real log file. This is a good example of a broader Python habit worth building: before writing your own logic for something, check whether a built-in data type already solves the problem more simply.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A set's entire job, built directly into the language, is guaranteeing every item it contains is unique — converting a list to a set (<code>set(all_ips)</code>) does in one line exactly what a hand-written duplicate-checking loop would take several lines and much more careful logic to achieve correctly. Sets are also implemented internally for fast lookups, meaning checking "is this item already in the set?" is significantly faster than manually scanning a list every time, which matters when you're working with genuinely large amounts of data like a real log file. This is a good example of a broader Python habit worth building: before writing your own logic for something, check whether a built-in data type already solves the problem more simply.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Dictionary</strong> — a collection of key-value pairs, accessed by meaningful key rather than numeric position.</li>
 <li><strong>Set</strong> — a collection that automatically enforces uniqueness among its items.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Dictionaries pair keys with values, mapping naturally onto real-world security data like log entries and API responses.</li>
 <li>Sets automatically eliminate duplicates, making them genuinely useful for tasks like counting distinct IP addresses in a log.</li>
@@ -163,7 +177,8 @@ print(len(unique_ips))   # 3 — three distinct addresses appeared
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/if-else.html">Decisions with if/else</a></p>
 <nav class="pager"><a href="/lesson/04-python/variables-types.html">← Variables &amp; data types</a><a href="/lesson/04-python/if-else.html">Decisions with if/else →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

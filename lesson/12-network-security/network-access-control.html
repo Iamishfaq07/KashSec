@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,27 +119,41 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Network Access Control (NAC)</nav>
-    <div class="md" id="content"><article><h1>Network Access Control (NAC)</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html" aria-current="page">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.11 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Network Access Control (NAC)</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-nac-actually-does">What NAC actually does</a></li><li><a href="#802-1x-the-standard-authentication-framework">802.1X: the standard authentication framework</a></li><li><a href="#posture-assessment-checking-more-than-just-identity">Posture assessment: checking more than just identity</a></li><li><a href="#why-nac-matters-specifically-for-byod-and-guest-scenarios">Why NAC matters specifically for BYOD and guest scenarios</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every control covered so far in this path assumes a device has already joined the network. This lesson covers the layer that decides whether a device gets to join at all — genuinely the network-level equivalent of the identity-verification concepts from Path 24's Zero Trust material.</p>
-<h2>What NAC actually does</h2>
+<h2 id="what-nac-actually-does">What NAC actually does</h2>
 <p><strong>Network Access Control (NAC)</strong> verifies a device's identity and security posture <em>before</em> granting it network access, rather than trusting any device that can physically connect — directly extending Path 24's device-trust-posture lesson from an individual endpoint decision to a network-wide enforcement point.</p>
-<h2>802.1X: the standard authentication framework</h2>
+<h2 id="802-1x-the-standard-authentication-framework">802.1X: the standard authentication framework</h2>
 <p><strong>802.1X</strong> is the widely-used standard for port-based network access control, requiring a device to authenticate (often via a certificate or credentials) before a switch port or Wi-Fi access point allows any other traffic through at all:</p>
 <p>Until authentication succeeds, the device can only communicate with the authentication server itself — genuinely no other network access exists at all, directly applying the default-deny principle from Path 02's firewalls lesson at the physical connection point itself.</p>
-<h2>Posture assessment: checking more than just identity</h2>
+<h2 id="posture-assessment-checking-more-than-just-identity">Posture assessment: checking more than just identity</h2>
 <p>Modern NAC deployments often go beyond simple authentication, checking a connecting device's actual security posture — is its antivirus up to date (Path 00's updates lesson), is its OS patched, is it free of known malware — before granting full access, and can quarantine non-compliant devices to a restricted remediation network instead of the full production network.</p>
-<h2>Why NAC matters specifically for BYOD and guest scenarios</h2>
+<h2 id="why-nac-matters-specifically-for-byod-and-guest-scenarios">Why NAC matters specifically for BYOD and guest scenarios</h2>
 <p>Directly connecting to Path 24's remote-work lesson's coverage of BYOD: an organization allowing personal devices onto its network faces a genuine dilemma — refusing all personal devices hurts productivity, but trusting them unconditionally expands the attack surface significantly. NAC provides a practical middle ground: personal devices can connect, but only after meeting a defined posture bar, and often routed to a more restricted network segment (directly connecting to this path's segmentation lesson) regardless of how well they check out.</p>
 <p>Why is 802.1X described as enforcing access control "at the physical connection point itself," and why does that matter compared to a firewall rule applied later?</p>
-<details><summary>Show answer</summary>802.1X operates directly at the switch port or wireless access point a device is physically connecting through — before that device is granted any meaningful network access at all, it can only reach the authentication server, with every other destination blocked by default. A firewall rule applied later in the network path assumes the device has already gained <em>some</em> level of network connectivity to reach that firewall in the first place — meaning an unauthenticated or non-compliant device could potentially reach and interact with other systems on the same local segment before ever hitting a downstream firewall rule that might catch it. Enforcing access control at the very first point of physical connection closes this gap entirely: a non-compliant device simply never gets network connectivity to attempt anything at all, rather than being caught and blocked somewhere further down the path after it's already had some opportunity to act.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>802.1X operates directly at the switch port or wireless access point a device is physically connecting through — before that device is granted any meaningful network access at all, it can only reach the authentication server, with every other destination blocked by default. A firewall rule applied later in the network path assumes the device has already gained <em>some</em> level of network connectivity to reach that firewall in the first place — meaning an unauthenticated or non-compliant device could potentially reach and interact with other systems on the same local segment before ever hitting a downstream firewall rule that might catch it. Enforcing access control at the very first point of physical connection closes this gap entirely: a non-compliant device simply never gets network connectivity to attempt anything at all, rather than being caught and blocked somewhere further down the path after it's already had some opportunity to act.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>NAC (Network Access Control)</strong> — verifying a device's identity and security posture before granting network access.</li>
 <li><strong>802.1X</strong> — the standard framework for port-based network access authentication.</li>
 <li><strong>Posture assessment</strong> — checking a device's actual security state (patch level, antivirus status) as part of the access decision, not just its identity.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>NAC and 802.1X enforce access control at the physical connection point itself, before a device gains any meaningful network access at all — the strongest possible position for a default-deny policy.</li>
 <li>Posture assessment extends beyond identity verification, checking a device's actual security state before granting full access.</li>
@@ -147,7 +161,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/wifi-security.html">Wi-Fi security &amp; attacks</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/network-security-monitoring-tools.html">← Network Security Monitoring Tools</a><a href="/lesson/12-network-security/wifi-security.html">Wi-Fi security &amp; attacks →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

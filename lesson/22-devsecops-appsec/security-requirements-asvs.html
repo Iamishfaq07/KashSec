@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · Security Requirements with OWASP ASVS</nav>
-    <div class="md" id="content"><article><h1>Turn Security Goals into Testable Requirements</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html" aria-current="page">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.3 &nbsp;·&nbsp; <time datetime="2026-10-28">Updated Oct 28, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Turn Security Goals into Testable Requirements</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#start-with-one-feature">Start with one feature</a></li><li><a href="#use-owasp-asvs-as-a-checklist-of-requirements">Use OWASP ASVS as a checklist of requirements</a></li><li><a href="#write-acceptance-criteria-that-can-fail">Write acceptance criteria that can fail</a></li><li><a href="#keep-a-small-evidence-record">Keep a small evidence record</a></li><li><a href="#what-a-green-pipeline-does-not-prove">What a green pipeline does not prove</a></li><li><a href="#practice-make-one-vague-statement-useful">Practice: make one vague statement useful</a></li><li><a href="#ready-to-advance">Ready to advance</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>“Make the app secure” is a goal, not a requirement. A developer needs to know what the app must do. A reviewer needs evidence that it does it.</p>
 <p>By the end of this lesson, you will turn a vague goal into a small set of requirements with owners, tests, and evidence.</p>
-<h2>Start with one feature</h2>
+<h2 id="start-with-one-feature">Start with one feature</h2>
 <p>Imagine an invoice download feature. A signed-in customer asks for invoice <code>101</code>.</p>
 <p>Ask four questions before choosing a scanner:</p>
 <ol>
@@ -134,11 +148,11 @@
 <li>How will we prove the rule? Test with two separate customer accounts, not just one successful login.</li>
 </ol>
 <p>The risk determines the requirement. The tool is a way to collect evidence.</p>
-<h2>Use OWASP ASVS as a checklist of requirements</h2>
+<h2 id="use-owasp-asvs-as-a-checklist-of-requirements">Use OWASP ASVS as a checklist of requirements</h2>
 <p>The <strong>Application Security Verification Standard (ASVS)</strong> describes security requirements for web applications and services. The <strong>OWASP Top 10</strong> is an awareness list of common risk categories. They serve different purposes: use the Top 10 to start a discussion, and ASVS to make that discussion testable.</p>
 <p>Use a published ASVS release, such as <strong>5.0.0</strong>, and record its version. Requirement identifiers can change between releases. Copy the exact identifier and wording from that release when you make a formal mapping; do not invent an ASVS number from memory.</p>
 <p>ASVS has verification levels. Choose the level and applicable requirements based on the application's risk, with the people responsible for that risk. A small checklist does not establish that the entire application meets an ASVS level.</p>
-<h2>Write acceptance criteria that can fail</h2>
+<h2 id="write-acceptance-criteria-that-can-fail">Write acceptance criteria that can fail</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -175,31 +189,31 @@
 </tbody></table></div>
 <p>These are example acceptance criteria, not quoted ASVS requirements. Map each one to the appropriate requirement in your chosen release.</p>
 <p>Notice the negative tests. “Customer A can read invoice A” proves the feature works. It does not prove that customer B cannot read invoice A.</p>
-<h2>Keep a small evidence record</h2>
+<h2 id="keep-a-small-evidence-record">Keep a small evidence record</h2>
 <p>A useful record includes:</p>
-<pre><code class="language-text">Feature: customer invoice download
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-text">Feature: customer invoice download
 Requirement: server checks invoice ownership on every read
 Standard: ASVS 5.0.0; exact requirement ID copied from release
 Owner: billing application team
 Evidence: test name, reviewed commit, test result
 Status: implemented / gap / not applicable with explanation
 Review again: when the permission model or download flow changes
-</code></pre>
+</code></pre></div>
 <p>An exception also needs an approver, a reason, a compensating control where possible, and an expiry date. “The scanner passed” is not an exception process.</p>
-<h2>What a green pipeline does not prove</h2>
+<h2 id="what-a-green-pipeline-does-not-prove">What a green pipeline does not prove</h2>
 <p>A passing test applies to the behavior and version it actually exercised. It does not prove every endpoint has the same check. A clean dependency scan says nothing about a custom ownership rule. A signed build can still contain a design flaw.</p>
 <p>Combine requirement review, automated tests, targeted manual review, and production feedback. Keep the scope of each claim clear.</p>
-<h2>Practice: make one vague statement useful</h2>
+<h2 id="practice-make-one-vague-statement-useful">Practice: make one vague statement useful</h2>
 <p>Take “file uploads must be safe” and write three acceptance criteria. For each, name a test and its owner. Consider file size, permitted types, storage location, and who can download the result. Explain what still needs manual review.</p>
 <h3>Check your answer</h3>
 <p>A strong answer might require an enforced size limit, storage outside executable or public application paths, and an authorization check before every download. A file extension allowlist alone is not enough. Each rule should have a test that fails when the protection is removed.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Acceptance criterion</strong> — a specific behavior that can be checked and can fail</li>
 <li><strong>Verification evidence</strong> — a recorded test or review result tied to a requirement and version</li>
 <li><strong>ASVS</strong> — OWASP security requirements for verifying web applications and services</li>
 </ul>
-<h2>Ready to advance</h2>
+<h2 id="ready-to-advance">Ready to advance</h2>
 <ul>
 <li> I can explain why a risk category is different from a testable requirement.</li>
 <li> I wrote at least one test where access must be denied.</li>
@@ -212,7 +226,8 @@ Review again: when the permission model or download flow changes
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP Authorization Cheat Sheet</a> — permission checks and authorization tests</li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">← Shift Left vs. Shift Right</a><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">Threat Modeling in the SDLC →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

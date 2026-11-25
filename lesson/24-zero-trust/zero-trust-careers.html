@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,27 +119,41 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Zero Trust Careers &amp; Certifications</nav>
-    <div class="md" id="content"><article><h1>Zero Trust Careers &amp; Certifications</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html" aria-current="page">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.17 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 17 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Zero Trust Careers &amp; Certifications</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#where-zero-trust-expertise-actually-shows-up-in-job-postings">Where Zero Trust expertise actually shows up in job postings</a></li><li><a href="#why-this-specific-skill-combination-is-valuable">Why this specific skill combination is valuable</a></li><li><a href="#building-demonstrable-zero-trust-experience">Building demonstrable Zero Trust experience</a></li><li><a href="#relevant-certifications">Relevant certifications</a></li><li><a href="#hands-on-lab-draft-your-own-maturity-narrative">🧪 Hands-on lab — draft your own maturity narrative</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now covered Zero Trust end to end — architecture, identity, devices, networks, data, third parties, privileged access, and the pitfalls that derail real rollouts. This closing lesson covers how that knowledge translates into a career path, since Zero Trust expertise is currently one of the most in-demand specializations in enterprise security.</p>
 <p>:::</p>
-<h2>Where Zero Trust expertise actually shows up in job postings</h2>
+<h2 id="where-zero-trust-expertise-actually-shows-up-in-job-postings">Where Zero Trust expertise actually shows up in job postings</h2>
 <ul>
 <li><strong>Identity and Access Management (IAM) roles</strong> — increasingly expect hands-on familiarity with conditional access, MFA policy design, and Just-in-Time privileged access, directly building on the identity-as-perimeter and PAM lessons</li>
 <li><strong>Cloud security engineer roles</strong> — expect familiarity with workload identity, service mesh, and Zero Trust applied to cloud-native environments, covered in this path's cloud-specific lesson</li>
 <li><strong>Security architect roles</strong> — the most direct fit, expecting the full breadth this path covers: the ability to design and sequence a real multi-year rollout, not just operate individual controls</li>
 <li><strong>Network security roles</strong> — increasingly expect ZTNA and micro-segmentation experience specifically, as VPN-based remote access continues to be phased out across the industry</li>
 </ul>
-<h2>Why this specific skill combination is valuable</h2>
+<h2 id="why-this-specific-skill-combination-is-valuable">Why this specific skill combination is valuable</h2>
 <p>Zero Trust expertise is valuable precisely because it requires breadth across pillars that most security professionals specialize in individually — identity, network, cloud, and data security are traditionally separate disciplines, and Zero Trust architecture work requires understanding how decisions in one pillar affect the others (exactly the kind of cross-pillar reasoning the maturity-model and common-pitfalls lessons emphasized). A candidate who can speak fluently across multiple pillars, rather than just one, stands out immediately in a Zero Trust-focused hiring process.</p>
-<h2>Building demonstrable Zero Trust experience</h2>
+<h2 id="building-demonstrable-zero-trust-experience">Building demonstrable Zero Trust experience</h2>
 <ul>
 <li><strong>Hands-on lab work with real ZTNA/IAM platforms</strong> — many major identity and ZTNA vendors offer free or trial tiers sufficient to practice conditional access policy design and application-scoped access hands-on</li>
 <li><strong>The maturity assessment exercise from this path's capstone lab</strong> — being able to walk through a real pillar-by-pillar maturity assessment in an interview, using the CISA model's actual vocabulary, is a genuine differentiator most candidates without formal Zero Trust background can't do</li>
 <li><strong>Following NIST SP 800-207 and CISA's Zero Trust Maturity Model closely enough to cite specifics</strong> — these two documents are referenced constantly throughout real-world Zero Trust job postings and interviews; genuine familiarity (not just having heard of them) shows through quickly</li>
 </ul>
-<h2>Relevant certifications</h2>
+<h2 id="relevant-certifications">Relevant certifications</h2>
 <ul>
 <li><strong>Vendor-specific Zero Trust / ZTNA certifications</strong> — from major identity and network security vendors, valuable for roles concentrated on that vendor's ecosystem</li>
 <li><strong>CISSP with an architecture concentration</strong> — general security credentials (Path 20's certification roadmap) carry more weight in this specific field when paired with demonstrable Zero Trust project experience</li>
@@ -148,19 +162,19 @@
 <p>:::challenge Build an interview answer
 An interviewer asks: "Walk me through how you'd assess whether our organization is actually ready to call itself Zero Trust."</p>
 <details><summary>Hint</summary>What structured framework from earlier in this path would let you give a specific, credible answer rather than a vague "check MFA and firewalls" response?</details>
-<details><summary>Show answer</summary>A strong answer walks through the CISA Zero Trust Maturity Model's five pillars explicitly — Identity, Devices, Networks, Applications, Data — and explains that you'd assess each independently rather than producing one blended score, specifically because uneven maturity across pillars (strong identity, weak data controls, for example) is where real breaches originate, as the maturity-model and common-pitfalls lessons both covered. A genuinely strong answer goes further and proactively mentions the populations most often overlooked in a rollout — privileged accounts and third-party/vendor access — since naming those unprompted signals real hands-on familiarity with where Zero Trust rollouts actually fail, not just where the marketing material says they succeed.</details><h2>🧪 Hands-on lab — draft your own maturity narrative</h2>
+<details><summary>Show answer</summary>A strong answer walks through the CISA Zero Trust Maturity Model's five pillars explicitly — Identity, Devices, Networks, Applications, Data — and explains that you'd assess each independently rather than producing one blended score, specifically because uneven maturity across pillars (strong identity, weak data controls, for example) is where real breaches originate, as the maturity-model and common-pitfalls lessons both covered. A genuinely strong answer goes further and proactively mentions the populations most often overlooked in a rollout — privileged accounts and third-party/vendor access — since naming those unprompted signals real hands-on familiarity with where Zero Trust rollouts actually fail, not just where the marketing material says they succeed.</details><h2 id="hands-on-lab-draft-your-own-maturity-narrative">🧪 Hands-on lab — draft your own maturity narrative</h2>
 <p>Using the capstone lab's fictional facility (or a hypothetical organization of your choosing), write a two-paragraph interview-style answer assessing its Zero Trust maturity pillar by pillar, naming at least one specific gap and the concrete fix you'd propose for it.</p>
 <ol>
 <li>Why is Zero Trust better understood as a lens applied across roles than a single job title?</li>
 <li>Name two documents genuine familiarity with which is a strong differentiator in Zero Trust-focused interviews.</li>
 <li>Why does naming privileged and third-party access unprompted signal deeper Zero Trust expertise in an interview?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Security architect</strong> — the role most directly aligned with full-breadth Zero Trust design work across all five maturity pillars</li>
 <li><strong>Cross-pillar reasoning</strong> — the ability to understand how a decision in one Zero Trust pillar (say, Identity) affects outcomes in another (say, Data)</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Zero Trust expertise shows up across several existing security roles — IAM, cloud security, network security, and security architecture — rather than as one standalone job title, and its value comes specifically from the cross-pillar breadth this entire path has built: understanding how identity, device, network, application, and data controls interact rather than mastering just one in isolation. Demonstrable hands-on practice, genuine familiarity with NIST SP 800-207 and the CISA maturity model, and the ability to name where rollouts actually fail (privileged accounts, third parties) are what separate a credible Zero Trust candidate from someone who's only heard the buzzword.</p>
 <h3>References</h3>
 <ul>
@@ -168,7 +182,8 @@ An interviewer asks: "Walk me through how you'd assess whether our organization 
 <li><a href="https://www.cisa.gov/zero-trust-maturity-model">CISA Zero Trust Maturity Model</a> — the practical assessment framework referenced throughout real-world Zero Trust roles</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">← Zero Trust for Remote &amp; Hybrid Work</a><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">Case Studies &amp; Capstone: Assess a Zero Trust Maturity →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

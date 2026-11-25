@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,41 +119,55 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · Web frameworks: an overview</nav>
-    <div class="md" id="content"><article><h1>Web frameworks: an overview</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html" aria-current="page">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.16 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 16 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Web frameworks: an overview</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#frontend-frameworks-building-what-the-client-renders">Frontend frameworks: building what the client renders</a></li><li><a href="#backend-frameworks-handling-requests-and-business-logic">Backend frameworks: handling requests and business logic</a></li><li><a href="#why-frameworks-matter-for-security-specifically">Why frameworks matter for security specifically</a></li><li><a href="#recognizing-a-framework-in-the-wild">Recognizing a framework in the wild</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every concept in this path so far has been explained at the level of raw HTML, HTTP, and JavaScript. This lesson is a map of the tools real-world developers actually build with — so that when a later path (or a real job) mentions React or Django by name, you already have a rough sense of what it is and where it fits.</p>
 <p>:::</p>
-<h2>Frontend frameworks: building what the client renders</h2>
+<h2 id="frontend-frameworks-building-what-the-client-renders">Frontend frameworks: building what the client renders</h2>
 <ul>
 <li><strong>React</strong> — the most widely used frontend framework, building interactive interfaces out of reusable <strong>components</strong>, each managing its own piece of the DOM (from the browser-rendering lesson) rather than manipulating raw HTML directly</li>
 <li><strong>Vue</strong> and <strong>Angular</strong> — genuine alternatives solving broadly the same problem (structured, component-based UI building) with different design philosophies and tradeoffs</li>
 </ul>
 <p>These frameworks don't change any of the underlying concepts this path has covered — HTTP requests, the DOM, cookies, CORS — they just provide structure and tooling for building the client-side code that ultimately does the same things a hand-written HTML/CSS/JS page would.</p>
-<h2>Backend frameworks: handling requests and business logic</h2>
+<h2 id="backend-frameworks-handling-requests-and-business-logic">Backend frameworks: handling requests and business logic</h2>
 <ul>
 <li><strong>Django / Flask</strong> (Python) — Django is a full-featured framework with a lot of built-in structure; Flask is a lighter-weight alternative giving developers more control over exactly what's included</li>
 <li><strong>Express</strong> (Node.js/JavaScript) — lets developers write both frontend <em>and</em> backend code in the same language, a genuinely significant reason for JavaScript's dominance across the modern web stack</li>
 <li><strong>Ruby on Rails / Spring (Java) / ASP.NET (C#)</strong> — other major backend frameworks, each dominant in different industries and company histories</li>
 </ul>
 <p>Every backend framework, regardless of language, is ultimately doing the same fundamental job the client-vs-server lesson described: receiving HTTP requests, running server-side logic, and returning responses — the framework just provides structure, common patterns, and pre-built solutions for problems (routing, database access, authentication) nearly every web application needs to solve.</p>
-<h2>Why frameworks matter for security specifically</h2>
+<h2 id="why-frameworks-matter-for-security-specifically">Why frameworks matter for security specifically</h2>
 <ul>
 <li><strong>Frameworks often provide built-in protections</strong> — many modern frameworks automatically escape output to prevent XSS, provide CSRF token handling by default, or use parameterized database queries preventing SQL injection out of the box — genuinely reducing an entire category of vulnerability compared to hand-rolled code, <em>when developers don't disable or bypass these protections</em></li>
 <li><strong>But frameworks aren't magic</strong> — a developer who bypasses a framework's built-in protection (using a "raw" or "unsafe" output method to skip automatic escaping, for instance) reintroduces exactly the vulnerability the framework was otherwise preventing — Path 11's web security material covers several real examples of exactly this pattern</li>
 <li><strong>Framework-specific vulnerabilities exist too</strong> — a vulnerability discovered in a widely-used framework itself can affect every application built on top of it simultaneously, which is exactly why keeping frameworks updated (directly connecting to Path 00's updates lesson) matters at the application-dependency level, not just the operating-system level</li>
 </ul>
-<h2>Recognizing a framework in the wild</h2>
+<h2 id="recognizing-a-framework-in-the-wild">Recognizing a framework in the wild</h2>
 <p>A page's source often reveals its framework — React apps frequently have a <code>&lt;div id="root"&gt;</code> or <code>&lt;div id="app"&gt;</code> that gets populated entirely by JavaScript rather than containing visible content in the original HTML (directly connecting to the how-browsers-render-pages lesson's DOM-vs-source-code distinction), and framework-specific naming conventions in class names or attributes are often visible in DevTools' Elements panel.</p>
 <p>:::challenge Test yourself
 Why might a security review specifically check whether a web application's framework has any built-in output-escaping or parameterized-query protection disabled, rather than assuming the framework's defaults are always in effect?</p>
-<details><summary>Show answer</summary>Modern frameworks frequently provide meaningful protection against entire vulnerability categories (XSS via automatic output escaping, SQL injection via parameterized queries) as sensible defaults — but developers can and sometimes do explicitly bypass these protections, often for a specific, seemingly reasonable-at-the-time reason (needing to render raw HTML content, building a dynamic query the framework's standard tools don't easily support). A security review that simply assumes "this app uses Framework X, so it's protected against XSS" without checking for these specific bypasses can miss a genuine, exploitable vulnerability hiding behind an otherwise well-protected framework — which is exactly why Path 11's web security material treats framework defaults as a helpful baseline to verify, not a guarantee to blindly trust.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Modern frameworks frequently provide meaningful protection against entire vulnerability categories (XSS via automatic output escaping, SQL injection via parameterized queries) as sensible defaults — but developers can and sometimes do explicitly bypass these protections, often for a specific, seemingly reasonable-at-the-time reason (needing to render raw HTML content, building a dynamic query the framework's standard tools don't easily support). A security review that simply assumes "this app uses Framework X, so it's protected against XSS" without checking for these specific bypasses can miss a genuine, exploitable vulnerability hiding behind an otherwise well-protected framework — which is exactly why Path 11's web security material treats framework defaults as a helpful baseline to verify, not a guarantee to blindly trust.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Frontend framework</strong> — a tool (React, Vue, Angular) providing structure for building client-side, component-based user interfaces.</li>
 <li><strong>Backend framework</strong> — a tool (Django, Express, Rails) providing structure for handling server-side request processing and business logic.</li>
 <li><strong>Component</strong> — a reusable, self-contained piece of UI in a frontend framework, managing its own portion of the DOM.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Frameworks don't change the underlying concepts this path has covered — they provide structure and pre-built solutions on top of the same HTTP, DOM, and client-server fundamentals.</li>
 <li>Many modern frameworks provide meaningful built-in protection against entire vulnerability categories by default, genuinely reducing risk — but only when developers don't explicitly bypass those protections.</li>
@@ -161,7 +175,8 @@ Why might a security review specifically check whether a web application's frame
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/cookies-sessions-lab.html">Cookies &amp; Sessions Lab</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/web-caching-basics.html">← Web caching basics</a><a href="/lesson/05-web-basics/cookies-sessions-lab.html">Cookies &amp; Sessions Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

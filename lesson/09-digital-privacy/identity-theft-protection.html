@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · Identity Theft Protection</nav>
-    <div class="md" id="content"><article><h1>Identity Theft Protection</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html" aria-current="page">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.9 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Identity Theft Protection</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#how-identity-theft-actually-happens">How identity theft actually happens</a></li><li><a href="#credit-freezes-the-single-most-effective-preventative-control">Credit freezes — the single most effective preventative control</a></li><li><a href="#monitoring-catching-what-prevention-misses">Monitoring — catching what prevention misses</a></li><li><a href="#if-it-happens-anyway-a-concrete-response-checklist">If it happens anyway — a concrete response checklist</a></li><li><a href="#sim-swapping-a-distinct-fast-moving-attack-worth-knowing-by-name">SIM-swapping — a distinct, fast-moving attack worth knowing by name</a></li><li><a href="#reducing-exposure-proactively">Reducing exposure proactively</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This path has covered your footprint, your network traffic, and your communications. This lesson covers the consequence that ties them together when defenses fail: <strong>identity theft</strong> — someone using your personal information to impersonate you, typically for financial gain — and the concrete, practical steps that meaningfully reduce your risk and limit damage if it happens anyway.</p>
-<h2>How identity theft actually happens</h2>
+<h2 id="how-identity-theft-actually-happens">How identity theft actually happens</h2>
 <p>Identity theft rarely stems from one dramatic hack — it's usually the accumulation of smaller exposures (a data breach here, a phished password there, publicly aggregable details from this path's digital footprint lesson) reaching a critical mass an attacker can exploit, exactly the "small failures compounding" pattern from Path 10's threat/risk lesson.</p>
-<h2>Credit freezes — the single most effective preventative control</h2>
+<h2 id="credit-freezes-the-single-most-effective-preventative-control">Credit freezes — the single most effective preventative control</h2>
 <p>A <strong>credit freeze</strong> locks your credit file at each major credit bureau, preventing new credit accounts from being opened in your name without first unlocking it yourself (via a PIN only you possess). This is, by a meaningful margin, the single most effective preventative control against new-account identity theft — it's free, reversible, and doesn't affect your existing accounts or credit score at all, only blocking <em>new</em> account openings while active.</p>
 <p>Unlike a credit monitoring service (which only <em>alerts</em> you after something has already happened), a credit freeze actively <em>prevents</em> new accounts from opening in the first place. It's genuinely one of the highest-leverage, lowest-cost personal security actions available, directly echoing Path 00's framing of MFA as the single highest-impact account security control — this is the credit-specific equivalent.</p>
-<h2>Monitoring — catching what prevention misses</h2>
+<h2 id="monitoring-catching-what-prevention-misses">Monitoring — catching what prevention misses</h2>
 <p>Beyond freezing new credit, regularly reviewing your <strong>existing</strong> accounts matters too: bank and credit card statements for unrecognized transactions, your credit report (free, at least annually, through official channels in most countries) for accounts you don't recognize, and Path 00's Have I Been Pwned check periodically for new breach exposures involving your accounts.</p>
-<h2>If it happens anyway — a concrete response checklist</h2>
+<h2 id="if-it-happens-anyway-a-concrete-response-checklist">If it happens anyway — a concrete response checklist</h2>
 <ol>
 <li><strong>Freeze your credit immediately</strong> if it wasn't already frozen (see above).</li>
 <li><strong>Change passwords</strong> on any potentially compromised accounts, prioritizing your primary email first (Path 00's passwords lesson — email is the "master key" that can reset almost everything else).</li>
@@ -139,9 +153,9 @@
 <li><strong>File an official report</strong> — most countries have a government-run identity theft reporting resource (the US has IdentityTheft.gov, for instance); filing creates an official record that can help resolve disputes and limit your liability.</li>
 <li><strong>Document everything</strong> — dates, who you spoke with, reference numbers — exactly the same evidence-preservation discipline from Path 16's DFIR lab, just applied to a personal financial incident instead of a technical one.</li>
 </ol>
-<h2>SIM-swapping — a distinct, fast-moving attack worth knowing by name</h2>
+<h2 id="sim-swapping-a-distinct-fast-moving-attack-worth-knowing-by-name">SIM-swapping — a distinct, fast-moving attack worth knowing by name</h2>
 <p>Beyond the general breach/phishing/footprint pathways above, <strong>SIM-swapping</strong> deserves its own specific mention, since it's a genuinely distinct attack vector that can bypass many of the protections this lesson otherwise recommends. An attacker who's gathered enough personal information about you (often from exactly the digital footprint aggregation this path's first lesson describes) contacts your mobile carrier impersonating you, and convinces a support representative to transfer your phone number to a SIM card the attacker controls — at which point every SMS-based verification code and password-reset text intended for you goes directly to the attacker instead. This is precisely why SMS-based MFA (Path 10.5's mention of it as the "weakest form" of MFA) is genuinely vulnerable in a way app-based TOTP or hardware security keys are not — those alternatives don't depend on your phone <em>number</em> at all, only a specific physical device or app installation the attacker doesn't control even after a successful SIM swap. Concrete mitigation: set up a <strong>carrier PIN or port-freeze</strong> with your mobile provider specifically to require additional verification before any SIM transfer, and migrate MFA away from SMS wherever a stronger alternative is available, especially on your email and financial accounts.</p>
-<h2>Reducing exposure proactively</h2>
+<h2 id="reducing-exposure-proactively">Reducing exposure proactively</h2>
 <ul>
 <li><strong>Minimize what you share publicly</strong> — directly connecting to this path's digital footprint lesson; the less publicly aggregable information exists about you, the harder targeted identity theft becomes.</li>
 <li><strong>Shred physical documents</strong> containing sensitive information before disposal — a genuinely common, low-tech theft vector still worth guarding against.</li>
@@ -149,13 +163,13 @@
 <li><strong>Be skeptical of unsolicited requests for personal information</strong>, exactly the phishing red flags from Path 00's lesson, since a huge share of identity theft starts with successfully phished information rather than a technical breach at all.</li>
 </ul>
 <p>Write out your own personal identity theft response checklist, adapted from this lesson's 6-step framework to your specific country/region's actual reporting resources and your own financial institutions' specific fraud-reporting processes. Check now (before you'd ever need it) whether your credit is currently frozen, and freeze it if not.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Identity theft</strong> — using someone else's personal information to impersonate them, typically for financial gain.</li>
 <li><strong>Credit freeze</strong> — locking your credit file to prevent new account openings without your explicit, PIN-authenticated unlock.</li>
 <li><strong>Credit monitoring</strong> — a service alerting you to changes on your credit report after they occur, distinct from prevention.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Identity theft typically results from accumulated smaller exposures (breaches, phishing, footprint aggregation) rather than one dramatic event.</li>
 <li>A credit freeze is the single most effective preventative control — free, reversible, and actively blocking new accounts rather than just alerting after the fact.</li>
@@ -169,7 +183,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">Privacy Laws &amp; Your Rights</a></p>
 <nav class="pager"><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">← Data Broker Opt-Outs</a><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">Privacy Laws &amp; Your Rights →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

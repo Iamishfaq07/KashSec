@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,33 +119,47 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Security Metrics &amp; KPIs</nav>
-    <div class="md" id="content"><article><h1>Security Metrics &amp; KPIs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html" aria-current="page">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.18 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 18 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Security Metrics &amp; KPIs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-we-have-security-controls-isn-t-the-same-as-we-re-secure">Why &quot;we have security controls&quot; isn't the same as &quot;we're secure&quot;</a></li><li><a href="#common-security-metrics-worth-knowing-by-name">Common security metrics worth knowing by name</a></li><li><a href="#why-trends-matter-more-than-any-single-snapshot-number">Why trends matter more than any single snapshot number</a></li><li><a href="#why-choosing-the-wrong-metrics-can-be-actively-misleading">Why choosing the wrong metrics can be actively misleading</a></li><li><a href="#connecting-metrics-back-to-the-whole-path">Connecting metrics back to the whole path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now covered a huge range of security fundamentals — controls, vulnerability management, incident response, policy, physical security. This lesson closes the loop with a genuinely under-taught but essential question: how do you actually know whether any of it is <em>working</em>?</p>
-<h2>Why "we have security controls" isn't the same as "we're secure"</h2>
+<h2 id="why-we-have-security-controls-isn-t-the-same-as-we-re-secure">Why "we have security controls" isn't the same as "we're secure"</h2>
 <p>Every earlier lesson in this path described controls and processes — but having a control in place says nothing about whether it's <em>effective</em>. This is precisely the gap the security-policies-and-awareness lesson identified between having a policy and actually following it, generalized here to the entire security program: measurement is what separates a genuine security posture from a collection of well-intentioned but unverified assumptions.</p>
-<h2>Common security metrics worth knowing by name</h2>
+<h2 id="common-security-metrics-worth-knowing-by-name">Common security metrics worth knowing by name</h2>
 <ul>
 <li><strong>MTTD (Mean Time to Detect)</strong> — on average, how long between an incident starting and someone actually noticing it? Directly reflects the maturity of the detective controls from the security-controls-types lesson</li>
 <li><strong>MTTR (Mean Time to Respond/Resolve)</strong> — on average, how long from detection to actually containing and resolving an incident? Reflects the effectiveness of the incident-response process from earlier in this path</li>
 <li><strong>Patch compliance rate</strong> — what percentage of systems are actually up to date with available security patches, directly measuring the vulnerability-management lifecycle in practice, not just in policy</li>
 <li><strong>Phishing simulation click-through rate</strong> — what percentage of employees click a simulated phishing test, tracked over time to measure whether security awareness training is actually changing behavior</li>
 </ul>
-<h2>Why trends matter more than any single snapshot number</h2>
+<h2 id="why-trends-matter-more-than-any-single-snapshot-number">Why trends matter more than any single snapshot number</h2>
 <p>A single metric captured once tells you very little — an MTTD of "4 hours" is meaningless without context: is that improving or getting worse? How does it compare to similar organizations? The real value of security metrics comes from tracking them consistently <strong>over time</strong>, revealing whether a security program is genuinely improving, stagnant, or quietly getting worse despite continued investment.</p>
-<h2>Why choosing the wrong metrics can be actively misleading</h2>
+<h2 id="why-choosing-the-wrong-metrics-can-be-actively-misleading">Why choosing the wrong metrics can be actively misleading</h2>
 <p>A team that's measured purely on "number of vulnerabilities patched per month" might rationally prioritize easy, low-severity patches over harder, more critical ones — technically improving their metric while leaving the organization's most dangerous exposures unaddressed. This is exactly why the vulnerability-management lesson's point about prioritizing by actual exposure, not just raw count, matters directly here too: metrics shape behavior, and poorly chosen metrics can shape it in the wrong direction entirely.</p>
-<h2>Connecting metrics back to the whole path</h2>
+<h2 id="connecting-metrics-back-to-the-whole-path">Connecting metrics back to the whole path</h2>
 <p>Every metric named in this lesson maps directly onto an earlier lesson's concept: MTTD measures detective-control effectiveness, MTTR measures incident-response maturity, patch compliance measures the vulnerability-management lifecycle in practice, and phishing click-through rate measures whether security-awareness training is genuinely working rather than just being delivered. This lesson isn't introducing a separate topic — it's the measurement layer sitting on top of everything else this path has taught.</p>
 <p>Why might an organization that only tracks "number of security policies published" be measuring the wrong thing, even though publishing policies is genuinely valuable work?</p>
-<details><summary>Show answer</summary>The number of policies published measures <em>output</em> — how much documentation exists — rather than <em>outcome</em>, whether those policies are actually followed, enforced, and effective at reducing real risk, exactly the gap the security-policies-and-awareness lesson described between having a policy and actually living up to it. An organization could publish dozens of thorough, well-written policies while enforcement remains inconsistent and actual security posture doesn't meaningfully improve — the metric would show impressive, growing numbers while genuine risk stays flat or even worsens. A more meaningful metric would track something closer to actual outcomes: policy compliance audit results, or a reduction in the specific incident types a given policy was written to prevent — measuring whether the policy is actually working, not just whether it exists.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The number of policies published measures <em>output</em> — how much documentation exists — rather than <em>outcome</em>, whether those policies are actually followed, enforced, and effective at reducing real risk, exactly the gap the security-policies-and-awareness lesson described between having a policy and actually living up to it. An organization could publish dozens of thorough, well-written policies while enforcement remains inconsistent and actual security posture doesn't meaningfully improve — the metric would show impressive, growing numbers while genuine risk stays flat or even worsens. A more meaningful metric would track something closer to actual outcomes: policy compliance audit results, or a reduction in the specific incident types a given policy was written to prevent — measuring whether the policy is actually working, not just whether it exists.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>MTTD (Mean Time to Detect)</strong> — the average time between an incident starting and it being detected.</li>
 <li><strong>MTTR (Mean Time to Respond/Resolve)</strong> — the average time from detection to full incident resolution.</li>
 <li><strong>Patch compliance rate</strong> — the percentage of systems actually up to date with available security patches.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Having security controls in place says nothing about whether they're actually effective — measurement is what closes that gap.</li>
 <li>MTTD, MTTR, patch compliance, and phishing simulation click-through rates are standard metrics, each directly measuring a concept covered earlier in this path.</li>
@@ -153,7 +167,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/risk-assessment-lab.html">Risk Assessment Lab</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/frameworks.html">← Frameworks &amp; compliance</a><a href="/lesson/10-fundamentals/risk-assessment-lab.html">Risk Assessment Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

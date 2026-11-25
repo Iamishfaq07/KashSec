@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,23 +119,37 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · Real-World API Breach Case Studies</nav>
-    <div class="md" id="content"><article><h1>Real-World API Breach Case Studies</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html" aria-current="page">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.2 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>Real-World API Breach Case Studies</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-studying-real-breaches-matters-more-than-memorizing-categories">Why studying real breaches matters more than memorizing categories</a></li><li><a href="#pattern-1-the-sequential-id-enumeration-breach">Pattern 1 — the sequential ID enumeration breach</a></li><li><a href="#pattern-2-the-internal-api-accidentally-left-public">Pattern 2 — the internal API accidentally left public</a></li><li><a href="#pattern-3-the-long-lived-token-that-outlived-its-purpose">Pattern 3 — the long-lived token that outlived its purpose</a></li><li><a href="#pattern-4-graphql-introspection-left-enabled-in-production">Pattern 4 — GraphQL introspection left enabled in production</a></li><li><a href="#the-common-thread-across-every-pattern">The common thread across every pattern</a></li><li><a href="#hands-on-lab-reconstruct-a-breach-chain">🧪 Hands-on lab — reconstruct a breach chain</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The why-API-security lesson listed BOLA, JWT issues, GraphQL abuse, and mass assignment as recurring themes in high-profile breaches. This lesson walks through how those patterns actually played out in real, publicly documented incidents — because seeing the exact mechanics of a real breach makes the abstract category concrete in a way a checklist alone can't.</p>
-<h2>Why studying real breaches matters more than memorizing categories</h2>
+<h2 id="why-studying-real-breaches-matters-more-than-memorizing-categories">Why studying real breaches matters more than memorizing categories</h2>
 <p>The OWASP API Top 10 (next lesson) gives you the vocabulary. Real breach post-mortems give you the <em>mechanism</em> — the specific sequence of small, individually-reasonable engineering decisions that combined into a severe, exploitable flaw. Almost no real API breach is a single, obviously catastrophic bug; it's usually a chain of small gaps, each defensible on its own, that an attacker strings together.</p>
-<h2>Pattern 1 — the sequential ID enumeration breach</h2>
+<h2 id="pattern-1-the-sequential-id-enumeration-breach">Pattern 1 — the sequential ID enumeration breach</h2>
 <p>A recurring shape across multiple large, publicly reported incidents: an API endpoint that returns a user's profile or order data based on a sequential numeric ID, with no server-side check that the requesting user actually owns that ID. An attacker with one valid, authenticated session simply increments the ID — <code>/api/users/1001</code>, <code>/api/users/1002</code>, <code>/api/users/1003</code> — and scripts it into a loop, extracting an entire user database in minutes. This is BOLA, exactly as the why-API-security lesson described, but seeing it as a real production incident (rather than a lab exercise) makes clear how quickly a single missing <code>WHERE user_id = current_user.id</code> clause scales into a mass breach.</p>
-<h2>Pattern 2 — the internal API accidentally left public</h2>
+<h2 id="pattern-2-the-internal-api-accidentally-left-public">Pattern 2 — the internal API accidentally left public</h2>
 <p>A genuinely common shape: an API endpoint built for internal, trusted use (an admin dashboard, an internal tool) gets deployed on the same public-facing infrastructure as customer-facing endpoints, with the assumption that "nobody will find the URL" serving as the only actual access control. Directly connecting to the shadow-and-zombie-APIs lesson later in this path, this specific pattern — security through obscurity as the sole real control — recurs across breach post-mortems with striking consistency, since URL discovery (through client-side JavaScript, mobile app decompilation, or simple guessing) defeats it trivially.</p>
-<h2>Pattern 3 — the long-lived token that outlived its purpose</h2>
+<h2 id="pattern-3-the-long-lived-token-that-outlived-its-purpose">Pattern 3 — the long-lived token that outlived its purpose</h2>
 <p>Directly connecting to the broken-auth-jwt lesson: several notable breaches trace back to authentication tokens issued with no meaningful expiration, or a revocation mechanism that existed on paper but wasn't actually enforced consistently across every service consuming that token. A token stolen months earlier (through an unrelated, seemingly minor incident) remained fully valid and usable, turning what should have been a contained, time-limited exposure into an open-ended one.</p>
-<h2>Pattern 4 — GraphQL introspection left enabled in production</h2>
+<h2 id="pattern-4-graphql-introspection-left-enabled-in-production">Pattern 4 — GraphQL introspection left enabled in production</h2>
 <p>Directly connecting to the graphql-security lesson: a genuinely common real-world finding is a GraphQL API with introspection (the ability to query the schema itself, discovering every available field and type) left enabled in a production environment, when it was only ever intended for development convenience. This single misconfiguration hands an attacker a complete, self-documenting map of the entire API's data model, dramatically accelerating every subsequent stage of an attack.</p>
-<h2>The common thread across every pattern</h2>
+<h2 id="the-common-thread-across-every-pattern">The common thread across every pattern</h2>
 <p>None of these patterns require advanced technical sophistication to exploit — sequential ID incrementing, trying an obvious internal-sounding URL, replaying an old token, or querying an exposed schema are all trivial, low-skill actions. The sophistication, when it exists at all in these breaches, is almost always on the <em>defensive</em> side that failed to exist — a missing authorization check, a missing token expiration policy, a missing production configuration review — not on the attacker's side. This is exactly why this path emphasizes systematic checklists (the OWASP API Top 10, next) over exotic technique: most real API breaches are caught by disciplined basics, not clever detection.</p>
-<h2>🧪 Hands-on lab — reconstruct a breach chain</h2>
+<h2 id="hands-on-lab-reconstruct-a-breach-chain">🧪 Hands-on lab — reconstruct a breach chain</h2>
 <ol>
 <li><p>Research one publicly documented API breach (search "API breach post-mortem" or "API vulnerability disclosure writeup" — several security vendors and affected companies have published detailed technical breakdowns).</p>
 </li>
@@ -150,13 +164,13 @@
 <li><p>Why does GraphQL introspection left enabled in production accelerate every other stage of an attack, not just the reconnaissance stage?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Post-mortem</strong> — a detailed technical writeup explaining the root cause and timeline of a security incident.</li>
 <li><strong>Security through obscurity</strong> — relying on secrecy of implementation details (like an undocumented URL) as the sole access control.</li>
 <li><strong>Breach chain</strong> — the sequence of individually small gaps that combine into a severe, exploitable vulnerability.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Real API breaches are almost never a single catastrophic bug — they're chains of small, individually defensible engineering shortcuts that combine into severe exposure. Sequential ID enumeration, internal APIs left publicly accessible, long-lived unrevoked tokens, and exposed GraphQL introspection are recurring, well-documented shapes across real incidents. None require sophisticated attacker technique — they're caught (or missed) by disciplined basics, which is exactly the checklist-driven approach this path builds toward next.</p>
 <h3>References</h3>
 <ul>
@@ -164,7 +178,8 @@
 <li><a href="https://hackerone.com/hacktivity?querystring=API">HackerOne Hacktivity — API vulnerability reports</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/why-api-security.html">← Why API Security Matters</a><a href="/lesson/21-api-security/what-are-apis.html">What are APIs and why do they matter for security? →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

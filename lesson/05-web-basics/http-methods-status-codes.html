@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · HTTP methods &amp; status codes</nav>
-    <div class="md" id="content"><article><h1>HTTP methods &amp; status codes</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html" aria-current="page">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.5 &nbsp;·&nbsp; <time datetime="2026-11-17">Updated Nov 17, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>HTTP methods &amp; status codes</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#http-methods-what-the-client-is-asking-for">HTTP methods: what the client is asking for</a></li><li><a href="#status-codes-what-the-server-is-telling-you-back">Status codes: what the server is telling you back</a></li><li><a href="#the-401-vs-403-distinction-genuinely-worth-knowing-precisely">The 401 vs. 403 distinction — genuinely worth knowing precisely</a></li><li><a href="#why-status-codes-leak-information-sometimes-unintentionally">Why status codes leak information, sometimes unintentionally</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The client-vs-server lesson established the two sides of every web conversation. This lesson gets specific about the actual <em>vocabulary</em> they use to talk to each other — the HTTP methods and status codes you'll see constantly for the rest of this course.</p>
-<h2>HTTP methods: what the client is asking for</h2>
+<h2 id="http-methods-what-the-client-is-asking-for">HTTP methods: what the client is asking for</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -153,26 +167,26 @@
 </tr>
 </tbody></table></div>
 <p>That distinction between GET and the others matters more than it might seem: GET requests are meant to be <strong>safe</strong> (no side effects) and are commonly cached, logged in browser history, and even prefetched by browsers automatically — which is exactly why a genuinely well-built application never performs a sensitive, state-changing action (like deleting an account) through a GET request, a real and recurring vulnerability pattern covered properly in Path 11.</p>
-<h2>Status codes: what the server is telling you back</h2>
+<h2 id="status-codes-what-the-server-is-telling-you-back">Status codes: what the server is telling you back</h2>
 <p>Status codes come in five families, each starting with a different digit:</p>
-<pre><code>1xx — Informational (rarely seen directly)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>1xx — Informational (rarely seen directly)
 2xx — Success            (200 OK, 201 Created)
 3xx — Redirection        (301 Moved Permanently, 302 Found)
 4xx — Client error       (404 Not Found, 401 Unauthorized, 403 Forbidden)
 5xx — Server error       (500 Internal Server Error, 503 Service Unavailable)
-</code></pre>
-<h2>The 401 vs. 403 distinction — genuinely worth knowing precisely</h2>
+</code></pre></div>
+<h2 id="the-401-vs-403-distinction-genuinely-worth-knowing-precisely">The 401 vs. 403 distinction — genuinely worth knowing precisely</h2>
 <p>A common point of confusion, and a genuinely useful one to get right: <strong>401 Unauthorized</strong> actually means "you're not authenticated at all — who are you?", while <strong>403 Forbidden</strong> means "I know who you are, but you're not allowed to do this." This distinction matters directly for security assessment: a 403 on an endpoint you're not logged into at all can be a meaningful signal that the endpoint exists and is doing <em>some</em> kind of access check, even before you've authenticated — genuinely useful reconnaissance information.</p>
-<h2>Why status codes leak information, sometimes unintentionally</h2>
+<h2 id="why-status-codes-leak-information-sometimes-unintentionally">Why status codes leak information, sometimes unintentionally</h2>
 <p>A server returning a different status code depending on whether a specific username exists (say, 404 for "user not found" versus 403 for "user exists but access denied") can accidentally enable <strong>username enumeration</strong> — an attacker systematically probing many usernames and using the status code difference alone to determine which accounts are real, without ever needing a correct password. This is exactly the kind of subtle information leak Path 11's web security material covers as a genuine, common real-world finding.</p>
 <p>Why might a security-conscious application deliberately return the <em>same</em> status code and error message for "wrong password" and "username doesn't exist," rather than distinguishing between them?</p>
-<details><summary>Show answer</summary>Returning different responses for these two cases — even something as subtle as a different status code, a different error message, or a different response time — creates a <strong>username enumeration</strong> vulnerability: an attacker can systematically try many usernames and use the response difference alone to determine which ones correspond to real accounts on the system, entirely without needing to guess a correct password at all. Once an attacker has confirmed a real username this way, they can focus password-guessing or credential-stuffing efforts (from Path 00) specifically on known-valid accounts rather than wasting effort on nonexistent ones. Returning an identical, generic response ("invalid username or password") regardless of which specific thing was actually wrong closes this information leak entirely.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Returning different responses for these two cases — even something as subtle as a different status code, a different error message, or a different response time — creates a <strong>username enumeration</strong> vulnerability: an attacker can systematically try many usernames and use the response difference alone to determine which ones correspond to real accounts on the system, entirely without needing to guess a correct password at all. Once an attacker has confirmed a real username this way, they can focus password-guessing or credential-stuffing efforts (from Path 00) specifically on known-valid accounts rather than wasting effort on nonexistent ones. Returning an identical, generic response ("invalid username or password") regardless of which specific thing was actually wrong closes this information leak entirely.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>HTTP method</strong> — the verb (GET, POST, PUT, PATCH, DELETE) describing what action a request is asking the server to perform.</li>
 <li><strong>Status code</strong> — the three-digit code a server returns indicating the result of a request.</li>
 <li><strong>Username enumeration</strong> — determining which usernames correspond to real accounts based on subtle differences in server responses.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>GET should never change server state — a genuinely important distinction, since GET requests are cached, logged, and prefetched in ways state-changing requests shouldn't be.</li>
 <li>Status codes fall into five families (2xx success, 3xx redirect, 4xx client error, 5xx server error), and the 401-vs-403 distinction ("who are you" vs. "you can't do that") carries real reconnaissance value.</li>
@@ -180,7 +194,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/cookies-sessions.html">Cookies, sessions, logins</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/client-vs-server.html">← Client vs server</a><a href="/lesson/05-web-basics/cookies-sessions.html">Cookies, sessions, logins →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

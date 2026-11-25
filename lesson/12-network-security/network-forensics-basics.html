@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,32 +119,46 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Network Forensics Basics</nav>
-    <div class="md" id="content"><article><h1>Network Forensics Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html" aria-current="page">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.4 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Network Forensics Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#live-analysis-vs-forensic-analysis">Live analysis vs. forensic analysis</a></li><li><a href="#following-a-tcp-stream-reconstructing-a-full-conversation">Following a TCP stream: reconstructing a full conversation</a></li><li><a href="#what-to-actually-look-for-in-a-forensic-capture">What to actually look for in a forensic capture</a></li><li><a href="#extracting-files-from-a-capture">Extracting files from a capture</a></li><li><a href="#why-timestamps-and-correlation-matter">Why timestamps and correlation matter</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The Wireshark lesson taught you to capture and read live traffic. This lesson covers the closely related, genuinely distinct discipline of investigating a captured packet file <em>after</em> an incident — reconstructing what actually happened from a saved <code>.pcap</code> file, directly building toward Path 16's DFIR material.</p>
-<h2>Live analysis vs. forensic analysis</h2>
+<h2 id="live-analysis-vs-forensic-analysis">Live analysis vs. forensic analysis</h2>
 <p>Watching Wireshark's live capture window is genuinely useful for understanding traffic in real time, but a real investigation usually starts differently: given a <code>.pcap</code> file captured <em>before</em> you were called in — from a compromised firewall, an IDS alert (from the ids-ips-siem lesson), or a network tap that happened to be running — what actually happened during that recorded window?</p>
-<h2>Following a TCP stream: reconstructing a full conversation</h2>
+<h2 id="following-a-tcp-stream-reconstructing-a-full-conversation">Following a TCP stream: reconstructing a full conversation</h2>
 <p>Wireshark's "Follow TCP Stream" feature reassembles every packet belonging to one specific connection into the actual data exchanged, in order — turning a scattered list of individual packets back into something resembling the original conversation, whether that's an HTTP request/response pair or a plaintext protocol exchange.</p>
-<h2>What to actually look for in a forensic capture</h2>
+<h2 id="what-to-actually-look-for-in-a-forensic-capture">What to actually look for in a forensic capture</h2>
 <ul>
 <li><strong>Unusual destination addresses or ports</strong> — traffic to an unfamiliar external IP, or on a port that doesn't match the expected protocol (HTTP traffic on a non-standard port, for instance), often signals command-and-control activity or data exfiltration</li>
 <li><strong>DNS queries for suspicious domains</strong> — a burst of DNS lookups for algorithmically-generated-looking domain names is a well-documented pattern associated with malware using <strong>domain generation algorithms (DGAs)</strong> to locate its command-and-control server</li>
 <li><strong>Large or unusual outbound data transfers</strong> — a sudden spike in outbound traffic volume, especially to an external destination, can indicate data exfiltration in progress</li>
 <li><strong>Plaintext credentials</strong> — exactly the packet-sniffing risk Path 05 warned about: a capture containing plaintext HTTP Basic Auth headers or unencrypted login form submissions reveals a genuine, immediately actionable finding</li>
 </ul>
-<h2>Extracting files from a capture</h2>
+<h2 id="extracting-files-from-a-capture">Extracting files from a capture</h2>
 <p>Network forensics tools (including Wireshark's own "Export Objects" feature) can reconstruct entire files — images, documents, executables — that were transferred as part of the captured traffic, letting an investigator recover exactly what was actually sent across the wire, not just infer it from metadata alone.</p>
-<h2>Why timestamps and correlation matter</h2>
+<h2 id="why-timestamps-and-correlation-matter">Why timestamps and correlation matter</h2>
 <p>A single packet capture rarely tells the whole story on its own — correlating capture timestamps against other evidence (the authentication logs from Path 03's logging lesson, the Windows Event Viewer records from Path 07) builds a genuinely complete timeline of an incident, directly connecting network-level evidence to the host-level evidence covered throughout earlier paths.</p>
 <p>Why might a burst of DNS queries for seemingly random, algorithmically-generated domain names be a stronger indicator of malware activity than a single suspicious-looking query?</p>
-<details><summary>Show answer</summary>Malware using a <strong>domain generation algorithm (DGA)</strong> generates many candidate domain names on a schedule, trying each one in turn until it finds one the attacker has actually registered and pointed at their command-and-control infrastructure — this defeats simple blocklisting, since the malware doesn't rely on one single, static, easily-blocked domain. A single unusual DNS query could have a completely innocent explanation (a typo, an unusual but legitimate service), but a rapid burst of many queries for domains that look randomly generated, most of which fail to resolve at all, is a genuinely distinctive pattern that legitimate applications essentially never produce — making it a much stronger, more specific indicator worth investigating than any single query in isolation.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Malware using a <strong>domain generation algorithm (DGA)</strong> generates many candidate domain names on a schedule, trying each one in turn until it finds one the attacker has actually registered and pointed at their command-and-control infrastructure — this defeats simple blocklisting, since the malware doesn't rely on one single, static, easily-blocked domain. A single unusual DNS query could have a completely innocent explanation (a typo, an unusual but legitimate service), but a rapid burst of many queries for domains that look randomly generated, most of which fail to resolve at all, is a genuinely distinctive pattern that legitimate applications essentially never produce — making it a much stronger, more specific indicator worth investigating than any single query in isolation.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Follow TCP Stream</strong> — a Wireshark feature reassembling a connection's packets into the actual data exchanged.</li>
 <li><strong>Domain Generation Algorithm (DGA)</strong> — a technique malware uses to generate many candidate command-and-control domain names, evading simple blocklisting.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Network forensics investigates a captured packet file after the fact, distinct from live traffic monitoring, and directly sets up Path 16's DFIR material.</li>
 <li>Unusual destinations, DGA-pattern DNS queries, large outbound transfers, and plaintext credentials are the key things to look for in a forensic capture.</li>
@@ -152,7 +166,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/arp-spoofing-hands-on.html">ARP Spoofing, Hands-On</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/wireshark.html">← See traffic with Wireshark</a><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">ARP Spoofing, Hands-On →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

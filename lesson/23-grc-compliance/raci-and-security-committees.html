@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/23-grc-compliance/">Path 23 — GRC &amp; Compliance</a> · RACI &amp; Security Committees</nav>
-    <div class="md" id="content"><article><h1>RACI &amp; Security Committees</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 23: GRC &amp; Compliance</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/23-grc-compliance/what-is-grc.html">23.1 What is GRC?</a></li><li><a href="/lesson/23-grc-compliance/grc-career-economics-and-demand.html">23.2 GRC Career Economics &amp; Demand</a></li><li><a href="/lesson/23-grc-compliance/governance-basics.html">23.3 Security Governance Basics</a></li><li><a href="/lesson/23-grc-compliance/raci-and-security-committees.html" aria-current="page">23.4 RACI &amp; Security Committees</a></li><li><a href="/lesson/23-grc-compliance/risk-management-fundamentals.html">23.5 Risk Management Fundamentals</a></li><li><a href="/lesson/23-grc-compliance/quantitative-risk-analysis-fair.html">23.6 Quantitative Risk Analysis &amp; FAIR</a></li><li><a href="/lesson/23-grc-compliance/iso27001-overview.html">23.7 ISO 27001 Overview</a></li><li><a href="/lesson/23-grc-compliance/isms-documentation-and-internal-audit.html">23.8 ISMS Documentation &amp; Internal Audit</a></li><li><a href="/lesson/23-grc-compliance/nist-csf-overview.html">23.9 NIST Cybersecurity Framework Overview</a></li><li><a href="/lesson/23-grc-compliance/nist-800-53-control-families.html">23.10 NIST 800-53 &amp; Control Families</a></li><li><a href="/lesson/23-grc-compliance/soc2-and-audits.html">23.11 SOC 2 and Audits</a></li><li><a href="/lesson/23-grc-compliance/other-compliance-frameworks.html">23.12 Other Compliance Frameworks: PCI-DSS, HIPAA &amp; Beyond</a></li><li><a href="/lesson/23-grc-compliance/policies-and-procedures.html">23.13 Writing Policies People Actually Follow</a></li><li><a href="/lesson/23-grc-compliance/security-awareness-training-programs.html">23.14 Security Awareness Training Programs</a></li><li><a href="/lesson/23-grc-compliance/third-party-vendor-risk.html">23.15 Third-Party &amp; Vendor Risk</a></li><li><a href="/lesson/23-grc-compliance/breach-notification-and-disclosure-law.html">23.16 Breach Notification &amp; Disclosure Law</a></li><li><a href="/lesson/23-grc-compliance/grc-tools-and-careers.html">23.17 GRC Tools, Certifications &amp; Careers</a></li><li><a href="/lesson/23-grc-compliance/grc-automation-platforms-deep-dive.html">23.18 GRC Automation Platforms, Deep Dive</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/23-grc-compliance/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 23: GRC &amp; Compliance</a> &nbsp;·&nbsp; Sub-lesson 23.4 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>RACI &amp; Security Committees</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-governance-needs-explicit-structure-not-just-goodwill">Why governance needs explicit structure, not just goodwill</a></li><li><a href="#raci-precisely-defined">RACI, precisely defined</a></li><li><a href="#a-worked-raci-example-approving-a-new-saas-vendor">A worked RACI example — approving a new SaaS vendor</a></li><li><a href="#security-committees-where-cross-functional-decisions-actually-happen">Security committees — where cross-functional decisions actually happen</a></li><li><a href="#why-committees-fail-and-how-to-prevent-it">Why committees fail — and how to prevent it</a></li><li><a href="#raci-applied-to-incident-response-specifically">RACI applied to incident response specifically</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The governance-basics lesson covered who's actually in the room and the policy hierarchy. This lesson goes deep into the specific structural tools that make governance function in practice rather than existing only on an org chart — the <strong>RACI matrix</strong> and formal <strong>security committees</strong> — directly connecting to Path 22's building-appsec-program lesson's governance-without-bureaucracy coverage, since these tools are exactly how that balance actually gets achieved operationally.</p>
-<h2>Why governance needs explicit structure, not just goodwill</h2>
+<h2 id="why-governance-needs-explicit-structure-not-just-goodwill">Why governance needs explicit structure, not just goodwill</h2>
 <p>A genuinely common early-career misconception: assuming that once the right people are generally aware of security's importance, decisions and accountability will naturally sort themselves out. In practice, without explicit structure, security decisions frequently either happen nowhere (everyone assumes someone else owns it) or happen everywhere redundantly (multiple people making conflicting decisions about the same issue) — both genuinely common, costly failure modes this lesson's tools directly address.</p>
-<h2>RACI, precisely defined</h2>
+<h2 id="raci-precisely-defined">RACI, precisely defined</h2>
 <p>A <strong>RACI matrix</strong> assigns exactly one of four roles to every relevant person or team for a given decision or task:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -152,7 +166,7 @@
 </tr>
 </tbody></table></div>
 <p>The single most valuable discipline RACI enforces: exactly <strong>one</strong> person holds Accountable for any given decision — directly preventing the "everyone assumes someone else owns it" failure mode, since ambiguity about accountability is structurally eliminated by the matrix's own format.</p>
-<h2>A worked RACI example — approving a new SaaS vendor</h2>
+<h2 id="a-worked-raci-example-approving-a-new-saas-vendor">A worked RACI example — approving a new SaaS vendor</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -186,20 +200,20 @@
 </tr>
 </tbody></table></div>
 <p>Directly connecting to the third-party-vendor-risk lesson: this table makes explicit exactly who does the work (Security runs the questionnaire), who provides input (Legal on the contract, the requesting department on business need), and who's ultimately accountable (the CISO) — eliminating the genuinely common real-world confusion about "wait, who actually approves this?"</p>
-<h2>Security committees — where cross-functional decisions actually happen</h2>
+<h2 id="security-committees-where-cross-functional-decisions-actually-happen">Security committees — where cross-functional decisions actually happen</h2>
 <p>A <strong>security steering committee</strong> (or similarly named body) provides the recurring, structured forum where security decisions requiring cross-functional input actually get made, rather than happening in ad hoc hallway conversations or getting stuck waiting for an opportunistic meeting. Directly connecting to the governance-basics lesson's "who's in the room" coverage, a well-functioning committee typically includes representation from security, engineering leadership, legal, and sometimes finance — with clear, published meeting cadence and decision authority, not just a standing invite list that rarely actually convenes.</p>
-<h2>Why committees fail — and how to prevent it</h2>
+<h2 id="why-committees-fail-and-how-to-prevent-it">Why committees fail — and how to prevent it</h2>
 <p>A genuinely common failure pattern worth naming directly: a security committee that meets regularly but has no actual decision-making authority, existing purely to receive status updates rather than to genuinely deliberate and decide anything — directly connecting to Path 22's metrics-that-matter lesson's trust-building coverage, a committee perceived as a rubber-stamp exercise quickly loses genuine engagement from busy stakeholders who correctly conclude their actual presence isn't changing outcomes. A functioning committee needs real agenda items requiring genuine decisions, not just information broadcast.</p>
-<h2>RACI applied to incident response specifically</h2>
+<h2 id="raci-applied-to-incident-response-specifically">RACI applied to incident response specifically</h2>
 <p>Directly connecting to Path 16's DFIR lesson: RACI is genuinely valuable applied to incident response specifically, since incident response under real time pressure is exactly when accountability ambiguity causes the most damage — a pre-defined RACI matrix for incident severity tiers (who's Accountable for a critical incident's public communication decision, for instance) removes exactly the kind of confusion that costs precious response time when it matters most.</p>
 <p>Why does RACI's rule that exactly one person holds "Accountable" for any given decision matter more than simply ensuring many relevant people are generally aware of and involved in that decision?</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>RACI matrix</strong> — a structural tool assigning Responsible, Accountable, Consulted, and Informed roles explicitly for a given decision.</li>
 <li><strong>Security steering committee</strong> — a recurring, cross-functional forum with genuine decision-making authority for security matters.</li>
 <li><strong>Accountability ambiguity</strong> — the common governance failure where a decision has no single clear owner, causing it to be made nowhere or redundantly everywhere.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Without explicit structure, security decisions predictably fall into two failure modes: made nowhere, or made redundantly and conflictingly everywhere. RACI eliminates accountability ambiguity by assigning exactly one Accountable owner per decision, alongside clearly defined Responsible, Consulted, and Informed roles. Security committees provide the recurring forum where cross-functional decisions actually happen, but only function well when they carry genuine decision-making authority rather than existing as a status-broadcast exercise. Applying RACI to incident response specifically prevents exactly the accountability confusion that costs response time under real pressure.</p>
 <h3>References</h3>
 <ul>
@@ -207,7 +221,8 @@
 <li><a href="https://www.sans.org/white-papers/">SANS — Building a Security Steering Committee</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/23-grc-compliance/governance-basics.html">← Security Governance Basics</a><a href="/lesson/23-grc-compliance/risk-management-fundamentals.html">Risk Management Fundamentals →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

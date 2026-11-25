@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,26 +119,40 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/21-api-security/">Path 21 — API Security</a> · Webhook Security</nav>
-    <div class="md" id="content"><article><h1>Webhook Security</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 21: API Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/21-api-security/why-api-security.html">21.1 Why API Security Matters</a></li><li><a href="/lesson/21-api-security/api-breach-case-studies.html">21.2 Real-World API Breach Case Studies</a></li><li><a href="/lesson/21-api-security/what-are-apis.html">21.3 What are APIs and why do they matter for security?</a></li><li><a href="/lesson/21-api-security/api-versioning-and-shadow-apis.html">21.4 API Versioning &amp; Shadow APIs</a></li><li><a href="/lesson/21-api-security/owasp-api-top-10.html">21.5 OWASP API Top 10 (2023)</a></li><li><a href="/lesson/21-api-security/api-security-standards-and-frameworks.html">21.6 API Security Standards &amp; Frameworks</a></li><li><a href="/lesson/21-api-security/authn-authz-apis.html">21.7 Authentication &amp; Authorization in APIs</a></li><li><a href="/lesson/21-api-security/oauth2-and-oidc-deep-dive.html">21.8 OAuth2 &amp; OIDC, Deep Dive</a></li><li><a href="/lesson/21-api-security/broken-auth-jwt.html">21.9 Broken Authentication &amp; JWT Attacks</a></li><li><a href="/lesson/21-api-security/api-key-and-secret-management.html">21.10 API Key &amp; Secret Management</a></li><li><a href="/lesson/21-api-security/bola-and-bfla.html">21.11 BOLA &amp; BFLA — the two most common API authorization failures</a></li><li><a href="/lesson/21-api-security/webhook-security.html" aria-current="page">21.12 Webhook Security</a></li><li><a href="/lesson/21-api-security/mass-assignment.html">21.13 Mass Assignment &amp; Excessive Data Exposure</a></li><li><a href="/lesson/21-api-security/api-gateway-security.html">21.14 API Gateway Security</a></li><li><a href="/lesson/21-api-security/rate-limiting-injection.html">21.15 Rate Limiting, Injection &amp; Resource Abuse</a></li><li><a href="/lesson/21-api-security/websocket-security.html">21.16 WebSocket Security</a></li><li><a href="/lesson/21-api-security/rest-vs-graphql.html">21.17 REST vs GraphQL — security differences that matter</a></li><li><a href="/lesson/21-api-security/grpc-and-protobuf-security.html">21.18 gRPC &amp; Protobuf Security</a></li><li><a href="/lesson/21-api-security/graphql-security.html">21.19 GraphQL Security</a></li><li><a href="/lesson/21-api-security/graphql-authorization-patterns.html">21.20 GraphQL Authorization Patterns</a></li><li><a href="/lesson/21-api-security/api-testing.html">21.21 How to actually test APIs</a></li><li><a href="/lesson/21-api-security/api-documentation-and-postman-workflows.html">21.22 API Documentation &amp; Postman Workflows</a></li><li><a href="/lesson/21-api-security/api-security-lab.html">21.23 API Security Capstone Lab</a></li><li><a href="/lesson/21-api-security/api-roadmap.html">21.24 Your API Security Roadmap</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/21-api-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 21: API Security</a> &nbsp;·&nbsp; Sub-lesson 21.12 &nbsp;·&nbsp; <time datetime="2026-10-29">Updated Oct 29, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 24</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Webhook Security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-webhook-actually-is-and-why-it-inverts-the-usual-trust-model">What a webhook actually is, and why it inverts the usual trust model</a></li><li><a href="#why-it-came-from-the-right-ip-isn-t-sufficient-authentication">Why &quot;it came from the right IP&quot; isn't sufficient authentication</a></li><li><a href="#signature-verification-the-actual-correct-mechanism">Signature verification — the actual correct mechanism</a></li><li><a href="#replay-attacks-why-signature-verification-alone-isn-t-complete">Replay attacks — why signature verification alone isn't complete</a></li><li><a href="#ssrf-risk-when-you-configure-outbound-webhooks">SSRF risk when you configure outbound webhooks</a></li><li><a href="#practical-webhook-security-checklist">Practical webhook security checklist</a></li><li><a href="#practice-integrity-freshness-and-one-business-effect">Practice: integrity, freshness, and one business effect</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The BOLA &amp; BFLA lesson covered the two most common authorization failures in APIs that receive requests. This lesson covers the security of APIs on the <em>opposite</em> side of that relationship — <strong>webhooks</strong>, where your own application receives requests initiated by someone else's system, directly connecting to Path 11's SSRF lesson's trust-boundary framing, now applied to inbound rather than outbound requests.</p>
-<h2>What a webhook actually is, and why it inverts the usual trust model</h2>
+<h2 id="what-a-webhook-actually-is-and-why-it-inverts-the-usual-trust-model">What a webhook actually is, and why it inverts the usual trust model</h2>
 <p>A <strong>webhook</strong> is a callback mechanism: instead of your application repeatedly polling another service for updates, that other service sends an HTTP request directly to an endpoint you expose, the moment an event occurs (a payment completes, a file finishes uploading, a form gets submitted). This inverts the usual API security model this path has covered so far — instead of your API authenticating a known, registered client, your API has to authenticate an <em>incoming</em> request from a third party you don't fully control.</p>
-<h2>Why "it came from the right IP" isn't sufficient authentication</h2>
+<h2 id="why-it-came-from-the-right-ip-isn-t-sufficient-authentication">Why "it came from the right IP" isn't sufficient authentication</h2>
 <p>A genuinely common, insufficient webhook security approach: simply allowlisting the sender's known IP address range. This fails for several practical reasons — many webhook providers use dynamic or shared infrastructure with IP ranges that change without notice, and more fundamentally, IP-based trust says nothing about whether the specific <em>content</em> of a request was genuinely sent by the legitimate provider or forged by an attacker who's somehow gained network position to spoof or relay from a trusted range.</p>
-<h2>Signature verification — the actual correct mechanism</h2>
+<h2 id="signature-verification-the-actual-correct-mechanism">Signature verification — the actual correct mechanism</h2>
 <p>The genuinely correct approach nearly every mature webhook provider implements: <strong>signature verification</strong>. The webhook provider computes a cryptographic signature (typically an HMAC, directly connecting to Path 00's hashing coverage) over the request body using a shared secret both parties know, and includes that signature in a request header. Your endpoint independently recomputes the same signature using the same shared secret and compares it against what was received — a mismatch means the request was either corrupted in transit or, more importantly, wasn't genuinely sent by the party holding the real shared secret.</p>
-<pre><code>Received signature header: sha256=a3f8b9c2...
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Received signature header: sha256=a3f8b9c2...
 Your computed signature:   sha256=a3f8b9c2...
 Match? → Process the webhook
 Mismatch? → Reject immediately, log the attempt
-</code></pre>
-<h2>Replay attacks — why signature verification alone isn't complete</h2>
+</code></pre></div>
+<h2 id="replay-attacks-why-signature-verification-alone-isn-t-complete">Replay attacks — why signature verification alone isn't complete</h2>
 <p>A subtler risk directly connecting to Path 15's race-conditions-deep-dive lesson's check-then-act framing: even a properly signed webhook request can be <strong>replayed</strong> — an attacker who intercepts a single legitimate, correctly-signed request (through a compromised network position, a logging system, or a misconfigured proxy) can resend that exact same request repeatedly, and signature verification alone won't catch it, since the signature is still mathematically valid. Robust webhook handling includes a <strong>timestamp check</strong> (rejecting requests older than a defined window) and, ideally, tracking already-processed event IDs to reject exact duplicates — directly mirroring the idempotency concerns the race-conditions lesson raised for check-then-act operations generally.</p>
-<h2>SSRF risk when <em>you</em> configure outbound webhooks</h2>
+<h2 id="ssrf-risk-when-you-configure-outbound-webhooks">SSRF risk when <em>you</em> configure outbound webhooks</h2>
 <p>Directly connecting to Path 11's SSRF lesson: the reverse scenario also matters — if your own application lets users configure a webhook URL you'll send outbound requests to (a common feature: "notify this URL when an event happens"), that's a direct, classic SSRF vector unless carefully validated. An attacker configuring their own "webhook URL" as <code>http://169.254.169.254/latest/meta-data/</code> (the cloud metadata endpoint from Path 11's SSRF coverage) can trick your own server into making exactly the request that lesson warned about.</p>
-<h2>Practical webhook security checklist</h2>
+<h2 id="practical-webhook-security-checklist">Practical webhook security checklist</h2>
 <ul>
 <li>Verify signatures on every incoming webhook, using a constant-time comparison function (avoiding timing-attack leakage, directly connecting to Path 00's cryptography coverage)</li>
 <li>Reject requests outside a reasonable timestamp window, and track processed event IDs to reject replays</li>
@@ -146,7 +160,7 @@ Mismatch? → Reject immediately, log the attempt
 <li>Never trust webhook payload content for authorization decisions without independently verifying the referenced resource still exists and belongs to the expected account</li>
 </ul>
 <p>Why does signature verification alone fail to prevent a webhook replay attack, even though the replayed request's signature remains mathematically valid?</p>
-<h2>Practice: integrity, freshness, and one business effect</h2>
+<h2 id="practice-integrity-freshness-and-one-business-effect">Practice: integrity, freshness, and one business effect</h2>
 <p>These checks solve different problems:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -175,13 +189,13 @@ Mismatch? → Reject immediately, log the attempt
 <p>Verify the exact bytes required by the provider <strong>before</strong> reformatting or trusting the JSON. Use a constant-time MAC comparison. Follow that provider's timestamp, retry, key-rotation, and response rules; not every webhook scheme uses the same signed fields.</p>
 <p>Two workers can both observe an event as unseen. A process-local set only demonstrates serial deduplication. For a database-local update, an inbox row with a unique event key and the business update may share a transaction. For an external effect, use an outbox or an idempotent downstream operation and test crash recovery. “Exactly once” is not a property to assume from a successful demo.</p>
 <p>Try <a href="/expert-labs/webhook-replay.html">Signed once, processed twice</a>. Its fictional HMAC contract and Python fixture let you repair verification and serial replay handling without a payment account. The report asks you to explain the concurrency and durability work still needed in a real integration.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Webhook</strong> — a callback mechanism where a third-party service sends an event notification directly to your application's endpoint.</li>
 <li><strong>HMAC signature verification</strong> — computing and comparing a cryptographic signature to confirm a webhook request genuinely came from the expected sender.</li>
 <li><strong>Replay attack</strong> — resending a previously valid, correctly-signed request to trigger unintended repeated processing.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Webhooks invert the usual API trust model, requiring you to authenticate an incoming request from a third party rather than a client you registered. IP allowlisting is insufficient; HMAC signature verification is the correct mechanism, but must be paired with timestamp and event-ID checks to prevent replay attacks. When your own application allows user-configured outbound webhook URLs, that's a direct SSRF vector requiring the same validation discipline Path 11 taught for any user-controlled destination URL.</p>
 <h3>References</h3>
 <ul>
@@ -189,7 +203,8 @@ Mismatch? → Reject immediately, log the attempt
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP SSRF Prevention Cheat Sheet</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/21-api-security/bola-and-bfla.html">← BOLA &amp; BFLA — the two most common API authorization failures</a><a href="/lesson/21-api-security/mass-assignment.html">Mass Assignment &amp; Excessive Data Exposure →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

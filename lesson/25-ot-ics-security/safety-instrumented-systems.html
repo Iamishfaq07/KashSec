@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/25-ot-ics-security/">Path 25 — OT/ICS &amp; Critical Infrastructure Security</a> · Safety Instrumented Systems</nav>
-    <div class="md" id="content"><article><h1>Safety Instrumented Systems</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 25: OT/ICS &amp; Critical Infrastructure Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/25-ot-ics-security/what-is-ot-ics.html">25.1 What is OT/ICS Security?</a></li><li><a href="/lesson/25-ot-ics-security/scada-ics-fundamentals.html">25.2 SCADA &amp; ICS Architecture Fundamentals</a></li><li><a href="/lesson/25-ot-ics-security/industrial-protocols.html">25.3 Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</a></li><li><a href="/lesson/25-ot-ics-security/purdue-model.html">25.4 The Purdue Model: Segmenting IT from OT</a></li><li><a href="/lesson/25-ot-ics-security/real-world-ics-attacks.html">25.5 Real-World ICS Attacks: What They Actually Teach Us</a></li><li><a href="/lesson/25-ot-ics-security/practical-ot-security-controls.html">25.6 Practical OT Security Controls</a></li><li><a href="/lesson/25-ot-ics-security/ot-asset-inventory.html">25.7 OT Asset Inventory &amp; Visibility</a></li><li><a href="/lesson/25-ot-ics-security/ics-vulnerability-management.html">25.8 ICS Vulnerability Management</a></li><li><a href="/lesson/25-ot-ics-security/safety-instrumented-systems.html" aria-current="page">25.9 Safety Instrumented Systems</a></li><li><a href="/lesson/25-ot-ics-security/ics-incident-response.html">25.10 ICS Incident Response</a></li><li><a href="/lesson/25-ot-ics-security/ics-supply-chain-risk.html">25.11 ICS Supply Chain Risk</a></li><li><a href="/lesson/25-ot-ics-security/iiot-cloud-convergence.html">25.12 IIoT &amp; Cloud Convergence</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-careers-and-certifications.html">25.13 OT/ICS Careers &amp; Certifications</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-capstone-lab.html">25.14 Capstone: Secure a Realistic Industrial Network</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/25-ot-ics-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 25: OT/ICS &amp; Critical Infrastructure Security</a> &nbsp;·&nbsp; Sub-lesson 25.9 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Safety Instrumented Systems</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-safety-instrumented-system-actually-does">What a Safety Instrumented System actually does</a></li><li><a href="#why-sis-independence-gets-undermined-in-practice">Why SIS independence gets undermined in practice</a></li><li><a href="#the-core-control-genuine-independence">The core control: genuine independence</a></li><li><a href="#hands-on-lab-audit-a-hypothetical-sis-deployment">🧪 Hands-on lab — audit a hypothetical SIS deployment</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every lesson so far has treated "availability" as OT's top priority above IT's usual confidentiality-first thinking. This lesson covers the layer above even availability: <strong>safety</strong> — the systems whose entire job is preventing a process from harming people, even if the process itself fails.</p>
 <p>:::</p>
-<h2>What a Safety Instrumented System actually does</h2>
+<h2 id="what-a-safety-instrumented-system-actually-does">What a Safety Instrumented System actually does</h2>
 <p>A Safety Instrumented System (SIS) is a separate, independent control system whose only job is detecting dangerous conditions and forcing the process into a safe state — venting pressure, shutting a valve, cutting power — regardless of what the primary control system (the DCS or PLCs covered in the fundamentals lesson) is doing. The independence is the entire point: if the primary control system is compromised, malfunctioning, or simply wrong, the SIS is designed to catch the dangerous outcome anyway.</p>
-<h2>Why SIS independence gets undermined in practice</h2>
+<h2 id="why-sis-independence-gets-undermined-in-practice">Why SIS independence gets undermined in practice</h2>
 <p>The theoretical design calls for full separation between the SIS and the primary control network. In real deployments, that separation erodes for understandable operational reasons:</p>
 <ul>
 <li><strong>Convenience remote access</strong> — an engineer wants to check SIS status without physically walking to the safety system, so a network connection gets added</li>
@@ -134,31 +148,32 @@
 <li><strong>Vendor "helpful" integration</strong> — some SIS vendors sell integration features that bridge the safety network to the process network for easier monitoring, trading the isolation for convenience</li>
 </ul>
 <p>Triton/Trisis specifically exploited this kind of eroded separation: the attackers reached the SIS network at all, which the system's design was never supposed to permit.</p>
-<h2>The core control: genuine independence</h2>
+<h2 id="the-core-control-genuine-independence">The core control: genuine independence</h2>
 <p>The single highest-value SIS-specific control is maintaining <strong>real, physical or airtight-logical separation</strong> from the process network — not a firewall rule that could someday be misconfigured, but architecture that makes bridging the two networks difficult by design. Where remote visibility into SIS status is genuinely needed, a unidirectional gateway (the data diode from the practical controls lesson) is the right tool: it lets status data flow <em>out</em> for monitoring while making it physically impossible for anything to flow <em>in</em> and touch the safety logic.</p>
 <p>:::challenge Evaluate a proposed change
 A facility wants to add a new feature: an app that lets an on-call engineer check SIS status from their phone, from anywhere, at any time.</p>
 <details><summary>Hint</summary>What does "check status from anywhere" actually require in terms of network connectivity between the SIS and the outside world — and is that requirement compatible with everything this lesson has said about SIS independence?</details>
-<details><summary>Show answer</summary>This is exactly the kind of "helpful" convenience feature that erodes SIS isolation. Remote-from-anywhere access requires *some* path from the SIS network out to the internet-reachable systems the phone app talks to — and every such path is a potential route back in, regardless of how carefully it's designed. The safer version of this feature uses a unidirectional gateway: SIS status data flows one-way out to a reporting system the phone app reads from, with the SIS network itself remaining physically incapable of receiving anything back. The convenience feature is achievable — but only if it's built to preserve one-way isolation rather than create a new bidirectional path into the safety system.</details><h2>🧪 Hands-on lab — audit a hypothetical SIS deployment</h2>
+<details><summary>Show answer</summary>This is exactly the kind of "helpful" convenience feature that erodes SIS isolation. Remote-from-anywhere access requires *some* path from the SIS network out to the internet-reachable systems the phone app talks to — and every such path is a potential route back in, regardless of how carefully it's designed. The safer version of this feature uses a unidirectional gateway: SIS status data flows one-way out to a reporting system the phone app reads from, with the SIS network itself remaining physically incapable of receiving anything back. The convenience feature is achievable — but only if it's built to preserve one-way isolation rather than create a new bidirectional path into the safety system.</details><h2 id="hands-on-lab-audit-a-hypothetical-sis-deployment">🧪 Hands-on lab — audit a hypothetical SIS deployment</h2>
 <p>List three specific ways SIS isolation commonly erodes in real facilities (three are named in this lesson). For each, write one sentence describing a control that would prevent that specific erosion without eliminating the operational need it was solving.</p>
 <ol>
 <li>What makes a Safety Instrumented System fundamentally different from any other OT asset covered in this path?</li>
 <li>Why did the Triton/Trisis attack specifically target the SIS rather than the primary DCS?</li>
 <li>Why is a unidirectional gateway a better fit than a standard firewall rule for exposing SIS status data externally?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Safety Instrumented System (SIS)</strong> — an independent control system whose sole function is forcing a process into a safe state when it detects dangerous conditions, regardless of the primary control system's state</li>
 <li><strong>Isolation erosion</strong> — the gradual, often well-intentioned weakening of a safety system's network separation through convenience features and shared equipment</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>A Safety Instrumented System sits above even availability in the OT priority stack — it's the last line of defense against physical harm, and it's the specific category of asset the Triton/Trisis attack targeted by exploiting eroded network separation. Real SIS security means treating independence as non-negotiable architecture, using tools like unidirectional gateways for any genuinely needed external visibility rather than accepting bidirectional convenience connections that undermine the entire point of having a separate safety system.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Triton_(malware)">CISA — Triton/Trisis Malware Analysis</a> — the incident this lesson builds directly on</li>
 </ul>
 <nav class="pager"><a href="/lesson/25-ot-ics-security/ics-vulnerability-management.html">← ICS Vulnerability Management</a><a href="/lesson/25-ot-ics-security/ics-incident-response.html">ICS Incident Response →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · APIs &amp; JSON</nav>
-    <div class="md" id="content"><article><h1>APIs &amp; JSON</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html" aria-current="page">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.9 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>APIs &amp; JSON</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-api-actually-means">What &quot;API&quot; actually means</a></li><li><a href="#json-in-60-seconds">JSON in 60 seconds</a></li><li><a href="#rest-the-common-style">REST — the common style</a></li><li><a href="#anatomy-of-an-api-call">Anatomy of an API call</a></li><li><a href="#calling-an-api-from-python-the-payoff">Calling an API from Python — the payoff</a></li><li><a href="#where-api-security-bugs-live">Where API security bugs live</a></li><li><a href="#api-versioning-and-forgotten-endpoints">API versioning and forgotten endpoints</a></li><li><a href="#rate-limiting-and-pagination-the-practical-side">Rate limiting and pagination — the practical side</a></li><li><a href="#finding-apis-on-a-site">Finding APIs on a site</a></li><li><a href="#documenting-formats-you-ll-see">Documenting formats you'll see</a></li><li><a href="#lab-explore-a-real-api">🧪 Lab — Explore a real API</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Modern web apps are basically two things stitched together: a JavaScript UI in your browser, and a set of <strong>APIs</strong> on a server. Learn to see the APIs and you see the real attack surface.</p>
-<h2>What "API" actually means</h2>
+<h2 id="what-api-actually-means">What "API" actually means</h2>
 <p><strong>API</strong> = Application Programming Interface. On the web, it usually means: <strong>a URL that returns data (JSON) instead of a whole HTML page</strong>.</p>
 <p>Compare:</p>
 <ul>
@@ -131,9 +145,9 @@
 <li><code>https://example.com/api/products</code> — returns JSON for another program to consume.</li>
 </ul>
 <p>The second is an API. It's what the site's own JavaScript calls, what mobile apps call, and what integrations use.</p>
-<h2>JSON in 60 seconds</h2>
+<h2 id="json-in-60-seconds">JSON in 60 seconds</h2>
 <p>JSON (JavaScript Object Notation) is text that looks like this:</p>
-<pre><code class="language-json">{
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">json</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-json">{
   "user": {
     "id": 42,
     "username": "alice",
@@ -146,9 +160,9 @@
     { "id": 102, "total": 15.00, "status": "processing" }
   ]
 }
-</code></pre>
+</code></pre></div>
 <p>Six data types: <strong>object</strong> <code>{}</code>, <strong>array</strong> <code>[]</code>, <strong>string</strong> <code>"..."</code>, <strong>number</strong>, <strong>boolean</strong> <code>true/false</code>, <strong>null</strong>. That's all of JSON. Learn to read this and you can read 99% of modern web APIs.</p>
-<h2>REST — the common style</h2>
+<h2 id="rest-the-common-style">REST — the common style</h2>
 <p>Most public APIs follow a style called <strong>REST</strong>. It uses HTTP methods to mean specific things:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -180,8 +194,8 @@
 </tr>
 </tbody></table></div>
 <p>Resource identifiers appear in the path (<code>/users/42</code>), and data flows in the body as JSON. Learn to read a URL as <em>"which noun, which action?"</em> and you can read most REST APIs at a glance.</p>
-<h2>Anatomy of an API call</h2>
-<pre><code class="language-http">POST /api/orders HTTP/1.1
+<h2 id="anatomy-of-an-api-call">Anatomy of an API call</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">POST /api/orders HTTP/1.1
 Host: shop.example.com
 Authorization: Bearer eyJhbGciOi...
 Content-Type: application/json
@@ -191,9 +205,9 @@ Content-Type: application/json
   "quantity": 2,
   "shipping_address_id": 7
 }
-</code></pre>
+</code></pre></div>
 <p>And the response:</p>
-<pre><code class="language-http">HTTP/1.1 201 Created
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">HTTP/1.1 201 Created
 Content-Type: application/json
 
 {
@@ -201,16 +215,16 @@ Content-Type: application/json
   "status": "confirmed",
   "total": 59.98
 }
-</code></pre>
+</code></pre></div>
 <p>Three things worth noticing:</p>
 <ol>
 <li><strong>Auth in a header.</strong> Not a form, not a cookie — a <code>Bearer</code> token. Very common on modern APIs.</li>
 <li><strong>Content-Type: application/json</strong> on both sides.</li>
 <li><strong>HTTP status codes</strong> carry real meaning — <code>201 Created</code> isn't just <code>200</code>, it says "made a new thing." APIs use status codes richly.</li>
 </ol>
-<h2>Calling an API from Python — the payoff</h2>
+<h2 id="calling-an-api-from-python-the-payoff">Calling an API from Python — the payoff</h2>
 <p>Because APIs are just HTTP, you can call them from any language. Python's <code>requests</code> library makes it a breeze:</p>
-<pre><code class="language-python">import requests
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import requests
 
 # Simple GET
 r = requests.get("https://api.github.com/repos/anthropics/anthropic-sdk-python")
@@ -224,9 +238,9 @@ payload = {"title": "Bug found", "body": "Details..."}
 r = requests.post("https://api.example.com/issues",
                   json=payload, headers=headers)
 print(r.status_code, r.json())
-</code></pre>
+</code></pre></div>
 <p>This is how nearly every automation tool, integration, and security tool works under the hood.</p>
-<h2>Where API security bugs live</h2>
+<h2 id="where-api-security-bugs-live">Where API security bugs live</h2>
 <p>APIs deserve their own OWASP top-10 because they have <em>specific</em> recurring bug classes:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -265,11 +279,11 @@ print(r.status_code, r.json())
 </tr>
 </tbody></table></div>
 <p>You'll meet each in Path 11. The point today: <strong>APIs are where modern web bugs live, at least as much as the HTML UI.</strong></p>
-<h2>API versioning and forgotten endpoints</h2>
+<h2 id="api-versioning-and-forgotten-endpoints">API versioning and forgotten endpoints</h2>
 <p>APIs rarely stay static — as apps evolve, developers introduce <code>/api/v2/...</code> while <code>/api/v1/...</code> often keeps running quietly in the background for older mobile app versions still in the wild. Those old, unmaintained versions are a genuinely rich attack surface: a <code>v1</code> endpoint might lack a security fix that was only ever applied to <code>v2</code>, or might expose a field that <code>v2</code> deliberately hid after a privacy review. This is exactly the kind of thing Path 15's recon material teaches you to hunt for — trying <code>/api/v1/</code>, <code>/api/v0/</code>, <code>/api/beta/</code>, and similar guesses against any API you find, since forgotten versions are consistently one of the highest-value things to check in bug bounty recon.</p>
-<h2>Rate limiting and pagination — the practical side</h2>
+<h2 id="rate-limiting-and-pagination-the-practical-side">Rate limiting and pagination — the practical side</h2>
 <p>Two mundane-sounding API behaviours matter a lot in practice. <strong>Rate limiting</strong> caps how many requests a caller can make in a given window (commonly signalled with <code>429 Too Many Requests</code> and headers like <code>X-RateLimit-Remaining</code>) — the same defence discussed in Path 04's automation lesson, applied from the server's side this time. <strong>Pagination</strong> controls how much data a single request returns, typically via <code>?page=2&amp;per_page=50</code> or a <code>cursor</code> parameter — an API that returns <em>everything</em> in one unpaginated response isn't just slow, it can hand an attacker your entire user table in a single request if authorization is also missing. Reading how an API paginates and rate-limits tells you a lot about how seriously its developers thought about abuse.</p>
-<h2>Finding APIs on a site</h2>
+<h2 id="finding-apis-on-a-site">Finding APIs on a site</h2>
 <p>Even sites with no "API documentation" have APIs. Every modern SPA is calling them under the hood. Simple approach:</p>
 <ol>
 <li>Open the site in Firefox → <strong>F12 → Network → XHR/Fetch filter</strong>.</li>
@@ -277,7 +291,7 @@ print(r.status_code, r.json())
 <li>For each: right-click → <strong>Copy → Copy as cURL</strong>. You now have a self-contained command that replicates the request from your terminal.</li>
 </ol>
 <p>That "Copy as cURL" trick is one of the single most useful bits of web-security workflow. Practise it now.</p>
-<h2>Documenting formats you'll see</h2>
+<h2 id="documenting-formats-you-ll-see">Documenting formats you'll see</h2>
 <ul>
 <li><strong>OpenAPI / Swagger</strong> — the standard way of describing REST APIs. Look for <code>/swagger</code>, <code>/openapi.json</code>, <code>/api-docs</code>. Sometimes accidentally exposed on production 👀</li>
 <li><strong>GraphQL</strong> — a newer style where the client says exactly which fields it wants in a single query. Common bug: enumeration via introspection.</li>
@@ -285,9 +299,9 @@ print(r.status_code, r.json())
 <li><strong>SOAP</strong> — legacy XML style. Rare in new code, common in enterprise.</li>
 </ul>
 <p>REST covers most of what you'll meet as a beginner.</p>
-<h2>🧪 Lab — Explore a real API</h2>
+<h2 id="lab-explore-a-real-api">🧪 Lab — Explore a real API</h2>
 <p>Try this in your terminal:</p>
-<pre><code class="language-bash"># 1. A public read-only API
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># 1. A public read-only API
 curl -s https://api.github.com/repos/torvalds/linux | head -30
 
 # 2. Same, but pretty-printed with jq (install: sudo apt install jq)
@@ -303,7 +317,7 @@ r = requests.get('https://api.github.com/repos/torvalds/linux')
 d = r.json()
 print(f\"{d['name']}: {d['stargazers_count']} stars, {d['forks_count']} forks\")
 "
-</code></pre>
+</code></pre></div>
 <p>Then try this on any web app you use (start with your own accounts):</p>
 <ol>
 <li>Firefox → open the app → <strong>F12 → Network → Fetch/XHR</strong>.</li>
@@ -313,7 +327,7 @@ print(f\"{d['name']}: {d['stargazers_count']} stars, {d['forks_count']} forks\")
 </ol>
 <p>That's you talking to the API directly, bypassing the entire UI. Every serious web attacker and defender does this daily.</p>
 <p>A friend says "our API is secure because our web UI hides the delete button unless you're an admin." What one word describes the flaw in that reasoning?</p>
-<details><summary>Show answer</summary><strong>Client-side.</strong> All UI hiding is client-side; the API endpoint itself must also enforce the check server-side. Otherwise an attacker just calls the endpoint directly (via cURL, Postman, or any script).</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Client-side.</strong> All UI hiding is client-side; the API endpoint itself must also enforce the check server-side. Otherwise an attacker just calls the endpoint directly (via cURL, Postman, or any script).</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>API</strong> — a URL that returns data (usually JSON) for a program to consume.</li>
 <li><strong>REST</strong> — a common HTTP API style using nouns in the path and HTTP verbs for actions.</li>
@@ -323,7 +337,7 @@ print(f\"{d['name']}: {d['stargazers_count']} stars, {d['forks_count']} forks\")
 <li><strong>OpenAPI / Swagger</strong> — standard API description format.</li>
 <li><strong>BOLA / IDOR</strong> — the biggest API bug class: missing per-object authorization.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Modern apps are UIs + APIs; the API is the real interface.</li>
 <li>JSON is a small, boring, universal data format — learn to read it fluently.</li>
@@ -341,7 +355,8 @@ print(f\"{d['name']}: {d['stargazers_count']} stars, {d['forks_count']} forks\")
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/websockets-realtime-web.html">WebSockets &amp; the real-time web</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">← Same-Origin Policy &amp; CORS</a><a href="/lesson/05-web-basics/websockets-realtime-web.html">WebSockets &amp; the real-time web →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

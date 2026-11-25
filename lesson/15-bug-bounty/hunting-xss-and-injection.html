@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,37 +119,51 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Hunting XSS &amp; injection bugs</nav>
-    <div class="md" id="content"><article><h1>Hunting XSS &amp; Injection Bugs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html" aria-current="page">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.9 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Hunting XSS &amp; Injection Bugs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-xss-remains-one-of-the-most-commonly-paid-findings">Why XSS remains one of the most commonly paid findings</a></li><li><a href="#where-to-actually-look-for-it">Where to actually look for it</a></li><li><a href="#a-practical-xss-testing-payload-progression">A practical XSS testing payload progression</a></li><li><a href="#sql-injection-less-common-in-modern-apps-still-valuable-when-found">SQL injection: less common in modern apps, still valuable when found</a></li><li><a href="#why-manual-testing-still-beats-automated-scanners-here">Why manual testing still beats automated scanners here</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The previous lesson focused entirely on access control — IDOR is about <em>who can see whose data</em>. This lesson covers the other major beginner-accessible bug category: injection flaws, directly connecting to Path 11's XSS and SQL injection lessons, now applied specifically to bug bounty hunting methodology rather than classroom theory.</p>
-<h2>Why XSS remains one of the most commonly paid findings</h2>
+<h2 id="why-xss-remains-one-of-the-most-commonly-paid-findings">Why XSS remains one of the most commonly paid findings</h2>
 <p>Despite being one of the oldest web vulnerability classes (Path 11), <strong>Cross-Site Scripting</strong> remains a consistently common, consistently paid bug bounty finding — modern frameworks reduce it significantly through automatic output encoding, but genuinely reduce, not eliminate: raw HTML rendering features, custom sanitization logic, and older or less-maintained parts of large applications all remain common sources of real, exploitable XSS.</p>
-<h2>Where to actually look for it</h2>
+<h2 id="where-to-actually-look-for-it">Where to actually look for it</h2>
 <ul>
 <li><strong>Search fields and error messages</strong> — reflected input is often echoed back verbatim in "no results found for [your search]" messages, a classic and still-common reflected XSS source</li>
 <li><strong>Rich text / comment fields</strong> — anywhere a user can submit formatted content (markdown editors, comment boxes, profile bios) is a candidate for stored XSS, generally the higher-severity variant since it affects every subsequent viewer, not just the submitter</li>
 <li><strong>URL parameters reflected into the page</strong> — directly connecting to the recon pipeline's <code>gau</code> output, which surfaces historical URLs frequently containing exactly the kind of reflected parameters worth testing systematically</li>
 <li><strong>File upload / SVG uploads</strong> — SVG files can contain embedded JavaScript, a genuinely underappreciated stored-XSS vector many applications' upload validation misses entirely</li>
 </ul>
-<h2>A practical XSS testing payload progression</h2>
-<pre><code>"&gt;&lt;script&gt;alert(document.domain)&lt;/script&gt;
+<h2 id="a-practical-xss-testing-payload-progression">A practical XSS testing payload progression</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>"&gt;&lt;script&gt;alert(document.domain)&lt;/script&gt;
 "&gt;&lt;img src=x onerror=alert(document.domain)&gt;
 javascript:alert(document.domain)
-</code></pre>
+</code></pre></div>
 <p>Starting with a simple proof-of-concept alert (using <code>document.domain</code>, not just a static string, to prove the payload actually executed in the target's own origin) before escalating to something demonstrating real impact — directly connecting to the report-writing lesson's emphasis on concrete impact over a bare proof-of-concept alone.</p>
-<h2>SQL injection: less common in modern apps, still valuable when found</h2>
+<h2 id="sql-injection-less-common-in-modern-apps-still-valuable-when-found">SQL injection: less common in modern apps, still valuable when found</h2>
 <p>Path 11's SQL injection coverage explained why parameterized queries have made classic SQLi rarer in well-maintained modern applications — but "rarer" isn't "gone," and when a genuine SQLi is found in a bug bounty program, it's typically rated critical, since the impact (full database access, in the worst case) is severe by nearly every severity framework. <code>sqlmap</code> (Path 11) remains the standard tool for confirming and exploiting a suspected injection point once manual testing has identified a promising parameter.</p>
-<h2>Why manual testing still beats automated scanners here</h2>
+<h2 id="why-manual-testing-still-beats-automated-scanners-here">Why manual testing still beats automated scanners here</h2>
 <p>Directly connecting to the automation-nuclei lesson later in this path: automated scanners like nuclei are excellent at finding <em>known</em> vulnerability patterns via templates, but XSS specifically is highly context-dependent — whether a payload executes depends on exactly where in the page it lands (an HTML attribute, a JavaScript string, an already-encoded context), something a generic scanner frequently misses but a human tester probing manually in Burp Repeater (from two lessons back) catches by actually reading the response.</p>
 <p>Why does testing an XSS proof-of-concept with <code>alert(document.domain)</code> specifically, rather than just <code>alert(1)</code> or <code>alert('xss')</code>, matter for a bug bounty report?</p>
-<details><summary>Show answer</summary><code>alert(document.domain)</code> proves something a generic <code>alert(1)</code> doesn't: that the injected script is actually executing within the target application's own browser origin, with access to that origin's <code>document</code> object — which is exactly the access an attacker would need to actually steal session cookies, read page content, or perform actions as the victim user. A triager reviewing a submitted report (from the bb-platforms-deep-dive lesson) needs convincing evidence the vulnerability is real and has genuine impact, not just that some string happened to render in a popup; showing the domain confirms execution context unambiguously and heads off exactly the kind of "can you demonstrate actual impact" clarification request that slows a report down in triage.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>alert(document.domain)</code> proves something a generic <code>alert(1)</code> doesn't: that the injected script is actually executing within the target application's own browser origin, with access to that origin's <code>document</code> object — which is exactly the access an attacker would need to actually steal session cookies, read page content, or perform actions as the victim user. A triager reviewing a submitted report (from the bb-platforms-deep-dive lesson) needs convincing evidence the vulnerability is real and has genuine impact, not just that some string happened to render in a popup; showing the domain confirms execution context unambiguously and heads off exactly the kind of "can you demonstrate actual impact" clarification request that slows a report down in triage.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Reflected XSS</strong> — injected script that executes immediately from the current request, not stored for later victims.</li>
 <li><strong>Stored XSS</strong> — injected script saved server-side that executes for every subsequent viewer, generally higher severity.</li>
 <li><strong>SVG upload vector</strong> — embedding executable JavaScript inside an uploaded SVG file, an often-overlooked stored-XSS source.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>XSS remains a consistently common, consistently paid finding despite modern framework mitigations, particularly in rich-text fields, search reflections, and file uploads.</li>
 <li>A proof-of-concept using <code>document.domain</code> demonstrates real execution context, not just that a popup appeared.</li>
@@ -158,7 +172,8 @@ javascript:alert(document.domain)
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/logic-and-chains.html">Business logic flaws &amp; chaining bugs</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/hunting-idor.html">← Hunting IDOR</a><a href="/lesson/15-bug-bounty/logic-and-chains.html">Business logic &amp; chains →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

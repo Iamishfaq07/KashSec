@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,37 +119,51 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Linux Firewall Basics</nav>
-    <div class="md" id="content"><article><h1>Linux Firewall Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html" aria-current="page">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.20 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 20 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Linux Firewall Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#iptables-the-underlying-engine">iptables: the underlying engine</a></li><li><a href="#ufw-uncomplicated-firewall-living-up-to-its-name">ufw: uncomplicated firewall, living up to its name</a></li><li><a href="#applying-default-deny-in-practice">Applying default-deny in practice</a></li><li><a href="#firewalld-the-rhel-family-alternative">firewalld: the RHEL-family alternative</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 02 covered firewall concepts generally. This lesson gets hands-on with how Linux actually implements them — <strong>iptables</strong> and its modern, friendlier successor <strong>ufw</strong> — directly extending Path 02's default-deny principle to a real, running Linux system.</p>
-<h2>iptables: the underlying engine</h2>
+<h2 id="iptables-the-underlying-engine">iptables: the underlying engine</h2>
 <p><strong>iptables</strong> is Linux's traditional firewall tool, working through <strong>chains</strong> of rules that traffic gets evaluated against, in order, the moment it arrives, leaves, or passes through the machine. It's genuinely powerful, but its syntax is notoriously unfriendly for beginners:</p>
-<pre><code class="language-bash">iptables -A INPUT -p tcp --dport 22 -j ACCEPT     # allow incoming SSH
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">iptables -A INPUT -p tcp --dport 22 -j ACCEPT     # allow incoming SSH
 iptables -A INPUT -j DROP                          # drop everything else
-</code></pre>
-<h2>ufw: uncomplicated firewall, living up to its name</h2>
+</code></pre></div>
+<h2 id="ufw-uncomplicated-firewall-living-up-to-its-name">ufw: uncomplicated firewall, living up to its name</h2>
 <p><strong>ufw (Uncomplicated Firewall)</strong> sits on top of iptables, providing a genuinely simpler interface for the exact same underlying functionality — the same relationship a Windows Firewall GUI has to its underlying rule engine:</p>
-<pre><code class="language-bash">ufw enable                          # turn the firewall on
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">ufw enable                          # turn the firewall on
 ufw default deny incoming           # default-deny, directly from Path 02's lesson
 ufw default allow outgoing          # allow outbound by default
 ufw allow 22/tcp                    # allow SSH specifically
 ufw allow from 192.168.1.0/24       # allow a specific subnet, from Path 02's CIDR lesson
 ufw status verbose                  # review current rules
-</code></pre>
-<h2>Applying default-deny in practice</h2>
+</code></pre></div>
+<h2 id="applying-default-deny-in-practice">Applying default-deny in practice</h2>
 <p>The <code>ufw default deny incoming</code> command above is the practical, one-line application of exactly the default-deny principle Path 02's firewalls-basics lesson explained in theory: block everything by default, then explicitly permit only the specific, known-necessary traffic (here, SSH) — directly reducing the attack surface of anything you haven't deliberately decided to expose.</p>
-<h2>firewalld: the RHEL-family alternative</h2>
+<h2 id="firewalld-the-rhel-family-alternative">firewalld: the RHEL-family alternative</h2>
 <p>Red Hat-based distros (from the distros-for-security lesson) typically use <strong>firewalld</strong> instead of ufw, organizing rules around named <strong>zones</strong> (trusted, public, internal) rather than ufw's more direct rule-by-rule approach — functionally similar, worth recognizing by name if you end up working with RHEL/CentOS/Rocky systems specifically.</p>
 <p>A genuinely common, painful mistake: enabling a default-deny firewall on a remote server <em>before</em> explicitly allowing the SSH port you're currently connected through, immediately cutting off your own remote access with no easy way back in except physical or console access. Always allow your current connection method explicitly before enabling default-deny on a machine you're not physically sitting in front of.</p>
 <p>Why does the order of commands matter when configuring <code>ufw default deny incoming</code> and <code>ufw allow 22/tcp</code> on a remote server you're currently SSH'd into?</p>
-<details><summary>Show answer</summary>If you enable <code>ufw default deny incoming</code> before explicitly allowing port 22 (SSH), your current remote connection gets cut off the moment the default-deny rule takes effect — since SSH traffic hasn't been explicitly permitted yet, it falls under the new default-deny policy and gets blocked, including your own already-connected session in many configurations. The safe order is to explicitly allow the port you're currently connected through <em>first</em>, then enable the default-deny policy — ensuring your own access path is already permitted before the more restrictive default takes effect. This exact "don't lock yourself out" caution applies to any remote firewall configuration change, not just ufw specifically.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>If you enable <code>ufw default deny incoming</code> before explicitly allowing port 22 (SSH), your current remote connection gets cut off the moment the default-deny rule takes effect — since SSH traffic hasn't been explicitly permitted yet, it falls under the new default-deny policy and gets blocked, including your own already-connected session in many configurations. The safe order is to explicitly allow the port you're currently connected through <em>first</em>, then enable the default-deny policy — ensuring your own access path is already permitted before the more restrictive default takes effect. This exact "don't lock yourself out" caution applies to any remote firewall configuration change, not just ufw specifically.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>iptables</strong> — Linux's traditional, low-level firewall rule engine.</li>
 <li><strong>ufw (Uncomplicated Firewall)</strong> — a simplified interface built on top of iptables.</li>
 <li><strong>firewalld</strong> — the zone-based firewall management tool common on RHEL-family distros.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>iptables is the powerful, low-level engine underlying Linux firewalling; ufw and firewalld provide friendlier interfaces on top of it.</li>
 <li><code>ufw default deny incoming</code> is the direct, practical application of Path 02's default-deny principle to a real running system.</li>
@@ -157,7 +171,8 @@ ufw status verbose                  # review current rules
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/bash-scripting.html">Your first bash script</a></p>
 <nav class="pager"><a href="/lesson/03-linux/linux-logging-basics.html">← Linux Logging Basics</a><a href="/lesson/03-linux/bash-scripting.html">Your first bash script →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <base href="/">
-<title>Case: the invoice that trusted the query string · Research · KashSec Academy</title>
+<title>Case: the invoice that trusted the query string · Research · KashSec</title>
 <meta name="description" content="A fictional billing API returned invoice 42 from another company because the handler preferred the tenant in the query string over the tenant in the session.">
 <link rel="canonical" href="https://kashsec.com/research/kashsec-invoice-boundary/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
-<meta property="og:title" content="Case: the invoice that trusted the query string · Research · KashSec Academy">
+<meta property="og:title" content="Case: the invoice that trusted the query string · Research · KashSec">
 <meta property="og:description" content="A fictional billing API returned invoice 42 from another company because the handler preferred the tenant in the query string over the tenant in the session.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kashsec.com/research/kashsec-invoice-boundary/">
@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Case: the invoice that trusted the query string · Research · KashSec Academy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Case: the invoice that trusted the query string · Research · KashSec Academy">
+<meta name="twitter:title" content="Case: the invoice that trusted the query string · Research · KashSec">
 <meta name="twitter:description" content="A fictional billing API returned invoice 42 from another company because the handler preferred the tenant in the query string over the tenant in the session.">
 <meta name="twitter:image" content="https://kashsec.com/og-image.png">
 <meta name="twitter:image:alt" content="Case: the invoice that trusted the query string · Research · KashSec Academy">
@@ -32,8 +32,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -120,7 +120,15 @@
 <main id="app" tabindex="-1">
   <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · Case: the invoice that trusted the query string</nav>
-    <div class="md" id="content"><article><h1>Case: the invoice that trusted the query string</h1><p>A fictional billing API returned invoice 42 from another company because the handler preferred the tenant in the query string over the tenant in the session.</p><p>Original KashSec explanation. The incident is fictional.</p><p><a href="/cybercity/">Open the related exercise</a></p><p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p></article></div>
+    <div class="md" id="content"><article><h1>Case: the invoice that trusted the query string</h1><p>A fictional billing API returned invoice 42 from another company because the handler preferred the tenant in the query string over the tenant in the session.</p>
+<p><b>Source:</b> KashSec · KashSec Academy · checked 2026-11-18</p><p><b>Level:</b> Core · about 15 minutes</p>
+<h2>What goes wrong</h2><p>Bob at Acme was logged in. A request asked for Birch invoice 42 and the service answered 200. Nothing in this case left KashSec. The company, invoices, and log lines are made up.</p>
+<h2>How to defend</h2><p>Read tenant and role from the server-side actor. Allow support only inside that tenant. Require the owner to match for everyone else.</p>
+<h2>What to be careful about</h2><p>A real bug of this shape still needs the application’s session code, which this browser exercise does not include.</p>
+<h2>Check yourself</h2><p>Which two fields in the request are unsafe to trust for authorization?</p>
+<h2>Portfolio task</h2><p>Finish Fix &amp; Verify, save the note, and compare it with the downloadable expert-lab report.</p>
+<h2>Skills it supports</h2><ul><li><a href="/skills/web.authz.object-level/">Object-level authorization</a></li><li><a href="/skills/appsec.review.trust-boundary/">Review a trust boundary before patching</a></li></ul>
+<p>Original KashSec explanation. The incident is fictional.</p><p><a href="/cybercity/">Open the related exercise</a></p><p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

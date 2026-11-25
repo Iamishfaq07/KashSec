@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,15 +119,29 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Where to go next</nav>
-    <div class="md" id="content"><article><h1>Where to go next with Python</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html" aria-current="page">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.16 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 16 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Where to go next with Python</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-big-three-libraries-for-security">The big three libraries for security</a></li><li><a href="#handy-libraries-by-task">Handy libraries by task</a></li><li><a href="#error-handling-a-professional-habit">Error handling — a professional habit</a></li><li><a href="#speed-threading-and-concurrency">Speed: threading and concurrency</a></li><li><a href="#type-hints-a-modern-habit-worth-adopting-early">Type hints — a modern habit worth adopting early</a></li><li><a href="#reading-someone-else-s-code">Reading someone else's code</a></li><li><a href="#testing-your-code">Testing your code</a></li><li><a href="#a-portfolio-worthy-tool-checklist">A &quot;portfolio-worthy&quot; tool checklist</a></li><li><a href="#the-python-security-career-loop">The Python + security career loop</a></li><li><a href="#you-ve-finished-path-04">🎉 You've finished Path 04</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've written real code. Here's a compact tour of the Python you'll want <em>next</em> — the libraries and idioms that turn "beginner" into "self-sufficient security scripter."</p>
-<h2>The big three libraries for security</h2>
+<h2 id="the-big-three-libraries-for-security">The big three libraries for security</h2>
 <p>If you learn only three third-party libraries, make them these:</p>
 <h3>1. <code>requests</code> — HTTP that just works</h3>
 <p>The de facto standard for talking to web services in Python.</p>
-<pre><code class="language-python">import requests
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import requests
 
 r = requests.get("https://api.github.com")
 print(r.status_code)         # 200
@@ -143,20 +157,20 @@ print(r.json())
 s = requests.Session()
 s.post("https://target/login", data={"u": "admin", "p": "secret"})
 r = s.get("https://target/admin")  # session cookie sent automatically
-</code></pre>
+</code></pre></div>
 <p>You'll live in <code>requests</code> for anything web-related (Paths 11, 10, 12).</p>
 <h3>2. <code>socket</code> — raw TCP/UDP</h3>
 <p>Built-in — for connecting directly to services.</p>
-<pre><code class="language-python">import socket
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import socket
 
 with socket.create_connection(("scanme.nmap.org", 22), timeout=2) as s:
     banner = s.recv(1024)
     print(banner.decode(errors="replace"))
-</code></pre>
+</code></pre></div>
 <p>Grabbing a service banner in three lines. This is how port-scanners and banner-grabbers start.</p>
 <h3>3. <code>argparse</code> — proper CLI tools</h3>
 <p>Built-in — turn scripts into professional CLI tools.</p>
-<pre><code class="language-python">import argparse
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import argparse
 
 def main():
     p = argparse.ArgumentParser(description="Do the thing")
@@ -168,9 +182,9 @@ def main():
 
 if __name__ == "__main__":
     main()
-</code></pre>
+</code></pre></div>
 <p>Free <code>--help</code>, error handling, and type coercion. Never write ad-hoc <code>sys.argv</code> parsing again.</p>
-<h2>Handy libraries by task</h2>
+<h2 id="handy-libraries-by-task">Handy libraries by task</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -236,9 +250,9 @@ if __name__ == "__main__":
 </tr>
 </tbody></table></div>
 <p>You won't need most of these on day one, but knowing they exist saves you months of reinventing.</p>
-<h2>Error handling — a professional habit</h2>
+<h2 id="error-handling-a-professional-habit">Error handling — a professional habit</h2>
 <p>Use <code>try</code>/<code>except</code> around anything that can fail:</p>
-<pre><code class="language-python">try:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">try:
     r = requests.get(url, timeout=5)
     r.raise_for_status()
 except requests.Timeout:
@@ -247,16 +261,16 @@ except requests.HTTPError as e:
     print(f"HTTP {e.response.status_code}")
 except requests.RequestException as e:
     print(f"Network error: {e}")
-</code></pre>
+</code></pre></div>
 <p>Rules:</p>
 <ul>
 <li>Catch <strong>specific</strong> exceptions, not bare <code>except:</code>.</li>
 <li>Prefer letting exceptions bubble up during dev — surprises are how you find bugs.</li>
 <li>Only swallow errors when you <em>know</em> how to recover.</li>
 </ul>
-<h2>Speed: threading and concurrency</h2>
+<h2 id="speed-threading-and-concurrency">Speed: threading and concurrency</h2>
 <p>Scanning 10,000 hosts one at a time takes forever. Threads run many at once. The simplest good pattern uses <code>concurrent.futures</code>:</p>
-<pre><code class="language-python">from concurrent.futures import ThreadPoolExecutor, as_completed
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">from concurrent.futures import ThreadPoolExecutor, as_completed
 
 def check(host):
     # your slow network call
@@ -269,16 +283,16 @@ with ThreadPoolExecutor(max_workers=50) as pool:
     for future in as_completed(futures):
         host, result = future.result()
         print(host, result)
-</code></pre>
+</code></pre></div>
 <p>For heavier work or huge concurrency, look into <strong>asyncio + httpx</strong>. Both are worth learning once you're comfortable.</p>
-<h2>Type hints — a modern habit worth adopting early</h2>
+<h2 id="type-hints-a-modern-habit-worth-adopting-early">Type hints — a modern habit worth adopting early</h2>
 <p>Modern Python supports optional <strong>type hints</strong>, documenting what type a function expects and returns directly in its signature:</p>
-<pre><code class="language-python">def scan_port(host: str, port: int, timeout: float = 1.0) -&gt; bool:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">def scan_port(host: str, port: int, timeout: float = 1.0) -&gt; bool:
     """Return True if the port is open."""
     ...
-</code></pre>
+</code></pre></div>
 <p>Python doesn't actually <em>enforce</em> these at runtime — you can still pass the wrong type and Python won't stop you — but tools like <code>mypy</code> can check your code against them, and most modern code editors use them to catch mistakes and offer better autocomplete as you type. Reading real-world Python code (including the tools listed below), you'll see type hints constantly; adopting them in your own scripts, even loosely, is a genuinely good habit that pays off as scripts grow past a few dozen lines.</p>
-<h2>Reading someone else's code</h2>
+<h2 id="reading-someone-else-s-code">Reading someone else's code</h2>
 <p>The single fastest way to level up is reading real tools. Pick something small and dig in:</p>
 <ul>
 <li><strong><a href="https://github.com/projectdiscovery/dnsx">dnsx</a></strong> — DNS toolkit (Go, but great structure).</li>
@@ -287,9 +301,9 @@ with ThreadPoolExecutor(max_workers=50) as pool:
 <li><strong><a href="https://github.com/maurosoria/dirsearch">dirsearch</a></strong> — directory brute-forcer.</li>
 </ul>
 <p>Try to add a small feature to one of them. That's how open source works — and how your name lands in commit histories.</p>
-<h2>Testing your code</h2>
+<h2 id="testing-your-code">Testing your code</h2>
 <p>For anything you'll rely on, write tests. Python's built-in <code>pytest</code> (via pip) is delightful:</p>
-<pre><code class="language-python"># strength.py has: def score_length(pw: str) -&gt; int:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># strength.py has: def score_length(pw: str) -&gt; int:
 
 # test_strength.py
 from strength import score_length
@@ -302,9 +316,9 @@ def test_medium():
 
 def test_long():
     assert score_length("abcdefghijklmnop") == 4
-</code></pre>
+</code></pre></div>
 <p>Run: <code>pytest</code>. Tests take 30 seconds to write and save hours of debugging over the life of a project.</p>
-<h2>A "portfolio-worthy" tool checklist</h2>
+<h2 id="a-portfolio-worthy-tool-checklist">A "portfolio-worthy" tool checklist</h2>
 <p>Turn any script into a portfolio piece with these:</p>
 <ul>
 <li> Shebang and docstring on top</li>
@@ -317,7 +331,7 @@ def test_long():
 <li> Pushed to GitHub</li>
 </ul>
 <p>Even a small tool with all these boxes ticked screams "real developer."</p>
-<h2>The Python + security career loop</h2>
+<h2 id="the-python-security-career-loop">The Python + security career loop</h2>
 <p>This loop is how careers compound in security. Every small tool becomes a portfolio piece, a conversation starter, and — often — a job lead.</p>
 <p>Name one <strong>specific tiny tool</strong> you'll build in the next two weeks using what you've learned. Write it in your notes now.</p>
 <details><summary>Show some ideas</summary>
@@ -326,7 +340,7 @@ def test_long():
 - A log-file grep tool with coloured output using <code>rich</code>.<br />
 - A tiny recon aggregator that runs whois, dig, and curl -I on a target.<br />
 - A HIBP-check email tool that reads a list and prints breach counts.
-</details><h2>Key terms</h2>
+</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>requests</strong> — Python's standard HTTP client.</li>
 <li><strong>argparse</strong> — build proper command-line interfaces.</li>
@@ -334,7 +348,7 @@ def test_long():
 <li><strong>asyncio / httpx</strong> — async concurrency, powerful next step.</li>
 <li><strong>pytest</strong> — friendly test runner.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li><code>requests</code>, <code>socket</code>, <code>argparse</code> cover most day-one security scripting needs.</li>
 <li>Handle exceptions specifically; use threading to scale.</li>
@@ -350,11 +364,12 @@ def test_long():
 <li><a href="https://github.com/vinta/awesome-python">Awesome Python — curated</a> — categorised libraries.</li>
 <li><a href="https://docs.pytest.org/">pytest</a> — the friendly testing framework.</li>
 </ul>
-<h2>🎉 You've finished Path 04</h2>
+<h2 id="you-ve-finished-path-04">🎉 You've finished Path 04</h2>
 <p>You now know Python well enough to write real tools. Variables, control flow, functions, files, standard library, <code>requests</code>, exception handling, threading, project structure — everything you need for the rest of the course and beyond.</p>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/python-requests-apis.html">Python, requests &amp; APIs</a></p>
 <nav class="pager"><a href="/lesson/04-python/writing-secure-python-code.html">← Writing Secure Python Code</a><a href="/lesson/04-python/python-requests-apis.html">Python, requests &amp; APIs →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

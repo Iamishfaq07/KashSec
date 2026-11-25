@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/18-ai-security/">Path 18 — AI &amp; AI Security</a> · Securing LLM Applications</nav>
-    <div class="md" id="content"><article><h1>Securing LLM Applications</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 18: AI &amp; AI Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/18-ai-security/how-llms-work.html">18.1 How LLMs actually work</a></li><li><a href="/lesson/18-ai-security/transformer-architecture-deep-dive.html">18.2 Transformer Architecture, Deep Dive</a></li><li><a href="/lesson/18-ai-security/why-ai-security.html">18.3 Why AI security is new</a></li><li><a href="/lesson/18-ai-security/ai-threat-modeling.html">18.4 AI Threat Modeling</a></li><li><a href="/lesson/18-ai-security/prompt-injection.html">18.5 Prompt injection</a></li><li><a href="/lesson/18-ai-security/indirect-prompt-injection-deep-dive.html">18.6 Indirect Prompt Injection, Deep Dive</a></li><li><a href="/lesson/18-ai-security/jailbreaks.html">18.7 Jailbreaks &amp; bypasses</a></li><li><a href="/lesson/18-ai-security/jailbreak-defenses-and-guardrails.html">18.8 Jailbreak Defenses &amp; Guardrails</a></li><li><a href="/lesson/18-ai-security/llm-top-10.html">18.9 OWASP LLM Top 10</a></li><li><a href="/lesson/18-ai-security/rag-security-risks.html">18.10 RAG Security Risks</a></li><li><a href="/lesson/18-ai-security/poisoning-adv-ml.html">18.11 Poisoning &amp; adversarial ML</a></li><li><a href="/lesson/18-ai-security/multimodal-attack-vectors.html">18.12 Multimodal Attack Vectors</a></li><li><a href="/lesson/18-ai-security/ai-red-teaming.html">18.13 AI red teaming</a></li><li><a href="/lesson/18-ai-security/ai-safety-evaluation-benchmarking.html">18.14 AI Safety Evaluation &amp; Benchmarking</a></li><li><a href="/lesson/18-ai-security/ai-career.html">18.15 Your AI-security career</a></li><li><a href="/lesson/18-ai-security/defensive-prompt-engineering.html">18.16 Defensive Prompt Engineering</a></li><li><a href="/lesson/18-ai-security/agentic-ai-risks.html">18.17 Agentic AI Risks</a></li><li><a href="/lesson/18-ai-security/llm-attack-taxonomy.html">18.18 LLM Attack Taxonomy</a></li><li><a href="/lesson/18-ai-security/llm-governance.html">18.19 LLM Governance &amp; Compliance</a></li><li><a href="/lesson/18-ai-security/llm-red-teaming-playbooks.html">18.20 LLM Red Teaming Playbooks</a></li><li><a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">18.21 LLM Supply Chain Attacks</a></li><li><a href="/lesson/18-ai-security/practical-ai-labs.html">18.22 Practical AI Red Teaming Labs</a></li><li><a href="/lesson/18-ai-security/securing-llm-apps.html" aria-current="page">18.23 Securing LLM Applications</a></li><li><a href="/lesson/18-ai-security/mcp-tool-authorization.html">18.24 MCP &amp; AI Tool Authorization</a></li><li><a href="/lesson/18-ai-security/rag-tenant-isolation.html">18.25 RAG Tenant Isolation</a></li><li><a href="/lesson/18-ai-security/ai-security-release-gates.html">18.26 AI Security Release Gates</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/18-ai-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 18: AI &amp; AI Security</a> &nbsp;·&nbsp; Sub-lesson 18.23 &nbsp;·&nbsp; <time datetime="2026-09-23">Updated Sep 23, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 23 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Securing LLM Applications</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-foundational-mindset-treat-the-llm-as-untrusted">The foundational mindset — treat the LLM as untrusted</a></li><li><a href="#the-core-controls-layer-by-layer">The core controls, layer by layer</a></li><li><a href="#pii-redaction-and-data-loss-prevention-for-llm-traffic">PII redaction and data loss prevention for LLM traffic</a></li><li><a href="#prompt-versioning-and-testing-in-ci-cd">Prompt versioning and testing in CI/CD</a></li><li><a href="#defense-in-depth-not-a-silver-bullet">Defense in depth, not a silver bullet</a></li><li><a href="#path-complete">🎓 Path complete</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This is the final technical lesson in Path 18 — pulling every attack category covered so far (prompt injection, jailbreaks, poisoning, agentic risks, supply chain) into a single, practical answer to the question every team building an LLM feature eventually asks: <strong>how do we actually secure this thing?</strong></p>
-<h2>The foundational mindset — treat the LLM as untrusted</h2>
+<h2 id="the-foundational-mindset-treat-the-llm-as-untrusted">The foundational mindset — treat the LLM as untrusted</h2>
 <p>Every control in this lesson flows from one core principle: <strong>the LLM itself is not a trusted component in your architecture</strong> — not because the model is malicious, but because its behavior can be manipulated by adversarial input in ways traditional software components generally can't be. Just as Path 11 teaches never trusting client-side input, LLM security requires never fully trusting the model's own output or reasoning as inherently safe, applying the exact same "trust nothing you don't verify" discipline to a fundamentally new kind of component.</p>
-<h2>The core controls, layer by layer</h2>
+<h2 id="the-core-controls-layer-by-layer">The core controls, layer by layer</h2>
 <ul>
 <li><strong>Input validation and sanitization.</strong> While you can't perfectly filter out prompt injection (Path 18's prompt injection lesson established this is fundamentally hard), basic hygiene still matters: length limits, stripping unusual encoding tricks, and flagging inputs matching known injection/jailbreak patterns for extra scrutiny or logging.</li>
 <li><strong>Output filtering and moderation.</strong> Before a model's response reaches a user (or, more critically, before it's used to trigger a tool call), pass it through a separate moderation check — a second, independent system evaluating whether the output violates policy, rather than relying solely on the primary model's own training to have refused correctly.</li>
@@ -134,21 +148,21 @@
 <li><strong>Tool use restrictions and sandboxing.</strong> Directly implementing the least-privilege and sandboxing principles from Path 18's agentic AI risks lesson — every tool call available to the model should be the minimum necessary, executed in an isolated environment, ideally gated behind human confirmation for anything consequential.</li>
 <li><strong>Logging and auditing of all interactions.</strong> Every prompt, tool call, and response should be logged in enough detail to reconstruct what happened during an incident — the AI-specific equivalent of the DFIR logging discipline from Path 16, and essential input for the governance monitoring covered in the previous lesson.</li>
 </ul>
-<h2>PII redaction and data loss prevention for LLM traffic</h2>
+<h2 id="pii-redaction-and-data-loss-prevention-for-llm-traffic">PII redaction and data loss prevention for LLM traffic</h2>
 <p>A control category worth calling out specifically, distinct from general output moderation: <strong>DLP (Data Loss Prevention) for LLM traffic</strong> scans both inbound prompts and outbound responses for sensitive data patterns — credit card numbers, government IDs, API keys, internal hostnames — before they cross the trust boundary in either direction. This matters in both directions for genuinely different reasons: on the way in, it prevents users from accidentally pasting sensitive data into a prompt that might get logged or sent to a third-party model provider; on the way out, it catches a case where the model has somehow retained or reconstructed sensitive information from its training or retrieved context (echoing Path 18.6's model inversion and membership inference risks) and prevents it from leaking into a response. Unlike general-purpose output moderation, DLP patterns are typically deterministic, regex-and-pattern-based checks rather than another LLM call judging content — a deliberately simpler, more auditable layer specifically because catching a leaked social security number shouldn't itself depend on a second probabilistic system getting it right.</p>
-<h2>Prompt versioning and testing in CI/CD</h2>
+<h2 id="prompt-versioning-and-testing-in-ci-cd">Prompt versioning and testing in CI/CD</h2>
 <p>Recall Path 16's DevSecOps lab — the same "shift left" discipline applies directly to system prompts and LLM application configuration, which are effectively part of your application's logic even though they're just text rather than compiled code. Treating prompts as versioned artifacts (checked into source control, reviewed via pull request like any other code change) rather than something edited casually in a production dashboard means every change to safety-relevant instructions goes through the same review process as a code change. Pairing this with an automated test suite — a lightweight version of the red-teaming playbook from Path 18.11, run automatically in CI on every prompt change — catches the exact regression scenario flagged in this lesson's tip below <em>before</em> a weakened prompt ever reaches production, rather than discovering it days later when someone notices a previously-blocked jailbreak working again.</p>
-<h2>Defense in depth, not a silver bullet</h2>
+<h2 id="defense-in-depth-not-a-silver-bullet">Defense in depth, not a silver bullet</h2>
 <p>No single control here fully solves prompt injection or jailbreaking — this is an active, unsolved area of AI security research, not a checklist you complete once and forget. The realistic goal, exactly as with traditional application security throughout this course, is <strong>defense in depth</strong>: multiple independent layers, so that a single bypass (a jailbreak slipping past prompt hardening, say) still gets caught by output moderation or blocked by tool-access restrictions before causing real harm.</p>
 <p>Point Path 18's red teaming playbook lesson directly at your own production LLM application, on a recurring schedule — not just once before launch. Since model providers update underlying models and your own prompts/features evolve, a control that worked last month may quietly stop working today, exactly the regression risk the red teaming playbooks lesson flagged.</p>
 <p>Design a secure architecture for an LLM application that allows tool use (web search and code execution) while minimizing the risks covered throughout this path. Explicitly address: input handling, output filtering, which of the two tools require human confirmation before executing (and why), and what you'd log for incident response.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Defense in depth</strong> — layering multiple independent security controls so a single bypass doesn't lead directly to compromise.</li>
 <li><strong>Output moderation</strong> — an independent check on a model's response before it reaches a user or triggers an action.</li>
 <li><strong>Prompt hardening</strong> — structuring a system prompt to resist having its instructions overridden by later, untrusted input.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Treating the LLM itself as an untrusted component — never assuming its output or reasoning is inherently safe — is the foundational principle every other control in this lesson builds on.</li>
 <li>Real security comes from layered, defense-in-depth controls (input handling, output filtering, tool restrictions, logging) rather than any single fix.</li>
@@ -159,11 +173,12 @@
 <li><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP Top 10 for LLM Applications:2026</a> — current application-risk reference for the controls in this lesson.</li>
 <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a> — pairs directly with the governance lesson for organizational-level implementation guidance.</li>
 </ul>
-<h2>🎓 Path complete</h2>
+<h2 id="path-complete">🎓 Path complete</h2>
 <p>You've now covered how LLMs actually work, why AI security is a genuinely new field, prompt injection, jailbreaks, the OWASP LLM Top 10, poisoning and adversarial ML, AI red teaming methodology and hands-on practical labs, agentic AI risks, the full attack taxonomy, governance at organizational scale, structured red teaming playbooks, supply chain risks, and — in this lesson — how to actually secure an LLM application end to end. This is one of the newest, fastest-moving specializations in security, and you now have a genuinely solid foundation in it.</p>
 <p><strong>Explore more →</strong> <a href="/lesson/20-career-prep/">Path 20 — Career Prep</a> · <a href="/lesson/19-ctf-challenges/">CTF Zone</a></p>
 <nav class="pager"><a href="/lesson/18-ai-security/practical-ai-labs.html">← Practical AI Red Teaming Labs</a><a href="/lesson/18-ai-security/mcp-tool-authorization.html">MCP &amp; AI Tool Authorization →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

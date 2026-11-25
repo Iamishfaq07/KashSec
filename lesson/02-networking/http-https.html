@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,20 +119,34 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · HTTP &amp; HTTPS</nav>
-    <div class="md" id="content"><article><h1>HTTP &amp; HTTPS</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html" aria-current="page">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.13 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
+      <div class="md" id="content"><article><h1>HTTP &amp; HTTPS</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#request-and-response">Request and response</a></li><li><a href="#anatomy-of-a-request">Anatomy of a request</a></li><li><a href="#anatomy-of-a-response">Anatomy of a response</a></li><li><a href="#http-versions">HTTP versions</a></li><li><a href="#the-s-is-for-secure">The 'S' is for Secure</a></li><li><a href="#the-tls-handshake-in-one-paragraph">The TLS handshake (in one paragraph)</a></li><li><a href="#idempotency-and-safe-methods-a-distinction-that-matters-for-testing">Idempotency and &quot;safe&quot; methods — a distinction that matters for testing</a></li><li><a href="#http-headers-worth-knowing">HTTP headers worth knowing</a></li><li><a href="#lab-watch-requests-happen">🧪 Lab — Watch requests happen</a></li><li><a href="#you-ve-finished-path-02">🎉 You've finished Path 02</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This is the protocol you'll spend the most time with, because most modern hacking is <em>web</em> hacking. Every time you open a website, your browser and the site's <strong>server</strong> have a conversation using a protocol called <strong>HTTP</strong> — the HyperText Transfer Protocol. It's the language of the web.</p>
-<h2>Request and response</h2>
+<h2 id="request-and-response">Request and response</h2>
 <p>HTTP is a simple back-and-forth. Your browser sends a <strong>request</strong> ("please give me this page"), and the server sends back a <strong>response</strong> (the page).</p>
 <p><strong>Request</strong> and <strong>response.</strong> Almost all web hacking is crafting clever requests and studying the responses. Burn these two words into memory.</p>
-<h2>Anatomy of a request</h2>
-<pre><code class="language-http">GET /products?id=42 HTTP/1.1
+<h2 id="anatomy-of-a-request">Anatomy of a request</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">GET /products?id=42 HTTP/1.1
 Host: shop.example.com
 User-Agent: Mozilla/5.0
 Accept: text/html
 Cookie: session=abc123
-</code></pre>
+</code></pre></div>
 <ul>
 <li><strong><code>GET</code></strong> — the <em>method</em> (the action).</li>
 <li><strong><code>/products?id=42</code></strong> — the <em>path</em>, plus a <em>parameter</em> named <code>id</code> with value <code>42</code>.</li>
@@ -176,8 +190,8 @@ Cookie: session=abc123
 </tr>
 </tbody></table></div>
 <p>GET and POST cover most of what you'll meet early on.</p>
-<h2>Anatomy of a response</h2>
-<pre><code class="language-http">HTTP/1.1 200 OK
+<h2 id="anatomy-of-a-response">Anatomy of a response</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">HTTP/1.1 200 OK
 Content-Type: text/html
 Content-Length: 4218
 Set-Cookie: session=xyz789; HttpOnly; Secure
@@ -185,7 +199,7 @@ Set-Cookie: session=xyz789; HttpOnly; Secure
 &lt;html&gt;
   &lt;body&gt;...&lt;/body&gt;
 &lt;/html&gt;
-</code></pre>
+</code></pre></div>
 <p>The first line has a <strong>status code</strong> telling you how it went.</p>
 <h3>Status code families — learn these!</h3>
 <p>You'll watch these constantly during testing:</p>
@@ -224,14 +238,14 @@ Set-Cookie: session=xyz789; HttpOnly; Secure
 </tr>
 </tbody></table></div>
 <p>When you see a 500 during testing, it often means the server crashed on your input — a big hint that a bug might live there. 403 says "you're not allowed" (interesting: it means something IS there). 404 usually means "not there at all."</p>
-<h2>HTTP versions</h2>
+<h2 id="http-versions">HTTP versions</h2>
 <ul>
 <li><strong>HTTP/1.1</strong> — the classic, still very common.</li>
 <li><strong>HTTP/2</strong> — binary, multiplexed, faster; widely deployed.</li>
 <li><strong>HTTP/3</strong> — over QUIC (UDP under the hood!), even newer, growing fast.</li>
 </ul>
 <p>Modern browsers pick the best version automatically. Same <em>semantics</em> (methods, headers, status codes) across all three.</p>
-<h2>The 'S' is for Secure</h2>
+<h2 id="the-s-is-for-secure">The 'S' is for Secure</h2>
 <p>Plain HTTP sends everything in <strong>plain text</strong>. Remember packets travel shared roads where others might read them? With plain HTTP, anyone in the middle — on the same Wi-Fi or along the route — could read everything, including your password as you type it.</p>
 <p><strong>HTTPS</strong> fixes this. The 'S' stands for <strong>Secure</strong>: the whole conversation is <strong>encrypted</strong> using <strong>TLS</strong> — scrambled into gibberish only your browser and the real server can unscramble.</p>
 <p><em>[HTTP vs HTTPS on the wire]</em></p>
@@ -239,12 +253,12 @@ Set-Cookie: session=xyz789; HttpOnly; Secure
 <li><strong>HTTP</strong> — plain text; anyone in the middle can read it. Never for anything private.</li>
 <li><strong>HTTPS</strong> — encrypted; safe from eavesdroppers. What virtually all real sites use today.</li>
 </ul>
-<h2>The TLS handshake (in one paragraph)</h2>
+<h2 id="the-tls-handshake-in-one-paragraph">The TLS handshake (in one paragraph)</h2>
 <p>When you connect over HTTPS, the browser and server perform a <strong>TLS handshake</strong> first: the server presents a <strong>certificate</strong> proving its identity (signed by a trusted Certificate Authority), they agree on a session key, and then all future traffic is encrypted with that key. If the certificate is missing, expired, or from an untrusted CA — the browser shows a scary red warning.</p>
 <p>On a real site, a certificate warning often means someone is trying to intercept your connection (a <strong>man-in-the-middle</strong> attack). Don't click "proceed anyway" on sites where you'll enter passwords or personal data.</p>
-<h2>Idempotency and "safe" methods — a distinction that matters for testing</h2>
+<h2 id="idempotency-and-safe-methods-a-distinction-that-matters-for-testing">Idempotency and "safe" methods — a distinction that matters for testing</h2>
 <p>Two properties worth understanding about HTTP methods, since they directly affect how you test safely: a method is <strong>safe</strong> if it's not supposed to change anything on the server (GET, HEAD — just retrieving data), and a method is <strong>idempotent</strong> if calling it multiple times has the same effect as calling it once (GET, PUT, DELETE all qualify — deleting the same resource twice leaves it deleted either way; POST notably does <em>not</em> qualify, since submitting the same form twice might create two separate orders). This matters directly in testing: automated scanners and tools like Burp's Intruder (Path 11) are generally safe to run against GET requests repeatedly, but running the same destructive POST request many times during testing can have real, compounding side effects on the target application — worth being deliberate about, especially during authorized testing where causing unintended damage reflects poorly regardless of your actual intentions.</p>
-<h2>HTTP headers worth knowing</h2>
+<h2 id="http-headers-worth-knowing">HTTP headers worth knowing</h2>
 <p>You'll live in these when testing:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -290,7 +304,7 @@ Set-Cookie: session=xyz789; HttpOnly; Secure
 <td>Restricts what a page can load and run</td>
 </tr>
 </tbody></table></div>
-<h2>🧪 Lab — Watch requests happen</h2>
+<h2 id="lab-watch-requests-happen">🧪 Lab — Watch requests happen</h2>
 <ol>
 <li>Open any website in your browser.</li>
 <li>Press <strong>F12</strong> to open Developer Tools, and click the <strong>Network</strong> tab.</li>
@@ -299,7 +313,7 @@ Set-Cookie: session=xyz789; HttpOnly; Secure
 </ol>
 <p>We go deep on DevTools in <strong>Path 05</strong>.</p>
 <p>You send a request and get back a <strong>500 Internal Server Error</strong>. What does that suggest as a tester?</p>
-<details><summary>Show answer</summary>The server crashed on your input — you *touched something*. That's often a hint that a bug may live in that endpoint. Investigate what specifically caused it.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The server crashed on your input — you *touched something*. That's often a hint that a bug may live in that endpoint. Investigate what specifically caused it.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>HTTP</strong> — the web's request/response protocol.</li>
 <li><strong>Request / response</strong> — what your browser sends and the server returns.</li>
@@ -309,7 +323,7 @@ Set-Cookie: session=xyz789; HttpOnly; Secure
 <li><strong>HTTPS / TLS</strong> — encrypted HTTP (the padlock).</li>
 <li><strong>HSTS</strong> — forces future HTTPS connections.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>HTTP is the web's language: your browser requests, the server responds.</li>
 <li>Requests have methods, paths, parameters, and headers; responses have status codes.</li>
@@ -323,11 +337,12 @@ Set-Cookie: session=xyz789; HttpOnly; Secure
 <li><a href="https://howhttps.works/">How HTTPS actually works — HowHTTPS.works</a> — comic-style TLS explainer.</li>
 <li><a href="https://www.ssllabs.com/ssltest/">SSL Labs test</a> — check the HTTPS quality of any site.</li>
 </ul>
-<h2>🎉 You've finished Path 02</h2>
+<h2 id="you-ve-finished-path-02">🎉 You've finished Path 02</h2>
 <p>You now understand networks, IP addresses, ports, packets &amp; OSI layers, protocols, TCP vs UDP, DNS, and HTTP/HTTPS. This is the true foundation under every attack and defence — you can picture how data moves and where an attacker fits in.</p>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/firewalls-basics.html">Firewalls: the basics</a></p>
 <nav class="pager"><a href="/lesson/02-networking/dns.html">← DNS: the phonebook</a><a href="/lesson/02-networking/firewalls-basics.html">Firewalls: the basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

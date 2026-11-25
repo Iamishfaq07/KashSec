@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,31 +119,45 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Man-in-the-Middle</nav>
-    <div class="md" id="content"><article><h1>Man-in-the-middle attacks</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html" aria-current="page">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.15 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~9 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Man-in-the-middle attacks</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-core-concept">The core concept</a></li><li><a href="#how-attackers-actually-get-into-the-middle">How attackers actually get into the middle</a></li><li><a href="#what-an-attacker-actually-does-once-in-the-middle">What an attacker actually does once in the middle</a></li><li><a href="#why-https-tls-is-the-primary-defence">Why HTTPS/TLS is the primary defence</a></li><li><a href="#hsts-closing-the-ssl-stripping-gap">HSTS — closing the SSL-stripping gap</a></li><li><a href="#certificate-pinning-an-even-stronger-if-less-flexible-defence">Certificate pinning — an even stronger (if less flexible) defence</a></li><li><a href="#aitm-phishing-kits-mitm-meets-mfa-bypass">AitM phishing kits — MITM meets MFA bypass</a></li><li><a href="#defending-against-mitm-consolidated">Defending against MITM, consolidated</a></li><li><a href="#lab-observe-an-mitm-position-yourself-safely">🧪 Lab — Observe an MITM position yourself, safely</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've been using a man-in-the-middle setup deliberately and legitimately throughout Path 11 — that's exactly what Burp Suite does. This lesson covers the same fundamental technique used <strong>maliciously</strong>, and how to defend against it.</p>
-<h2>The core concept</h2>
+<h2 id="the-core-concept">The core concept</h2>
 <p>A <strong>man-in-the-middle (MITM)</strong> attack happens when an attacker secretly positions themselves between two communicating parties, able to intercept, read, and potentially modify traffic passing between them — while both parties believe they're communicating directly with each other.</p>
 <p>The victim's traffic still appears to work normally — pages load, logins succeed — while the attacker silently observes or tampers with everything passing through.</p>
-<h2>How attackers actually get into the middle</h2>
+<h2 id="how-attackers-actually-get-into-the-middle">How attackers actually get into the middle</h2>
 <h3>ARP spoofing (on a local network)</h3>
 <p>Recall Path 02's ARP protocol — devices on a local network use it to map IP addresses to MAC addresses. ARP has <strong>no authentication built in</strong>, so an attacker can send forged ARP replies claiming "I am the router" to the victim, and "I am the victim" to the router — redirecting all traffic between them through the attacker's machine.</p>
-<pre><code class="language-bash"># Using arpspoof (part of dsniff, on Kali):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Using arpspoof (part of dsniff, on Kali):
 sudo arpspoof -i eth0 -t &lt;victim-ip&gt; &lt;gateway-ip&gt;
 sudo arpspoof -i eth0 -t &lt;gateway-ip&gt; &lt;victim-ip&gt;
 
 # Enable IP forwarding so traffic still reaches its real destination
 # (otherwise you'd just break the victim's connection instead of intercepting it):
 echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
-</code></pre>
+</code></pre></div>
 <h3>Evil twin Wi-Fi (previous lesson)</h3>
 <p>Tricking a victim into connecting to an attacker-controlled access point puts all their traffic through the attacker by design — no ARP trickery needed, since the attacker's machine is genuinely the network gateway from the victim's perspective.</p>
 <h3>DNS spoofing</h3>
 <p>Recall Path 02's DNS lesson — if an attacker can intercept or influence DNS responses (via ARP spoofing plus a malicious DNS responder, or a compromised/misconfigured DNS server), they can redirect a victim's <code>bank.com</code> lookup to the attacker's own server instead of the real one.</p>
 <h3>Rogue/compromised network infrastructure</h3>
 <p>A compromised router, a malicious public Wi-Fi hotspot deliberately set up to intercept, or a compromised ISP-level device can all provide the same "in the middle" position without needing any active attack technique at all — simply because the attacker already controls a legitimate point in the path.</p>
-<h2>What an attacker actually does once in the middle</h2>
+<h2 id="what-an-attacker-actually-does-once-in-the-middle">What an attacker actually does once in the middle</h2>
 <ul>
 <li><strong>Passive eavesdropping</strong> — simply reading unencrypted traffic (exactly what your Wireshark lab in the earlier lesson demonstrated).</li>
 <li><strong>SSL stripping</strong> — downgrading an HTTPS connection to HTTP by intercepting the initial request before it upgrades to HTTPS, tricking the victim's browser into using an unencrypted connection the attacker can read (largely mitigated today by <strong>HSTS</strong> — see below).</li>
@@ -151,7 +165,7 @@ echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
 <li><strong>Content injection</strong> — modifying pages in transit (injecting ads, malware, or altering displayed content) before forwarding them to the victim.</li>
 <li><strong>Credential harvesting</strong> — presenting fake login forms or capturing plaintext credentials directly from intercepted unencrypted traffic.</li>
 </ul>
-<h2>Why HTTPS/TLS is the primary defence</h2>
+<h2 id="why-https-tls-is-the-primary-defence">Why HTTPS/TLS is the primary defence</h2>
 <p>Recall Path 02 and Path 05.1's TLS handshake — when done correctly, HTTPS defeats MITM attacks specifically because:</p>
 <ol>
 <li>The server presents a <strong>certificate</strong>, cryptographically signed by a trusted Certificate Authority, proving its identity.</li>
@@ -159,16 +173,16 @@ echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
 <li>If an attacker tries to intercept and present their <em>own</em> certificate instead (exactly as Burp does, deliberately, in Path 11.2), the browser will <strong>reject</strong> it with a prominent warning — unless the attacker's certificate has somehow also been explicitly trusted by the victim's device (which is precisely why installing Burp's CA certificate was a deliberate, informed step you took yourself).</li>
 </ol>
 <p>This is the exact reason <strong>browser certificate warnings should never be dismissed casually</strong> — a warning like "this connection is not private" or "certificate not trusted" is the browser actively detecting a potential MITM attempt (or, far more commonly in practice, a simple misconfiguration) and refusing to proceed silently.</p>
-<h2>HSTS — closing the SSL-stripping gap</h2>
+<h2 id="hsts-closing-the-ssl-stripping-gap">HSTS — closing the SSL-stripping gap</h2>
 <p><strong>HSTS (HTTP Strict Transport Security)</strong> is a response header telling the browser: <em>"Always use HTTPS for this domain, for the next N seconds, no exceptions — never even attempt a plain HTTP connection."</em></p>
-<pre><code class="language-http">Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+</code></pre></div>
 <p>Once a browser has seen this header once for a domain, it will <strong>refuse</strong> to connect over plain HTTP for that domain for the specified duration, even if an attacker tries to intercept and strip the initial HTTPS upgrade — directly closing the SSL-stripping attack window described above. Modern browsers also maintain a <strong>built-in preload list</strong> of major sites that enforce HTTPS-only from the very first connection, with no prior visit needed.</p>
-<h2>Certificate pinning — an even stronger (if less flexible) defence</h2>
+<h2 id="certificate-pinning-an-even-stronger-if-less-flexible-defence">Certificate pinning — an even stronger (if less flexible) defence</h2>
 <p><strong>Certificate pinning</strong> goes further than standard CA validation — the application (commonly used in mobile apps) is hardcoded to only trust one <strong>specific</strong> certificate or public key, rather than any certificate from any generally-trusted CA. This defeats MITM attempts even if an attacker somehow obtained a fraudulently-issued but technically "valid" certificate from a compromised or coerced CA — at the cost of added operational complexity when legitimately rotating certificates.</p>
-<h2>AitM phishing kits — MITM meets MFA bypass</h2>
+<h2 id="aitm-phishing-kits-mitm-meets-mfa-bypass">AitM phishing kits — MITM meets MFA bypass</h2>
 <p>A genuinely important modern evolution worth naming precisely: <strong>AitM (Adversary-in-the-Middle)</strong> phishing kits combine social engineering (Path 10.6) with a real-time MITM position to defeat MFA entirely — something a static fake login page never could. Instead of hosting a simple cloned login form, the attacker's server acts as a <strong>live reverse proxy</strong> to the real site: the victim's login attempt, MFA code, and every subsequent action pass <em>through</em> the attacker's server to the genuine site in real time, meaning the attacker captures not just credentials but the resulting <strong>authenticated session cookie itself</strong> — completely bypassing MFA, since the victim actually completed real MFA against the real site, just with an invisible middleman relaying every step. Toolkits like Evilginx popularised this technique, and it's a major reason security teams increasingly push toward phishing-resistant authentication methods (hardware security keys and passkeys from Path 10.5, which cryptographically bind the login to the specific origin domain and simply refuse to complete on a proxy's spoofed domain) rather than relying on TOTP codes alone, which an AitM proxy can transparently relay.</p>
-<h2>Defending against MITM, consolidated</h2>
+<h2 id="defending-against-mitm-consolidated">Defending against MITM, consolidated</h2>
 <ul>
 <li><strong>Always verify HTTPS is in use</strong> and heed certificate warnings rather than clicking through them.</li>
 <li><strong>HSTS</strong> on your own websites/services closes the SSL-stripping gap.</li>
@@ -177,7 +191,7 @@ echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
 <li><strong>Static ARP entries</strong> or <strong>dynamic ARP inspection</strong> (on managed switches) can mitigate ARP spoofing specifically within an organisation's own network.</li>
 <li><strong>Certificate pinning</strong> for high-security mobile/native applications.</li>
 </ul>
-<h2>🧪 Lab — Observe an MITM position yourself, safely</h2>
+<h2 id="lab-observe-an-mitm-position-yourself-safely">🧪 Lab — Observe an MITM position yourself, safely</h2>
 <p>You've actually already done this in Path 11.2 — Burp Suite <strong>is</strong> a deliberate, consensual MITM setup between your own browser and target servers. Revisit that lesson's lab with fresh eyes:</p>
 <ol>
 <li>With Burp's proxy configured and its CA certificate trusted, visit an HTTPS site.</li>
@@ -188,7 +202,7 @@ echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
 <p>That contrast — trusted vs. untrusted proxy certificate — is the entire mechanism by which HTTPS defeats real-world MITM attacks, made directly visible using a tool you already know how to use.</p>
 <p>ARP spoofing and MITM techniques against real networks and devices you don't own or lack explicit written authorization for are illegal, exactly as established throughout Path 01 and reinforced in the previous Wi-Fi lesson. Only practise ARP spoofing techniques within your own isolated lab network (Path 03.7's Host-only setup), never against production networks, public Wi-Fi, or any device you don't have clear written authorization to test.</p>
 <p>A victim's browser displays a certificate warning while connecting to their bank's website over public Wi-Fi. What should they do, and why does this warning specifically suggest a possible MITM attempt?</p>
-<details><summary>Show answer</summary>They should <strong>not proceed</strong> — close the connection and try again on a trusted network, ideally using cellular data or a VPN instead. The warning means the certificate presented doesn't match what the browser expects/trusts for that domain, which is <em>exactly</em> what happens when an attacker intercepts the connection and presents their own certificate instead of the bank's genuine one — the core mechanism this entire lesson describes. While misconfiguration is a more common innocent cause than an actual attack, the correct response is identical either way: don't proceed until the warning is resolved through a trusted channel.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>They should <strong>not proceed</strong> — close the connection and try again on a trusted network, ideally using cellular data or a VPN instead. The warning means the certificate presented doesn't match what the browser expects/trusts for that domain, which is <em>exactly</em> what happens when an attacker intercepts the connection and presents their own certificate instead of the bank's genuine one — the core mechanism this entire lesson describes. While misconfiguration is a more common innocent cause than an actual attack, the correct response is identical either way: don't proceed until the warning is resolved through a trusted channel.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>MITM (man-in-the-middle)</strong> — an attacker secretly intercepting communication between two parties who believe they're communicating directly.</li>
 <li><strong>ARP spoofing</strong> — forging ARP replies to redirect local network traffic through an attacker's machine.</li>
@@ -196,7 +210,7 @@ echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
 <li><strong>HSTS</strong> — a header forcing browsers to always use HTTPS for a domain, closing the SSL-stripping gap.</li>
 <li><strong>Certificate pinning</strong> — hardcoding trust to a specific certificate/key rather than any generally-trusted CA.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>MITM attacks position an attacker secretly between two communicating parties, via ARP spoofing, evil twin Wi-Fi, DNS spoofing, or compromised infrastructure.</li>
 <li>HTTPS/TLS certificate validation is the primary defence — browser certificate warnings should never be dismissed casually.</li>
@@ -213,7 +227,8 @@ echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/ddos-attacks-mitigation.html">DDoS Attacks &amp; Mitigation</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/dns-attacks-hands-on.html">← DNS Attacks, Hands-On</a><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">DDoS Attacks &amp; Mitigation →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

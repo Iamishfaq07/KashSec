@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,21 +119,35 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Threats, vulns &amp; risk</nav>
-    <div class="md" id="content"><article><h1>Threats, vulnerabilities &amp; risk</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html" aria-current="page">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.3 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Threats, vulnerabilities &amp; risk</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-three-definitions">The three definitions</a></li><li><a href="#a-concrete-analogy">A concrete analogy</a></li><li><a href="#in-software-terms">In software terms</a></li><li><a href="#threat-actors-who-are-we-actually-worried-about">Threat actors — who are we actually worried about?</a></li><li><a href="#attack-surface-where-vulnerabilities-can-live">Attack surface — where vulnerabilities can live</a></li><li><a href="#likelihood-and-impact-the-two-risk-knobs">Likelihood and impact — the two risk knobs</a></li><li><a href="#the-four-ways-to-handle-a-risk">The four ways to handle a risk</a></li><li><a href="#cve-cvss-and-how-vulnerabilities-get-scored-publicly">CVE, CVSS, and how vulnerabilities get scored publicly</a></li><li><a href="#inherent-risk-vs-residual-risk">Inherent risk vs residual risk</a></li><li><a href="#qualitative-vs-quantitative-risk-assessment">Qualitative vs quantitative risk assessment</a></li><li><a href="#lab-do-a-mini-risk-assessment">🧪 Lab — Do a mini risk assessment</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Three words that get used interchangeably by beginners — and mean precisely different things to professionals. Getting this right will make every future conversation with a security team, every report you write, and every CVE you read make far more sense.</p>
-<h2>The three definitions</h2>
+<h2 id="the-three-definitions">The three definitions</h2>
 <ul>
 <li><strong>Vulnerability</strong> — a weakness. A flaw that <em>could</em> be exploited. Exists whether or not anyone ever finds it.</li>
 <li><strong>Threat</strong> — someone or something that <em>could</em> exploit a vulnerability. A potential danger.</li>
 <li><strong>Risk</strong> — the <em>likelihood and impact</em> if a threat actually exploits a vulnerability. The thing you actually manage.</li>
 </ul>
 <p>The classic formula:</p>
-<pre><code>Risk = Threat × Vulnerability × Impact
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Risk = Threat × Vulnerability × Impact
+</code></pre></div>
 <p>If any one factor is zero, the risk is zero. A vulnerability with no plausible threat is low risk. A determined threat with no exploitable vulnerability is also low risk.</p>
-<h2>A concrete analogy</h2>
+<h2 id="a-concrete-analogy">A concrete analogy</h2>
 <p>Imagine your house:</p>
 <ul>
 <li><strong>Vulnerability:</strong> your back door lock is broken.</li>
@@ -141,7 +155,7 @@
 <li><strong>Risk:</strong> the actual chance of a break-in and how bad it would be (what's inside, insurance, etc.)</li>
 </ul>
 <p>If you live somewhere with zero burglars (no threat), the broken lock (vulnerability) is a much lower risk than if you live somewhere burglary is common. Same vulnerability, wildly different risk depending on the threat landscape.</p>
-<h2>In software terms</h2>
+<h2 id="in-software-terms">In software terms</h2>
 <ul>
 <li><strong>Vulnerability:</strong> a specific bug — say, an SQL injection flaw in a login form.</li>
 <li><strong>Threat:</strong> any attacker (script kiddie, criminal group, nation-state, curious teenager) capable of finding and exploiting it.</li>
@@ -168,7 +182,7 @@
 </tr>
 </tbody></table></div>
 <p>This is why security teams don't fix every vulnerability with equal urgency — they <strong>prioritise by risk</strong>, not by vulnerability count alone.</p>
-<h2>Threat actors — who are we actually worried about?</h2>
+<h2 id="threat-actors-who-are-we-actually-worried-about">Threat actors — who are we actually worried about?</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -209,7 +223,7 @@
 </tr>
 </tbody></table></div>
 <p>Different threat actors target different things. A hobby blog worries about script kiddies and bots; a defence contractor worries about nation-states.</p>
-<h2>Attack surface — where vulnerabilities can live</h2>
+<h2 id="attack-surface-where-vulnerabilities-can-live">Attack surface — where vulnerabilities can live</h2>
 <p>Your <strong>attack surface</strong> is every point where an attacker could potentially interact with your systems:</p>
 <ul>
 <li>Public websites and APIs</li>
@@ -222,10 +236,10 @@
 <li>IoT devices</li>
 </ul>
 <p>The bigger and more complex a system, the bigger its attack surface — and the more places vulnerabilities can hide. A core job of security engineering is <strong>reducing</strong> attack surface wherever possible (turning off unused services, removing unnecessary permissions, decommissioning old systems).</p>
-<h2>Likelihood and impact — the two risk knobs</h2>
+<h2 id="likelihood-and-impact-the-two-risk-knobs">Likelihood and impact — the two risk knobs</h2>
 <p>Professionals often score risk on two axes:</p>
 <p>Something both <strong>likely</strong> and <strong>high impact</strong> (top-right) gets fixed first. Something <strong>unlikely</strong> and <strong>low impact</strong> (bottom-left) might reasonably wait, or even be formally accepted.</p>
-<h2>The four ways to handle a risk</h2>
+<h2 id="the-four-ways-to-handle-a-risk">The four ways to handle a risk</h2>
 <p>Once you've identified a risk, you have exactly four options:</p>
 <ol>
 <li><strong>Mitigate</strong> — reduce the likelihood or impact (patch the bug, add a firewall rule).</li>
@@ -234,18 +248,18 @@
 <li><strong>Avoid</strong> — eliminate the risk entirely by removing the underlying feature/system (decommission a legacy app instead of patching it forever).</li>
 </ol>
 <p>Every professional risk conversation ends in one of these four buckets — and "we'll fix it eventually" isn't one of them; it's usually a disguised (and often accidental) form of "accept."</p>
-<h2>CVE, CVSS, and how vulnerabilities get scored publicly</h2>
+<h2 id="cve-cvss-and-how-vulnerabilities-get-scored-publicly">CVE, CVSS, and how vulnerabilities get scored publicly</h2>
 <ul>
 <li><strong>CVE (Common Vulnerabilities and Exposures)</strong> — a unique public ID for a known vulnerability, like <code>CVE-2021-44228</code> (the infamous Log4Shell). A shared naming scheme so everyone's talking about the same bug.</li>
 <li><strong>CVSS (Common Vulnerability Scoring System)</strong> — a 0–10 severity score based on factors like attack complexity, privileges required, and impact. Higher = worse.</li>
 <li><strong>CWE (Common Weakness Enumeration)</strong> — categorises the <em>type</em> of bug (e.g., CWE-89 is SQL Injection) rather than a specific instance.</li>
 </ul>
 <p>You'll see all three constantly once you start reading security advisories, in Path 11 onward.</p>
-<h2>Inherent risk vs residual risk</h2>
+<h2 id="inherent-risk-vs-residual-risk">Inherent risk vs residual risk</h2>
 <p>Two terms that come up in every real risk conversation once controls enter the picture: <strong>inherent risk</strong> is how risky something would be with <em>no controls at all</em> — the raw, unmitigated exposure. <strong>Residual risk</strong> is what's left <em>after</em> applying your chosen controls (a firewall, MFA, encryption, staff training). No control ever drives risk fully to zero — there's always some residual amount, which is exactly why "accept" is a legitimate formal category rather than an admission of failure. A mature security program doesn't chase an impossible zero-residual-risk goal; it deliberately drives residual risk down to a level leadership has explicitly agreed to live with, and documents that decision.</p>
-<h2>Qualitative vs quantitative risk assessment</h2>
+<h2 id="qualitative-vs-quantitative-risk-assessment">Qualitative vs quantitative risk assessment</h2>
 <p>Risk can be scored two different ways, and knowing which one you're looking at matters. <strong>Qualitative</strong> assessment uses labels like Low/Medium/High/Critical (exactly what the risk matrix above does) — fast, intuitive, and the most common approach for day-to-day prioritisation. <strong>Quantitative</strong> assessment instead assigns real numbers, often in dollars — for example, estimating that a specific breach scenario has a 5% annual likelihood and would cost $2 million, giving an <strong>Annualized Loss Expectancy (ALE)</strong> of $100,000. Quantitative numbers are far more persuasive in a boardroom when arguing for security budget, but they require real data and assumptions that are often shakier than the precise-looking number suggests. Path 20's career-prep material touches on why being able to speak both languages — technical severity <em>and</em> business dollar-impact — is a genuinely valuable skill for security professionals trying to get budget approved.</p>
-<h2>🧪 Lab — Do a mini risk assessment</h2>
+<h2 id="lab-do-a-mini-risk-assessment">🧪 Lab — Do a mini risk assessment</h2>
 <p>Pick something you personally own — your phone, your home Wi-Fi, or a social media account. For it, write down:</p>
 <ol>
 <li><strong>Two plausible vulnerabilities</strong> (e.g., "weak Wi-Fi password", "no 2FA on account").</li>
@@ -255,7 +269,7 @@
 </ol>
 <p>This exact exercise — scaled up — is what security teams do continuously for entire organisations.</p>
 <p>A company has a serious vulnerability in an internal admin tool, but that tool is only reachable from inside a locked, badge-access-only office, with no remote access at all. Is the risk automatically zero?</p>
-<details><summary>Show answer</summary>No — reduced, not zero. The vulnerability still exists, and the threat isn't eliminated (a malicious employee, a visitor with temporary badge access, or a compromised internal machine could still reach it). The <em>likelihood</em> is much lower because the attack surface is restricted, but "no remote access" doesn't mean "no risk." This is exactly the kind of nuance a good risk assessment captures instead of assuming a hard zero.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>No — reduced, not zero. The vulnerability still exists, and the threat isn't eliminated (a malicious employee, a visitor with temporary badge access, or a compromised internal machine could still reach it). The <em>likelihood</em> is much lower because the attack surface is restricted, but "no remote access" doesn't mean "no risk." This is exactly the kind of nuance a good risk assessment captures instead of assuming a hard zero.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Vulnerability</strong> — a weakness that could be exploited.</li>
 <li><strong>Threat</strong> — someone/something capable of exploiting a vulnerability.</li>
@@ -264,7 +278,7 @@
 <li><strong>CVE / CVSS / CWE</strong> — public identifiers and scoring for known vulnerabilities.</li>
 <li><strong>Mitigate / Accept / Transfer / Avoid</strong> — the four risk-response strategies.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Vulnerability = weakness. Threat = who could exploit it. Risk = likelihood × impact.</li>
 <li>The same vulnerability can be low or critical risk depending on context.</li>
@@ -281,7 +295,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/security-controls-types.html">Types of security controls</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">← Defense in depth</a><a href="/lesson/10-fundamentals/security-controls-types.html">Types of security controls →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

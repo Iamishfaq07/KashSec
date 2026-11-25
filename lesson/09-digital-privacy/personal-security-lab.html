@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · Personal Security Capstone Lab</nav>
-    <div class="md" id="content"><article><h1>Personal Security Capstone Lab</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html" aria-current="page">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.14 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Personal Security Capstone Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-full-review-workflow">The full review workflow</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#why-this-matters-beyond-personal-peace-of-mind">Why this matters beyond personal peace of mind</a></li><li><a href="#path-complete">🎓 Path complete</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This lab pulls every lesson in this path — digital footprint, VPNs, browser privacy, secure communications, identity theft protection, and the settings audit — into one complete personal security review, producing a genuinely useful, real deliverable: your own hardened personal security posture, plus a plan to maintain it.</p>
-<h2>The full review workflow</h2>
-<h2>Tasks</h2>
+<h2 id="the-full-review-workflow">The full review workflow</h2>
+<h2 id="tasks">Tasks</h2>
 <ol>
 <li><strong>Digital footprint review.</strong> Search your own name, review your main social media accounts logged out, and check at least two data broker sites (this path's first lesson). Note your top 3 exposure findings.</li>
 <li><strong>Account security pass.</strong> Using Have I Been Pwned (Path 00), check your primary email(s) for known breaches. For your most important accounts (email, banking, primary social media), confirm a unique, strong password (via a password manager, per Path 00) and MFA are both enabled.</li>
@@ -136,11 +150,11 @@
 <li><strong>Threat-model yourself explicitly.</strong> Before finalizing your report, write two or three sentences describing your own realistic personal threat model — are you mainly worried about opportunistic scammers, a specific person (an ex-partner, an online harasser), or simply general data-broker/advertising exposure? Directly applying Path 10.2's risk-assessment framework to yourself, prioritize the findings from tasks 1-7 according to <em>this specific threat model</em> rather than treating every finding as equally urgent — a mismatched password reused on an abandoned forum account matters far less to someone worried primarily about a specific stalker than an exposed home address would.</li>
 </ol>
 <p>Combine your findings from all 8 tasks into a single document: your top footprint exposures, account security status, network/browser hardening completed, communications channel assessment, identity protection status, your personal threat model, and a specific list of settings you changed during the audit. Set a calendar reminder to repeat this full review in 3 months — privacy and security settings drift over time as platforms change, exactly the ongoing-maintenance principle established throughout this course (Path 18's LLM red teaming playbooks lesson, Path 16's securing-a-Windows-machine lesson).</p>
-<h2>Why this matters beyond personal peace of mind</h2>
+<h2 id="why-this-matters-beyond-personal-peace-of-mind">Why this matters beyond personal peace of mind</h2>
 <p>Every technique in this lab directly mirrors professional security practice covered elsewhere in this course: Path 14's OSINT reconnaissance methodology, applied to yourself defensively; Path 10's risk assessment framework, applied to your own personal threat model; and Path 16's periodic security review discipline, applied to your own digital life rather than an organization's infrastructure. The skills transfer in both directions — practicing this on yourself builds genuine intuition for how attackers actually gather and use information, directly useful throughout the rest of this course's offensive material.</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Personal digital security isn't a one-time setup — it's an ongoing practice of periodic review, exactly like every defensive discipline covered throughout this course. This lab's structured, repeatable workflow (footprint → accounts → network/browser → communications → identity protection → maintenance plan) gives you a concrete process to actually maintain that practice going forward, rather than a one-time checklist you complete once and forget.</p>
-<h2>🎓 Path complete</h2>
+<h2 id="path-complete">🎓 Path complete</h2>
 <p>You've now covered your digital footprint and how it's aggregated, how VPNs actually work (and their real limits), browser tracking and privacy defenses, the genuine distinction between encrypted-in-transit and end-to-end encrypted communications, identity theft prevention and response, a structured privacy settings audit methodology, and completed a full personal security review of your own accounts and devices. This foundation directly supports the OSINT and social engineering material in Path 10 and Path 14, viewed now from both the attacker's and the defender's perspective.</p>
 <h3>References</h3>
 <ul>
@@ -149,7 +163,8 @@
 </ul>
 <p><strong>Explore more →</strong> <a href="/lesson/">Back to all paths</a> · <a href="/lesson/14-ethical-hacking/">Path 14 — Ethical Hacking</a></p>
 <nav class="pager"><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">← Deleting Your Digital Footprint</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

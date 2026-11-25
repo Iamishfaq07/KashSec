@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,17 +119,31 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/01-introduction/">Path 01 — Introduction to Cybersecurity</a> · Why it matters to you</nav>
-    <div class="md" id="content"><article><h1>Why it matters to you</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 01: Introduction to Cybersecurity</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/01-introduction/what-is-cybersecurity.html">01.1 What is cybersecurity?</a></li><li><a href="/lesson/01-introduction/why-it-matters.html" aria-current="page">01.2 Why it matters to you</a></li><li><a href="/lesson/01-introduction/cia-triad-explained.html">01.3 The CIA Triad: the three things security actually protects</a></li><li><a href="/lesson/01-introduction/types-of-hackers.html">01.4 Types of hackers &amp; careers</a></li><li><a href="/lesson/01-introduction/common-cyberattacks-overview.html">01.5 A tour of common cyberattacks</a></li><li><a href="/lesson/01-introduction/the-golden-rule.html">01.6 The golden rule: permission</a></li><li><a href="/lesson/01-introduction/cybersecurity-laws-and-ethics.html">01.7 Cybersecurity laws &amp; ethics, beyond the golden rule</a></li><li><a href="/lesson/01-introduction/security-frameworks-intro.html">01.8 Security frameworks: a beginner's map</a></li><li><a href="/lesson/01-introduction/how-to-learn.html">01.9 How to actually learn this</a></li><li><a href="/lesson/01-introduction/building-a-home-lab.html">01.10 Building your first home lab</a></li><li><a href="/lesson/01-introduction/joining-the-community.html">01.11 Joining the security community</a></li><li><a href="/lesson/01-introduction/security-mindset-lab.html">01.12 Security Mindset Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/01-introduction/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 01: Introduction to Cybersecurity</a> &nbsp;·&nbsp; Sub-lesson 01.2 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Why it matters to you</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-would-anyone-attack-me">&quot;Why would anyone attack me?&quot;</a></li><li><a href="#real-things-that-happen-to-ordinary-people-every-single-day">Real things that happen to ordinary people every single day</a></li><li><a href="#you-re-not-just-a-victim-you-can-become-a-weapon-too">You're not just a victim — you can become a weapon too</a></li><li><a href="#the-real-financial-and-human-cost">The real financial and human cost</a></li><li><a href="#two-very-good-reasons-to-learn-this">Two very good reasons to learn this</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Most beginners quietly believe <em>"I'm too small to be a target"</em>, and that single belief is what gets them hacked. This lesson dismantles it, then shows you the two big rewards of learning this subject.</p>
 <p>By the end of this lesson you should be able to explain to a family member <em>why</em> automated attacks target everyone, not just the "important" people.</p>
-<h2>"Why would anyone attack <em>me</em>?"</h2>
+<h2 id="why-would-anyone-attack-me">"Why would anyone attack <em>me</em>?"</h2>
 <p>It's a fair question. The mistake hidden inside it is imagining a hacker <em>choosing you specifically</em>. For ordinary people, that's almost never how it works. Real attacks are far more like <strong>fishing with a giant net than with a single hook.</strong></p>
 <p>An attacker writes a program <strong>once</strong>, then points it at <em>millions</em> of people or websites automatically. The program tries the same trick on everyone, day and night, with no human involved. It doesn't know or care who you are. It only knows that out of a million attempts, a few thousand will succeed. If you happen to have a weak password or you click the wrong link, the net catches you — not because you were chosen, but simply because you were <strong>reachable</strong>.</p>
 <p><em>[How automated attacks scale]</em></p>
 <p>You are <strong>not too small to be attacked</strong>. Automation makes <em>everyone</em> a target, all the time. "I'm not important enough" is not protection — it's a comforting myth.</p>
-<h2>Real things that happen to ordinary people every single day</h2>
+<h2 id="real-things-that-happen-to-ordinary-people-every-single-day">Real things that happen to ordinary people every single day</h2>
 <p>Here are the four attacks that account for the vast majority of everyday breaches. Every one of them is automated and non-targeted:</p>
 <h3>1. Phishing</h3>
 <p>A fake email or text that looks like it's from your bank, a courier, or a social network tricks you into typing your password into a fake copy of the real site. Now the attacker has it. We'll go deep on phishing in Path 10.</p>
@@ -142,11 +156,11 @@
 <p>An attacker gets into your <strong>email</strong>. Because your email can reset the password of nearly every other account you own, that one foothold gives them your whole digital life.</p>
 <p><em>[Why your email is the master key]</em></p>
 <p>None of these attacks required you to be famous or rich. They required you to be <em>online</em> — which is everyone.</p>
-<h2>You're not just a victim — you can become a weapon too</h2>
+<h2 id="you-re-not-just-a-victim-you-can-become-a-weapon-too">You're not just a victim — you can become a weapon too</h2>
 <p>Here's a piece of the picture most beginners never consider: a compromised device doesn't just hurt <em>you</em>. Attackers frequently use one compromised machine as a stepping stone to attack others — sending phishing emails from your real, trusted email account to everyone in your contacts (who are far more likely to trust a message that genuinely comes from your address), or enlisting your device into a <strong>botnet</strong>: a network of thousands of compromised machines an attacker controls remotely, often used to attack other, much larger targets without your knowledge at all. Your own personal security isn't purely a personal matter — a compromised home computer can become one small part of a much larger attack against someone else entirely.</p>
-<h2>The real financial and human cost</h2>
+<h2 id="the-real-financial-and-human-cost">The real financial and human cost</h2>
 <p>Beyond the individual scenarios above, the aggregate cost of cybercrime is genuinely enormous — industry reports consistently estimate global losses in the trillions of dollars annually, and that figure keeps climbing year over year. For an individual, the cost isn't only financial: victims of identity theft or ransomware often describe the experience as deeply stressful and time-consuming to resolve, frequently taking weeks or months to fully recover accounts, credit, and peace of mind — directly connecting to Path 09's identity theft protection lesson later in this course, which covers exactly how to prepare for and respond to this.</p>
-<h2>Two very good reasons to learn this</h2>
+<h2 id="two-very-good-reasons-to-learn-this">Two very good reasons to learn this</h2>
 <h3>Reason 1: it protects you and the people you love</h3>
 <p>Even the basics in this course put you ahead of most people online. You'll:</p>
 <ul>
@@ -168,14 +182,14 @@
 <p>Every single skill you learn here is a skill an employer will pay for. You are not just learning to protect yourself — you're laying the first bricks of a serious career.</p>
 <p>Write down, honestly: what's the single account or device in your own life that would cause the most disruption if it were compromised today? For that one thing specifically, note whether you currently have a strong unique password and 2FA enabled — if not, that's your very first real action item from this entire course.</p>
 <p>What's the name of the attack where a password leaked from <strong>one</strong> site is automatically tried on <strong>many</strong> other sites?</p>
-<details><summary>Show answer</summary>Credential stuffing (made possible by password reuse). It's why using a unique password on every site matters so much.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Credential stuffing (made possible by password reuse). It's why using a unique password on every site matters so much.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Phishing</strong> — fake messages that trick you into giving up secrets.</li>
 <li><strong>Credential stuffing</strong> — reusing a leaked password across many sites automatically.</li>
 <li><strong>Ransomware</strong> — malware that scrambles your files and demands payment.</li>
 <li><strong>Account takeover</strong> — an attacker gaining control of one of your accounts (often email first).</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Most attacks are automated and aimed at everyone at once — not at you personally.</li>
 <li>Being "small" doesn't protect you; being <em>reachable</em> does.</li>
@@ -191,7 +205,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/01-introduction/cia-triad-explained.html">The CIA Triad: the three things security actually protects</a></p>
 <nav class="pager"><a href="/lesson/01-introduction/what-is-cybersecurity.html">← What is cybersecurity?</a><a href="/lesson/01-introduction/cia-triad-explained.html">The CIA Triad: the three things security actually protects →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,23 +119,37 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · Content Security Policy basics</nav>
-    <div class="md" id="content"><article><h1>Content Security Policy basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html" aria-current="page">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.13 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 13 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Content Security Policy basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-csp-actually-does">What CSP actually does</a></li><li><a href="#why-this-is-such-a-powerful-layered-defense">Why this is such a powerful, layered defense</a></li><li><a href="#the-dangerous-shortcut-unsafe-inline">The dangerous shortcut: 'unsafe-inline'</a></li><li><a href="#other-useful-csp-directives-briefly">Other useful CSP directives, briefly</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The HTML-CSS-JS lesson mentioned XSS as a risk that exists because browsers execute whatever JavaScript a page contains. This lesson introduces the single most effective browser-enforced defense against that exact risk: <strong>Content Security Policy (CSP)</strong>.</p>
-<h2>What CSP actually does</h2>
+<h2 id="what-csp-actually-does">What CSP actually does</h2>
 <p><strong>CSP</strong> is an HTTP response header (or an equivalent <code>&lt;meta&gt;</code> tag) that tells the browser exactly which sources of content — scripts, styles, images, fonts — are allowed to load and execute on a page, and which are not:</p>
-<pre><code>Content-Security-Policy: script-src 'self' https://trusted-cdn.com
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Content-Security-Policy: script-src 'self' https://trusted-cdn.com
+</code></pre></div>
 <p>This example tells the browser: only run JavaScript that comes from this page's own origin, or from <code>trusted-cdn.com</code> — any script from anywhere else, including a script an attacker manages to inject through an XSS vulnerability, gets blocked by the browser itself, regardless of how the injection happened.</p>
-<h2>Why this is such a powerful, layered defense</h2>
+<h2 id="why-this-is-such-a-powerful-layered-defense">Why this is such a powerful, layered defense</h2>
 <p>This directly connects to a theme this entire course keeps returning to: <strong>defense in depth</strong>. Even if an application has an actual XSS vulnerability — a genuine flaw allowing an attacker to inject content into the page — a properly configured CSP can prevent that injected script from actually <em>executing</em>, because the browser simply refuses to run any script that doesn't match the policy's allowed sources. The underlying bug still exists and should still be fixed, but CSP meaningfully reduces the real-world impact even before that fix ships.</p>
-<h2>The dangerous shortcut: 'unsafe-inline'</h2>
-<pre><code>Content-Security-Policy: script-src 'self' 'unsafe-inline'
-</code></pre>
+<h2 id="the-dangerous-shortcut-unsafe-inline">The dangerous shortcut: 'unsafe-inline'</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Content-Security-Policy: script-src 'self' 'unsafe-inline'
+</code></pre></div>
 <p>Adding <code>'unsafe-inline'</code> allows inline <code>&lt;script&gt;</code> tags to run directly within the page — often added by developers as a quick fix to get an existing application working with CSP, without properly restructuring inline scripts into separate files. The problem: <code>'unsafe-inline'</code> re-opens almost exactly the XSS protection CSP was meant to provide in the first place, since injected inline script now runs just as freely as legitimate inline script does.</p>
 <p>A common real-world pattern worth recognizing: an application ships a CSP header, appears to have "done CSP," but includes <code>'unsafe-inline'</code> for convenience — meaning the actual XSS protection this lesson is describing is largely undermined. Reviewing a CSP header for <code>'unsafe-inline'</code> (and the similarly risky <code>'unsafe-eval'</code>, which allows <code>eval()</code>-style dynamic code execution) is a genuinely quick, high-value check during any real web security assessment.</p>
-<h2>Other useful CSP directives, briefly</h2>
+<h2 id="other-useful-csp-directives-briefly">Other useful CSP directives, briefly</h2>
 <ul>
 <li><strong><code>default-src</code></strong> — the fallback policy applied to any resource type not explicitly specified</li>
 <li><strong><code>img-src</code></strong> — controls which sources images can load from</li>
@@ -144,7 +158,8 @@
 </ul>
 <p>Why does a CSP containing <code>'unsafe-inline'</code> provide meaningfully weaker XSS protection than one without it, even though the application still technically "has a CSP"?</p>
 <details><summary>Show answer</summary>CSP's core XSS defense works by telling the browser to only execute scripts from explicitly trusted, allow-listed sources — an attacker's injected script, having no way to actually originate from a trusted external source, would normally be blocked outright. <code>'unsafe-inline'</code> specifically re-permits <em>any</em> inline script directly embedded in the page's HTML to run, with no distinction between the application's own legitimate inline scripts and an attacker's maliciously injected inline script — both are simply "inline script embedded in the page," and CSP with this directive treats them identically. This means an XSS vulnerability that injects an inline `</details></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

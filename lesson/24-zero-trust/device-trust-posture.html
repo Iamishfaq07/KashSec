@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Device Trust &amp; Posture Verification</nav>
-    <div class="md" id="content"><article><h1>Device Trust &amp; Posture Verification</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html" aria-current="page">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.3 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Device Trust &amp; Posture Verification</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-device-posture-actually-means">What &quot;device posture&quot; actually means</a></li><li><a href="#managed-vs-unmanaged-devices">Managed vs. unmanaged devices</a></li><li><a href="#continuous-vs-point-in-time-checks">Continuous vs. point-in-time checks</a></li><li><a href="#a-worked-example-the-same-user-two-devices">A worked example: the same user, two devices</a></li><li><a href="#where-this-fits-with-existing-tools">Where this fits with existing tools</a></li><li><a href="#hands-on-lab-assess-your-own-device-s-posture">🧪 Hands-on lab — assess your own device's posture</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Correct credentials answer "who is this?" They say nothing about "what are they typing on?" A stolen or malware-infected laptop can present perfectly valid credentials — the right username, the right password, even a completed MFA challenge if the malware can relay it. Zero Trust closes this gap by making the <strong>device itself</strong> part of every access decision, not just the human using it.</p>
 <p>:::</p>
-<h2>What "device posture" actually means</h2>
+<h2 id="what-device-posture-actually-means">What "device posture" actually means</h2>
 <p>Posture is a snapshot of a device's health, checked at login and often continuously afterward:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -159,30 +173,30 @@
 </tr>
 </tbody></table></div>
 <p>None of these are exotic checks — they're the kind of thing an MDM (Mobile Device Management) or endpoint agent reports automatically, continuously, without the user doing anything.</p>
-<h2>Managed vs. unmanaged devices</h2>
+<h2 id="managed-vs-unmanaged-devices">Managed vs. unmanaged devices</h2>
 <ul>
 <li><strong>Managed devices</strong>: owned or enrolled by the organization, running an agent that reports posture and can enforce policy (require encryption, push patches, remote-wipe if lost). Zero Trust policy can grant these devices broader access, because their health is actually verifiable.</li>
 <li><strong>Unmanaged (BYOD) devices</strong>: personal phones and laptops with no agent, no enforced policy, no verifiable posture. Zero Trust doesn't have to <em>ban</em> these outright — but it should grant them meaningfully less access, or route them through more restrictive paths (like a browser-isolated view of an app instead of a native client with full local file access).</li>
 </ul>
 <p>:::warn
 A common real-world mistake: treating "the user completed MFA" as equivalent to "this device is trustworthy." They answer completely different questions. A phished user with a keylogger and a real-time MFA relay can complete MFA successfully on a fully compromised machine. Device posture is the check that catches what identity verification alone cannot.</p>
-<h2>Continuous vs. point-in-time checks</h2>
+<h2 id="continuous-vs-point-in-time-checks">Continuous vs. point-in-time checks</h2>
 <p>Traditional network access control (NAC) often checked posture once, at connection time — plug in, get scanned, get an IP, done for the rest of the session, even if the device gets compromised five minutes later. Zero Trust device trust aims to be continuous:</p>
 <ul>
 <li>Re-check posture periodically during a session, not just at login</li>
 <li>If EDR reports a device just got compromised mid-session, revoke or downgrade its access immediately, without waiting for the user to log out and back in</li>
 <li>Tie access to a live posture signal rather than a one-time attestation that goes stale the moment it's checked</li>
 </ul>
-<h2>A worked example: the same user, two devices</h2>
+<h2 id="a-worked-example-the-same-user-two-devices">A worked example: the same user, two devices</h2>
 <p>Marcus needs to access the internal finance dashboard.</p>
 <ul>
 <li><strong>From his company laptop</strong>: fully patched, disk encrypted, EDR reporting healthy, enrolled in MDM. Policy: full read/write access, no extra friction.</li>
 <li><strong>From his personal phone, unmanaged</strong>, while traveling: no posture signal available at all — the org has no idea if it's patched, no idea if it's compromised. Policy: read-only access through a browser-based view with no download capability, and a fresh MFA challenge required, because the org is compensating for a total lack of device trust with tighter controls elsewhere.</li>
 </ul>
 <p>Same person, same correct password, meaningfully different access — because the device, not just the identity, is part of the decision.</p>
-<h2>Where this fits with existing tools</h2>
+<h2 id="where-this-fits-with-existing-tools">Where this fits with existing tools</h2>
 <p>If you've studied endpoint security or malware analysis elsewhere in this course, device posture checks are the <em>policy</em> layer sitting on top of tools you already know: EDR agents, MDM platforms, disk encryption (BitLocker/FileVault), and patch management. Zero Trust doesn't invent new endpoint tooling — it insists that the <em>signals</em> those tools already collect actually get used in real-time access decisions, instead of just feeding a compliance dashboard nobody checks until an audit.</p>
-<h2>🧪 Hands-on lab — assess your own device's posture</h2>
+<h2 id="hands-on-lab-assess-your-own-device-s-posture">🧪 Hands-on lab — assess your own device's posture</h2>
 <ol>
 <li><p>Pick a device you use regularly (personal laptop or phone).</p>
 </li>
@@ -201,14 +215,14 @@ A common real-world mistake: treating "the user completed MFA" as equivalent to 
 <li><p>What's the practical difference between a point-in-time posture check and a continuous one, and why does it matter for a device compromised mid-session?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Device posture</strong> — a real-time assessment of a device's security health (patch level, encryption, EDR status, etc.)</li>
 <li><strong>MDM (Mobile Device Management)</strong> — a platform that enrolls, monitors, and enforces policy on managed devices</li>
 <li><strong>BYOD</strong> — Bring Your Own Device; personal, typically unmanaged devices used for work access</li>
 <li><strong>NAC (Network Access Control)</strong> — older network-layer approach to checking device health, historically point-in-time rather than continuous</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Identity answers "who," device posture answers "on what, and is it safe" — and Zero Trust needs both, continuously, not just at login. A managed, healthy device can reasonably earn broader access; an unmanaged or unhealthy one should get less, regardless of whose correct password unlocked it. This device-level signal is one of the key inputs the next lesson's network segmentation and continuous verification build directly on top of.</p>
 <h3>References</h3>
 <ul>
@@ -216,7 +230,8 @@ A common real-world mistake: treating "the user completed MFA" as equivalent to 
 <li><a href="https://www.cisa.gov/zero-trust-maturity-model">CISA Zero Trust Maturity Model</a> — includes a dedicated devices pillar with maturity stages</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/identity-as-perimeter.html">← Identity as the New Perimeter</a><a href="/lesson/24-zero-trust/microsegmentation.html">Micro-Segmentation &amp; Network Design →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

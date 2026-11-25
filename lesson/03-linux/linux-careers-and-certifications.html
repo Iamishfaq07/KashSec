@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,23 +119,37 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Linux Careers &amp; Certifications</nav>
-    <div class="md" id="content"><article><h1>Linux Careers &amp; Certifications</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html" aria-current="page">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.24 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 24 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Linux Careers &amp; Certifications</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#relevant-certifications">Relevant certifications</a></li><li><a href="#why-linux-fluency-is-such-a-durable-transferable-skill">Why Linux fluency is such a durable, transferable skill</a></li><li><a href="#where-linux-skill-shows-up-in-job-postings">Where Linux skill shows up in job postings</a></li><li><a href="#building-demonstrable-linux-experience">Building demonstrable Linux experience</a></li><li><a href="#hands-on-lab-plan-your-own-path">🧪 Hands-on lab — plan your own path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now built genuine Linux fluency — installation, the terminal, users and permissions, package management, processes, networking, SSH, scheduling, logging, firewalls, scripting safety, and hardening. This closing lesson covers how that foundation translates into a career, since Linux skill is quietly assumed by nearly every security role this course leads toward.</p>
 <p>:::</p>
-<h2>Relevant certifications</h2>
+<h2 id="relevant-certifications">Relevant certifications</h2>
 <ul>
 <li><strong>CompTIA Linux+</strong> — a vendor-neutral entry point covering exactly the fundamentals this path has built, a natural pairing with the Network+ certification mentioned in Path 02's careers lesson</li>
 <li><strong>LPIC-1 (Linux Professional Institute Certification)</strong> — another widely recognized vendor-neutral option, with a genuinely rigorous, practical exam format</li>
 <li><strong>Red Hat Certified System Administrator (RHCSA)</strong> — a hands-on, performance-based exam (you actually configure a real system rather than answering multiple choice) specific to Red Hat Enterprise Linux, valuable given how common RHEL-family distros are in enterprise environments (from the distros-for-security lesson)</li>
 <li><strong>GIAC GCUX (GIAC Certified UNIX Security Administrator)</strong> — a security-specific Linux/UNIX certification, more narrowly focused than the general administration certifications above</li>
 </ul>
-<h2>Why Linux fluency is such a durable, transferable skill</h2>
+<h2 id="why-linux-fluency-is-such-a-durable-transferable-skill">Why Linux fluency is such a durable, transferable skill</h2>
 <p>Exactly like Path 02's networking-careers lesson argued for networking fundamentals, Linux command-line fluency has remained remarkably stable even as specific tools and distros have evolved — the core skills this path built (navigating the filesystem, managing permissions, reading logs, writing scripts) transfer directly whether you end up doing cloud security (where nearly every service ultimately runs on Linux underneath, per Path 08), malware analysis (Path 17, frequently performed from a Linux analysis environment), or DevSecOps (Path 22, where Linux is the near-universal deployment target).</p>
-<h2>Where Linux skill shows up in job postings</h2>
+<h2 id="where-linux-skill-shows-up-in-job-postings">Where Linux skill shows up in job postings</h2>
 <p>Job postings across security analyst, SOC analyst, penetration tester, cloud security engineer, and DevSecOps roles routinely list "comfortable with Linux command line" or "Linux administration experience" as either required or strongly preferred — not because these are Linux-specialist roles specifically, but because so much of the infrastructure and tooling these roles interact with daily runs on Linux underneath, exactly as the why-linux lesson explained at the very start of this path.</p>
-<h2>Building demonstrable Linux experience</h2>
+<h2 id="building-demonstrable-linux-experience">Building demonstrable Linux experience</h2>
 <ul>
 <li><strong>Your own home lab, continued</strong> — Path 01 introduced the home-lab concept; this path's install-Kali and snapshots lessons gave you a working environment, and continuing to actually use it regularly (not just for this course's labs) builds genuine muscle memory</li>
 <li><strong>Self-hosting something real</strong> — setting up your own small service (a personal website, a simple application) on a Linux VM and actually hardening it using this path's checklist is far more valuable than passively reading about hardening</li>
@@ -145,19 +159,19 @@
 <p>:::challenge Build an argument
 A candidate applying for a cloud security engineer role, a role that seems entirely focused on AWS/Azure consoles and configuration, is surprised when the interviewer asks several Linux command-line questions.</p>
 <details><summary>Hint</summary>What did Path 08's cloud-compute lesson say about what actually runs underneath a cloud VM or container, regardless of which cloud provider's console you're using to manage it?</details>
-<details><summary>Show answer</summary>This isn't a surprising or unfair question once you recall Path 08's compute lesson: the vast majority of cloud virtual machines and container base images run Linux underneath, regardless of which provider's web console is used to manage the surrounding infrastructure. A cloud security engineer investigating a compromised instance, reviewing a container's configuration, or writing an automation script to enforce security policy at scale will very likely need to work directly at a Linux command line at some point — the cloud console handles provisioning and high-level configuration, but the actual operating system running underneath still needs someone comfortable navigating it directly. This is exactly the "underlying foundation" argument this entire path has been building toward: cloud, DevSecOps, and countless other specializations all assume Linux fluency as a baseline, not an optional extra.</details><h2>🧪 Hands-on lab — plan your own path</h2>
+<details><summary>Show answer</summary>This isn't a surprising or unfair question once you recall Path 08's compute lesson: the vast majority of cloud virtual machines and container base images run Linux underneath, regardless of which provider's web console is used to manage the surrounding infrastructure. A cloud security engineer investigating a compromised instance, reviewing a container's configuration, or writing an automation script to enforce security policy at scale will very likely need to work directly at a Linux command line at some point — the cloud console handles provisioning and high-level configuration, but the actual operating system running underneath still needs someone comfortable navigating it directly. This is exactly the "underlying foundation" argument this entire path has been building toward: cloud, DevSecOps, and countless other specializations all assume Linux fluency as a baseline, not an optional extra.</details><h2 id="hands-on-lab-plan-your-own-path">🧪 Hands-on lab — plan your own path</h2>
 <p>Using the certifications and practice methods named in this lesson, write yourself a simple three-step plan (one certification target, one hands-on project, one CTF resource) for deepening your own Linux fluency over the next few months.</p>
 <ol>
 <li>Name one vendor-neutral and one vendor-specific Linux certification covered in this lesson.</li>
 <li>Why does Linux fluency remain valuable even for roles that seem entirely focused on a specific cloud provider's console?</li>
 <li>What's one way to build demonstrable Linux experience beyond simply completing this course's labs?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>RHCSA (Red Hat Certified System Administrator)</strong> — a hands-on, performance-based certification specific to Red Hat Enterprise Linux.</li>
 <li><strong>LPIC-1</strong> — a vendor-neutral Linux certification from the Linux Professional Institute.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Linux fluency underlies nearly every security specialization this course leads toward, not as a niche skill but as a genuinely durable, transferable foundation — exactly like Path 02's networking-careers lesson made the same case for networking fundamentals. CompTIA Linux+, LPIC-1, and RHCSA are the standard credentials formalizing this knowledge, and continued hands-on practice — a real home lab, self-hosted projects, Linux-themed CTF challenges — is what turns this path's foundational coverage into genuine, interview-ready, career-long skill.</p>
 <h3>References</h3>
 <ul>
@@ -166,7 +180,8 @@ A candidate applying for a cloud security engineer role, a role that seems entir
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/advanced-terminal-lab.html">Advanced Terminal Lab</a></p>
 <nav class="pager"><a href="/lesson/03-linux/linux-hardening-checklist.html">← A Practical Linux Hardening Checklist</a><a href="/lesson/03-linux/advanced-terminal-lab.html">Advanced Terminal Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

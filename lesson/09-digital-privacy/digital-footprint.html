@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,31 +119,45 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/09-digital-privacy/">Path 09 — Digital Privacy &amp; Personal Security</a> · Your Digital Footprint</nav>
-    <div class="md" id="content"><article><h1>Your Digital Footprint</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 09: Digital Privacy &amp; Personal Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/09-digital-privacy/digital-footprint.html" aria-current="page">09.1 Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">09.2 Social Media Privacy &amp; Oversharing</a></li><li><a href="/lesson/09-digital-privacy/vpns-explained.html">09.3 VPNs Explained</a></li><li><a href="/lesson/09-digital-privacy/browser-privacy.html">09.4 Browser Privacy</a></li><li><a href="/lesson/09-digital-privacy/privacy-focused-tools-alternatives.html">09.5 Privacy-Focused Tools &amp; Alternatives</a></li><li><a href="/lesson/09-digital-privacy/secure-communications.html">09.6 Secure Communications</a></li><li><a href="/lesson/09-digital-privacy/device-location-privacy.html">09.7 Device &amp; Location Privacy</a></li><li><a href="/lesson/09-digital-privacy/data-broker-opt-outs.html">09.8 Data Broker Opt-Outs</a></li><li><a href="/lesson/09-digital-privacy/identity-theft-protection.html">09.9 Identity Theft Protection</a></li><li><a href="/lesson/09-digital-privacy/privacy-laws-your-rights.html">09.10 Privacy Laws &amp; Your Rights</a></li><li><a href="/lesson/09-digital-privacy/privacy-settings-audit.html">09.11 Privacy Settings Audit</a></li><li><a href="/lesson/09-digital-privacy/protecting-family-childrens-privacy.html">09.12 Protecting Family &amp; Children's Privacy</a></li><li><a href="/lesson/09-digital-privacy/deleting-your-digital-footprint.html">09.13 Deleting Your Digital Footprint</a></li><li><a href="/lesson/09-digital-privacy/personal-security-lab.html">09.14 Personal Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/09-digital-privacy/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 09: Digital Privacy &amp; Personal Security</a> &nbsp;·&nbsp; Sub-lesson 09.1 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Your Digital Footprint</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-digital-footprint-actually-is">What a digital footprint actually is</a></li><li><a href="#active-footprint-what-you-deliberately-share">Active footprint — what you deliberately share</a></li><li><a href="#passive-footprint-what-you-don-t-realize-you-re-leaving">Passive footprint — what you don't realize you're leaving</a></li><li><a href="#why-this-matters-beyond-creepy-ads">Why this matters beyond &quot;creepy ads&quot;</a></li><li><a href="#metadata-hiding-inside-your-own-uploads">Metadata hiding inside your own uploads</a></li><li><a href="#google-yourself-a-genuinely-useful-first-exercise">Google yourself — a genuinely useful first exercise</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 00 covered the absolute basics of staying safe online. This path goes considerably deeper into personal digital security and privacy — starting here with a concept that underlies everything else in it: the trail of data you leave behind simply by existing online, and why it matters more than most people realize.</p>
-<h2>What a digital footprint actually is</h2>
+<h2 id="what-a-digital-footprint-actually-is">What a digital footprint actually is</h2>
 <p>Your <strong>digital footprint</strong> is the accumulated trace of data generated by your online activity — some of it deliberate (a photo you post, a review you write), and a huge amount of it passive and largely invisible to you (sites you visit, how long you spend on each page, your approximate location, your device fingerprint).</p>
-<h2>Active footprint — what you deliberately share</h2>
+<h2 id="active-footprint-what-you-deliberately-share">Active footprint — what you deliberately share</h2>
 <p>Every social media post, forum comment, uploaded photo, and public profile contributes to your active footprint — and much of it persists far longer than people expect, is more widely visible than the platform's interface suggests, and can be aggregated by anyone willing to look. This directly connects to Path 14's OSINT reconnaissance material: the exact techniques used to research a company during an authorized penetration test work identically well against an individual — and attackers doing reconnaissance for a targeted phishing attempt (spear phishing, Path 00) do exactly this.</p>
-<h2>Passive footprint — what you don't realize you're leaving</h2>
+<h2 id="passive-footprint-what-you-don-t-realize-you-re-leaving">Passive footprint — what you don't realize you're leaving</h2>
 <p>Far larger, and far less visible, is your <strong>passive footprint</strong>: every website you visit can log your IP address, browser characteristics, and behavior; advertising networks track you across sites using cookies and other techniques (covered in depth in this path's browser privacy lesson); and your phone's location data, even with GPS "off," can often still be roughly inferred through Wi-Fi and cell tower proximity.</p>
-<h2>Why this matters beyond "creepy ads"</h2>
+<h2 id="why-this-matters-beyond-creepy-ads">Why this matters beyond "creepy ads"</h2>
 <p>Beyond the more obvious targeted-advertising concern, an aggregated digital footprint creates real security risk: <strong>doxxing</strong> (publicly revealing someone's private information, often maliciously), successful <strong>spear phishing</strong> (a personalized attack crafted using details gathered about you specifically, far more convincing than generic phishing per Path 00's lesson), and <strong>social engineering</strong> (Path 10) all become dramatically easier the more information about you is publicly aggregable.</p>
-<h2>Metadata hiding inside your own uploads</h2>
+<h2 id="metadata-hiding-inside-your-own-uploads">Metadata hiding inside your own uploads</h2>
 <p>A specific, often-overlooked passive footprint source worth calling out directly: photos and documents you upload yourself frequently carry hidden <strong>metadata</strong> describing far more than the visible content alone. A photo taken on a smartphone typically embeds <strong>EXIF data</strong> — the exact GPS coordinates where it was taken, the device model, and the precise timestamp — meaning a seemingly innocent photo posted to a forum or marketplace listing can reveal your home address if GPS tagging wasn't stripped before upload. Documents carry their own metadata too: a PDF or Word file's properties often retain the original author's name, the organization, and sometimes prior-revision content that was "deleted" from the visible text but persists in the file's underlying structure (Path 14.3's document-metadata OSINT technique, applied here to your own files instead of a target company's). Many social platforms now strip EXIF data automatically on upload, but not all do, and files shared directly (email attachments, cloud-storage links, marketplace listings) frequently retain it in full — worth checking explicitly with a tool like <code>exiftool</code> before sharing anything sensitive.</p>
-<h2>Google yourself — a genuinely useful first exercise</h2>
+<h2 id="google-yourself-a-genuinely-useful-first-exercise">Google yourself — a genuinely useful first exercise</h2>
 <p>A simple, immediately actionable exercise: search your own name (and variations of it) in a search engine, and separately check what's publicly visible on your social media accounts when viewed <em>while logged out</em>, simulating what a stranger actually sees. Most people are meaningfully surprised by how much is visible and how easily it can be found — exactly the reconnaissance discipline from Path 14, turned inward on yourself defensively.</p>
 <p>Beyond social media, "people search" and data broker websites aggregate and sell personal information (address history, phone numbers, relatives) compiled from public records — often without most people ever realizing these sites exist. Many offer an opt-out process (search "[site name] opt out"), and periodically checking a handful of the largest ones is a genuinely worthwhile addition to a personal privacy routine.</p>
 <p>Search your own name across a search engine, review what's publicly visible on your main social media accounts while logged out (or using a private/incognito window), and check at least two major data broker sites for your own listing. Document what you find, and identify the single most concerning piece of publicly discoverable information about yourself.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Digital footprint</strong> — the accumulated trace of data generated by your online activity, active and passive.</li>
 <li><strong>Doxxing</strong> — maliciously publishing someone's private information publicly.</li>
 <li><strong>Data broker</strong> — a company that aggregates and sells personal information, often compiled from public records.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A digital footprint has both an active component (what you deliberately share) and a much larger passive component (tracking, metadata, behavioral data) most people never see directly.</li>
 <li>An aggregated digital footprint directly enables spear phishing, social engineering, and doxxing — the same OSINT techniques used in authorized penetration testing (Path 14) work identically against individuals.</li>
@@ -156,7 +170,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">Social Media Privacy &amp; Oversharing</a></p>
 <nav class="pager"><span></span><a href="/lesson/09-digital-privacy/social-media-privacy-oversharing.html">Social Media Privacy &amp; Oversharing →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

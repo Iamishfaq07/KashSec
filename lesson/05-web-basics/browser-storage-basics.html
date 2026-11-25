@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,22 +119,36 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · Browser storage basics</nav>
-    <div class="md" id="content"><article><h1>Browser storage basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html" aria-current="page">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.7 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Browser storage basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#localstorage-simple-persistent-key-value-storage">localStorage: simple, persistent key-value storage</a></li><li><a href="#sessionstorage-the-same-idea-but-temporary">sessionStorage: the same idea, but temporary</a></li><li><a href="#why-storing-sensitive-data-in-localstorage-is-a-real-common-mistake">Why storing sensitive data in localStorage is a real, common mistake</a></li><li><a href="#indexeddb-for-genuinely-large-amounts-of-structured-data">IndexedDB: for genuinely large amounts of structured data</a></li><li><a href="#comparing-the-storage-options">Comparing the storage options</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The cookies-sessions lesson covered cookies specifically. This lesson covers the other ways a website can store data directly in your browser — genuinely important to know both as a developer and as someone assessing a web application's security.</p>
-<h2>localStorage: simple, persistent key-value storage</h2>
-<pre><code class="language-javascript">localStorage.setItem("theme", "dark");
+<h2 id="localstorage-simple-persistent-key-value-storage">localStorage: simple, persistent key-value storage</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">javascript</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-javascript">localStorage.setItem("theme", "dark");
 localStorage.getItem("theme");   // "dark"
-</code></pre>
+</code></pre></div>
 <p><strong>localStorage</strong> persists indefinitely (until explicitly cleared) and is accessible only to scripts running on the same origin (the same-origin-policy lesson explains exactly what that means). Unlike cookies, localStorage data is <em>never</em> automatically sent to the server with every request — it stays entirely client-side unless a script explicitly reads and sends it.</p>
-<h2>sessionStorage: the same idea, but temporary</h2>
+<h2 id="sessionstorage-the-same-idea-but-temporary">sessionStorage: the same idea, but temporary</h2>
 <p><strong>sessionStorage</strong> works identically to localStorage, except it's cleared automatically when the browser tab closes — genuinely useful for data that should only persist for one browsing session, like a multi-step form's in-progress state.</p>
-<h2>Why storing sensitive data in localStorage is a real, common mistake</h2>
+<h2 id="why-storing-sensitive-data-in-localstorage-is-a-real-common-mistake">Why storing sensitive data in localStorage is a real, common mistake</h2>
 <p>Storing an authentication token or session identifier in localStorage, rather than in a properly configured cookie, is a widespread real-world mistake — because unlike a cookie with the <code>HttpOnly</code> flag (which the cookies-sessions lesson should have introduced), localStorage is fully readable by <em>any</em> JavaScript running on the page, including malicious JavaScript injected through an XSS vulnerability. A successful XSS attack against a page storing its auth token in localStorage can trivially steal that token; the same attack against a properly <code>HttpOnly</code>-flagged cookie cannot, since <code>HttpOnly</code> cookies are specifically inaccessible to JavaScript entirely.</p>
-<h2>IndexedDB: for genuinely large amounts of structured data</h2>
+<h2 id="indexeddb-for-genuinely-large-amounts-of-structured-data">IndexedDB: for genuinely large amounts of structured data</h2>
 <p><strong>IndexedDB</strong> is a more powerful, database-like browser storage option for applications needing to store significant amounts of structured data client-side (an offline-capable app, a large cached dataset) — genuinely overkill for simple key-value needs, but worth recognizing by name since you'll encounter it in more complex web applications.</p>
-<h2>Comparing the storage options</h2>
+<h2 id="comparing-the-storage-options">Comparing the storage options</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -176,13 +190,13 @@ localStorage.getItem("theme");   // "dark"
 </tr>
 </tbody></table></div>
 <p>Why does storing an authentication token in localStorage create meaningfully more risk from an XSS attack than storing it in an <code>HttpOnly</code> cookie?</p>
-<details><summary>Show answer</summary>An <code>HttpOnly</code> cookie is specifically designed to be inaccessible to JavaScript entirely — even if an attacker successfully injects malicious JavaScript onto the page through an XSS vulnerability, that script has no way to read the cookie's value, since the browser enforces this restriction at a level JavaScript simply can't bypass. localStorage, by contrast, has no equivalent protection — <em>any</em> JavaScript running on the page, including injected malicious code, can freely read and exfiltrate whatever is stored there. This means an XSS vulnerability that would be relatively contained against a properly <code>HttpOnly</code>-protected session becomes a full account-takeover vector the moment the same application stores its authentication token in localStorage instead — the underlying XSS bug is identical, but its real-world impact is dramatically different depending on where the sensitive token actually lives.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>An <code>HttpOnly</code> cookie is specifically designed to be inaccessible to JavaScript entirely — even if an attacker successfully injects malicious JavaScript onto the page through an XSS vulnerability, that script has no way to read the cookie's value, since the browser enforces this restriction at a level JavaScript simply can't bypass. localStorage, by contrast, has no equivalent protection — <em>any</em> JavaScript running on the page, including injected malicious code, can freely read and exfiltrate whatever is stored there. This means an XSS vulnerability that would be relatively contained against a properly <code>HttpOnly</code>-protected session becomes a full account-takeover vector the moment the same application stores its authentication token in localStorage instead — the underlying XSS bug is identical, but its real-world impact is dramatically different depending on where the sensitive token actually lives.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>localStorage</strong> — persistent, client-side key-value storage, readable by any JavaScript on the page.</li>
 <li><strong>sessionStorage</strong> — identical to localStorage but cleared when the browser tab closes.</li>
 <li><strong>IndexedDB</strong> — a more powerful, database-like client-side storage option for larger structured data.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>localStorage and sessionStorage provide simple, persistent (or session-length) client-side storage, never automatically sent to the server.</li>
 <li>Storing sensitive tokens in localStorage is a genuinely common real-world mistake, since it's fully readable by any JavaScript on the page — including malicious script from a successful XSS attack, unlike a properly <code>HttpOnly</code>-flagged cookie.</li>
@@ -190,7 +204,8 @@ localStorage.getItem("theme");   // "dark"
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">Same-Origin Policy &amp; CORS</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/cookies-sessions.html">← Cookies, sessions, logins</a><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">Same-Origin Policy &amp; CORS →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

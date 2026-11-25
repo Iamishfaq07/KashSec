@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,22 +119,36 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Insider Threats</nav>
-    <div class="md" id="content"><article><h1>Insider Threats</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html" aria-current="page">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.7 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Insider Threats</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-makes-an-insider-threat-structurally-different">What makes an insider threat structurally different</a></li><li><a href="#three-broad-categories-worth-distinguishing">Three broad categories, worth distinguishing</a></li><li><a href="#why-insider-threats-are-genuinely-harder-to-detect">Why insider threats are genuinely harder to detect</a></li><li><a href="#practical-mitigations">Practical mitigations</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The attackers-kill-chain lesson focused on external attackers working their way in. This lesson covers a genuinely different, often under-appreciated risk category: people who already have legitimate access — and what happens when that access gets misused.</p>
-<h2>What makes an insider threat structurally different</h2>
+<h2 id="what-makes-an-insider-threat-structurally-different">What makes an insider threat structurally different</h2>
 <p>Every external attack technique covered elsewhere in this course — phishing, exploiting a vulnerability, brute-forcing a password — is fundamentally about <em>gaining</em> access an attacker doesn't already have. An <strong>insider threat</strong> starts from the opposite position: the person already has legitimate, authorized access, meaning many of the controls designed to keep unauthorized people out (firewalls, MFA, the entire "who's trying to get in" model) simply don't apply the same way.</p>
-<h2>Three broad categories, worth distinguishing</h2>
+<h2 id="three-broad-categories-worth-distinguishing">Three broad categories, worth distinguishing</h2>
 <ul>
 <li><strong>Malicious insiders</strong> — someone who deliberately misuses their legitimate access for personal gain, revenge, or on behalf of a competitor or foreign actor</li>
 <li><strong>Negligent insiders</strong> — someone who causes harm accidentally, through carelessness rather than malice (falling for phishing despite training, misconfiguring a system, losing an unencrypted device)</li>
 <li><strong>Compromised insiders</strong> — a legitimate account taken over by an external attacker (through phishing, credential theft), who then operates <em>as</em> that insider, inheriting all of their legitimate access</li>
 </ul>
 <p>Notably, the third category means "insider threat" and "external attacker" aren't always cleanly separate — a successfully phished employee's account, from the system's perspective, looks exactly like a legitimate insider, because at that point, technically, it is one.</p>
-<h2>Why insider threats are genuinely harder to detect</h2>
+<h2 id="why-insider-threats-are-genuinely-harder-to-detect">Why insider threats are genuinely harder to detect</h2>
 <p>An external attacker's activity often stands out against a baseline of "nobody from outside should be doing this at all." An insider's activity blends into normal, expected behavior by default — the same person legitimately accesses the same systems every day, making it genuinely difficult to distinguish "business as usual" from "this same person is now doing something they shouldn't." This is exactly why <strong>behavioral baselining</strong> (a preview of the UEBA concept from Path 24's analytics-and-monitoring lesson) matters so much specifically for insider threat detection — flagging deviations from an individual's <em>own</em> established normal pattern, not comparing against a generic rule.</p>
-<h2>Practical mitigations</h2>
+<h2 id="practical-mitigations">Practical mitigations</h2>
 <ul>
 <li><strong>Least privilege</strong> (Path 07's users-permissions lesson, and throughout this course) — limiting what any single insider can access in the first place directly limits the damage even a malicious insider can do</li>
 <li><strong>Separation of duties</strong> — requiring more than one person to complete a sensitive action (a second approver for a large financial transfer), so no single insider can act alone</li>
@@ -142,13 +156,13 @@
 <li><strong>Offboarding discipline</strong> — promptly revoking access when someone leaves an organization; a former employee's still-active credentials are a genuinely common, entirely preventable insider risk</li>
 </ul>
 <p>Why does a compromised employee account (taken over through phishing) count as a form of "insider threat," even though the actual attacker is an external party?</p>
-<details><summary>Show answer</summary>Once an external attacker successfully phishes an employee's credentials, every system the employee's account is legitimately permitted to access becomes accessible to the attacker too — from the system's own perspective, every action taken is performed by a properly authenticated, legitimately-privileged account, with no obvious external-attacker signal like an unfamiliar login source necessarily present (especially if the attacker uses techniques to blend in). This is exactly why this lesson categorizes "compromised insiders" as its own distinct category: the actual person behind the action is an external attacker, but the access, privileges, and behavioral blending-in are functionally identical to a genuine insider, meaning the same detection challenges and mitigations (least privilege, behavioral baselining, monitoring) apply regardless of who's actually behind the keyboard.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Once an external attacker successfully phishes an employee's credentials, every system the employee's account is legitimately permitted to access becomes accessible to the attacker too — from the system's own perspective, every action taken is performed by a properly authenticated, legitimately-privileged account, with no obvious external-attacker signal like an unfamiliar login source necessarily present (especially if the attacker uses techniques to blend in). This is exactly why this lesson categorizes "compromised insiders" as its own distinct category: the actual person behind the action is an external attacker, but the access, privileges, and behavioral blending-in are functionally identical to a genuine insider, meaning the same detection challenges and mitigations (least privilege, behavioral baselining, monitoring) apply regardless of who's actually behind the keyboard.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Insider threat</strong> — risk arising from someone who already has legitimate, authorized access to a system.</li>
 <li><strong>Separation of duties</strong> — requiring more than one person to complete a sensitive action, preventing any single insider from acting alone.</li>
 <li><strong>Compromised insider</strong> — a legitimate account taken over by an external attacker, inheriting that account's full legitimate access.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Insider threats — malicious, negligent, or compromised — start from a position of legitimate access, meaning many external-attacker-focused controls don't apply the same way.</li>
 <li>Insider activity blends into normal behavior by default, making detection genuinely harder and behavioral baselining especially valuable.</li>
@@ -156,7 +170,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/malware.html">Malware types explained</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/attackers-kill-chain.html">← Attackers &amp; the kill chain</a><a href="/lesson/10-fundamentals/malware.html">Malware families →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

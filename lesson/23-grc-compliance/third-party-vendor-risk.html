@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,16 +119,30 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/23-grc-compliance/">Path 23 — GRC &amp; Compliance</a> · Third-Party &amp; Vendor Risk</nav>
-    <div class="md" id="content"><article><h1>Third-Party &amp; Vendor Risk</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 23: GRC &amp; Compliance</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/23-grc-compliance/what-is-grc.html">23.1 What is GRC?</a></li><li><a href="/lesson/23-grc-compliance/grc-career-economics-and-demand.html">23.2 GRC Career Economics &amp; Demand</a></li><li><a href="/lesson/23-grc-compliance/governance-basics.html">23.3 Security Governance Basics</a></li><li><a href="/lesson/23-grc-compliance/raci-and-security-committees.html">23.4 RACI &amp; Security Committees</a></li><li><a href="/lesson/23-grc-compliance/risk-management-fundamentals.html">23.5 Risk Management Fundamentals</a></li><li><a href="/lesson/23-grc-compliance/quantitative-risk-analysis-fair.html">23.6 Quantitative Risk Analysis &amp; FAIR</a></li><li><a href="/lesson/23-grc-compliance/iso27001-overview.html">23.7 ISO 27001 Overview</a></li><li><a href="/lesson/23-grc-compliance/isms-documentation-and-internal-audit.html">23.8 ISMS Documentation &amp; Internal Audit</a></li><li><a href="/lesson/23-grc-compliance/nist-csf-overview.html">23.9 NIST Cybersecurity Framework Overview</a></li><li><a href="/lesson/23-grc-compliance/nist-800-53-control-families.html">23.10 NIST 800-53 &amp; Control Families</a></li><li><a href="/lesson/23-grc-compliance/soc2-and-audits.html">23.11 SOC 2 and Audits</a></li><li><a href="/lesson/23-grc-compliance/other-compliance-frameworks.html">23.12 Other Compliance Frameworks: PCI-DSS, HIPAA &amp; Beyond</a></li><li><a href="/lesson/23-grc-compliance/policies-and-procedures.html">23.13 Writing Policies People Actually Follow</a></li><li><a href="/lesson/23-grc-compliance/security-awareness-training-programs.html">23.14 Security Awareness Training Programs</a></li><li><a href="/lesson/23-grc-compliance/third-party-vendor-risk.html" aria-current="page">23.15 Third-Party &amp; Vendor Risk</a></li><li><a href="/lesson/23-grc-compliance/breach-notification-and-disclosure-law.html">23.16 Breach Notification &amp; Disclosure Law</a></li><li><a href="/lesson/23-grc-compliance/grc-tools-and-careers.html">23.17 GRC Tools, Certifications &amp; Careers</a></li><li><a href="/lesson/23-grc-compliance/grc-automation-platforms-deep-dive.html">23.18 GRC Automation Platforms, Deep Dive</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/23-grc-compliance/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 23: GRC &amp; Compliance</a> &nbsp;·&nbsp; Sub-lesson 23.15 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 15 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Third-Party &amp; Vendor Risk</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-vendors-are-the-weak-link">Why vendors are the weak link</a></li><li><a href="#the-vendor-risk-lifecycle">The vendor risk lifecycle</a></li><li><a href="#tiering-vendors-by-risk">Tiering vendors by risk</a></li><li><a href="#what-a-vendor-security-questionnaire-actually-asks">What a vendor security questionnaire actually asks</a></li><li><a href="#the-fourth-party-problem">The fourth-party problem</a></li><li><a href="#where-this-connects-back-to-the-technical-paths">Where this connects back to the technical paths</a></li><li><a href="#hands-on-lab-tier-and-assess-a-vendor">🧪 Hands-on lab — tier and assess a vendor</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Some of the most damaging breaches in history didn't start inside the victim company at all — they started with a vendor. Target (2013), SolarWinds (2020), and countless smaller incidents all trace back to third-party risk.</p>
 <p>:::</p>
-<h2>Why vendors are the weak link</h2>
+<h2 id="why-vendors-are-the-weak-link">Why vendors are the weak link</h2>
 <p>Your organisation might have a mature security program — but if you give a vendor access to your data, your network, or your customers' data, your security posture is now only as strong as <em>theirs</em>. Attackers know this and specifically target smaller, less-secured vendors as a way into larger, better-defended targets.</p>
 <h3>The Target breach, briefly</h3>
 <p>The 2013 Target breach — 40 million card numbers stolen — didn't start with a vulnerability in Target's own systems. It started with stolen credentials from an HVAC vendor that had network access for billing purposes. Attackers pivoted from that vendor's limited network access all the way to Target's point-of-sale systems. The lesson that shaped an entire generation of vendor risk practice: the size and sensitivity of <em>your</em> company doesn't matter if a small, poorly-secured vendor has a path into your network.</p>
-<h2>The vendor risk lifecycle</h2>
+<h2 id="the-vendor-risk-lifecycle">The vendor risk lifecycle</h2>
 <ol>
 <li><strong>Pre-engagement due diligence</strong> — before signing a contract, assess the vendor's security posture (security questionnaire, request their SOC 2/ISO 27001 report, review their breach history).</li>
 <li><strong>Contractual controls</strong> — data processing agreements, breach notification clauses, right-to-audit clauses, liability terms.</li>
@@ -138,7 +152,7 @@
 </ol>
 <p>:::warn
 Stage 4 (ongoing monitoring) is the one organisations skip most often, because it's the least urgent-feeling step. A vendor assessed as low-risk at onboarding two years ago may have since suffered a breach, changed ownership, or quietly outsourced their infrastructure to a provider you've never vetted. "We checked them once" is not the same as "we know their current risk."</p>
-<h2>Tiering vendors by risk</h2>
+<h2 id="tiering-vendors-by-risk">Tiering vendors by risk</h2>
 <p>Not every vendor deserves the same scrutiny — the office snack delivery service doesn't need the same review as your cloud hosting provider. A simple tiering model:</p>
 <ul>
 <li><strong>Tier 1 (Critical)</strong> — has access to sensitive data or core infrastructure. Full assessment, annual review, SOC 2/ISO evidence required.</li>
@@ -173,7 +187,7 @@ Stage 4 (ongoing monitoring) is the one organisations skip most often, because i
 <td>Basic contract review</td>
 </tr>
 </tbody></table></div>
-<h2>What a vendor security questionnaire actually asks</h2>
+<h2 id="what-a-vendor-security-questionnaire-actually-asks">What a vendor security questionnaire actually asks</h2>
 <ul>
 <li>Do you encrypt data at rest and in transit?</li>
 <li>Do you have a documented incident response plan, and will you notify us within a specific window if breached?</li>
@@ -181,13 +195,13 @@ Stage 4 (ongoing monitoring) is the one organisations skip most often, because i
 <li>Can you provide a current SOC 2 Type II report or ISO 27001 certificate?</li>
 <li>Do you use subprocessors (other vendors), and are they disclosed?</li>
 </ul>
-<h2>The fourth-party problem</h2>
+<h2 id="the-fourth-party-problem">The fourth-party problem</h2>
 <p>Your vendor's own vendors ("fourth parties") are risk you inherit indirectly and often can't see directly. This is why contracts increasingly require vendors to disclose their subprocessors — you can't assess a risk you don't know exists.</p>
 <h3>A worked example: tracing the chain</h3>
 <p>A company uses a customer-support chat vendor (Tier 1, since it handles customer PII in chat transcripts). During due diligence, the support vendor discloses it uses a third-party AI service to generate suggested chat replies, and that AI service's subprocessor list includes a cloud storage provider for model training logs. That's three hops removed from the original company — and if any link in that chain mishandles data, the original company may still bear regulatory and reputational consequences, even though it never had a direct relationship with the AI service or the storage provider. This is exactly why subprocessor disclosure clauses exist: without them, this entire chain would be invisible.</p>
-<h2>Where this connects back to the technical paths</h2>
+<h2 id="where-this-connects-back-to-the-technical-paths">Where this connects back to the technical paths</h2>
 <p>A lot of vendor risk assessment is really "asking the same questions this course teaches you to answer technically" — encryption, access control, incident response — just from the outside, based on documentation and attestation rather than hands-on testing. That overlap is exactly why technical security knowledge makes you a much stronger GRC analyst.</p>
-<h2>🧪 Hands-on lab — tier and assess a vendor</h2>
+<h2 id="hands-on-lab-tier-and-assess-a-vendor">🧪 Hands-on lab — tier and assess a vendor</h2>
 <ol>
 <li><p>Pick three real or hypothetical vendors a mid-size company might use: one clearly Tier 1 (e.g. a payments processor), one Tier 2, one Tier 3.</p>
 </li>
@@ -204,14 +218,14 @@ Stage 4 (ongoing monitoring) is the one organisations skip most often, because i
 <li><p>Explain the fourth-party problem in your own words, using an example different from the one in this lesson.</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Vendor tiering</strong> — categorising vendors by risk level to apply proportionate scrutiny</li>
 <li><strong>Subprocessor</strong> — a third party a vendor itself relies on, sometimes called a "fourth party" from the original company's perspective</li>
 <li><strong>Right-to-audit clause</strong> — a contract term allowing the customer to audit a vendor's security practices</li>
 <li><strong>Security rating service</strong> — a tool (BitSight, SecurityScorecard) providing continuous outside-in risk scoring of vendors</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Vendor risk is inherited risk — your security posture is only as strong as the weakest link in your vendor chain, and that chain often extends further than the vendors you directly contract with. A tiered, lifecycle-based approach (assess before signing, monitor continuously, offboard promptly) keeps this manageable without treating every vendor with the same heavyweight scrutiny.</p>
 <h3>References</h3>
 <ul>
@@ -219,7 +233,8 @@ Stage 4 (ongoing monitoring) is the one organisations skip most often, because i
 <li><a href="https://krebsonsecurity.com/2014/02/target-hackers-broke-in-via-hvac-company/">Target breach retrospective (Krebs on Security)</a> — the original reporting on the HVAC vendor path</li>
 </ul>
 <nav class="pager"><a href="/lesson/23-grc-compliance/security-awareness-training-programs.html">← Security Awareness Training Programs</a><a href="/lesson/23-grc-compliance/breach-notification-and-disclosure-law.html">Breach Notification &amp; Disclosure Law →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

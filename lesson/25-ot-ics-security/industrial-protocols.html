@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/25-ot-ics-security/">Path 25 — OT/ICS &amp; Critical Infrastructure Security</a> · Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</nav>
-    <div class="md" id="content"><article><h1>Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 25: OT/ICS &amp; Critical Infrastructure Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/25-ot-ics-security/what-is-ot-ics.html">25.1 What is OT/ICS Security?</a></li><li><a href="/lesson/25-ot-ics-security/scada-ics-fundamentals.html">25.2 SCADA &amp; ICS Architecture Fundamentals</a></li><li><a href="/lesson/25-ot-ics-security/industrial-protocols.html" aria-current="page">25.3 Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</a></li><li><a href="/lesson/25-ot-ics-security/purdue-model.html">25.4 The Purdue Model: Segmenting IT from OT</a></li><li><a href="/lesson/25-ot-ics-security/real-world-ics-attacks.html">25.5 Real-World ICS Attacks: What They Actually Teach Us</a></li><li><a href="/lesson/25-ot-ics-security/practical-ot-security-controls.html">25.6 Practical OT Security Controls</a></li><li><a href="/lesson/25-ot-ics-security/ot-asset-inventory.html">25.7 OT Asset Inventory &amp; Visibility</a></li><li><a href="/lesson/25-ot-ics-security/ics-vulnerability-management.html">25.8 ICS Vulnerability Management</a></li><li><a href="/lesson/25-ot-ics-security/safety-instrumented-systems.html">25.9 Safety Instrumented Systems</a></li><li><a href="/lesson/25-ot-ics-security/ics-incident-response.html">25.10 ICS Incident Response</a></li><li><a href="/lesson/25-ot-ics-security/ics-supply-chain-risk.html">25.11 ICS Supply Chain Risk</a></li><li><a href="/lesson/25-ot-ics-security/iiot-cloud-convergence.html">25.12 IIoT &amp; Cloud Convergence</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-careers-and-certifications.html">25.13 OT/ICS Careers &amp; Certifications</a></li><li><a href="/lesson/25-ot-ics-security/ot-ics-capstone-lab.html">25.14 Capstone: Secure a Realistic Industrial Network</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/25-ot-ics-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 25: OT/ICS &amp; Critical Infrastructure Security</a> &nbsp;·&nbsp; Sub-lesson 25.3 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#modbus-simple-ubiquitous-and-trusting-by-design">Modbus: simple, ubiquitous, and trusting by design</a></li><li><a href="#dnp3-built-for-a-harsher-environment-with-a-few-more-guardrails">DNP3: built for a harsher environment, with a few more guardrails</a></li><li><a href="#side-by-side-comparison">Side-by-side comparison</a></li><li><a href="#why-just-add-tls-doesn-t-simply-fix-this">Why &quot;just add TLS&quot; doesn't simply fix this</a></li><li><a href="#a-worked-example-what-an-unauthenticated-write-actually-looks-like">A worked example: what an unauthenticated write actually looks like</a></li><li><a href="#hands-on-lab-read-a-real-modbus-packet-capture-conceptually">🧪 Hands-on lab — read a real Modbus packet capture (conceptually)</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The previous lesson described the sense-decide-act loop conceptually. This lesson gets concrete about how the pieces actually talk to each other — and why the protocols carrying that conversation are, from a security standpoint, a genuinely different problem than anything covered elsewhere in this course.</p>
 <p>:::</p>
-<h2>Modbus: simple, ubiquitous, and trusting by design</h2>
+<h2 id="modbus-simple-ubiquitous-and-trusting-by-design">Modbus: simple, ubiquitous, and trusting by design</h2>
 <p><strong>Modbus</strong> is one of the oldest and most widely deployed industrial protocols, originally developed in 1979. Its enduring popularity comes from genuine simplicity — a small set of function codes for reading and writing data (read a coil, write a register, and a handful of others), transmitted in plain text with no authentication whatsoever.</p>
 <ul>
 <li><strong>No authentication</strong>: any device that can reach a Modbus-speaking PLC over the network can send it commands. There's no concept of "prove you're allowed to do this" anywhere in the protocol.</li>
@@ -132,14 +146,14 @@
 <li><strong>No integrity checking beyond basic error detection</strong>: nothing stops a manipulated packet from being accepted as legitimate, as long as it's well-formed.</li>
 </ul>
 <p>In practice, this means: if an attacker can reach a Modbus network segment at all, they can typically read any value and write any command a legitimate engineering workstation could — the protocol itself provides no resistance whatsoever. The only security Modbus has ever had is <em>network-level</em> — keeping unauthorized devices off the segment entirely, which is exactly the segmentation problem the Purdue Model lesson tackles next.</p>
-<h2>DNP3: built for a harsher environment, with a few more guardrails</h2>
+<h2 id="dnp3-built-for-a-harsher-environment-with-a-few-more-guardrails">DNP3: built for a harsher environment, with a few more guardrails</h2>
 <p><strong>DNP3 (Distributed Network Protocol 3)</strong> is common in utility environments — especially electrical grid and water infrastructure — and reflects lessons learned from operating over less reliable, longer-distance links than Modbus typically assumes:</p>
 <ul>
 <li>Includes better support for time-stamped data and event reporting, useful when readings travel long distances with variable delay</li>
 <li>A newer specification, <strong>DNP3 Secure Authentication</strong>, adds a genuine authentication mechanism — but it's an <em>optional add-on</em>, not a mandatory part of the base protocol, and real-world adoption of the secure variant has historically lagged far behind adoption of DNP3 itself</li>
 </ul>
 <p>The pattern here repeats across the whole industrial protocol landscape: security extensions exist, but the base, insecure version remains the one actually deployed on a huge share of real infrastructure, because replacing working field equipment is expensive and disruptive in a way that patching a web server never is.</p>
-<h2>Side-by-side comparison</h2>
+<h2 id="side-by-side-comparison">Side-by-side comparison</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -179,7 +193,7 @@
 <td>Similarly exposed, especially where legacy remote access exists</td>
 </tr>
 </tbody></table></div>
-<h2>Why "just add TLS" doesn't simply fix this</h2>
+<h2 id="why-just-add-tls-doesn-t-simply-fix-this">Why "just add TLS" doesn't simply fix this</h2>
 <p>A natural instinct from an IT security background: wrap these protocols in TLS and call it solved. In practice this runs into real OT constraints:</p>
 <ul>
 <li>Many field devices have limited processing power — decades-old hardware may not have the computational headroom for modern cryptographic overhead at the required speed</li>
@@ -189,9 +203,9 @@
 <p>This is exactly why OT security leans so heavily on <strong>network-level controls</strong> (segmentation, monitoring, strict access control) rather than "fix the protocol" — the protocol often genuinely can't be fixed at scale without replacing hardware that's expected to run for another decade or two.</p>
 <p>:::warn
 A common, dangerous assumption: "we use Modbus, but it's on our internal network, so it's fine." The protocol provides zero authentication regardless of network location — the <em>entire</em> security of a Modbus deployment rests on nothing reaching that network segment that shouldn't. If segmentation fails even once, the protocol itself offers no second line of defense.</p>
-<h2>A worked example: what an unauthenticated write actually looks like</h2>
+<h2 id="a-worked-example-what-an-unauthenticated-write-actually-looks-like">A worked example: what an unauthenticated write actually looks like</h2>
 <p>A Modbus "write single register" command is, in essence: function code, register address, value — sent as a simple, well-documented, unauthenticated packet. If an attacker can reach the network segment a PLC is on, crafting and sending that exact packet requires no special exploit, no vulnerability research, and no credentials — just knowledge of the (publicly documented) protocol and the target's address. This is a meaningful difference from most IT vulnerabilities, which typically require finding and exploiting an actual bug. In classic ICS/Modbus attacks, there's frequently no bug to find at all — the protocol is working exactly as designed, and the "vulnerability" is that it was ever reachable by an untrusted party in the first place.</p>
-<h2>🧪 Hands-on lab — read a real Modbus packet capture (conceptually)</h2>
+<h2 id="hands-on-lab-read-a-real-modbus-packet-capture-conceptually">🧪 Hands-on lab — read a real Modbus packet capture (conceptually)</h2>
 <p>You don't need real ICS hardware for this exercise — the goal is understanding the protocol's shape.</p>
 <ol>
 <li><p>Research the basic structure of a Modbus "read holding registers" request and response (function code, address, data — publicly documented, safe to look up).</p>
@@ -209,14 +223,14 @@ A common, dangerous assumption: "we use Modbus, but it's on our internal network
 <li><p>In the "unauthenticated write" example, why is this not really a "vulnerability" in the traditional bug-hunting sense?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Modbus</strong> — one of the oldest and most widely deployed industrial protocols, with no built-in authentication or encryption</li>
 <li><strong>DNP3</strong> — a protocol common in utility environments, with an optional (rarely deployed) secure authentication extension</li>
 <li><strong>Function code</strong> — the part of an industrial protocol command that specifies the action being requested (read, write, etc.)</li>
 <li><strong>Secure Authentication (DNP3)</strong> — an add-on specification providing cryptographic authentication for DNP3, not part of the base protocol</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Modbus and DNP3 both reflect a design era that assumed trusted, isolated networks — no authentication, no encryption, and commands that any reachable device can send and any observer can read. Retrofitting modern security onto them is genuinely harder than in IT, both technically (device constraints) and practically (an enormous, expensive-to-replace installed base), which is exactly why network-level segmentation — the subject of the next lesson — carries so much of the real-world security burden in these environments.</p>
 <h3>References</h3>
 <ul>
@@ -224,7 +238,8 @@ A common, dangerous assumption: "we use Modbus, but it's on our internal network
 <li><a href="https://www.cisa.gov/news-events/cybersecurity-advisories?f%5B0%5D=advisory_type%3A94">CISA — Industrial Control Systems Advisories</a> — ongoing real-world vulnerability disclosures affecting these protocols</li>
 </ul>
 <nav class="pager"><a href="/lesson/25-ot-ics-security/scada-ics-fundamentals.html">← SCADA &amp; ICS Architecture Fundamentals</a><a href="/lesson/25-ot-ics-security/purdue-model.html">The Purdue Model: Segmenting IT from OT →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

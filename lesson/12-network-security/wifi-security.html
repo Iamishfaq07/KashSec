@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/12-network-security/">Path 12 — Network Security</a> · Wi-Fi security &amp; attacks</nav>
-    <div class="md" id="content"><article><h1>Wi-Fi security</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 12: Network Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/12-network-security/why-netsec.html">12.1 Why network security matters</a></li><li><a href="/lesson/12-network-security/nmap.html">12.2 Scan networks with Nmap</a></li><li><a href="/lesson/12-network-security/wireshark.html">12.3 See traffic with Wireshark</a></li><li><a href="/lesson/12-network-security/network-forensics-basics.html">12.4 Network Forensics Basics</a></li><li><a href="/lesson/12-network-security/arp-spoofing-hands-on.html">12.5 ARP Spoofing, Hands-On</a></li><li><a href="/lesson/12-network-security/firewalls-vpns.html">12.6 Firewalls, VPNs, proxies</a></li><li><a href="/lesson/12-network-security/vpn-protocols-deep-dive.html">12.7 VPN Protocols: A Deep Dive</a></li><li><a href="/lesson/12-network-security/network-segmentation-in-practice.html">12.8 Network Segmentation in Practice</a></li><li><a href="/lesson/12-network-security/ids-ips-siem.html">12.9 IDS, IPS &amp; SIEM</a></li><li><a href="/lesson/12-network-security/network-security-monitoring-tools.html">12.10 Network Security Monitoring Tools</a></li><li><a href="/lesson/12-network-security/network-access-control.html">12.11 Network Access Control (NAC)</a></li><li><a href="/lesson/12-network-security/wifi-security.html" aria-current="page">12.12 Wi-Fi security &amp; attacks</a></li><li><a href="/lesson/12-network-security/bluetooth-iot-security.html">12.13 Bluetooth &amp; IoT Network Security</a></li><li><a href="/lesson/12-network-security/dns-attacks-hands-on.html">12.14 DNS Attacks, Hands-On</a></li><li><a href="/lesson/12-network-security/mitm.html">12.15 Man-in-the-Middle</a></li><li><a href="/lesson/12-network-security/ddos-attacks-mitigation.html">12.16 DDoS Attacks &amp; Mitigation</a></li><li><a href="/lesson/12-network-security/cloud-network-security.html">12.17 Cloud Network Security</a></li><li><a href="/lesson/12-network-security/netsec-roadmap.html">12.18 Your network-security path</a></li><li><a href="/lesson/12-network-security/nmap-advanced-lab.html">12.19 Advanced Nmap Lab</a></li><li><a href="/lesson/12-network-security/wireshark-advanced-lab.html">12.20 Advanced Wireshark Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/12-network-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 12: Network Security</a> &nbsp;·&nbsp; Sub-lesson 12.12 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~9 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Wi-Fi security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-wireless-is-fundamentally-different">Why wireless is fundamentally different</a></li><li><a href="#the-evolution-of-wi-fi-security-protocols">The evolution of Wi-Fi security protocols</a></li><li><a href="#wpa2-wpa3-authentication-modes">WPA2/WPA3 authentication modes</a></li><li><a href="#common-wi-fi-attacks">Common Wi-Fi attacks</a></li><li><a href="#bluetooth-and-ble-wireless-security-beyond-wi-fi">Bluetooth and BLE — wireless security beyond Wi-Fi</a></li><li><a href="#defensive-best-practices-consolidated">Defensive best practices, consolidated</a></li><li><a href="#lab-audit-your-own-wi-fi-setup">🧪 Lab — Audit your own Wi-Fi setup</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Wireless networks broadcast data through the air, reachable by anyone with an antenna in range — no physical cable access required. This fundamental difference from wired networks creates an entirely distinct set of security considerations.</p>
-<h2>Why wireless is fundamentally different</h2>
+<h2 id="why-wireless-is-fundamentally-different">Why wireless is fundamentally different</h2>
 <p>On a wired network, an attacker generally needs <strong>physical access</strong> to a cable or switch port. On Wi-Fi, anyone within radio range — a neighbour, someone in a parking lot, another table at a coffee shop — can <strong>passively receive</strong> every packet your device transmits, whether or not they're "on" your network. Security therefore depends almost entirely on <strong>encryption</strong> and <strong>authentication</strong>, since physical access control simply doesn't apply the same way.</p>
-<h2>The evolution of Wi-Fi security protocols</h2>
+<h2 id="the-evolution-of-wi-fi-security-protocols">The evolution of Wi-Fi security protocols</h2>
 <ul>
 <li><strong>WEP (Wired Equivalent Privacy)</strong> — the original 1997 standard. Cryptographically <strong>broken</strong> — crackable in minutes with freely available tools, regardless of password strength, due to fundamental flaws in its encryption design. If you ever see a WEP network in active use today, it should be considered essentially unprotected.</li>
 <li><strong>WPA (Wi-Fi Protected Access)</strong> — a rushed transitional fix after WEP's flaws became public, using <strong>TKIP</strong> encryption. Better than WEP but still has known weaknesses; effectively obsolete.</li>
@@ -133,15 +147,15 @@
 <li><strong>WPA3</strong> — the current standard (2018+), addressing WPA2's weak-password weakness directly via <strong>SAE (Simultaneous Authentication of Equals)</strong>, which resists offline dictionary attacks even against weaker passwords, plus stronger encryption and improved protection on open/public networks.</li>
 </ul>
 <p><strong>Practical takeaway:</strong> always use WPA3 if your router and all your devices support it; WPA2 with AES (never TKIP) is the acceptable minimum today. Never use WEP or an open (no password) network for anything you care about.</p>
-<h2>WPA2/WPA3 authentication modes</h2>
+<h2 id="wpa2-wpa3-authentication-modes">WPA2/WPA3 authentication modes</h2>
 <ul>
 <li><strong>Personal (PSK — Pre-Shared Key)</strong> — everyone uses the same shared password. Simple, common for home networks — but if that single password leaks, every device's traffic is potentially at risk, and there's no way to attribute activity to a specific individual.</li>
 <li><strong>Enterprise (802.1X)</strong> — each user authenticates with their own individual credentials against a central authentication server (RADIUS), typically integrated with company directory services. Standard in corporate environments — allows per-user access control, logging, and instant revocation for a single departing employee without needing to change a shared password for everyone.</li>
 </ul>
-<h2>Common Wi-Fi attacks</h2>
+<h2 id="common-wi-fi-attacks">Common Wi-Fi attacks</h2>
 <h3>Cracking WPA2-PSK handshakes</h3>
 <p>When a device joins a WPA2-PSK network, it performs a <strong>four-way handshake</strong> with the access point. An attacker can passively capture this handshake, then attempt to crack the password <strong>offline</strong> (without needing to stay connected or interact with the network further):</p>
-<pre><code class="language-bash"># Capture handshake with airodump-ng (part of the aircrack-ng suite, pre-installed on Kali):
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Capture handshake with airodump-ng (part of the aircrack-ng suite, pre-installed on Kali):
 sudo airodump-ng wlan0
 
 # Target a specific network once identified:
@@ -152,7 +166,7 @@ sudo aireplay-ng -0 5 -a &lt;target-bssid&gt; wlan0
 
 # Crack the captured handshake against a wordlist:
 aircrack-ng capture-01.cap -w /usr/share/seclists/Passwords/rockyou.txt
-</code></pre>
+</code></pre></div>
 <p>This is exactly why <strong>password strength matters enormously</strong> for WPA2-PSK networks — a strong, long, unique Wi-Fi password (recall Path 10.5's password lesson) makes offline cracking computationally infeasible, while a weak or common one falls quickly to a wordlist attack.</p>
 <h3>Evil twin / rogue access points</h3>
 <p>An attacker sets up a fake access point broadcasting the <strong>same SSID</strong> (network name) as a legitimate one, hoping victims' devices connect automatically (many devices auto-reconnect to remembered SSIDs without verifying it's genuinely the same physical network). Once connected, the attacker can intercept, modify, or redirect all the victim's traffic — a direct enabler of the man-in-the-middle attacks in the next lesson.</p>
@@ -162,9 +176,9 @@ aircrack-ng capture-01.cap -w /usr/share/seclists/Passwords/rockyou.txt
 <p><strong>KRACK (Key Reinstallation Attack)</strong>, disclosed in 2017, exploited a flaw in WPA2's four-way handshake itself (not password strength) allowing traffic decryption under specific conditions. Patched via firmware/OS updates across virtually all major vendors — a good reminder that even well-designed protocols can have implementation-level flaws discovered years later, reinforcing why keeping router firmware updated (Path 10.7) matters.</p>
 <h3>PMKID attack — cracking without a client present</h3>
 <p>A refinement on the four-way handshake capture worth knowing: the <strong>PMKID attack</strong> (discovered in 2018) lets an attacker recover the same crackable material <em>without waiting for a client to connect or forcibly deauthenticating anyone</em>. Many access points include the PMKID (a value derived from the network password, used to speed up roaming between access points on the same network) in a single frame sent even to an attacker who simply requests it directly — meaning the entire "deauth a client, wait for a fresh handshake" step from the classic attack above becomes unnecessary. This matters practically because it's stealthier (no disruptive deauth packets that alert anyone monitoring the network) and faster, and it's exactly the kind of "the same underlying password-cracking economics, a quieter delivery mechanism" pattern worth recognising across many attack classes in this course.</p>
-<h2>Bluetooth and BLE — wireless security beyond Wi-Fi</h2>
+<h2 id="bluetooth-and-ble-wireless-security-beyond-wi-fi">Bluetooth and BLE — wireless security beyond Wi-Fi</h2>
 <p>Wi-Fi isn't the only wireless protocol carrying real security stakes. <strong>Bluetooth</strong> and <strong>BLE (Bluetooth Low Energy)</strong> — used by everything from wireless headphones to medical devices and smart locks — have their own distinct attack surface: <strong>BlueSnarfing</strong> exploits weak or absent authentication to silently pull data off a paired device, <strong>BlueJacking</strong> sends unsolicited messages to nearby discoverable devices, and various <strong>pairing-downgrade attacks</strong> trick two devices into negotiating a weaker, crackable encryption mode during initial pairing. The core lesson generalises directly from Wi-Fi: any wireless protocol broadcasting through open air needs its own explicit encryption and authentication design, since — exactly as with Wi-Fi — physical proximity alone is often all an attacker needs to start listening. Path 13's mobile security material returns to Bluetooth/BLE attacks in more depth, since mobile devices are the most common real-world Bluetooth attack surface today.</p>
-<h2>Defensive best practices, consolidated</h2>
+<h2 id="defensive-best-practices-consolidated">Defensive best practices, consolidated</h2>
 <ul>
 <li>Use <strong>WPA3</strong> where possible, WPA2-AES as the minimum acceptable fallback.</li>
 <li>Use a <strong>long, random, unique</strong> Wi-Fi password — treat it with the same seriousness as any other password (Path 10.5).</li>
@@ -175,7 +189,7 @@ aircrack-ng capture-01.cap -w /usr/share/seclists/Passwords/rockyou.txt
 <li>For enterprise environments, prefer <strong>802.1X/Enterprise</strong> authentication over shared PSK wherever feasible.</li>
 <li>Be cautious connecting to <strong>public/open Wi-Fi</strong> — assume traffic could be observed; use a VPN (previous lesson) for sensitive activity on untrusted networks.</li>
 </ul>
-<h2>🧪 Lab — Audit your own Wi-Fi setup</h2>
+<h2 id="lab-audit-your-own-wi-fi-setup">🧪 Lab — Audit your own Wi-Fi setup</h2>
 <p>Using your home router's admin panel:</p>
 <ol>
 <li>Confirm which security protocol is actually configured (WPA2? WPA3? Mixed mode?).</li>
@@ -186,7 +200,7 @@ aircrack-ng capture-01.cap -w /usr/share/seclists/Passwords/rockyou.txt
 </ol>
 <p>Capturing handshakes, deauthenticating clients, or attempting to crack passwords is only legal against networks you own or have <strong>explicit written authorization</strong> to test — exactly the legal framework from Path 01. Never run these techniques against a neighbour's network, a coffee shop's Wi-Fi, or any network you don't have clear authorization for, even "just to see if it works."</p>
 <p>Why does a strong, long Wi-Fi password specifically protect against offline handshake-cracking attacks on WPA2-PSK, even though the attacker only needs to passively capture the handshake once?</p>
-<details><summary>Show answer</summary>Once an attacker has captured the four-way handshake, they can attempt to crack it <strong>offline</strong>, trying enormous numbers of password guesses without ever needing to interact with the network again. A short or common password can be found quickly this way (via wordlists or brute force). A long, random password makes the search space so vast that offline cracking becomes computationally infeasible in any practical timeframe — directly mirroring the length-over-complexity password lesson from Path 10.5, just applied to a Wi-Fi context specifically.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Once an attacker has captured the four-way handshake, they can attempt to crack it <strong>offline</strong>, trying enormous numbers of password guesses without ever needing to interact with the network again. A short or common password can be found quickly this way (via wordlists or brute force). A long, random password makes the search space so vast that offline cracking becomes computationally infeasible in any practical timeframe — directly mirroring the length-over-complexity password lesson from Path 10.5, just applied to a Wi-Fi context specifically.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>WEP / WPA / WPA2 / WPA3</strong> — the evolution of Wi-Fi security protocols, WEP fundamentally broken, WPA3 current best practice.</li>
 <li><strong>PSK vs Enterprise (802.1X)</strong> — shared-password vs individual-credential Wi-Fi authentication modes.</li>
@@ -194,7 +208,7 @@ aircrack-ng capture-01.cap -w /usr/share/seclists/Passwords/rockyou.txt
 <li><strong>Evil twin</strong> — a rogue access point impersonating a legitimate network's SSID.</li>
 <li><strong>WPS</strong> — a convenience pairing feature with a history of serious brute-force vulnerabilities.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Wireless security depends almost entirely on encryption and authentication, since physical access control doesn't apply the same way as wired networks.</li>
 <li>WEP is fundamentally broken; WPA3 is current best practice, WPA2-AES the acceptable minimum.</li>
@@ -211,7 +225,8 @@ aircrack-ng capture-01.cap -w /usr/share/seclists/Passwords/rockyou.txt
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/12-network-security/bluetooth-iot-security.html">Bluetooth &amp; IoT Network Security</a></p>
 <nav class="pager"><a href="/lesson/12-network-security/network-access-control.html">← Network Access Control (NAC)</a><a href="/lesson/12-network-security/bluetooth-iot-security.html">Bluetooth &amp; IoT Network Security →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

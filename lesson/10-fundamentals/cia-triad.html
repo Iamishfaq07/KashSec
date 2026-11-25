@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · The CIA triad</nav>
-    <div class="md" id="content"><article><h1>The CIA Triad</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html" aria-current="page">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.1 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>The CIA Triad</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-three-pillars">The three pillars</a></li><li><a href="#why-this-model-and-not-something-fancier">Why this model, and not something fancier?</a></li><li><a href="#the-tension-between-the-three">The tension between the three</a></li><li><a href="#mapping-real-incidents-to-the-triad">Mapping real incidents to the triad</a></li><li><a href="#extended-models-dad-and-the-parkerian-hexad">Extended models — DAD and the Parkerian Hexad</a></li><li><a href="#non-repudiation-the-property-people-forget">Non-repudiation — the property people forget</a></li><li><a href="#cia-in-the-cloud-the-shared-responsibility-angle">CIA in the cloud — the shared responsibility angle</a></li><li><a href="#lab-classify-real-headlines">🧪 Lab — Classify real headlines</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every security concept you'll ever learn — every vulnerability, every control, every risk conversation — traces back to three words: <strong>Confidentiality, Integrity, Availability</strong>. This is the foundational model of the entire field.</p>
-<h2>The three pillars</h2>
+<h2 id="the-three-pillars">The three pillars</h2>
 <h3>Confidentiality</h3>
 <p><strong>Only authorised people can see the data.</strong> The classic "keeping secrets" pillar.</p>
 <ul>
@@ -148,7 +162,7 @@
 <li><em>Real example:</em> A hospital's patient record system needs to be up during an emergency — a few minutes of downtime can be life-threatening.</li>
 <li><em>Broken example:</em> A DDoS attack takes an e-commerce site offline during its biggest sale of the year.</li>
 </ul>
-<h2>Why this model, and not something fancier?</h2>
+<h2 id="why-this-model-and-not-something-fancier">Why this model, and not something fancier?</h2>
 <p>It's simple enough to reason with quickly, yet it captures almost every security decision you'll make:</p>
 <ul>
 <li>Choosing to encrypt a database → protecting <strong>confidentiality</strong>.</li>
@@ -156,7 +170,7 @@
 <li>Building redundant servers across regions → protecting <strong>availability</strong>.</li>
 </ul>
 <p>When something goes wrong, you can classify it in seconds: <em>"Was data exposed (C), altered (I), or made unavailable (A)?"</em> — and often it's more than one at once.</p>
-<h2>The tension between the three</h2>
+<h2 id="the-tension-between-the-three">The tension between the three</h2>
 <p>Here's the part beginners miss: <strong>these three pillars often pull against each other.</strong></p>
 <ul>
 <li>Lock a system down hard for confidentiality (multi-factor auth, strict firewalls) and you risk hurting availability (legitimate users locked out, slower access).</li>
@@ -164,7 +178,7 @@
 <li>Heavy integrity checks (approval workflows, signing) can slow down legitimate operations.</li>
 </ul>
 <p>Security work is constantly about finding the right <strong>balance</strong> for the specific system and its risk profile — not maximising all three blindly. A public news website prioritises availability and cares less about confidentiality (the content is meant to be public). A defence contractor's classified database prioritises confidentiality above nearly everything else, accepting that access will be slow and cumbersome.</p>
-<h2>Mapping real incidents to the triad</h2>
+<h2 id="mapping-real-incidents-to-the-triad">Mapping real incidents to the triad</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -202,7 +216,7 @@
 </tr>
 </tbody></table></div>
 <p>Notice many real incidents hit <strong>more than one pillar at once</strong> — ransomware is the classic example, hitting both C and A simultaneously.</p>
-<h2>Extended models — DAD and the Parkerian Hexad</h2>
+<h2 id="extended-models-dad-and-the-parkerian-hexad">Extended models — DAD and the Parkerian Hexad</h2>
 <p>Some frameworks flip CIA around to talk about the <em>attacker's</em> goals instead of the defender's — this is sometimes called <strong>DAD</strong>:</p>
 <ul>
 <li><strong>Disclosure</strong> — the attacker's version of breaking confidentiality.</li>
@@ -210,11 +224,11 @@
 <li><strong>Destruction</strong> (or Denial) — the attacker's version of breaking availability.</li>
 </ul>
 <p>There's also the more detailed <strong>Parkerian Hexad</strong>, which adds three more properties: <strong>Possession/Control</strong>, <strong>Authenticity</strong>, and <strong>Utility</strong>. You don't need to memorise it, but knowing it exists shows you the CIA triad is a simplification, not the final word — useful for job interviews where someone asks "what's beyond CIA?"</p>
-<h2>Non-repudiation — the property people forget</h2>
+<h2 id="non-repudiation-the-property-people-forget">Non-repudiation — the property people forget</h2>
 <p>Closely related to, but distinct from, the CIA triad's three pillars is <strong>non-repudiation</strong>: the guarantee that someone who performed an action can't later credibly deny having done it. A digital signature (covered properly in Path 06's cryptography material) is the classic mechanism — if a document is signed with someone's private key, they can't plausibly claim "that wasn't me," because only their key could have produced that signature. Non-repudiation matters most in situations with real accountability stakes: financial transactions, contract signing, audit logs of who accessed what. It's easy to see why it doesn't fit neatly into C, I, or A — it's less about protecting the data itself and more about being able to <em>prove</em>, after the fact, who did what.</p>
-<h2>CIA in the cloud — the shared responsibility angle</h2>
+<h2 id="cia-in-the-cloud-the-shared-responsibility-angle">CIA in the cloud — the shared responsibility angle</h2>
 <p>Path 08's cloud security material introduces the <strong>shared responsibility model</strong>: in a cloud environment, the cloud provider (AWS, Azure, GCP) and the customer each own different slices of C-I-A. The provider typically guarantees the <em>availability</em> of the underlying infrastructure (their data centres, their network), while the customer remains fully responsible for <em>confidentiality</em> of their own data (did they leave an S3 bucket public?) and often <em>integrity</em> of their own application logic. A huge fraction of real cloud security incidents trace back to someone misunderstanding this split — assuming the provider handles a piece of the triad that was actually the customer's job all along.</p>
-<h2>🧪 Lab — Classify real headlines</h2>
+<h2 id="lab-classify-real-headlines">🧪 Lab — Classify real headlines</h2>
 <p>Search the web for three recent security incidents (use the terms "data breach 2026", "ransomware attack 2026", "DDoS attack 2026"). For each one, write down:</p>
 <ol>
 <li>Which pillar(s) of the CIA triad were broken?</li>
@@ -222,7 +236,7 @@
 </ol>
 <p>This is exactly the kind of thinking you'll do constantly as a security professional — mapping a messy real-world event back onto the model.</p>
 <p>An attacker doesn't steal or change any data — they simply flood a company's servers with traffic until the website goes down for six hours. Which pillar of the CIA triad is primarily violated?</p>
-<details><summary>Show answer</summary><strong>Availability.</strong> No data was disclosed (Confidentiality) or altered (Integrity) — the system was simply made inaccessible to legitimate users.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Availability.</strong> No data was disclosed (Confidentiality) or altered (Integrity) — the system was simply made inaccessible to legitimate users.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>CIA Triad</strong> — Confidentiality, Integrity, Availability.</li>
 <li><strong>Confidentiality</strong> — only authorised access.</li>
@@ -231,7 +245,7 @@
 <li><strong>DAD</strong> — the attacker's-eye mirror of CIA (Disclosure, Alteration, Destruction).</li>
 <li><strong>Parkerian Hexad</strong> — an extended six-property model.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Nearly every security concept maps back to Confidentiality, Integrity, or Availability.</li>
 <li>The three pillars often trade off against each other — security is about balance, not maximising all three.</li>
@@ -246,7 +260,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/defense-in-depth-basics.html">Defense in depth</a></p>
 <nav class="pager"><span></span><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">Defense in depth →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

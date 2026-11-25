@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,49 +119,63 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · The recon pipeline</nav>
-    <div class="md" id="content"><article><h1>Building a recon pipeline</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html" aria-current="page">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.5 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Building a recon pipeline</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-automation-is-essential-in-bug-bounty-specifically">Why automation is essential in bug bounty specifically</a></li><li><a href="#the-pipeline-architecture">The pipeline architecture</a></li><li><a href="#step-by-step-build">Step-by-step build</a></li><li><a href="#wrapping-it-all-into-a-scheduled-pipeline">Wrapping it all into a scheduled pipeline</a></li><li><a href="#notification-integration-closing-the-loop-without-babysitting-a-terminal">Notification integration — closing the loop without babysitting a terminal</a></li><li><a href="#respecting-scope-and-rate-limits-in-automation">Respecting scope and rate limits in automation</a></li><li><a href="#lab-build-your-own-mini-pipeline">🧪 Lab — Build your own mini pipeline</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 11.3 and Path 14.3 taught recon concepts and tools individually. This lesson builds them into a genuine, automated <strong>pipeline</strong> — the exact kind of tooling that separates hobbyist bug hunting from serious, sustained practice, and mirrors how serious hunters wire Burp Suite together with scripted automation.</p>
-<h2>Why automation is essential in bug bounty specifically</h2>
+<h2 id="why-automation-is-essential-in-bug-bounty-specifically">Why automation is essential in bug bounty specifically</h2>
 <p>Recall Path 15.2 — a broad-scope program (<code>*.example.com</code>) might have hundreds of subdomains. Manually running each recon step from Path 11.3 against every one of them, repeatedly, as the target changes over time, simply doesn't scale. Serious hunters build <strong>automated pipelines</strong> that run continuously or on a schedule, surfacing new attack surface and changes automatically.</p>
-<h2>The pipeline architecture</h2>
-<h2>Step-by-step build</h2>
+<h2 id="the-pipeline-architecture">The pipeline architecture</h2>
+<h2 id="step-by-step-build">Step-by-step build</h2>
 <h3>1. Subdomain enumeration, combined from multiple sources</h3>
-<pre><code class="language-bash"># Combine several tools for maximum coverage — no single source finds everything:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Combine several tools for maximum coverage — no single source finds everything:
 subfinder -d example.com -silent &gt; subs1.txt
 amass enum -passive -d example.com &gt; subs2.txt
 curl -s "https://crt.sh/?q=%.example.com&amp;output=json" | jq -r '.[].name_value' &gt; subs3.txt
 
 cat subs1.txt subs2.txt subs3.txt | sort -u &gt; all-subs.txt
-</code></pre>
+</code></pre></div>
 <h3>2. Resolve and filter to live hosts</h3>
-<pre><code class="language-bash"># httpx checks which subdomains actually respond, and grabs useful metadata:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># httpx checks which subdomains actually respond, and grabs useful metadata:
 cat all-subs.txt | httpx -silent -status-code -title -tech-detect -o live-hosts.txt
-</code></pre>
+</code></pre></div>
 <h3>3. Visual triage — screenshot everything</h3>
 <p>When you have hundreds of live hosts, screenshots let you rapidly spot interesting targets (admin panels, error pages, forgotten dev environments) without manually visiting each one:</p>
-<pre><code class="language-bash">cat live-hosts.txt | gowitness file -f - --screenshot-path ./screenshots
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cat live-hosts.txt | gowitness file -f - --screenshot-path ./screenshots
+</code></pre></div>
 <h3>4. Crawl for endpoints and parameters</h3>
-<pre><code class="language-bash">cat live-hosts.txt | katana -d 3 -jc -o all-urls.txt
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cat live-hosts.txt | katana -d 3 -jc -o all-urls.txt
 # -jc also crawls JavaScript files for additional embedded endpoints/URLs
-</code></pre>
+</code></pre></div>
 <h3>5. Directory and parameter fuzzing</h3>
-<pre><code class="language-bash"># For each live host, fuzz common paths:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># For each live host, fuzz common paths:
 ffuf -u https://FUZZ_HOST/FUZZ -w /usr/share/seclists/Discovery/Web-Content/common.txt \
   -recursion -recursion-depth 2 -o fuzz-results.json -of json
-</code></pre>
+</code></pre></div>
 <h3>6. Automated vulnerability scanning with Nuclei</h3>
 <p><strong>Nuclei</strong> (mentioned in Path 11.9 and Path 12.8) runs thousands of community-maintained, YAML-defined templates checking for known vulnerability patterns, misconfigurations, and exposed panels:</p>
-<pre><code class="language-bash">cat all-urls.txt | nuclei -t ~/nuclei-templates/ -severity medium,high,critical -o nuclei-results.txt
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">cat all-urls.txt | nuclei -t ~/nuclei-templates/ -severity medium,high,critical -o nuclei-results.txt
 
 # Or targeted at a specific category:
 nuclei -l live-hosts.txt -t exposures/ -o exposure-findings.txt
-</code></pre>
+</code></pre></div>
 <h3>7. Diffing — the key to sustainable, ongoing hunting</h3>
 <p>The single highest-leverage automation technique: comparing <strong>today's</strong> recon results against <strong>yesterday's</strong>, and only alerting on what's genuinely <strong>new</strong>.</p>
-<pre><code class="language-python">#!/usr/bin/env python3
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
 """
 diff-recon.py — Compare today's subdomain list against the previous run,
 alerting only on genuinely new discoveries.
@@ -194,12 +208,12 @@ def main():
 
 if __name__ == "__main__":
     main()
-</code></pre>
-<pre><code class="language-bash">python3 diff-recon.py subs-yesterday.txt subs-today.txt
-</code></pre>
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">python3 diff-recon.py subs-yesterday.txt subs-today.txt
+</code></pre></div>
 <p>A newly-appeared subdomain is disproportionately likely to be an under-tested, freshly-deployed system — often the single highest-value signal in an entire ongoing recon pipeline, precisely because it hasn't yet been picked over by other hunters.</p>
-<h2>Wrapping it all into a scheduled pipeline</h2>
-<pre><code class="language-bash">#!/bin/bash
+<h2 id="wrapping-it-all-into-a-scheduled-pipeline">Wrapping it all into a scheduled pipeline</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">#!/bin/bash
 # recon-pipeline.sh — Full daily recon pipeline for a target domain
 
 set -euo pipefail
@@ -227,33 +241,33 @@ if [ -n "$PREV" ] &amp;&amp; [ -f "$PREV/subs.txt" ]; then
 fi
 
 echo "[+] Done. Results in $OUTDIR/"
-</code></pre>
-<pre><code class="language-bash"># Run daily via cron (recall Path 03.11's cron lesson):
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Run daily via cron (recall Path 03.11's cron lesson):
 0 3 * * * /home/kali/recon-pipeline.sh example.com &gt;&gt; /home/kali/recon.log 2&gt;&amp;1
-</code></pre>
+</code></pre></div>
 <p>This exact pattern — cron-scheduled, diffed, alerting only on genuine change — is precisely how experienced hunters sustain ongoing coverage across multiple programs without manually re-running everything from scratch every single day.</p>
-<h2>Notification integration — closing the loop without babysitting a terminal</h2>
+<h2 id="notification-integration-closing-the-loop-without-babysitting-a-terminal">Notification integration — closing the loop without babysitting a terminal</h2>
 <p>A pipeline that only writes results to a text file still requires you to remember to go look at it — the final piece that makes automation genuinely sustainable is pushing new findings somewhere you'll actually notice them, without needing to manually check in:</p>
-<pre><code class="language-bash"># Send a Slack/Discord webhook notification only when the diff script finds something new:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Send a Slack/Discord webhook notification only when the diff script finds something new:
 if [ -s new-findings.txt ]; then
     curl -s -X POST -H 'Content-type: application/json' \
       --data "{\"text\":\"New recon findings for $TARGET: $(cat new-findings.txt | wc -l) items\"}" \
       "$WEBHOOK_URL"
 fi
-</code></pre>
+</code></pre></div>
 <p>This closes the loop the diffing step opened: subdomain enumeration finds candidates, diffing filters down to what's genuinely new, and a notification makes sure that signal actually reaches you promptly rather than sitting silently in a log file on a cron-scheduled machine you only check once a week. For a target with real time-sensitivity — a newly-deployed subdomain is at its most under-tested in the first few days after appearing — the gap between "the pipeline found it" and "a human actually looked at it" is exactly where competitive advantage over other hunters lives.</p>
-<h2>Respecting scope and rate limits in automation</h2>
+<h2 id="respecting-scope-and-rate-limits-in-automation">Respecting scope and rate limits in automation</h2>
 <p>Recall Path 15.2's scope discipline — automation makes it dangerously easy to accidentally exceed a program's authorized scope or rate limits:</p>
-<pre><code class="language-bash"># Always filter discovered subdomains against the EXACT program scope
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Always filter discovered subdomains against the EXACT program scope
 # before running any active tooling against them:
 grep -f allowed-scope-patterns.txt all-subs.txt &gt; in-scope-subs.txt
 
 # Respect stated rate limits explicitly (recall Path 15.2's example: max 10 req/sec):
 ffuf -u https://FUZZ_HOST/FUZZ -w wordlist.txt -rate 10
 nuclei -l live.txt -rate-limit 10
-</code></pre>
+</code></pre></div>
 <p>Automated tools have no judgment of their own — the discipline and scope-awareness must be built into the pipeline itself, or enforced by careful manual review before any automated step runs against newly-discovered assets.</p>
-<h2>🧪 Lab — Build your own mini pipeline</h2>
+<h2 id="lab-build-your-own-mini-pipeline">🧪 Lab — Build your own mini pipeline</h2>
 <p>Using the program you shortlisted in Path 15.2's lab (only if its scope and policy explicitly permit automated scanning — always check this first):</p>
 <ol>
 <li>Run subdomain enumeration and combine results from at least two sources.</li>
@@ -263,14 +277,14 @@ nuclei -l live.txt -rate-limit 10
 </ol>
 <p>Even this modest pipeline represents genuine, sustainable bug bounty infrastructure — far beyond what most beginning hunters ever build, and a real differentiator in practice.</p>
 <p>Why is the "diff against previous run" step considered one of the highest-value parts of an ongoing recon pipeline, rather than just a nice-to-have convenience feature?</p>
-<details><summary>Show answer</summary>A newly-appeared subdomain or endpoint is disproportionately likely to be <strong>freshly deployed and under-tested</strong> — precisely the kind of target other hunters haven't yet discovered or picked over. Re-scanning the same, already-stable attack surface repeatedly wastes time rediscovering what's already been tested (by you or others); diffing surfaces exactly the new, high-opportunity signal automatically, letting you focus limited manual testing time where it's most likely to find something genuinely new.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A newly-appeared subdomain or endpoint is disproportionately likely to be <strong>freshly deployed and under-tested</strong> — precisely the kind of target other hunters haven't yet discovered or picked over. Re-scanning the same, already-stable attack surface repeatedly wastes time rediscovering what's already been tested (by you or others); diffing surfaces exactly the new, high-opportunity signal automatically, letting you focus limited manual testing time where it's most likely to find something genuinely new.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Recon pipeline</strong> — an automated, often scheduled sequence of recon tools feeding into each other.</li>
 <li><strong>Nuclei</strong> — a template-driven automated vulnerability scanner with thousands of community templates.</li>
 <li><strong>Diffing</strong> — comparing successive recon runs to surface only new discoveries.</li>
 <li><strong>Rate limiting</strong> — deliberately throttling automated tools to respect program policy and avoid disruption.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Broad-scope bug bounty programs require automation to achieve sustainable, ongoing coverage.</li>
 <li>A full pipeline chains subdomain enum → resolution → screenshotting → crawling → fuzzing → Nuclei scanning.</li>
@@ -287,7 +301,8 @@ nuclei -l live.txt -rate-limit 10
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">Burp Suite for bug bounty workflow</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">← Scope and legal boundaries</a><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">Burp Suite for bug bounty workflow →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

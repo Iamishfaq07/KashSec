@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Hunting IDOR</nav>
-    <div class="md" id="content"><article><h1>Hunting for IDOR &amp; access control bugs</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html" aria-current="page">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.8 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Hunting for IDOR &amp; access control bugs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-idor-is-a-bug-bounty-hunter-s-best-friend">Why IDOR is a bug bounty hunter's best friend</a></li><li><a href="#the-systematic-multi-account-methodology">The systematic multi-account methodology</a></li><li><a href="#where-to-systematically-look-a-comprehensive-checklist">Where to systematically look — a comprehensive checklist</a></li><li><a href="#testing-for-both-flavours-systematically">Testing for both flavours systematically</a></li><li><a href="#automating-id-enumeration-responsibly">Automating ID enumeration responsibly</a></li><li><a href="#predictable-vs-random-identifiers-a-related-adjacent-finding">Predictable vs random identifiers — a related, adjacent finding</a></li><li><a href="#graphql-specific-idor-hunting">GraphQL-specific IDOR hunting</a></li><li><a href="#indirect-idor-when-the-id-isn-t-obviously-an-id">Indirect IDOR — when the ID isn't obviously an ID</a></li><li><a href="#lab-full-idor-sweep-on-portswigger-your-shortlisted-program">🧪 Lab — Full IDOR sweep on PortSwigger + your shortlisted program</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Recall Path 11.1: Broken Access Control is the #1 OWASP category, and it's consistently one of the most-reported bug classes on every major bounty platform. This lesson turns Path 11.4's IDOR fundamentals into a systematic, repeatable hunting methodology.</p>
-<h2>Why IDOR is a bug bounty hunter's best friend</h2>
+<h2 id="why-idor-is-a-bug-bounty-hunter-s-best-friend">Why IDOR is a bug bounty hunter's best friend</h2>
 <ul>
 <li><strong>High frequency</strong> — genuinely common across nearly every application with multi-user data.</li>
 <li><strong>Low tooling barrier</strong> — no exotic tools required, mostly manual testing with Burp (which you already know from Path 11.2).</li>
 <li><strong>Clear, demonstrable impact</strong> — "I can see another user's private data" is immediately, viscerally understandable to any triager, unlike more abstract vulnerability classes.</li>
 <li><strong>Scales with account creation</strong> — most programs allow (even encourage) creating multiple test accounts specifically to test exactly this bug class.</li>
 </ul>
-<h2>The systematic multi-account methodology</h2>
+<h2 id="the-systematic-multi-account-methodology">The systematic multi-account methodology</h2>
 <p>The single most important habit: <strong>always test with two (or more) accounts of your own.</strong></p>
 <ol>
 <li>Create <strong>at least two</strong> separate accounts (many programs explicitly permit and expect this for exactly this kind of testing).</li>
@@ -138,7 +152,7 @@
 <li>Log in as <strong>Account B</strong>, and systematically attempt to access every one of Account A's resources <strong>directly</strong>, by ID, bypassing the normal UI navigation entirely.</li>
 <li>If a third privilege tier exists (admin, moderator, premium tier), repeat with Account C testing both directions — can a lower-privilege account reach higher-privilege functionality, and does higher-privilege functionality properly verify it's operating on data it's actually authorised for?</li>
 </ol>
-<h2>Where to systematically look — a comprehensive checklist</h2>
+<h2 id="where-to-systematically-look-a-comprehensive-checklist">Where to systematically look — a comprehensive checklist</h2>
 <p>Beyond the obvious URL-parameter IDOR from Path 11.4, sweep every one of these locations for <strong>every</strong> feature in an application:</p>
 <ul>
 <li><strong>URL path segments and query parameters</strong> — <code>/orders/1024</code>, <code>?user_id=42</code></li>
@@ -151,19 +165,19 @@
 <li><strong>"Duplicate" or "clone" features</strong> — cloning another user's object by referencing its ID, sometimes without checking source ownership</li>
 <li><strong>Password reset / invite tokens</strong> — are these truly random and unguessable, or sequential/predictable?</li>
 </ul>
-<h2>Testing for both flavours systematically</h2>
+<h2 id="testing-for-both-flavours-systematically">Testing for both flavours systematically</h2>
 <p>Recall Path 11.4's horizontal vs vertical distinction:</p>
-<pre><code class="language-bash"># Horizontal — same privilege level, different user's data:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Horizontal — same privilege level, different user's data:
 curl "https://example.com/api/orders/1024" -H "Cookie: session=ACCOUNT_B_SESSION"
 # (Order 1024 belongs to Account A — does Account B see it anyway?)
 
 # Vertical — lower privilege reaching higher-privilege functionality:
 curl -X DELETE "https://example.com/api/admin/users/42" -H "Cookie: session=REGULAR_USER_SESSION"
 # (Does a regular user's session succeed at an admin-only action?)
-</code></pre>
-<h2>Automating ID enumeration responsibly</h2>
+</code></pre></div>
+<h2 id="automating-id-enumeration-responsibly">Automating ID enumeration responsibly</h2>
 <p>Once you've confirmed the <em>pattern</em> manually (per Path 15.2's rate-limit discipline):</p>
-<pre><code class="language-python">#!/usr/bin/env python3
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
 """
 idor-scan.py — Sweep a range of IDs to check for IDOR, respecting
 program rate limits (adjust delay per program policy).
@@ -182,17 +196,17 @@ for invoice_id in range(1000, 1100):
     if r.status_code == 200 and invoice_id not in YOUR_OWN_IDS:
         print(f"[!] Potential IDOR: invoice {invoice_id} accessible — {len(r.text)} bytes")
     time.sleep(0.5)   # respect rate limits — always check program policy first
-</code></pre>
+</code></pre></div>
 <p><strong>Critical ethical note</strong>, directly extending Path 14.6's discipline: the moment you confirm access to <strong>real other users' data</strong> (not your own test accounts), <strong>stop immediately</strong> — do not continue enumerating or downloading further data. Note the pattern, take a screenshot/PoC of the <em>minimum</em> evidence needed, and report it right away. Continuing to sweep further "just to see how bad it is" crosses from responsible demonstration into actual data access exceeding what's necessary — exactly the line Path 14.6 and Path 15.4 both warned against.</p>
-<h2>Predictable vs random identifiers — a related, adjacent finding</h2>
+<h2 id="predictable-vs-random-identifiers-a-related-adjacent-finding">Predictable vs random identifiers — a related, adjacent finding</h2>
 <p>Even <em>without</em> a confirmed authorization bypass, <strong>sequential or predictable IDs</strong> are frequently worth reporting as a lower-severity finding in their own right (or as supporting evidence strengthening an IDOR report) — they make any future authorization bug trivially exploitable at scale. Compare:</p>
-<pre><code>Sequential (risky pattern):  /invoices/1024, /invoices/1025, /invoices/1026
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Sequential (risky pattern):  /invoices/1024, /invoices/1025, /invoices/1026
 Random UUID (safer pattern): /invoices/f47ac10b-58cc-4372-a567-0e02b2c3d479
-</code></pre>
+</code></pre></div>
 <p>Recall Path 11.4's defence-in-depth point: switching to unpredictable identifiers doesn't fix a missing authorization check by itself, but it substantially raises the bar for exploitation, and its absence is itself worth documenting.</p>
-<h2>GraphQL-specific IDOR hunting</h2>
+<h2 id="graphql-specific-idor-hunting">GraphQL-specific IDOR hunting</h2>
 <p>Given GraphQL's rising prevalence (Path 05.5):</p>
-<pre><code class="language-graphql"># A GraphQL query directly requesting another user's data by ID:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">graphql</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-graphql"># A GraphQL query directly requesting another user's data by ID:
 query {
   user(id: "1024") {
     email
@@ -200,25 +214,25 @@ query {
     creditCardLast4
   }
 }
-</code></pre>
+</code></pre></div>
 <p>If this query succeeds using Account B's authentication token, targeting Account A's ID, that's a GraphQL-flavoured IDOR/BOLA — test every resolver that accepts an ID argument this same systematic way.</p>
-<h2>Indirect IDOR — when the ID isn't obviously an ID</h2>
+<h2 id="indirect-idor-when-the-id-isn-t-obviously-an-id">Indirect IDOR — when the ID isn't obviously an ID</h2>
 <p>Not every access-control bug involves an obvious numeric identifier. <strong>Indirect IDOR</strong> happens when the vulnerable reference is disguised as something else — a filename that embeds a user's email address (<code>export_alice@example.com.pdf</code>), a base64-encoded string that decodes to a predictable internal ID, or a JWT (Path 11.8) whose payload itself contains a swappable user reference the server trusts without re-verifying ownership. These are systematically underreported precisely because they don't <em>look</em> like the classic <code>?id=1024</code> pattern beginners are trained to spot first — worth developing the habit of decoding and inspecting every opaque-looking token or filename you encounter during testing, rather than only sweeping obviously numeric parameters. A base64 string that decodes into readable JSON containing a user ID is functionally identical to a plain <code>?user_id=</code> parameter — it's just wearing a disguise.</p>
-<h2>🧪 Lab — Full IDOR sweep on PortSwigger + your shortlisted program</h2>
+<h2 id="lab-full-idor-sweep-on-portswigger-your-shortlisted-program">🧪 Lab — Full IDOR sweep on PortSwigger + your shortlisted program</h2>
 <ol>
 <li>Revisit <a href="https://portswigger.net/web-security/access-control">PortSwigger's Access Control labs</a> (from Path 11.4) — this time, deliberately practise the <strong>two-account methodology</strong> from this lesson on every lab, even ones that don't strictly require it, to build the habit.</li>
 <li>On the program you shortlisted in Path 15.2 (only if scope/policy explicitly permits creating multiple test accounts), create two accounts and systematically work through the comprehensive checklist above against every feature the application offers.</li>
 <li>Document every ID/reference you find using the Burp HTTP history review technique, building your own personal checklist of "features tested" vs "features still to test" for that specific target.</li>
 </ol>
 <p>While testing an IDOR pattern on a real bug bounty program, you successfully access what appears to be a real customer's private data (not your own test account). What's the correct immediate next action?</p>
-<details><summary>Show answer</summary><strong>Stop testing immediately</strong> — do not continue enumerating further IDs or exploring additional data. Capture only the minimum evidence needed to demonstrate the vulnerability (a single screenshot/response showing the access, without saving or exposing the actual customer's sensitive data further), and submit the report right away following Path 15.4's structure. This directly mirrors Path 14.6's "demonstrate, don't exfiltrate" principle — continuing to explore real user data beyond what's necessary to prove the bug crosses from responsible research into a genuine data privacy violation, regardless of good intentions.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Stop testing immediately</strong> — do not continue enumerating further IDs or exploring additional data. Capture only the minimum evidence needed to demonstrate the vulnerability (a single screenshot/response showing the access, without saving or exposing the actual customer's sensitive data further), and submit the report right away following Path 15.4's structure. This directly mirrors Path 14.6's "demonstrate, don't exfiltrate" principle — continuing to explore real user data beyond what's necessary to prove the bug crosses from responsible research into a genuine data privacy violation, regardless of good intentions.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Multi-account testing methodology</strong> — the systematic practice of using 2+ accounts to test every feature for access control flaws.</li>
 <li><strong>Horizontal / vertical IDOR</strong> — same-level vs cross-privilege-level unauthorized access (Path 11.4, revisited).</li>
 <li><strong>Predictable identifier</strong> — sequential or guessable IDs that lower the bar for exploitation even absent a confirmed bypass.</li>
 <li><strong>GraphQL resolver</strong> — the server-side function fulfilling a GraphQL query, each requiring its own authorization check.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>IDOR/access control bugs are high-frequency, low-tooling-barrier, and produce immediately understandable impact — ideal for bug bounty hunting.</li>
 <li>The multi-account methodology (create 2+ accounts, note every ID, cross-test access) is the core systematic technique.</li>
@@ -235,7 +249,8 @@ query {
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">Hunting XSS &amp; injection bugs</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/report-writing.html">← Reports that get paid</a><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">Hunting XSS &amp; injection bugs →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

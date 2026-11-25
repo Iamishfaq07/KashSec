@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,21 +119,35 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · What is virtualization?</nav>
-    <div class="md" id="content"><article><h1>What is virtualization?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html" aria-current="page">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.5 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is virtualization?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-core-idea">The core idea</a></li><li><a href="#why-this-is-perfect-for-learning-security">Why this is perfect for learning security</a></li><li><a href="#the-vocabulary">The vocabulary</a></li><li><a href="#type-1-vs-type-2-hypervisors">Type 1 vs Type 2 hypervisors</a></li><li><a href="#virtual-networking-modes-a-preview-of-a-setting-you-ll-configure-soon">Virtual networking modes — a preview of a setting you'll configure soon</a></li><li><a href="#containers-vs-virtual-machines-a-term-you-ll-hear-constantly-later">Containers vs. virtual machines — a term you'll hear constantly later</a></li><li><a href="#the-professional-habit">The professional habit</a></li><li><a href="#system-requirements-to-check">System requirements to check</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You need a place to practise where breaking things is safe and legal. <strong>Virtualization</strong> gives you exactly that: a disposable second computer you fully own, living inside your real one.</p>
-<h2>The core idea</h2>
+<h2 id="the-core-idea">The core idea</h2>
 <p><strong>Virtualization</strong> is a clever trick: running a whole second computer <em>inside</em> your real one, in a window. That simulated computer is called a <strong>virtual machine</strong> (VM). It has its own operating system, its own files, its own network settings — but it's really just software running on your actual machine.</p>
 <p><em>[Host, hypervisor, and guest VMs]</em></p>
-<h2>Why this is perfect for learning security</h2>
+<h2 id="why-this-is-perfect-for-learning-security">Why this is perfect for learning security</h2>
 <ul>
 <li><strong>It's safe.</strong> If you break the VM — infect it, misconfigure it, delete everything — your real computer is untouched. You just reset the VM.</li>
 <li><strong>It's isolated.</strong> Attacks and tools stay <em>inside</em> the VM's window and can't reach your real files (as long as you set the network correctly, which we'll cover).</li>
 <li><strong>It's free.</strong> The software that creates VMs costs nothing.</li>
 <li><strong>It's disposable and repeatable.</strong> Take a <strong>snapshot</strong> (a saved state) and jump back to it instantly, or throw a VM away and make a fresh one in minutes.</li>
 </ul>
-<h2>The vocabulary</h2>
+<h2 id="the-vocabulary">The vocabulary</h2>
 <ul>
 <li><strong>Hypervisor</strong> — the software that creates and runs virtual machines. The beginner-friendly free one is <strong>VirtualBox</strong> (by Oracle). Alternatives: VMware Workstation Player (free for personal use), Parallels (Mac), Hyper-V (Windows Pro), KVM (Linux).</li>
 <li><strong>Host</strong> — your real computer (the one running VirtualBox).</li>
@@ -141,13 +155,13 @@
 <li><strong>Snapshot</strong> — a saved photo of a VM's state you can restore later.</li>
 <li><strong>VM image</strong> — a downloadable pre-built VM (like the Kali OVA you'll use).</li>
 </ul>
-<h2>Type 1 vs Type 2 hypervisors</h2>
+<h2 id="type-1-vs-type-2-hypervisors">Type 1 vs Type 2 hypervisors</h2>
 <ul>
 <li><strong>Type 1 (bare-metal)</strong> — runs directly on the hardware, no host OS underneath. VMware ESXi, Hyper-V Server. Used in data centres.</li>
 <li><strong>Type 2 (hosted)</strong> — runs as an app on top of your normal OS. <strong>VirtualBox is Type 2.</strong> This is what you'll use.</li>
 </ul>
 <p>Type 2 is much easier to set up; Type 1 is more efficient but industrial.</p>
-<h2>Virtual networking modes — a preview of a setting you'll configure soon</h2>
+<h2 id="virtual-networking-modes-a-preview-of-a-setting-you-ll-configure-soon">Virtual networking modes — a preview of a setting you'll configure soon</h2>
 <p>When you create a VM, you'll choose how it connects to networks — a setting worth understanding conceptually now, since Path 16's cloud networking lesson and this course's own lab setups reference it constantly:</p>
 <ul>
 <li><strong>NAT</strong> — the VM can reach the internet, but your host and other devices can't directly reach <em>into</em> the VM. The default, and the safest choice for most learning labs.</li>
@@ -155,12 +169,12 @@
 <li><strong>Host-only</strong> — the VM can only talk to your host machine (and other host-only VMs), completely cut off from the wider internet — exactly the isolated setup Path 17's malware analysis lessons insist on for safely running untrusted samples.</li>
 </ul>
 <p>Choosing the right mode for the right task is a genuinely important habit: host-only for anything potentially dangerous (malware analysis), NAT for general safe practice, and bridged only when you specifically need the VM to look like an independent device on your real network.</p>
-<h2>Containers vs. virtual machines — a term you'll hear constantly later</h2>
+<h2 id="containers-vs-virtual-machines-a-term-you-ll-hear-constantly-later">Containers vs. virtual machines — a term you'll hear constantly later</h2>
 <p>You'll frequently hear "containers" (Docker, referenced throughout Path 16's containers/Kubernetes lab) mentioned alongside VMs — worth distinguishing now even briefly. A VM virtualizes an entire computer, including its own full operating system kernel, making it heavier but very strongly isolated. A <strong>container</strong> instead shares the host machine's kernel, packaging just an application and its dependencies — much lighter and faster to start, but with a thinner isolation boundary between container and host than a full VM provides. This tradeoff — VMs prioritize strong isolation, containers prioritize speed and efficiency — is exactly why Path 16's container security lab spends real time on container <em>escape</em> techniques: the isolation boundary, while real, is genuinely weaker than a full VM's.</p>
-<h2>The professional habit</h2>
+<h2 id="the-professional-habit">The professional habit</h2>
 <p>Real security professionals <em>never</em> run risky tools or open suspicious files on their real machine. They always use a VM. You're about to learn the exact same setup the pros use daily. <strong>Building this lab is a genuine milestone.</strong></p>
 <p>A VM is a sealed, transparent box on your desk. You can do anything inside the box — even set off a firework — and your desk stays clean. If the box gets wrecked, you grab a fresh identical box. That safety is what makes fearless learning possible.</p>
-<h2>System requirements to check</h2>
+<h2 id="system-requirements-to-check">System requirements to check</h2>
 <p>Before you install VirtualBox, make sure your machine can handle it:</p>
 <ul>
 <li><strong>RAM:</strong> 8 GB or more is comfortable. 4 GB works but tight.</li>
@@ -169,7 +183,7 @@
 <li>If you have less: use <strong>TryHackMe</strong> or <strong>Hack The Box</strong> in your browser instead. The whole course still works.</li>
 </ul>
 <p>In virtualization terms, what do we call your <em>real</em> computer, and what do we call the virtual machine running inside it?</p>
-<details><summary>Show answer</summary>Your real computer is the <strong>host</strong>; the virtual machine is the <strong>guest</strong>.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Your real computer is the <strong>host</strong>; the virtual machine is the <strong>guest</strong>.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Virtualization</strong> — running a computer inside a computer.</li>
 <li><strong>Virtual machine (VM)</strong> — the simulated computer.</li>
@@ -178,7 +192,7 @@
 <li><strong>Snapshot</strong> — a restorable saved state of a VM.</li>
 <li><strong>Type 1 / Type 2</strong> — bare-metal vs hosted hypervisor.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Virtualization runs a second computer (a VM) inside your real one.</li>
 <li>It's safe, isolated, free, and disposable — perfect for practice.</li>
@@ -194,7 +208,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/install-virtualbox.html">Install VirtualBox</a></p>
 <nav class="pager"><a href="/lesson/03-linux/linux-distros-for-security.html">← Choosing a Linux distro for security work</a><a href="/lesson/03-linux/install-virtualbox.html">Install VirtualBox →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

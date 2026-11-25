@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,46 +119,60 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · Elliptic Curve Cryptography</nav>
-    <div class="md" id="content"><article><h1>Elliptic Curve Cryptography</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html" aria-current="page">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.5 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Elliptic Curve Cryptography</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-an-elliptic-curve-actually-is-at-a-glance">What an elliptic curve actually is, at a glance</a></li><li><a href="#why-smaller-keys-matter-in-practice">Why smaller keys matter in practice</a></li><li><a href="#where-you-ll-actually-encounter-ecc">Where you'll actually encounter ECC</a></li><li><a href="#a-word-on-curve-choice-not-all-curves-are-equal">A word on curve choice — not all curves are equal</a></li><li><a href="#hands-on-lab-inspect-real-ecc-usage">🧪 Hands-on lab — inspect real ECC usage</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The asymmetric-encryption lesson covered RSA, built on the hardness of factoring large numbers. This lesson covers the other major approach in wide modern use — <strong>Elliptic Curve Cryptography (ECC)</strong> — built on a completely different hard math problem, and increasingly the default choice for new systems.</p>
 <p>:::</p>
-<h2>What an elliptic curve actually is, at a glance</h2>
+<h2 id="what-an-elliptic-curve-actually-is-at-a-glance">What an elliptic curve actually is, at a glance</h2>
 <p>An <strong>elliptic curve</strong> is a specific type of mathematical curve with a special property: given any two points on the curve, there's a well-defined way to "add" them together to get a third point, also on the curve. This "point addition" operation, repeated many times starting from a fixed public point, is easy to compute forward but extremely hard to reverse — you can easily compute "start at point G, add it to itself 47 times" but given only the starting point and the final result, recovering "47" is computationally infeasible at real-world key sizes. That asymmetry — easy forward, hard to reverse — is the exact same shape of hard problem RSA relies on with factoring, just built from different math.</p>
-<h2>Why smaller keys matter in practice</h2>
+<h2 id="why-smaller-keys-matter-in-practice">Why smaller keys matter in practice</h2>
 <p>A 256-bit ECC key provides roughly the same real-world security as a 3072-bit RSA key. This isn't a minor efficiency detail — smaller keys mean:</p>
 <ul>
 <li><strong>Faster computation</strong> — meaningfully less CPU work for every handshake, signature, and verification, which matters enormously at the scale of a server handling millions of connections</li>
 <li><strong>Smaller data to transmit</strong> — smaller certificates, smaller handshake messages, genuinely faster page loads at scale</li>
 <li><strong>Practical for constrained devices</strong> — IoT devices, smart cards, and mobile devices with limited processing power can run ECC where full-size RSA would be noticeably slower</li>
 </ul>
-<h2>Where you'll actually encounter ECC</h2>
+<h2 id="where-you-ll-actually-encounter-ecc">Where you'll actually encounter ECC</h2>
 <ul>
 <li><strong>ECDHE</strong> — the ephemeral Diffie-Hellman key exchange from the previous lesson, built on elliptic curves rather than the original modular-exponentiation approach, and now the standard in modern TLS</li>
 <li><strong>ECDSA / EdDSA</strong> — elliptic-curve digital signature algorithms, an alternative to RSA signatures covered in the digital-signatures lesson, used throughout SSH keys and increasingly TLS certificates</li>
 <li><strong>Passkeys</strong> — the passwordless authentication method from Path 00 generates elliptic-curve key pairs by default on most modern platforms</li>
 <li><strong>Cryptocurrency</strong> — Bitcoin and Ethereum both use ECDSA (specifically the secp256k1 curve) to sign transactions, which the blockchain-and-cryptocurrency lesson later in this path covers directly</li>
 </ul>
-<h2>A word on curve choice — not all curves are equal</h2>
+<h2 id="a-word-on-curve-choice-not-all-curves-are-equal">A word on curve choice — not all curves are equal</h2>
 <p>Not every elliptic curve is equally trustworthy. Some curves have publicly known, well-vetted parameters with no evidence of manipulation (<strong>Curve25519</strong> is widely regarded as one of the most trusted, designed specifically to avoid the kind of subtle implementation pitfalls older curves were vulnerable to); others, historically, have drawn suspicion over how their specific parameters were chosen, without full public justification. This is exactly why the applied-crypto lesson later in this path repeats a recurring theme: <strong>use well-vetted, standard, widely-reviewed implementations rather than choosing obscure parameters yourself.</strong></p>
 <p>:::challenge Compare key sizes
 A colleague argues that a system using 2048-bit RSA keys is automatically more secure than one using 256-bit ECC keys, purely because the number is bigger.</p>
 <details><summary>Hint</summary>Does "number of bits" mean the same thing across two completely different underlying mathematical problems?</details>
-<details><summary>Show answer</summary>This reasoning is incorrect, and it's a genuinely common misconception. Key size only makes sense as a security comparison *within* the same underlying algorithm family — RSA's hardness comes from factoring, ECC's comes from the elliptic curve discrete logarithm problem, and these problems don't get harder at the same rate as key size grows. In practice, a 256-bit ECC key provides security roughly comparable to a 3072-bit RSA key — meaning the 2048-bit RSA key in this scenario is actually somewhat *weaker*, not stronger, despite having a "bigger" number attached to it. Comparing raw bit counts across different algorithms is a meaningless comparison on its own.</details><h2>🧪 Hands-on lab — inspect real ECC usage</h2>
+<details><summary>Show answer</summary>This reasoning is incorrect, and it's a genuinely common misconception. Key size only makes sense as a security comparison *within* the same underlying algorithm family — RSA's hardness comes from factoring, ECC's comes from the elliptic curve discrete logarithm problem, and these problems don't get harder at the same rate as key size grows. In practice, a 256-bit ECC key provides security roughly comparable to a 3072-bit RSA key — meaning the 2048-bit RSA key in this scenario is actually somewhat *weaker*, not stronger, despite having a "bigger" number attached to it. Comparing raw bit counts across different algorithms is a meaningless comparison on its own.</details><h2 id="hands-on-lab-inspect-real-ecc-usage">🧪 Hands-on lab — inspect real ECC usage</h2>
 <p>Using a browser's developer tools (or an online SSL checker), inspect the certificate details of an HTTPS website you visit regularly, and identify whether it's using an RSA or ECC (often labeled ECDSA) key, and if ECC, which curve.</p>
 <ol>
 <li>What hard mathematical problem underlies elliptic curve cryptography's security?</li>
 <li>Why does a smaller ECC key provide comparable security to a much larger RSA key?</li>
 <li>Why does curve choice matter, and what does Curve25519 specifically get right?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Elliptic Curve Cryptography (ECC)</strong> — a public-key cryptography approach based on the algebraic structure of elliptic curves over finite fields.</li>
 <li><strong>ECDSA / EdDSA</strong> — elliptic-curve digital signature algorithms.</li>
 <li><strong>Curve25519</strong> — a widely trusted, well-vetted elliptic curve designed to avoid common implementation pitfalls.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>ECC provides equivalent security to RSA using dramatically smaller keys, built on a completely different hard math problem (the elliptic curve discrete logarithm problem, rather than factoring). That efficiency is exactly why it's become the modern default across TLS, SSH, passkeys, and cryptocurrency — but, as with all cryptography, curve choice matters: well-vetted, standard curves like Curve25519 are the safe default, and rolling your own curve parameters is squarely in "don't do this yourself" territory.</p>
 <h3>References</h3>
 <ul>
@@ -166,7 +180,8 @@ A colleague argues that a system using 2048-bit RSA keys is automatically more s
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/06-crypto-fundamentals/hashing-explained.html">Hashing Explained</a></p>
 <nav class="pager"><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html">← Key Exchange &amp; Diffie-Hellman</a><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">Hashing Explained →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

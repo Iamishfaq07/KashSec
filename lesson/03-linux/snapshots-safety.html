@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Snapshots &amp; safety</nav>
-    <div class="md" id="content"><article><h1>Snapshots &amp; lab safety</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html" aria-current="page">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.8 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Snapshots &amp; lab safety</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-safety-matters-even-in-a-lab">Why safety matters — even in a lab</a></li><li><a href="#snapshots-undo-forever">Snapshots — undo, forever</a></li><li><a href="#network-modes-where-does-your-vm-talk-to">Network modes — where does your VM talk to?</a></li><li><a href="#configure-a-host-only-network">Configure a host-only network</a></li><li><a href="#managing-snapshots-well">Managing snapshots well</a></li><li><a href="#golden-rules-of-a-safe-home-lab">Golden rules of a safe home lab</a></li><li><a href="#lab-set-up-a-two-adapter-kali">🧪 Lab — Set up a two-adapter Kali</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've got a Kali VM. Before you point it at anything, spend ten minutes on the two habits that separate a professional's lab from a beginner's mess: <strong>snapshots</strong> and <strong>network isolation</strong>.</p>
-<h2>Why safety matters — even in a lab</h2>
+<h2 id="why-safety-matters-even-in-a-lab">Why safety matters — even in a lab</h2>
 <ul>
 <li>You'll download and run tools whose behaviour you don't fully understand yet.</li>
 <li>Some deliberately-vulnerable targets you'll practise on (Metasploitable, DVWA) are <em>actually</em> insecure — you don't want them exposed to your real network.</li>
@@ -131,7 +145,7 @@
 <li>A misconfigured tool run against the wrong target is a career-ending mistake.</li>
 </ul>
 <p>Snapshots and network isolation cost minutes. Not using them can cost days.</p>
-<h2>Snapshots — undo, forever</h2>
+<h2 id="snapshots-undo-forever">Snapshots — undo, forever</h2>
 <p>A <strong>snapshot</strong> is a saved photo of the VM's state — RAM, disk, everything. You can restore it in seconds to the exact moment you took it. Think Git commits, but for whole machines.</p>
 <h3>When to take snapshots</h3>
 <ul>
@@ -146,7 +160,7 @@
 <p>Use <code>date-purpose</code> style names, e.g. <code>2026-01-15_before-msf-lab</code>. Future-you will thank present-you when there are 20 snapshots to sort through.</p>
 <h3>Snapshots eat disk</h3>
 <p>Each snapshot stores the differences from the parent. Ten snapshots on a VM you've been changing heavily can easily use 20–30 GB. Delete old ones (<strong>Delete</strong> in the Snapshots panel) to reclaim space. Deleting merges changes into the parent, so you don't lose newer state.</p>
-<h2>Network modes — where does your VM talk to?</h2>
+<h2 id="network-modes-where-does-your-vm-talk-to">Network modes — where does your VM talk to?</h2>
 <p>VirtualBox offers several network modes. The two that matter most:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -196,16 +210,16 @@
 </ol>
 <p><em>[Safe lab topology]</em></p>
 <p>You can add <strong>two adapters</strong> to Kali: adapter 1 as Host-only (for talking to targets), adapter 2 as NAT (for updates and downloads from the internet). Best of both worlds.</p>
-<h2>Configure a host-only network</h2>
+<h2 id="configure-a-host-only-network">Configure a host-only network</h2>
 <ol>
 <li>VirtualBox Manager → <strong>File → Tools → Network Manager</strong>.</li>
 <li><strong>Host-only Networks</strong> tab → <strong>Create</strong>. Note the network name (e.g., <code>vboxnet0</code>) and the IP range it gives out (usually <code>192.168.56.0/24</code>).</li>
 <li>For each VM: <strong>Settings → Network → Adapter 1</strong> → <em>Attached to:</em> Host-only Adapter → pick the one you just made.</li>
 </ol>
 <p>Now those VMs form a private ethernet segment. Kali and your target VM can scan and attack each other; the outside world can't see either.</p>
-<h2>Managing snapshots well</h2>
+<h2 id="managing-snapshots-well">Managing snapshots well</h2>
 <p>A few practical habits that save real frustration later: <strong>name snapshots descriptively</strong> (<code>before-privesc-attempt</code>, not <code>snapshot 3</code>) so you can actually find the right restore point weeks later; <strong>snapshots consume real disk space</strong>, since each one stores the differences from the previous state — an old VM with dozens of forgotten snapshots can quietly consume tens of gigabytes; and <strong>snapshot chains have a direction</strong> — restoring an old snapshot discards everything that happened after it, so always double-check which snapshot you're restoring before confirming, since there's no "undo the restore" once other snapshots depending on that history are gone.</p>
-<h2>Golden rules of a safe home lab</h2>
+<h2 id="golden-rules-of-a-safe-home-lab">Golden rules of a safe home lab</h2>
 <ol>
 <li><strong>Vulnerable VMs never go on Bridged mode.</strong> They shouldn't be reachable from anywhere but Kali.</li>
 <li><strong>Snapshot before every experiment.</strong></li>
@@ -214,7 +228,7 @@
 <li><strong>Reset target VMs regularly</strong> — they get progressively "dirty" as you attack them.</li>
 </ol>
 <p>Metasploitable, DVWA, and the like are real machines with real, exploitable flaws. If they touch the internet, they will be attacked by random scanners within minutes and become someone else's foothold. Always keep them on Host-only or Internal.</p>
-<h2>🧪 Lab — Set up a two-adapter Kali</h2>
+<h2 id="lab-set-up-a-two-adapter-kali">🧪 Lab — Set up a two-adapter Kali</h2>
 <ol>
 <li>Shut down Kali if running.</li>
 <li>In VirtualBox Manager → Kali → <strong>Settings → Network</strong>.</li>
@@ -225,14 +239,14 @@
 </ol>
 <p>You're now set up like a professional. Every future lesson in this course assumes you can get here.</p>
 <p>Which VirtualBox network mode puts your VM on your real home LAN alongside your family's devices — and why is that usually a bad idea for lab work?</p>
-<details><summary>Show answer</summary><strong>Bridged.</strong> It's bad because your lab VM (or a vulnerable target VM) becomes reachable to every device on your home network — and can reach them back. That defeats the whole purpose of an isolated lab and turns your Kali into a threat to your household.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Bridged.</strong> It's bad because your lab VM (or a vulnerable target VM) becomes reachable to every device on your home network — and can reach them back. That defeats the whole purpose of an isolated lab and turns your Kali into a threat to your household.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Snapshot</strong> — a restorable saved state of a VM.</li>
 <li><strong>NAT / Host-only / Bridged / Internal</strong> — VirtualBox network modes.</li>
 <li><strong>Two-adapter setup</strong> — Host-only for targets + NAT for internet.</li>
 <li><strong>Metasploitable / DVWA</strong> — deliberately vulnerable practice targets.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Snapshots are your undo button — take them liberally.</li>
 <li>Use Host-only or Internal networks for vulnerable VMs; never Bridged.</li>
@@ -248,7 +262,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/terminal-basics.html">Meet the terminal</a></p>
 <nav class="pager"><a href="/lesson/03-linux/install-kali.html">← Install Kali Linux</a><a href="/lesson/03-linux/terminal-basics.html">Meet the terminal →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

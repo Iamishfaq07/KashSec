@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,16 +119,30 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · Analytics &amp; Monitoring for Zero Trust</nav>
-    <div class="md" id="content"><article><h1>Analytics &amp; Monitoring for Zero Trust</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html" aria-current="page">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.14 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Analytics &amp; Monitoring for Zero Trust</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-single-signal-decisions-aren-t-enough">Why single-signal decisions aren't enough</a></li><li><a href="#user-and-entity-behavior-analytics-ueba">User and Entity Behavior Analytics (UEBA)</a></li><li><a href="#what-feeds-the-analytics-layer">What feeds the analytics layer</a></li><li><a href="#hands-on-lab-design-a-correlation-rule">🧪 Hands-on lab — design a correlation rule</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every control in this path — identity, device, network, application, data — generates signal. This lesson covers the piece that ties them together: the analytics layer that turns those separate signals into the risk-based decisions the continuous-verification lesson described.</p>
 <p>:::</p>
-<h2>Why single-signal decisions aren't enough</h2>
+<h2 id="why-single-signal-decisions-aren-t-enough">Why single-signal decisions aren't enough</h2>
 <p>A login from an unfamiliar country isn't automatically malicious — plenty of legitimate travel produces exactly that signal. A large data export isn't automatically malicious either — some jobs require it routinely. Evaluated in isolation, most individual signals are too noisy to act on confidently. Evaluated <em>together</em>, an unfamiliar-location login followed shortly by an unusual data export from an account that's never done either before is a very different picture — and building that combined picture requires an analytics layer, not a set of independent alerting rules.</p>
-<h2>User and Entity Behavior Analytics (UEBA)</h2>
+<h2 id="user-and-entity-behavior-analytics-ueba">User and Entity Behavior Analytics (UEBA)</h2>
 <p><strong>UEBA</strong> builds a behavioral baseline for every user and entity (including the non-human service identities from the API-security lesson) — normal login times, normal data access volume, normal application usage — and flags deviations from that individual baseline, rather than comparing everyone against one fixed, generic rule. This directly extends the continuous-verification lesson's adaptive risk scoring: UEBA is frequently the engine actually computing that risk score behind the scenes, using inputs from every other pillar this path has covered.</p>
-<h2>What feeds the analytics layer</h2>
+<h2 id="what-feeds-the-analytics-layer">What feeds the analytics layer</h2>
 <ul>
 <li><strong>Identity signals</strong> — login location, time, device used, MFA method, from the identity-as-perimeter lesson</li>
 <li><strong>Device posture signals</strong> — compliance state, patch level, from the device-trust-posture lesson</li>
@@ -140,26 +154,27 @@
 <p>:::challenge Correlate the signals
 Three individually unremarkable events occur within twenty minutes: (1) a login from a new device that passes MFA, (2) a device posture check that comes back "compliant" but with an unusually old patch report timestamp, (3) an attempt to access a customer database the user has never touched before.</p>
 <details><summary>Hint</summary>Would any single one of these three events alone justify blocking the session? What changes when an analytics layer considers all three together?</details>
-<details><summary>Show answer</summary>Individually, none of these three events would typically justify blocking access — new devices happen, slightly stale posture reports happen, and job roles genuinely change. Correlated together by a UEBA-style analytics layer, the combination is a meaningfully different signal: a new device, with a posture check that's technically compliant but suspiciously stale (worth investigating on its own), immediately followed by access to a sensitive resource this specific user has never touched. This is exactly the kind of composite risk score the continuous-verification lesson described being used for step-up authentication or a temporary data-access restriction — not because any one signal is damning, but because the combination deviates sharply from this user's established baseline.</details><h2>🧪 Hands-on lab — design a correlation rule</h2>
+<details><summary>Show answer</summary>Individually, none of these three events would typically justify blocking access — new devices happen, slightly stale posture reports happen, and job roles genuinely change. Correlated together by a UEBA-style analytics layer, the combination is a meaningfully different signal: a new device, with a posture check that's technically compliant but suspiciously stale (worth investigating on its own), immediately followed by access to a sensitive resource this specific user has never touched. This is exactly the kind of composite risk score the continuous-verification lesson described being used for step-up authentication or a temporary data-access restriction — not because any one signal is damning, but because the combination deviates sharply from this user's established baseline.</details><h2 id="hands-on-lab-design-a-correlation-rule">🧪 Hands-on lab — design a correlation rule</h2>
 <p>Pick two signal types from different pillars (for example, an identity signal and a data signal). Write a one-sentence correlation rule that would flag a session as elevated risk only when <em>both</em> signals are present together, and explain why neither alone should trigger the same response.</p>
 <ol>
 <li>Why are single-signal alerts often too noisy to act on confidently by themselves?</li>
 <li>What does UEBA baseline behavior <em>against</em>, and why does that matter compared to a single fixed rule for all users?</li>
 <li>Why is the analytics layer described as "connective tissue" between the five Zero Trust pillars rather than a pillar of its own?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>UEBA (User and Entity Behavior Analytics)</strong> — analytics that build an individual behavioral baseline and flag deviations from it, for both human users and non-human service identities</li>
 <li><strong>Composite risk score</strong> — a risk evaluation combining multiple signals across pillars, rather than any single signal in isolation</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>The analytics layer is what turns Zero Trust's separate identity, device, network, application, and data controls into a coordinated system rather than a collection of independently configured pieces — correlating individually weak, noisy signals into the composite risk scores that drive the continuous, adaptive access decisions this entire path has been building toward. UEBA's individual behavioral baselining is the typical engine behind this correlation, and its maturity is one of the clearest real-world markers of how genuinely integrated — versus merely deployed — a Zero Trust architecture actually is.</p>
 <h3>References</h3>
 <ul>
 <li><a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207 — Zero Trust Architecture</a> — covers the policy engine's role in synthesizing signals across trust algorithm inputs</li>
 </ul>
 <nav class="pager"><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">← Zero Trust Maturity Models</a><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">Common Zero Trust Pitfalls →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

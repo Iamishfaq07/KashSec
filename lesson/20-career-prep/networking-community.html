@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/20-career-prep/">Path 20 — Career Prep</a> · Networking &amp; community</nav>
-    <div class="md" id="content"><article><h1>Networking &amp; community</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 20: Career Prep</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/20-career-prep/building-resume.html">20.1 Building your security resume</a></li><li><a href="/lesson/20-career-prep/linkedin-optimization.html">20.2 LinkedIn Optimization for Security Roles</a></li><li><a href="/lesson/20-career-prep/certifications-roadmap.html">20.3 Certifications that actually help</a></li><li><a href="/lesson/20-career-prep/entry-level-vs-experienced-paths.html">20.4 Entry-Level vs. Experienced Career Paths</a></li><li><a href="/lesson/20-career-prep/github-portfolio.html">20.5 Building projects &amp; GitHub portfolio</a></li><li><a href="/lesson/20-career-prep/writing-technical-blog-posts.html">20.6 Writing Technical Blog Posts</a></li><li><a href="/lesson/20-career-prep/job-search.html">20.7 Job search strategy</a></li><li><a href="/lesson/20-career-prep/navigating-recruiters-and-referrals.html">20.8 Navigating Recruiters &amp; Referrals</a></li><li><a href="/lesson/20-career-prep/interview-prep.html">20.9 Interview preparation</a></li><li><a href="/lesson/20-career-prep/salary-negotiation.html">20.10 Salary Negotiation</a></li><li><a href="/lesson/20-career-prep/networking-community.html" aria-current="page">20.11 Networking &amp; community</a></li><li><a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">20.12 Mentorship &amp; Imposter Syndrome</a></li><li><a href="/lesson/20-career-prep/first-90-days.html">20.13 Your first 90 days in a security job</a></li><li><a href="/lesson/20-career-prep/career-growth-after-year-one.html">20.14 Career Growth After Year One</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/20-career-prep/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 20: Career Prep</a> &nbsp;·&nbsp; Sub-lesson 20.11 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Networking &amp; community</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-community-matters-more-in-security-than-in-most-fields">Why community matters more in security than in most fields</a></li><li><a href="#where-to-actually-engage">Where to actually engage</a></li><li><a href="#how-to-engage-well-the-part-most-people-get-wrong">How to engage well (the part most people get wrong)</a></li><li><a href="#introversion-and-community-building-it-doesn-t-require-being-loud">Introversion and community-building — it doesn't require being loud</a></li><li><a href="#building-relationships-not-just-contacts">Building relationships, not just contacts</a></li><li><a href="#hands-on-lab-start-building-your-presence">🧪 Hands-on lab — start building your presence</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Security is an unusually community-driven field — a huge share of junior hires, mentorship, and even bug bounty collaboration happens through relationships built well before any job application exists. This lesson covers how to build a genuine presence in the community, and why "networking" here means something quite different from awkward small talk at a conference.</p>
-<h2>Why community matters more in security than in most fields</h2>
+<h2 id="why-community-matters-more-in-security-than-in-most-fields">Why community matters more in security than in most fields</h2>
 <p>Security professionals share write-ups, tools, and CTF solutions openly, more so than in many other tech fields — a strong open-source and community culture. This means visibility compounds: someone who consistently shares useful things, asks thoughtful questions, and helps others gets <em>known</em> over time, which translates into real opportunities that never appear on a job board at all.</p>
-<h2>Where to actually engage</h2>
+<h2 id="where-to-actually-engage">Where to actually engage</h2>
 <ul>
 <li><strong>Discord servers</strong> — many active, beginner-friendly security and CTF communities exist (TryHackMe's and Hack The Box's official servers are large, welcoming starting points). Real-time discussion, help with stuck challenges, and genuine friendships form here.</li>
 <li><strong>Reddit</strong> — r/cybersecurity, r/netsec, r/AskNetsec, and r/bugbounty are active, informative communities for both questions and staying current on industry news.</li>
@@ -133,7 +147,7 @@
 <li><strong>LinkedIn</strong> — less real-time than Discord/X, but valuable for professional visibility; thoughtful comments on others' posts (not just likes) get noticed.</li>
 <li><strong>Local meetups and conferences</strong> — DEF CON groups (DC groups), BSides events (regional, low-cost security conferences), and OWASP local chapters exist in most major cities and are far more accessible and beginner-friendly than their names might suggest.</li>
 </ul>
-<h2>How to engage well (the part most people get wrong)</h2>
+<h2 id="how-to-engage-well-the-part-most-people-get-wrong">How to engage well (the part most people get wrong)</h2>
 <p>Cold-messaging someone you've never interacted with, immediately asking for a referral or job lead, has a low success rate and can come across as purely transactional. Community-building works the other way around: be genuinely helpful and present first, and opportunities tend to follow naturally as people get to know your work and character.</p>
 <ul>
 <li><strong>Be genuinely helpful first.</strong> Answer a beginner's question you know the answer to. Share a useful resource you found. Small, consistent contributions compound far more than occasional grand gestures.</li>
@@ -141,12 +155,12 @@
 <li><strong>Ask good questions.</strong> A specific, well-researched question ("I've tried X and Y for this SSRF bypass and both failed with this exact error — any ideas?") gets far better engagement and respect than a vague "how do I hack websites?"</li>
 <li><strong>Give credit generously.</strong> If someone's write-up or tool helped you solve something, say so publicly. This is both good etiquette and quietly builds your own reputation as someone worth collaborating with.</li>
 </ul>
-<h2>Introversion and community-building — it doesn't require being loud</h2>
+<h2 id="introversion-and-community-building-it-doesn-t-require-being-loud">Introversion and community-building — it doesn't require being loud</h2>
 <p>A common, understandable worry: "I'm not a naturally outgoing person, does that rule out building a real community presence?" It doesn't. Community engagement in security skews heavily toward <em>written</em> contribution — a thoughtful GitHub issue comment, a well-researched forum question, a technical write-up — none of which requires the real-time verbal confidence that conferences or meetups demand. Many well-known, well-respected practitioners in this field built their entire reputation through consistent written contribution alone, rarely or never attending in-person events at all. If in-person networking genuinely drains you, lean into the asynchronous channels (Discord threads you can compose thoughtfully rather than respond to instantly, GitHub, technical blogging) where the same underlying principle — genuine, consistent, helpful contribution — works exactly as well without requiring extroversion as a prerequisite.</p>
-<h2>Building relationships, not just contacts</h2>
+<h2 id="building-relationships-not-just-contacts">Building relationships, not just contacts</h2>
 <p>The word "networking" often conjures an image of collecting business cards — the reality that actually works is closer to making a handful of genuine professional friendships over time. Regularly interacting with the same handful of people in a Discord server or on Twitter, being consistently helpful and present, naturally builds real relationships far more effectively than an aggressive one-time outreach campaign ever will.</p>
 <p>Rather than cold-messaging "will you be my mentor?" (which can feel like a big, awkward ask to a stranger), engage genuinely with someone whose work you admire over time — ask a specific, well-thought-out question about something they posted, or share a thoughtful take on their write-up. Many real mentoring relationships in this field grow organically out of exactly this kind of low-pressure, repeated interaction.</p>
-<h2>🧪 Hands-on lab — start building your presence</h2>
+<h2 id="hands-on-lab-start-building-your-presence">🧪 Hands-on lab — start building your presence</h2>
 <ol>
 <li>Join two communities from the list above that genuinely match your interests (e.g., a CTF-focused Discord and r/AskNetsec).</li>
 <li>Introduce yourself in at least one — briefly mention what you're learning (referencing this course is completely fair game) and what you're currently working on or stuck on.</li>
@@ -154,13 +168,13 @@
 <li>Answer one beginner's question somewhere you're capable of answering confidently — teaching reinforces your own understanding and starts building your reputation simultaneously.</li>
 </ol>
 <p>Why does "being genuinely helpful first" tend to produce better long-term career outcomes in security than directly asking contacts for job leads or referrals?</p>
-<details><summary>Show answer</summary>Security's community culture runs heavily on reputation built through consistent, visible contribution — write-ups, tool-sharing, and helping others in real time. When you're genuinely helpful over time, people form an organic, positive impression of both your skill and your character before any job-related conversation even happens, which makes a later referral or introduction feel natural and low-risk for the person making it. Leading with a direct ask to someone who doesn't know you yet, by contrast, gives them nothing to base that trust on — it reads as transactional, and most people are naturally hesitant to vouch for or refer someone they have no real basis to vouch for. Helpfulness-first builds the trust that later makes direct opportunities possible.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Security's community culture runs heavily on reputation built through consistent, visible contribution — write-ups, tool-sharing, and helping others in real time. When you're genuinely helpful over time, people form an organic, positive impression of both your skill and your character before any job-related conversation even happens, which makes a later referral or introduction feel natural and low-risk for the person making it. Leading with a direct ask to someone who doesn't know you yet, by contrast, gives them nothing to base that trust on — it reads as transactional, and most people are naturally hesitant to vouch for or refer someone they have no real basis to vouch for. Helpfulness-first builds the trust that later makes direct opportunities possible.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>BSides</strong> — regional, low-cost, community-run security conferences held in most major cities worldwide.</li>
 <li><strong>DC groups</strong> — local DEF CON-affiliated meetup groups.</li>
 <li><strong>Write-up</strong> — a public walkthrough of how a CTF challenge or bug bounty finding was solved.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Security's community culture is unusually open and collaborative — visibility and reputation compound over time.</li>
 <li>Engage across Discord, Reddit, X/Twitter, LinkedIn, and local meetups/conferences depending on what fits you.</li>
@@ -174,7 +188,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">Mentorship &amp; Imposter Syndrome</a></p>
 <nav class="pager"><a href="/lesson/20-career-prep/salary-negotiation.html">← Salary Negotiation</a><a href="/lesson/20-career-prep/mentorship-and-imposter-syndrome.html">Mentorship &amp; Imposter Syndrome →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

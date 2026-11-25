@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,11 +119,25 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/10-fundamentals/">Path 10 — Cybersecurity Fundamentals</a> · Attackers &amp; the kill chain</nav>
-    <div class="md" id="content"><article><h1>Attackers &amp; the kill chain</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 10: Cybersecurity Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/10-fundamentals/cia-triad.html">10.1 The CIA triad</a></li><li><a href="/lesson/10-fundamentals/defense-in-depth-basics.html">10.2 Defense in depth</a></li><li><a href="/lesson/10-fundamentals/threats-risk.html">10.3 Threats, vulns &amp; risk</a></li><li><a href="/lesson/10-fundamentals/security-controls-types.html">10.4 Types of security controls</a></li><li><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">10.5 Vulnerability Management Basics</a></li><li><a href="/lesson/10-fundamentals/attackers-kill-chain.html" aria-current="page">10.6 Attackers &amp; the kill chain</a></li><li><a href="/lesson/10-fundamentals/insider-threats.html">10.7 Insider Threats</a></li><li><a href="/lesson/10-fundamentals/malware.html">10.8 Malware families</a></li><li><a href="/lesson/10-fundamentals/supply-chain-security-basics.html">10.9 Supply Chain Security Basics</a></li><li><a href="/lesson/10-fundamentals/passwords-hashing.html">10.10 Passwords &amp; hashing</a></li><li><a href="/lesson/10-fundamentals/phishing.html">10.11 Phishing &amp; social eng.</a></li><li><a href="/lesson/10-fundamentals/security-policies-awareness.html">10.12 Security Policies &amp; Awareness Training</a></li><li><a href="/lesson/10-fundamentals/protect-yourself.html">10.13 MFA, updates, backups</a></li><li><a href="/lesson/10-fundamentals/incident-response-basics.html">10.14 Incident Response Basics</a></li><li><a href="/lesson/10-fundamentals/business-continuity-disaster-recovery.html">10.15 Business Continuity &amp; Disaster Recovery</a></li><li><a href="/lesson/10-fundamentals/physical-security-basics.html">10.16 Physical Security Basics</a></li><li><a href="/lesson/10-fundamentals/frameworks.html">10.17 Frameworks &amp; compliance</a></li><li><a href="/lesson/10-fundamentals/security-metrics-kpis.html">10.18 Security Metrics &amp; KPIs</a></li><li><a href="/lesson/10-fundamentals/risk-assessment-lab.html">10.19 Risk Assessment Lab</a></li><li><a href="/lesson/10-fundamentals/social-engineering-lab.html">10.20 Social Engineering Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/10-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 10: Cybersecurity Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 10.6 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Attackers &amp; the kill chain</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-cyber-kill-chain">The Cyber Kill Chain</a></li><li><a href="#mitre-att-ck-the-modern-detailed-successor">MITRE ATT&amp;CK — the modern, detailed successor</a></li><li><a href="#the-attacker-s-actual-toolkit-by-stage">The attacker's actual toolkit, by stage</a></li><li><a href="#attacker-motivations-revisited">Attacker motivations, revisited</a></li><li><a href="#living-off-the-land-a-key-modern-concept">&quot;Living off the land&quot; — a key modern concept</a></li><li><a href="#the-unified-kill-chain-bridging-both-models">The Unified Kill Chain — bridging both models</a></li><li><a href="#detection-opportunities-at-every-stage">Detection opportunities at every stage</a></li><li><a href="#where-you-fit-in-as-a-beginner">Where you fit in as a beginner</a></li><li><a href="#lab-map-a-real-breach-report">🧪 Lab — Map a real breach report</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Real attacks aren't a single dramatic moment — they're a sequence of stages, each with its own techniques and its own defensive opportunities. Understanding this sequence is one of the most valuable mental models in all of security.</p>
-<h2>The Cyber Kill Chain</h2>
+<h2 id="the-cyber-kill-chain">The Cyber Kill Chain</h2>
 <p>Developed by Lockheed Martin, this is the classic 7-stage model of how an intrusion unfolds:</p>
 <ol>
 <li><strong>Reconnaissance</strong> — the attacker researches the target: employee names on LinkedIn, technologies in use, exposed services, public breach data. (This is exactly what Path 11 and Path 15 teach you to do — ethically, with permission.)</li>
@@ -135,11 +149,11 @@
 <li><strong>Actions on Objectives</strong> — the attacker does what they came for: steal data, deploy ransomware, pivot to other systems, sabotage.</li>
 </ol>
 <p><strong>The defensive insight:</strong> breaking the chain at <em>any single link</em> stops the whole attack. This is why defence-in-depth (Path 10.7) matters so much — you don't need one perfect control, you need enough friction at enough stages.</p>
-<h2>MITRE ATT&amp;CK — the modern, detailed successor</h2>
+<h2 id="mitre-att-ck-the-modern-detailed-successor">MITRE ATT&amp;CK — the modern, detailed successor</h2>
 <p>The Kill Chain is a great mental model, but real defenders today mostly use <strong>MITRE ATT&amp;CK</strong> — a much more detailed, continuously-updated knowledge base of real-world attacker techniques, organised by <strong>tactic</strong> (the "why") and <strong>technique</strong> (the "how").</p>
 <p>ATT&amp;CK's tactics (roughly matching and expanding on the Kill Chain): Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact.</p>
 <p>Every real technique has a page with detection ideas, mitigations, and real-world examples of which threat groups use it. Professionals reference ATT&amp;CK IDs like <code>T1566</code> (Phishing) constantly in reports and tooling — you'll see it throughout your career.</p>
-<h2>The attacker's actual toolkit, by stage</h2>
+<h2 id="the-attacker-s-actual-toolkit-by-stage">The attacker's actual toolkit, by stage</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -176,22 +190,22 @@
 <td>Data exfiltration, ransomware deployment, destruction, further lateral movement</td>
 </tr>
 </tbody></table></div>
-<h2>Attacker motivations, revisited</h2>
+<h2 id="attacker-motivations-revisited">Attacker motivations, revisited</h2>
 <p>From Path 10.2, but worth reinforcing here with the kill chain lens: motivation shapes <em>which stages get the most investment</em>. A financially-motivated criminal group races through recon to get to ransomware deployment fast. A nation-state APT might spend <em>months</em> in the "installation" and "C2" stages, staying quiet, expanding access, before ever touching their real objective.</p>
-<h2>"Living off the land" — a key modern concept</h2>
+<h2 id="living-off-the-land-a-key-modern-concept">"Living off the land" — a key modern concept</h2>
 <p>Modern attackers increasingly avoid dropping obvious malware, instead using tools <em>already present</em> on the system (PowerShell, WMI, legitimate admin tools) to blend into normal activity and evade detection. This is called <strong>LOLBins</strong> (Living Off the Land Binaries) — you'll meet this concept again in Path 16 (privilege escalation uses many of the same "already there" tools).</p>
-<h2>The Unified Kill Chain — bridging both models</h2>
+<h2 id="the-unified-kill-chain-bridging-both-models">The Unified Kill Chain — bridging both models</h2>
 <p>A more recent model worth knowing about, the <strong>Unified Kill Chain</strong>, was built specifically to address a real weakness in the original 7-stage model: the Lockheed Martin chain treats an intrusion as one straight line, but real breaches — especially the patient, sophisticated ones — loop back through reconnaissance, exploitation, and lateral movement <em>repeatedly</em> as the attacker expands their foothold across a network. The Unified Kill Chain models this as 18 phases across three broader groups (In, Through, Out), explicitly capturing the "attacker moves from one compromised machine deeper into the network, then repeats earlier stages against the new target" pattern that Path 16's lateral movement material covers hands-on. You don't need to memorise all 18 phases — the point worth internalising is that real intrusions are rarely as linear as the simplified 7-stage diagram suggests.</p>
-<h2>Detection opportunities at every stage</h2>
+<h2 id="detection-opportunities-at-every-stage">Detection opportunities at every stage</h2>
 <p>The kill chain isn't just useful for understanding attacks — it's a direct planning tool for defenders, and this is where <strong>threat hunting</strong> (Path 16's dedicated lesson) gets its structure. Instead of waiting passively for an alert, a threat hunter picks a kill-chain stage and actively searches for its telltale signs: unusual outbound beaconing traffic (C2 stage), a new scheduled task created outside change-management hours (installation stage), or an account suddenly authenticating from a country it's never used before (initial access). Mapping <em>where</em> in the chain a given detection rule lives is exactly how mature security teams identify their blind spots — if every detection rule you have covers "delivery" and "exploitation" but nothing covers "C2" or "actions on objectives," an attacker who slips past the early stages will move freely afterward.</p>
-<h2>Where you fit in as a beginner</h2>
+<h2 id="where-you-fit-in-as-a-beginner">Where you fit in as a beginner</h2>
 <p>You're learning this model for two reasons:</p>
 <ol>
 <li><strong>As a future penetration tester (Path 14) or bug bounty hunter (Path 15)</strong>, you'll simulate stages 1–4 (with permission) to help organisations find weaknesses before real attackers do.</li>
 <li><strong>As a future defender/AppSec engineer</strong>, you'll build controls that specifically target breaking the chain — email filtering (delivery), patching (exploitation), EDR (installation/C2), network segmentation (lateral movement), and monitoring (detection at every stage).</li>
 </ol>
 <p>Every future path in this course maps onto a piece of this chain.</p>
-<h2>🧪 Lab — Map a real breach report</h2>
+<h2 id="lab-map-a-real-breach-report">🧪 Lab — Map a real breach report</h2>
 <p>Search for a recent, well-documented breach (try "Verizon DBIR" for aggregate data, or search a specific incident like "Colonial Pipeline attack" or "MOVEit breach"). For the incident you find, try to identify:</p>
 <ol>
 <li>What was the likely delivery method?</li>
@@ -201,7 +215,7 @@
 </ol>
 <p>This kind of "attack reconstruction" thinking is exactly what incident responders and threat intelligence analysts do professionally.</p>
 <p>An organisation has excellent email filtering (blocking most phishing) but very weak internal network segmentation. Using the kill chain, which later stage becomes especially dangerous if an attacker <em>does</em> get through?</p>
-<details><summary>Show answer</summary><strong>Lateral movement / Actions on Objectives.</strong> If delivery/exploitation succeeds despite the filtering, weak segmentation means the attacker can move freely to other systems once inside — turning one compromised machine into a much bigger breach.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Lateral movement / Actions on Objectives.</strong> If delivery/exploitation succeeds despite the filtering, weak segmentation means the attacker can move freely to other systems once inside — turning one compromised machine into a much bigger breach.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Cyber Kill Chain</strong> — the 7-stage model of an intrusion (Lockheed Martin).</li>
 <li><strong>MITRE ATT&amp;CK</strong> — the detailed, real-world tactic/technique knowledge base.</li>
@@ -209,7 +223,7 @@
 <li><strong>LOLBins</strong> — using legitimate built-in tools to avoid detection.</li>
 <li><strong>Lateral movement</strong> — moving from one compromised system to others.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Real attacks unfold in stages: recon → weaponize → deliver → exploit → install → C2 → objectives.</li>
 <li>Breaking the chain at any stage stops the whole attack — the basis of defence-in-depth.</li>
@@ -226,7 +240,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/10-fundamentals/insider-threats.html">Insider Threats</a></p>
 <nav class="pager"><a href="/lesson/10-fundamentals/vulnerability-management-basics.html">← Vulnerability Management Basics</a><a href="/lesson/10-fundamentals/insider-threats.html">Insider Threats →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

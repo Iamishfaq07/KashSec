@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/05-web-basics/">Path 05 — How the Web Works</a> · Anatomy of a web app</nav>
-    <div class="md" id="content"><article><h1>Anatomy of a modern web app</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 05: How the Web Works</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/05-web-basics/page-load-journey.html">05.1 The page-load journey</a></li><li><a href="/lesson/05-web-basics/how-browsers-render-pages.html">05.2 How browsers render pages</a></li><li><a href="/lesson/05-web-basics/html-css-js.html">05.3 HTML, CSS &amp; JavaScript</a></li><li><a href="/lesson/05-web-basics/client-vs-server.html">05.4 Client vs server</a></li><li><a href="/lesson/05-web-basics/http-methods-status-codes.html">05.5 HTTP methods &amp; status codes</a></li><li><a href="/lesson/05-web-basics/cookies-sessions.html">05.6 Cookies, sessions, logins</a></li><li><a href="/lesson/05-web-basics/browser-storage-basics.html">05.7 Browser storage basics</a></li><li><a href="/lesson/05-web-basics/same-origin-policy-and-cors.html">05.8 Same-Origin Policy &amp; CORS</a></li><li><a href="/lesson/05-web-basics/apis-json.html">05.9 APIs &amp; JSON</a></li><li><a href="/lesson/05-web-basics/websockets-realtime-web.html">05.10 WebSockets &amp; the real-time web</a></li><li><a href="/lesson/05-web-basics/devtools.html">05.11 Browser DevTools</a></li><li><a href="/lesson/05-web-basics/web-forms-input-handling.html">05.12 Web forms &amp; input handling</a></li><li><a href="/lesson/05-web-basics/content-security-policy-basics.html">05.13 Content Security Policy basics</a></li><li><a href="/lesson/05-web-basics/web-anatomy.html" aria-current="page">05.14 Anatomy of a web app</a></li><li><a href="/lesson/05-web-basics/web-caching-basics.html">05.15 Web caching basics</a></li><li><a href="/lesson/05-web-basics/web-frameworks-overview.html">05.16 Web frameworks: an overview</a></li><li><a href="/lesson/05-web-basics/cookies-sessions-lab.html">05.17 Cookies &amp; Sessions Lab</a></li><li><a href="/lesson/05-web-basics/devtools-lab.html">05.18 Browser DevTools Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/05-web-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 05: How the Web Works</a> &nbsp;·&nbsp; Sub-lesson 05.14 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Anatomy of a modern web app</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-full-stack-layer-by-layer">The full stack, layer by layer</a></li><li><a href="#what-each-layer-does-and-its-typical-bug-class">What each layer does — and its typical bug class</a></li><li><a href="#monolith-vs-microservices">Monolith vs microservices</a></li><li><a href="#where-the-front-end-actually-runs">Where &quot;the front-end&quot; actually runs</a></li><li><a href="#authentication-vs-authorization-don-t-confuse-these">Authentication vs authorization — don't confuse these</a></li><li><a href="#staging-development-and-internal-environments">Staging, development, and internal environments</a></li><li><a href="#reading-a-site-s-architecture-in-5-minutes">Reading a site's architecture in 5 minutes</a></li><li><a href="#lab-architect-sketch-three-real-sites">🧪 Lab — Architect-sketch three real sites</a></li><li><a href="#you-ve-finished-path-05">🎉 You've finished Path 05</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Let's zoom all the way out and assemble every piece from Path 05 into one map. By the end you'll be able to look at <em>any</em> website and mentally sketch its architecture — the skill that makes every later path click faster.</p>
-<h2>The full stack, layer by layer</h2>
+<h2 id="the-full-stack-layer-by-layer">The full stack, layer by layer</h2>
 <p>Not every site has all of this — a small blog might just be CDN → single server → database. A large SaaS platform has every layer and more. But this is the mental map to reach for.</p>
-<h2>What each layer does — and its typical bug class</h2>
+<h2 id="what-each-layer-does-and-its-typical-bug-class">What each layer does — and its typical bug class</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -175,13 +189,13 @@
 <td>SSRF pivoting, leaked keys, supply-chain compromise</td>
 </tr>
 </tbody></table></div>
-<h2>Monolith vs microservices</h2>
+<h2 id="monolith-vs-microservices">Monolith vs microservices</h2>
 <ul>
 <li><strong>Monolith</strong> — one application does everything (auth, orders, emails, all in one codebase/server). Simpler to reason about; a single bug can expose everything.</li>
 <li><strong>Microservices</strong> — many small services, each doing one job, talking over the network (often internal APIs). More resilient to a single bug, but the <em>internal</em> network between services becomes its own attack surface (Path 16 covers this in cloud/container contexts).</li>
 </ul>
 <p>Most companies you'll test are somewhere in between — a big monolith with a few newer microservices bolted on.</p>
-<h2>Where "the front-end" actually runs</h2>
+<h2 id="where-the-front-end-actually-runs">Where "the front-end" actually runs</h2>
 <p>Modern front-ends fall into three broad camps:</p>
 <ul>
 <li><strong>Server-rendered (SSR/MPA)</strong> — every page navigation is a full server round-trip. Older style, still hugely common (WordPress, Django templates, Rails views).</li>
@@ -189,16 +203,16 @@
 <li><strong>Hybrid (SSR + hydration)</strong> — server renders the first page for speed/SEO, then JavaScript "hydrates" it into a full SPA. Next.js, Nuxt, SvelteKit.</li>
 </ul>
 <p>You can usually tell which is which with the View Source vs Inspector trick from last lesson.</p>
-<h2>Authentication vs authorization — don't confuse these</h2>
+<h2 id="authentication-vs-authorization-don-t-confuse-these">Authentication vs authorization — don't confuse these</h2>
 <p>Two words that sound similar and get conflated constantly, but mean very different things:</p>
 <ul>
 <li><strong>Authentication (AuthN)</strong> — <em>"who are you?"</em> Logging in, proving identity.</li>
 <li><strong>Authorization (AuthZ)</strong> — <em>"what are you allowed to do?"</em> Checking permissions on every action.</li>
 </ul>
 <p>A huge fraction of real-world bugs are <strong>authorization</strong> failures on systems with <em>perfectly fine</em> authentication — you're definitely logged in as yourself, the app just forgot to check whether <em>you</em> should see <em>this</em> particular resource. That's IDOR (Path 11), and it's one of the most commonly found bugs in bug bounty (Path 15).</p>
-<h2>Staging, development, and internal environments</h2>
+<h2 id="staging-development-and-internal-environments">Staging, development, and internal environments</h2>
 <p>Production isn't the only environment a company runs — most maintain <code>staging.example.com</code>, <code>dev.example.com</code>, or <code>internal.example.com</code> copies of the same application, used for testing changes before they ship to real users. These environments are consistently a rich hunting ground precisely <em>because</em> they're treated as less important: weaker passwords, verbose debug error pages left enabled, outdated software versions not yet patched, or sometimes no authentication at all because "no one will find it." Subdomain enumeration (Path 02's DNS lesson, formalised properly in Path 15's recon pipeline) is largely a hunt for exactly these forgotten, lower-guard copies of the real application.</p>
-<h2>Reading a site's architecture in 5 minutes</h2>
+<h2 id="reading-a-site-s-architecture-in-5-minutes">Reading a site's architecture in 5 minutes</h2>
 <p>A practical checklist you can run on any target:</p>
 <ol>
 <li><strong><code>curl -I</code> the homepage.</strong> Look at <code>Server</code>, <code>X-Powered-By</code>, and any framework-specific headers.</li>
@@ -208,17 +222,17 @@
 <li><strong>Look for API docs.</strong> Try <code>/api</code>, <code>/api/docs</code>, <code>/swagger</code>, <code>/graphql</code>.</li>
 <li><strong>Check robots.txt and sitemap.xml.</strong> Often reveal hidden or forgotten paths.</li>
 </ol>
-<pre><code class="language-bash">curl -sI https://example.com
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">curl -sI https://example.com
 curl -s https://example.com/robots.txt
 curl -s https://example.com/sitemap.xml
 dig example.com
-</code></pre>
+</code></pre></div>
 <p>This exact checklist is the opening move of Path 11's recon lesson and Path 15's bug bounty methodology — you're getting a head start right now.</p>
-<h2>🧪 Lab — Architect-sketch three real sites</h2>
+<h2 id="lab-architect-sketch-three-real-sites">🧪 Lab — Architect-sketch three real sites</h2>
 <p>Pick three websites you use regularly. For each, spend five minutes with the checklist above and sketch (on paper or in a notes app) your best guess at their architecture: CDN? WAF? SSR or SPA? Third parties loaded? Any exposed API docs?</p>
 <p>Compare your sketches. You'll likely notice big, well-funded sites have more defensive layers (WAF, CDN, strict CSP) than small ones — a pattern that holds broadly across the industry and matters when you're prioritising targets in Path 15.</p>
 <p>A tester finds that Alice, logged in normally, can view Bob's private invoice by changing an ID in the URL. Is this an authentication bug or an authorization bug?</p>
-<details><summary>Show answer</summary><strong>Authorization.</strong> Alice's identity is correctly authenticated — the app knows she's Alice. The bug is that it fails to check whether Alice is <em>allowed</em> to view that specific invoice. This is the classic IDOR pattern.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Authorization.</strong> Alice's identity is correctly authenticated — the app knows she's Alice. The bug is that it fails to check whether Alice is <em>allowed</em> to view that specific invoice. This is the classic IDOR pattern.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>CDN / WAF / load balancer</strong> — the layers in front of your app server.</li>
 <li><strong>Monolith / microservices</strong> — one big app vs many small ones.</li>
@@ -226,7 +240,7 @@ dig example.com
 <li><strong>Authentication vs Authorization</strong> — who you are vs what you can do.</li>
 <li><strong>IDOR</strong> — the classic authorization failure (full detail in Path 11).</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Real web apps are layered: CDN, WAF, load balancer, app servers, cache, database, queues, third parties.</li>
 <li>Each layer has characteristic bug classes.</li>
@@ -240,11 +254,12 @@ dig example.com
 <li><a href="https://www.cloudflare.com/learning/">Cloudflare Learning Center</a> — excellent plain-English explainers on CDN, WAF, DDoS.</li>
 <li><a href="https://portswigger.net/web-security/access-control">PortSwigger — Access control vulnerabilities</a></li>
 </ul>
-<h2>🎉 You've finished Path 05</h2>
+<h2 id="you-ve-finished-path-05">🎉 You've finished Path 05</h2>
 <p>You can now trace a full page load, distinguish HTML/CSS/JS, reason about client vs server trust boundaries, understand cookies and sessions, read and call JSON APIs, navigate DevTools fluently, and sketch the architecture of any real website. This is the complete mental model Path 11 (Web Security) builds directly on top of.</p>
 <p><strong>Next up →</strong> <a href="/lesson/05-web-basics/web-caching-basics.html">Web caching basics</a></p>
 <nav class="pager"><a href="/lesson/05-web-basics/content-security-policy-basics.html">← Content Security Policy basics</a><a href="/lesson/05-web-basics/web-caching-basics.html">Web caching basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

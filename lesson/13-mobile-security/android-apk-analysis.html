@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,67 +119,82 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/13-mobile-security/">Path 13 — Mobile App Security</a> · Android APK Analysis</nav>
-    <div class="md" id="content"><article><h1>Android APK Analysis</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 13: Mobile App Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/13-mobile-security/mobile-security-fundamentals.html">13.1 Mobile Security Fundamentals</a></li><li><a href="/lesson/13-mobile-security/android-permissions-deep-dive.html">13.2 Android Permissions Deep Dive</a></li><li><a href="/lesson/13-mobile-security/mobile-testing-lab-setup.html">13.3 Setting Up a Mobile Testing Lab</a></li><li><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">13.4 OWASP Mobile Top 10</a></li><li><a href="/lesson/13-mobile-security/android-apk-analysis.html" aria-current="page">13.5 Android APK Analysis</a></li><li><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">13.6 Reverse Engineering Mobile Apps</a></li><li><a href="/lesson/13-mobile-security/insecure-data-storage.html">13.7 Insecure Data Storage</a></li><li><a href="/lesson/13-mobile-security/mobile-authentication-biometrics.html">13.8 Mobile Authentication &amp; Biometrics</a></li><li><a href="/lesson/13-mobile-security/intercepting-mobile-traffic.html">13.9 Intercepting Mobile Traffic</a></li><li><a href="/lesson/13-mobile-security/mobile-api-security.html">13.10 Mobile API Security</a></li><li><a href="/lesson/13-mobile-security/ios-security-basics.html">13.11 iOS App Security Basics</a></li><li><a href="/lesson/13-mobile-security/cross-platform-mobile-security.html">13.12 Cross-Platform Mobile Security</a></li><li><a href="/lesson/13-mobile-security/mobile-privesc-root-detection.html">13.13 Mobile Privilege Escalation &amp; Root Detection</a></li><li><a href="/lesson/13-mobile-security/mobile-app-hardening.html">13.14 Mobile App Hardening</a></li><li><a href="/lesson/13-mobile-security/mobile-malware-app-store-security.html">13.15 Mobile Malware &amp; App Store Security</a></li><li><a href="/lesson/13-mobile-security/mobile-device-management-mdm.html">13.16 Mobile Device Management (MDM)</a></li><li><a href="/lesson/13-mobile-security/mobile-security-careers-certifications.html">13.17 Mobile Security Careers &amp; Certifications</a></li><li><a href="/lesson/13-mobile-security/mobile-security-lab.html">13.18 Mobile Security Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/13-mobile-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 13: Mobile App Security</a> &nbsp;·&nbsp; Sub-lesson 13.5 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Android APK Analysis</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-s-actually-inside-an-apk">What's actually inside an APK</a></li><li><a href="#tools-for-decompiling">Tools for decompiling</a></li><li><a href="#the-androidmanifest-xml-read-this-first">The AndroidManifest.xml — read this first</a></li><li><a href="#decompiling-and-reading-the-code">Decompiling and reading the code</a></li><li><a href="#reading-smali-when-java-decompilation-fails">Reading Smali when Java decompilation fails</a></li><li><a href="#certificate-and-signing-information-a-quick-provenance-check">Certificate and signing information — a quick provenance check</a></li><li><a href="#what-decompiled-code-can-t-fully-recover">What decompiled code can't fully recover</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>An APK is far more inspectable than most people — including many developers — realize. This lesson covers <strong>static analysis</strong>: examining an app's code and structure without ever running it, often revealing hardcoded secrets, weak security controls, and a full map of the app's behavior before you write a single test request.</p>
-<h2>What's actually inside an APK</h2>
+<h2 id="what-s-actually-inside-an-apk">What's actually inside an APK</h2>
 <p>An APK is, structurally, just a ZIP file. Rename any <code>.apk</code> to <code>.zip</code> and extract it, and you'll find:</p>
-<pre><code>app.apk (unzipped)
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>app.apk (unzipped)
 ├── AndroidManifest.xml   ← permissions, components, entry points
 ├── classes.dex           ← compiled app code (Dalvik bytecode)
 ├── res/                  ← resources: layouts, strings, images
 ├── assets/               ← raw files bundled by the developer
 └── lib/                  ← native (C/C++) libraries, if any
-</code></pre>
-<h2>Tools for decompiling</h2>
+</code></pre></div>
+<h2 id="tools-for-decompiling">Tools for decompiling</h2>
 <ul>
 <li><strong><a href="https://github.com/skylot/jadx">jadx</a></strong> — free, open-source, decompiles <code>classes.dex</code> bytecode back into readable (if imperfect) Java source code. This is your primary tool for actually reading an app's logic.</li>
 <li><strong><a href="https://apktool.org/">apktool</a></strong> — free, decodes resources and disassembles code into a readable intermediate format (Smali), and — importantly — can also <em>rebuild</em> a modified APK, useful for testing patches to an app's behavior.</li>
 <li><strong><a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF">MobSF (Mobile Security Framework)</a></strong> — a free, all-in-one automated static (and dynamic) analysis platform that runs many of these checks automatically and produces a structured report — an excellent way to get a fast first pass before manual review.</li>
 </ul>
-<h2>The AndroidManifest.xml — read this first</h2>
+<h2 id="the-androidmanifest-xml-read-this-first">The AndroidManifest.xml — read this first</h2>
 <p>Every APK contains this file, declaring every permission the app requests, every activity/service/component it exposes, and critically, whether any of those components are marked <code>exported="true"</code> — meaning <em>other apps on the device</em> can potentially interact with them directly, bypassing the app's own UI entirely.</p>
-<pre><code class="language-bash"># Using apktool to decode the manifest into readable XML:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Using apktool to decode the manifest into readable XML:
 apktool d app.apk -o app_decoded
 cat app_decoded/AndroidManifest.xml
-</code></pre>
+</code></pre></div>
 <p>Look specifically for: permissions that seem disproportionate to the app's purpose (echoing Path 13's fundamentals lesson), and any exported component with no matching permission requirement — a classic real-world Android vulnerability class, since an exported, unprotected component can sometimes be triggered by any other app installed on the device.</p>
-<h2>Decompiling and reading the code</h2>
-<pre><code class="language-bash">jadx app.apk -d app_source
-</code></pre>
+<h2 id="decompiling-and-reading-the-code">Decompiling and reading the code</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">jadx app.apk -d app_source
+</code></pre></div>
 <p>Once decompiled, search the resulting Java source systematically for the same categories the OWASP Mobile Top 10 flags:</p>
-<pre><code class="language-bash">grep -r "password" app_source/ --include="*.java" -i
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">grep -r "password" app_source/ --include="*.java" -i
 grep -r "api_key\|apikey\|secret" app_source/ --include="*.java" -i
 grep -r "http://" app_source/ --include="*.java"    # plaintext HTTP endpoints
-</code></pre>
+</code></pre></div>
 <p>Hardcoded API keys and credentials found this way are a genuinely, surprisingly common real-world finding — developers frequently embed secrets directly in app code, not realizing that "compiled" doesn't mean "unreadable."</p>
 <p>Sensitive values are sometimes stored in <code>res/values/strings.xml</code> rather than directly in code — always grep both locations when hunting for hardcoded secrets.</p>
-<h2>Reading Smali when Java decompilation fails</h2>
+<h2 id="reading-smali-when-java-decompilation-fails">Reading Smali when Java decompilation fails</h2>
 <p>Occasionally, jadx's decompiler chokes on a specific method — heavily obfuscated code, unusual bytecode patterns, or unsupported language features can produce broken or missing output for select methods, even though the surrounding app decompiles fine. When this happens, <strong>Smali</strong> (apktool's disassembly format, mentioned above) is the fallback: a human-readable assembly-like representation of Dalvik bytecode that, unlike Java decompilation, works reliably on essentially anything, at the cost of being far more verbose and considerably less pleasant to read line by line:</p>
-<pre><code class="language-smali">.method private checkLicense()Z
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">smali</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-smali">.method private checkLicense()Z
     .locals 2
     invoke-static {}, Lcom/example/app/LicenseValidator;-&gt;isValid()Z
     move-result v0
     return v0
 .end method
-</code></pre>
+</code></pre></div>
 <p>Even without deep Smali fluency, pattern-matching is usually enough — spotting a method name like <code>checkLicense</code> or <code>isRooted</code>, noting what it calls and what it returns, and tracing callers of that method elsewhere in the disassembly. This is exactly the "trace logic by behavior, not by name" skill mentioned below, just at one level lower than decompiled Java — a genuinely useful fallback skill for the rare cases where jadx's higher-level output isn't available or trustworthy.</p>
-<h2>Certificate and signing information — a quick provenance check</h2>
+<h2 id="certificate-and-signing-information-a-quick-provenance-check">Certificate and signing information — a quick provenance check</h2>
 <p>Beyond code and manifest analysis, an APK's signing certificate is worth a quick check in its own right, since it answers a distinct question: is this actually the genuine app, or a repackaged/modified copy?</p>
-<pre><code class="language-bash">apksigner verify --print-certs app.apk
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">apksigner verify --print-certs app.apk
 # or, for a quick look with standard tools:
 keytool -printcert -jarfile app.apk
-</code></pre>
+</code></pre></div>
 <p>A mismatch between the certificate fingerprint and the developer's officially published one (many legitimate developers publish their signing key's fingerprint for exactly this verification purpose) is a strong signal the APK you're analyzing has been repackaged — potentially by a malware author who decompiled the original, inserted malicious code, and re-signed it with their own key, a genuinely common real-world Android malware distribution pattern worth checking for before investing significant time analyzing an APK's behavior as if it were the trusted original.</p>
-<h2>What decompiled code can't fully recover</h2>
+<h2 id="what-decompiled-code-can-t-fully-recover">What decompiled code can't fully recover</h2>
 <p>Decompilation reconstructs readable-ish source, but variable and method names are often mangled or generic if the app was obfuscated (via tools like ProGuard/R8, common in production Android builds) — you'll frequently need to trace logic by <em>behavior</em> (what does this method call, what does it return) rather than relying on self-explanatory names, a genuinely useful close-reading skill this lesson starts building.</p>
 <p>Download any free, legitimate app's APK (via a tool like <code>apk-mirror</code> alternatives, or pull one directly off your own device with <code>adb pull</code>), decompile it with jadx, and answer: how many permissions does it request, are any exported components present in the manifest, and can you find any hardcoded strings that look like they shouldn't be there (URLs, keys, or debug flags)?</p>
-<h2>Key takeaway</h2>
+<h2 id="key-takeaway">Key takeaway</h2>
 <p>Compiled doesn't mean unreadable — with free, widely available tools, an APK's structure, permissions, and a substantial portion of its actual logic are all directly inspectable, which is exactly why hardcoded secrets and exported components remain such consistently common real-world Android findings.</p>
 <p><strong>Next up →</strong> <a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">Reverse Engineering Mobile Apps</a></p>
 <nav class="pager"><a href="/lesson/13-mobile-security/owasp-mobile-top-10.html">← OWASP Mobile Top 10</a><a href="/lesson/13-mobile-security/reverse-engineering-mobile-apps.html">Reverse Engineering Mobile Apps →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

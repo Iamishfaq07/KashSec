@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/24-zero-trust/">Path 24 — Zero Trust Architecture</a> · What is Zero Trust?</nav>
-    <div class="md" id="content"><article><h1>What is Zero Trust?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 24: Zero Trust Architecture</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/24-zero-trust/what-is-zero-trust.html" aria-current="page">24.1 What is Zero Trust?</a></li><li><a href="/lesson/24-zero-trust/identity-as-perimeter.html">24.2 Identity as the New Perimeter</a></li><li><a href="/lesson/24-zero-trust/device-trust-posture.html">24.3 Device Trust &amp; Posture Verification</a></li><li><a href="/lesson/24-zero-trust/microsegmentation.html">24.4 Micro-Segmentation &amp; Network Design</a></li><li><a href="/lesson/24-zero-trust/continuous-verification.html">24.5 Continuous Verification &amp; Adaptive Access</a></li><li><a href="/lesson/24-zero-trust/ztna-vs-vpn.html">24.6 Zero Trust Network Access (ZTNA) vs. Traditional VPN</a></li><li><a href="/lesson/24-zero-trust/zero-trust-cloud.html">24.7 Zero Trust in Cloud-Native Environments</a></li><li><a href="/lesson/24-zero-trust/implementing-zero-trust.html">24.8 Implementing Zero Trust: A Practical Roadmap</a></li><li><a href="/lesson/24-zero-trust/zero-trust-data-security.html">24.9 Data-Centric Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-api-security.html">24.10 Zero Trust for APIs &amp; Microservices</a></li><li><a href="/lesson/24-zero-trust/zero-trust-pam.html">24.11 Privileged Access Management Under Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-third-party-risk.html">24.12 Zero Trust for Third Parties &amp; Vendor Access</a></li><li><a href="/lesson/24-zero-trust/zero-trust-maturity-model.html">24.13 Zero Trust Maturity Models</a></li><li><a href="/lesson/24-zero-trust/zero-trust-analytics-monitoring.html">24.14 Analytics &amp; Monitoring for Zero Trust</a></li><li><a href="/lesson/24-zero-trust/zero-trust-common-pitfalls.html">24.15 Common Zero Trust Pitfalls</a></li><li><a href="/lesson/24-zero-trust/zero-trust-remote-work.html">24.16 Zero Trust for Remote &amp; Hybrid Work</a></li><li><a href="/lesson/24-zero-trust/zero-trust-careers.html">24.17 Zero Trust Careers &amp; Certifications</a></li><li><a href="/lesson/24-zero-trust/zero-trust-case-studies-lab.html">24.18 Case Studies &amp; Capstone: Assess a Zero Trust Maturity</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/24-zero-trust/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 24: Zero Trust Architecture</a> &nbsp;·&nbsp; Sub-lesson 24.1 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is Zero Trust?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-perimeter-model-it-replaced">The perimeter model it replaced</a></li><li><a href="#the-three-core-principles">The three core principles</a></li><li><a href="#what-zero-trust-is-not">What Zero Trust is not</a></li><li><a href="#the-classic-diagram-explained">The classic diagram, explained</a></li><li><a href="#a-concrete-before-and-after">A concrete before-and-after</a></li><li><a href="#why-this-matters-right-now">Why this matters right now</a></li><li><a href="#hands-on-lab-map-your-own-trust-assumptions">🧪 Hands-on lab — map your own trust assumptions</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Zero Trust is a security model built on one uncomfortable admission: the network you're standing on tells you almost nothing about whether you should be trusted. Being "inside the corporate network" used to mean something. Today it means you found the Wi-Fi password, or you're on a VPN, or you're a compromised laptop three hops from someone's home router — the network alone can't tell the difference.</p>
 <p>:::</p>
-<h2>The perimeter model it replaced</h2>
+<h2 id="the-perimeter-model-it-replaced">The perimeter model it replaced</h2>
 <p>For decades, network security worked like a castle: a strong wall (the firewall) around a soft, trusted interior. Get past the wall — VPN in, plug into an office ethernet port, get physical access to a building — and you were largely trusted from then on. Internal traffic was often lightly inspected, internal services assumed their callers were legitimate, and a single compromised laptop could often reach far more than it should.</p>
 <p>This model had a genuinely reasonable assumption behind it in, say, 1998: employees worked from an office, on company hardware, connecting to servers in that same building. The perimeter was a real, physical thing.</p>
 <p>That assumption has been dead for years:</p>
@@ -134,7 +148,7 @@
 <li>Contractors, partners, and third-party SaaS tools need access too, and they were never inside your perimeter to begin with</li>
 <li>Attackers who get one foothold (a phished laptop, a leaked credential) historically found the <em>inside</em> of the network shockingly permissive — this is exactly how a single phishing email turns into a full domain compromise</li>
 </ul>
-<h2>The three core principles</h2>
+<h2 id="the-three-core-principles">The three core principles</h2>
 <ol>
 <li><strong>Never trust, always verify.</strong> No request is trusted by default because of its network location. Every request — user to app, service to service — is authenticated and authorized on its own merits.</li>
 <li><strong>Least privilege access.</strong> Grant the minimum access needed for the task, for the shortest reasonable time, and nothing more. Not "this person is an engineer, give them broad infrastructure access" — "this person needs to deploy service X today."</li>
@@ -142,34 +156,34 @@
 </ol>
 <p>:::warn
 "Assume breach" is the principle people skip, because it feels pessimistic. It's actually the most practically useful one — it's the difference between a security program that only tries to keep attackers <em>out</em> and one that also limits the damage once someone <em>is</em> in, which is the realistic scenario for any organization large enough to be a target.</p>
-<h2>What Zero Trust is not</h2>
+<h2 id="what-zero-trust-is-not">What Zero Trust is not</h2>
 <ul>
 <li><strong>Not a single product.</strong> Vendors sell "Zero Trust solutions," but Zero Trust is an architecture and a set of principles, not a box you buy. A vendor selling you "Zero Trust in a box" is selling you one piece of a much larger picture.</li>
 <li><strong>Not the absence of trust.</strong> Every request still results in a trust decision — Zero Trust just means that decision is made explicitly, continuously, and based on real signals (identity, device health, context), rather than assumed once and never rechecked.</li>
 <li><strong>Not just about the network.</strong> Network segmentation is one piece. Identity, device posture, application-layer authorization, and data classification all participate.</li>
 <li><strong>Not a weekend project.</strong> Real Zero Trust adoption is a multi-year journey for most organizations — this path's later lessons cover how to sequence that journey realistically.</li>
 </ul>
-<h2>The classic diagram, explained</h2>
-<pre><code>Traditional:  [Internet] --firewall--&gt; [Trusted internal network — mostly unchecked]
+<h2 id="the-classic-diagram-explained">The classic diagram, explained</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Traditional:  [Internet] --firewall--&gt; [Trusted internal network — mostly unchecked]
 
 Zero Trust:   [Any user/device, any location]
                     │
               Policy Engine (checks identity + device + context, every time)
                     │
               [Specific resource — nothing more]
-</code></pre>
+</code></pre></div>
 <p>The key shift: in the traditional model, the checkpoint is at the <em>edge</em>, once. In Zero Trust, the checkpoint moves to <em>every individual resource</em>, and it runs continuously, not just at initial login.</p>
-<h2>A concrete before-and-after</h2>
+<h2 id="a-concrete-before-and-after">A concrete before-and-after</h2>
 <p><strong>Before (perimeter model).</strong> An engineer VPNs into the corporate network. From that point, their laptop can reach the internal file server, the internal wiki, the build server, and a dozen other internal services — because all of them trust "anything on the internal network" to a significant degree. If that laptop gets compromised by malware from a phishing email, the attacker inherits all of that reach.</p>
 <p><strong>After (Zero Trust).</strong> The same engineer authenticates with MFA to a specific application (say, the build server) through a policy engine that checks: is this really them (strong auth), is their device healthy (patched, EDR running, not jailbroken), and does their role actually need build-server access right now. Getting into the build server grants <em>only</em> build-server access — nothing about the wiki or the file server changes, because those are separate authorization decisions the engineer never touched. A compromised laptop now has to defeat that same check again for every other resource it tries to reach, and each attempt is logged and visible.</p>
-<h2>Why this matters right now</h2>
+<h2 id="why-this-matters-right-now">Why this matters right now</h2>
 <p>Three trends made Zero Trust go from "interesting idea" to "default expectation" in about a decade:</p>
 <ul>
 <li><strong>Remote and hybrid work</strong> made "on the corporate network" meaningless as a trust signal for a huge share of daily traffic</li>
 <li><strong>Cloud adoption</strong> means most of what you're protecting isn't inside a perimeter you control at all</li>
 <li><strong>Ransomware and lateral movement</strong> made "assume breach" a lived reality for thousands of organizations, not a hypothetical</li>
 </ul>
-<h2>🧪 Hands-on lab — map your own trust assumptions</h2>
+<h2 id="hands-on-lab-map-your-own-trust-assumptions">🧪 Hands-on lab — map your own trust assumptions</h2>
 <p>You don't need a company network to do this exercise.</p>
 <ol>
 <li><p>List every application or service you use regularly (work or personal) — email, a file share, a wiki, a personal cloud drive.</p>
@@ -187,14 +201,14 @@ Zero Trust:   [Any user/device, any location]
 <li><p>A vendor says "install our appliance and you'll have Zero Trust." What's the accurate one-sentence pushback?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Perimeter model</strong> — the traditional security approach that trusts traffic based on network location (inside vs. outside a firewall)</li>
 <li><strong>Lateral movement</strong> — an attacker moving from one compromised system to another inside a network</li>
 <li><strong>Policy engine</strong> — the component that evaluates every access request against identity, device, and context signals</li>
 <li><strong>Least privilege</strong> — granting only the minimum access necessary for a given task</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Zero Trust replaces "trusted because you're inside the network" with "trusted because this specific request was verified, right now, on its own merits." It's built on three principles — never trust/always verify, least privilege, and assume breach — and it's an architecture and a mindset, not a product you buy. The rest of this path builds out each piece: identity, device trust, network segmentation, continuous verification, and how to actually roll this out in a real organization.</p>
 <h3>References</h3>
 <ul>
@@ -202,7 +216,8 @@ Zero Trust:   [Any user/device, any location]
 <li><a href="https://cloud.google.com/beyondcorp">Google BeyondCorp research papers</a> — one of the earliest large-scale real-world implementations</li>
 </ul>
 <nav class="pager"><span></span><a href="/lesson/24-zero-trust/identity-as-perimeter.html">Identity as the New Perimeter →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

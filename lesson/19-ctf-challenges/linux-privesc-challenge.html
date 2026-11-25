@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,45 +119,59 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/19-ctf-challenges/">Path 19 — CTF Challenges</a> · Linux — The Privesc Puzzle</nav>
-    <div class="md" id="content"><article><h1>Linux — The Privesc Puzzle</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 19: CTF Challenges</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/19-ctf-challenges/ctf-briefing.html">19.1 Welcome to the CTF Zone</a></li><li><a href="/lesson/19-ctf-challenges/web-idor-hunt.html">19.2 Web — The IDOR Hunt</a></li><li><a href="/lesson/19-ctf-challenges/crypto-layered-cipher.html">19.3 Crypto — The Layered Cipher</a></li><li><a href="/lesson/19-ctf-challenges/forensics-log-hunt.html">19.4 Forensics — The Log Hunt</a></li><li><a href="/lesson/19-ctf-challenges/web-jwt-forge.html">19.5 Web — Forge the Token</a></li><li><a href="/lesson/19-ctf-challenges/misc-hidden-headers.html">19.6 Misc — Hidden in Plain Sight</a></li><li><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">19.7 Crypto — Break the XOR Cipher</a></li><li><a href="/lesson/19-ctf-challenges/linux-privesc-challenge.html" aria-current="page">19.8 Linux — The Privesc Puzzle</a></li><li><a href="/lesson/19-ctf-challenges/api-bola-hunt.html">19.9 API — The Order Number That Wasn't Yours</a></li><li><a href="/lesson/19-ctf-challenges/api-mass-assignment.html">19.10 API — The Profile Update That Went Too Far</a></li><li><a href="/lesson/19-ctf-challenges/api-rate-limit-bypass.html">19.11 API — Locked Out, Sort Of</a></li><li><a href="/lesson/19-ctf-challenges/jwt-weak-secret.html">19.12 Web — Crack the Secret</a></li><li><a href="/lesson/19-ctf-challenges/jwt-algorithm-confusion.html">19.13 Web — The Wrong Kind of Trust</a></li><li><a href="/lesson/19-ctf-challenges/jwt-kid-injection.html">19.14 Web — A Key of Your Choosing</a></li><li><a href="/lesson/19-ctf-challenges/logic-price-tamper.html">19.15 Web — Name Your Own Price</a></li><li><a href="/lesson/19-ctf-challenges/logic-coupon-replay.html">19.16 Web — The Coupon That Wouldn't Quit</a></li><li><a href="/lesson/19-ctf-challenges/logic-skip-a-step.html">19.17 Web — Two Steps Forward, Zero Back</a></li><li><a href="/lesson/19-ctf-challenges/ai-prompt-leak.html">19.18 AI — Leak the System Prompt</a></li><li><a href="/lesson/19-ctf-challenges/ai-indirect-injection.html">19.19 AI — The Ambush in the Article</a></li><li><a href="/lesson/19-ctf-challenges/ai-jailbreak-judge.html">19.20 AI — Jailbreak the Judge</a></li><li><a href="/lesson/19-ctf-challenges/crypto-weak-rsa.html">19.21 Crypto — Small Primes, Big Problem</a></li><li><a href="/lesson/19-ctf-challenges/forensics-exif-trail.html">19.22 Forensics — The EXIF Trail</a></li><li><a href="/lesson/19-ctf-challenges/linux-gtfobins.html">19.23 Linux — The Binary That Betrayed Root</a></li><li><a href="/lesson/19-ctf-challenges/ctf-writeup-template.html">19.24 Solution Write-ups: The Template Every Good CTF Player Uses</a></li><li><a href="/lesson/19-ctf-challenges/model-writeups.html">19.25 Model Write-ups: Three Complete Solutions</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/19-ctf-challenges/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 19: CTF Challenges</a> &nbsp;·&nbsp; Sub-lesson 19.8 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 8 of 25</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Linux — The Privesc Puzzle</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#scenario">Scenario</a></li><li><a href="#provided-data">Provided data</a></li><li><a href="#your-task">Your task</a></li><li><a href="#the-flag">The flag</a></li><li><a href="#why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</a></li><li><a href="#bonus-round-a-second-sudo-rule-no-gtfobins-entry-needed">Bonus round — a second sudo rule, no GTFOBins entry needed</a></li><li><a href="#section-complete">🎓 Section complete</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p><strong>Category:</strong> Linux/Privesc · <strong>Difficulty:</strong> Medium</p>
-<h2>Scenario</h2>
+<h2 id="scenario">Scenario</h2>
 <p>You have low-privileged SSH access to a training box as user <code>analyst</code>. Your goal, as in a real privilege escalation scenario, is to find a path from this limited account to <code>root</code> — and read the flag sitting in <code>/root/flag.txt</code>, which only <code>root</code> can access.</p>
-<h2>Provided data</h2>
+<h2 id="provided-data">Provided data</h2>
 <p>The very first thing any privesc checklist tells you to run — and exactly what you did:</p>
-<pre><code>analyst@kashsec-box:~$ sudo -l
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>analyst@kashsec-box:~$ sudo -l
 Matching Defaults entries for analyst on kashsec-box:
     env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin
 
 User analyst may run the following commands on kashsec-box:
     (root) NOPASSWD: /usr/bin/find
-</code></pre>
-<pre><code>analyst@kashsec-box:~$ cat /root/flag.txt
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>analyst@kashsec-box:~$ cat /root/flag.txt
 cat: /root/flag.txt: Permission denied
-</code></pre>
-<h2>Your task</h2>
+</code></pre></div>
+<h2 id="your-task">Your task</h2>
 <p>You're allowed to run exactly one binary as root, with no password required: <code>/usr/bin/find</code>. <code>find</code> is not an obvious "hacking tool" — but it has a well-documented feature that turns this into full root access.</p>
 <details><summary>Hint 1</summary>This exact scenario — a seemingly harmless binary allowed via passwordless <code>sudo</code> that turns out to grant full root access — is common enough in real environments that there's an entire public database cataloging which common Unix binaries can be abused this way, and exactly how. Path 16's Linux privesc lesson mentions this resource by name.</details>
 <details><summary>Hint 2</summary><code>find</code> supports an <code>-exec</code> flag, letting it run an arbitrary command against every file it matches. Since you're allowed to run <code>find</code> itself as root via <code>sudo</code>, any command you chain onto it with <code>-exec</code> also runs as root.</details>
 <details><summary>Hint 3</summary>You don't need to actually search for anything meaningful — <code>find</code> just needs *a* starting point to search from before its <code>-exec</code> clause fires. A common pattern is pointing it at a small, guaranteed-to-exist location, then using <code>-exec</code> to spawn a shell instead of doing anything with the found files.</details>
 <details><summary>Show full answer</summary>The classic GTFOBins technique for <code>find</code> is:
 <pre>sudo find /etc/hostname -exec /bin/sh \; -quit</pre>
-This tells <code>find</code> to "search" starting at <code>/etc/hostname</code> (a file guaranteed to exist on virtually any Linux system, used here purely as a valid starting argument) and, for the match it finds, <code>-exec</code> a shell (<code>/bin/sh</code>) instead of doing anything file-related — <code>-quit</code> stops after the first result so it doesn't loop. Because the entire <code>find</code> process (including everything it spawns via <code>-exec</code>) is running as <code>root</code> thanks to the passwordless sudo rule, the spawned shell is <em>also</em> root. From that root shell, <code>cat /root/flag.txt</code> now succeeds.</details><h2>The flag</h2>
-<pre><code>KASHSEC{f1nd_3xec_1s_a_r00t_sh3ll}
-</code></pre>
-<h2>Why this matters beyond the CTF</h2>
+This tells <code>find</code> to "search" starting at <code>/etc/hostname</code> (a file guaranteed to exist on virtually any Linux system, used here purely as a valid starting argument) and, for the match it finds, <code>-exec</code> a shell (<code>/bin/sh</code>) instead of doing anything file-related — <code>-quit</code> stops after the first result so it doesn't loop. Because the entire <code>find</code> process (including everything it spawns via <code>-exec</code>) is running as <code>root</code> thanks to the passwordless sudo rule, the spawned shell is <em>also</em> root. From that root shell, <code>cat /root/flag.txt</code> now succeeds.</details><h2 id="the-flag">The flag</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>KASHSEC{f1nd_3xec_1s_a_r00t_sh3ll}
+</code></pre></div>
+<h2 id="why-this-matters-beyond-the-ctf">Why this matters beyond the CTF</h2>
 <p>This is not a contrived puzzle — <code>find</code>, <code>vim</code>, <code>less</code>, <code>awk</code>, <code>python</code>, and dozens of other everyday Unix binaries have documented <code>sudo</code>-abuse techniques exactly like this one, catalogued publicly on <strong>GTFOBins</strong>, a resource you'll see referenced repeatedly throughout Path 03 and Path 16. The underlying lesson generalizes far beyond <code>find</code> specifically: <strong>any binary granted elevated privilege inherits the full power of every feature that binary has</strong> — including features (like arbitrary command execution via <code>-exec</code>) that have nothing to do with the reason it was granted <code>sudo</code> access in the first place. Real system hardening means auditing <code>sudo -l</code> output against GTFOBins during every privilege review, not just trusting that a "safe-sounding" binary is actually safe in a privileged context.</p>
 <p>Running <code>sudo -l</code> the moment you land on any Linux box — as this challenge opened with — is one of the single highest-value, lowest-effort privilege escalation checks that exists. Automated enumeration tools like <strong>LinPEAS</strong> (covered in Path 03's Advanced Terminal Lab) run this check automatically alongside dozens of others, but understanding what to do with the result manually, as you just did, is the skill that actually matters.</p>
-<h2>Bonus round — a second sudo rule, no GTFOBins entry needed</h2>
+<h2 id="bonus-round-a-second-sudo-rule-no-gtfobins-entry-needed">Bonus round — a second sudo rule, no GTFOBins entry needed</h2>
 <p>Suppose the box instead gave you this <code>sudo -l</code> output:</p>
-<pre><code>User analyst may run the following commands on kashsec-box:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>User analyst may run the following commands on kashsec-box:
     (root) NOPASSWD: /usr/bin/systemctl restart backup-agent.service
-</code></pre>
+</code></pre></div>
 <p>No file-search flags, no obvious <code>-exec</code>-style feature — <code>systemctl</code> restarting one specific service doesn't look like an escalation path at all.</p>
 <details><summary>Hint</summary>What determines <em>what</em> actually runs when that service restarts? Is that something the sudo rule controls, or something defined somewhere else entirely — somewhere <code>analyst</code> might have write access to?</details>
-<details><summary>Show answer</summary>It depends entirely on <strong>who can write to the service's unit file</strong> (typically under <code>/etc/systemd/system/</code>) or whatever script/binary that unit file points to. <code>sudo</code> only restricts <em>which command</em> <code>analyst</code> can run as root — it says nothing about the <em>contents</em> of <code>backup-agent.service</code> itself. If <code>analyst</code> can write to that unit file (check with <code>ls -la /etc/systemd/system/backup-agent.service</code>) or to the script it executes, they can point it at anything — including <code>ExecStart=/bin/sh -c "chmod u+s /bin/bash"</code> — then trigger it with the permitted <code>sudo systemctl restart</code> command, and it runs as root. This is exactly the same underlying lesson as the main challenge, generalized: <strong>a narrowly-scoped sudo rule is only as safe as everything that command's execution actually depends on</strong> — file permissions, environment variables, config file contents — not just the command name itself. Real privesc enumeration checks all of these layers, not just the sudoers entry in isolation.</details><h2>🎓 Section complete</h2>
+<details><summary>Show answer</summary>It depends entirely on <strong>who can write to the service's unit file</strong> (typically under <code>/etc/systemd/system/</code>) or whatever script/binary that unit file points to. <code>sudo</code> only restricts <em>which command</em> <code>analyst</code> can run as root — it says nothing about the <em>contents</em> of <code>backup-agent.service</code> itself. If <code>analyst</code> can write to that unit file (check with <code>ls -la /etc/systemd/system/backup-agent.service</code>) or to the script it executes, they can point it at anything — including <code>ExecStart=/bin/sh -c "chmod u+s /bin/bash"</code> — then trigger it with the permitted <code>sudo systemctl restart</code> command, and it runs as root. This is exactly the same underlying lesson as the main challenge, generalized: <strong>a narrowly-scoped sudo rule is only as safe as everything that command's execution actually depends on</strong> — file permissions, environment variables, config file contents — not just the command name itself. Real privesc enumeration checks all of these layers, not just the sudoers entry in isolation.</details><h2 id="section-complete">🎓 Section complete</h2>
 <p>You've now worked through all seven challenges in the CTF Zone — Web (IDOR and JWT forgery), Crypto (layered encoding and known-plaintext XOR cryptanalysis), Forensics (log analysis), Misc (hidden data), and Linux privilege escalation. This is genuinely representative of what a real CTF competition or authorized penetration test day-to-day looks like: methodical enumeration, hypothesis testing, and applying concrete technical knowledge under uncertainty. When you're ready for the next level, TryHackMe and Hack The Box (referenced throughout this course) offer hundreds more challenges across exactly these same categories.</p>
 <h3>References</h3>
 <ul>
@@ -167,7 +181,8 @@ This tells <code>find</code> to "search" starting at <code>/etc/hostname</code> 
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/19-ctf-challenges/api-bola-hunt.html">API — The Order Number That Wasn't Yours</a></p>
 <nav class="pager"><a href="/lesson/19-ctf-challenges/crypto-xor-cipher.html">← Crypto — Break the XOR Cipher</a><a href="/lesson/19-ctf-challenges/api-bola-hunt.html">API — The Order Number That Wasn't Yours →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

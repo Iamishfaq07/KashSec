@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · SSRF &amp; auth attacks</nav>
-    <div class="md" id="content"><article><h1>SSRF &amp; authentication flaws</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html" aria-current="page">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.17 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 17 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>SSRF &amp; authentication flaws</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#server-side-request-forgery-ssrf">Server-Side Request Forgery (SSRF)</a></li><li><a href="#authentication-failures">Authentication failures</a></li><li><a href="#blind-ssrf-no-response-body-still-exploitable">Blind SSRF — no response body, still exploitable</a></li><li><a href="#credential-stuffing-vs-brute-force-a-precise-distinction-worth-having">Credential stuffing vs brute force — a precise distinction worth having</a></li><li><a href="#lab-portswigger-ssrf-authentication-labs">🧪 Lab — PortSwigger SSRF &amp; authentication labs</a></li><li><a href="#you-ve-finished-the-core-vulnerability-lessons-of-path-11">🎉 You've finished the core vulnerability lessons of Path 11</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Two more categories from the OWASP Top 10 (Path 11.1): <strong>SSRF</strong> (A10) — a bug where the <em>server itself</em> becomes the attacker's proxy — and <strong>authentication failures</strong> (A07), the flaws that undermine the entire premise of "logging in" securely.</p>
-<h2>Server-Side Request Forgery (SSRF)</h2>
+<h2 id="server-side-request-forgery-ssrf">Server-Side Request Forgery (SSRF)</h2>
 <h3>The core idea</h3>
 <p><strong>SSRF</strong> happens when an application takes user input and uses it to make an HTTP request <em>from the server itself</em> — without properly restricting where that request can go. The attacker essentially borrows the server's own network position and trust to reach places they couldn't reach directly.</p>
-<pre><code class="language-python"># VULNERABLE — server fetches whatever URL the user supplies:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># VULNERABLE — server fetches whatever URL the user supplies:
 url = request.args.get("image_url")
 response = requests.get(url)
 return response.content
-</code></pre>
+</code></pre></div>
 <p>This looks like an innocent "fetch an image from a URL to display" feature. But the server is making the request, from <strong>inside</strong> the company's network — somewhere the attacker, sitting outside on the public internet, cannot reach directly.</p>
 <h3>Why this is so dangerous — reaching internal-only systems</h3>
 <p>Classic SSRF targets:</p>
@@ -142,20 +156,20 @@ return response.content
 </ul>
 <h3>Finding SSRF</h3>
 <p>Look for any feature where the server fetches a URL on the user's behalf: "import from URL," image/avatar fetchers, webhook configuration, PDF generation from a URL, link preview generators, RSS/feed readers.</p>
-<pre><code>image_url=http://169.254.169.254/latest/meta-data/
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>image_url=http://169.254.169.254/latest/meta-data/
 image_url=http://localhost:8080/admin
 image_url=http://127.0.0.1:22          (banner grab via error timing)
 image_url=file:///etc/passwd            (some libraries also honour file:// !)
-</code></pre>
+</code></pre></div>
 <h3>Bypassing weak SSRF filters</h3>
 <p>Developers often try to blocklist <code>localhost</code> and <code>127.0.0.1</code> — attackers routinely bypass this with:</p>
-<pre><code>http://0.0.0.0/
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>http://0.0.0.0/
 http://127.1/                    (shortened IP form)
 http://[::1]/                    (IPv6 loopback)
 http://2130706433/                (decimal representation of 127.0.0.1)
 http://0x7f.0x0.0x0.0x1/          (hex representation)
 http://attacker.com/redirect-to-internal   (open redirect chained into SSRF)
-</code></pre>
+</code></pre></div>
 <p>This is exactly why <strong>blocklists are structurally weak</strong> (echoing the SQLi/command injection lessons) — the <em>correct</em> defence is an allowlist of explicitly permitted destinations, not a blocklist of known-bad ones.</p>
 <h3>Defences</h3>
 <ul>
@@ -164,7 +178,7 @@ http://attacker.com/redirect-to-internal   (open redirect chained into SSRF)
 <li><strong>Network-level segmentation</strong> — the app server simply shouldn't have network access to sensitive internal services it has no legitimate reason to reach (defence in depth, independent of the application code).</li>
 <li>For cloud environments, use <strong>IMDSv2</strong> (AWS's token-based metadata service protocol) which specifically requires an extra header, structurally defeating the simplest SSRF-to-metadata attack pattern.</li>
 </ul>
-<h2>Authentication failures</h2>
+<h2 id="authentication-failures">Authentication failures</h2>
 <p>Recall Path 10.5 (passwords/hashing) and Path 05.4 (sessions) — this OWASP category is where those concepts become concrete, testable web application bugs.</p>
 <h3>Common real-world authentication flaws</h3>
 <ul>
@@ -176,13 +190,13 @@ http://attacker.com/redirect-to-internal   (open redirect chained into SSRF)
 <li><strong>JWT-specific flaws</strong> — accepting <code>alg: none</code> (removing signature verification entirely), accepting a JWT signed with a weak/guessable secret, or confusing the intended signing algorithm (e.g., an <code>RS256</code>-to-<code>HS256</code> confusion attack, tricking the server into verifying a forged token using its own public key as if it were a shared secret).</li>
 </ul>
 <h3>Testing for username enumeration</h3>
-<pre><code class="language-bash">curl -s -d "username=admin&amp;password=wrong" https://target/login
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">curl -s -d "username=admin&amp;password=wrong" https://target/login
 curl -s -d "username=definitely_not_a_real_user_xyz&amp;password=wrong" https://target/login
 # Compare response bodies, status codes, AND response timing closely
-</code></pre>
+</code></pre></div>
 <p>If responses differ in <strong>any</strong> observable way — message text, status code, or even subtle timing differences — that's exploitable username enumeration.</p>
 <h3>Testing JWTs</h3>
-<pre><code class="language-bash"># Decode a JWT's header and payload (never the signature) at jwt.io,
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Decode a JWT's header and payload (never the signature) at jwt.io,
 # or manually in Python:
 python3 -c "
 import base64, json
@@ -191,29 +205,29 @@ header, payload, sig = token.split('.')
 print(json.loads(base64.urlsafe_b64decode(header + '==')))
 print(json.loads(base64.urlsafe_b64decode(payload + '==')))
 "
-</code></pre>
+</code></pre></div>
 <p>Then test the classic <strong><code>alg: none</code></strong> attack — modify the header to declare no signature algorithm at all, strip the signature, and see if the server foolishly accepts it as valid anyway.</p>
-<h2>Blind SSRF — no response body, still exploitable</h2>
+<h2 id="blind-ssrf-no-response-body-still-exploitable">Blind SSRF — no response body, still exploitable</h2>
 <p>Just as blind SQLi and blind XSS have no directly visible output, <strong>blind SSRF</strong> occurs when the vulnerable server makes the attacker-controlled request but never returns the response content back to the attacker in any form — the "import from URL" feature above might just silently succeed or fail with no data shown. Detection here relies on the same out-of-band callback pattern from the command injection lesson: point the vulnerable parameter at an attacker-controlled server (or a Burp Collaborator domain) and watch for an inbound HTTP or DNS request, which alone confirms the server made the fetch even though nothing about the response was ever visible. Blind SSRF is still often fully exploitable for internal port scanning and cloud metadata access — the attacker just has to infer results from <em>whether a request happened and how long it took</em>, rather than reading a response body directly.</p>
-<h2>Credential stuffing vs brute force — a precise distinction worth having</h2>
+<h2 id="credential-stuffing-vs-brute-force-a-precise-distinction-worth-having">Credential stuffing vs brute force — a precise distinction worth having</h2>
 <p>These two terms get used interchangeably by beginners, but they describe different attacks with different defences. <strong>Brute force</strong> tries many <em>guessed</em> password candidates (from a wordlist or systematic generation) against one or a few accounts, hoping one guess happens to be correct — rate limiting and account lockouts are the primary defence. <strong>Credential stuffing</strong> instead tries password pairs <em>already known to be real</em>, leaked from a completely unrelated breach, betting purely on password reuse across sites — because each individual attempt uses a real, previously-valid credential rather than a guess, it often defeats simple rate limiting by spreading attempts across a botnet of different IPs, and the actual defence is different too: MFA, breach-monitoring services like Have I Been Pwned (Path 10.5), and blocking known-compromised passwords at signup time, rather than just slowing down guess attempts.</p>
-<h2>🧪 Lab — PortSwigger SSRF &amp; authentication labs</h2>
+<h2 id="lab-portswigger-ssrf-authentication-labs">🧪 Lab — PortSwigger SSRF &amp; authentication labs</h2>
 <ol>
 <li><a href="https://portswigger.net/web-security/ssrf">PortSwigger — SSRF labs</a> — practise reaching internal-only services and cloud metadata endpoints in a safe, legal, hosted environment.</li>
 <li><a href="https://portswigger.net/web-security/authentication">PortSwigger — Authentication labs</a> — practise username enumeration, broken brute-force protection, and multi-factor bypass techniques.</li>
 <li><a href="https://portswigger.net/web-security/jwt">PortSwigger — JWT attacks labs</a> — practise the <code>alg: none</code> and algorithm confusion attacks described above.</li>
 </ol>
-<h2>🎉 You've finished the core vulnerability lessons of Path 11</h2>
+<h2 id="you-ve-finished-the-core-vulnerability-lessons-of-path-11">🎉 You've finished the core vulnerability lessons of Path 11</h2>
 <p>You've now covered every major OWASP Top 10 category hands-on: access control/IDOR, injection (XSS, SQLi, command injection), file upload flaws, SSRF, and authentication failures. One lesson remains to tie it all together into a practical roadmap.</p>
 <p>An app blocks any <code>image_url</code> input containing the literal string <code>localhost</code> or <code>127.0.0.1</code> to prevent SSRF. Name one bypass technique from this lesson that would defeat this specific filter.</p>
-<details><summary>Show answer</summary>Several work: <code>http://127.1/</code> (shortened form), <code>http://[::1]/</code> (IPv6 loopback), <code>http://2130706433/</code> (decimal IP representation), or <code>http://0x7f.0x0.0x0.0x1/</code> (hex representation) — all resolve to the same loopback address while containing neither blocked string, demonstrating exactly why blocklisting specific strings is structurally weaker than allowlisting permitted destinations.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Several work: <code>http://127.1/</code> (shortened form), <code>http://[::1]/</code> (IPv6 loopback), <code>http://2130706433/</code> (decimal IP representation), or <code>http://0x7f.0x0.0x0.0x1/</code> (hex representation) — all resolve to the same loopback address while containing neither blocked string, demonstrating exactly why blocklisting specific strings is structurally weaker than allowlisting permitted destinations.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>SSRF</strong> — tricking a server into making requests on the attacker's behalf, reaching internal-only systems.</li>
 <li><strong>Cloud metadata endpoint</strong> — an internal-only service (e.g., <code>169.254.169.254</code>) exposing instance credentials, a classic high-impact SSRF target.</li>
 <li><strong>Username enumeration</strong> — inferring valid accounts from differing login responses.</li>
 <li><strong>JWT <code>alg: none</code> / algorithm confusion</strong> — classic JWT signature-verification bypass techniques.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>SSRF exploits the server's own trusted network position to reach internal-only systems the attacker can't access directly.</li>
 <li>Blocklisting known-bad addresses is structurally weak; allowlisting expected destinations is the real fix.</li>
@@ -230,7 +244,8 @@ print(json.loads(base64.urlsafe_b64decode(payload + '==')))
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/api-security-fundamentals.html">API Security Fundamentals</a></p>
 <nav class="pager"><a href="/lesson/11-web-security/deserialization-attacks.html">← Insecure Deserialization</a><a href="/lesson/11-web-security/api-security-fundamentals.html">API Security Fundamentals →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

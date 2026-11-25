@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,15 +119,29 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/00-fresher-basics/">Path 00 — Computer Basics &amp; Security Mindset</a> · Staying safe online</nav>
-    <div class="md" id="content"><article><h1>Staying safe online (phishing &amp; scams)</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 00: Computer Basics &amp; Security Mindset</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/00-fresher-basics/what-is-a-computer.html">00.1 What is a computer really?</a></li><li><a href="/lesson/00-fresher-basics/how-internet-works.html">00.2 How the internet works</a></li><li><a href="/lesson/00-fresher-basics/how-to-use-a-browser-safely.html">00.3 Using your web browser safely</a></li><li><a href="/lesson/00-fresher-basics/wifi-and-connecting-safely.html">00.4 Wi-Fi &amp; connecting safely</a></li><li><a href="/lesson/00-fresher-basics/files-folders-you.html">00.5 Files, folders &amp; organizing yourself</a></li><li><a href="/lesson/00-fresher-basics/understanding-updates-and-backups.html">00.6 Updates &amp; backups: the boring habits that save you</a></li><li><a href="/lesson/00-fresher-basics/email-basics-and-safety.html">00.7 Email basics &amp; safety</a></li><li><a href="/lesson/00-fresher-basics/passwords-accounts.html">00.8 Passwords &amp; accounts basics</a></li><li><a href="/lesson/00-fresher-basics/common-tech-scams-for-beginners.html">00.9 Common tech scams for beginners</a></li><li><a href="/lesson/00-fresher-basics/staying-safe-online.html" aria-current="page">00.10 Staying safe online</a></li><li><a href="/lesson/00-fresher-basics/building-good-digital-habits.html">00.11 Building good digital habits</a></li><li><a href="/lesson/00-fresher-basics/how-to-learn-tech.html">00.12 How to learn tech effectively</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/00-fresher-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 00: Computer Basics &amp; Security Mindset</a> &nbsp;·&nbsp; Sub-lesson 00.10 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 10 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Staying safe online (phishing &amp; scams)</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-is-phishing">What is phishing?</a></li><li><a href="#why-phishing-actually-works-the-psychology-behind-it">Why phishing actually works — the psychology behind it</a></li><li><a href="#the-most-common-phishing-patterns">The most common phishing patterns</a></li><li><a href="#spotting-the-red-flags">Spotting the red flags</a></li><li><a href="#beyond-email-other-common-scam-channels">Beyond email — other common scam channels</a></li><li><a href="#other-social-engineering-techniques-worth-knowing">Other social engineering techniques worth knowing</a></li><li><a href="#hands-on-lab-build-your-own-phishing-radar">🧪 Hands-on lab — build your own phishing radar</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Here's a fact that surprises most beginners: the vast majority of successful cyberattacks don't involve any "hacking" of computers at all — they involve tricking a human. This category of attack is called <strong>social engineering</strong>, and <strong>phishing</strong> is by far its most common form. Understanding it is arguably more immediately useful to your own safety than any technical skill in this entire course.</p>
-<h2>What is phishing?</h2>
+<h2 id="what-is-phishing">What is phishing?</h2>
 <p><strong>Phishing</strong> is the practice of sending fraudulent messages — usually email, but increasingly text messages ("smishing") and phone calls ("vishing") — that impersonate a trusted source to trick you into revealing sensitive information, clicking a malicious link, or transferring money.</p>
-<h2>Why phishing actually works — the psychology behind it</h2>
+<h2 id="why-phishing-actually-works-the-psychology-behind-it">Why phishing actually works — the psychology behind it</h2>
 <p>Phishing isn't random luck — it deliberately exploits well-documented human psychological tendencies, the same principles studied extensively in the field of persuasion research: <strong>authority</strong> (we tend to comply with requests that appear to come from someone in charge), <strong>urgency/scarcity</strong> (pressure to act fast short-circuits careful thinking), <strong>social proof</strong> ("everyone else already verified their account"), and <strong>reciprocity</strong> (an unexpected "gift" or refund notification creates a felt obligation to respond). Understanding that these are deliberate, well-studied psychological levers — not just "attackers got lucky" — helps explain why even careful, intelligent people fall for well-crafted phishing under the right pressure, and why simply "being smart" isn't a reliable defense on its own; recognizing the <em>pattern</em> is what actually works.</p>
-<h2>The most common phishing patterns</h2>
+<h2 id="the-most-common-phishing-patterns">The most common phishing patterns</h2>
 <ul>
 <li><strong>Urgency and fear</strong> — "Your account will be suspended in 24 hours unless you verify now." Attackers manufacture pressure so you act before you think.</li>
 <li><strong>Impersonation of authority</strong> — fake emails from your bank, your company's IT department, a delivery service, or even your own boss (this specific one is called <strong>CEO fraud</strong> or <strong>business email compromise</strong>).</li>
@@ -138,7 +152,7 @@
 <h3>Typosquatting and homograph attacks — lookalike domains, explained deeper</h3>
 <p><strong>Typosquatting</strong> registers domains that are one small typo away from a legitimate one (<code>gmial.com</code> instead of <code>gmail.com</code>), banking on the fact that people mistype URLs directly, or don't notice small typos in a link. A more sophisticated variant, the <strong>homograph attack</strong>, exploits the fact that many different alphabets contain characters that <em>look</em> visually identical to Latin letters (a Cyrillic "а" looks pixel-for-pixel identical to a Latin "a" in most fonts) — letting an attacker register a domain that displays as <code>аpple.com</code> in a browser's address bar while actually being a completely different underlying domain name. Modern browsers include some protection against the most common homograph patterns, but it's not foolproof, which is exactly why the "verify through a separate, known channel" habit below matters more than visually inspecting a URL alone.</p>
 <p>Phishing consistently ranks as the #1 initial access method in major data breach reports year after year (see Verizon's annual Data Breach Investigations Report in the references below). This isn't a rare, exotic threat — it's the everyday front door attackers use most.</p>
-<h2>Spotting the red flags</h2>
+<h2 id="spotting-the-red-flags">Spotting the red flags</h2>
 <p>When you receive an unexpected message asking you to act, check these before doing anything:</p>
 <ol>
 <li><strong>Hover before you click</strong> — on desktop, hover over any link (without clicking) to see the actual destination URL in your browser or email client's status bar. Does it match where it claims to go?</li>
@@ -148,20 +162,20 @@
 <li><strong>Verify through a separate channel</strong> — if an email claims to be from your bank, don't click anything in it; instead, open your browser separately and log in directly, or call the number printed on your card.</li>
 </ol>
 <p>:::</p>
-<h2>Beyond email — other common scam channels</h2>
+<h2 id="beyond-email-other-common-scam-channels">Beyond email — other common scam channels</h2>
 <ul>
 <li><strong>Fake tech support calls/pop-ups</strong> — a pop-up claiming "Your computer is infected, call this number now" is virtually always a scam designed to get remote access to your machine or your credit card.</li>
 <li><strong>Social media scams</strong> — fake giveaways, romance scams, and cryptocurrency "investment" schemes are extremely common and specifically designed to exploit trust and urgency.</li>
 <li><strong>QR code phishing ("quishing")</strong> — a malicious QR code (on a poster, a parking meter, or even printed on a fake sticker over a legitimate one) that leads to a phishing site — increasingly common as QR codes became a normal part of daily life.</li>
 </ul>
-<h2>Other social engineering techniques worth knowing</h2>
+<h2 id="other-social-engineering-techniques-worth-knowing">Other social engineering techniques worth knowing</h2>
 <p>Phishing is the most common form of social engineering, but not the only one — Path 10 covers this category in more depth, but it's worth previewing a few other terms now, since you'll encounter them by name throughout this course:</p>
 <ul>
 <li><strong>Pretexting</strong> — inventing a fabricated scenario ("I'm calling from IT, I need to verify your password to fix an issue with your account") to extract information under false pretenses, often over the phone.</li>
 <li><strong>Baiting</strong> — leaving something enticing (a USB drive labeled "Confidential — Salaries 2026" left in a parking lot) for a curious victim to pick up and plug in, hoping curiosity overrides caution.</li>
 <li><strong>Tailgating (piggybacking)</strong> — physically following an authorized person through a secure door without their own access badge, relying on politeness ("could you hold the door?") rather than any digital trick at all.</li>
 </ul>
-<h2>🧪 Hands-on lab — build your own phishing radar</h2>
+<h2 id="hands-on-lab-build-your-own-phishing-radar">🧪 Hands-on lab — build your own phishing radar</h2>
 <ol>
 <li>Look through your email's spam/junk folder — most providers catch a lot of phishing automatically, giving you a safe, real-world sample to study.</li>
 <li>Pick one flagged email and identify at least three red flags from the list above (sender address, urgency language, suspicious links, generic greeting, etc.) without clicking anything inside it.</li>
@@ -172,7 +186,7 @@
 </ol>
 <p>:::challenge Test yourself
 Why is "hover over the link to check where it actually goes" more reliable than just reading the link text itself?</p>
-<details><summary>Show answer</summary>The visible text of a link and its actual destination are two completely independent things in HTML — an attacker can display the text <code>https://yourbank.com</code> while the link secretly points anywhere they want, such as <code>https://yourbank-secure-login.attacker.net</code>. Hovering (or long-pressing on mobile) reveals the <em>real</em> underlying URL your browser will actually navigate to, which is the only reliable way to verify a link before clicking — reading the displayed text alone tells you nothing trustworthy about where you'll actually end up.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The visible text of a link and its actual destination are two completely independent things in HTML — an attacker can display the text <code>https://yourbank.com</code> while the link secretly points anywhere they want, such as <code>https://yourbank-secure-login.attacker.net</code>. Hovering (or long-pressing on mobile) reveals the <em>real</em> underlying URL your browser will actually navigate to, which is the only reliable way to verify a link before clicking — reading the displayed text alone tells you nothing trustworthy about where you'll actually end up.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Phishing</strong> — fraudulent messages impersonating a trusted source to steal information or money.</li>
 <li><strong>Spear phishing</strong> — a personalized, targeted phishing attack aimed at a specific individual.</li>
@@ -182,7 +196,7 @@ Why is "hover over the link to check where it actually goes" more reliable than 
 <li><strong>Pretexting / baiting / tailgating</strong> — other core social engineering techniques beyond phishing.</li>
 <li><strong>Business email compromise (CEO fraud)</strong> — impersonating a company executive to authorize fraudulent transfers.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Most successful attacks target humans, not machines — phishing is the most common form, deliberately exploiting well-studied psychological levers like authority and urgency.</li>
 <li>Watch for urgency, impersonation, lookalike domains (including sophisticated homograph tricks), and unexpected attachments.</li>
@@ -197,7 +211,8 @@ Why is "hover over the link to check where it actually goes" more reliable than 
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/00-fresher-basics/building-good-digital-habits.html">Building good digital habits</a></p>
 <nav class="pager"><a href="/lesson/00-fresher-basics/common-tech-scams-for-beginners.html">← Common tech scams for beginners</a><a href="/lesson/00-fresher-basics/building-good-digital-habits.html">Building good digital habits →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

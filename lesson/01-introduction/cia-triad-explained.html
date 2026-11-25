@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/01-introduction/">Path 01 — Introduction to Cybersecurity</a> · The CIA Triad: the three things security actually protects</nav>
-    <div class="md" id="content"><article><h1>The CIA Triad: the three things security actually protects</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 01: Introduction to Cybersecurity</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/01-introduction/what-is-cybersecurity.html">01.1 What is cybersecurity?</a></li><li><a href="/lesson/01-introduction/why-it-matters.html">01.2 Why it matters to you</a></li><li><a href="/lesson/01-introduction/cia-triad-explained.html" aria-current="page">01.3 The CIA Triad: the three things security actually protects</a></li><li><a href="/lesson/01-introduction/types-of-hackers.html">01.4 Types of hackers &amp; careers</a></li><li><a href="/lesson/01-introduction/common-cyberattacks-overview.html">01.5 A tour of common cyberattacks</a></li><li><a href="/lesson/01-introduction/the-golden-rule.html">01.6 The golden rule: permission</a></li><li><a href="/lesson/01-introduction/cybersecurity-laws-and-ethics.html">01.7 Cybersecurity laws &amp; ethics, beyond the golden rule</a></li><li><a href="/lesson/01-introduction/security-frameworks-intro.html">01.8 Security frameworks: a beginner's map</a></li><li><a href="/lesson/01-introduction/how-to-learn.html">01.9 How to actually learn this</a></li><li><a href="/lesson/01-introduction/building-a-home-lab.html">01.10 Building your first home lab</a></li><li><a href="/lesson/01-introduction/joining-the-community.html">01.11 Joining the security community</a></li><li><a href="/lesson/01-introduction/security-mindset-lab.html">01.12 Security Mindset Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/01-introduction/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 01: Introduction to Cybersecurity</a> &nbsp;·&nbsp; Sub-lesson 01.3 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>The CIA Triad: the three things security actually protects</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#confidentiality-keeping-secrets-secret">Confidentiality: keeping secrets secret</a></li><li><a href="#integrity-keeping-information-accurate-and-untampered">Integrity: keeping information accurate and untampered</a></li><li><a href="#availability-keeping-systems-usable-when-you-need-them">Availability: keeping systems usable when you need them</a></li><li><a href="#why-the-triad-matters-not-every-threat-attacks-all-three-equally">Why the triad matters: not every threat attacks all three equally</a></li><li><a href="#hands-on-lab-apply-the-triad-to-your-own-life">🧪 Hands-on lab — apply the triad to your own life</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every security control you'll learn about in this entire course — firewalls, encryption, backups, access control — exists to protect one of exactly three properties. This lesson introduces that framework now, early, so you have a mental hook to hang everything else on.</p>
 <p>:::</p>
-<h2>Confidentiality: keeping secrets secret</h2>
+<h2 id="confidentiality-keeping-secrets-secret">Confidentiality: keeping secrets secret</h2>
 <p><strong>Confidentiality</strong> means only authorized people can see specific information. A password leak, a data breach exposing customer records, or someone reading your private messages are all confidentiality failures — the information didn't change, and the system didn't go down, but it ended up in front of eyes it shouldn't have.</p>
-<h2>Integrity: keeping information accurate and untampered</h2>
+<h2 id="integrity-keeping-information-accurate-and-untampered">Integrity: keeping information accurate and untampered</h2>
 <p><strong>Integrity</strong> means information stays accurate and hasn't been secretly changed by someone unauthorized. If an attacker can't read your bank balance but <em>can</em> quietly change the number, that's an integrity failure — often more dangerous than a confidentiality failure, because the damage isn't just exposure, it's corrupted trust in data everyone relies on being accurate.</p>
-<h2>Availability: keeping systems usable when you need them</h2>
+<h2 id="availability-keeping-systems-usable-when-you-need-them">Availability: keeping systems usable when you need them</h2>
 <p><strong>Availability</strong> means systems and data are actually accessible when legitimate users need them. A website knocked offline by a flood of fake traffic (a <strong>DDoS attack</strong>, covered properly in Path 12), or files locked by ransomware demanding payment, are both availability failures — nothing was necessarily read or changed, but the legitimate user simply can't get to what they need.</p>
-<h2>Why the triad matters: not every threat attacks all three equally</h2>
+<h2 id="why-the-triad-matters-not-every-threat-attacks-all-three-equally">Why the triad matters: not every threat attacks all three equally</h2>
 <p>Understanding which leg of the triad a given attack targets tells you a lot about how to defend against it:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -160,20 +174,20 @@
 <p>:::challenge Categorize the attack
 An attacker breaks into a company's inventory system and doesn't steal anything or take it offline — they just quietly change stock counts so certain products appear out of stock when they aren't.</p>
 <details><summary>Hint</summary>Was anything read that shouldn't have been? Did the system go down? What actually changed?</details>
-<details><summary>Show answer</summary>This is an <strong>integrity</strong> failure. Nothing was leaked (confidentiality intact) and the system stayed online (availability intact) — but the data itself was altered without authorization, corrupting the accuracy of information the business depends on. This is exactly the kind of subtle attack the triad framework helps you spot: it's easy to focus security effort on "keeping attackers out" (confidentiality) and "keeping the lights on" (availability) while under-investing in making sure the data itself can't be quietly tampered with.</details><h2>🧪 Hands-on lab — apply the triad to your own life</h2>
+<details><summary>Show answer</summary>This is an <strong>integrity</strong> failure. Nothing was leaked (confidentiality intact) and the system stayed online (availability intact) — but the data itself was altered without authorization, corrupting the accuracy of information the business depends on. This is exactly the kind of subtle attack the triad framework helps you spot: it's easy to focus security effort on "keeping attackers out" (confidentiality) and "keeping the lights on" (availability) while under-investing in making sure the data itself can't be quietly tampered with.</details><h2 id="hands-on-lab-apply-the-triad-to-your-own-life">🧪 Hands-on lab — apply the triad to your own life</h2>
 <p>Think of three things you personally protect (a bank account, a private journal, a work file). For each, identify which leg of the triad matters most to you, and one concrete thing you already do (or should start doing) to protect it.</p>
 <ol>
 <li>Which leg of the CIA triad does a stolen password primarily threaten?</li>
 <li>Why might an integrity failure sometimes be more dangerous than a confidentiality failure?</li>
 <li>Name one attack type that threatens two legs of the triad at once, and explain how.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Confidentiality</strong> — only authorized people can access specific information.</li>
 <li><strong>Integrity</strong> — information stays accurate and unaltered by unauthorized parties.</li>
 <li><strong>Availability</strong> — systems and data remain accessible to legitimate users when needed.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The CIA triad (Confidentiality, Integrity, Availability) is the framework nearly every security control ultimately serves.</li>
 <li>Different attacks target different legs — a data breach hits confidentiality, tampered data hits integrity, and an outage hits availability.</li>
@@ -182,7 +196,8 @@ An attacker breaks into a company's inventory system and doesn't steal anything 
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/01-introduction/types-of-hackers.html">Types of hackers &amp; careers</a></p>
 <nav class="pager"><a href="/lesson/01-introduction/why-it-matters.html">← Why it matters to you</a><a href="/lesson/01-introduction/types-of-hackers.html">Types of hackers &amp; careers →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

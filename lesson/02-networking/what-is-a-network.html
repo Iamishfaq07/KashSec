@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · What is a network?</nav>
-    <div class="md" id="content"><article><h1>What is a network?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html" aria-current="page">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.1 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is a network?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-simplest-definition">The simplest definition</a></li><li><a href="#the-post-office-picture">The post office picture</a></li><li><a href="#wired-vs-wireless-same-idea">Wired vs wireless — same idea</a></li><li><a href="#a-first-tour-of-the-pieces">A first tour of the pieces</a></li><li><a href="#lan-wan-and-the-sizes-of-networks">LAN, WAN, and the sizes of networks</a></li><li><a href="#bandwidth-vs-latency-two-different-kinds-of-speed">Bandwidth vs. latency — two different kinds of &quot;speed&quot;</a></li><li><a href="#why-a-security-learner-cares">Why a security learner cares</a></li><li><a href="#lab-peek-at-your-own-network">🧪 Lab — Peek at your own network</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Before we attack or defend anything, we must understand how computers actually communicate. Networking is the <em>human body</em> that a security "doctor" needs to understand. This lesson gives you the mental model that everything else hangs on.</p>
 <p>Almost every attack you'll ever learn about travels across a network. If networking is fuzzy for you, hacking will feel like magic. Get this clear now and the rest of the course opens up.</p>
-<h2>The simplest definition</h2>
+<h2 id="the-simplest-definition">The simplest definition</h2>
 <p>A <strong>network</strong> is two or more computers connected together so they can share information. That's genuinely all it is. When your phone messages a friend's phone, when your laptop loads a website, or when you stream a film to your TV, computers are talking over a network.</p>
 <p>You're already surrounded by them:</p>
 <ul>
@@ -132,7 +146,7 @@
 <li><strong>Your workplace</strong> has a bigger one.</li>
 <li>All these smaller networks are joined into one gigantic global network we call <strong>the internet</strong> — literally an <em>inter-network</em>, a network of networks.</li>
 </ul>
-<h2>The post office picture</h2>
+<h2 id="the-post-office-picture">The post office picture</h2>
 <p>The easiest way to understand a network is a worldwide <strong>postal system</strong> — because it works almost exactly the same way.</p>
 <p><em>[The internet is a postal system]</em></p>
 <p>To send information to another computer, it's like posting a letter: it needs an <strong>address</strong>, it gets <strong>carried</strong> step by step, and it eventually <strong>arrives</strong>.</p>
@@ -141,14 +155,14 @@
 <li><strong>Your router</strong> — the Wi-Fi box from your internet provider — is your <strong>local post office</strong>. Everything you send goes there first, and it forwards mail to the world and brings replies back.</li>
 <li><strong>The internet</strong> is the <strong>worldwide delivery network</strong> — all the roads, sorting centres, and other post offices that carry your letter to any other house on Earth.</li>
 </ul>
-<h2>Wired vs wireless — same idea</h2>
+<h2 id="wired-vs-wireless-same-idea">Wired vs wireless — same idea</h2>
 <p>Devices join a network in one of two ways:</p>
 <ul>
 <li><strong>Wired</strong> — a physical <strong>Ethernet cable</strong> plugged into the router.</li>
 <li><strong>Wireless</strong> — over <strong>Wi-Fi</strong>, radio waves in the air.</li>
 </ul>
 <p>From the network's point of view it barely matters. One uses a physical road, the other uses radio waves, but both are just ways of carrying your "letters" to the local post office.</p>
-<h2>A first tour of the pieces</h2>
+<h2 id="a-first-tour-of-the-pieces">A first tour of the pieces</h2>
 <p>Names you'll keep meeting:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -183,7 +197,7 @@
 </tr>
 </tbody></table></div>
 <p>Don't memorise the table — just recognise the words when they appear.</p>
-<h2>LAN, WAN, and the sizes of networks</h2>
+<h2 id="lan-wan-and-the-sizes-of-networks">LAN, WAN, and the sizes of networks</h2>
 <p>Networks come in different scales, and the vocabulary matters throughout this course:</p>
 <ul>
 <li><strong>LAN (Local Area Network)</strong> — a network confined to one physical location: your home, an office floor, a single building. Your home Wi-Fi is a LAN.</li>
@@ -191,14 +205,14 @@
 <li><strong>MAN (Metropolitan Area Network)</strong> — a middle ground, typically covering a single city, less commonly referenced day-to-day but occasionally worth knowing exists.</li>
 </ul>
 <p>This distinction matters practically in Path 12's network security material: attacks and defenses that make sense on a small, trusted LAN (like relying on physical proximity as a security control) often don't hold up once you're reasoning about a WAN spanning untrusted public internet infrastructure.</p>
-<h2>Bandwidth vs. latency — two different kinds of "speed"</h2>
+<h2 id="bandwidth-vs-latency-two-different-kinds-of-speed">Bandwidth vs. latency — two different kinds of "speed"</h2>
 <p>Two terms people often conflate but which measure genuinely different things:</p>
 <ul>
 <li><strong>Bandwidth</strong> — how much data can be transferred per unit of time (measured in Mbps/Gbps) — think of it as how <em>wide</em> the road is, how many cars can travel side by side at once.</li>
 <li><strong>Latency</strong> — how long it takes a single piece of data to make the trip (measured in milliseconds) — think of it as how <em>long</em> the road is, regardless of how wide it is.</li>
 </ul>
 <p>A connection can have high bandwidth but also high latency (a satellite internet connection, for instance, moves plenty of data per second but each individual round-trip takes noticeably longer due to the physical distance to space and back) — which is exactly why "my internet is fast" and "my connection feels laggy" can both be true statements about entirely different properties of the same connection. Path 02's later packets lesson and Path 12's Wireshark labs both give you direct, hands-on ways to actually measure this distinction yourself.</p>
-<h2>Why a security learner cares</h2>
+<h2 id="why-a-security-learner-cares">Why a security learner cares</h2>
 <p>Every message you send, every site you visit, and every attack a hacker launches is a "letter" travelling this postal system. Once you can picture the post office, you can reason about <em>where</em> an attacker might:</p>
 <ul>
 <li><strong>Read</strong> a letter as it passes (eavesdropping)</li>
@@ -208,21 +222,21 @@
 </ul>
 <p>This mental model will serve you through the entire course.</p>
 <p>In the post-office analogy, what real device plays the role of your "local post office"?</p>
-<details><summary>Show answer</summary>Your <strong>router</strong> — it takes everything you send and forwards it to the wider internet, and brings replies back to you.</details><h2>🧪 Lab — Peek at your own network</h2>
+<details><summary>Show answer</summary>Your <strong>router</strong> — it takes everything you send and forwards it to the wider internet, and brings replies back to you.</details><h2 id="lab-peek-at-your-own-network">🧪 Lab — Peek at your own network</h2>
 <p>Do this on your own home network only.</p>
 <ol>
 <li>On your phone or laptop, open your Wi-Fi settings and note the <strong>network name (SSID)</strong> and its <strong>security type</strong> (WPA2/WPA3 hopefully — we cover this in Path 12).</li>
 <li>Try to find the IP address of your <strong>router</strong>. On Windows: <code>ipconfig</code> and look for "Default Gateway." On macOS/Linux: <code>ip route | grep default</code>.</li>
 <li>Open a browser and type that IP address (usually <code>192.168.1.1</code> or <code>192.168.0.1</code>). You'll see your router's admin login. <strong>Don't log in unless you know the password</strong> — but see, it's just a tiny web server sitting in your house.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Network</strong> — two or more connected computers sharing information.</li>
 <li><strong>The internet</strong> — a global network of networks.</li>
 <li><strong>Router</strong> — connects your home network to the internet and directs traffic.</li>
 <li><strong>Client / server</strong> — the device <em>asking</em> vs the device <em>providing</em>.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A network connects computers so they can share information.</li>
 <li>The internet is a "network of networks."</li>
@@ -238,7 +252,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/routing-basics.html">Routing basics</a></p>
 <nav class="pager"><span></span><a href="/lesson/02-networking/routing-basics.html">Routing basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,22 +119,36 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/08-cloud-basics/">Path 08 — Cloud Computing Basics</a> · Cloud Serverless Basics</nav>
-    <div class="md" id="content"><article><h1>Cloud Serverless Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 08: Cloud Computing Basics</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/08-cloud-basics/what-is-cloud-computing.html">08.1 What is Cloud Computing?</a></li><li><a href="/lesson/08-cloud-basics/cloud-providers-overview.html">08.2 Cloud Providers Overview</a></li><li><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">08.3 Cloud Compute Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-serverless-basics.html" aria-current="page">08.4 Cloud Serverless Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">08.5 Cloud Storage Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-databases-basics.html">08.6 Cloud Databases Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-networking-basics.html">08.7 Cloud Networking Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-logging-monitoring-basics.html">08.8 Cloud Logging &amp; Monitoring Basics</a></li><li><a href="/lesson/08-cloud-basics/cloud-cost-billing-security.html">08.9 Cloud Cost &amp; Billing Security</a></li><li><a href="/lesson/08-cloud-basics/cloud-identity-access.html">08.10 Cloud Identity &amp; Access Management</a></li><li><a href="/lesson/08-cloud-basics/cloud-multi-account-governance.html">08.11 Cloud Multi-Account Governance</a></li><li><a href="/lesson/08-cloud-basics/shared-responsibility-model.html">08.12 The Shared Responsibility Model</a></li><li><a href="/lesson/08-cloud-basics/cloud-certifications-careers.html">08.13 Cloud Security Careers &amp; Certifications</a></li><li><a href="/lesson/08-cloud-basics/cloud-basics-lab.html">08.14 Cloud Basics Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/08-cloud-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 08: Cloud Computing Basics</a> &nbsp;·&nbsp; Sub-lesson 08.4 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Cloud Serverless Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-serverless-function-actually-is">What a serverless function actually is</a></li><li><a href="#why-this-is-such-a-different-mental-model">Why this is such a different mental model</a></li><li><a href="#where-serverless-genuinely-shines-and-where-it-doesn-t">Where serverless genuinely shines, and where it doesn't</a></li><li><a href="#security-considerations-specific-to-serverless">Security considerations specific to serverless</a></li><li><a href="#hands-on-lab-design-a-serverless-workflow">🧪 Hands-on lab — design a serverless workflow</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The compute lesson covered VMs and containers — infrastructure you provision and manage, even if the cloud makes that easier than on-premises hardware. This lesson covers a fundamentally different model: <strong>serverless computing</strong>, where you stop thinking about servers at all.</p>
 <p>:::</p>
-<h2>What a serverless function actually is</h2>
+<h2 id="what-a-serverless-function-actually-is">What a serverless function actually is</h2>
 <p>A <strong>serverless function</strong> (AWS Lambda, Azure Functions, Google Cloud Functions) is a small piece of code that runs in response to a <strong>trigger</strong> — an HTTP request, a new file uploaded to storage (from the cloud-storage-basics lesson), a scheduled time — and automatically stops running the moment it finishes, with the provider handling all the underlying compute provisioning invisibly. You're billed only for the actual execution time, often down to the millisecond, rather than paying for an always-running server whether it's doing useful work or not.</p>
-<h2>Why this is such a different mental model</h2>
+<h2 id="why-this-is-such-a-different-mental-model">Why this is such a different mental model</h2>
 <ul>
 <li><strong>No idle capacity to pay for</strong> — unlike a VM (from the compute lesson) that runs continuously whether or not it's handling requests, a serverless function costs nothing when it isn't actively executing</li>
 <li><strong>Automatic, near-instant scaling</strong> — a serverless function handling one request and one handling ten thousand simultaneous requests both "just work," with the provider automatically running as many parallel instances as needed, without any auto-scaling configuration required</li>
 <li><strong>No OS patching responsibility</strong> — since you never manage the underlying server, operating-system-level patching (a recurring theme throughout Path 00 and Path 07) becomes entirely the provider's problem, not yours</li>
 </ul>
-<h2>Where serverless genuinely shines, and where it doesn't</h2>
+<h2 id="where-serverless-genuinely-shines-and-where-it-doesn-t">Where serverless genuinely shines, and where it doesn't</h2>
 <p>Serverless is an excellent fit for event-driven, intermittent workloads — processing an uploaded file, responding to an API request, running a nightly scheduled job. It's a poor fit for long-running, continuously-active processes (most providers impose maximum execution time limits per invocation) or workloads needing very fine-grained control over the underlying runtime environment — exactly the cases where the compute lesson's VMs or containers remain the better tool.</p>
-<h2>Security considerations specific to serverless</h2>
+<h2 id="security-considerations-specific-to-serverless">Security considerations specific to serverless</h2>
 <ul>
 <li><strong>Function-level permissions, not instance-level</strong> — each individual function gets its own IAM role (from the cloud-identity-access lesson), and the same least-privilege principle applies with even more precision here: a function that only needs to read from one specific storage bucket should have permissions for exactly that, not broad account-wide access</li>
 <li><strong>Dependency and supply-chain risk</strong> — serverless functions commonly pull in third-party libraries, and a vulnerability in one of those dependencies is exploitable the moment the function runs, directly connecting to Path 22's software supply-chain security material</li>
@@ -143,20 +157,20 @@
 <p>:::challenge Choose the right tool
 A company needs to: (1) run a continuously-active web application handling steady, predictable traffic all day, and (2) process and resize an image every time one is uploaded to a storage bucket, which happens sporadically throughout the day.</p>
 <details><summary>Hint</summary>Which workload matches serverless's "event-driven, intermittent" sweet spot, and which matches the compute lesson's "continuously running" use case better?</details>
-<details><summary>Show answer</summary>Workload (1) — steady, predictable, continuously-active traffic — is generally a better fit for traditional compute (VMs or containers, possibly with auto-scaling from the compute lesson), since the workload runs consistently enough that serverless's per-invocation billing model and cold-start overhead don't offer much advantage over an always-on server sized appropriately for the load. Workload (2) — sporadic, event-triggered image processing — is a textbook serverless use case: a function triggered directly by the storage upload event, running only when needed, with zero cost during the idle periods between uploads. This exact split (steady traffic on traditional compute, event-driven bursts on serverless) is a common, sensible real-world architecture pattern.</details><h2>🧪 Hands-on lab — design a serverless workflow</h2>
+<details><summary>Show answer</summary>Workload (1) — steady, predictable, continuously-active traffic — is generally a better fit for traditional compute (VMs or containers, possibly with auto-scaling from the compute lesson), since the workload runs consistently enough that serverless's per-invocation billing model and cold-start overhead don't offer much advantage over an always-on server sized appropriately for the load. Workload (2) — sporadic, event-triggered image processing — is a textbook serverless use case: a function triggered directly by the storage upload event, running only when needed, with zero cost during the idle periods between uploads. This exact split (steady traffic on traditional compute, event-driven bursts on serverless) is a common, sensible real-world architecture pattern.</details><h2 id="hands-on-lab-design-a-serverless-workflow">🧪 Hands-on lab — design a serverless workflow</h2>
 <p>Sketch a simple serverless architecture for a hypothetical app that needs to send a welcome email every time a new user signs up. Identify the trigger, the function's single responsibility, and the minimal IAM permissions it would actually need.</p>
 <ol>
 <li>What does "serverless" actually mean, given that servers obviously still exist somewhere?</li>
 <li>Why is serverless a poor fit for a long-running, continuously-active process?</li>
 <li>Why does function-level IAM permission scoping matter especially in a serverless architecture?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Serverless function</strong> — code that runs in response to a trigger, with the cloud provider fully managing the underlying compute.</li>
 <li><strong>Trigger</strong> — an event (an HTTP request, a file upload, a schedule) that causes a serverless function to execute.</li>
 <li><strong>Cold start</strong> — the brief delay a serverless function can experience when invoked after being idle, as the provider provisions execution resources.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Serverless computing removes server management entirely from your responsibility — you write code, a trigger fires it, and you're billed only for actual execution time — making it an excellent fit for event-driven, intermittent workloads and a poor fit for continuously-active, long-running processes better served by the VMs and containers from the compute lesson. Its security model shifts scrutiny toward function-level IAM permissions, dependency risk, and event-source configuration, rather than the OS-patching concerns that dominate traditional compute security.</p>
 <h3>References</h3>
 <ul>
@@ -164,7 +178,8 @@ A company needs to: (1) run a continuously-active web application handling stead
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/08-cloud-basics/cloud-storage-basics.html">Cloud Storage Basics</a></p>
 <nav class="pager"><a href="/lesson/08-cloud-basics/cloud-compute-basics.html">← Cloud Compute Basics</a><a href="/lesson/08-cloud-basics/cloud-storage-basics.html">Cloud Storage Basics →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

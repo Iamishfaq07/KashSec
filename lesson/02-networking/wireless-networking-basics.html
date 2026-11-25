@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,29 +119,43 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · Wireless networking basics</nav>
-    <div class="md" id="content"><article><h1>Wireless networking basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html" aria-current="page">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.11 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Wireless networking basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#how-wi-fi-actually-works-briefly">How Wi-Fi actually works, briefly</a></li><li><a href="#wi-fi-standards-briefly">Wi-Fi standards, briefly</a></li><li><a href="#wpa2-wpa3-and-why-the-encryption-standard-matters-more-than-the-speed">WPA2, WPA3, and why the encryption standard matters more than the speed</a></li><li><a href="#open-networks-vs-encrypted-networks">Open networks vs. encrypted networks</a></li><li><a href="#evil-twin-attacks-a-wireless-specific-threat">Evil twin attacks: a wireless-specific threat</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Everything covered so far in this path works the same whether devices connect by cable or by air — but wireless networking adds a few genuinely distinct concepts and risks worth understanding on their own terms.</p>
-<h2>How Wi-Fi actually works, briefly</h2>
+<h2 id="how-wi-fi-actually-works-briefly">How Wi-Fi actually works, briefly</h2>
 <p>A <strong>wireless access point</strong> broadcasts a radio signal that nearby devices can connect to, functioning much like the switch from the previous lesson, except devices connect over radio waves instead of a physical cable. Every Wi-Fi network broadcasts an <strong>SSID</strong> (Service Set Identifier) — the network name you pick from a list when connecting.</p>
-<h2>Wi-Fi standards, briefly</h2>
+<h2 id="wi-fi-standards-briefly">Wi-Fi standards, briefly</h2>
 <p>You'll see names like <strong>802.11ac</strong> or <strong>802.11ax (Wi-Fi 6)</strong> on router boxes — these are just successive generations of the Wi-Fi standard, each offering faster speeds and better handling of many simultaneous devices. For security purposes, the standard generation matters far less than the <em>encryption</em> protocol in use, covered next.</p>
-<h2>WPA2, WPA3, and why the encryption standard matters more than the speed</h2>
+<h2 id="wpa2-wpa3-and-why-the-encryption-standard-matters-more-than-the-speed">WPA2, WPA3, and why the encryption standard matters more than the speed</h2>
 <p>Path 00's Wi-Fi lesson already introduced WPA2/WPA3 as the modern, secure encryption standards, and WEP as an older, broken one worth avoiding entirely. This lesson adds the technical reason why: <strong>WEP's encryption was cryptographically broken</strong> — practical, publicly documented attacks can recover a WEP network's password in minutes, regardless of how strong that password actually is, because the flaw is in the protocol itself, not in password strength. WPA2 and especially WPA3 fixed the underlying cryptographic weaknesses, directly applying the cryptography concepts from Path 06.</p>
-<h2>Open networks vs. encrypted networks</h2>
+<h2 id="open-networks-vs-encrypted-networks">Open networks vs. encrypted networks</h2>
 <p>An <strong>open network</strong> (no password required) provides zero encryption between your device and the access point — anyone else connected to that same open network can potentially observe unencrypted traffic passing over it, which is exactly why Path 00's Wi-Fi lesson recommended caution on unfamiliar open networks, and why HTTPS (Path 06's TLS-handshake lesson) matters so much regardless of which network you're on.</p>
-<h2>Evil twin attacks: a wireless-specific threat</h2>
+<h2 id="evil-twin-attacks-a-wireless-specific-threat">Evil twin attacks: a wireless-specific threat</h2>
 <p>An <strong>evil twin attack</strong> is when an attacker sets up a rogue access point broadcasting the <em>same</em> SSID as a legitimate network — a fake "Coffee Shop WiFi" sitting right next to the real one — hoping victims connect to the attacker's version instead, letting the attacker observe or manipulate all resulting traffic. This is precisely the "fake public Wi-Fi network with a plausible name" risk Path 00 warned about, now with the specific technical name and mechanism behind it.</p>
 <p>Devices generally connect based on SSID name and signal strength, not any deeper verification of who's actually running the access point — meaning an evil twin with a strong signal and the right name can genuinely fool an unsuspecting device, or even auto-reconnect a device that's connected to that network name before.</p>
 <p>Why does WEP's vulnerability matter regardless of how strong the actual Wi-Fi password chosen is?</p>
-<details><summary>Show answer</summary>WEP's weakness is in the underlying cryptographic protocol itself — the way it generates and reuses certain values during encryption — not in the specific password chosen. This means a WEP network protected by a genuinely long, random, hard-to-guess password is <em>still</em> breakable through the same documented cryptographic attack, in roughly the same amount of time as a network using a weak password, because the attack doesn't work by guessing the password directly — it exploits a flaw in how WEP encrypts data regardless of what that password actually is. This is exactly why WPA2/WPA3 replaced WEP entirely, rather than WEP simply needing "stronger passwords."</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>WEP's weakness is in the underlying cryptographic protocol itself — the way it generates and reuses certain values during encryption — not in the specific password chosen. This means a WEP network protected by a genuinely long, random, hard-to-guess password is <em>still</em> breakable through the same documented cryptographic attack, in roughly the same amount of time as a network using a weak password, because the attack doesn't work by guessing the password directly — it exploits a flaw in how WEP encrypts data regardless of what that password actually is. This is exactly why WPA2/WPA3 replaced WEP entirely, rather than WEP simply needing "stronger passwords."</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>SSID</strong> — the broadcast name of a Wi-Fi network.</li>
 <li><strong>Open network</strong> — a Wi-Fi network requiring no password, providing no encryption between device and access point.</li>
 <li><strong>Evil twin attack</strong> — a rogue access point broadcasting a legitimate network's name to trick victims into connecting.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Wireless networking works much like wired networking underneath, with radio waves replacing cables.</li>
 <li>WPA2/WPA3 fixed real, documented cryptographic weaknesses in the older WEP standard — this matters more than which generation of Wi-Fi speed standard is in use.</li>
@@ -150,7 +164,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/dns.html">DNS: the phonebook</a></p>
 <nav class="pager"><a href="/lesson/02-networking/tcp-vs-udp.html">← TCP vs UDP</a><a href="/lesson/02-networking/dns.html">DNS: the phonebook →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,41 +119,55 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · Infrastructure as Code (IaC) Security Scanning</nav>
-    <div class="md" id="content"><article><h1>Infrastructure as Code (IaC) Security Scanning</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html" aria-current="page">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.7 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 7 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Infrastructure as Code (IaC) Security Scanning</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-infrastructure-as-code-actually-is">What Infrastructure as Code actually is</a></li><li><a href="#why-iac-scanning-catches-what-runtime-cloud-scanning-catches-too-late">Why IaC scanning catches what runtime cloud scanning catches too late</a></li><li><a href="#what-iac-scanners-actually-check-for">What IaC scanners actually check for</a></li><li><a href="#popular-iac-scanning-tools">Popular IaC scanning tools</a></li><li><a href="#integrating-iac-scanning-into-the-pipeline">Integrating IaC scanning into the pipeline</a></li><li><a href="#policy-as-code-codifying-organizational-standards-directly">Policy as Code — codifying organizational standards directly</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The SAST/DAST/SCA lesson covered the core scanning trio applied to application code and dependencies. This lesson covers a fourth, increasingly essential scanning category applied to something genuinely different — the infrastructure definitions themselves — directly connecting to Path 16's cloud-security and IAM-deep-dive lessons, since IaC misconfiguration is frequently how those exact cloud vulnerabilities get introduced in the first place.</p>
-<h2>What Infrastructure as Code actually is</h2>
+<h2 id="what-infrastructure-as-code-actually-is">What Infrastructure as Code actually is</h2>
 <p><strong>Infrastructure as Code (IaC)</strong> means defining cloud infrastructure (virtual machines, storage buckets, network rules, IAM policies) in version-controlled configuration files — Terraform, CloudFormation, Kubernetes manifests, Pulumi — rather than manually clicking through a cloud provider's console. This is a genuinely positive shift for reliability and repeatability, but it means infrastructure misconfigurations are now defined in code, which means they can (and should) be scanned like any other code, before they're ever actually deployed.</p>
-<h2>Why IaC scanning catches what runtime cloud scanning catches too late</h2>
+<h2 id="why-iac-scanning-catches-what-runtime-cloud-scanning-catches-too-late">Why IaC scanning catches what runtime cloud scanning catches too late</h2>
 <p>Directly connecting to Path 16's cloud-security lesson's publicly-readable-bucket coverage: a storage bucket misconfigured with public read access is a real, exploitable finding whether it's caught by scanning the Terraform file that defines it <em>before</em> deployment, or by a cloud security posture management tool discovering it <em>after</em> deployment — but catching it in the IaC file itself, before the <code>terraform apply</code> command ever runs, means the misconfiguration never actually exists in a live, exploitable state at all, directly connecting to the previous lesson's shift-left economics.</p>
-<pre><code class="language-hcl"># Example: a Terraform misconfiguration an IaC scanner would flag
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">hcl</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-hcl"># Example: a Terraform misconfiguration an IaC scanner would flag
 resource "aws_s3_bucket_acl" "example" {
   bucket = aws_s3_bucket.example.id
   acl    = "public-read"   # Flagged: publicly readable bucket
 }
-</code></pre>
-<h2>What IaC scanners actually check for</h2>
+</code></pre></div>
+<h2 id="what-iac-scanners-actually-check-for">What IaC scanners actually check for</h2>
 <ul>
 <li><strong>Overly permissive IAM policies</strong> — directly connecting to Path 16's iam-deep-dive lesson, wildcard permissions (<code>Action: "*"</code>) or overly broad resource scopes defined directly in the IaC file</li>
 <li><strong>Missing encryption settings</strong> — storage resources, databases, and disks defined without encryption-at-rest explicitly enabled</li>
 <li><strong>Publicly exposed resources</strong> — security groups, network ACLs, or storage buckets configured with overly permissive public access</li>
 <li><strong>Hardcoded secrets in configuration</strong> — directly connecting to the secrets-supply-chain lesson, credentials accidentally embedded directly in IaC files rather than referenced from a secrets manager</li>
 </ul>
-<h2>Popular IaC scanning tools</h2>
+<h2 id="popular-iac-scanning-tools">Popular IaC scanning tools</h2>
 <p><strong>Checkov</strong>, <strong>tfsec</strong>, and <strong>Terrascan</strong> are widely-used, open-source IaC scanners specifically built to parse Terraform, CloudFormation, and Kubernetes manifests, checking them against large, continuously-updated rule sets covering exactly the misconfiguration categories above — genuinely analogous to how SAST tools (the previous lesson) check application source code against known vulnerability patterns, just applied to infrastructure definitions instead.</p>
-<h2>Integrating IaC scanning into the pipeline</h2>
+<h2 id="integrating-iac-scanning-into-the-pipeline">Integrating IaC scanning into the pipeline</h2>
 <p>Directly connecting to the CI/CD-security lesson: IaC scanning belongs as a required check in the same pipeline stage as SAST and dependency scanning — running automatically on every pull request that modifies infrastructure code, blocking merge on high-severity findings exactly the way a SAST failure would, rather than treating infrastructure changes as somehow exempt from the same automated gate application code changes go through.</p>
-<h2>Policy as Code — codifying organizational standards directly</h2>
+<h2 id="policy-as-code-codifying-organizational-standards-directly">Policy as Code — codifying organizational standards directly</h2>
 <p>A more advanced practice worth knowing: <strong>Policy as Code</strong> tools (Open Policy Agent/OPA being the most widely referenced) let an organization define its own specific security and compliance rules as code, beyond what a generic IaC scanner's default rule set covers — "every S3 bucket in this organization must have versioning enabled" becomes an enforceable, automatically-checked policy rather than a guideline documented somewhere nobody consistently follows.</p>
 <p>Why does catching a public storage bucket misconfiguration in the Terraform file itself, before deployment, provide a genuinely stronger guarantee than catching the same misconfiguration through runtime cloud security scanning after deployment?</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Infrastructure as Code (IaC)</strong> — defining cloud infrastructure in version-controlled configuration files rather than manual console changes.</li>
 <li><strong>IaC scanner</strong> — a tool checking infrastructure definitions against known misconfiguration patterns before deployment.</li>
 <li><strong>Policy as Code</strong> — codifying an organization's specific security and compliance rules as automatically-enforceable, version-controlled policy.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>IaC scanning applies the same shift-left, automated-checking philosophy as SAST/DAST/SCA to infrastructure definitions instead of application code, catching misconfigurations before they're ever deployed into a live, exploitable state. Overly permissive IAM policies, missing encryption, public exposure, and hardcoded secrets are the most common checks. Checkov, tfsec, and Terrascan are the standard open-source tools, and Policy as Code extends this further by letting organizations codify their own specific standards as enforceable, automated policy.</p>
 <h3>References</h3>
 <ul>
@@ -161,7 +175,8 @@ resource "aws_s3_bucket_acl" "example" {
 <li><a href="https://www.openpolicyagent.org/">Open Policy Agent</a> — the standard Policy as Code engine.</li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">← SAST, DAST &amp; SCA — The Core Scanning Trio</a><a href="/lesson/22-devsecops-appsec/cicd-security.html">Securing the CI/CD Pipeline →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

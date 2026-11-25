@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/15-bug-bounty/">Path 15 — Bug Bounty</a> · Automation &amp; nuclei</nav>
-    <div class="md" id="content"><article><h1>Automation with Nuclei</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 15: Bug Bounty</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/15-bug-bounty/what-is-bb.html">15.1 What is a bug bounty?</a></li><li><a href="/lesson/15-bug-bounty/bb-platforms-deep-dive.html">15.2 Bug bounty platforms, deep dive</a></li><li><a href="/lesson/15-bug-bounty/choose-programs.html">15.3 Choosing programs</a></li><li><a href="/lesson/15-bug-bounty/scope-and-legal-boundaries.html">15.4 Scope and legal boundaries</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline.html">15.5 The recon pipeline</a></li><li><a href="/lesson/15-bug-bounty/burp-suite-for-bb.html">15.6 Burp Suite for bug bounty workflow</a></li><li><a href="/lesson/15-bug-bounty/report-writing.html">15.7 Reports that get paid</a></li><li><a href="/lesson/15-bug-bounty/hunting-idor.html">15.8 Hunting IDOR</a></li><li><a href="/lesson/15-bug-bounty/hunting-xss-and-injection.html">15.9 Hunting XSS &amp; injection bugs</a></li><li><a href="/lesson/15-bug-bounty/logic-and-chains.html">15.10 Business logic &amp; chains</a></li><li><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">15.11 Race conditions, deep dive</a></li><li><a href="/lesson/15-bug-bounty/automation-nuclei.html" aria-current="page">15.12 Automation &amp; nuclei</a></li><li><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">15.13 Mobile &amp; API bug bounty</a></li><li><a href="/lesson/15-bug-bounty/bb-career.html">15.14 The bug-bounty career</a></li><li><a href="/lesson/15-bug-bounty/duplicate-and-triage-realities.html">15.15 Duplicates &amp; triage realities</a></li><li><a href="/lesson/15-bug-bounty/bounty-hunting-challenges.html">15.16 Bug Bounty Hunting Challenges</a></li><li><a href="/lesson/15-bug-bounty/logic-bug-hunting-lab.html">15.17 Logic Bug Hunting Lab</a></li><li><a href="/lesson/15-bug-bounty/recon-pipeline-lab.html">15.18 Recon Pipeline Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/15-bug-bounty/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 15: Bug Bounty</a> &nbsp;·&nbsp; Sub-lesson 15.12 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~8 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 12 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Automation with Nuclei</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-nuclei-specifically-deserves-deeper-study">Why Nuclei specifically deserves deeper study</a></li><li><a href="#anatomy-of-a-nuclei-template">Anatomy of a Nuclei template</a></li><li><a href="#writing-a-template-for-something-you-found-manually">Writing a template for something you found manually</a></li><li><a href="#understanding-template-categories-properly">Understanding template categories properly</a></li><li><a href="#integrating-nuclei-output-into-your-reporting-workflow">Integrating Nuclei output into your reporting workflow</a></li><li><a href="#critical-discipline-automated-findings-still-require-manual-verification">Critical discipline: automated findings still require manual verification</a></li><li><a href="#detecting-blind-vulnerabilities-with-interactsh">Detecting blind vulnerabilities with Interactsh</a></li><li><a href="#keeping-your-template-library-updated">Keeping your template library updated</a></li><li><a href="#lab-write-and-deploy-your-own-custom-template">🧪 Lab — Write and deploy your own custom template</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 15.3's pipeline introduced Nuclei as one stage among many. This lesson goes deep specifically on Nuclei — writing custom templates, understanding template categories properly, and integrating findings cleanly into your reporting workflow from Path 15.4.</p>
-<h2>Why Nuclei specifically deserves deeper study</h2>
+<h2 id="why-nuclei-specifically-deserves-deeper-study">Why Nuclei specifically deserves deeper study</h2>
 <p>Unlike most scanners, Nuclei's entire detection logic is defined in <strong>readable, editable YAML templates</strong> — not compiled, closed-source scanning logic. This means you can read exactly what any check does, and more importantly, <strong>write your own</strong> the moment you discover a new vulnerability pattern worth checking for at scale across your entire target list.</p>
-<h2>Anatomy of a Nuclei template</h2>
-<pre><code class="language-yaml">id: exposed-env-file
+<h2 id="anatomy-of-a-nuclei-template">Anatomy of a Nuclei template</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">yaml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-yaml">id: exposed-env-file
 
 info:
   name: Exposed .env File
@@ -148,19 +162,19 @@ http:
           - "status_code == 200"
           - "contains(body, 'DB_PASSWORD') || contains(body, 'API_KEY') || contains(body, 'SECRET')"
         condition: and
-</code></pre>
-<pre><code class="language-bash"># Run this single custom template against your target list:
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Run this single custom template against your target list:
 nuclei -l live-hosts.txt -t exposed-env-file.yaml
-</code></pre>
+</code></pre></div>
 <p>Breaking this down:</p>
 <ul>
 <li><strong><code>info</code></strong> — metadata: name, severity, description, tags. This is what appears in your scan output and eventual report.</li>
 <li><strong><code>http</code></strong> — the actual check: which path(s) to request.</li>
 <li><strong><code>matchers</code></strong> — the logic determining a genuine "hit." Here, using Nuclei's <strong>DSL (Domain Specific Language)</strong> to combine two conditions: a 200 status code AND the response body containing telltale secret-related strings.</li>
 </ul>
-<h2>Writing a template for something you found manually</h2>
+<h2 id="writing-a-template-for-something-you-found-manually">Writing a template for something you found manually</h2>
 <p>The real power: once you manually discover a vulnerability pattern (say, an exposed admin panel at a specific path that a client's dev team apparently forgets to remove across many of their subdomains), <strong>codify it</strong> as a template and sweep your <em>entire</em> target list for the same pattern instantly:</p>
-<pre><code class="language-yaml">id: exposed-admin-panel-custom
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">yaml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-yaml">id: exposed-admin-panel-custom
 
 info:
   name: Custom Exposed Admin Panel Pattern
@@ -181,12 +195,12 @@ http:
           - "Internal Dashboard"
           - "Employee Portal"
         part: body
-</code></pre>
-<pre><code class="language-bash">nuclei -l all-subdomains.txt -t exposed-admin-panel-custom.yaml -severity medium
-</code></pre>
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nuclei -l all-subdomains.txt -t exposed-admin-panel-custom.yaml -severity medium
+</code></pre></div>
 <p>This is precisely the workflow that turns a single lucky manual discovery into <strong>repeatable, scalable coverage</strong> across every asset in scope — a genuine force multiplier that separates systematic hunters from one-off luck.</p>
-<h2>Understanding template categories properly</h2>
-<pre><code class="language-bash"># The official template repository is organised by category:
+<h2 id="understanding-template-categories-properly">Understanding template categories properly</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># The official template repository is organised by category:
 ls ~/nuclei-templates/
 # cves/           — checks for specific, named CVEs
 # exposures/      — exposed configs, panels, files, tokens
@@ -194,24 +208,24 @@ ls ~/nuclei-templates/
 # vulnerabilities/ — broader vulnerability classes (SSRF, XSS patterns, etc.)
 # takeovers/      — subdomain takeover detection (see below)
 # default-logins/ — checks for unchanged default credentials
-</code></pre>
+</code></pre></div>
 <h3>CVE-specific templates — matching Path 14.4's searchsploit workflow</h3>
-<pre><code class="language-bash"># Run only CVE templates, cross-referencing your tech-fingerprinted targets:
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Run only CVE templates, cross-referencing your tech-fingerprinted targets:
 nuclei -l live-hosts.txt -t cves/ -severity high,critical
-</code></pre>
+</code></pre></div>
 <p>This directly parallels Path 14.4's <code>searchsploit</code> cross-referencing technique, just automated across your entire live-host list rather than checked one service at a time manually.</p>
 <h3>Subdomain takeover — a distinct, high-value Nuclei use case</h3>
 <p><strong>Subdomain takeover</strong> happens when a subdomain's DNS record (a CNAME) points to a third-party service (like a cloud storage bucket, a hosting platform, or a SaaS tool) that's since been <strong>deprovisioned</strong> — but the DNS record was never cleaned up. An attacker can then claim that same resource on the third-party service themselves, effectively taking control of the organisation's own subdomain.</p>
-<pre><code class="language-bash">nuclei -l all-subdomains.txt -t takeovers/ -severity medium,high
-</code></pre>
-<pre><code>Example: staging-old.example.com  CNAME  →  some-app.herokuapp.com
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nuclei -l all-subdomains.txt -t takeovers/ -severity medium,high
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>Example: staging-old.example.com  CNAME  →  some-app.herokuapp.com
          (but the Heroku app was deleted months ago)
          Attacker registers "some-app" on Heroku themselves →
          staging-old.example.com now serves THE ATTACKER'S content
-</code></pre>
+</code></pre></div>
 <p>Subdomain takeovers are a genuinely popular, high-reward finding category precisely because they're so mechanically detectable (a specific DNS/response pattern) yet frequently missed by organisations managing large numbers of subdomains over time — exactly the kind of "stale infrastructure" finding a broad-scope, wildcard program (Path 15.2) makes newly discoverable.</p>
-<h2>Integrating Nuclei output into your reporting workflow</h2>
-<pre><code class="language-python">#!/usr/bin/env python3
+<h2 id="integrating-nuclei-output-into-your-reporting-workflow">Integrating Nuclei output into your reporting workflow</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">#!/usr/bin/env python3
 """
 nuclei-to-report.py — Parse Nuclei's JSON output and generate
 draft report skeletons for each finding, following Path 15.4's structure.
@@ -255,16 +269,16 @@ def main():
 
 if __name__ == "__main__":
     main()
-</code></pre>
-<pre><code class="language-bash">nuclei -l live-hosts.txt -t cves/,exposures/ -jsonl -o nuclei-results.jsonl
+</code></pre></div>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">nuclei -l live-hosts.txt -t cves/,exposures/ -jsonl -o nuclei-results.jsonl
 python3 nuclei-to-report.py
-</code></pre>
+</code></pre></div>
 <p>This is a direct, practical extension of Path 04's Python automation skills — turning raw scanner output into <strong>draft report skeletons</strong>, ready for you to manually verify (never submit an unverified automated finding, per Path 15.4's warning), add a proper PoC, and refine before submission.</p>
-<h2>Critical discipline: automated findings still require manual verification</h2>
+<h2 id="critical-discipline-automated-findings-still-require-manual-verification">Critical discipline: automated findings still require manual verification</h2>
 <p>Recall Path 15.4's explicit warning against "spamming low-quality/automated-scanner output." Nuclei is a phenomenal <strong>discovery</strong> tool but produces false positives, and even true positives often need manual investigation to determine <em>actual</em> exploitability and impact before they're submission-ready. Always manually verify every automated finding — confirm it with Burp, understand the real impact, and write a proper PoC — before ever submitting it as a report.</p>
-<h2>Detecting blind vulnerabilities with Interactsh</h2>
+<h2 id="detecting-blind-vulnerabilities-with-interactsh">Detecting blind vulnerabilities with Interactsh</h2>
 <p>Nuclei's built-in <strong>Interactsh</strong> integration extends its detection well beyond simple response-matching, directly addressing the blind SSRF and blind command injection scenarios from Path 11's lessons. Rather than checking a response body for a specific string, a template can inject a unique, per-scan callback URL into a request and then watch a free, hosted out-of-band service for any resulting DNS or HTTP interaction — proving execution happened even when the vulnerable response never shows any visible sign of it:</p>
-<pre><code class="language-yaml">id: blind-ssrf-check
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">yaml</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-yaml">id: blind-ssrf-check
 info:
   name: Blind SSRF via webhook parameter
   severity: high
@@ -278,17 +292,17 @@ http:
         part: interactsh_protocol
         words:
           - "http"
-</code></pre>
+</code></pre></div>
 <p>This is the exact same detection principle as manually setting up a Burp Collaborator listener (Path 14's advanced exploitation lab) — just automated and scalable across an entire target list rather than one manual check at a time, making it possible to sweep hundreds of endpoints for blind vulnerabilities that would otherwise require painstaking one-by-one manual confirmation.</p>
-<h2>Keeping your template library updated</h2>
-<pre><code class="language-bash"># Update the official community template repository regularly —
+<h2 id="keeping-your-template-library-updated">Keeping your template library updated</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># Update the official community template repository regularly —
 # new templates are added constantly as new vulnerability patterns emerge:
 nuclei -update-templates
 
 # Check what's new since your last update:
 nuclei -tl | wc -l    # count total available templates
-</code></pre>
-<h2>🧪 Lab — Write and deploy your own custom template</h2>
+</code></pre></div>
+<h2 id="lab-write-and-deploy-your-own-custom-template">🧪 Lab — Write and deploy your own custom template</h2>
 <ol>
 <li>Recall any manual finding pattern you've noticed across your labs so far in this course (an exposed <code>.git/</code> directory, a specific error page pattern, a default login page).</li>
 <li>Write a Nuclei YAML template detecting that exact pattern, following the structure shown in this lesson.</li>
@@ -297,14 +311,14 @@ nuclei -tl | wc -l    # count total available templates
 </ol>
 <p>Building even one working custom template is a genuinely significant milestone — it demonstrates you understand detection logic deeply enough to codify it yourself, not just run tools others have built.</p>
 <p>A Nuclei scan flags a "high severity" finding on one of your targets. What's the correct next step before drafting a bug bounty submission?</p>
-<details><summary>Show answer</summary><strong>Manually verify the finding first.</strong> Confirm the vulnerability is genuinely exploitable (not a false positive), understand its actual real-world impact on this specific target, and construct a proper, concrete Proof of Concept (per Path 15.4's guidance) — never submit raw automated scanner output directly as a report. Automated tools are discovery aids, not submission-ready evidence on their own.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><strong>Manually verify the finding first.</strong> Confirm the vulnerability is genuinely exploitable (not a false positive), understand its actual real-world impact on this specific target, and construct a proper, concrete Proof of Concept (per Path 15.4's guidance) — never submit raw automated scanner output directly as a report. Automated tools are discovery aids, not submission-ready evidence on their own.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Nuclei template</strong> — a YAML-defined detection check specifying request logic and match conditions.</li>
 <li><strong>DSL (Domain Specific Language)</strong> — Nuclei's expression syntax for combining match conditions.</li>
 <li><strong>Subdomain takeover</strong> — claiming control of a subdomain via a stale DNS record pointing to a deprovisioned third-party service.</li>
 <li><strong>Template categories</strong> — cves/, exposures/, misconfiguration/, vulnerabilities/, takeovers/, default-logins/.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Nuclei's open, readable YAML templates let you codify manually-discovered patterns into scalable, repeatable checks.</li>
 <li>Template categories map directly onto different discovery goals — CVE matching, exposure detection, subdomain takeovers.</li>
@@ -321,7 +335,8 @@ nuclei -tl | wc -l    # count total available templates
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">Mobile &amp; API bug bounty</a></p>
 <nav class="pager"><a href="/lesson/15-bug-bounty/race-conditions-deep-dive.html">← Race conditions, deep dive</a><a href="/lesson/15-bug-bounty/mobile-and-api-bb.html">Mobile &amp; API bug bounty →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,13 +119,27 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/11-web-security/">Path 11 — Web Security &amp; Hacking</a> · GraphQL Security Basics</nav>
-    <div class="md" id="content"><article><h1>GraphQL Security Basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 11: Web Security &amp; Hacking</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/11-web-security/owasp-top-10.html">11.1 The OWASP Top 10</a></li><li><a href="/lesson/11-web-security/burp-setup.html">11.2 Burp Suite &amp; PortSwigger</a></li><li><a href="/lesson/11-web-security/web-recon.html">11.3 Web recon</a></li><li><a href="/lesson/11-web-security/path-traversal-basics.html">11.4 Path Traversal Basics</a></li><li><a href="/lesson/11-web-security/idor.html">11.5 Broken access &amp; IDOR</a></li><li><a href="/lesson/11-web-security/csrf-attacks.html">11.6 CSRF — Cross-Site Request Forgery</a></li><li><a href="/lesson/11-web-security/clickjacking.html">11.7 Clickjacking</a></li><li><a href="/lesson/11-web-security/xss.html">11.8 Cross-Site Scripting</a></li><li><a href="/lesson/11-web-security/web-security-headers-deep-dive.html">11.9 Web Security Headers: A Deep Dive</a></li><li><a href="/lesson/11-web-security/sqli.html">11.10 SQL Injection</a></li><li><a href="/lesson/11-web-security/business-logic-vulnerabilities.html">11.11 Business Logic Vulnerabilities</a></li><li><a href="/lesson/11-web-security/race-conditions-web.html">11.12 Race Conditions in Web Applications</a></li><li><a href="/lesson/11-web-security/cmd-and-upload.html">11.13 Command inj. &amp; uploads</a></li><li><a href="/lesson/11-web-security/xxe-injection.html">11.14 XXE — XML External Entity Injection</a></li><li><a href="/lesson/11-web-security/file-inclusion-lfi-rfi.html">11.15 Local &amp; Remote File Inclusion (LFI/RFI)</a></li><li><a href="/lesson/11-web-security/deserialization-attacks.html">11.16 Insecure Deserialization</a></li><li><a href="/lesson/11-web-security/ssrf-and-auth.html">11.17 SSRF &amp; auth attacks</a></li><li><a href="/lesson/11-web-security/api-security-fundamentals.html">11.18 API Security Fundamentals</a></li><li><a href="/lesson/11-web-security/graphql-security-basics.html" aria-current="page">11.19 GraphQL Security Basics</a></li><li><a href="/lesson/11-web-security/web-application-firewalls.html">11.20 Web Application Firewalls (WAFs)</a></li><li><a href="/lesson/11-web-security/secure-coding-for-web-devs.html">11.21 Secure Coding for Web Developers</a></li><li><a href="/lesson/11-web-security/web-roadmap.html">11.22 Your 90-day roadmap</a></li><li><a href="/lesson/11-web-security/burp-advanced-lab.html">11.23 Advanced Burp Suite Lab</a></li><li><a href="/lesson/11-web-security/jwt-advanced-lab.html">11.24 Advanced JWT Lab</a></li><li><a href="/lesson/11-web-security/ssrf-jwt-lab.html">11.25 SSRF &amp; JWT Lab</a></li><li><a href="/lesson/11-web-security/xss-practical-lab.html">11.26 XSS Practical Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/11-web-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 11: Web Security &amp; Hacking</a> &nbsp;·&nbsp; Sub-lesson 11.19 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 19 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>GraphQL Security Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-graphql-actually-is-briefly">What GraphQL actually is, briefly</a></li><li><a href="#introspection-graphql-s-built-in-self-documentation">Introspection: GraphQL's built-in self-documentation</a></li><li><a href="#why-graphql-amplifies-some-existing-vulnerability-classes">Why GraphQL amplifies some existing vulnerability classes</a></li><li><a href="#practical-defenses">Practical defenses</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The API-security lesson covered traditional REST-style APIs. This lesson introduces <strong>GraphQL</strong>, an increasingly common alternative API architecture with its own genuinely distinct security considerations, before Path 21's dedicated GraphQL introspection lab goes hands-on.</p>
-<h2>What GraphQL actually is, briefly</h2>
+<h2 id="what-graphql-actually-is-briefly">What GraphQL actually is, briefly</h2>
 <p>Unlike a REST API's fixed set of endpoints (each returning a predetermined data shape), <strong>GraphQL</strong> exposes a single endpoint where the <em>client</em> specifies exactly what data it wants in the request itself:</p>
-<pre><code class="language-graphql">query {
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">graphql</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-graphql">query {
   user(id: "1024") {
     name
     email
@@ -135,11 +149,11 @@
     }
   }
 }
-</code></pre>
+</code></pre></div>
 <p>This flexibility is genuinely powerful for legitimate application development — a client can fetch precisely the data it needs in one request, rather than making several separate REST calls — but it introduces security considerations that don't have a direct REST equivalent.</p>
-<h2>Introspection: GraphQL's built-in self-documentation</h2>
+<h2 id="introspection-graphql-s-built-in-self-documentation">Introspection: GraphQL's built-in self-documentation</h2>
 <p>Most GraphQL implementations support <strong>introspection</strong> — a query that asks the API to describe its own complete schema: every available field, type, and relationship:</p>
-<pre><code class="language-graphql">query {
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">graphql</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-graphql">query {
   __schema {
     types {
       name
@@ -147,28 +161,28 @@
     }
   }
 }
-</code></pre>
+</code></pre></div>
 <p>Introspection is genuinely useful during development, but left enabled in production, it hands an attacker a complete, automatically-generated map of the entire API's data model — every field, every relationship, every potentially sensitive internal field name — without any of the manual reconnaissance effort the web-recon lesson described for traditional APIs. This exact scenario is what Path 21's GraphQL introspection lab lets you practice hands-on.</p>
-<h2>Why GraphQL amplifies some existing vulnerability classes</h2>
+<h2 id="why-graphql-amplifies-some-existing-vulnerability-classes">Why GraphQL amplifies some existing vulnerability classes</h2>
 <ul>
 <li><strong>IDOR, but easier to find</strong> — introspection reveals every queryable relationship directly, making the object-level authorization gaps this path has covered repeatedly easier for an attacker to systematically locate</li>
 <li><strong>Query complexity / depth attacks</strong> — GraphQL's nested query structure allows a maliciously crafted, deeply nested query to force the server to perform an enormous amount of work resolving it, a denial-of-service pattern genuinely specific to GraphQL's query model, unrelated to the "billion laughs" XML attack but conceptually similar in spirit</li>
 <li><strong>Batching abuse</strong> — some GraphQL implementations allow multiple queries in a single request, which can be abused to bypass rate limiting (Path 21's dedicated lab) designed around counting individual HTTP requests rather than individual queries within a request</li>
 </ul>
-<h2>Practical defenses</h2>
+<h2 id="practical-defenses">Practical defenses</h2>
 <ul>
 <li><strong>Disable introspection in production</strong> — the single highest-value, lowest-effort GraphQL-specific hardening step</li>
 <li><strong>Enforce query depth and complexity limits</strong> — rejecting queries that exceed a reasonable nesting depth or computational cost before they're fully executed</li>
 <li><strong>Apply the exact same object-level authorization checks GraphQL's flexibility doesn't provide automatically</strong> — GraphQL's ability to fetch related, nested data doesn't mean authorization is automatically enforced at every level of that nesting; each resolver needs its own genuine authorization check, exactly the same discipline the IDOR lesson demanded of REST endpoints</li>
 </ul>
 <p>Why does leaving GraphQL introspection enabled in production hand an attacker a meaningfully bigger advantage than a traditional REST API's lack of built-in self-documentation?</p>
-<details><summary>Show answer</summary>A REST API attacker typically has to manually reconstruct the API's structure through the web-recon lesson's techniques — inspecting client-side JavaScript, guessing endpoint patterns, watching network traffic — a genuinely effortful process that reveals the API's shape incrementally and imperfectly. GraphQL introspection, when enabled, directly answers the exact question an attacker would otherwise have to painstakingly reconstruct: it returns the complete schema — every type, every field, every relationship — in a single, machine-readable response, effectively handing over a complete map of the entire API's data model with zero manual reconnaissance effort required. This is exactly why disabling introspection in production is considered such high-value, low-effort hardening — it doesn't fix any underlying vulnerability, but it removes the single easiest reconnaissance shortcut an attacker would otherwise have.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A REST API attacker typically has to manually reconstruct the API's structure through the web-recon lesson's techniques — inspecting client-side JavaScript, guessing endpoint patterns, watching network traffic — a genuinely effortful process that reveals the API's shape incrementally and imperfectly. GraphQL introspection, when enabled, directly answers the exact question an attacker would otherwise have to painstakingly reconstruct: it returns the complete schema — every type, every field, every relationship — in a single, machine-readable response, effectively handing over a complete map of the entire API's data model with zero manual reconnaissance effort required. This is exactly why disabling introspection in production is considered such high-value, low-effort hardening — it doesn't fix any underlying vulnerability, but it removes the single easiest reconnaissance shortcut an attacker would otherwise have.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>GraphQL</strong> — an API architecture where clients specify exactly what data they want in a single flexible query, rather than calling fixed REST endpoints.</li>
 <li><strong>Introspection</strong> — a GraphQL feature allowing a query to retrieve the API's complete schema.</li>
 <li><strong>Query depth/complexity attack</strong> — a denial-of-service technique exploiting GraphQL's nested query structure to force excessive server-side work.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>GraphQL's flexibility is genuinely powerful, but introspection left enabled in production hands an attacker a complete API map with essentially no reconnaissance effort.</li>
 <li>GraphQL amplifies existing vulnerability classes (IDOR becomes easier to find) and introduces genuinely new ones (query depth attacks, batching-based rate-limit bypass).</li>
@@ -176,7 +190,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/11-web-security/web-application-firewalls.html">Web Application Firewalls</a></p>
 <nav class="pager"><a href="/lesson/11-web-security/api-security-fundamentals.html">← API Security Fundamentals</a><a href="/lesson/11-web-security/web-application-firewalls.html">Web Application Firewalls (WAFs) →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/23-grc-compliance/">Path 23 — GRC &amp; Compliance</a> · What is GRC?</nav>
-    <div class="md" id="content"><article><h1>What is GRC?</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 23: GRC &amp; Compliance</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/23-grc-compliance/what-is-grc.html" aria-current="page">23.1 What is GRC?</a></li><li><a href="/lesson/23-grc-compliance/grc-career-economics-and-demand.html">23.2 GRC Career Economics &amp; Demand</a></li><li><a href="/lesson/23-grc-compliance/governance-basics.html">23.3 Security Governance Basics</a></li><li><a href="/lesson/23-grc-compliance/raci-and-security-committees.html">23.4 RACI &amp; Security Committees</a></li><li><a href="/lesson/23-grc-compliance/risk-management-fundamentals.html">23.5 Risk Management Fundamentals</a></li><li><a href="/lesson/23-grc-compliance/quantitative-risk-analysis-fair.html">23.6 Quantitative Risk Analysis &amp; FAIR</a></li><li><a href="/lesson/23-grc-compliance/iso27001-overview.html">23.7 ISO 27001 Overview</a></li><li><a href="/lesson/23-grc-compliance/isms-documentation-and-internal-audit.html">23.8 ISMS Documentation &amp; Internal Audit</a></li><li><a href="/lesson/23-grc-compliance/nist-csf-overview.html">23.9 NIST Cybersecurity Framework Overview</a></li><li><a href="/lesson/23-grc-compliance/nist-800-53-control-families.html">23.10 NIST 800-53 &amp; Control Families</a></li><li><a href="/lesson/23-grc-compliance/soc2-and-audits.html">23.11 SOC 2 and Audits</a></li><li><a href="/lesson/23-grc-compliance/other-compliance-frameworks.html">23.12 Other Compliance Frameworks: PCI-DSS, HIPAA &amp; Beyond</a></li><li><a href="/lesson/23-grc-compliance/policies-and-procedures.html">23.13 Writing Policies People Actually Follow</a></li><li><a href="/lesson/23-grc-compliance/security-awareness-training-programs.html">23.14 Security Awareness Training Programs</a></li><li><a href="/lesson/23-grc-compliance/third-party-vendor-risk.html">23.15 Third-Party &amp; Vendor Risk</a></li><li><a href="/lesson/23-grc-compliance/breach-notification-and-disclosure-law.html">23.16 Breach Notification &amp; Disclosure Law</a></li><li><a href="/lesson/23-grc-compliance/grc-tools-and-careers.html">23.17 GRC Tools, Certifications &amp; Careers</a></li><li><a href="/lesson/23-grc-compliance/grc-automation-platforms-deep-dive.html">23.18 GRC Automation Platforms, Deep Dive</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/23-grc-compliance/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 23: GRC &amp; Compliance</a> &nbsp;·&nbsp; Sub-lesson 23.1 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 1 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is GRC?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-this-is-a-real-growing-career-path">Why this is a real, growing career path</a></li><li><a href="#the-three-pillars">The three pillars</a></li><li><a href="#a-concrete-example">A concrete example</a></li><li><a href="#walking-the-example-forward">Walking the example forward</a></li><li><a href="#how-this-path-fits-with-the-rest-of-the-course">How this path fits with the rest of the course</a></li><li><a href="#hands-on-lab-map-your-own-compliance-cascade">🧪 Hands-on lab — map your own &quot;compliance cascade&quot;</a></li><li><a href="#what-s-ahead-in-this-path">What's ahead in this path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>GRC stands for <strong>Governance, Risk, and Compliance</strong> — the discipline of making sure an organisation's security actually matches what it's supposed to do, can prove it, and manages the risks it can't eliminate.</p>
 <p>:::</p>
-<h2>Why this is a real, growing career path</h2>
+<h2 id="why-this-is-a-real-growing-career-path">Why this is a real, growing career path</h2>
 <p>Every regulated company — banks, healthcare, SaaS vendors selling to enterprises — needs people who can:</p>
 <ul>
 <li>Translate security into policy and process</li>
@@ -132,7 +146,7 @@
 <li>Pass audits (SOC 2, ISO 27001, PCI-DSS) without a fire drill every time</li>
 </ul>
 <p>It's less "break into systems," more "make sure the system of controls doesn't quietly rot." It pays well, it's in demand, and — unlike a lot of security work — you don't need to be a coder to get in. Some of the strongest GRC professionals come from law, finance, or operations backgrounds and pick up the technical vocabulary along the way, rather than the other direction.</p>
-<h2>The three pillars</h2>
+<h2 id="the-three-pillars">The three pillars</h2>
 <p><strong>Governance</strong> — the structure of decision-making. Who owns security decisions? What policies exist? Is there a security committee, a budget, clear accountability? Without governance, the other two pillars have no foundation: risk decisions get made by whoever's loudest, and compliance becomes a scramble every audit cycle because nobody owns keeping controls current between audits.</p>
 <p><strong>Risk</strong> — identifying, measuring, and deciding what to do about threats to the business (accept, mitigate, transfer via insurance, or avoid). Risk management is really a business-judgment discipline wearing a security hat — the hard part usually isn't finding risks, it's prioritizing which ones actually deserve budget and attention this quarter.</p>
 <p><strong>Compliance</strong> — proving, with evidence, that you're meeting a specific standard (a law, a contract, an industry framework) — not just doing security, but <em>documenting</em> that you did it. An auditor doesn't take your word for it; they want the access review spreadsheet, the ticket showing MFA was enabled on this date, the signed policy acknowledgment.</p>
@@ -162,7 +176,7 @@
 </tbody></table></div>
 <p>:::warn
 A common trap for people new to GRC: treating compliance as the whole job. A company can be fully "compliant" with a framework and still be genuinely insecure, if the framework's controls were checked off superficially rather than actually operated. Compliance is evidence of security, not a substitute for it.</p>
-<h2>A concrete example</h2>
+<h2 id="a-concrete-example">A concrete example</h2>
 <p>A company wants to sell software to a hospital. The hospital's legal team asks for a SOC 2 report. That single ask cascades into:</p>
 <ul>
 <li><strong>Governance</strong>: someone has to own "we will get SOC 2 compliant" as a project</li>
@@ -170,11 +184,11 @@ A common trap for people new to GRC: treating compliance as the whole job. A com
 <li><strong>Compliance</strong>: actual controls (MFA, encryption, access reviews, incident response plan) implemented, documented, and audited by a third party</li>
 </ul>
 <p>None of this requires exploiting a single vulnerability. It requires organisation, writing, and the ability to get busy engineers to actually follow a process.</p>
-<h2>Walking the example forward</h2>
+<h2 id="walking-the-example-forward">Walking the example forward</h2>
 <p>Say the company's engineering team resists adding quarterly access reviews because "it's busywork." A GRC professional's job here isn't to overrule engineering with authority they don't have — it's to translate the requirement into terms that land: "the hospital's legal team will not sign a contract worth $400k/year without this control being demonstrably in place for at least one full quarter before the audit." That reframing — from "compliance says so" to "this blocks revenue" — is the actual day-to-day skill of GRC work, far more often than writing policy documents in isolation.</p>
-<h2>How this path fits with the rest of the course</h2>
+<h2 id="how-this-path-fits-with-the-rest-of-the-course">How this path fits with the rest of the course</h2>
 <p>The earlier paths (Web Security, Network Security, Cloud Security, etc.) teach you <em>what the risks are</em> technically. This path teaches you how organisations <em>manage</em> those risks systemically — the two skill sets are complementary, and a lot of senior security roles blend both. A technical background is a real asset in GRC, because it lets you tell the difference between a control that's genuinely operating and one that just looks good on paper.</p>
-<h2>🧪 Hands-on lab — map your own "compliance cascade"</h2>
+<h2 id="hands-on-lab-map-your-own-compliance-cascade">🧪 Hands-on lab — map your own "compliance cascade"</h2>
 <ol>
 <li><p>Pick any software product or service you use regularly (a bank, a SaaS tool, a hospital patient portal).</p>
 </li>
@@ -191,7 +205,7 @@ A common trap for people new to GRC: treating compliance as the whole job. A com
 <li><p>In the hospital example, why is "translate compliance into revenue impact" often more effective than "compliance says so" when getting engineering buy-in?</p>
 </li>
 </ol>
-<h2>What's ahead in this path</h2>
+<h2 id="what-s-ahead-in-this-path">What's ahead in this path</h2>
 <ul>
 <li>Governance structures and how security decisions actually get made</li>
 <li>Risk management fundamentals — how to assess and prioritise risk like a professional</li>
@@ -200,14 +214,14 @@ A common trap for people new to GRC: treating compliance as the whole job. A com
 <li>Third-party and vendor risk (the weak link in most breaches)</li>
 <li>GRC tools, certifications, and how to break into the field</li>
 </ul>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Governance</strong> — the structure and accountability behind security decision-making</li>
 <li><strong>Risk register</strong> — a living document tracking identified risks, their severity, and their treatment</li>
 <li><strong>Compliance framework</strong> — a defined set of controls an organisation attests to following (ISO 27001, SOC 2, NIST CSF, etc.)</li>
 <li><strong>Control</strong> — a specific, checkable measure implemented to reduce a risk (e.g. "MFA is required for all admin accounts")</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>GRC is the discipline that keeps security decisions organised, risk-informed, and provable — three separate but tightly linked pillars. It's a legitimate, growing career path that rewards clear communication and organisational skill as much as technical depth, and it's the layer that makes sure the technical controls covered elsewhere in this course keep working over time, not just on launch day.</p>
 <h3>References</h3>
 <ul>
@@ -216,7 +230,8 @@ A common trap for people new to GRC: treating compliance as the whole job. A com
 <li><a href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2">AICPA SOC 2 overview</a> — the framework behind the hospital example above</li>
 </ul>
 <nav class="pager"><span></span><a href="/lesson/23-grc-compliance/grc-career-economics-and-demand.html">GRC Career Economics &amp; Demand →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

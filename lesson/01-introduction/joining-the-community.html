@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,23 +119,37 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/01-introduction/">Path 01 — Introduction to Cybersecurity</a> · Joining the security community</nav>
-    <div class="md" id="content"><article><h1>Joining the security community</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 01: Introduction to Cybersecurity</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/01-introduction/what-is-cybersecurity.html">01.1 What is cybersecurity?</a></li><li><a href="/lesson/01-introduction/why-it-matters.html">01.2 Why it matters to you</a></li><li><a href="/lesson/01-introduction/cia-triad-explained.html">01.3 The CIA Triad: the three things security actually protects</a></li><li><a href="/lesson/01-introduction/types-of-hackers.html">01.4 Types of hackers &amp; careers</a></li><li><a href="/lesson/01-introduction/common-cyberattacks-overview.html">01.5 A tour of common cyberattacks</a></li><li><a href="/lesson/01-introduction/the-golden-rule.html">01.6 The golden rule: permission</a></li><li><a href="/lesson/01-introduction/cybersecurity-laws-and-ethics.html">01.7 Cybersecurity laws &amp; ethics, beyond the golden rule</a></li><li><a href="/lesson/01-introduction/security-frameworks-intro.html">01.8 Security frameworks: a beginner's map</a></li><li><a href="/lesson/01-introduction/how-to-learn.html">01.9 How to actually learn this</a></li><li><a href="/lesson/01-introduction/building-a-home-lab.html">01.10 Building your first home lab</a></li><li><a href="/lesson/01-introduction/joining-the-community.html" aria-current="page">01.11 Joining the security community</a></li><li><a href="/lesson/01-introduction/security-mindset-lab.html">01.12 Security Mindset Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/01-introduction/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 01: Introduction to Cybersecurity</a> &nbsp;·&nbsp; Sub-lesson 01.11 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 11 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Joining the security community</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#ctf-competitions-and-platforms">CTF competitions and platforms</a></li><li><a href="#online-communities-worth-knowing-about">Online communities worth knowing about</a></li><li><a href="#following-real-vulnerability-research">Following real vulnerability research</a></li><li><a href="#contributing-back-even-as-a-beginner">Contributing back, even as a beginner</a></li><li><a href="#hands-on-lab-make-your-first-move">🧪 Hands-on lab — make your first move</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Security is one of the few technical fields where an unusually large amount of high-quality learning, mentorship, and even job opportunities flow through open, public community spaces rather than formal channels alone. This lesson is a short map of where that community actually lives.</p>
 <p>:::</p>
-<h2>CTF competitions and platforms</h2>
+<h2 id="ctf-competitions-and-platforms">CTF competitions and platforms</h2>
 <p><strong>Capture The Flag (CTF)</strong> competitions are gamified security challenges where you find hidden "flags" by exploiting deliberately vulnerable systems — Path 19's entire CTF Zone gives you dozens of practice challenges directly in this course, and platforms like <strong>TryHackMe</strong>, <strong>Hack The Box</strong>, and <strong>PicoCTF</strong> offer hundreds more, ranging from complete-beginner-friendly to genuinely difficult. Participating regularly is one of the single most effective ways to build real, practical skill outside of structured coursework.</p>
-<h2>Online communities worth knowing about</h2>
+<h2 id="online-communities-worth-knowing-about">Online communities worth knowing about</h2>
 <ul>
 <li><strong>Reddit</strong> — communities like r/netsec and r/AskNetsec are active hubs for news, questions, and career discussion</li>
 <li><strong>Discord servers</strong> — many CTF platforms, security tool projects, and local meetup groups run active Discord communities where you can ask questions in real time</li>
 <li><strong>Twitter/X</strong> — a huge amount of cutting-edge security research and vulnerability disclosure discussion happens here first, among practitioners who post publicly</li>
 <li><strong>Local meetups and conferences</strong> — groups like <strong>DEF CON</strong> chapters (many cities have local "DC" groups) and <strong>OWASP</strong> local chapters run regular in-person meetups, often free, that are genuinely valuable for networking even as a complete beginner</li>
 </ul>
-<h2>Following real vulnerability research</h2>
+<h2 id="following-real-vulnerability-research">Following real vulnerability research</h2>
 <p>Reading real, recently disclosed vulnerabilities — even ones far beyond your current skill level — builds intuition faster than almost anything else. <strong>CISA's advisories</strong>, security vendor blogs, and conference talk recordings (many major conferences post talks free on YouTube afterward) are all worth building into a casual reading habit, not something you need to fully understand yet, just something to keep in your peripheral vision as you learn.</p>
-<h2>Contributing back, even as a beginner</h2>
+<h2 id="contributing-back-even-as-a-beginner">Contributing back, even as a beginner</h2>
 <ul>
 <li><strong>Answering questions you can already answer</strong> in a community you're part of is one of the fastest ways to solidify your own understanding — explaining something to someone else forces you to actually understand it yourself</li>
 <li><strong>Writing up your own CTF solves</strong> (Path 19's write-up template lesson covers exactly how) and sharing them publicly builds a visible portfolio while you're still learning, not just after you feel "ready"</li>
@@ -144,7 +158,7 @@
 <p>:::challenge Plan your first week
 You want to start engaging with the security community this week, but don't know where to begin.</p>
 <details><summary>Hint</summary>What's a genuinely low-effort, low-pressure first step that doesn't require any specific skill level yet?</details>
-<details><summary>Show answer</summary>A strong first-week plan doesn't require any specific skill level: create an account on TryHackMe or Hack The Box and complete one beginner-friendly room or challenge; join one Discord or subreddit related to security and simply read discussions for a few days before posting; and follow two or three security researchers or CISA's advisory feed to start building the habit of casual exposure to real-world security news. None of this requires expertise — it requires showing up consistently, which is genuinely the hardest and most valuable part.</details><h2>🧪 Hands-on lab — make your first move</h2>
+<details><summary>Show answer</summary>A strong first-week plan doesn't require any specific skill level: create an account on TryHackMe or Hack The Box and complete one beginner-friendly room or challenge; join one Discord or subreddit related to security and simply read discussions for a few days before posting; and follow two or three security researchers or CISA's advisory feed to start building the habit of casual exposure to real-world security news. None of this requires expertise — it requires showing up consistently, which is genuinely the hardest and most valuable part.</details><h2 id="hands-on-lab-make-your-first-move">🧪 Hands-on lab — make your first move</h2>
 <ol>
 <li><p>Create an account on TryHackMe or Hack The Box (both have free tiers) and complete one beginner room.</p>
 </li>
@@ -159,12 +173,12 @@ You want to start engaging with the security community this week, but don't know
 <li><p>Why is writing up and sharing your own CTF solves valuable, even while you're still learning?</p>
 </li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>CTF (Capture The Flag)</strong> — a gamified security challenge format where participants exploit deliberately vulnerable systems to find hidden flags.</li>
 <li><strong>DEF CON</strong> — one of the world's largest hacker conferences, with local chapter meetups in many cities.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Security has an unusually strong open community culture — CTFs, Discord servers, subreddits, and local meetups are all genuinely accessible starting points.</li>
 <li>Regular CTF participation builds practical skill faster than reading alone.</li>
@@ -173,7 +187,8 @@ You want to start engaging with the security community this week, but don't know
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/01-introduction/security-mindset-lab.html">Security Mindset Lab</a></p>
 <nav class="pager"><a href="/lesson/01-introduction/building-a-home-lab.html">← Building your first home lab</a><a href="/lesson/01-introduction/security-mindset-lab.html">Security Mindset Lab →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

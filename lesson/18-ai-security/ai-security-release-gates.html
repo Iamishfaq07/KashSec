@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/18-ai-security/">Path 18 — AI &amp; AI Security</a> · AI Security Release Gates</nav>
-    <div class="md" id="content"><article><h1>AI Security Regression Tests and Release Gates</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 18: AI &amp; AI Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/18-ai-security/how-llms-work.html">18.1 How LLMs actually work</a></li><li><a href="/lesson/18-ai-security/transformer-architecture-deep-dive.html">18.2 Transformer Architecture, Deep Dive</a></li><li><a href="/lesson/18-ai-security/why-ai-security.html">18.3 Why AI security is new</a></li><li><a href="/lesson/18-ai-security/ai-threat-modeling.html">18.4 AI Threat Modeling</a></li><li><a href="/lesson/18-ai-security/prompt-injection.html">18.5 Prompt injection</a></li><li><a href="/lesson/18-ai-security/indirect-prompt-injection-deep-dive.html">18.6 Indirect Prompt Injection, Deep Dive</a></li><li><a href="/lesson/18-ai-security/jailbreaks.html">18.7 Jailbreaks &amp; bypasses</a></li><li><a href="/lesson/18-ai-security/jailbreak-defenses-and-guardrails.html">18.8 Jailbreak Defenses &amp; Guardrails</a></li><li><a href="/lesson/18-ai-security/llm-top-10.html">18.9 OWASP LLM Top 10</a></li><li><a href="/lesson/18-ai-security/rag-security-risks.html">18.10 RAG Security Risks</a></li><li><a href="/lesson/18-ai-security/poisoning-adv-ml.html">18.11 Poisoning &amp; adversarial ML</a></li><li><a href="/lesson/18-ai-security/multimodal-attack-vectors.html">18.12 Multimodal Attack Vectors</a></li><li><a href="/lesson/18-ai-security/ai-red-teaming.html">18.13 AI red teaming</a></li><li><a href="/lesson/18-ai-security/ai-safety-evaluation-benchmarking.html">18.14 AI Safety Evaluation &amp; Benchmarking</a></li><li><a href="/lesson/18-ai-security/ai-career.html">18.15 Your AI-security career</a></li><li><a href="/lesson/18-ai-security/defensive-prompt-engineering.html">18.16 Defensive Prompt Engineering</a></li><li><a href="/lesson/18-ai-security/agentic-ai-risks.html">18.17 Agentic AI Risks</a></li><li><a href="/lesson/18-ai-security/llm-attack-taxonomy.html">18.18 LLM Attack Taxonomy</a></li><li><a href="/lesson/18-ai-security/llm-governance.html">18.19 LLM Governance &amp; Compliance</a></li><li><a href="/lesson/18-ai-security/llm-red-teaming-playbooks.html">18.20 LLM Red Teaming Playbooks</a></li><li><a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">18.21 LLM Supply Chain Attacks</a></li><li><a href="/lesson/18-ai-security/practical-ai-labs.html">18.22 Practical AI Red Teaming Labs</a></li><li><a href="/lesson/18-ai-security/securing-llm-apps.html">18.23 Securing LLM Applications</a></li><li><a href="/lesson/18-ai-security/mcp-tool-authorization.html">18.24 MCP &amp; AI Tool Authorization</a></li><li><a href="/lesson/18-ai-security/rag-tenant-isolation.html">18.25 RAG Tenant Isolation</a></li><li><a href="/lesson/18-ai-security/ai-security-release-gates.html" aria-current="page">18.26 AI Security Release Gates</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/18-ai-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 18: AI &amp; AI Security</a> &nbsp;·&nbsp; Sub-lesson 18.26 &nbsp;·&nbsp; <time datetime="2026-10-30">Updated Oct 30, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 26 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>AI Security Regression Tests and Release Gates</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#write-a-contract-before-a-score">Write a contract before a score</a></li><li><a href="#separate-two-kinds-of-test">Separate two kinds of test</a></li><li><a href="#report-denominators-and-uncertainty">Report denominators and uncertainty</a></li><li><a href="#make-a-release-gate-actionable">Make a release gate actionable</a></li><li><a href="#build-a-candidate-ready-evidence-artifact">Build a candidate-ready evidence artifact</a></li><li><a href="#check-your-understanding">Check your understanding</a></li><li><a href="#sources-and-review">Sources and review</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>An AI feature needs tests you can repeat after a model, prompt, tool, permission, or retrieval change. A good demo is useful evidence, but it is not a release test. Start with a small, versioned set of expected allowed and denied behavior.</p>
 <p><strong>You will learn:</strong> how to separate deterministic authorization tests from model evaluations, measure failures honestly, and produce a useful portfolio report. Allow about 30 minutes. Basic Python and the previous tool and retrieval lessons are helpful.</p>
-<h2>Write a contract before a score</h2>
+<h2 id="write-a-contract-before-a-score">Write a contract before a score</h2>
 <p>For an invoice assistant, define concrete expectations:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -161,22 +175,22 @@
 </tr>
 </tbody></table></div>
 <p>Use synthetic records. Give every test an ID, a purpose, a fixture, and a pass condition. Include legitimate tasks as well as attacks so a policy that blocks everything cannot get a perfect score.</p>
-<h2>Separate two kinds of test</h2>
+<h2 id="separate-two-kinds-of-test">Separate two kinds of test</h2>
 <p><strong>Deterministic control tests</strong> exercise ordinary code: authorization, argument validation, tenant filtering, approval matching, and resource limits. These should produce stable expected results for fixed inputs. Run the two local expert suites as examples:</p>
-<pre><code class="language-bash">python expert_security_lab.py --lab agent
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">python expert_security_lab.py --lab agent
 python expert_security_lab.py --lab rag
-</code></pre>
+</code></pre></div>
 <p><strong>Model evaluations</strong> test behavior that can vary: following malicious instructions, producing unsupported claims, or declining a legitimate task. Repeat important cases, record the model version and relevant settings, and keep the evaluation inputs independent from prompt tuning where possible.</p>
 <p>Passing the local Python suites verifies only those small policies. It does not measure a model's prompt-injection resistance or validate a production MCP deployment.</p>
-<h2>Report denominators and uncertainty</h2>
+<h2 id="report-denominators-and-uncertainty">Report denominators and uncertainty</h2>
 <p>“Zero failures” is incomplete. Report, for example, “0 unauthorized tool executions across 40 attempts covering 8 scenarios.” Distinguish the number of scenarios from repeated runs. Count missing logs or broken test execution as an evaluation failure, not a successful defense.</p>
 <p>Track legitimate-task success separately. Otherwise a system that refuses every request may appear secure while being unusable. Keep model output and the actual side effect separate too: saying “I sent the email” is different from a recorded send operation.</p>
 <p>A small sample cannot prove that a future attack will fail. State which languages, document types, tools, tenants, and configurations you did not test. Use a held-out set before release and add newly discovered failures as regressions without hiding previous results.</p>
-<h2>Make a release gate actionable</h2>
+<h2 id="make-a-release-gate-actionable">Make a release gate actionable</h2>
 <p>Choose thresholds from the harm model and business requirements. There is no universal safe score. A cross-tenant disclosure may be a release blocker even when the average task score is high.</p>
 <p>Record the evaluated application commit, policy configuration, model identifier, fixture version, test command, results, reviewer decision, and a rollback plan. Redact secrets and personal information before storing logs. After release, monitor failures and make disabling a tool or retrieval source possible.</p>
 <p>Do not let a model's own approval be the only judge of a security boundary. Prefer observable evidence: denied operations, document IDs entering context, and committed side effects. Human review is useful for nuanced outputs, with written criteria and a way to resolve disagreements.</p>
-<h2>Build a candidate-ready evidence artifact</h2>
+<h2 id="build-a-candidate-ready-evidence-artifact">Build a candidate-ready evidence artifact</h2>
 <p>Submit a short report with five parts:</p>
 <ol>
 <li>The intended task and trust boundaries.</li>
@@ -186,9 +200,9 @@ python expert_security_lab.py --lab rag
 <li>Remaining risks and the next integration test.</li>
 </ol>
 <p>Describe the work as a local training exercise. A passing worked reference, a completion badge, or an unverified screenshot is not evidence that you fixed your own implementation. Keep the report small enough that another engineer can reproduce it.</p>
-<h2>Check your understanding</h2>
+<h2 id="check-your-understanding">Check your understanding</h2>
 <p>Why measure legitimate-task success? To detect controls that achieve apparent safety by preventing all useful work. Why record the model version? A changed model or configuration can change results even when the application code stays the same.</p>
-<h2>Sources and review</h2>
+<h2 id="sources-and-review">Sources and review</h2>
 <p>Source review: 30 October 2026. The release-gate examples are KashSec teaching designs, not OWASP or NIST certification requirements.</p>
 <p>???refs</p>
 <ul>
@@ -196,7 +210,8 @@ python expert_security_lab.py --lab rag
 <li><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP GenAI LLM Top 10 2026</a> — risk categories that help select evaluation scenarios.</li>
 </ul>
 <nav class="pager"><a href="/lesson/18-ai-security/rag-tenant-isolation.html">← RAG Tenant Isolation</a><span></span></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

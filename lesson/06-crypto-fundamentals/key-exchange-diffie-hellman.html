@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,14 +119,28 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/06-crypto-fundamentals/">Path 06 — Cryptography Fundamentals</a> · Key Exchange &amp; Diffie-Hellman</nav>
-    <div class="md" id="content"><article><h1>Key Exchange &amp; Diffie-Hellman</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 06: Cryptography Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/06-crypto-fundamentals/what-is-cryptography.html">06.1 What is cryptography?</a></li><li><a href="/lesson/06-crypto-fundamentals/symmetric-encryption.html">06.2 Symmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">06.3 Asymmetric Encryption</a></li><li><a href="/lesson/06-crypto-fundamentals/key-exchange-diffie-hellman.html" aria-current="page">06.4 Key Exchange &amp; Diffie-Hellman</a></li><li><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">06.5 Elliptic Curve Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/hashing-explained.html">06.6 Hashing Explained</a></li><li><a href="/lesson/06-crypto-fundamentals/digital-signatures-certificates.html">06.7 Digital Signatures &amp; Certificates</a></li><li><a href="/lesson/06-crypto-fundamentals/tls-handshake-explained.html">06.8 The TLS Handshake, Step by Step</a></li><li><a href="/lesson/06-crypto-fundamentals/cryptographic-attacks-overview.html">06.9 Common Cryptographic Attacks</a></li><li><a href="/lesson/06-crypto-fundamentals/common-crypto-mistakes.html">06.10 Common Crypto Mistakes</a></li><li><a href="/lesson/06-crypto-fundamentals/applied-crypto-in-practice.html">06.11 Applied Cryptography: Choosing and Using It Correctly</a></li><li><a href="/lesson/06-crypto-fundamentals/blockchain-cryptocurrency-crypto.html">06.12 Blockchain &amp; Cryptocurrency Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/post-quantum-cryptography.html">06.13 Post-Quantum Cryptography</a></li><li><a href="/lesson/06-crypto-fundamentals/crypto-hands-on-lab.html">06.14 Crypto Hands-On Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/06-crypto-fundamentals/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 06: Cryptography Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 06.4 &nbsp;·&nbsp; <time datetime="2026-11-25">Updated Nov 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 14</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Key Exchange &amp; Diffie-Hellman</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-problem-diffie-hellman-solves">The problem Diffie-Hellman solves</a></li><li><a href="#the-paint-mixing-analogy">The paint-mixing analogy</a></li><li><a href="#what-actually-happens-mathematically-the-intuition-not-the-full-proof">What actually happens mathematically (the intuition, not the full proof)</a></li><li><a href="#why-this-matters-for-https-specifically">Why this matters for HTTPS specifically</a></li><li><a href="#hands-on-lab-walk-through-the-paint-analogy-with-real-numbers">🧪 Hands-on lab — walk through the paint analogy with real numbers</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The asymmetric encryption lesson showed how public/private key pairs solve the "how do two strangers communicate securely" problem. This lesson covers a related but distinct problem, and the clever solution to it: how do two parties who've never met agree on a <em>shared secret key</em> over a channel an attacker might be watching the whole time?</p>
 <p>:::</p>
-<h2>The problem Diffie-Hellman solves</h2>
+<h2 id="the-problem-diffie-hellman-solves">The problem Diffie-Hellman solves</h2>
 <p>Symmetric encryption is fast, but requires both sides to already share a secret key — and transmitting that key over the same network an eavesdropper might be watching defeats the purpose entirely. Asymmetric encryption solves key distribution differently, but it's computationally expensive for encrypting large amounts of data. <strong>Diffie-Hellman key exchange</strong> gives you the best of both: a way to establish a shared symmetric key over a public channel, even with an eavesdropper listening to every message exchanged.</p>
-<h2>The paint-mixing analogy</h2>
+<h2 id="the-paint-mixing-analogy">The paint-mixing analogy</h2>
 <p>The classic way to build intuition, before any math: imagine two people who want to agree on a secret paint color, communicating only over a channel anyone can watch.</p>
 <ol>
 <li>Both publicly agree on a shared starting color (say, yellow) — this is public, the eavesdropper sees it too</li>
@@ -135,27 +149,27 @@
 <li>Each person then mixes their <em>own</em> secret color into the mixture they just received from the other person</li>
 <li>Both end up at the exact same final color — a shared secret neither the eavesdropper, watching every public exchange, can reconstruct</li>
 </ol>
-<h2>What actually happens mathematically (the intuition, not the full proof)</h2>
+<h2 id="what-actually-happens-mathematically-the-intuition-not-the-full-proof">What actually happens mathematically (the intuition, not the full proof)</h2>
 <p>Real Diffie-Hellman replaces "paint mixing" with modular exponentiation — a mathematical operation that's easy to compute in one direction but extremely hard to reverse (closely related to the same hard-math-problem family the asymmetric-encryption lesson mentioned for RSA). Both parties publicly agree on two numbers, each privately chooses a secret number, and the specific mathematical structure guarantees that when they combine their own secret with the other party's public result, both sides land on an identical shared value — without that value ever having been transmitted directly.</p>
-<h2>Why this matters for HTTPS specifically</h2>
+<h2 id="why-this-matters-for-https-specifically">Why this matters for HTTPS specifically</h2>
 <p>Every time you visit an HTTPS website, a variant of Diffie-Hellman (commonly <strong>ECDHE</strong> — Elliptic-curve Diffie-Hellman Ephemeral, tying directly into the next lesson) runs as part of the TLS handshake, covered in full in the upcoming TLS handshake lesson. The "ephemeral" part matters: a fresh key exchange happens for <em>every</em> connection, which is what provides <strong>forward secrecy</strong> — even if an attacker later steals a server's long-term private key, they still can't decrypt past conversations, because those conversations' actual encryption keys were never stored anywhere and were freshly negotiated each time.</p>
 <p>:::challenge Explain forward secrecy
 A company's server is compromised, and its long-term private key is stolen. An attacker who recorded all of the company's encrypted HTTPS traffic over the past year tries to decrypt it using the stolen key.</p>
 <details><summary>Hint</summary>What does Diffie-Hellman's "ephemeral" property mean for keys that were used in the past, versus the long-term key that was just stolen?</details>
-<details><summary>Show answer</summary>With forward secrecy (via ephemeral Diffie-Hellman), the attacker's attempt fails. Each past connection used its own freshly-negotiated, temporary shared secret that was never transmitted over the network and was discarded after that session ended — the long-term private key was only ever used to authenticate the server's identity during the handshake, not to directly encrypt the traffic. Stealing today's long-term key doesn't retroactively expose yesterday's traffic, because yesterday's actual encryption key genuinely no longer exists anywhere to be recovered. This is exactly why modern TLS configurations are specifically built to require forward secrecy.</details><h2>🧪 Hands-on lab — walk through the paint analogy with real numbers</h2>
+<details><summary>Show answer</summary>With forward secrecy (via ephemeral Diffie-Hellman), the attacker's attempt fails. Each past connection used its own freshly-negotiated, temporary shared secret that was never transmitted over the network and was discarded after that session ended — the long-term private key was only ever used to authenticate the server's identity during the handshake, not to directly encrypt the traffic. Stealing today's long-term key doesn't retroactively expose yesterday's traffic, because yesterday's actual encryption key genuinely no longer exists anywhere to be recovered. This is exactly why modern TLS configurations are specifically built to require forward secrecy.</details><h2 id="hands-on-lab-walk-through-the-paint-analogy-with-real-numbers">🧪 Hands-on lab — walk through the paint analogy with real numbers</h2>
 <p>Using small numbers you can compute by hand (public base = 5, public modulus = 23, your secret = 6, a partner's secret = 15), compute each side's public value and the final shared secret using modular exponentiation, and confirm both directions arrive at the same result. (A search for "Diffie-Hellman worked example" will show the exact formula if you want to check your work.)</p>
 <ol>
 <li>What specific problem does Diffie-Hellman solve that plain symmetric encryption alone can't?</li>
 <li>Why can an eavesdropper watch every message in a Diffie-Hellman exchange and still not recover the shared secret?</li>
 <li>What does "ephemeral" add to Diffie-Hellman, and why does it matter for forward secrecy?</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Diffie-Hellman key exchange</strong> — a method for two parties to agree on a shared secret over a public channel without transmitting the secret itself.</li>
 <li><strong>Forward secrecy</strong> — a property ensuring that past communications stay secure even if a long-term key is compromised later.</li>
 <li><strong>ECDHE</strong> — Elliptic-curve Diffie-Hellman Ephemeral, the variant used in modern TLS.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Diffie-Hellman solves the key-distribution problem symmetric encryption alone can't: letting two parties compute an identical shared secret over a public, potentially-watched channel, without that secret ever being transmitted directly. Its ephemeral variant, used throughout modern HTTPS, provides forward secrecy — meaning a stolen long-term key can't be used to retroactively decrypt past traffic, since each past session's actual encryption key was freshly negotiated and never stored anywhere.</p>
 <h3>References</h3>
 <ul>
@@ -163,7 +177,8 @@ A company's server is compromised, and its long-term private key is stolen. An a
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">Elliptic Curve Cryptography</a></p>
 <nav class="pager"><a href="/lesson/06-crypto-fundamentals/asymmetric-encryption.html">← Asymmetric Encryption</a><a href="/lesson/06-crypto-fundamentals/elliptic-curve-cryptography.html">Elliptic Curve Cryptography →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

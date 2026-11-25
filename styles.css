@@ -912,7 +912,7 @@ body:has(.pomodoro-widget:not([hidden])) .to-top{bottom:5.6rem}
    larger fonts and long signed-in account names at wider viewports. */
 @media(max-width:1100px){
   .nav-links{display:none}
-  .hamb{display:inline-flex}
+  .hamb{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center}
 }
 .nav.nav-collapsed .nav-links{display:none}
 .nav.nav-collapsed .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--nav-bg-mobile);backdrop-filter:blur(14px);flex-direction:column;padding:.8rem clamp(1rem,4vw,3rem) 1.1rem;gap:.15rem;border-bottom:1px solid var(--border);box-shadow:var(--shadow-md);max-height:calc(100dvh - var(--nav-height,70px));overflow-y:auto;overscroll-behavior:contain}
@@ -2929,3 +2929,20 @@ label.tool-note{display:block}
   .ag-table th,.ag-table td{border:0;padding:.15rem 0}
   .ag-table select{min-width:0;width:100%}
 }
+
+/* Layout stability. Static pages paint first and the app then replaces
+   their content; when a page was shorter than the screen, the footer was in
+   view and jumped (CLS up to 0.33 on lab and tool pages). Keeping the main
+   area at least one screen tall puts the footer below the fold either way. */
+main#app{min-height:calc(100vh - var(--nav-height,66px))}
+@supports(height:100svh){main#app{min-height:calc(100svh - var(--nav-height,66px))}}
+/* Static lesson pages mirror the app's reader. The action buttons only hold
+   their space until the app draws the working ones; the sidebar lists the
+   path's lessons on desktop and stays out of the way on phones. */
+.reader-actions[data-static-placeholder]{visibility:hidden}
+.static-sb-list{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.1rem}
+.static-sb-list a{display:block;padding:.4rem .6rem;border-radius:8px;font-size:.85rem;color:var(--muted);text-decoration:none;line-height:1.4}
+.static-sb-list a:hover,.static-sb-list a:focus-visible{color:var(--text);background:var(--overlay-3)}
+.static-sb-list a[aria-current="page"]{color:var(--text);background:var(--overlay-3);box-shadow:inset 3px 0 0 var(--amber)}
+.static-sb-all{margin:.6rem .6rem 0;font-size:.85rem}
+@media(max-width:900px){.static-lesson .sidebar{display:none}}

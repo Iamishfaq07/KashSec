@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,18 +119,32 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · Decisions with if/else</nav>
-    <div class="md" id="content"><article><h1>Decisions with if/else</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html" aria-current="page">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.4 &nbsp;·&nbsp; <time datetime="2026-07-16">Updated Jul 16, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Decisions with if/else</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-basic-if">The basic if</a></li><li><a href="#if-elif-else-choose-one-branch">if / elif / else — choose one branch</a></li><li><a href="#combining-conditions">Combining conditions</a></li><li><a href="#a-real-world-check-is-a-port-well-known">A real-world check: is a port &quot;well-known&quot;?</a></li><li><a href="#truthiness-which-values-count-as-false">Truthiness — which values count as False?</a></li><li><a href="#the-in-operator-checking-membership">The in operator — checking membership</a></li><li><a href="#the-ternary-shortcut">The ternary shortcut</a></li><li><a href="#match-case-modern-python-s-switch">match / case — modern Python's switch</a></li><li><a href="#lab-write-a-login-validator">🧪 Lab — Write a login validator</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every login check, every password strength test, every "did this scan find something?" is really the same shape: <strong>if this is true, do that.</strong> Time to write that in Python.</p>
-<h2>The basic if</h2>
-<pre><code class="language-python">password = input("Password: ")
+<h2 id="the-basic-if">The basic if</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">password = input("Password: ")
 
 if password == "hunter2":
     print("Access granted")
 else:
     print("Access denied")
-</code></pre>
+</code></pre></div>
 <p>Three things to notice:</p>
 <ol>
 <li><code>if condition:</code> — a <em>condition</em> that resolves to <code>True</code> or <code>False</code>.</li>
@@ -138,8 +152,8 @@ else:
 <li>The next lines are <strong>indented</strong> (4 spaces is standard). Python uses indentation, not braces, to group code.</li>
 </ol>
 <p>In Python, indentation isn't cosmetic — it's how the language groups blocks. Mixing tabs and spaces, or unequal indentation, will crash your program with an <code>IndentationError</code>. Configure your editor to insert 4 spaces on Tab.</p>
-<h2>if / elif / else — choose one branch</h2>
-<pre><code class="language-python">score = int(input("Score: "))
+<h2 id="if-elif-else-choose-one-branch">if / elif / else — choose one branch</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">score = int(input("Score: "))
 
 if score &gt;= 90:
     grade = "A"
@@ -151,10 +165,10 @@ else:
     grade = "F"
 
 print(f"Grade: {grade}")
-</code></pre>
+</code></pre></div>
 <p><code>elif</code> is Python's shorthand for "else if." Only one branch runs — the first one whose condition is <code>True</code>.</p>
-<h2>Combining conditions</h2>
-<pre><code class="language-python">age = int(input("Age: "))
+<h2 id="combining-conditions">Combining conditions</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">age = int(input("Age: "))
 has_licence = input("Licence? y/n: ") == "y"
 
 if age &gt;= 18 and has_licence:
@@ -163,7 +177,7 @@ elif age &gt;= 18 and not has_licence:
     print("Get a licence first")
 else:
     print("Too young")
-</code></pre>
+</code></pre></div>
 <ul>
 <li><code>and</code> — both must be true</li>
 <li><code>or</code> — either can be true</li>
@@ -200,14 +214,14 @@ else:
 </tbody></table></div>
 <h3>Short-circuit evaluation — a subtle but useful behavior</h3>
 <p>Python's <code>and</code>/<code>or</code> operators <strong>short-circuit</strong> — they stop evaluating as soon as the overall result is already determined, without checking the remaining conditions at all. This isn't just an efficiency detail; it's genuinely useful for writing safe checks:</p>
-<pre><code class="language-python"># If 'data' is empty, len(data) == 0 is checked first and is False,
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># If 'data' is empty, len(data) == 0 is checked first and is False,
 # so Python never even attempts data[0] — avoiding a crash on empty input:
 if len(data) &gt; 0 and data[0] == "admin":
     print("First entry is admin")
-</code></pre>
+</code></pre></div>
 <p>Reversing the order (<code>data[0] == "admin" and len(data) &gt; 0</code>) would crash on an empty list, since Python would try to access <code>data[0]</code> before ever checking the length — a genuinely common beginner bug, and a useful pattern to recognize once you start validating untrusted input (Path 11's entire premise) rather than clean, well-formed data.</p>
-<h2>A real-world check: is a port "well-known"?</h2>
-<pre><code class="language-python">port = int(input("Port: "))
+<h2 id="a-real-world-check-is-a-port-well-known">A real-world check: is a port "well-known"?</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">port = int(input("Port: "))
 
 if 0 &lt; port &lt;= 1023:
     print(f"{port} is a well-known port")
@@ -217,9 +231,9 @@ elif 49152 &lt;= port &lt;= 65535:
     print(f"{port} is dynamic/private")
 else:
     print(f"{port} is out of range")
-</code></pre>
+</code></pre></div>
 <p>Notice <strong>chained comparisons</strong> (<code>0 &lt; port &lt;= 1023</code>) — a Python nicety that reads like maths.</p>
-<h2>Truthiness — which values count as False?</h2>
+<h2 id="truthiness-which-values-count-as-false">Truthiness — which values count as False?</h2>
 <p>Python treats several values as False when used in an <code>if</code>:</p>
 <ul>
 <li><code>False</code></li>
@@ -229,14 +243,14 @@ else:
 <li><code>[]</code>, <code>{}</code>, <code>()</code> (empty collections)</li>
 </ul>
 <p>Everything else is True. So:</p>
-<pre><code class="language-python">name = input("Name: ")
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">name = input("Name: ")
 if not name:                # empty string → False → not False → True
     print("You didn't enter anything.")
-</code></pre>
+</code></pre></div>
 <p>That's more Pythonic than <code>if name == "":</code>.</p>
-<h2>The <code>in</code> operator — checking membership</h2>
+<h2 id="the-in-operator-checking-membership">The <code>in</code> operator — checking membership</h2>
 <p>Handy for security work:</p>
-<pre><code class="language-python">common_weak = ["password", "123456", "admin", "qwerty"]
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">common_weak = ["password", "123456", "admin", "qwerty"]
 
 pw = input("Choose password: ")
 if pw in common_weak:
@@ -247,16 +261,16 @@ else:
 # On strings, 'in' checks for a substring:
 if "sql" in input("Query: ").lower():
     print("Warning: query contains 'sql'")
-</code></pre>
-<h2>The ternary shortcut</h2>
+</code></pre></div>
+<h2 id="the-ternary-shortcut">The ternary shortcut</h2>
 <p>For one-line simple choices:</p>
-<pre><code class="language-python">age = 20
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">age = 20
 category = "adult" if age &gt;= 18 else "minor"
-</code></pre>
+</code></pre></div>
 <p>Use sparingly — it's beautiful for simple cases, unreadable for complex ones.</p>
-<h2>match / case — modern Python's switch</h2>
+<h2 id="match-case-modern-python-s-switch">match / case — modern Python's switch</h2>
 <p>Since Python 3.10, there's a <code>match</code> statement for cleaner multi-way branches:</p>
-<pre><code class="language-python">status_code = 404
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">status_code = 404
 
 match status_code:
     case 200:
@@ -269,11 +283,11 @@ match status_code:
         print("Server error")
     case _:
         print("Unknown status")
-</code></pre>
+</code></pre></div>
 <p>The <code>_</code> case is "everything else" (like <code>default:</code> in other languages).</p>
-<h2>🧪 Lab — Write a login validator</h2>
+<h2 id="lab-write-a-login-validator">🧪 Lab — Write a login validator</h2>
 <p>Save as <code>login.py</code> and run with <code>python3 login.py</code>:</p>
-<pre><code class="language-python"># login.py — small login flow
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># login.py — small login flow
 
 MAX_TRIES = 3
 CORRECT_USER = "admin"
@@ -299,7 +313,7 @@ while tries &lt; MAX_TRIES:
             print(f"Wrong. {remaining} tries left.\n")
         else:
             print("Locked out.")
-</code></pre>
+</code></pre></div>
 <p>Run it. Try correct creds, wrong ones, and empty ones. Notice how the flow feels — this is the same shape as real login logic in any web app.</p>
 <p>Now — as a security thinker — what's wrong with this code from an <strong>attacker's perspective</strong>? Answer at the end of the lab section.</p>
 <details><summary>Show answer</summary>
@@ -311,7 +325,7 @@ Several things beginners will spot:<ul>
 </ul>
 <p>You'll fix these ideas as you go through the course.</p>
 </details><p>Which comparison operator do beginners most often confuse with the assignment <code>=</code>?</p>
-<details><summary>Show answer</summary><code>==</code> — assignment is <code>=</code>, equality check is <code>==</code>. Writing <code>if x = 5:</code> in Python is a <code>SyntaxError</code>.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary><code>==</code> — assignment is <code>=</code>, equality check is <code>==</code>. Writing <code>if x = 5:</code> in Python is a <code>SyntaxError</code>.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Condition</strong> — an expression that resolves to <code>True</code> or <code>False</code>.</li>
 <li><strong><code>if</code> / <code>elif</code> / <code>else</code></strong> — branching statements.</li>
@@ -320,7 +334,7 @@ Several things beginners will spot:<ul>
 <li><strong><code>in</code></strong> — membership check.</li>
 <li><strong><code>match</code></strong> — modern multi-way branch (Python 3.10+).</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li><code>if</code> runs a block when a condition is true; <code>elif</code> for extra cases; <code>else</code> for the fallback.</li>
 <li>Indentation, not braces, groups Python code — be consistent.</li>
@@ -336,7 +350,8 @@ Several things beginners will spot:<ul>
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/loops.html">Loops: repeat things</a></p>
 <nav class="pager"><a href="/lesson/04-python/dictionaries-and-sets.html">← Dictionaries &amp; sets</a><a href="/lesson/04-python/loops.html">Loops: repeat things →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,27 +119,41 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/00-fresher-basics/">Path 00 — Computer Basics &amp; Security Mindset</a> · Using your web browser safely</nav>
-    <div class="md" id="content"><article><h1>Using your web browser safely</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 00: Computer Basics &amp; Security Mindset</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/00-fresher-basics/what-is-a-computer.html">00.1 What is a computer really?</a></li><li><a href="/lesson/00-fresher-basics/how-internet-works.html">00.2 How the internet works</a></li><li><a href="/lesson/00-fresher-basics/how-to-use-a-browser-safely.html" aria-current="page">00.3 Using your web browser safely</a></li><li><a href="/lesson/00-fresher-basics/wifi-and-connecting-safely.html">00.4 Wi-Fi &amp; connecting safely</a></li><li><a href="/lesson/00-fresher-basics/files-folders-you.html">00.5 Files, folders &amp; organizing yourself</a></li><li><a href="/lesson/00-fresher-basics/understanding-updates-and-backups.html">00.6 Updates &amp; backups: the boring habits that save you</a></li><li><a href="/lesson/00-fresher-basics/email-basics-and-safety.html">00.7 Email basics &amp; safety</a></li><li><a href="/lesson/00-fresher-basics/passwords-accounts.html">00.8 Passwords &amp; accounts basics</a></li><li><a href="/lesson/00-fresher-basics/common-tech-scams-for-beginners.html">00.9 Common tech scams for beginners</a></li><li><a href="/lesson/00-fresher-basics/staying-safe-online.html">00.10 Staying safe online</a></li><li><a href="/lesson/00-fresher-basics/building-good-digital-habits.html">00.11 Building good digital habits</a></li><li><a href="/lesson/00-fresher-basics/how-to-learn-tech.html">00.12 How to learn tech effectively</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/00-fresher-basics/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 00: Computer Basics &amp; Security Mindset</a> &nbsp;·&nbsp; Sub-lesson 00.3 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 3 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Using your web browser safely</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-browser-actually-is">What a browser actually is</a></li><li><a href="#the-padlock-icon-what-it-means-and-what-it-doesn-t">The padlock icon — what it means, and what it doesn't</a></li><li><a href="#reading-a-web-address-url-before-you-trust-it">Reading a web address (URL) before you trust it</a></li><li><a href="#browser-extensions-useful-but-worth-being-careful-with">Browser extensions — useful, but worth being careful with</a></li><li><a href="#private-incognito-windows-what-they-actually-protect">Private / Incognito windows — what they actually protect</a></li><li><a href="#hands-on-lab-a-five-minute-browser-check-up">🧪 Hands-on lab — a five-minute browser check-up</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You'll spend more time in your web browser than in almost any other piece of software you own. This lesson covers the handful of browser habits that quietly prevent a huge share of everyday problems — before we get into anything more advanced.</p>
-<h2>What a browser actually is</h2>
+<h2 id="what-a-browser-actually-is">What a browser actually is</h2>
 <p>Your <strong>web browser</strong> (Chrome, Safari, Firefox, Edge, and others) is the program that turns the internet into something you can actually look at and click through — it takes an address you type or a link you click, fetches the page from wherever it lives, and displays it. Everything else in this course involving "visiting a site" happens through one of these.</p>
-<h2>The padlock icon — what it means, and what it doesn't</h2>
+<h2 id="the-padlock-icon-what-it-means-and-what-it-doesn-t">The padlock icon — what it means, and what it doesn't</h2>
 <p>Every browser shows a small padlock icon next to a website's address. This means the connection between you and that website is <strong>encrypted</strong> — nobody snooping on the network in between (your Wi-Fi provider, someone on the same coffee shop network) can read what you're sending or receiving.</p>
 <p>This is one of the most common misunderstandings in everyday internet use. The padlock only proves the <em>connection</em> is private — it says nothing about whether the site itself is legitimate. A scam or phishing site (covered in the very next lesson) can have a perfectly valid padlock too. Anyone can get one, including someone building a fake site specifically to trick you.</p>
-<h2>Reading a web address (URL) before you trust it</h2>
+<h2 id="reading-a-web-address-url-before-you-trust-it">Reading a web address (URL) before you trust it</h2>
 <p>Before clicking a link or entering any information, get in the habit of glancing at the actual address:</p>
 <ul>
 <li>The real site is usually the part right before the first single slash (<code>/</code>) — in <code>https://accounts.google.com/signin</code>, the real site is <code>accounts.google.com</code>.</li>
 <li>Watch for lookalikes: <code>paypa1.com</code> (a "1" instead of an "l"), or <code>paypal.com.secure-login.net</code> (the real-looking part is actually just a subdomain of a completely different, unrelated site).</li>
 <li>If something looks slightly off, don't click — type the address you already know into the browser yourself instead.</li>
 </ul>
-<h2>Browser extensions — useful, but worth being careful with</h2>
+<h2 id="browser-extensions-useful-but-worth-being-careful-with">Browser extensions — useful, but worth being careful with</h2>
 <p><strong>Extensions</strong> (or "add-ons") are small programs you install into your browser to add features — an ad blocker, a password manager, a grammar checker. They're genuinely useful, but because they can see and sometimes modify what you do in your browser, only install ones from your browser's official store, and periodically remove ones you no longer actually use.</p>
-<h2>Private / Incognito windows — what they actually protect</h2>
+<h2 id="private-incognito-windows-what-they-actually-protect">Private / Incognito windows — what they actually protect</h2>
 <p>A private or incognito window stops your browser from saving your history, cookies, and searches <em>on this device</em> after you close it. It does <strong>not</strong> make you anonymous online, doesn't hide your activity from your Wi-Fi provider or employer's network, and doesn't stop the websites you visit from knowing who you are once you log in. It's useful for "don't save this on a shared computer," not for privacy from the outside world (Path 09 covers real privacy tools in depth).</p>
-<h2>🧪 Hands-on lab — a five-minute browser check-up</h2>
+<h2 id="hands-on-lab-a-five-minute-browser-check-up">🧪 Hands-on lab — a five-minute browser check-up</h2>
 <ol>
 <li>Open your browser's extensions/add-ons page and remove anything you don't recognize or no longer use.</li>
 <li>Visit your bank or email provider's real login page and look closely at the address bar — note exactly what the real domain looks like, so a fake one would stand out later.</li>
@@ -147,14 +161,14 @@
 <li>Open a private/incognito window and confirm you understand what it does and doesn't protect against.</li>
 </ol>
 <p>Why doesn't the padlock icon guarantee that a website is trustworthy?</p>
-<details><summary>Show answer</summary>The padlock only certifies that the connection between your browser and the website is encrypted — it says nothing about who runs the website or what they intend to do with it. A scam site can obtain a valid padlock just as easily as a legitimate one, since the certificate process only verifies the connection, not the operator's honesty. Trustworthiness has to be judged from the actual web address and the site's behavior, not the padlock alone.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>The padlock only certifies that the connection between your browser and the website is encrypted — it says nothing about who runs the website or what they intend to do with it. A scam site can obtain a valid padlock just as easily as a legitimate one, since the certificate process only verifies the connection, not the operator's honesty. Trustworthiness has to be judged from the actual web address and the site's behavior, not the padlock alone.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Web browser</strong> — the program used to view and navigate websites.</li>
 <li><strong>Encrypted connection</strong> — a connection where data traveling between you and a site can't be read by anyone else on the network in between.</li>
 <li><strong>Browser extension</strong> — a small add-on program that adds functionality to your browser.</li>
 <li><strong>Private/incognito window</strong> — a browsing mode that doesn't save history or cookies locally, but provides no anonymity from the outside world.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>The padlock icon means the connection is encrypted — it says nothing about whether the site itself is trustworthy.</li>
 <li>Get in the habit of glancing at the actual web address before trusting a link, watching for lookalike domains.</li>
@@ -163,7 +177,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/00-fresher-basics/wifi-and-connecting-safely.html">Wi-Fi &amp; connecting safely</a></p>
 <nav class="pager"><a href="/lesson/00-fresher-basics/how-internet-works.html">← How the internet works</a><a href="/lesson/00-fresher-basics/wifi-and-connecting-safely.html">Wi-Fi &amp; connecting safely →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

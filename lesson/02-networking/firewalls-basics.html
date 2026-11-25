@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,39 +119,53 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/02-networking/">Path 02 — Networking Fundamentals</a> · Firewalls: the basics</nav>
-    <div class="md" id="content"><article><h1>Firewalls: the basics</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 02: Networking Fundamentals</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/02-networking/what-is-a-network.html">02.1 What is a network?</a></li><li><a href="/lesson/02-networking/routing-basics.html">02.2 Routing basics</a></li><li><a href="/lesson/02-networking/ip-addresses.html">02.3 IP addresses</a></li><li><a href="/lesson/02-networking/subnetting-and-cidr.html">02.4 Subnetting &amp; CIDR notation</a></li><li><a href="/lesson/02-networking/nat-and-port-forwarding.html">02.5 NAT &amp; Port Forwarding</a></li><li><a href="/lesson/02-networking/ports.html">02.6 Ports: the doors</a></li><li><a href="/lesson/02-networking/packets.html">02.7 Packets &amp; the OSI layers</a></li><li><a href="/lesson/02-networking/switches-and-vlans.html">02.8 Switches &amp; VLANs</a></li><li><a href="/lesson/02-networking/protocols.html">02.9 What is a protocol?</a></li><li><a href="/lesson/02-networking/tcp-vs-udp.html">02.10 TCP vs UDP</a></li><li><a href="/lesson/02-networking/wireless-networking-basics.html">02.11 Wireless networking basics</a></li><li><a href="/lesson/02-networking/dns.html">02.12 DNS: the phonebook</a></li><li><a href="/lesson/02-networking/http-https.html">02.13 HTTP &amp; HTTPS</a></li><li><a href="/lesson/02-networking/firewalls-basics.html" aria-current="page">02.14 Firewalls: the basics</a></li><li><a href="/lesson/02-networking/common-network-attacks-overview.html">02.15 Common Network Attacks: An Overview</a></li><li><a href="/lesson/02-networking/network-troubleshooting-tools.html">02.16 Network Troubleshooting Tools</a></li><li><a href="/lesson/02-networking/dns-lab.html">02.17 DNS Lab</a></li><li><a href="/lesson/02-networking/cloud-and-modern-networking.html">02.18 Cloud &amp; Modern Networking</a></li><li><a href="/lesson/02-networking/network-certifications-careers.html">02.19 Network Security Careers &amp; Certifications</a></li><li><a href="/lesson/02-networking/practical-packet-lab.html">02.20 Practical Packet Analysis Intro</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/02-networking/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 02: Networking Fundamentals</a> &nbsp;·&nbsp; Sub-lesson 02.14 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 14 of 20</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Firewalls: the basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-firewall-actually-does">What a firewall actually does</a></li><li><a href="#rule-logic-allow-lists-vs-deny-lists">Rule logic: allow-lists vs. deny-lists</a></li><li><a href="#stateful-vs-stateless-filtering">Stateful vs. stateless filtering</a></li><li><a href="#where-firewalls-typically-sit">Where firewalls typically sit</a></li><li><a href="#why-a-firewall-alone-isn-t-a-complete-defense">Why a firewall alone isn't a complete defense</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now met routers, switches, NAT, and VLANs — the pieces that move and organize traffic. This lesson introduces the piece whose entire job is deciding what traffic is even <em>allowed</em> to move at all: the <strong>firewall</strong>.</p>
-<h2>What a firewall actually does</h2>
+<h2 id="what-a-firewall-actually-does">What a firewall actually does</h2>
 <p>A <strong>firewall</strong> inspects network traffic against a set of rules and decides whether to allow or block it — the network-level equivalent of the Windows Firewall setting covered in Path 07, but this lesson focuses on <strong>network firewalls</strong>: dedicated devices or software protecting an entire network segment, not just a single machine.</p>
-<h2>Rule logic: allow-lists vs. deny-lists</h2>
+<h2 id="rule-logic-allow-lists-vs-deny-lists">Rule logic: allow-lists vs. deny-lists</h2>
 <p>Firewall rules generally work one of two ways:</p>
 <ul>
 <li><strong>Default-deny (allow-list)</strong> — block everything by default, and explicitly permit only specific, known-necessary traffic. This is the stronger, more secure approach, and it's exactly the same "default-deny" principle Path 24's micro-segmentation lesson champions</li>
 <li><strong>Default-allow (deny-list)</strong> — allow everything by default, and explicitly block only specific known-bad traffic. Weaker in principle, since it requires anticipating every bad thing in advance, but sometimes used where usability is prioritized over strict security</li>
 </ul>
-<h2>Stateful vs. stateless filtering</h2>
+<h2 id="stateful-vs-stateless-filtering">Stateful vs. stateless filtering</h2>
 <ul>
 <li><strong>Stateless firewalls</strong> evaluate each individual packet in isolation, using only that packet's own header information</li>
 <li><strong>Stateful firewalls</strong> track ongoing connections and remember context — recognizing that a specific incoming packet is a legitimate reply to a request your own network already sent out, similar in spirit to how NAT's translation table works from the earlier lesson. Most modern firewalls are stateful, since it allows much smarter, context-aware decisions than evaluating packets one at a time with no memory of what came before</li>
 </ul>
-<h2>Where firewalls typically sit</h2>
+<h2 id="where-firewalls-typically-sit">Where firewalls typically sit</h2>
 <ul>
 <li><strong>Perimeter firewalls</strong> — at the boundary between an internal network and the internet, the most traditional placement</li>
 <li><strong>Internal/segmentation firewalls</strong> — between internal network segments (VLANs, subnets), directly enforcing the micro-segmentation principle from earlier in this path and covered fully in Path 24</li>
 <li><strong>Host-based firewalls</strong> — running on an individual device (exactly the Windows Firewall from Path 07), providing a last layer of defense even if network-level firewalls are somehow bypassed</li>
 </ul>
-<h2>Why a firewall alone isn't a complete defense</h2>
+<h2 id="why-a-firewall-alone-isn-t-a-complete-defense">Why a firewall alone isn't a complete defense</h2>
 <p>A genuinely important point, worth stating directly: a firewall controls <em>what's allowed to connect</em>, but it can't inspect encrypted traffic's actual content in most configurations, and it does nothing to stop an attack riding along on traffic the firewall was specifically configured to allow (a SQL injection attack traveling over an already-permitted HTTPS connection to a web server, for instance). This is exactly why this course covers dozens of other controls (from encryption to input validation to monitoring) rather than treating "we have a firewall" as sufficient on its own.</p>
 <p>Why is a default-deny firewall policy generally considered more secure than a default-allow policy, even though it requires more upfront configuration work?</p>
-<details><summary>Show answer</summary>A default-deny policy only allows traffic that's been explicitly reviewed and approved, meaning anything unanticipated — a new attack technique, a misconfigured service accidentally listening on an unexpected port — is blocked by default rather than allowed through simply because nobody thought to add a rule blocking it specifically. A default-allow policy requires anticipating every possible bad thing in advance and writing a rule to block each one, which is a losing race against attackers who only need to find one thing the defenders didn't think to block. This is exactly the same reasoning behind the default-deny principle covered throughout this course, from micro-segmentation to least-privilege access control.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>A default-deny policy only allows traffic that's been explicitly reviewed and approved, meaning anything unanticipated — a new attack technique, a misconfigured service accidentally listening on an unexpected port — is blocked by default rather than allowed through simply because nobody thought to add a rule blocking it specifically. A default-allow policy requires anticipating every possible bad thing in advance and writing a rule to block each one, which is a losing race against attackers who only need to find one thing the defenders didn't think to block. This is exactly the same reasoning behind the default-deny principle covered throughout this course, from micro-segmentation to least-privilege access control.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Firewall</strong> — a device or software that inspects traffic and allows or blocks it based on defined rules.</li>
 <li><strong>Default-deny</strong> — a rule policy blocking everything except explicitly permitted traffic.</li>
 <li><strong>Stateful firewall</strong> — a firewall that tracks ongoing connection context, rather than evaluating each packet in isolation.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>Firewalls decide what network traffic is allowed to pass, using rules that can be default-deny (stronger) or default-allow (weaker).</li>
 <li>Stateful firewalls track connection context, enabling smarter decisions than evaluating isolated packets alone.</li>
@@ -160,7 +174,8 @@
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/02-networking/common-network-attacks-overview.html">Common Network Attacks: An Overview</a></p>
 <nav class="pager"><a href="/lesson/02-networking/http-https.html">← HTTP &amp; HTTPS</a><a href="/lesson/02-networking/common-network-attacks-overview.html">Common Network Attacks: An Overview →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

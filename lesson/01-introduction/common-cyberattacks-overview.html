@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,12 +119,26 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/01-introduction/">Path 01 — Introduction to Cybersecurity</a> · A tour of common cyberattacks</nav>
-    <div class="md" id="content"><article><h1>A tour of common cyberattacks</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 01: Introduction to Cybersecurity</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/01-introduction/what-is-cybersecurity.html">01.1 What is cybersecurity?</a></li><li><a href="/lesson/01-introduction/why-it-matters.html">01.2 Why it matters to you</a></li><li><a href="/lesson/01-introduction/cia-triad-explained.html">01.3 The CIA Triad: the three things security actually protects</a></li><li><a href="/lesson/01-introduction/types-of-hackers.html">01.4 Types of hackers &amp; careers</a></li><li><a href="/lesson/01-introduction/common-cyberattacks-overview.html" aria-current="page">01.5 A tour of common cyberattacks</a></li><li><a href="/lesson/01-introduction/the-golden-rule.html">01.6 The golden rule: permission</a></li><li><a href="/lesson/01-introduction/cybersecurity-laws-and-ethics.html">01.7 Cybersecurity laws &amp; ethics, beyond the golden rule</a></li><li><a href="/lesson/01-introduction/security-frameworks-intro.html">01.8 Security frameworks: a beginner's map</a></li><li><a href="/lesson/01-introduction/how-to-learn.html">01.9 How to actually learn this</a></li><li><a href="/lesson/01-introduction/building-a-home-lab.html">01.10 Building your first home lab</a></li><li><a href="/lesson/01-introduction/joining-the-community.html">01.11 Joining the security community</a></li><li><a href="/lesson/01-introduction/security-mindset-lab.html">01.12 Security Mindset Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/01-introduction/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 01: Introduction to Cybersecurity</a> &nbsp;·&nbsp; Sub-lesson 01.5 &nbsp;·&nbsp; <time datetime="2026-07-25">Updated Jul 25, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 5 of 12</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>A tour of common cyberattacks</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#malware-the-umbrella-term">Malware — the umbrella term</a></li><li><a href="#phishing-and-social-engineering">Phishing and social engineering</a></li><li><a href="#attacks-against-passwords-and-accounts">Attacks against passwords and accounts</a></li><li><a href="#attacks-against-websites-and-applications">Attacks against websites and applications</a></li><li><a href="#attacks-against-networks">Attacks against networks</a></li><li><a href="#why-this-overview-matters-even-though-you-don-t-know-the-details-yet">Why this overview matters even though you don't know the details yet</a></li><li><a href="#hands-on-lab-spot-the-category-in-the-news">🧪 Hands-on lab — spot the category in the news</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You'll spend the rest of this course learning individual attack types in real depth. This lesson is a bird's-eye tour first — a map of the territory, so every deep-dive lesson later on has a place to slot into, rather than arriving as an unconnected fact.</p>
 <p>:::</p>
-<h2>Malware — the umbrella term</h2>
+<h2 id="malware-the-umbrella-term">Malware — the umbrella term</h2>
 <p><strong>Malware</strong> (malicious software) is the broad category covering any software designed to harm, exploit, or gain unauthorized access to a system. Specific types you'll hear constantly:</p>
 <ul>
 <li><strong>Virus</strong> — malware that attaches itself to legitimate files and spreads when those files are shared</li>
@@ -133,44 +147,44 @@
 <li><strong>Trojan</strong> — malware disguised as something legitimate or desirable, tricking you into installing it yourself</li>
 </ul>
 <p>Path 17 covers malware analysis in real depth; for now, just recognize the family.</p>
-<h2>Phishing and social engineering</h2>
+<h2 id="phishing-and-social-engineering">Phishing and social engineering</h2>
 <p><strong>Phishing</strong> is a fake message designed to trick you into revealing information or clicking something malicious — covered in real detail in the email-safety lesson back in Path 00. The broader category, <strong>social engineering</strong>, covers any attack that manipulates human psychology rather than exploiting a technical flaw — the gift-card scams and fake-emergency scams from Path 00 both fall under this umbrella, and Path 10 covers the full psychological playbook.</p>
-<h2>Attacks against passwords and accounts</h2>
+<h2 id="attacks-against-passwords-and-accounts">Attacks against passwords and accounts</h2>
 <ul>
 <li><strong>Credential stuffing</strong> — trying leaked username/password pairs from one breach against many other sites, relying on password reuse (covered in the passwords lesson)</li>
 <li><strong>Brute-force</strong> — systematically trying every possible password combination</li>
 <li><strong>Credential phishing</strong> — a fake login page designed to steal your real password when you type it in</li>
 </ul>
-<h2>Attacks against websites and applications</h2>
+<h2 id="attacks-against-websites-and-applications">Attacks against websites and applications</h2>
 <ul>
 <li><strong>SQL injection</strong> — tricking a website's database into running commands it shouldn't, by sneaking code into a normal-looking input field (Path 11 covers this hands-on)</li>
 <li><strong>Cross-site scripting (XSS)</strong> — injecting malicious code into a website that then runs in <em>other</em> visitors' browsers</li>
 <li><strong>DDoS (Distributed Denial of Service)</strong> — flooding a service with fake traffic from many sources at once until it can't handle real users, a textbook availability attack</li>
 </ul>
-<h2>Attacks against networks</h2>
+<h2 id="attacks-against-networks">Attacks against networks</h2>
 <ul>
 <li><strong>Man-in-the-middle (MITM)</strong> — secretly intercepting communication between two parties who believe they're talking directly to each other</li>
 <li><strong>Spoofing</strong> — impersonating a trusted source (a device, a website, an email sender) to gain trust or access</li>
 </ul>
-<h2>Why this overview matters even though you don't know the details yet</h2>
+<h2 id="why-this-overview-matters-even-though-you-don-t-know-the-details-yet">Why this overview matters even though you don't know the details yet</h2>
 <p>Every one of these terms will come back, explained properly with hands-on labs, later in this course. Having heard them once here means that when Path 11 says "let's exploit a SQL injection vulnerability," you're not hearing the term for the first time — you already know roughly where it fits (an attack against a website's database), and the deep dive builds on that foundation instead of starting from zero.</p>
 <p>:::challenge Sort the attacks
 Sort these three attacks by which category from this lesson they belong to: (1) a fake email claiming to be your bank, (2) a flood of traffic taking a website offline, (3) malicious code hidden inside a file disguised as a free game.</p>
-<details><summary>Show answer</summary>(1) is <strong>phishing / social engineering</strong> — it manipulates trust rather than exploiting a technical flaw. (2) is a <strong>DDoS attack</strong> — an availability attack against a network or service. (3) is a <strong>Trojan</strong> — malware disguised as something desirable to trick you into installing it. Recognizing which broad family an attack belongs to, even before knowing every technical detail, is exactly the skill this lesson is building.</details><h2>🧪 Hands-on lab — spot the category in the news</h2>
+<details><summary>Show answer</summary>(1) is <strong>phishing / social engineering</strong> — it manipulates trust rather than exploiting a technical flaw. (2) is a <strong>DDoS attack</strong> — an availability attack against a network or service. (3) is a <strong>Trojan</strong> — malware disguised as something desirable to trick you into installing it. Recognizing which broad family an attack belongs to, even before knowing every technical detail, is exactly the skill this lesson is building.</details><h2 id="hands-on-lab-spot-the-category-in-the-news">🧪 Hands-on lab — spot the category in the news</h2>
 <p>Find one recent cybersecurity news story (a quick search for "data breach" or "ransomware attack" will surface plenty) and identify which category or categories from this lesson it falls under, based on the article's description of what happened.</p>
 <ol>
 <li>What's the difference between a virus and a worm?</li>
 <li>Why is phishing categorized separately from malware, even though both can lead to a compromised account?</li>
 <li>Name the attack type where an attacker secretly intercepts communication between two parties.</li>
 </ol>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Malware</strong> — software designed to harm, exploit, or gain unauthorized access to a system.</li>
 <li><strong>DDoS (Distributed Denial of Service)</strong> — flooding a service with traffic to make it unavailable to legitimate users.</li>
 <li><strong>Man-in-the-middle (MITM)</strong> — secretly intercepting communication between two parties.</li>
 <li><strong>Spoofing</strong> — impersonating a trusted source to gain trust or access.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>This lesson is a map, not a deep dive — recognition now, real depth in later paths.</li>
 <li>Malware, phishing/social engineering, credential attacks, web application attacks, and network attacks are the broad families most specific attacks fall into.</li>
@@ -178,7 +192,8 @@ Sort these three attacks by which category from this lesson they belong to: (1) 
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/01-introduction/the-golden-rule.html">The golden rule: permission</a></p>
 <nav class="pager"><a href="/lesson/01-introduction/types-of-hackers.html">← Types of hackers &amp; careers</a><a href="/lesson/01-introduction/the-golden-rule.html">The golden rule: permission →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,38 +119,52 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · Shift Left vs. Shift Right</nav>
-    <div class="md" id="content"><article><h1>Shift Left vs. Shift Right</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html" aria-current="page">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.2 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 2 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Shift Left vs. Shift Right</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#shift-left-precisely-defined">Shift left, precisely defined</a></li><li><a href="#why-shift-left-isn-t-a-silver-bullet">Why shift left isn't a silver bullet</a></li><li><a href="#shift-right-the-underappreciated-other-half">Shift right — the underappreciated other half</a></li><li><a href="#why-mature-programs-need-both-not-one-or-the-other">Why mature programs need both, not one or the other</a></li><li><a href="#practical-shift-left-implementations">Practical shift-left implementations</a></li><li><a href="#practical-shift-right-implementations">Practical shift-right implementations</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The what-is-DevSecOps lesson introduced "security folded into every stage of delivery" as the core idea. This lesson unpacks the two specific directions that folding actually happens in — <strong>shift left</strong> and <strong>shift right</strong> — since the phrase "shift left" gets used constantly in this field without always being explained precisely, and the newer "shift right" half of the picture is even less commonly understood.</p>
-<h2>Shift left, precisely defined</h2>
+<h2 id="shift-left-precisely-defined">Shift left, precisely defined</h2>
 <p><strong>Shift left</strong> means moving security activities earlier in the software development lifecycle — from a final pre-release security review (traditionally happening right before deployment, the furthest "right" point) toward design, coding, and early testing phases instead. The core economic argument: a vulnerability found during design or code review costs dramatically less to fix than the exact same vulnerability found in production, since fixing it earlier avoids the cost of already-shipped code, customer impact, and emergency patching under pressure.</p>
-<h2>Why shift left isn't a silver bullet</h2>
+<h2 id="why-shift-left-isn-t-a-silver-bullet">Why shift left isn't a silver bullet</h2>
 <p>Directly connecting to the threat-modeling-sdlc lesson: shift left genuinely reduces the <em>volume</em> of vulnerabilities that make it to production, but it doesn't eliminate the need for runtime security entirely — no amount of design review, static analysis, or code review catches every possible issue, particularly ones that only manifest under real production conditions (unexpected traffic patterns, actual attacker behavior, integration issues between services that only surface at scale). Treating shift left as sufficient on its own, with no runtime security investment, is a genuinely common and costly mistake.</p>
-<h2>Shift right — the underappreciated other half</h2>
+<h2 id="shift-right-the-underappreciated-other-half">Shift right — the underappreciated other half</h2>
 <p><strong>Shift right</strong> means extending security practices into production itself — runtime monitoring, real-user behavior analysis, and active response capability for the issues that inevitably still reach production despite shift-left efforts. Directly connecting to Path 16's threat-hunting-fundamentals and Path 24's UEBA coverage, shift-right practices include runtime application self-protection (RASP), production-environment vulnerability scanning, and chaos engineering-adjacent security testing (deliberately probing production-like environments for weaknesses under realistic conditions).</p>
-<h2>Why mature programs need both, not one or the other</h2>
+<h2 id="why-mature-programs-need-both-not-one-or-the-other">Why mature programs need both, not one or the other</h2>
 <p>A genuinely important framing: an organization that only shifts left assumes its pre-production security controls are perfect, which they never are — new attack techniques emerge after code ships, and some vulnerability classes are only observable in a running production environment. An organization that only shifts right is accepting an unnecessarily high volume of preventable issues reaching production in the first place, when many could have been caught far more cheaply earlier. Mature AppSec programs, directly connecting to the building-appsec-program lesson's maturity ladder, invest in both simultaneously, with the specific balance shifting somewhat based on organizational risk tolerance and resources.</p>
-<h2>Practical shift-left implementations</h2>
+<h2 id="practical-shift-left-implementations">Practical shift-left implementations</h2>
 <ul>
 <li>Security requirements defined at the design phase, before any code is written, directly connecting to the threat-modeling-sdlc lesson</li>
 <li>IDE-integrated static analysis providing feedback to developers as they type, rather than only in a separate, later CI stage</li>
 <li>Pre-commit hooks catching obvious issues (hardcoded secrets, known-vulnerable dependency versions) before code even reaches version control</li>
 </ul>
-<h2>Practical shift-right implementations</h2>
+<h2 id="practical-shift-right-implementations">Practical shift-right implementations</h2>
 <ul>
 <li>Runtime Application Self-Protection (RASP) — application-embedded monitoring that can detect and block attacks in real time within the running application itself, distinct from a perimeter-level WAF (Path 12)</li>
 <li>Production-safe canary deployments that gradually roll out changes, limiting the blast radius of any newly-introduced issue that pre-production testing missed</li>
 <li>Feature flags allowing rapid, code-deployment-free rollback of a feature discovered to have a security issue after release</li>
 </ul>
 <p>Why does an organization that invests heavily in shift-left practices still need meaningful shift-right investment, rather than treating a strong shift-left program as sufficient on its own?</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Shift left</strong> — moving security activities earlier in the development lifecycle, toward design and coding phases.</li>
 <li><strong>Shift right</strong> — extending security practices into production through runtime monitoring and active response.</li>
 <li><strong>RASP (Runtime Application Self-Protection)</strong> — application-embedded security monitoring and blocking, distinct from perimeter-level controls.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <p>Shift left moves security earlier because vulnerabilities cost dramatically less to fix during design and coding than after production deployment. Shift right extends security into production runtime, since no amount of pre-production effort catches every issue, particularly ones only observable under real conditions. Mature AppSec programs invest in both simultaneously as complementary strategies, not a choice between them.</p>
 <h3>References</h3>
 <ul>
@@ -158,7 +172,8 @@
 <li><a href="https://csrc.nist.gov/Projects/ssdf">NIST SSDF (Secure Software Development Framework)</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">← AppSec and DevSecOps: Where to Start</a><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">Security Requirements with OWASP ASVS →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

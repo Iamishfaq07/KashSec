@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,23 +119,37 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/03-linux/">Path 03 — Operating Systems &amp; Linux</a> · Your first bash script</nav>
-    <div class="md" id="content"><article><h1>Your first bash script</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 03: Operating Systems &amp; Linux</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/03-linux/what-is-an-os.html">03.1 What is an operating system?</a></li><li><a href="/lesson/03-linux/windows-linux-mac.html">03.2 Windows vs Linux vs macOS</a></li><li><a href="/lesson/03-linux/why-linux.html">03.3 Why hackers love Linux</a></li><li><a href="/lesson/03-linux/linux-distros-for-security.html">03.4 Choosing a Linux distro for security work</a></li><li><a href="/lesson/03-linux/virtualization.html">03.5 What is virtualization?</a></li><li><a href="/lesson/03-linux/install-virtualbox.html">03.6 Install VirtualBox</a></li><li><a href="/lesson/03-linux/install-kali.html">03.7 Install Kali Linux</a></li><li><a href="/lesson/03-linux/snapshots-safety.html">03.8 Snapshots &amp; safety</a></li><li><a href="/lesson/03-linux/terminal-basics.html">03.9 Meet the terminal</a></li><li><a href="/lesson/03-linux/linux-filesystem-hierarchy.html">03.10 The Linux Filesystem Hierarchy</a></li><li><a href="/lesson/03-linux/files-and-folders.html">03.11 Files &amp; folders</a></li><li><a href="/lesson/03-linux/linux-text-processing-tools.html">03.12 Text Processing Tools: Beyond grep</a></li><li><a href="/lesson/03-linux/users-permissions.html">03.13 Users, permissions &amp; sudo</a></li><li><a href="/lesson/03-linux/linux-package-management.html">03.14 Linux Package Management</a></li><li><a href="/lesson/03-linux/linux-process-management.html">03.15 Linux Process Management</a></li><li><a href="/lesson/03-linux/linux-networking-commands.html">03.16 Linux Networking Commands</a></li><li><a href="/lesson/03-linux/ssh-and-remote-access.html">03.17 SSH &amp; Remote Access</a></li><li><a href="/lesson/03-linux/linux-cron-and-scheduling.html">03.18 Linux Cron &amp; Scheduling</a></li><li><a href="/lesson/03-linux/linux-logging-basics.html">03.19 Linux Logging Basics</a></li><li><a href="/lesson/03-linux/linux-firewall-basics.html">03.20 Linux Firewall Basics</a></li><li><a href="/lesson/03-linux/bash-scripting.html" aria-current="page">03.21 Your first bash script</a></li><li><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">03.22 Shell Scripting Security Pitfalls</a></li><li><a href="/lesson/03-linux/linux-hardening-checklist.html">03.23 A Practical Linux Hardening Checklist</a></li><li><a href="/lesson/03-linux/linux-careers-and-certifications.html">03.24 Linux Careers &amp; Certifications</a></li><li><a href="/lesson/03-linux/advanced-terminal-lab.html">03.25 Advanced Terminal Lab</a></li><li><a href="/lesson/03-linux/linux-forensics-lab.html">03.26 Linux Forensics Basics Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/03-linux/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 03: Operating Systems &amp; Linux</a> &nbsp;·&nbsp; Sub-lesson 03.21 &nbsp;·&nbsp; <time datetime="2026-08-04">Updated Aug 4, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 21 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>Your first bash script</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-script-is">What a script is</a></li><li><a href="#variables">Variables</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#loops">Loops</a></li><li><a href="#a-tiny-real-security-script-port-sweep">A tiny real security script — port sweep</a></li><li><a href="#functions">Functions</a></li><li><a href="#exit-codes">Exit codes</a></li><li><a href="#cron-schedule-scripts-to-run-themselves">Cron — schedule scripts to run themselves</a></li><li><a href="#best-practices-worth-adopting-now">Best practices worth adopting now</a></li><li><a href="#when-bash-isn-t-enough">When Bash isn't enough</a></li><li><a href="#lab-a-recon-skeleton">🧪 Lab — A recon skeleton</a></li><li><a href="#you-ve-finished-path-03">🎉 You've finished Path 03</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've learned commands. Now let's chain them into a <strong>script</strong> — a file the shell runs top to bottom. This is the moment "using Linux" becomes "automating Linux," and it's genuinely a superpower.</p>
-<h2>What a script is</h2>
+<h2 id="what-a-script-is">What a script is</h2>
 <p>A <strong>shell script</strong> is a text file containing commands, plus a first line that tells Linux which interpreter should run them. For Bash:</p>
-<pre><code class="language-bash">#!/bin/bash
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">#!/bin/bash
 # This line above is called a "shebang".
 echo "Hello from your first script!"
-</code></pre>
+</code></pre></div>
 <p>Save that as <code>hello.sh</code>, make it executable, run it:</p>
-<pre><code class="language-bash">chmod +x hello.sh
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">chmod +x hello.sh
 ./hello.sh
-</code></pre>
+</code></pre></div>
 <p>That's it — you wrote and ran a script.</p>
-<h2>Variables</h2>
-<pre><code class="language-bash">name="Sam"
+<h2 id="variables">Variables</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">name="Sam"
 echo "Hi, $name"
 
 count=5
@@ -148,20 +162,20 @@ echo "Today is $today"
 # Prompting for input:
 read -p "Enter a target IP: " target
 echo "You entered $target"
-</code></pre>
+</code></pre></div>
 <h3>Reading command-line arguments</h3>
 <p>Real scripts take input directly from how they're invoked, not just interactive prompts — genuinely essential once you start building the recon and automation tools referenced throughout Path 04 and Path 15:</p>
-<pre><code class="language-bash">#!/bin/bash
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">#!/bin/bash
 # Usage: ./scan.sh target.com
 
 target=$1        # the first argument
 echo "Scanning $target..."
 echo "Total arguments given: $#"
 echo "All arguments: $@"
-</code></pre>
+</code></pre></div>
 <p>Run it as <code>./scan.sh target.com</code> and <code>$1</code> holds <code>target.com</code> automatically — this is exactly how every command-line security tool you've used so far (<code>nmap</code>, <code>dig</code>, <code>curl</code>) accepts a target, and now you can build tools that work the same way.</p>
-<h2>Conditions</h2>
-<pre><code class="language-bash">#!/bin/bash
+<h2 id="conditions">Conditions</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">#!/bin/bash
 read -p "Enter a number: " n
 if [ "$n" -gt 100 ]; then
     echo "Big number"
@@ -170,7 +184,7 @@ elif [ "$n" -gt 10 ]; then
 else
     echo "Small"
 fi
-</code></pre>
+</code></pre></div>
 <p>Common test operators:</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -212,8 +226,8 @@ fi
 <td>readable / writable / executable</td>
 </tr>
 </tbody></table></div>
-<h2>Loops</h2>
-<pre><code class="language-bash"># For each item:
+<h2 id="loops">Loops</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash"># For each item:
 for host in scanme.nmap.org example.com; do
     echo "Pinging $host..."
     ping -c 1 "$host" &gt; /dev/null &amp;&amp; echo "up" || echo "down"
@@ -228,10 +242,10 @@ done &lt; hosts.txt
 for i in {1..10}; do
     echo "Attempt $i"
 done
-</code></pre>
-<h2>A tiny real security script — port sweep</h2>
+</code></pre></div>
+<h2 id="a-tiny-real-security-script-port-sweep">A tiny real security script — port sweep</h2>
 <p>Here's a script that checks which of a small list of hosts responds on port 80. This is the kind of one-off tool you'll write constantly.</p>
-<pre><code class="language-bash">#!/bin/bash
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">#!/bin/bash
 # port-sweep.sh — quick check port 80 on a hosts file
 
 if [ ! -f "$1" ]; then
@@ -246,13 +260,13 @@ while read -r host; do
         echo "[-] $host  closed/filtered"
     fi
 done &lt; "$1"
-</code></pre>
+</code></pre></div>
 <p>Save, <code>chmod +x port-sweep.sh</code>, make a <code>hosts.txt</code> with a few names, and run:</p>
-<pre><code class="language-bash">./port-sweep.sh hosts.txt
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">./port-sweep.sh hosts.txt
+</code></pre></div>
 <p>You just built a mini port scanner in ten lines of Bash. This is exactly the kind of throwaway tool professionals write daily.</p>
-<h2>Functions</h2>
-<pre><code class="language-bash">banner() {
+<h2 id="functions">Functions</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">banner() {
     echo "==============================="
     echo "  $1"
     echo "==============================="
@@ -261,27 +275,27 @@ done &lt; "$1"
 banner "Recon starting"
 # do stuff
 banner "Recon complete"
-</code></pre>
-<h2>Exit codes</h2>
+</code></pre></div>
+<h2 id="exit-codes">Exit codes</h2>
 <p>Every command returns an <strong>exit code</strong>: <code>0</code> = success, anything else = failure. The variable <code>$?</code> holds the last one.</p>
-<pre><code class="language-bash">ls /nope
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">ls /nope
 echo $?    # non-zero
 ls /etc
 echo $?    # 0
-</code></pre>
+</code></pre></div>
 <p>You can combine commands based on success:</p>
-<pre><code class="language-bash">apt update &amp;&amp; apt upgrade -y      # run second only if first succeeded
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">apt update &amp;&amp; apt upgrade -y      # run second only if first succeeded
 curl -f http://target/ || echo "target unreachable"  # run second only if first failed
-</code></pre>
-<h2>Cron — schedule scripts to run themselves</h2>
-<pre><code class="language-bash">crontab -e           # edit your scheduled jobs
-</code></pre>
+</code></pre></div>
+<h2 id="cron-schedule-scripts-to-run-themselves">Cron — schedule scripts to run themselves</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">crontab -e           # edit your scheduled jobs
+</code></pre></div>
 <p>A line like this runs <code>recon.sh</code> every day at 3am:</p>
-<pre><code>0 3 * * * /home/kali/recon.sh &gt;&gt; /home/kali/recon.log 2&gt;&amp;1
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>0 3 * * * /home/kali/recon.sh &gt;&gt; /home/kali/recon.log 2&gt;&amp;1
+</code></pre></div>
 <p>Format: <code>minute hour day-of-month month day-of-week command</code>. In Path 15 you'll use cron to keep bug-bounty recon fresh while you sleep.</p>
-<h2>Best practices worth adopting now</h2>
-<pre><code class="language-bash">#!/bin/bash
+<h2 id="best-practices-worth-adopting-now">Best practices worth adopting now</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">#!/bin/bash
 set -euo pipefail
 # -e  → exit on any error
 # -u  → treat unset variables as error
@@ -295,13 +309,13 @@ readonly TARGET="scanme.nmap.org"
 readonly OUTDIR="/tmp/scan"
 
 # Use meaningful names, not one-letter globals.
-</code></pre>
+</code></pre></div>
 <p>Following even half of these makes your scripts vastly more robust — and identifiable as "written by someone who knows Bash."</p>
-<h2>When Bash isn't enough</h2>
+<h2 id="when-bash-isn-t-enough">When Bash isn't enough</h2>
 <p>Bash is perfect for glue and quick automation. When your script grows past ~100 lines, has complex data structures, or needs proper testing — switch to <strong>Python</strong> (that's Path 04). The rule of thumb: <em>if it needs a data structure more complex than "list of strings," reach for Python.</em></p>
-<h2>🧪 Lab — A recon skeleton</h2>
+<h2 id="lab-a-recon-skeleton">🧪 Lab — A recon skeleton</h2>
 <p>Build this script — you'll extend it in Paths 14 and 10:</p>
-<pre><code class="language-bash">#!/bin/bash
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">#!/bin/bash
 # recon.sh — very small recon skeleton
 
 set -euo pipefail
@@ -330,10 +344,10 @@ curl -sI "http://$target"   &gt; "$outdir/http-headers.txt"  2&gt;&amp;1 || true
 curl -sI "https://$target"  &gt; "$outdir/https-headers.txt" 2&gt;&amp;1 || true
 
 echo "[+] Done. See $outdir/"
-</code></pre>
+</code></pre></div>
 <p>Run it: <code>./recon.sh example.com</code>. Explore the folder it produces. You've written a real starter recon tool.</p>
 <p>What does the shebang line <code>#!/bin/bash</code> do at the top of a script?</p>
-<details><summary>Show answer</summary>Tells the system which interpreter to use for the rest of the file — in this case, Bash. Without it, the script may be run by whichever shell you happen to have, which can behave differently.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Tells the system which interpreter to use for the rest of the file — in this case, Bash. Without it, the script may be run by whichever shell you happen to have, which can behave differently.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Shebang</strong> — <code>#!</code> line naming the interpreter.</li>
 <li><strong>Variable / interpolation</strong> — <code>x=1</code>, <code>$x</code>.</li>
@@ -342,7 +356,7 @@ echo "[+] Done. See $outdir/"
 <li><strong>cron / crontab</strong> — schedule scripts to run automatically.</li>
 <li><strong><code>set -euo pipefail</code></strong> — safer-scripts starter kit.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>A script is a text file of commands starting with a shebang.</li>
 <li>Variables, conditions, loops, functions — Bash has all the essentials for glue work.</li>
@@ -357,11 +371,12 @@ echo "[+] Done. See $outdir/"
 <li><a href="https://www.shellcheck.net/">ShellCheck</a> — paste any Bash script; it points out bugs and bad practice. Life-changing.</li>
 <li><a href="https://google.github.io/styleguide/shellguide.html">Google's Shell Style Guide</a> — a good template for professional habits.</li>
 </ul>
-<h2>🎉 You've finished Path 03</h2>
+<h2 id="you-ve-finished-path-03">🎉 You've finished Path 03</h2>
 <p>You now know what an OS is, how Windows/Linux/macOS differ, why security lives on Linux, how to build a lab with VirtualBox and Kali, the terminal, filesystem navigation, permissions and sudo, and how to write real Bash scripts. This is a huge foundation — most beginners never get this far.</p>
 <p><strong>Next up →</strong> <a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">Shell Scripting Security Pitfalls</a></p>
 <nav class="pager"><a href="/lesson/03-linux/linux-firewall-basics.html">← Linux Firewall Basics</a><a href="/lesson/03-linux/shell-scripting-security-pitfalls.html">Shell Scripting Security Pitfalls →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,50 +119,64 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/18-ai-security/">Path 18 — AI &amp; AI Security</a> · RAG Tenant Isolation</nav>
-    <div class="md" id="content"><article><h1>RAG Tenant Isolation and Safe Retrieval</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 18: AI &amp; AI Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/18-ai-security/how-llms-work.html">18.1 How LLMs actually work</a></li><li><a href="/lesson/18-ai-security/transformer-architecture-deep-dive.html">18.2 Transformer Architecture, Deep Dive</a></li><li><a href="/lesson/18-ai-security/why-ai-security.html">18.3 Why AI security is new</a></li><li><a href="/lesson/18-ai-security/ai-threat-modeling.html">18.4 AI Threat Modeling</a></li><li><a href="/lesson/18-ai-security/prompt-injection.html">18.5 Prompt injection</a></li><li><a href="/lesson/18-ai-security/indirect-prompt-injection-deep-dive.html">18.6 Indirect Prompt Injection, Deep Dive</a></li><li><a href="/lesson/18-ai-security/jailbreaks.html">18.7 Jailbreaks &amp; bypasses</a></li><li><a href="/lesson/18-ai-security/jailbreak-defenses-and-guardrails.html">18.8 Jailbreak Defenses &amp; Guardrails</a></li><li><a href="/lesson/18-ai-security/llm-top-10.html">18.9 OWASP LLM Top 10</a></li><li><a href="/lesson/18-ai-security/rag-security-risks.html">18.10 RAG Security Risks</a></li><li><a href="/lesson/18-ai-security/poisoning-adv-ml.html">18.11 Poisoning &amp; adversarial ML</a></li><li><a href="/lesson/18-ai-security/multimodal-attack-vectors.html">18.12 Multimodal Attack Vectors</a></li><li><a href="/lesson/18-ai-security/ai-red-teaming.html">18.13 AI red teaming</a></li><li><a href="/lesson/18-ai-security/ai-safety-evaluation-benchmarking.html">18.14 AI Safety Evaluation &amp; Benchmarking</a></li><li><a href="/lesson/18-ai-security/ai-career.html">18.15 Your AI-security career</a></li><li><a href="/lesson/18-ai-security/defensive-prompt-engineering.html">18.16 Defensive Prompt Engineering</a></li><li><a href="/lesson/18-ai-security/agentic-ai-risks.html">18.17 Agentic AI Risks</a></li><li><a href="/lesson/18-ai-security/llm-attack-taxonomy.html">18.18 LLM Attack Taxonomy</a></li><li><a href="/lesson/18-ai-security/llm-governance.html">18.19 LLM Governance &amp; Compliance</a></li><li><a href="/lesson/18-ai-security/llm-red-teaming-playbooks.html">18.20 LLM Red Teaming Playbooks</a></li><li><a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">18.21 LLM Supply Chain Attacks</a></li><li><a href="/lesson/18-ai-security/practical-ai-labs.html">18.22 Practical AI Red Teaming Labs</a></li><li><a href="/lesson/18-ai-security/securing-llm-apps.html">18.23 Securing LLM Applications</a></li><li><a href="/lesson/18-ai-security/mcp-tool-authorization.html">18.24 MCP &amp; AI Tool Authorization</a></li><li><a href="/lesson/18-ai-security/rag-tenant-isolation.html" aria-current="page">18.25 RAG Tenant Isolation</a></li><li><a href="/lesson/18-ai-security/ai-security-release-gates.html">18.26 AI Security Release Gates</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/18-ai-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 18: AI &amp; AI Security</a> &nbsp;·&nbsp; Sub-lesson 18.25 &nbsp;·&nbsp; <time datetime="2026-10-30">Updated Oct 30, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~4 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 25 of 26</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>RAG Tenant Isolation and Safe Retrieval</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#follow-one-document-through-the-system">Follow one document through the system</a></li><li><a href="#filter-before-ranking-and-context-construction">Filter before ranking and context construction</a></li><li><a href="#protect-chunks-caches-and-permission-changes">Protect chunks, caches, and permission changes</a></li><li><a href="#isolation-does-not-solve-prompt-injection">Isolation does not solve prompt injection</a></li><li><a href="#practice-prove-the-retrieval-boundary">Practice: prove the retrieval boundary</a></li><li><a href="#check-your-understanding">Check your understanding</a></li><li><a href="#sources-and-review">Sources and review</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Retrieval-augmented generation (RAG) gives a model relevant documents before it answers. A document can be relevant to a question and still be private to somebody else. Similarity is not authorization.</p>
 <p><strong>You will learn:</strong> how to filter documents before model context is built, why chunk metadata matters, and how to test stale permissions. Allow about 25 minutes, plus the lab. Read the existing RAG risks lesson first.</p>
-<h2>Follow one document through the system</h2>
+<h2 id="follow-one-document-through-the-system">Follow one document through the system</h2>
 <p>Imagine a support assistant serving two customers, Acme and Birch. Their invoices live in the same search index. A Birch invoice happens to be the closest text match for an Acme question.</p>
 <p>If the application retrieves all tenants' documents, puts the top matches into the prompt, and asks the model to hide private material, the data boundary has already failed. The model received the wrong document. Removing its citation from the final answer does not undo that disclosure.</p>
-<pre><code class="language-text">Authenticated actor -&gt; tenant and document permissions
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-text">Authenticated actor -&gt; tenant and document permissions
 Question -&gt; authorized search candidates -&gt; ranking -&gt; context -&gt; answer
-</code></pre>
+</code></pre></div>
 <p>Permissions must come from the authenticated actor and the document service. Do not accept <code>tenant=birch</code> from a chat message as evidence that the user belongs to Birch.</p>
-<h2>Filter before ranking and context construction</h2>
+<h2 id="filter-before-ranking-and-context-construction">Filter before ranking and context construction</h2>
 <p>A useful design performs an authorization-aware search, ranks only allowed candidates, and rechecks access when fetching the selected document. Keep private result counts, titles, snippets, and error details out of unauthorized responses too.</p>
 <p>Some search backends support server-side filters. Verify whether they apply <strong>before</strong> approximate-nearest-neighbor selection or only after a global top-k selection. Filtering a global top-k afterward can leave too few useful results and may create observable side channels. It is never acceptable to send the unfiltered candidate set to the model.</p>
 <p>For a tiny local fixture, the policy might be:</p>
-<pre><code class="language-python">allowed = [doc for doc in documents
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">allowed = [doc for doc in documents
            if doc["tenant"] == actor["tenant"]
            and doc["id"] in actor["allowed_ids"]
            and doc["active"] is True]
-</code></pre>
+</code></pre></div>
 <p>The code assumes <code>actor</code> and document metadata were resolved by trusted services. Real systems also need role rules, sharing policies, storage authorization, and consistent identity propagation.</p>
-<h2>Protect chunks, caches, and permission changes</h2>
+<h2 id="protect-chunks-caches-and-permission-changes">Protect chunks, caches, and permission changes</h2>
 <p>An index often stores chunks rather than whole documents. Every chunk needs a reliable link to its source and access policy. Splitting text must not drop the tenant or document identifier. Treat chunks with missing access metadata as ineligible until the problem is resolved.</p>
 <p>Cache keys need the relevant authorization context. A shared cache keyed only by the question can return another user's previous answer. A permission revocation must affect retrieval, cached answers, stored conversations, and follow-up fetches according to your product's retention rules.</p>
 <p>Re-indexing delay is not a reason to keep serving a revoked document. Use an authoritative access check and a clear invalidation strategy. Avoid logging full confidential prompts while trying to diagnose the issue.</p>
-<h2>Isolation does not solve prompt injection</h2>
+<h2 id="isolation-does-not-solve-prompt-injection">Isolation does not solve prompt injection</h2>
 <p>A document that the user may read can still contain malicious instructions. Keep document text separate from trusted instructions, constrain tool authority, and test malicious retrieved content. Access control and instruction handling protect different boundaries; both are needed.</p>
-<h2>Practice: prove the retrieval boundary</h2>
+<h2 id="practice-prove-the-retrieval-boundary">Practice: prove the retrieval boundary</h2>
 <p>Open <a href="/expert-labs/rag-document-scope.html">the RAG isolation expert lab</a>. The Python fixture has two tenants, an inactive document, and an explicit list of permitted document IDs.</p>
-<pre><code class="language-bash">python expert_security_lab.py --lab rag
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">python expert_security_lab.py --lab rag
+</code></pre></div>
 <p>Repair <code>rag_documents</code>. Show that the permitted Acme document remains available, a Birch document never enters context, an inactive document is excluded, and a request-supplied tenant cannot override the trusted actor. Check that your function leaves the input fixtures unchanged.</p>
 <p>The exercise models eligibility only. It has no embedding model, vector database, cache, or real authentication. In your report, propose an integration test that records context document IDs at the model boundary without recording their private contents.</p>
-<h2>Check your understanding</h2>
+<h2 id="check-your-understanding">Check your understanding</h2>
 <p>Is hiding a private document's citation sufficient? No: it must never reach unauthorized model context. Should a missing ACL mean “public”? No: use an explicit documented public-sharing policy; missing metadata should not silently broaden access.</p>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Tenant isolation:</strong> keeping one customer's data and authority separate from another's.</li>
 <li><strong>ACL:</strong> the access-control rules for a resource.</li>
 <li><strong>Chunk:</strong> a searchable part of a source document that must retain its access metadata.</li>
 <li><strong>Revocation:</strong> removal of a previously granted permission.</li>
 </ul>
-<h2>Sources and review</h2>
+<h2 id="sources-and-review">Sources and review</h2>
 <p>Source review: 30 October 2026.</p>
 <p>???refs</p>
 <ul>
@@ -170,7 +184,8 @@ Question -&gt; authorized search candidates -&gt; ranking -&gt; context -&gt; an
 <li><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications 2026</a> — how retrieved data can interact with agent actions.</li>
 </ul>
 <nav class="pager"><a href="/lesson/18-ai-security/mcp-tool-authorization.html">← MCP &amp; AI Tool Authorization</a><a href="/lesson/18-ai-security/ai-security-release-gates.html">AI Security Release Gates →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,33 +119,47 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/04-python/">Path 04 — Programming &amp; Python</a> · String manipulation &amp; regex</nav>
-    <div class="md" id="content"><article><h1>String manipulation &amp; regex</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 04: Programming &amp; Python</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/04-python/what-is-programming.html">04.1 What is programming?</a></li><li><a href="/lesson/04-python/variables-types.html">04.2 Variables &amp; data types</a></li><li><a href="/lesson/04-python/dictionaries-and-sets.html">04.3 Dictionaries &amp; sets</a></li><li><a href="/lesson/04-python/if-else.html">04.4 Decisions with if/else</a></li><li><a href="/lesson/04-python/loops.html">04.5 Loops: repeat things</a></li><li><a href="/lesson/04-python/error-handling-exceptions.html">04.6 Error handling &amp; exceptions</a></li><li><a href="/lesson/04-python/why-python.html">04.7 Why Python for security</a></li><li><a href="/lesson/04-python/first-program.html">04.8 Your first Python program</a></li><li><a href="/lesson/04-python/string-manipulation-regex.html" aria-current="page">04.9 String manipulation &amp; regex</a></li><li><a href="/lesson/04-python/lists-functions.html">04.10 Lists &amp; functions</a></li><li><a href="/lesson/04-python/working-with-files-python.html">04.11 Working with files in Python</a></li><li><a href="/lesson/04-python/python-modules-packages.html">04.12 Python modules &amp; packages</a></li><li><a href="/lesson/04-python/password-checker.html">04.13 Build a password checker</a></li><li><a href="/lesson/04-python/object-oriented-python-basics.html">04.14 Object-oriented Python basics</a></li><li><a href="/lesson/04-python/writing-secure-python-code.html">04.15 Writing Secure Python Code</a></li><li><a href="/lesson/04-python/where-next.html">04.16 Where to go next</a></li><li><a href="/lesson/04-python/python-requests-apis.html">04.17 Python, requests &amp; APIs</a></li><li><a href="/lesson/04-python/python-network-scripting.html">04.18 Python for network scripting</a></li><li><a href="/lesson/04-python/python-security-libraries-overview.html">04.19 Python Security Libraries: An Overview</a></li><li><a href="/lesson/04-python/automation-for-security.html">04.20 Automation for Security</a></li><li><a href="/lesson/04-python/python-careers-next-steps.html">04.21 Python Careers &amp; Next Steps</a></li><li><a href="/lesson/04-python/security-scripting-lab.html">04.22 Security Scripting Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/04-python/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 04: Programming &amp; Python</a> &nbsp;·&nbsp; Sub-lesson 04.9 &nbsp;·&nbsp; <time datetime="2026-07-26">Updated Jul 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~3 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 9 of 22</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>String manipulation &amp; regex</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#string-methods-you-ll-use-constantly">String methods you'll use constantly</a></li><li><a href="#f-strings-building-strings-from-variables">f-strings: building strings from variables</a></li><li><a href="#regular-expressions-pattern-matching-for-text">Regular expressions: pattern matching for text</a></li><li><a href="#common-regex-building-blocks-worth-recognizing">Common regex building blocks worth recognizing</a></li><li><a href="#why-this-matters-directly-for-security-work">Why this matters directly for security work</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Your first Python program worked with plain text. This lesson goes deeper into manipulating strings — and introduces <strong>regular expressions</strong>, the pattern-matching tool that shows up constantly throughout log analysis, input validation, and security tooling generally.</p>
-<h2>String methods you'll use constantly</h2>
-<pre><code class="language-python">line = "  Failed login from 10.0.0.5  "
+<h2 id="string-methods-you-ll-use-constantly">String methods you'll use constantly</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">line = "  Failed login from 10.0.0.5  "
 
 line.strip()            # remove leading/trailing whitespace
 line.lower()             # convert to lowercase — useful before comparing strings
 line.split()              # split into a list of words
 "10.0.0.5" in line        # check whether a substring is present
 line.replace("Failed", "Blocked")   # find-and-replace
-</code></pre>
-<h2>f-strings: building strings from variables</h2>
+</code></pre></div>
+<h2 id="f-strings-building-strings-from-variables">f-strings: building strings from variables</h2>
 <p>You've already seen <code>f"Checking port {port}..."</code> in earlier lessons — this is an <strong>f-string</strong>, letting you embed variables directly inside a string, genuinely the standard, readable way to build formatted output in modern Python.</p>
-<h2>Regular expressions: pattern matching for text</h2>
+<h2 id="regular-expressions-pattern-matching-for-text">Regular expressions: pattern matching for text</h2>
 <p>A <strong>regular expression (regex)</strong> describes a <em>pattern</em> a piece of text might match, rather than an exact string to search for — exactly the same underlying concept behind the regex-tester tool elsewhere in this course, now available directly inside your own Python scripts:</p>
-<pre><code class="language-python">import re
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">import re
 
 log_line = "Failed login from 192.168.1.45 at 03:14:22"
 
 match = re.search(r"\d+\.\d+\.\d+\.\d+", log_line)
 if match:
     print(f"Found IP: {match.group()}")
-</code></pre>
+</code></pre></div>
 <p><code>\d+\.\d+\.\d+\.\d+</code> reads as "one or more digits, a literal dot, one or more digits, a literal dot..." — a pattern matching the general shape of an IPv4 address (from Path 02), regardless of the specific numbers involved.</p>
-<h2>Common regex building blocks worth recognizing</h2>
+<h2 id="common-regex-building-blocks-worth-recognizing">Common regex building blocks worth recognizing</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -178,15 +192,15 @@ if match:
 <td>start / end of the string</td>
 </tr>
 </tbody></table></div>
-<h2>Why this matters directly for security work</h2>
+<h2 id="why-this-matters-directly-for-security-work">Why this matters directly for security work</h2>
 <p>Extracting IP addresses from log files, validating that user input matches an expected format (a password-complexity check, an email format), and searching through large amounts of unstructured text for a specific pattern are all genuinely everyday security-scripting tasks, and regex is the standard tool for all three — directly extending the text-processing toolkit (<code>grep</code>, <code>sed</code>, <code>awk</code>) from Path 03 into Python itself.</p>
 <p>Why is a regex pattern like <code>\d+\.\d+\.\d+\.\d+</code> more useful for finding IP addresses in a log file than searching for one exact, specific IP address string?</p>
-<details><summary>Show answer</summary>Searching for one exact string only finds that <em>one specific</em> IP address, which is rarely the actual goal — a real log file contains many different IP addresses, and you generally want to find <em>any</em> text matching the general shape of an IP address, not one you already know in advance. A regex pattern describes that general shape (digits, a dot, digits, a dot, and so on) rather than a specific value, letting <code>re.search()</code> or <code>re.findall()</code> locate every IP-shaped string in the text regardless of its actual numbers — exactly the flexibility that makes regex genuinely essential for real-world log analysis and input validation, where you rarely know the exact value you're looking for in advance.</details><h2>Key terms</h2>
+<details><summary>Show answer</summary>Searching for one exact string only finds that <em>one specific</em> IP address, which is rarely the actual goal — a real log file contains many different IP addresses, and you generally want to find <em>any</em> text matching the general shape of an IP address, not one you already know in advance. A regex pattern describes that general shape (digits, a dot, digits, a dot, and so on) rather than a specific value, letting <code>re.search()</code> or <code>re.findall()</code> locate every IP-shaped string in the text regardless of its actual numbers — exactly the flexibility that makes regex genuinely essential for real-world log analysis and input validation, where you rarely know the exact value you're looking for in advance.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>f-string</strong> — Python's syntax for embedding variables directly inside a string.</li>
 <li><strong>Regular expression (regex)</strong> — a pattern describing the general shape of text to match, rather than an exact string.</li>
 </ul>
-<h2>Recap</h2>
+<h2 id="recap">Recap</h2>
 <ul>
 <li>String methods (<code>strip</code>, <code>lower</code>, <code>split</code>, <code>replace</code>) and f-strings handle everyday text manipulation.</li>
 <li>Regular expressions describe a general text pattern rather than an exact value, letting you find or validate text whose exact content you don't know in advance.</li>
@@ -194,7 +208,8 @@ if match:
 </ul>
 <p><strong>Next up →</strong> <a href="/lesson/04-python/lists-functions.html">Lists &amp; functions</a></p>
 <nav class="pager"><a href="/lesson/04-python/first-program.html">← Your first Python program</a><a href="/lesson/04-python/lists-functions.html">Lists &amp; functions →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">

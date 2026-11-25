@@ -32,9 +32,9 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Webfonts load without blocking first paint; the --font-* fallback chains in styles.css carry the page until they arrive (or if they never do). -->
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
 <script src="/ads.js" defer></script>
 <script type="application/ld+json">
@@ -119,9 +119,23 @@
   </div>
 </header>
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
-    <nav class="reader-crumb" aria-label="Breadcrumb"><a href="https://kashsec.com/">KashSec Academy</a> · <a href="https://kashsec.com/lesson/">Learning paths</a> · <a href="https://kashsec.com/lesson/22-devsecops-appsec/">Path 22 — DevSecOps &amp; AppSec Program</a> · SAST, DAST &amp; SCA — The Core Scanning Trio</nav>
-    <div class="md" id="content"><article><h1>SAST, DAST and SCA: Choose the Right Check</h1>
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 22: DevSecOps &amp; AppSec Program</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/22-devsecops-appsec/what-is-devsecops.html">22.1 AppSec and DevSecOps: Where to Start</a></li><li><a href="/lesson/22-devsecops-appsec/shift-left-vs-shift-right.html">22.2 Shift Left vs. Shift Right</a></li><li><a href="/lesson/22-devsecops-appsec/security-requirements-asvs.html">22.3 Security Requirements with OWASP ASVS</a></li><li><a href="/lesson/22-devsecops-appsec/threat-modeling-sdlc.html">22.4 Threat Modeling in the SDLC</a></li><li><a href="/lesson/22-devsecops-appsec/secure-code-review.html">22.5 Secure Code Review: Data and Permissions</a></li><li><a href="/lesson/22-devsecops-appsec/sast-dast-sca.html" aria-current="page">22.6 SAST, DAST &amp; SCA — The Core Scanning Trio</a></li><li><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">22.7 Infrastructure as Code (IaC) Security Scanning</a></li><li><a href="/lesson/22-devsecops-appsec/cicd-security.html">22.8 Securing the CI/CD Pipeline</a></li><li><a href="/lesson/22-devsecops-appsec/container-image-and-registry-security.html">22.9 Container Image &amp; Registry Security</a></li><li><a href="/lesson/22-devsecops-appsec/secrets-supply-chain.html">22.10 Secrets Management &amp; Software Supply Chain</a></li><li><a href="/lesson/22-devsecops-appsec/sbom-and-software-bill-of-materials.html">22.11 SBOM &amp; Software Bill of Materials</a></li><li><a href="/lesson/22-devsecops-appsec/vulnerability-management-and-prioritization.html">22.12 Vulnerability Management &amp; Prioritization</a></li><li><a href="/lesson/22-devsecops-appsec/security-champions-programs.html">22.13 Security Champions Programs</a></li><li><a href="/lesson/22-devsecops-appsec/metrics-that-matter.html">22.14 Metrics That Matter</a></li><li><a href="/lesson/22-devsecops-appsec/building-appsec-program.html">22.15 Building an AppSec Program from Scratch</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-tooling-and-orchestration.html">22.16 AppSec Tooling &amp; Orchestration</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-fix-verify-lab.html">22.17 AppSec Fix &amp; Verify Lab</a></li><li><a href="/lesson/22-devsecops-appsec/appsec-program-lab.html">22.18 AppSec Program Capstone Lab</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/22-devsecops-appsec/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 22: DevSecOps &amp; AppSec Program</a> &nbsp;·&nbsp; Sub-lesson 22.6 &nbsp;·&nbsp; <time datetime="2026-10-28">Updated Oct 28, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 6 of 18</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>SAST, DAST and SCA: Choose the Right Check</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#sast-follow-risky-code-patterns">SAST: follow risky code patterns</a></li><li><a href="#dast-test-reachable-behavior">DAST: test reachable behavior</a></li><li><a href="#sca-identify-component-risk">SCA: identify component risk</a></li><li><a href="#compare-the-questions-not-a-fixed-score">Compare the questions, not a fixed score</a></li><li><a href="#put-checks-where-the-feedback-is-useful">Put checks where the feedback is useful</a></li><li><a href="#practice-with-a-small-evidence-table">Practice with a small evidence table</a></li><li><a href="#ready-to-advance">Ready to advance</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Three common kinds of scanning answer different questions. Use them together with code review, security requirements, and tests of the application's own rules.</p>
 <ul>
 <li><strong>SAST</strong> reads source code or another code representation without running the application.</li>
@@ -129,24 +143,24 @@
 <li><strong>SCA</strong> identifies third-party components and checks them against information such as known vulnerabilities and licenses.</li>
 </ul>
 <p>A clean result from any of these means only that the tool reported no issue within its configuration and coverage.</p>
-<h2>SAST: follow risky code patterns</h2>
+<h2 id="sast-follow-risky-code-patterns">SAST: follow risky code patterns</h2>
 <p>Static Application Security Testing can find patterns such as untrusted input reaching a database query, file operation, or system command. Examples include CodeQL and Semgrep.</p>
 <p>It can run early, often on a pull request, and may identify a file and line to review. Its usefulness depends on language support, framework models, rules, and the build context. False positives and missed issues are both possible.</p>
-<pre><code class="language-python"># Unsafe: input becomes SQL syntax.
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python"># Unsafe: input becomes SQL syntax.
 query = "SELECT id FROM users WHERE name = '" + name + "'"
 row = db.execute(query).fetchone()
 
 # SQLite example: bind values as data.
 row = db.execute("SELECT id FROM users WHERE name = ?", (name,)).fetchone()
-</code></pre>
+</code></pre></div>
 <p>The second query prevents input from changing the SQL structure in this lookup. It does not decide whether the current user may read the selected record. That needs a separate authorization rule.</p>
 <p>A scanner that recognizes the framework may distinguish these cases. When triaging a finding, follow the input and the actual operation; do not dismiss it just because the source appears internal.</p>
-<h2>DAST: test reachable behavior</h2>
+<h2 id="dast-test-reachable-behavior">DAST: test reachable behavior</h2>
 <p>Dynamic Application Security Testing sends requests to a running application. Examples include OWASP ZAP and Burp Suite's automated testing tools.</p>
 <p>DAST can detect injection, configuration problems, and some authentication or access-control flaws. It only tests the behavior it can reach. A scanner that never signs in has not tested the signed-in area.</p>
 <p>Dynamic results can still be misleading. Caching, test data, redirects, mistaken assumptions about permissions, and scanner heuristics can produce false positives or false negatives. Confirm important findings with a reproducible request and expected behavior.</p>
 <p>For an access-control review, provide separate test accounts with different permissions. A generic scan does not automatically understand who should own an invoice or approve a transfer.</p>
-<h2>SCA: identify component risk</h2>
+<h2 id="sca-identify-component-risk">SCA: identify component risk</h2>
 <p>Software Composition Analysis inspects dependency information or artifacts. Tools such as Dependabot, Dependency-Check, and Trivy can report known vulnerabilities associated with detected components.</p>
 <p>An advisory match is a starting point for triage, not a complete impact assessment. Check:</p>
 <ol>
@@ -157,7 +171,7 @@ row = db.execute("SELECT id FROM users WHERE name = ?", (name,)).fetchone()
 <li>Who owns the decision and when it will be reviewed again.</li>
 </ol>
 <p>Do not claim a vulnerable dependency is harmless solely because one call was not found by a simple text search. Dynamic loading, optional features, and incomplete analysis can hide usage.</p>
-<h2>Compare the questions, not a fixed score</h2>
+<h2 id="compare-the-questions-not-a-fixed-score">Compare the questions, not a fixed score</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
 <tr>
@@ -199,8 +213,8 @@ row = db.execute("SELECT id FROM users WHERE name = ?", (name,)).fetchone()
 </tr>
 </tbody></table></div>
 <p>Some tools can find symptoms of a design flaw. None can establish that all business rules are correct. A password-reset design or approval workflow still needs targeted review and tests.</p>
-<h2>Put checks where the feedback is useful</h2>
-<pre><code class="language-text">Small code change
+<h2 id="put-checks-where-the-feedback-is-useful">Put checks where the feedback is useful</h2>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">text</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-text">Small code change
     ↓
 Unit/security regression tests + focused SAST + dependency checks
     ↓
@@ -211,17 +225,17 @@ Staging: authenticated DAST and role-based integration tests
 Release decision with owned exceptions
     ↓
 Production feedback and dependency monitoring
-</code></pre>
+</code></pre></div>
 <p>This is an example, not a requirement to run every scanner on every commit. Measure execution time and noise. Agree which verified, high-confidence issues block a change, and how exceptions expire. Keep fast checks close to the pull request and schedule broader checks where they fit.</p>
-<h2>Practice with a small evidence table</h2>
+<h2 id="practice-with-a-small-evidence-table">Practice with a small evidence table</h2>
 <p>Use the downloadable <strong>AppSec Fix &amp; Verify Lab</strong> later in this path as a guaranteed local starting point. Review the SQL construction and the unused <code>actor</code> argument. Predict which issue a generic static rule might find and which needs knowledge of the ownership rule. Then use the tests to check your prediction.</p>
 <p>For a separate, optional dynamic-testing exercise, run a deliberately vulnerable application such as OWASP Juice Shop on your own machine. Follow its current setup guide and bind published ports to loopback. For example:</p>
-<pre><code class="language-bash">docker run --rm -d --name kashsec-juice-shop -p 127.0.0.1:3000:3000 bkimminich/juice-shop
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">docker run --rm -d --name kashsec-juice-shop -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+</code></pre></div>
 <p>Only test this local instance or an explicitly authorized target. In ZAP, a baseline/passive scan reports issues in traffic it observes; it is not the same as a full active scan or a two-user authorization test. Record the routes and roles you actually exercised. A local application's dependencies and findings change over time, so there is no fixed finding count to match.</p>
 <p>Stop the container when finished:</p>
-<pre><code class="language-bash">docker stop kashsec-juice-shop
-</code></pre>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">terminal</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-bash">docker stop kashsec-juice-shop
+</code></pre></div>
 <p>If you choose an external scanner, follow its supported installation and licensing guidance. Those optional tools are not required for the self-contained Python lab.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -251,14 +265,14 @@ Production feedback and dependency monitoring
 <td>Update, mitigate, or time-bound exception</td>
 </tr>
 </tbody></table></div>
-<h2>Key terms</h2>
+<h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>SAST</strong> — static analysis of code without running the application</li>
 <li><strong>DAST</strong> — dynamic testing of a running application through its interfaces</li>
 <li><strong>SCA</strong> — analysis of third-party components and associated risks</li>
 <li><strong>Coverage</strong> — the code, components, routes, roles, or behaviors a check actually examined</li>
 </ul>
-<h2>Ready to advance</h2>
+<h2 id="ready-to-advance">Ready to advance</h2>
 <ul>
 <li> I can explain what each scan actually examined.</li>
 <li> I know why zero findings is not proof of security.</li>
@@ -274,7 +288,8 @@ Production feedback and dependency monitoring
 <li><a href="https://help.owasp-juice.shop/part1/running.html">OWASP Juice Shop setup</a></li>
 </ul>
 <nav class="pager"><a href="/lesson/22-devsecops-appsec/secure-code-review.html">← Secure Code Review: Data and Permissions</a><a href="/lesson/22-devsecops-appsec/iac-security-scanning.html">Infrastructure as Code (IaC) Security Scanning →</a></nav></article></div>
-  </div></div>
+    </div>
+  </div>
 </main>
 <footer class="footer">
   <div class="foot-top">
