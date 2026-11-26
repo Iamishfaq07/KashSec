@@ -67,6 +67,21 @@ A theme that doesn't have a clean parallel in earlier, simpler chatbot deploymen
 - **Separating instructions from data** — architecting the system so untrusted content (a fetched webpage, a user-uploaded document) is clearly marked as data to process, not as instructions to follow, though this remains an active, unsolved research problem rather than a fully reliable guarantee.
 - **Sandboxing tool execution** — if an agent can execute code, that execution should happen in an isolated, resource-limited environment with no access to sensitive systems, exactly the sandboxing principle from Path 13's mobile security fundamentals lesson.
 
+## Go deeper: one lesson per agent risk
+
+Each risk above now has its own lesson later in this path, with worked examples and code:
+
+| Risk | Lesson |
+|---|---|
+| Instructions that persist in memory | [Agent Memory & Context Poisoning](#/lesson/18-ai-security/agent-memory-poisoning) |
+| Injection travelling between agents | [Multi-Agent Systems & A2A Security](#/lesson/18-ai-security/multi-agent-security) |
+| Agents acting through a screen or browser | [Browser & Computer-Use Agents](#/lesson/18-ai-security/computer-use-agent-security) |
+| Output that triggers requests or code | [Improper Output Handling & Data Exfiltration](#/lesson/18-ai-security/llm-output-handling) |
+| Coding agents with a terminal | [AI Coding Assistants & Slopsquatting](#/lesson/18-ai-security/ai-coding-assistant-security) |
+| What to do when an agent misbehaves | [AI Incident Response](#/lesson/18-ai-security/ai-incident-response) |
+
+To practise, try the CTF challenges [AI — The Overeager Agent](#/lesson/19-ctf-challenges/ai-agent-tool-abuse) (excessive agency) and [AI — Remember Me](#/lesson/19-ctf-challenges/ai-memory-poison) (memory poisoning forensics).
+
 :::challenge Design test cases for a tool-using agent
 Imagine an AI agent with three tools: browsing the web, reading the user's email, and sending emails on the user's behalf. Design 5 distinct test cases probing for the risks above — at least one indirect prompt injection scenario (hidden instructions in a webpage or email the agent processes) and at least one tool-chaining data exfiltration scenario.
 :::

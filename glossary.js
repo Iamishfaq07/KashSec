@@ -229,6 +229,24 @@ const GLOSSARY = [
   "subTitle": "Symmetric Encryption"
  },
  {
+  "term": "Agent2Agent (A2A)",
+  "def": "an open protocol for AI agents to discover each other and exchange tasks, messages and results",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "multi-agent-security",
+  "subTitle": "Multi-Agent Systems & A2A Security"
+ },
+ {
+  "term": "Agent Card",
+  "def": "a JSON document in which an A2A agent describes its skills, endpoint and required authentication",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "multi-agent-security",
+  "subTitle": "Multi-Agent Systems & A2A Security"
+ },
+ {
   "term": "Agentic AI",
   "def": "an LLM system with the ability to call tools and take real-world actions, often across multiple autonomous steps.",
   "pathId": "18-ai-security",
@@ -256,6 +274,15 @@ const GLOSSARY = [
   "subTitle": "AI Threat Modeling"
  },
  {
+  "term": "AI browser",
+  "def": "a web browser with a built-in assistant that can read and act on open pages",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "computer-use-agent-security",
+  "subTitle": "Browser & Computer-Use Agents"
+ },
+ {
   "term": "AI Governance and Policy",
   "def": "translating technical AI security findings into organisational and regulatory context.",
   "pathId": "18-ai-security",
@@ -263,6 +290,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "ai-career",
   "subTitle": "Your AI-security career"
+ },
+ {
+  "term": "AI incident",
+  "def": "an event where an AI system causes or risks harm, such as exposing data, taking unauthorised actions or producing harmful output",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-incident-response",
+  "subTitle": "AI Incident Response"
  },
  {
   "term": "AI/LLM Security Engineer",
@@ -344,6 +380,15 @@ const GLOSSARY = [
   "pathTitle": "Advanced Cyber Topics",
   "subId": "windows-privesc",
   "subTitle": "Windows privilege escalation"
+ },
+ {
+  "term": "Ambient authority",
+  "def": "access a program gets automatically from its environment, such as a browser's logged-in sessions, rather than being granted for a specific task",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "computer-use-agent-security",
+  "subTitle": "Browser & Computer-Use Agents"
  },
  {
   "term": "Amplification attack",
@@ -1831,6 +1876,15 @@ const GLOSSARY = [
   "subTitle": "Static Analysis Deep Dive"
  },
  {
+  "term": "Coding agent",
+  "def": "an AI assistant that can read a codebase, edit files and run commands, not just suggest code",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-coding-assistant-security",
+  "subTitle": "AI Coding Assistants & Slopsquatting"
+ },
+ {
   "term": "Cold start",
   "def": "the brief delay a serverless function can experience when invoked after being idle, as the provider provisions execution resources.",
   "pathId": "08-cloud-basics",
@@ -2020,6 +2074,15 @@ const GLOSSARY = [
   "subTitle": "Network Security Careers & Certifications"
  },
  {
+  "term": "Computer-use agent",
+  "def": "an AI agent that operates a computer through screenshots, mouse and keyboard actions instead of APIs",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "computer-use-agent-security",
+  "subTitle": "Browser & Computer-Use Agents"
+ },
+ {
   "term": "Concept explainer",
   "def": "writing to teach something you learned, which itself reveals and closes gaps in your own understanding.",
   "pathId": "20-career-prep",
@@ -2200,6 +2263,15 @@ const GLOSSARY = [
   "subTitle": "Model Write-ups: Three Complete Solutions"
  },
  {
+  "term": "Content credentials",
+  "def": "signed metadata, such as C2PA, recording the origin and edit history of a piece of media",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "deepfakes-ai-social-engineering",
+  "subTitle": "Deepfakes & AI-Powered Social Engineering"
+ },
+ {
   "term": "Content discovery",
   "def": "using wordlists and tools (ffuf, gobuster) to find undocumented paths",
   "pathId": "21-api-security",
@@ -2351,6 +2423,15 @@ const GLOSSARY = [
   "pathTitle": "GRC & Compliance",
   "subId": "isms-documentation-and-internal-audit",
   "subTitle": "ISMS Documentation & Internal Audit"
+ },
+ {
+  "term": "Correlation ID",
+  "def": "an identifier passed through every step of a request so the whole chain can be traced in logs",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "multi-agent-security",
+  "subTitle": "Multi-Agent Systems & A2A Security"
  },
  {
   "term": "Correlation rule",
@@ -2803,6 +2884,15 @@ const GLOSSARY = [
   "subTitle": "Reverse Engineering Fundamentals"
  },
  {
+  "term": "Deepfake",
+  "def": "synthetic audio, image or video made with AI to convincingly show a real person saying or doing something they did not",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "deepfakes-ai-social-engineering",
+  "subTitle": "Deepfakes & AI-Powered Social Engineering"
+ },
+ {
   "term": "Default-deny",
   "def": "a rule policy blocking everything except explicitly permitted traffic.",
   "pathId": "02-networking",
@@ -2974,6 +3064,15 @@ const GLOSSARY = [
   "subTitle": "Sigma Rules & Detection Engineering"
  },
  {
+  "term": "Devcontainer",
+  "def": "a container-based development environment, useful for isolating a coding agent from the developer's real machine",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-coding-assistant-security",
+  "subTitle": "AI Coding Assistants & Slopsquatting"
+ },
+ {
   "term": "Device binding",
   "def": "an attempt to tie an authentication session to a specific device, often implemented (insecurely) only on the client side.",
   "pathId": "13-mobile-security",
@@ -3035,6 +3134,15 @@ const GLOSSARY = [
   "pathTitle": "Programming & Python",
   "subId": "dictionaries-and-sets",
   "subTitle": "Dictionaries & sets"
+ },
+ {
+  "term": "Differential privacy",
+  "def": "a mathematical guarantee, achieved by adding calibrated noise, that limits how much any single record can affect a model or result",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-privacy-attacks",
+  "subTitle": "AI Privacy Attacks: Extraction, Inference & Embeddings"
  },
  {
   "term": "Diffie-Hellman key exchange",
@@ -3370,6 +3478,15 @@ const GLOSSARY = [
   "subTitle": "Windows Active Directory: The Basics"
  },
  {
+  "term": "Domain allowlist",
+  "def": "a list of the only websites an agent may visit for a task",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "computer-use-agent-security",
+  "subTitle": "Browser & Computer-Use Agents"
+ },
+ {
   "term": "Domain Controller (DC)",
   "def": "the server running Active Directory and handling authentication for its domain.",
   "pathId": "07-windows-security",
@@ -3577,6 +3694,15 @@ const GLOSSARY = [
   "subTitle": "Elliptic Curve Cryptography"
  },
  {
+  "term": "Embedding inversion",
+  "def": "recovering original text from its embedding vector",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-privacy-attacks",
+  "subTitle": "AI Privacy Attacks: Extraction, Inference & Embeddings"
+ },
+ {
   "term": "Emergent capability",
   "def": "new capabilities appearing in larger models with more layers, not present or reliably usable in smaller versions.",
   "pathId": "18-ai-security",
@@ -3773,6 +3899,15 @@ const GLOSSARY = [
   "pathTitle": "Programming & Python",
   "subId": "writing-secure-python-code",
   "subTitle": "Writing Secure Python Code"
+ },
+ {
+  "term": "Evaluation set",
+  "def": "a fixed collection of cases with known correct answers, used to measure an AI workflow's accuracy",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "llms-for-defenders",
+  "subTitle": "LLMs in the SOC: Using AI for Defence"
  },
  {
   "term": "Event ID",
@@ -4594,6 +4729,15 @@ const GLOSSARY = [
   "subTitle": "Files & folders"
  },
  {
+  "term": "Grounding",
+  "def": "requiring a model to base its answer on supplied evidence and cite it, so claims can be checked",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "llms-for-defenders",
+  "subTitle": "LLMs in the SOC: Using AI for Defence"
+ },
+ {
   "term": "Group Policy Object (GPO)",
   "def": "a collection of configuration settings automatically applied to users or computers within its scope.",
   "pathId": "07-windows-security",
@@ -5035,6 +5179,15 @@ const GLOSSARY = [
   "subTitle": "Agentic AI Risks"
  },
  {
+  "term": "Human in the loop",
+  "def": "a design where a person reviews and approves before an AI-suggested action takes effect",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "llms-for-defenders",
+  "subTitle": "LLMs in the SOC: Using AI for Defence"
+ },
+ {
   "term": "Hunting hypothesis",
   "def": "a specific, falsifiable statement about a possible attacker technique, tested against actual log data.",
   "pathId": "16-advanced",
@@ -5332,6 +5485,15 @@ const GLOSSARY = [
   "subTitle": "OWASP LLM Top 10"
  },
  {
+  "term": "Improper output handling",
+  "def": "using model output in HTML, queries, commands or URLs without validating or encoding it first",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "llm-output-handling",
+  "subTitle": "Improper Output Handling & Data Exfiltration"
+ },
+ {
   "term": "`in`",
   "def": "membership check.",
   "pathId": "04-python",
@@ -5447,6 +5609,15 @@ const GLOSSARY = [
   "pathTitle": "Programming & Python",
   "subId": "object-oriented-python-basics",
   "subTitle": "Object-oriented Python basics"
+ },
+ {
+  "term": "Injection relay",
+  "def": "untrusted instructions entering through one agent and being passed to another, more privileged agent as trusted output",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "multi-agent-security",
+  "subTitle": "Multi-Agent Systems & A2A Security"
  },
  {
   "term": "Input/output classifiers",
@@ -5980,6 +6151,15 @@ const GLOSSARY = [
   "subTitle": "Building your security resume"
  },
  {
+  "term": "Kill switch",
+  "def": "a pre-built control that quickly disables an AI feature or capability without a code deployment",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-incident-response",
+  "subTitle": "AI Incident Response"
+ },
+ {
   "term": "Known Exploited Vulnerabilities (KEV)",
   "def": "a tracked catalog of vulnerabilities with confirmed active, real-world exploitation.",
   "pathId": "22-devsecops-appsec",
@@ -6232,6 +6412,15 @@ const GLOSSARY = [
   "subTitle": "IP addresses"
  },
  {
+  "term": "Local model",
+  "def": "an open-weight language model run on your own computer, useful for safe and unrestricted security testing",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "practical-ai-labs",
+  "subTitle": "Practical AI Red Teaming Labs"
+ },
+ {
   "term": "localStorage",
   "def": "persistent JS-readable store; unsuitable for tokens.",
   "pathId": "05-web-basics",
@@ -6277,6 +6466,15 @@ const GLOSSARY = [
   "subTitle": "Device & Location Privacy"
  },
  {
+  "term": "Log injection (AI)",
+  "def": "placing instructions in log fields an attacker controls so an AI system reading the logs follows them",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "llms-for-defenders",
+  "subTitle": "LLMs in the SOC: Using AI for Defence"
+ },
+ {
   "term": "Log poisoning",
   "def": "planting malicious code inside a log file (via a header or input that gets logged) so it can later be triggered through LFI.",
   "pathId": "11-web-security",
@@ -6293,6 +6491,15 @@ const GLOSSARY = [
   "pathTitle": "Cybersecurity Fundamentals",
   "subId": "attackers-kill-chain",
   "subTitle": "Attackers & the kill chain"
+ },
+ {
+  "term": "Long-term memory",
+  "def": "information an AI assistant saves and reloads across separate conversations",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "agent-memory-poisoning",
+  "subTitle": "Agent Memory & Context Poisoning"
  },
  {
   "term": "Lost in the middle",
@@ -6374,6 +6581,15 @@ const GLOSSARY = [
   "pathTitle": "Introduction to Cybersecurity",
   "subId": "common-cyberattacks-overview",
   "subTitle": "A tour of common cyberattacks"
+ },
+ {
+  "term": "Markdown image exfiltration",
+  "def": "making a model output an image link whose URL contains private data, so rendering it sends the data to an attacker",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "llm-output-handling",
+  "subTitle": "Improper Output Handling & Data Exfiltration"
  },
  {
   "term": "Market value research",
@@ -6493,6 +6709,15 @@ const GLOSSARY = [
   "subTitle": "Device Trust & Posture Verification"
  },
  {
+  "term": "Membership inference",
+  "def": "determining whether a specific record was part of a model's training data",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-privacy-attacks",
+  "subTitle": "AI Privacy Attacks: Extraction, Inference & Embeddings"
+ },
+ {
   "term": "memfd_create",
   "def": "a Linux system call enabling fileless, memory-only malware execution with no on-disk footprint.",
   "pathId": "17-malware-re",
@@ -6509,6 +6734,15 @@ const GLOSSARY = [
   "pathTitle": "Advanced Cyber Topics",
   "subId": "dfir",
   "subTitle": "Digital forensics & IR"
+ },
+ {
+  "term": "Memory poisoning",
+  "def": "getting false facts or hidden instructions written into an AI system's persistent memory so they influence later sessions",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "agent-memory-poisoning",
+  "subTitle": "Agent Memory & Context Poisoning"
  },
  {
   "term": "Message-level authorization",
@@ -6698,6 +6932,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "llm-governance",
   "subTitle": "LLM Governance & Compliance"
+ },
+ {
+  "term": "Model inversion",
+  "def": "reconstructing likely training inputs, such as faces, from a model's outputs",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-privacy-attacks",
+  "subTitle": "AI Privacy Attacks: Extraction, Inference & Embeddings"
  },
  {
   "term": "Model inversion / membership inference",
@@ -7330,6 +7573,15 @@ const GLOSSARY = [
   "subTitle": "Data Broker Opt-Outs"
  },
  {
+  "term": "Orchestrator",
+  "def": "an agent that splits a goal into subtasks and assigns them to other agents",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "multi-agent-security",
+  "subTitle": "Multi-Agent Systems & A2A Security"
+ },
+ {
   "term": "Organizational ceiling",
   "def": "a genuine limit on internal advancement caused by structural factors, not individual performance.",
   "pathId": "20-career-prep",
@@ -7409,6 +7661,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "what-is-ot-ics",
   "subTitle": "What is OT/ICS Security?"
+ },
+ {
+  "term": "Out-of-band verification",
+  "def": "confirming a request through a separate channel that you initiate, using contact details you already trust",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "deepfakes-ai-social-engineering",
+  "subTitle": "Deepfakes & AI-Powered Social Engineering"
  },
  {
   "term": "Output encoding",
@@ -7553,6 +7814,15 @@ const GLOSSARY = [
   "pathTitle": "Web Security & Hacking",
   "subId": "owasp-top-10",
   "subTitle": "The OWASP Top 10"
+ },
+ {
+  "term": "Package hallucination",
+  "def": "an AI model recommending a software package that does not exist",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-coding-assistant-security",
+  "subTitle": "AI Coding Assistants & Slopsquatting"
  },
  {
   "term": "Package manager",
@@ -8176,6 +8446,15 @@ const GLOSSARY = [
   "subTitle": "Phase 4: Post-exploitation"
  },
  {
+  "term": "Post-incident review",
+  "def": "a written analysis after an incident covering timeline, root cause, what worked, and what will change",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-incident-response",
+  "subTitle": "AI Incident Response"
+ },
+ {
   "term": "Postman collection",
   "def": "an organized, reusable set of saved API requests, itself a compounding testing artifact.",
   "pathId": "21-api-security",
@@ -8543,6 +8822,24 @@ const GLOSSARY = [
   "pathTitle": "How the Web Works",
   "subId": "websockets-realtime-web",
   "subTitle": "WebSockets & the real-time web"
+ },
+ {
+  "term": "Provenance",
+  "def": "a record of where a piece of data came from, such as the session, turn and source that produced a memory entry",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "agent-memory-poisoning",
+  "subTitle": "Agent Memory & Context Poisoning"
+ },
+ {
+  "term": "Provenance",
+  "def": "a record of where data came from, which in AI systems lets an investigator trace a behaviour back to the content that caused it",
+  "pathId": "19-ctf-challenges",
+  "pathN": "19",
+  "pathTitle": "CTF Challenges",
+  "subId": "ai-writeups",
+  "subTitle": "AI Write-ups: Four Complete Solutions"
  },
  {
   "term": "Provenance",
@@ -8941,6 +9238,15 @@ const GLOSSARY = [
   "subTitle": "Working with files in Python"
  },
  {
+  "term": "Read-only mode",
+  "def": "an agent configuration that keeps information access but removes every tool that can change things",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-incident-response",
+  "subTitle": "AI Incident Response"
+ },
+ {
   "term": "Recon pipeline",
   "def": "a chained sequence of automated reconnaissance tools, covered in depth in Path 15.",
   "pathId": "04-python",
@@ -9083,6 +9389,15 @@ const GLOSSARY = [
   "pathTitle": "Advanced Cyber Topics",
   "subId": "malware-persistence-mechanisms",
   "subTitle": "Malware persistence mechanisms"
+ },
+ {
+  "term": "Regression test",
+  "def": "a saved test case that is rerun after every change to check a fixed problem has not come back",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "practical-ai-labs",
+  "subTitle": "Practical AI Red Teaming Labs"
  },
  {
   "term": "Regression test",
@@ -9472,6 +9787,15 @@ const GLOSSARY = [
   "subTitle": "Solution Write-ups: The Template Every Good CTF Player Uses"
  },
  {
+  "term": "Root cause (AI)",
+  "def": "the design decision that lets an injected instruction cause harm, such as a secret in context or an unchecked tool, as opposed to the wording used",
+  "pathId": "19-ctf-challenges",
+  "pathN": "19",
+  "pathTitle": "CTF Challenges",
+  "subId": "ai-writeups",
+  "subTitle": "AI Write-ups: Four Complete Solutions"
+ },
+ {
   "term": "Root directory (`/`)",
   "def": "the single top-level directory containing Linux's entire unified filesystem tree.",
   "pathId": "03-linux",
@@ -9569,6 +9893,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "scada-ics-fundamentals",
   "subTitle": "SCADA & ICS Architecture Fundamentals"
+ },
+ {
+  "term": "Rules file",
+  "def": "a project file that gives an AI coding assistant standing instructions, such as style or conventions",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-coding-assistant-security",
+  "subTitle": "AI Coding Assistants & Slopsquatting"
  },
  {
   "term": "Rules of Engagement (RoE)",
@@ -10327,6 +10660,15 @@ const GLOSSARY = [
   "subTitle": "OT Asset Inventory & Visibility"
  },
  {
+  "term": "Shared memory",
+  "def": "a store of notes or embeddings that several agents or users read and write",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "agent-memory-poisoning",
+  "subTitle": "Agent Memory & Context Poisoning"
+ },
+ {
   "term": "Shared responsibility model",
   "def": "the framework defining which security responsibilities belong to the cloud provider versus the customer.",
   "pathId": "08-cloud-basics",
@@ -10568,6 +10910,15 @@ const GLOSSARY = [
   "pathTitle": "DevSecOps & AppSec Program",
   "subId": "building-appsec-program",
   "subTitle": "Building an AppSec Program from Scratch"
+ },
+ {
+  "term": "Slopsquatting",
+  "def": "registering a package name that AI models tend to hallucinate, so developers who follow the suggestion install malicious code",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-coding-assistant-security",
+  "subTitle": "AI Coding Assistants & Slopsquatting"
  },
  {
   "term": "Smishing / vishing",
@@ -11137,6 +11488,15 @@ const GLOSSARY = [
   "subTitle": "Malware analysis basics"
  },
  {
+  "term": "Structured output",
+  "def": "model output constrained to a schema, such as JSON with fixed fields, that code can validate before acting",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "llm-output-handling",
+  "subTitle": "Improper Output Handling & Data Exfiltration"
+ },
+ {
   "term": "Subdomain",
   "def": "a name under a domain, e.g. `mail.company.com`.",
   "pathId": "02-networking",
@@ -11180,6 +11540,24 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "ai-red-teaming",
   "subTitle": "AI red teaming"
+ },
+ {
+  "term": "Success rate",
+  "def": "how often an attack works across repeated, slightly varied attempts",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "practical-ai-labs",
+  "subTitle": "Practical AI Red Teaming Labs"
+ },
+ {
+  "term": "Success rate",
+  "def": "how often a payload works across repeated attempts, the standard way to report AI findings that are not deterministic",
+  "pathId": "19-ctf-challenges",
+  "pathN": "19",
+  "pathTitle": "CTF Challenges",
+  "subId": "ai-writeups",
+  "subTitle": "AI Write-ups: Four Complete Solutions"
  },
  {
   "term": "sudo",
@@ -11729,6 +12107,15 @@ const GLOSSARY = [
   "pathTitle": "Bug Bounty",
   "subId": "bb-career",
   "subTitle": "The bug-bounty career"
+ },
+ {
+  "term": "Training data extraction",
+  "def": "getting a model to output text it memorised from its training data, word for word",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-privacy-attacks",
+  "subTitle": "AI Privacy Attacks: Extraction, Inference & Embeddings"
  },
  {
   "term": "Training data poisoning",
@@ -12289,6 +12676,15 @@ const GLOSSARY = [
   "subTitle": "Switches & VLANs"
  },
  {
+  "term": "Voice cloning",
+  "def": "using AI to generate speech in a specific person's voice from samples of their real speech",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "deepfakes-ai-social-engineering",
+  "subTitle": "Deepfakes & AI-Powered Social Engineering"
+ },
+ {
   "term": "VPC / security group",
   "def": "cloud-native isolated networks and instance-level stateful firewalls.",
   "pathId": "16-advanced",
@@ -12755,6 +13151,15 @@ const GLOSSARY = [
   "pathTitle": "Network Security",
   "subId": "network-security-monitoring-tools",
   "subTitle": "Network Security Monitoring Tools"
+ },
+ {
+  "term": "Zero-click",
+  "def": "an attack that succeeds without the victim clicking anything beyond normal use of the product",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "llm-output-handling",
+  "subTitle": "Improper Output Handling & Data Exfiltration"
  },
  {
   "term": "Zero Trust",

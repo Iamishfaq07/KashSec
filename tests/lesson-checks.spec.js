@@ -9,7 +9,7 @@ const paths = new Function(app.match(/const PATHS = \[[\s\S]*?\n\];/)[0]+';retur
 const pathId = '22-devsecops-appsec';
 const path = paths.find(p=>p.id===pathId);
 assert.equal(Object.keys(checks).filter(key=>key.startsWith(pathId+'/')).length,path.subs.length);
-assert.equal(Object.keys(checks).filter(key=>key.startsWith('18-ai-security/')).length,3);
+assert.equal(Object.keys(checks).filter(key=>key.startsWith('18-ai-security/')).length,12);
 assert.deepEqual(checks,JSON.parse(read('preview/src/data/lesson-checks.json')));
 for(const [key,q] of Object.entries(checks)){
   const [checkPath,checkSub]=key.split('/');

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>AI Privacy Attacks: Extraction, Inference &amp; Embeddings · KashSec</title>
+<meta name="description" content="Models learn from data, and some of that data is personal: names, emails, medical notes, private messages, source code. Privacy attacks try to get it back…">
+<link rel="canonical" href="https://kashsec.com/lesson/18-ai-security/ai-privacy-attacks">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<meta property="og:title" content="AI Privacy Attacks: Extraction, Inference &amp; Embeddings · KashSec">
+<meta property="og:description" content="Models learn from data, and some of that data is personal: names, emails, medical notes, private messages, source code. Privacy attacks try to get it back…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kashsec.com/lesson/18-ai-security/ai-privacy-attacks">
+<meta property="og:site_name" content="KashSec Academy">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kashsec.com/og/18-ai-security.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KashSec Academy · Path 18: AI &amp; AI Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Privacy Attacks: Extraction, Inference &amp; Embeddings · KashSec">
+<meta name="twitter:description" content="Models learn from data, and some of that data is personal: names, emails, medical notes, private messages, source code. Privacy attacks try to get it back…">
+<meta name="twitter:image" content="https://kashsec.com/og/18-ai-security.jpg">
+<meta name="twitter:image:alt" content="KashSec Academy · Path 18: AI &amp; AI Security">
+<meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
+<meta name="google-adsense-account" content="ca-pub-7042949574293510">
+<link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="KashSec Academy — What's new" href="/feed.xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
+<link rel="stylesheet" href="/styles.css">
+<script src="/ads.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.com/lesson/"},{"@type":"ListItem","position":3,"name":"Path 18 — AI & AI Security","item":"https://kashsec.com/lesson/18-ai-security/"},{"@type":"ListItem","position":4,"name":"AI Privacy Attacks: Extraction, Inference & Embeddings","item":"https://kashsec.com/lesson/18-ai-security/ai-privacy-attacks"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"AI Privacy Attacks: Extraction, Inference & Embeddings","headline":"AI Privacy Attacks: Extraction, Inference & Embeddings","description":"Models learn from data, and some of that data is personal: names, emails, medical notes, private messages, source code. Privacy attacks try to get it back out. Some recover training data word for word. Some only reveal whether a particular person's record was used. Some reverse the \"anonymous\"…","url":"https://kashsec.com/lesson/18-ai-security/ai-privacy-attacks","inLanguage":"en","dateModified":"2026-11-26","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.com/og/18-ai-security.jpg","educationalLevel":"Advanced","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"Memorised training data, membership inference, and invertible embeddings.","isPartOf":{"@type":"Course","name":"Path 18: AI & AI Security","url":"https://kashsec.com/lesson/18-ai-security/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.com/lesson/18-ai-security/ai-privacy-attacks"}}
+</script>
+</head>
+<body>
+<a class="skip" href="/lesson/18-ai-security/ai-privacy-attacks#app">Skip to content</a>
+<header class="nav" id="siteNav">
+  <a class="brand" href="/" aria-label="KashSec Academy — home">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+    </span>
+    <span class="brand-txt">KashSec<span class="amber">.</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="/">Home</a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 26 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
+    <a href="/tools/">Tools</a>
+    <a href="#/progress">My Progress</a>
+    <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
+    <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="icon-btn" id="searchBtn" aria-label="Search lessons (Ctrl+K)" type="button" title="Search (Ctrl+K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" aria-pressed="false" type="button">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn" id="randomLessonBtn" aria-label="Jump to a random lesson" type="button" title="Random lesson (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></svg>
+    </button>
+    <span class="streak-badge" id="streakBadge" title="Learning streak — visit on consecutive days to grow it" hidden>🔥<b id="streakN">0</b></span>
+    <a class="icon-btn progress-ring-btn" id="progressRingBtn" href="#/progress" aria-label="Your progress">
+      <svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.5"/><circle class="ring-fill" id="ringFill" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg>
+    </a>
+    <button class="icon-btn" id="installBtn" aria-label="Install KashSec app for offline use" type="button" title="Install app" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+    </button>
+    <a class="btn-amber sm" id="startBtn" href="/lesson/01-introduction/">Start</a>
+    <button class="hamb" id="hamb" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="app" tabindex="-1">
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 18: AI &amp; AI Security</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/18-ai-security/how-llms-work.html">18.1 How LLMs actually work</a></li><li><a href="/lesson/18-ai-security/transformer-architecture-deep-dive.html">18.2 Transformer Architecture, Deep Dive</a></li><li><a href="/lesson/18-ai-security/why-ai-security.html">18.3 Why AI security is new</a></li><li><a href="/lesson/18-ai-security/ai-threat-modeling.html">18.4 AI Threat Modeling</a></li><li><a href="/lesson/18-ai-security/prompt-injection.html">18.5 Prompt injection</a></li><li><a href="/lesson/18-ai-security/indirect-prompt-injection-deep-dive.html">18.6 Indirect Prompt Injection, Deep Dive</a></li><li><a href="/lesson/18-ai-security/jailbreaks.html">18.7 Jailbreaks &amp; bypasses</a></li><li><a href="/lesson/18-ai-security/jailbreak-defenses-and-guardrails.html">18.8 Jailbreak Defenses &amp; Guardrails</a></li><li><a href="/lesson/18-ai-security/llm-top-10.html">18.9 OWASP LLM Top 10</a></li><li><a href="/lesson/18-ai-security/rag-security-risks.html">18.10 RAG Security Risks</a></li><li><a href="/lesson/18-ai-security/poisoning-adv-ml.html">18.11 Poisoning &amp; adversarial ML</a></li><li><a href="/lesson/18-ai-security/multimodal-attack-vectors.html">18.12 Multimodal Attack Vectors</a></li><li><a href="/lesson/18-ai-security/ai-red-teaming.html">18.13 AI red teaming</a></li><li><a href="/lesson/18-ai-security/ai-safety-evaluation-benchmarking.html">18.14 AI Safety Evaluation &amp; Benchmarking</a></li><li><a href="/lesson/18-ai-security/ai-career.html">18.15 Your AI-security career</a></li><li><a href="/lesson/18-ai-security/defensive-prompt-engineering.html">18.16 Defensive Prompt Engineering</a></li><li><a href="/lesson/18-ai-security/agentic-ai-risks.html">18.17 Agentic AI Risks</a></li><li><a href="/lesson/18-ai-security/llm-attack-taxonomy.html">18.18 LLM Attack Taxonomy</a></li><li><a href="/lesson/18-ai-security/llm-governance.html">18.19 LLM Governance &amp; Compliance</a></li><li><a href="/lesson/18-ai-security/llm-red-teaming-playbooks.html">18.20 LLM Red Teaming Playbooks</a></li><li><a href="/lesson/18-ai-security/llm-supply-chain-attacks.html">18.21 LLM Supply Chain Attacks</a></li><li><a href="/lesson/18-ai-security/practical-ai-labs.html">18.22 Practical AI Red Teaming Labs</a></li><li><a href="/lesson/18-ai-security/securing-llm-apps.html">18.23 Securing LLM Applications</a></li><li><a href="/lesson/18-ai-security/mcp-tool-authorization.html">18.24 MCP &amp; AI Tool Authorization</a></li><li><a href="/lesson/18-ai-security/rag-tenant-isolation.html">18.25 RAG Tenant Isolation</a></li><li><a href="/lesson/18-ai-security/ai-security-release-gates.html">18.26 AI Security Release Gates</a></li><li><a href="/lesson/18-ai-security/agent-memory-poisoning.html">18.27 Agent Memory &amp; Context Poisoning</a></li><li><a href="/lesson/18-ai-security/multi-agent-security.html">18.28 Multi-Agent Systems &amp; A2A Security</a></li><li><a href="/lesson/18-ai-security/computer-use-agent-security.html">18.29 Browser &amp; Computer-Use Agents</a></li><li><a href="/lesson/18-ai-security/llm-output-handling.html">18.30 Improper Output Handling &amp; Data Exfiltration</a></li><li><a href="/lesson/18-ai-security/ai-privacy-attacks.html" aria-current="page">18.31 AI Privacy Attacks: Extraction, Inference &amp; Embeddings</a></li><li><a href="/lesson/18-ai-security/ai-coding-assistant-security.html">18.32 AI Coding Assistants &amp; Slopsquatting</a></li><li><a href="/lesson/18-ai-security/deepfakes-ai-social-engineering.html">18.33 Deepfakes &amp; AI-Powered Social Engineering</a></li><li><a href="/lesson/18-ai-security/llms-for-defenders.html">18.34 LLMs in the SOC: Using AI for Defence</a></li><li><a href="/lesson/18-ai-security/ai-incident-response.html">18.35 AI Incident Response</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/18-ai-security/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 18: AI &amp; AI Security</a> &nbsp;·&nbsp; Sub-lesson 18.31 &nbsp;·&nbsp; <time datetime="2026-11-26">Updated Nov 26, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~7 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 31 of 35</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>AI Privacy Attacks: Extraction, Inference &amp; Embeddings</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#memorisation-models-can-repeat-training-data">Memorisation: models can repeat training data</a></li><li><a href="#membership-inference-was-this-record-used">Membership inference: was this record used?</a></li><li><a href="#model-inversion-and-attribute-inference">Model inversion and attribute inference</a></li><li><a href="#embeddings-are-not-anonymous">Embeddings are not anonymous</a></li><li><a href="#the-most-common-leak-people-paste-things-in">The most common leak: people paste things in</a></li><li><a href="#controls-for-builders">Controls for builders</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
+<p>Models learn from data, and some of that data is personal: names, emails, medical notes, private messages, source code. Privacy attacks try to get it back out. Some recover training data word for word. Some only reveal whether a particular person's record was used. Some reverse the "anonymous" vectors stored in a RAG database. And the most common privacy failure is the simplest: people pasting secrets into an AI tool.</p>
+<p><strong>You will learn:</strong> the main privacy attacks on AI systems, what research has actually shown about each, why embeddings are sensitive data, and the controls that reduce privacy risk in practice. Allow about 30 minutes. Read <a href="/lesson/18-ai-security/how-llms-work.html">How LLMs actually work</a> and <a href="/lesson/18-ai-security/rag-security-risks.html">RAG Security Risks</a> first.</p>
+<h2 id="memorisation-models-can-repeat-training-data">Memorisation: models can repeat training data</h2>
+<p>Models are trained to predict text, not to store it. But when a piece of text appears many times in the training data, or is unusual and distinctive, the model can memorise it and reproduce it exactly.</p>
+<p>In 2021 Nicholas Carlini and colleagues showed <strong>training data extraction</strong> against GPT-2. By generating large amounts of text and ranking the samples most likely to be memorised, they recovered hundreds of verbatim training examples, including names, phone numbers, email addresses and code. In 2023 a follow-up study showed that a production chat model could be pushed into "divergence" (for example, by asking it to repeat one word forever) and would then emit memorised training text, at a rate much higher than expected. The provider changed the system to block that behaviour.</p>
+<p>What this means for you:</p>
+<ul>
+<li><strong>Fine-tuning on private data is risky.</strong> A model fine-tuned on support tickets may later repeat a customer's ticket to another customer.</li>
+<li><strong>Duplicated data is memorised more.</strong> Deduplicating training data reduces memorisation.</li>
+<li><strong>Secrets in training data are the worst case.</strong> An API key that appears in a fine-tuning set may be reproducible exactly.</li>
+</ul>
+<h2 id="membership-inference-was-this-record-used">Membership inference: was this record used?</h2>
+<p>Sometimes the attacker does not want the text, just a yes-or-no answer: <em>was this person's record in the training data?</em> That alone can be sensitive. If a model was trained only on patients with a particular condition, proving someone's record was used reveals their diagnosis.</p>
+<p><strong>Membership inference</strong> attacks, first described in detail by Shokri and colleagues in 2017, exploit the fact that models usually behave slightly differently on data they were trained on: more confident, lower loss. An attacker compares the model's behaviour on a candidate record with its behaviour on similar records and makes a statistical guess.</p>
+<h2 id="model-inversion-and-attribute-inference">Model inversion and attribute inference</h2>
+<p><strong>Model inversion</strong> tries to reconstruct typical inputs from a model's outputs. A well-known 2015 study by Fredrikson and colleagues recovered recognisable images of people from a face recognition model, using only its confidence scores. <strong>Attribute inference</strong> fills in a missing sensitive field (such as age or location) about a person from the model's behaviour plus the attributes the attacker already knows.</p>
+<p>For LLMs, a related everyday risk is <strong>inference from writing</strong>: research has found that models can guess personal attributes such as location, age and income from ordinary text a person wrote, at scale and cheaply. Privacy can leak even when nobody types a name.</p>
+<h2 id="embeddings-are-not-anonymous">Embeddings are not anonymous</h2>
+<p>RAG systems turn documents into <strong>embeddings</strong>: long lists of numbers stored in a vector database. Teams sometimes treat these as safe to share or store loosely, because "it's just numbers".</p>
+<p>That assumption is wrong. In 2023 researchers showed that text embeddings can be inverted: their method (vec2text) recovered most of the original text of short inputs exactly from the embedding alone, including names in clinical notes. Treat an embedding store with the same access controls, encryption and retention rules as the documents it came from.</p>
+<p>If a document is confidential, its embeddings are confidential. Deleting the document but keeping its vectors does not delete the data. Include vector stores in data deletion and access reviews.</p>
+<h2 id="the-most-common-leak-people-paste-things-in">The most common leak: people paste things in</h2>
+<p>Real AI privacy incidents are usually less exotic than extraction attacks. In 2023, Samsung engineers were reported to have pasted confidential source code and meeting notes into a public chatbot, and the company restricted employee use of generative AI tools soon after. The risk was not that the model would repeat it to another user, but that confidential data had left the company and might be retained or used for training under the service's terms at the time.</p>
+<p>Controls for this are organisational as much as technical:</p>
+<ul>
+<li>Provide an approved AI tool with suitable data terms (no training on your data, defined retention), so people don't use random ones.</li>
+<li>Write a clear policy on what may and may not be pasted in.</li>
+<li>Use data loss prevention controls to detect secrets and personal data in prompts.</li>
+<li>Log and review usage of approved tools.</li>
+</ul>
+<h2 id="controls-for-builders">Controls for builders</h2>
+<p><strong>Minimise data.</strong> The safest personal data is the data you never put in training sets, prompts, logs or vector stores. Remove or mask identifiers before fine-tuning.</p>
+<p><strong>Deduplicate and scrub.</strong> Remove duplicates and secrets from training data. Scan for keys, tokens and personal data before any training run.</p>
+<p><strong>Differential privacy.</strong> Training with differential privacy (for example DP-SGD) adds carefully calibrated noise so that no single record changes the model much. It gives a mathematical limit on what membership inference can learn, at some cost to accuracy. It is used in production for some models and is worth considering for sensitive data.</p>
+<p><strong>Limit what the API reveals.</strong> Don't return confidence scores or log-probabilities unless needed; they make membership inference and inversion easier. Rate-limit and monitor for extraction-style querying.</p>
+<p><strong>Filter output.</strong> Scan responses for personal data patterns and secrets before returning them. This catches some leaks, not all.</p>
+<p><strong>Control logs and retention.</strong> Prompts and responses are personal data when they contain it. Set retention periods, restrict access and include them in deletion requests. Privacy laws such as the GDPR apply to AI systems like any other processing.</p>
+<details><summary>A team fine-tunes a model on 50,000 support tickets and hosts it as a chatbot for all customers. Name two privacy risks and one control for each.</summary>Memorisation (a customer's ticket repeated to another customer): scrub and mask personal data before fine-tuning, and deduplicate. Membership inference (revealing someone contacted support about a sensitive issue): avoid returning confidence scores and consider differential privacy for sensitive data.</details>
+<details><summary>Why should deleting a customer's documents also delete their embeddings?</summary>Embeddings can be inverted to recover much of the original text, so they are still the customer's data. Keeping them would leave a recoverable copy.</details><h2 id="key-terms">Key terms</h2>
+<ul>
+<li><strong>Training data extraction</strong> — getting a model to output text it memorised from its training data, word for word</li>
+<li><strong>Membership inference</strong> — determining whether a specific record was part of a model's training data</li>
+<li><strong>Model inversion</strong> — reconstructing likely training inputs, such as faces, from a model's outputs</li>
+<li><strong>Embedding inversion</strong> — recovering original text from its embedding vector</li>
+<li><strong>Differential privacy</strong> — a mathematical guarantee, achieved by adding calibrated noise, that limits how much any single record can affect a model or result</li>
+</ul>
+<h2 id="recap">Recap</h2>
+<p>Models can memorise and repeat training data, reveal whether a record was used, and leak attributes people never stated. Embeddings can be turned back into text, so vector stores are confidential data. Most real incidents start with people pasting sensitive data into tools, so pair technical controls (data minimisation, scrubbing, differential privacy, output filtering, limited API detail) with clear policy and approved tools.</p>
+<p>???refs</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2012.07805">Carlini et al., Extracting Training Data from Large Language Models (2021)</a> — the original large-scale extraction study</li>
+<li><a href="https://arxiv.org/abs/2311.17035">Nasr et al., Scalable Extraction of Training Data from (Production) Language Models (2023)</a> — the divergence attack on a production chat model</li>
+<li><a href="https://arxiv.org/abs/1610.05820">Shokri et al., Membership Inference Attacks against Machine Learning Models (2017)</a> — the foundational membership inference paper</li>
+<li><a href="https://arxiv.org/abs/2310.06816">Morris et al., Text Embeddings Reveal (Almost) As Much As Text (2023)</a> — embedding inversion with vec2text</li>
+<li><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final">NIST AI 100-2: Adversarial Machine Learning taxonomy</a> — NIST's terminology for privacy and other attacks on AI</li>
+</ul>
+<p><strong>Next up →</strong> <a href="/lesson/18-ai-security/ai-coding-assistant-security.html">AI Coding Assistants &amp; Slopsquatting</a></p>
+<nav class="pager"><a href="/lesson/18-ai-security/llm-output-handling.html">← Improper Output Handling &amp; Data Exfiltration</a><a href="/lesson/18-ai-security/ai-coding-assistant-security.html">AI Coding Assistants &amp; Slopsquatting →</a></nav></article></div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        </span>
+        <span class="brand-txt">KashSec<span class="amber">.</span></span>
+      </div>
+      <p>Free cybersecurity education for complete beginners. Start from zero, learn by doing, and reach a real career.</p>
+      <div class="foot-social">
+        <a class="icon-btn" href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me" aria-label="KashSec's author on LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"/><line x1="7.5" y1="10.5" x2="7.5" y2="16.5"/><line x1="7.5" y1="7.4" x2="7.5" y2="7.4"/><path d="M11.5 16.5v-6"/><path d="M11.5 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></svg>
+        </a>
+        <a class="icon-btn" href="/feed.xml" aria-label="RSS feed — what's new" title="RSS feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h2>Learn</h2>
+        <a href="/lesson/">All paths</a>
+        <a href="#/tracks">Tracks</a>
+        <a href="/labs/">Labs</a>
+        <a href="#/glossary">Glossary</a>
+        <a href="#/search">Search</a>
+      </div>
+      <div><h2>Practice</h2>
+        <a href="#/review">Flashcards</a>
+        <a href="#/daily">Daily challenge</a>
+        <a href="#/weekly">Weekly challenges</a>
+        <a href="#/quiz/shuffle">Shuffle quiz</a>
+        <a href="/practice.html">Practice tasks</a>
+        <a href="/exam.html">Timed mock exam</a>
+      </div>
+      <div><h2>Explore</h2>
+        <a href="/tools/">Tools</a>
+        <a href="#/roadmap">Career roadmap</a>
+        <a href="#/interview">Interview bank</a>
+        <a href="#/certs">Certification roadmap</a>
+        <a href="/certlab/">Certification prep</a>
+        <a href="/cybercity/">Northbridge case</a>
+        <a href="/passport/">Skill record</a>
+        <a href="/coach/">Offline coach</a>
+        <a href="/practice/">Practice labs</a>
+        <a href="/shift/">Analyst shift</a>
+        <a href="/start/">Start here</a>
+        <a href="/foundations/">Foundation bridges</a>
+        <a href="/faq.html">FAQ</a>
+      </div>
+      <div><h2>About</h2>
+        <a href="/about.html">About KashSec</a>
+        <a href="/contact.html">Contact</a>
+        <a href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+        <a href="#/changelog">What's new</a>
+        <a href="/feed.xml">RSS feed</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="/terms.html">Terms of use</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span id="year"></span> KashSec Academy · Free forever</span>
+    <span class="made">Learn · Practise · Get hired</span>
+  </div>
+</footer>
+<script src="quizzes.js" defer></script>
+<script src="lesson-hashes.js" defer></script>
+<script src="lesson-updated.js" defer></script>
+<script src="vendor/purify.min.js" defer></script>
+<script src="sync.js" defer></script>
+<script src="app.js" defer></script>
+<script src="analytics.js" defer></script>
+<script type="module" src="speed-insights.js"></script>
+<script type="module" src="web-analytics.js"></script>
+
+</body>
+</html>

@@ -46,10 +46,10 @@ try{
     assert.equal(requests.get('/search-index.js')||0,0);assert.equal(requests.get('/search-preview.js')||0,0);
     await page.evaluate(()=>location.hash='#/search?q=kerberoasting');
     await page.waitForFunction(()=>Array.isArray(SEARCH_CONTENT));
-    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),492);
+    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),505);
     assert.ok(await page.evaluate(async()=>!!await(await caches.open('kashsec-content')).match('/search-index.js')));
     await context.setOffline(true);await page.reload();await page.waitForFunction(()=>Array.isArray(SEARCH_CONTENT));
-    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),492);assert.ok(await page.locator('.searchpage-hit').count());
+    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),505);assert.ok(await page.locator('.searchpage-hit').count());
     assert.equal(await page.getByRole('button',{name:'Retry lesson search'}).count(),0);
   },'allow');
   await test('Poisoned search cache entries and bad network data are rejected; a fresh retry repairs offline search',async page=>{
@@ -68,7 +68,7 @@ try{
     assert.ok(await page.locator('.searchpage-hit[href="#/labs/csrf"]').isVisible());
     overrides.delete('/search-preview.js');overrides.delete('/search-index.js');
     await page.getByRole('button',{name:'Retry lesson search'}).click();await page.waitForFunction(()=>Array.isArray(SEARCH_CONTENT));
-    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),492);
+    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),505);
   },'allow');
   await test('AppSec ZIP includes the complete exercise, local lesson links and useful roadmap guidance',async page=>{
     await open(page);const event=page.waitForEvent('download');await page.locator('#downloadPackBtn').click();const download=await event;

@@ -1,7 +1,7 @@
 # KashSec Academy
 
 > A completely free cybersecurity course for absolute beginners — 26 learning
-> paths and 492 lessons running from "what is a computer?" to malware reverse
+> paths and 505 lessons running from "what is a computer?" to malware reverse
 > engineering, plus 47 interactive browser labs, 32 security tools, 104 typed-answer
 > practice tasks and timed mock exams. No account, no paywall, no trial. Every
 > page works offline once visited.
@@ -42,7 +42,7 @@ The 26 paths in teaching order. Each links to an overview listing its lessons.
 - [Path 15 — Bug Bounty (Intermediate→Advanced)](https://kashsec.com/lesson/15-bug-bounty/): Programs, recon pipelines, hunting IDOR & logic bugs, reports that pay.
 - [Path 16 — Advanced Cyber Topics (Advanced)](https://kashsec.com/lesson/16-advanced/): Linux/Windows privesc, Active Directory, cloud, containers, malware, DFIR.
 - [Path 17 — Malware & Reverse Engineering (Advanced)](https://kashsec.com/lesson/17-malware-re/): A deep dive into reverse engineering and malware analysis — PE internals, Ghidra disassembly, dynamic analysis, unpacking, and writing YARA detection rules.
-- [Path 18 — AI & AI Security (Advanced)](https://kashsec.com/lesson/18-ai-security/): How LLMs work, prompt injection, OWASP LLM Top 10, AI red teaming.
+- [Path 18 — AI & AI Security (Advanced)](https://kashsec.com/lesson/18-ai-security/): How LLMs work, prompt injection, OWASP LLM Top 10, AI red teaming, agent security, and AI for defenders.
 - [Path 19 — CTF Challenges (All levels)](https://kashsec.com/lesson/19-ctf-challenges/): A standalone Capture The Flag zone — self-contained hands-on puzzles across Web, API, Crypto, Forensics, AI, Misc, and Linux privesc. No new material, just applying what you've learned under pressure.
 - [Path 20 — Career Prep (All levels)](https://kashsec.com/lesson/20-career-prep/): Resume, portfolio, interviews, and the job search — turn your skills into an offer.
 - [Path 21 — API Security (Advanced)](https://kashsec.com/lesson/21-api-security/): APIs are the real backend of almost every modern app — the OWASP API Top 10, BOLA/BFLA, JWT attacks, GraphQL security, and a hands-on capstone lab against a real vulnerable API.
@@ -53,7 +53,7 @@ The 26 paths in teaching order. Each links to an overview listing its lessons.
 
 ## Lessons
 
-All 492 lessons, grouped by path. This is the section to search when
+All 505 lessons, grouped by path. This is the section to search when
 looking for a specific topic rather than a place to start.
 
 ### Path 00 — Computer Basics & Security Mindset
@@ -473,6 +473,15 @@ looking for a specific topic rather than a place to start.
 - [MCP & AI Tool Authorization](https://kashsec.com/lesson/18-ai-security/mcp-tool-authorization): Keep tool calls inside the authenticated user's actual task.
 - [RAG Tenant Isolation](https://kashsec.com/lesson/18-ai-security/rag-tenant-isolation): Filter private documents before they enter model context.
 - [AI Security Release Gates](https://kashsec.com/lesson/18-ai-security/ai-security-release-gates): Build repeatable tests and a reproducible candidate portfolio report.
+- [Agent Memory & Context Poisoning](https://kashsec.com/lesson/18-ai-security/agent-memory-poisoning): How one injected document becomes a long-term instruction, and how to stop it.
+- [Multi-Agent Systems & A2A Security](https://kashsec.com/lesson/18-ai-security/multi-agent-security): Trust between agents, injection relays, and the Agent2Agent protocol.
+- [Browser & Computer-Use Agents](https://kashsec.com/lesson/18-ai-security/computer-use-agent-security): Agents that click and type as you, and how to shrink their blast radius.
+- [Improper Output Handling & Data Exfiltration](https://kashsec.com/lesson/18-ai-security/llm-output-handling): Model output as untrusted input, Markdown image leaks, and EchoLeak.
+- [AI Privacy Attacks: Extraction, Inference & Embeddings](https://kashsec.com/lesson/18-ai-security/ai-privacy-attacks): Memorised training data, membership inference, and invertible embeddings.
+- [AI Coding Assistants & Slopsquatting](https://kashsec.com/lesson/18-ai-security/ai-coding-assistant-security): Insecure suggestions, hallucinated packages, and coding agents with a terminal.
+- [Deepfakes & AI-Powered Social Engineering](https://kashsec.com/lesson/18-ai-security/deepfakes-ai-social-engineering): Voice clones, deepfake calls, AI phishing, and the processes that beat them.
+- [LLMs in the SOC: Using AI for Defence](https://kashsec.com/lesson/18-ai-security/llms-for-defenders): Where AI helps analysts, log injection, and evaluating before you trust it.
+- [AI Incident Response](https://kashsec.com/lesson/18-ai-security/ai-incident-response): Logging, kill switches, and finding the root cause when an AI system misbehaves.
 
 ### Path 19 — CTF Challenges
 
@@ -496,11 +505,15 @@ looking for a specific topic rather than a place to start.
 - [AI — Leak the System Prompt](https://kashsec.com/lesson/19-ctf-challenges/ai-prompt-leak): Direct prompt injection against a support chatbot. Easy.
 - [AI — The Ambush in the Article](https://kashsec.com/lesson/19-ctf-challenges/ai-indirect-injection): Plant an instruction inside content another user's AI assistant will read. Medium.
 - [AI — Jailbreak the Judge](https://kashsec.com/lesson/19-ctf-challenges/ai-jailbreak-judge): Bypass a hardened refusal with a fictional-story framing. Hard.
+- [AI — The Invisible Image](https://kashsec.com/lesson/19-ctf-challenges/ai-markdown-exfil): Steal a token from an assistant with no tools, using a rendered image. Medium.
+- [AI — The Overeager Agent](https://kashsec.com/lesson/19-ctf-challenges/ai-agent-tool-abuse): Turn an email agent's forward tool against its owner. Medium.
+- [AI — Remember Me](https://kashsec.com/lesson/19-ctf-challenges/ai-memory-poison): Trace a poisoned long-term memory back to the document that planted it. Hard.
 - [Crypto — Small Primes, Big Problem](https://kashsec.com/lesson/19-ctf-challenges/crypto-weak-rsa): Factor an undersized RSA modulus by hand and recover the private key. Hard.
 - [Forensics — The EXIF Trail](https://kashsec.com/lesson/19-ctf-challenges/forensics-exif-trail): A leaked photo's metadata reveals more than a flag. Easy.
 - [Linux — The Binary That Betrayed Root](https://kashsec.com/lesson/19-ctf-challenges/linux-gtfobins): A SUID-root Python interpreter is a root shell in disguise. Medium.
 - [Solution Write-ups: The Template Every Good CTF Player Uses](https://kashsec.com/lesson/19-ctf-challenges/ctf-writeup-template): The six-part structure that turns a solve into a portfolio piece.
 - [Model Write-ups: Three Complete Solutions](https://kashsec.com/lesson/19-ctf-challenges/model-writeups): Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun.
+- [AI Write-ups: Four Complete Solutions](https://kashsec.com/lesson/19-ctf-challenges/ai-writeups): Portfolio-quality write-ups for four AI challenges, with success rates and root causes.
 
 ### Path 20 — Career Prep
 
