@@ -6570,7 +6570,14 @@ function renderCertTracker(){
       card.classList.toggle('done', sel.value === 'passed');
       const top = card.querySelector('.cg-card-top');
       top.querySelector('.cg-status-pill')?.remove();
-      if(sel.value !== 'not-started') top.insertAdjacentHTML('beforeend', `<span class="cg-status-pill" data-status="${sel.value}">${escapeHtml(CERT_STATUS_META[sel.value].label.replace(' ✅', ''))}</span>`);
+      const status = Object.keys(CERT_STATUS_META).find(k => k === sel.value) || 'not-started';
+      if(status !== 'not-started'){
+        const pill = document.createElement('span');
+        pill.className = 'cg-status-pill';
+        pill.dataset.status = status;
+        pill.textContent = CERT_STATUS_META[status].label.replace(' ✅', '');
+        top.append(pill);
+      }
       card.querySelector('.cert-plan-save').textContent = saved ? 'Plan saved on this device.' : 'Could not save in this browser. Your selection may be lost on refresh.';
       q('cgPlan').innerHTML = certPlanHTML();
       app.querySelectorAll(`.cg-ladder-cert[data-jump="${sel.dataset.cert}"]`).forEach(b => b.toggleAttribute('data-passed', sel.value === 'passed'));
