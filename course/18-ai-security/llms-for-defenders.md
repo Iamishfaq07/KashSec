@@ -49,6 +49,8 @@ Controls:
 - Flag instruction-like text in log fields as an indicator itself. Legitimate user agents do not address "AI analysts".
 - Keep claims grounded: "authorised pen test" must be checked against the real change or ticket system, not the log text.
 
+Practise spotting this in the [AI Log Triage Lab](#/labs/logtriage), where an AI summary calls a brute-force-and-export attack "benign".
+
 ## Risk 3: data handling
 
 Security data is among the most sensitive an organisation has: credentials in command lines, personal data in emails, details of unpatched systems. Before sending it to any AI service:

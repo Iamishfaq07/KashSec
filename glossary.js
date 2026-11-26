@@ -3064,6 +3064,15 @@ const GLOSSARY = [
   "subTitle": "Sigma Rules & Detection Engineering"
  },
  {
+  "term": "Detector",
+  "def": "logic that decides whether a model response shows a successful attack",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-red-teaming-tools",
+  "subTitle": "AI Red Teaming Tools: garak, PyRIT & promptfoo"
+ },
+ {
   "term": "Devcontainer",
   "def": "a container-based development environment, useful for isolating a coding agent from the developer's real machine",
   "pathId": "18-ai-security",
@@ -3883,6 +3892,15 @@ const GLOSSARY = [
   "subTitle": "What ethical hacking really is"
  },
  {
+  "term": "EU AI Act",
+  "def": "the European Union's law regulating AI systems by risk category, with prohibitions, high-risk requirements and transparency duties",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-regulation-frameworks",
+  "subTitle": "AI Regulation & Frameworks"
+ },
+ {
   "term": "eval",
   "def": "a shell builtin that interprets a string as a command, a common source of injection vulnerabilities when combined with untrusted input.",
   "pathId": "03-linux",
@@ -4531,6 +4549,15 @@ const GLOSSARY = [
   "subTitle": "Privacy Laws & Your Rights"
  },
  {
+  "term": "General-purpose AI model",
+  "def": "a model trained for broad use that others build applications on, with its own obligations under the EU AI Act",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-regulation-frameworks",
+  "subTitle": "AI Regulation & Frameworks"
+ },
+ {
   "term": "Get-out-of-jail letter",
   "def": "an authorization document a tester carries to prove legitimate engagement if testing activity triggers a security response.",
   "pathId": "14-ethical-hacking",
@@ -4970,6 +4997,15 @@ const GLOSSARY = [
   "pathTitle": "Computer Basics & Security Mindset",
   "subId": "files-folders-you",
   "subTitle": "Files, folders & organizing yourself"
+ },
+ {
+  "term": "High-risk AI system",
+  "def": "under the EU AI Act, AI used in sensitive areas such as hiring, credit or critical infrastructure, subject to strict requirements",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-regulation-frameworks",
+  "subTitle": "AI Regulation & Frameworks"
  },
  {
   "term": "HIPAA / GDPR",
@@ -5890,6 +5926,15 @@ const GLOSSARY = [
   "subTitle": "Frameworks & compliance"
  },
  {
+  "term": "ISO/IEC 42001",
+  "def": "the international standard for an AI management system, which organisations can be certified against",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-regulation-frameworks",
+  "subTitle": "AI Regulation & Frameworks"
+ },
+ {
   "term": "Isolated/host-only network",
   "def": "a VM network configuration that prevents traffic from reaching your real home network or the internet.",
   "pathId": "01-introduction",
@@ -6365,6 +6410,15 @@ const GLOSSARY = [
   "pathTitle": "Advanced Cyber Topics",
   "subId": "malware-persistence-mechanisms",
   "subTitle": "Malware persistence mechanisms"
+ },
+ {
+  "term": "LLM-as-judge",
+  "def": "using a language model to score another model's responses, which needs validation against human labels",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-red-teaming-tools",
+  "subTitle": "AI Red Teaming Tools: garak, PyRIT & promptfoo"
  },
  {
   "term": "LLM (Large Language Model)",
@@ -7213,6 +7267,15 @@ const GLOSSARY = [
   "subTitle": "Firewalls, VPNs, proxies"
  },
  {
+  "term": "NIST AI RMF",
+  "def": "NIST's voluntary AI Risk Management Framework, organised into Govern, Map, Measure and Manage",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-regulation-frameworks",
+  "subTitle": "AI Regulation & Frameworks"
+ },
+ {
   "term": "NIST CSF",
   "def": "a widely-used cybersecurity framework organized around six core functions: Identify, Protect, Detect, Respond, Recover, Govern.",
   "pathId": "01-introduction",
@@ -7580,6 +7643,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "multi-agent-security",
   "subTitle": "Multi-Agent Systems & A2A Security"
+ },
+ {
+  "term": "Orchestrator",
+  "def": "in PyRIT, a component that runs an attack strategy, possibly over several turns, and collects scored results",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-red-teaming-tools",
+  "subTitle": "AI Red Teaming Tools: garak, PyRIT & promptfoo"
  },
  {
   "term": "Organizational ceiling",
@@ -8660,6 +8732,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "why-ai-security",
   "subTitle": "Why AI security is new"
+ },
+ {
+  "term": "Probe",
+  "def": "in garak, a module that sends prompts for one attack technique",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-red-teaming-tools",
+  "subTitle": "AI Red Teaming Tools: garak, PyRIT & promptfoo"
  },
  {
   "term": "`/proc`",

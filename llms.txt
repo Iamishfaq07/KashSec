@@ -1,8 +1,8 @@
 # KashSec Academy
 
 > A completely free cybersecurity course for absolute beginners — 26 learning
-> paths and 505 lessons running from "what is a computer?" to malware reverse
-> engineering, plus 47 interactive browser labs, 32 security tools, 104 typed-answer
+> paths and 507 lessons running from "what is a computer?" to malware reverse
+> engineering, plus 50 interactive browser labs, 34 security tools, 104 typed-answer
 > practice tasks and timed mock exams. No account, no paywall, no trial. Every
 > page works offline once visited.
 
@@ -53,7 +53,7 @@ The 26 paths in teaching order. Each links to an overview listing its lessons.
 
 ## Lessons
 
-All 505 lessons, grouped by path. This is the section to search when
+All 507 lessons, grouped by path. This is the section to search when
 looking for a specific topic rather than a place to start.
 
 ### Path 00 — Computer Basics & Security Mindset
@@ -482,6 +482,8 @@ looking for a specific topic rather than a place to start.
 - [Deepfakes & AI-Powered Social Engineering](https://kashsec.com/lesson/18-ai-security/deepfakes-ai-social-engineering): Voice clones, deepfake calls, AI phishing, and the processes that beat them.
 - [LLMs in the SOC: Using AI for Defence](https://kashsec.com/lesson/18-ai-security/llms-for-defenders): Where AI helps analysts, log injection, and evaluating before you trust it.
 - [AI Incident Response](https://kashsec.com/lesson/18-ai-security/ai-incident-response): Logging, kill switches, and finding the root cause when an AI system misbehaves.
+- [AI Red Teaming Tools: garak, PyRIT & promptfoo](https://kashsec.com/lesson/18-ai-security/ai-red-teaming-tools): Automate AI attacks, read the results honestly, and run security tests in CI.
+- [AI Regulation & Frameworks](https://kashsec.com/lesson/18-ai-security/ai-regulation-frameworks): The EU AI Act, NIST AI RMF, ISO 42001, and how they map to security work.
 
 ### Path 19 — CTF Challenges
 
@@ -650,7 +652,7 @@ looking for a specific topic rather than a place to start.
 - [AI tools inside the task boundary](https://kashsec.com/expert-labs/agent-tool-boundary): Repair a tool gateway where retrieved instructions try to turn an authorized invoice read into a different action.
 - [RAG documents before model context](https://kashsec.com/expert-labs/rag-document-scope): Repair retrieval eligibility so another tenant, a revoked document, or a caller-supplied tenant cannot enter model context.
 
-47 hands-on exercises that run in the browser — simulated terminals,
+50 hands-on exercises that run in the browser — simulated terminals,
 deliberately vulnerable apps, packet captures, attack chains. Each lab page
 describes what it teaches and how to work through it.
 
@@ -701,10 +703,13 @@ describes what it teaches and how to work through it.
 - [Email Header Forensics](https://kashsec.com/labs/headerforensics): A perfect-looking bank email. Read SPF, DKIM, DMARC and the routing headers like a SOC analyst to prove it is spoofed.
 - [Firewall Rule Builder](https://kashsec.com/labs/firewall): Six test connections, five rules in the wrong order. Learn first-match evaluation by fixing the rule set until every packet gets the right verdict.
 - [AI Agent Permission Designer](https://kashsec.com/labs/agentpermissions): A support agent reads untrusted tickets and calls tools. Set each tool to off, automatic or human approval so real requests still work and injected instructions go nowhere.
+- [AI Output Exfiltration Lab](https://kashsec.com/labs/outputexfil): An assistant with no tools still leaks data through the images and links it writes. Set the renderer policy so real replies work and nothing private leaves.
+- [Memory Write Gate Lab](https://kashsec.com/labs/memorygate): Nine things an AI assistant wants to remember forever. Allow, ask or reject each one so poisoned instructions never reach long-term memory.
+- [AI Log Triage Lab](https://kashsec.com/labs/logtriage): An AI summariser called a brute-force-and-export attack benign because a log line told it to. Find the injection and make the right call.
 
 ## Security tools
 
-32 working utilities — encoders, analysers, calculators and generators. All
+34 working utilities — encoders, analysers, calculators and generators. All
 client-side; input never leaves the browser.
 
 - [Encoder / Decoder](https://kashsec.com/tools/encoder): Base64, URL, and Hex — encode or decode text both ways.
@@ -739,6 +744,8 @@ client-side; input never leaves the browser.
 - [Diffie-Hellman Key Exchange Visualizer](https://kashsec.com/tools/dhvisualizer): Watch two sides land on the same shared secret without ever transmitting it, with small real numbers.
 - [Base32 / Base85 Encoder](https://kashsec.com/tools/base32): Encode or decode text in Base32 or Base85 — the less common encodings you'll still run into in CTFs.
 - [Timing Attack Visualizer](https://kashsec.com/tools/timingviz): See exactly why a naive string comparison leaks how many leading characters were correct — and why constant-time comparison fixes it.
+- [Hidden Instruction Scanner](https://kashsec.com/tools/hiddentext): Reveal what a human misses but an AI reads: invisible Unicode, tag-character smuggling, hidden HTML, injection phrases and data-carrying image links.
+- [Package Lookalike Checker](https://kashsec.com/tools/pkgcheck): Check package names from an AI assistant or a README for typosquats and hallucination-style names before you install them.
 
 ## Practice and assessment
 

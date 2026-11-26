@@ -66,6 +66,8 @@ Many coding agents offer modes that run commands without asking. Combined with p
 
 **Don't paste secrets.** Keep `.env` files and credentials out of what the assistant can read, and use the tool's ignore settings for sensitive paths.
 
+Two browser tools help with these checks: the [Package Lookalike Checker](#/tools/pkgcheck) flags typosquats and hallucination-style names, and the [Hidden Instruction Scanner](#/tools/hiddentext) reveals invisible characters and hidden text in rules files and documents.
+
 ```bash
 # Spot invisible characters in agent instruction files before trusting them
 grep -nP '[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{FEFF}]' .cursorrules AGENTS.md CLAUDE.md 2>/dev/null \

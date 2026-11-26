@@ -47,6 +47,8 @@ Teams often say "our assistant has no tools, so injection can only make it say t
 
 ## Defences
 
+Try these defences yourself in the [AI Output Exfiltration Lab](#/labs/outputexfil), where four injected replies try to leak data through images and links.
+
 **Encode for the destination.** Treat the model's answer as text. If you render Markdown, use a sanitiser with an allowlist of elements and attributes, and never allow raw HTML or event handlers.
 
 **Control external resources.** Do not load images from arbitrary domains. Options, from strongest to weakest:

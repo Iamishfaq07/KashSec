@@ -46,10 +46,10 @@ try{
     assert.equal(requests.get('/search-index.js')||0,0);assert.equal(requests.get('/search-preview.js')||0,0);
     await page.evaluate(()=>location.hash='#/search?q=kerberoasting');
     await page.waitForFunction(()=>Array.isArray(SEARCH_CONTENT));
-    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),505);
+    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),507);
     assert.ok(await page.evaluate(async()=>!!await(await caches.open('kashsec-content')).match('/search-index.js')));
     await context.setOffline(true);await page.reload();await page.waitForFunction(()=>Array.isArray(SEARCH_CONTENT));
-    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),505);assert.ok(await page.locator('.searchpage-hit').count());
+    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),507);assert.ok(await page.locator('.searchpage-hit').count());
     assert.equal(await page.getByRole('button',{name:'Retry lesson search'}).count(),0);
   },'allow');
   await test('Poisoned search cache entries and bad network data are rejected; a fresh retry repairs offline search',async page=>{
@@ -68,7 +68,7 @@ try{
     assert.ok(await page.locator('.searchpage-hit[href="#/labs/csrf"]').isVisible());
     overrides.delete('/search-preview.js');overrides.delete('/search-index.js');
     await page.getByRole('button',{name:'Retry lesson search'}).click();await page.waitForFunction(()=>Array.isArray(SEARCH_CONTENT));
-    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),505);
+    assert.equal(await page.evaluate(()=>SEARCH_CONTENT.length),507);
   },'allow');
   await test('AppSec ZIP includes the complete exercise, local lesson links and useful roadmap guidance',async page=>{
     await open(page);const event=page.waitForEvent('download');await page.locator('#downloadPackBtn').click();const download=await event;
@@ -80,7 +80,7 @@ try{
   await test('AI path ZIP includes all new lessons and the exact expert policy exercise',async page=>{
     await page.goto(BASE+'/lesson/18-ai-security/',{waitUntil:'domcontentloaded'});await page.locator('#downloadPackBtn').waitFor();
     const pending=page.waitForEvent('download');await page.locator('#downloadPackBtn').click();const download=await pending;
-    const files=entries(fs.readFileSync(await download.path()));assert.equal(files.size,37);
+    const files=entries(fs.readFileSync(await download.path()));assert.equal(files.size,39);
     assert.equal(files.get('expert_security_lab.py'),fs.readFileSync(path.join(root,'downloads/expert_security_lab.py'),'utf8'));
     for(const id of ['mcp-tool-authorization','rag-tenant-isolation','ai-security-release-gates','agent-memory-poisoning','llm-output-handling','ai-incident-response'])assert.ok([...files.keys()].some(name=>name.endsWith('-'+id+'.md')));
     assert.match(files.get('00-index.md'),/expert_security_lab.py/);
