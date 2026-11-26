@@ -8,6 +8,8 @@
 
 ## What's new
 
+- **Career hub** — a rebuilt [certification guide](https://kashsec.com/#/certs) with 58 credentials (search, field, level, cost and path filters, ladders for each field, and a budget planner for the certs you are studying for), a new [free resources hub](https://kashsec.com/#/resources) with 101 courses, labs, AI security tools, references, channels, books, podcasts and communities, and three new career roadmaps (Threat Hunter, Vulnerability Researcher, Security Awareness & Human Risk) with a comparison table across all 24 fields.
+
 - **Certification prep, research vault, skills graph, Northbridge, practice labs, and a local skill record** — open `/certlab/` for Security+, OSCP+, and SC-200 starter plans, `/research/` for attributed source cards, `/skills/` for the connected skills, `/practice/` for graded fixtures, `/foundations/` for ten lesson bridges, `/cybercity/` for one fictional invoice, `/passport/` for a private evidence note, and `/coach/` for offline questions and a glossary. Nothing here is a vendor exam, a public profile, or a live model.
 
 - **Resume expert casework** — Expert Labs shows saved answer/report-draft status, provides keyboard-accessible section and next-case links, and detects when another tab has changed the same saved case. Auto-save pauses in that situation so you can download your current report before inspecting or loading the latest saved version.
