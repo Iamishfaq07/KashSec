@@ -519,6 +519,13 @@ function normalizeState(input){
     if(kept.length !== entries.length) repaired = true;
     state[key] = Object.fromEntries(kept);
   }
+  /* "security-plus-adv" was a duplicate PenTest+ card (Nov 2026). Its status
+     moves to the real PenTest+ entry unless that one already has a status. */
+  if(Object.hasOwn(state.certTracker, 'security-plus-adv')){
+    if(!Object.hasOwn(state.certTracker, 'pentest-plus')) state.certTracker['pentest-plus'] = state.certTracker['security-plus-adv'];
+    delete state.certTracker['security-plus-adv'];
+    repaired = true;
+  }
   const flashcards = state.flashcards;
   state.flashcards = {known:{}, reviews:{}};
   for(const [key, valid] of [['known', v=>v === true || (Number.isFinite(v) && v > 0)], ['reviews', isStateRecord]]){
@@ -2059,6 +2066,9 @@ const ROADMAP_GROUPS = [
   ['defend','Defend & respond'], ['attack','Attack & test'], ['build','Build & engineer'], ['ai','AI security'], ['govern','Govern & protect'], ['industry','Industrial']
 ];
 const ROADMAP_EXTRAS = {
+  threathunter:{group:'defend', tools:['KQL / SPL','Velociraptor','Elastic Security or Microsoft Defender','Sysmon','Zeek'], projects:['Run three hypothesis-driven hunts in a home lab and publish the queries','Hunt an Atomic Red Team technique and write the detection it produced','Baseline normal logons in a lab domain and report the outliers'], freeCerts:['ms900','ciscoIntro','cs50']},
+  vulnresearch:{group:'attack', tools:['Ghidra / IDA Free','GDB with pwndbg, WinDbg','AFL++ and libFuzzer','Python with pwntools','Patch-diffing tools (BinDiff, Diaphora)'], projects:['Fuzz an open-source parser and write up a crash triage','Reproduce a public CVE from the patch diff','Solve and write up pwn.college modules or binary CTF challenges'], freeCerts:['cs50','ciscoIntro']},
+  awareness:{group:'govern', tools:['Phishing simulation platforms (e.g. GoPhish)','Learning management systems','Canva or slide tools','Survey and metrics dashboards','NIST SP 800-50 guidance'], projects:['Design a 12-month awareness calendar with metrics','Build a GoPhish lab campaign and an ethics checklist','Write a one-page deepfake fraud guide for a finance team'], freeCerts:['ciscoIntro','googleAudit','fortinet']},
   soc:{group:'defend', tools:['Splunk or Elastic (SIEM)','Wireshark','Microsoft Sentinel / Defender','Sysmon','CyberChef'], projects:['Home SOC lab: forward Windows and Sysmon logs to a free SIEM and write 5 detections','Investigate 3 free phishing samples and publish the write-ups','A weekly "alert of the week" LinkedIn post'], freeCerts:['ciscoIntro','googleAudit','fortinet','ms900']},
   dfir:{group:'defend', tools:['Volatility (memory forensics)','Autopsy / FTK Imager','KAPE and Eric Zimmerman tools','Wireshark','Velociraptor'], projects:['Solve and write up 3 CyberDefenders challenges','Build an incident timeline from a public image','Run a tabletop exercise with friends and publish the after-action report'], freeCerts:['ciscoIntro','cs50','fortinet']},
   detection:{group:'defend', tools:['Sigma','KQL / SPL query languages','Elastic Security or Splunk','Atomic Red Team','Git for detection-as-code'], projects:['A public repo of 10 Sigma rules with test data','Detect an Atomic Red Team technique end to end','Measure false positives on a rule and tune it'], freeCerts:['ms900','ciscoIntro','googleAudit']},
@@ -2093,7 +2103,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'07-windows-security'], skills:['TCP/IP, ports and common protocols','Linux and Windows command line','How Windows logs events','The CIA triad and common attack types'], certs:['google-cyber','isc2-cc','network-plus'], practice:['terminal','phishing']},
       core:{paths:['10-fundamentals','12-network-security'], skills:['Alert triage and false-positive tuning','Log analysis and SIEM-style queries','Packet capture reading','Mapping activity to MITRE ATT&CK'], certs:['security-plus','sal1','btl1'], practice:['loganalysis','pcap','logparser','emailheaders','headerforensics','attckmap']},
-      specialise:{paths:['16-advanced','17-malware-re'], skills:['Incident response process','Threat hunting with hypotheses','Basic malware triage','Writing detection rules (Sigma, YARA, KQL)'], certs:['cysa-plus','sc-200','htb-cdsa','gcih'], practice:['irtabletop','malwarestrings','yarabuilder','yaratester']},
+      specialise:{paths:['16-advanced','17-malware-re'], skills:['Incident response process','Threat hunting with hypotheses','Basic malware triage','Writing detection rules (Sigma, YARA, KQL)'], certs:['cysa-plus','sc-200','htb-cdsa','gcih', 'ccd'], practice:['irtabletop','malwarestrings','yarabuilder','yaratester']},
       job:{paths:['20-career-prep'], skills:['Write an incident report','Build a home SOC lab with a free SIEM','Talk through an investigation in interviews'], certs:[], practice:['vulnreport','resumehelper','portfoliogen']}
     }
   },
@@ -2107,7 +2117,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'04-python','05-web-basics'], skills:['Networking and subnetting','Linux fluency','Reading and writing small scripts','How HTTP and web apps work'], certs:['isc2-cc','network-plus'], practice:['terminal','subnet','httpbuilder']},
       core:{paths:['10-fundamentals','11-web-security','14-ethical-hacking'], skills:['Recon and enumeration','Web vulnerabilities (OWASP Top 10)','Exploitation basics','Rules of engagement and scope'], certs:['ejpt','pt1','security-plus','pentest-plus'], practice:['sqli','webapp','dnsrecon','osint','hashid']},
-      specialise:{paths:['07-windows-security','12-network-security','19-ctf-challenges'], skills:['Active Directory attacks','Linux and Windows privilege escalation','Pivoting through networks','Password attacks'], certs:['pnpt','htb-cpts','crtp','oscp','crto'], practice:['ad-attack','kerberoast','linuxprivesc','winprivesc','passwordcrack']},
+      specialise:{paths:['07-windows-security','12-network-security','19-ctf-challenges'], skills:['Active Directory attacks','Linux and Windows privilege escalation','Pivoting through networks','Password attacks'], certs:['pnpt','htb-cpts','crtp','oscp','crto', 'gpen'], practice:['ad-attack','kerberoast','linuxprivesc','winprivesc','passwordcrack']},
       job:{paths:['20-career-prep'], skills:['Write a professional pentest report','Score findings with CVSS','Publish CTF and lab write-ups'], certs:[], practice:['vulnreport','cvss','portfoliogen']}
     }
   },
@@ -2121,7 +2131,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'04-python','05-web-basics'], skills:['Programming fundamentals','HTTP, cookies and APIs','Git and how software ships','Security basics'], certs:['isc2-cc','pcep'], practice:['terminal','httpbuilder','headers']},
       core:{paths:['06-crypto-fundamentals','11-web-security','21-api-security'], skills:['OWASP Top 10 and API Top 10','Authentication and session flaws','Crypto done right (and wrong)','Secure code review'], certs:['security-plus','bscp'], practice:['sqli','jwt','csrf','cors','ssti','bola-bfla','codereview']},
-      specialise:{paths:['22-devsecops-appsec','16-advanced'], skills:['Threat modeling with STRIDE','CI/CD and supply-chain security','Secrets and dependency management','Container and Kubernetes security'], certs:['oswe','csslp','cks'], practice:['stride','sbomcheck','deserialization','racecondition','oauthredirect']},
+      specialise:{paths:['22-devsecops-appsec','16-advanced'], skills:['Threat modeling with STRIDE','CI/CD and supply-chain security','Secrets and dependency management','Container and Kubernetes security'], certs:['oswe','csslp','cks', 'htb-cwes'], practice:['stride','sbomcheck','deserialization','racecondition','oauthredirect']},
       job:{paths:['20-career-prep'], skills:['Show a secure-code review sample','Write a threat model for a real app','Explain fixes developers will accept'], certs:[], practice:['portfoliogen','resumehelper']}
     }
   },
@@ -2134,7 +2144,7 @@ const CAREER_ROADMAPS = [
     resources:['pswa','h101','owasp','thm'],
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'05-web-basics'], skills:['How browsers, HTTP and cookies work','Reading HTML and JavaScript','Using a proxy to inspect traffic','Encoding and decoding data'], certs:['isc2-cc'], practice:['httpbuilder','encoder','regex']},
-      core:{paths:['11-web-security','21-api-security'], skills:['IDOR and broken access control','SSRF, XSS and injection','API and GraphQL testing','Authentication and JWT flaws'], certs:['bscp'], practice:['idor','bola-bfla','ssrf','graphql-introspection','mass-assignment','jwt']},
+      core:{paths:['11-web-security','21-api-security'], skills:['IDOR and broken access control','SSRF, XSS and injection','API and GraphQL testing','Authentication and JWT flaws'], certs:['bscp', 'htb-cwes'], practice:['idor','bola-bfla','ssrf','graphql-introspection','mass-assignment','jwt']},
       specialise:{paths:['15-bug-bounty','19-ctf-challenges'], skills:['Recon at scale','Business-logic and race-condition bugs','Chaining low-impact bugs','Programme strategy'], certs:['ejpt','oswe'], practice:['subdomaintakeover','racecondition','openredirect','oauthredirect','cors']},
       job:{paths:['20-career-prep'], skills:['Write reports triagers love','Build a public track record','Know the legal and disclosure rules'], certs:[], practice:['vulnreport','cvss']}
     }
@@ -2149,7 +2159,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'08-cloud-basics'], skills:['Linux and networking','Virtualisation and containers','How cloud services and regions work','Shared-responsibility model'], certs:['network-plus','security-plus'], practice:['terminal','subnet','cidroverlap']},
       core:{paths:['10-fundamentals','24-zero-trust'], skills:['Identity and access management','Network segmentation and zero trust','Logging and monitoring in the cloud','Encryption and key management'], certs:['ccsk','sc-300'], practice:['iammisconfig','ssrf','controlmapper']},
-      specialise:{paths:['16-advanced','22-devsecops-appsec'], skills:['Container and Kubernetes security','Infrastructure as code scanning','Cloud incident response','Automating security checks'], certs:['aws-security','sc-500','cks','ccsp'], practice:['dockerescape','clouddockersecrets','sbomcheck']},
+      specialise:{paths:['16-advanced','22-devsecops-appsec'], skills:['Container and Kubernetes security','Infrastructure as code scanning','Cloud incident response','Automating security checks'], certs:['aws-security','sc-500','cks','ccsp', 'gcp-pcse'], practice:['dockerescape','clouddockersecrets','sbomcheck']},
       job:{paths:['20-career-prep'], skills:['Document a secure reference architecture','Show IaC you hardened','Explain a cloud breach and its fix'], certs:[], practice:['portfoliogen','resumehelper']}
     }
   },
@@ -2163,7 +2173,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'07-windows-security'], skills:['File systems and operating systems','Windows internals and event logs','Networking basics','Hashing and evidence integrity'], certs:['isc2-cc','google-cyber'], practice:['terminal','hash']},
       core:{paths:['10-fundamentals','12-network-security'], skills:['Log and timeline analysis','Network forensics','Email and phishing investigation','Incident response lifecycle'], certs:['security-plus','btl1'], practice:['loganalysis','pcap','logparser','emailheaders','headerforensics']},
-      specialise:{paths:['16-advanced','17-malware-re'], skills:['Memory and disk forensics','Malware static and dynamic analysis','YARA and indicator writing','Threat intelligence'], certs:['cysa-plus','htb-cdsa','gcih','grem'], practice:['malwarestrings','yarabuilder','yaratester','irtabletop','entropy']},
+      specialise:{paths:['16-advanced','17-malware-re'], skills:['Memory and disk forensics','Malware static and dynamic analysis','YARA and indicator writing','Threat intelligence'], certs:['cysa-plus','htb-cdsa','gcih','grem', 'gcfa', 'ccd'], practice:['malwarestrings','yarabuilder','yaratester','irtabletop','entropy']},
       job:{paths:['20-career-prep'], skills:['Publish an investigation write-up','Run a tabletop exercise','Explain chain of custody'], certs:[], practice:['vulnreport','portfoliogen']}
     }
   },
@@ -2176,7 +2186,7 @@ const CAREER_ROADMAPS = [
     resources:['cisco','pkt','otw','thm'],
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS], skills:['OSI and TCP/IP models','IP addressing and subnetting','Routing and switching basics','DNS, DHCP and common services'], certs:['network-plus','isc2-cc'], practice:['subnet','vlsm','terminal']},
-      core:{paths:['10-fundamentals','12-network-security'], skills:['Firewalls, ACLs and NAT','VPNs and secure remote access','IDS/IPS and traffic monitoring','Wireless security'], certs:['ccna','security-plus'], practice:['pcap','firewall','cidroverlap','dnsrecon','headers']},
+      core:{paths:['10-fundamentals','12-network-security'], skills:['Firewalls, ACLs and NAT','VPNs and secure remote access','IDS/IPS and traffic monitoring','Wireless security'], certs:['ccna','security-plus', 'sscp'], practice:['pcap','firewall','cidroverlap','dnsrecon','headers']},
       specialise:{paths:['24-zero-trust','08-cloud-basics','25-ot-ics-security'], skills:['Zero trust and micro-segmentation','Cloud networking security','Network forensics','Securing industrial networks'], certs:['cysa-plus','ccsk'], practice:['logparser','controlmapper','iammisconfig']},
       job:{paths:['20-career-prep'], skills:['Document a segmented home-lab network','Show firewall rules you designed and why','Troubleshoot live in interviews'], certs:[], practice:['portfoliogen','resumehelper']}
     }
@@ -2232,8 +2242,8 @@ const CAREER_ROADMAPS = [
     resources:['nist','mslearn','gcc','cs50'],
     stages:{
       foundations:{paths:['00-fresher-basics','01-introduction','02-networking','09-digital-privacy'], skills:['Security fundamentals and terminology','How organisations use IT','Privacy basics','Clear business writing'], certs:['isc2-cc','sc-900'], practice:['passpolicy']},
-      core:{paths:['10-fundamentals','23-grc-compliance'], skills:['Risk assessment and registers','Frameworks: ISO 27001, NIST CSF, SOC 2','Policies and control mapping','Third-party risk'], certs:['security-plus'], practice:['riskregister','controlmapper','vendortiering']},
-      specialise:{paths:['24-zero-trust','25-ot-ics-security'], skills:['Audit evidence and testing','Security architecture for non-engineers','Incident response governance','Regulated and critical-infrastructure risk'], certs:['cisa','cism','cissp'], practice:['irtabletop','slacalc','cvss']},
+      core:{paths:['10-fundamentals','23-grc-compliance'], skills:['Risk assessment and registers','Frameworks: ISO 27001, NIST CSF, SOC 2','Policies and control mapping','Third-party risk'], certs:['security-plus', 'cgrc'], practice:['riskregister','controlmapper','vendortiering']},
+      specialise:{paths:['24-zero-trust','25-ot-ics-security'], skills:['Audit evidence and testing','Security architecture for non-engineers','Incident response governance','Regulated and critical-infrastructure risk'], certs:['cisa','cism','cissp', 'crisc', 'iso27001-la'], practice:['irtabletop','slacalc','cvss']},
       job:{paths:['20-career-prep'], skills:['Produce a sample risk register','Write a policy from scratch','Present risk to leadership'], certs:[], practice:['portfoliogen','resumehelper']}
     }
   },
@@ -2289,7 +2299,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'04-python','07-windows-security'], skills:['Windows internals and AD','Networking and Linux fluency','Scripting (Python, PowerShell)','Security basics'], certs:['network-plus','isc2-cc'], practice:['terminal','subnet']},
       core:{paths:['11-web-security','14-ethical-hacking','12-network-security'], skills:['Full pentest methodology','Active Directory attack paths','Privilege escalation','Report writing'], certs:['ejpt','pnpt','crtp'], practice:['ad-attack','kerberoast','linuxprivesc','winprivesc']},
-      specialise:{paths:['16-advanced','17-malware-re','19-ctf-challenges'], skills:['Command-and-control (C2) operations','Defence evasion concepts','Cloud identity attacks','Operational security'], certs:['oscp','gcih'], practice:['passwordcrack','dockerescape','iammisconfig']},
+      specialise:{paths:['16-advanced','17-malware-re','19-ctf-challenges'], skills:['Command-and-control (C2) operations','Defence evasion concepts','Cloud identity attacks','Operational security'], certs:['oscp','gcih', 'osep'], practice:['passwordcrack','dockerescape','iammisconfig']},
       job:{paths:['20-career-prep'], skills:['Run a purple-team exercise and report it','Show custom tooling on GitHub','Explain rules of engagement and safety'], certs:[], practice:['vulnreport','portfoliogen']}
     }
   },
@@ -2345,7 +2355,7 @@ const CAREER_ROADMAPS = [
     stages:{
       foundations:{paths:[...SHARED_FOUNDATION_PATHS,'05-web-basics','08-cloud-basics'], skills:['Networks, systems and cloud fundamentals','How applications are built','Security principles','Clear diagrams and writing'], certs:['security-plus','network-plus'], practice:['subnet','cidroverlap']},
       core:{paths:['10-fundamentals','24-zero-trust','22-devsecops-appsec'], skills:['Threat modeling','Zero-trust design','Identity and network architecture','Secure SDLC'], certs:['ccsk','sc-300'], practice:['stride','controlmapper','iammisconfig']},
-      specialise:{paths:['16-advanced','23-grc-compliance','18-ai-security'], skills:['Cloud reference architectures','Risk-based trade-offs','Securing AI features','Standards and governance'], certs:['cissp','ccsp','aws-security'], practice:['riskregister','sbomcheck','agentic-risk','agentpermissions']},
+      specialise:{paths:['16-advanced','23-grc-compliance','18-ai-security'], skills:['Cloud reference architectures','Risk-based trade-offs','Securing AI features','Standards and governance'], certs:['cissp','ccsp','aws-security', 'securityx'], practice:['riskregister','sbomcheck','agentic-risk','agentpermissions']},
       job:{paths:['20-career-prep'], skills:['Publish an architecture case study','Write architecture decision records','Defend a design in a review'], certs:[], practice:['portfoliogen','resumehelper']}
     }
   },
@@ -2375,6 +2385,48 @@ const CAREER_ROADMAPS = [
       core:{paths:['10-fundamentals','23-grc-compliance'], skills:['GDPR and India\'s DPDP Act basics','Data mapping and records of processing','DPIAs','Consent and retention'], certs:['security-plus'], practice:['riskregister','controlmapper']},
       specialise:{paths:['18-ai-security','24-zero-trust','06-crypto-fundamentals'], skills:['Privacy engineering (minimisation, pseudonymisation)','AI governance','Breach response and notification','Vendor and transfer assessments'], certs:['aigp','cisa'], practice:['vendortiering','irtabletop']},
       job:{paths:['20-career-prep'], skills:['A sample DPIA and data map','A plain-language privacy notice','Explain a regulation to a product team'], certs:[], practice:['portfoliogen','resumehelper']}
+    }
+  },
+  {
+    id:'threathunter', role:'Threat Hunter', ico:'search', trackId:null, entry:'Usually after SOC',
+    summary:'Assume attackers are already inside and go looking for them before an alert fires. Hunters form a hypothesis, query telemetry across the estate, and turn every find into a new detection.',
+    day:['Write hunt hypotheses from threat intel','Query EDR and SIEM data at scale','Investigate anomalies and baselines','Hand findings to detection and IR teams'],
+    titles:['Threat Hunter','Cyber Threat Hunting Analyst','SOC Analyst (Tier 3)','Detection & Response Analyst'],
+    next:['Detection Engineer','Incident Response Lead','Threat Intelligence Lead'],
+    resources:['attack','cyberdef','letsdefend','pkt'],
+    stages:{
+      foundations:{paths:[...SHARED_FOUNDATION_PATHS,'07-windows-security'], skills:['How Windows and Linux processes, services and logons work','TCP/IP and common protocols','Reading raw logs','The attacker lifecycle'], certs:['isc2-cc','google-cyber'], practice:['terminal','loganalysis']},
+      core:{paths:['10-fundamentals','12-network-security','16-advanced'], skills:['SIEM and EDR query languages (KQL, SPL)','Baselining normal behaviour','Mapping activity to MITRE ATT&CK','Network traffic analysis'], certs:['security-plus','btl1','sc-200'], practice:['logparser','pcap','attckmap','headerforensics','logtriage']},
+      specialise:{paths:['17-malware-re','18-ai-security'], skills:['Hypothesis-driven hunting (PEAK, TaHiTI)','Memory and endpoint forensics','Hunting living-off-the-land techniques','Turning hunts into detections'], certs:['ccd','cysa-plus','gcih','gcfa'], practice:['malwarestrings','yarabuilder','yaratester','irtabletop']},
+      job:{paths:['20-career-prep'], skills:['Publish a hunt report with queries and results','Explain a hunt end to end in an interview','Show detections you wrote from a hunt'], certs:[], practice:['vulnreport','portfoliogen','resumehelper']}
+    }
+  },
+  {
+    id:'vulnresearch', role:'Vulnerability Researcher', ico:'hammer', trackId:null, entry:'Specialist, deep technical',
+    summary:'Find new, previously unknown vulnerabilities in software and hardware, prove they are exploitable, and work with vendors to fix them. Slow, deep work that rewards curiosity and patience.',
+    day:['Reverse engineer binaries and firmware','Fuzz parsers and network services','Analyse crashes and patches','Write proof-of-concept exploits and advisories'],
+    titles:['Vulnerability Researcher','Security Researcher','Exploit Developer','Product Security Researcher'],
+    next:['Principal Researcher','Red Team Tooling Lead','Product Security Lead'],
+    resources:['pwncollege','ghidra','otw','pswa'],
+    stages:{
+      foundations:{paths:[...SHARED_FOUNDATION_PATHS,'04-python'], skills:['C and how memory works','Linux internals and the command line','Python scripting','How programs are compiled and loaded'], certs:['pcep','isc2-cc'], practice:['terminal','encoder']},
+      core:{paths:['05-web-basics','11-web-security','17-malware-re'], skills:['x86-64 assembly and debugging','Reverse engineering with Ghidra','Web vulnerability classes in depth','Reading source code for bugs'], certs:['ejpt','bscp'], practice:['codereview','deserialization','racecondition','malwarestrings']},
+      specialise:{paths:['16-advanced','19-ctf-challenges','13-mobile-security'], skills:['Memory corruption and mitigations (ASLR, DEP, CFI)','Coverage-guided fuzzing (AFL++, libFuzzer)','Patch diffing and n-day analysis','Coordinated disclosure and CVE requests'], certs:['oscp','oswe','osep','grem'], practice:['cmdinjection','ssti','xxe','dockerescape']},
+      job:{paths:['20-career-prep'], skills:['Publish a CVE or detailed bug write-up','Release a fuzzing harness or tool on GitHub','Present research at a meetup or BSides'], certs:[], practice:['cvss','vulnreport','portfoliogen']}
+    }
+  },
+  {
+    id:'awareness', role:'Security Awareness & Human Risk', ico:'chat', trackId:null, entry:'Non-coding, people-focused',
+    summary:'Most breaches start with a person. Awareness and human-risk specialists design training, phishing simulations and policies that change behaviour, and measure whether they work. Suits teachers, communicators and HR or marketing backgrounds.',
+    day:['Plan and run phishing simulations','Write and deliver short security training','Measure reporting and click rates','Run campaigns on passwords, MFA and deepfakes'],
+    titles:['Security Awareness Specialist','Human Risk Analyst','Security Culture Lead','Security Communications Manager'],
+    next:['Human Risk Manager','GRC Manager','Security Programme Manager'],
+    resources:['gcc','cs50','nist','cisa'],
+    stages:{
+      foundations:{paths:['00-fresher-basics','01-introduction','09-digital-privacy'], skills:['Common attacks on people: phishing, vishing, smishing','Security basics in plain language','Passwords, MFA and passkeys','Clear writing and presenting'], certs:['isc2-cc','google-cyber'], practice:['phishing','passpolicy','password']},
+      core:{paths:['10-fundamentals','18-ai-security','23-grc-compliance'], skills:['Designing phishing simulations ethically','Behaviour-change and adult-learning basics','Deepfake and AI-enabled social engineering','Metrics: report rate, repeat clickers, time to report'], certs:['security-plus','sc-900'], practice:['emailheaders','headerforensics','riskregister']},
+      specialise:{paths:['24-zero-trust','20-career-prep'], skills:['Running a human-risk programme','Role-based training for high-risk teams','Policy writing and exception handling','Reporting to leadership'], certs:['cgrc','cism'], practice:['controlmapper','irtabletop']},
+      job:{paths:['20-career-prep'], skills:['A sample awareness campaign with goals and metrics','A 5-minute training video or slide deck','A phishing-simulation plan with an ethics checklist'], certs:[], practice:['portfoliogen','resumehelper']}
     }
   }
 ];
@@ -2884,6 +2936,7 @@ function route(){
   else if(hash === '#/transcript') renderTranscript();
   else if(hash === '#/interview/mock') renderMockInterview();
   else if(hash === '#/certs') renderCertTracker();
+  else if(hash === '#/resources') renderResources();
   else if(hash === '#/certlab' || hash.startsWith('#/certlab/')) renderStudio(hash);
   else if(hash === '#/research' || hash.startsWith('#/research/')) renderStudio(hash);
   else if(hash === '#/skills' || hash.startsWith('#/skills/')) renderStudio(hash);
@@ -2950,7 +3003,7 @@ const ROUTE_TITLES = {
   '#/expert-labs':'Expert Labs',
   '#/start':'Your starting route',
   '#/progress':'My progress', '#/glossary':'Cybersecurity glossary', '#/tracks':'Career tracks',
-  '#/careers':'Career roadmap', '#/certs':'Certification roadmap', '#/career-quiz':'Career-fit quiz',
+  '#/careers':'Career roadmap', '#/certs':'Certification guide', '#/resources':'Free cybersecurity resources', '#/career-quiz':'Career-fit quiz',
   '#/roadmap':'Career roadmap', '#/review':'Flashcard review', '#/changelog':"What's new",
   '#/interview':'Mock interview practice', '#/daily':'Daily challenge', '#/certificate':'Your certificate',
   '#/capstone':'Capstone attack chain', '#/quiz/final':'Final exam', '#/quiz/shuffle':'Shuffle quiz',
@@ -5126,7 +5179,10 @@ const CERTS = [
     "level": "Entry",
     "desc": "A foundational, fully hands-on certification rather than a multiple-choice one — unusual at this level, where almost everything else tests recall. A reasonable first certificate for someone with no background at all.",
     "format": "Practical, hands-on",
-    "prep": "Paths 00–02, 10"
+    "prep": "Paths 00–02, 10",
+    "domain": [
+      "foundation"
+    ]
   },
   {
     "id": "security-plus",
@@ -5145,7 +5201,10 @@ const CERTS = [
       439
     ],
     "priceNote": "Exam voucher",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "foundation"
+    ]
   },
   {
     "id": "ejpt",
@@ -5162,7 +5221,10 @@ const CERTS = [
       249
     ],
     "priceNote": "Exam voucher",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "attack"
+    ]
   },
   {
     "id": "isc2-cc",
@@ -5180,7 +5242,10 @@ const CERTS = [
       199
     ],
     "priceNote": "Exam, plus $50/year maintenance",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "foundation"
+    ]
   },
   {
     "id": "pcep",
@@ -5192,7 +5257,11 @@ const CERTS = [
     "prep": "Path 04",
     "url": "https://pythoninstitute.org/pcep",
     "readiness": "Write and debug your own small programs first. This is a programming credential, not a security specialization.",
-    "reviewed": "2026-10-28"
+    "reviewed": "2026-10-28",
+    "domain": [
+      "foundation",
+      "systems"
+    ]
   },
   {
     "id": "google-cyber",
@@ -5209,7 +5278,11 @@ const CERTS = [
       49
     ],
     "priceNote": "Per month on Coursera (~6 months); audit free or financial aid",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "foundation",
+      "defend"
+    ]
   },
   {
     "id": "network-plus",
@@ -5227,7 +5300,11 @@ const CERTS = [
       399
     ],
     "priceNote": "Exam voucher",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "foundation",
+      "systems"
+    ]
   },
   {
     "id": "sc-900",
@@ -5244,7 +5321,11 @@ const CERTS = [
       99
     ],
     "priceNote": "Exam",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "foundation",
+      "cloud"
+    ]
   },
   {
     "id": "sal1",
@@ -5259,7 +5340,10 @@ const CERTS = [
       349
     ],
     "priceNote": "Exam, 2 attempts",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "defend"
+    ]
   },
   {
     "id": "cysa-plus",
@@ -5277,7 +5361,10 @@ const CERTS = [
       439
     ],
     "priceNote": "Exam voucher",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "defend"
+    ]
   },
   {
     "id": "ceh",
@@ -5293,7 +5380,10 @@ const CERTS = [
       1199
     ],
     "priceNote": "Exam only; training extra",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "attack"
+    ]
   },
   {
     "id": "ccna",
@@ -5310,7 +5400,10 @@ const CERTS = [
       300
     ],
     "priceNote": "Exam",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "systems"
+    ]
   },
   {
     "id": "ccsk",
@@ -5327,7 +5420,10 @@ const CERTS = [
       395
     ],
     "priceNote": "Exam",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "cloud"
+    ]
   },
   {
     "id": "btl1",
@@ -5345,7 +5441,10 @@ const CERTS = [
       499
     ],
     "priceNote": "Course + labs + exam",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "defend"
+    ]
   },
   {
     "id": "pt1",
@@ -5360,22 +5459,33 @@ const CERTS = [
       349
     ],
     "priceNote": "Exam, 2 attempts",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "attack"
+    ]
   },
   {
-    "id": "security-plus-adv",
-    "name": "CompTIA PenTest+",
+    "id": "securityx",
+    "name": "CompTIA SecurityX (formerly CASP+)",
     "org": "CompTIA",
-    "level": "Intermediate",
-    "desc": "A middle ground between Security+ and OSCP — pentesting methodology, tools, and reporting, mixed multiple-choice and performance-based questions.",
+    "level": "Advanced",
+    "desc": "CompTIA's expert-level, hands-on security credential for architects and senior engineers: security architecture, engineering, operations and governance in one exam, without moving into management.",
     "format": "Multiple choice + performance-based",
-    "prep": "Paths 11–13, 19",
+    "prep": "Paths 10, 12, 16, 22–24",
+    "url": "https://www.comptia.org/en-us/certifications/securityx/",
+    "readiness": "CompTIA recommends around ten years of IT experience with five in security. Treat it as a senior-engineer exam, not a next step after Security+.",
+    "reviewed": "2026-11-26",
+    "note": "The current exam is CAS-005. CASP+ holders keep their certification under the new SecurityX name.",
     "priceUSD": [
-      392,
-      439
+      462,
+      544
     ],
-    "priceNote": "Exam voucher",
-    "cost": "Mid"
+    "priceNote": "Exam voucher (reseller–list price)",
+    "cost": "Mid",
+    "domain": [
+      "grc",
+      "defend"
+    ]
   },
   {
     "id": "pnpt",
@@ -5392,7 +5502,10 @@ const CERTS = [
       499
     ],
     "priceNote": "Exam with training, 1 free retake",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "attack"
+    ]
   },
   {
     "id": "oscp",
@@ -5410,7 +5523,10 @@ const CERTS = [
       1749
     ],
     "priceNote": "Course + 90-day lab + exam bundle",
-    "cost": "Premium"
+    "cost": "Premium",
+    "domain": [
+      "attack"
+    ]
   },
   {
     "id": "lfcs",
@@ -5427,7 +5543,10 @@ const CERTS = [
       445
     ],
     "priceNote": "Exam",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "systems"
+    ]
   },
   {
     "id": "sc-300",
@@ -5444,7 +5563,11 @@ const CERTS = [
       165
     ],
     "priceNote": "Exam",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "systems",
+      "cloud"
+    ]
   },
   {
     "id": "bscp",
@@ -5461,7 +5584,11 @@ const CERTS = [
       99
     ],
     "priceNote": "Exam; also needs a Burp Suite Pro licence",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "appsec",
+      "attack"
+    ]
   },
   {
     "id": "sc-200",
@@ -5478,7 +5605,10 @@ const CERTS = [
       165
     ],
     "priceNote": "Exam",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "defend"
+    ]
   },
   {
     "id": "crtp",
@@ -5490,7 +5620,10 @@ const CERTS = [
     "prep": "Paths 07, 14",
     "url": "https://www.alteredsecurity.com/adlab",
     "readiness": "Comfort with Windows, PowerShell and the AD basics in Path 07 before buying lab time.",
-    "reviewed": "2026-11-15"
+    "reviewed": "2026-11-15",
+    "domain": [
+      "attack"
+    ]
   },
   {
     "id": "pentest-plus",
@@ -5509,7 +5642,10 @@ const CERTS = [
       439
     ],
     "priceNote": "Exam voucher",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "attack"
+    ]
   },
   {
     "id": "htb-cpts",
@@ -5527,7 +5663,10 @@ const CERTS = [
       210
     ],
     "priceNote": "Exam voucher (Academy training sold separately)",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "attack"
+    ]
   },
   {
     "id": "htb-cdsa",
@@ -5544,7 +5683,10 @@ const CERTS = [
       210
     ],
     "priceNote": "Exam voucher (Academy training sold separately)",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "defend"
+    ]
   },
   {
     "id": "sc-500",
@@ -5562,7 +5704,11 @@ const CERTS = [
       165
     ],
     "priceNote": "Exam",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "cloud",
+      "ai"
+    ]
   },
   {
     "id": "secai-plus",
@@ -5580,7 +5726,10 @@ const CERTS = [
       359
     ],
     "priceNote": "Exam voucher (sources differ)",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "ai"
+    ]
   },
   {
     "id": "aigp",
@@ -5592,7 +5741,11 @@ const CERTS = [
     "prep": "Paths 18, 23",
     "url": "https://iapp.org/certify/aigp/",
     "readiness": "No prerequisites; suits GRC and privacy roles moving into AI governance. Check IAPP for the current fee.",
-    "reviewed": "2026-11-15"
+    "reviewed": "2026-11-15",
+    "domain": [
+      "ai",
+      "grc"
+    ]
   },
   {
     "id": "giac-ai",
@@ -5606,7 +5759,10 @@ const CERTS = [
       999
     ],
     "priceNote": "Per exam attempt",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "ai"
+    ]
   },
   {
     "id": "gcsa",
@@ -5623,7 +5779,10 @@ const CERTS = [
       999
     ],
     "priceNote": "Exam attempt",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "cloud"
+    ]
   },
   {
     "id": "gmob",
@@ -5640,7 +5799,10 @@ const CERTS = [
       999
     ],
     "priceNote": "Exam attempt",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "appsec"
+    ]
   },
   {
     "id": "gicsp",
@@ -5657,7 +5819,11 @@ const CERTS = [
       999
     ],
     "priceNote": "Exam attempt",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "systems",
+      "grc"
+    ]
   },
   {
     "id": "gcih",
@@ -5674,7 +5840,10 @@ const CERTS = [
       999
     ],
     "priceNote": "Exam attempt; SANS course extra",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "defend"
+    ]
   },
   {
     "id": "gcti",
@@ -5691,7 +5860,10 @@ const CERTS = [
       999
     ],
     "priceNote": "Exam attempt; SANS course extra",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "defend"
+    ]
   },
   {
     "id": "crto",
@@ -5705,7 +5877,10 @@ const CERTS = [
     "readiness": "Be comfortable with Active Directory attacks and Windows internals first; OSCP-level or CRTP-level experience is a good base.",
     "reviewed": "2026-11-26",
     "priceNote": "Course with an included exam attempt; priced in GBP",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "attack"
+    ]
   },
   {
     "id": "osai",
@@ -5714,7 +5889,10 @@ const CERTS = [
     "level": "Advanced",
     "desc": "OffSec's AI red teaming certification, launched March 2026 — the first from the people behind OSCP. A 24-hour practical engagement against AI-integrated systems, in the same shape as the OSCP exam but aimed at model and pipeline attacks. OSAI does not expire; the OSAI+ designation lapses after three years.",
     "format": "24-hour practical red team engagement",
-    "prep": "Paths 04, 11, 18"
+    "prep": "Paths 04, 11, 18",
+    "domain": [
+      "ai"
+    ]
   },
   {
     "id": "htb-coae",
@@ -5726,7 +5904,10 @@ const CERTS = [
     "prep": "Paths 11, 18, 21",
     "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-offensive-ai-expert",
     "readiness": "Advanced goal: follow the provider prerequisites and AI Red Teamer preparation; needs substantial Python, ML, and web-testing practice.",
-    "reviewed": "2026-10-28"
+    "reviewed": "2026-10-28",
+    "domain": [
+      "ai"
+    ]
   },
   {
     "id": "aws-security",
@@ -5744,7 +5925,10 @@ const CERTS = [
       300
     ],
     "priceNote": "Exam",
-    "cost": "Low"
+    "cost": "Low",
+    "domain": [
+      "cloud"
+    ]
   },
   {
     "id": "csslp",
@@ -5761,7 +5945,10 @@ const CERTS = [
       599
     ],
     "priceNote": "Exam",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "appsec"
+    ]
   },
   {
     "id": "cks",
@@ -5778,7 +5965,10 @@ const CERTS = [
       445
     ],
     "priceNote": "Exam",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "cloud"
+    ]
   },
   {
     "id": "grem",
@@ -5795,7 +5985,10 @@ const CERTS = [
       999
     ],
     "priceNote": "Exam attempt; SANS course extra",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "defend"
+    ]
   },
   {
     "id": "cisa",
@@ -5813,7 +6006,10 @@ const CERTS = [
       760
     ],
     "priceNote": "Exam (ISACA member / non-member)",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "grc"
+    ]
   },
   {
     "id": "oswe",
@@ -5830,7 +6026,10 @@ const CERTS = [
       1749
     ],
     "priceNote": "Course + 90-day lab + exam bundle",
-    "cost": "Premium"
+    "cost": "Premium",
+    "domain": [
+      "appsec"
+    ]
   },
   {
     "id": "cissp",
@@ -5847,7 +6046,10 @@ const CERTS = [
       749
     ],
     "priceNote": "Exam; $135/year once certified",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "grc"
+    ]
   },
   {
     "id": "ccsp",
@@ -5864,7 +6066,10 @@ const CERTS = [
       599
     ],
     "priceNote": "Exam",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "cloud"
+    ]
   },
   {
     "id": "cism",
@@ -5882,7 +6087,10 @@ const CERTS = [
       760
     ],
     "priceNote": "Exam (ISACA member / non-member)",
-    "cost": "High"
+    "cost": "High",
+    "domain": [
+      "grc"
+    ]
   },
   {
     "id": "aaism",
@@ -5900,90 +6108,714 @@ const CERTS = [
       599
     ],
     "priceNote": "Exam (member / non-member)",
-    "cost": "Mid"
+    "cost": "Mid",
+    "domain": [
+      "ai",
+      "grc"
+    ]
+  },
+  {
+    "id": "sscp",
+    "name": "ISC2 Systems Security Certified Practitioner (SSCP)",
+    "org": "ISC2",
+    "level": "Entry-Intermediate",
+    "desc": "A hands-on operations credential for administrators and analysts: access controls, monitoring, incident response, cryptography and network security. A practical step between CC and CISSP.",
+    "format": "Computer-based multiple-choice exam",
+    "prep": "Paths 02–03, 06–07, 10, 12",
+    "url": "https://www.isc2.org/certifications/sscp",
+    "readiness": "Full certification needs one year of paid work in an SSCP domain; you can pass first and become an Associate of ISC2 while you gain it.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      249
+    ],
+    "priceNote": "Exam (Americas price)",
+    "cost": "Low",
+    "domain": [
+      "foundation",
+      "systems"
+    ]
+  },
+  {
+    "id": "cgrc",
+    "name": "ISC2 Certified in Governance, Risk and Compliance (CGRC)",
+    "org": "ISC2",
+    "level": "Intermediate",
+    "desc": "Authorising and monitoring information systems against risk frameworks such as NIST RMF. Valued in government, defence suppliers and regulated industries.",
+    "format": "Computer-based multiple-choice exam",
+    "prep": "Paths 10, 23",
+    "url": "https://www.isc2.org/certifications/cgrc",
+    "readiness": "Needs two years of experience in the CGRC domains for full certification. Learn the NIST Risk Management Framework steps first.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      599
+    ],
+    "priceNote": "Exam (Americas price)",
+    "cost": "Mid",
+    "domain": [
+      "grc"
+    ]
+  },
+  {
+    "id": "crisc",
+    "name": "ISACA Certified in Risk and Information Systems Control (CRISC)",
+    "org": "ISACA",
+    "level": "Advanced",
+    "desc": "IT risk identification, assessment, response and control monitoring. The risk-management counterpart to CISA and CISM, popular with GRC and audit leads.",
+    "format": "Computer-based multiple-choice exam",
+    "prep": "Paths 10, 23",
+    "url": "https://www.isaca.org/credentialing/crisc",
+    "readiness": "Certification needs three years of IT risk and control experience; you can pass the exam first.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      575,
+      760
+    ],
+    "priceNote": "Exam (ISACA member / non-member) + $50 application fee",
+    "cost": "High",
+    "domain": [
+      "grc"
+    ]
+  },
+  {
+    "id": "iso27001-la",
+    "name": "ISO/IEC 27001 Lead Auditor",
+    "org": "PECB, BSI and other accredited bodies",
+    "level": "Intermediate",
+    "desc": "Plan and run audits of an information security management system against ISO/IEC 27001:2022. Widely requested by consultancies, auditors and companies selling to enterprise customers.",
+    "format": "Training course + written exam (varies by body)",
+    "prep": "Paths 10, 23",
+    "url": "https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor",
+    "readiness": "Learn the 2022 clauses and Annex A controls first. Prices vary widely by training provider and country, so compare accredited bodies.",
+    "reviewed": "2026-11-26",
+    "cost": "High",
+    "domain": [
+      "grc"
+    ]
+  },
+  {
+    "id": "gcp-pcse",
+    "name": "Google Cloud Professional Cloud Security Engineer",
+    "org": "Google Cloud",
+    "level": "Intermediate-Advanced",
+    "desc": "Designing and running secure Google Cloud workloads: IAM, organisation policies, network security, data protection, logging and compliance.",
+    "format": "Proctored multiple-choice and multiple-select exam",
+    "prep": "Paths 08, 10, 24",
+    "url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+    "readiness": "Google recommends three years of industry experience, including one on Google Cloud. Practise in a free-tier project before booking.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      200
+    ],
+    "priceNote": "Exam",
+    "cost": "Low",
+    "domain": [
+      "cloud"
+    ]
+  },
+  {
+    "id": "htb-cwes",
+    "name": "HTB CWES (Certified Web Exploitation Specialist)",
+    "org": "Hack The Box",
+    "level": "Intermediate",
+    "desc": "A practical web-application testing exam: find and chain web vulnerabilities in a lab, then write a professional report. Replaces the earlier HTB CBBH.",
+    "format": "7-day practical lab + report",
+    "prep": "Paths 05, 11, 15, 21",
+    "url": "https://academy.hackthebox.com/",
+    "readiness": "You must finish the matching HTB Academy job-role path before buying the voucher. Do the PortSwigger Academy labs alongside it.",
+    "reviewed": "2026-11-26",
+    "note": "Existing HTB CBBH holders keep their certification; new candidates sit CWES.",
+    "priceUSD": [
+      210
+    ],
+    "priceNote": "Exam voucher; also included in some annual plans",
+    "cost": "Low",
+    "domain": [
+      "appsec",
+      "attack"
+    ]
+  },
+  {
+    "id": "ccd",
+    "name": "CyberDefenders Certified CyberDefender (CCD)",
+    "org": "CyberDefenders",
+    "level": "Intermediate",
+    "desc": "A practical blue-team exam: investigate a realistic incident across SIEM, endpoint, network and memory evidence, then answer questions about what happened.",
+    "format": "48-hour practical investigation",
+    "prep": "Paths 07, 10, 12, 16–17",
+    "url": "https://cyberdefenders.org/blue-team-training/courses/certified-cyberdefender-certification/",
+    "readiness": "Solve a good number of CyberDefenders labs first, especially SIEM, memory and endpoint forensics ones.",
+    "reviewed": "2026-11-26",
+    "note": "CyberDefenders now lists this course as CCDL2 (formerly CCD). Check the current name and price on its site.",
+    "cost": "Mid",
+    "domain": [
+      "defend"
+    ]
+  },
+  {
+    "id": "gpen",
+    "name": "GIAC Penetration Tester (GPEN)",
+    "org": "GIAC",
+    "level": "Intermediate-Advanced",
+    "desc": "Pentesting methodology, password attacks, Active Directory attacks and exploitation, tested with knowledge questions and hands-on CyberLive tasks. Respected by employers that use SANS training.",
+    "format": "Proctored exam with CyberLive hands-on questions",
+    "prep": "Paths 12, 14, 16",
+    "url": "https://www.giac.org/certifications/penetration-tester-gpen/",
+    "readiness": "Most candidates take SANS SEC560, which costs far more than the exam. Self-study is possible with solid lab experience.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      999
+    ],
+    "priceNote": "Exam attempt; SANS course extra",
+    "cost": "High",
+    "domain": [
+      "attack"
+    ]
+  },
+  {
+    "id": "gcfa",
+    "name": "GIAC Certified Forensic Analyst (GCFA)",
+    "org": "GIAC",
+    "level": "Advanced",
+    "desc": "Advanced incident response and digital forensics: memory, timeline and Windows artefact analysis to track an intruder through an enterprise.",
+    "format": "Proctored exam with CyberLive hands-on questions",
+    "prep": "Paths 07, 16–17",
+    "url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/",
+    "readiness": "Build practical memory and disk forensics experience first. Usually taken with SANS FOR508.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      999
+    ],
+    "priceNote": "Exam attempt; SANS course extra",
+    "cost": "High",
+    "domain": [
+      "defend"
+    ]
+  },
+  {
+    "id": "osep",
+    "name": "OffSec Experienced Penetration Tester (OSEP)",
+    "org": "OffSec",
+    "level": "Advanced",
+    "desc": "Evading defences and breaching hardened networks: custom payloads, antivirus and AppLocker bypass, lateral movement and Active Directory abuse. The usual step after OSCP for red-teamers.",
+    "format": "48-hour practical exam + report",
+    "prep": "Paths 07, 14, 16",
+    "url": "https://www.offsec.com/courses/pen-300/",
+    "readiness": "Have OSCP-level skills and comfortable C# or PowerShell before starting PEN-300.",
+    "reviewed": "2026-11-26",
+    "priceUSD": [
+      1749
+    ],
+    "priceNote": "Course + 90-day lab + exam bundle",
+    "cost": "Premium",
+    "domain": [
+      "attack"
+    ]
   }
 ];
 
 
 
 
+/* ============================================================
+   Certification guide: every credential in one filterable list, plus
+   ladders that show the usual order inside each field and a planner that
+   adds up what the certs you are studying for will cost. Statuses are
+   self-reported and stay on this device.
+   ============================================================ */
+const CERT_DOMAINS = [
+  ['foundation','Foundations','First credentials for anyone starting out'],
+  ['defend','Defend & respond','SOC, incident response, forensics, threat intel'],
+  ['attack','Offensive security','Pentesting and red teaming'],
+  ['appsec','AppSec & web','Web, API and mobile application security'],
+  ['cloud','Cloud security','AWS, Azure, Google Cloud and Kubernetes'],
+  ['systems','Networks, systems & identity','Networking, Linux, identity and OT'],
+  ['grc','GRC & leadership','Risk, audit, compliance and management'],
+  ['ai','AI security','Securing and testing AI systems']
+];
+const CERT_TIERS = [['start','Entry'],['beginner','Entry–Intermediate'],['intermediate','Intermediate'],['advanced','Advanced']];
+const CERT_TIER_ORDER = {start:0, beginner:1, intermediate:2, advanced:3};
+const CERT_COST_ORDER = {Low:0, Mid:1, High:2, Premium:3};
+const CERT_STATUS_META = {
+  'not-started':{label:'Not started', cls:''},
+  'studying':{label:'Studying', cls:'active'},
+  'scheduled':{label:'Exam scheduled', cls:'active'},
+  'passed':{label:'Passed ✅', cls:'done'}
+};
+const certStatus = id => Object.hasOwn(CERT_STATUS_META, STATE.certTracker[id]) ? STATE.certTracker[id] : 'not-started';
+// Ladder and plan labels: the acronym people search for ("CCSP", "SC-900")
+// when the name ends in one, otherwise the name without its parenthetical.
+function certShortName(c){
+  const acr = c.name.match(/\(([A-Z0-9][A-Za-z0-9+-]{1,9})\)$/);
+  if(acr) return acr[1];
+  return c.name.replace(/\s*\((?!formerly).*\)$/, '').split(' — ')[0];
+}
+function certMidUSD(c){
+  if(!c.priceUSD) return null;
+  return c.priceUSD.length > 1 ? (c.priceUSD[0] + c.priceUSD[1]) / 2 : c.priceUSD[0];
+}
+function sortedCerts(){
+  return [...CERTS].sort((a, b) =>
+    CERT_TIER_ORDER[certTier(a.level)] - CERT_TIER_ORDER[certTier(b.level)]
+    || (CERT_COST_ORDER[a.cost] ?? 9) - (CERT_COST_ORDER[b.cost] ?? 9)
+    || a.name.localeCompare(b.name));
+}
+
+function certCardHTML(c){
+  const status = certStatus(c.id);
+  const tier = certTier(c.level);
+  const domains = (c.domain || []).map(d => CERT_DOMAINS.find(x => x[0] === d)).filter(Boolean);
+  return `
+  <article class="cg-card cert-track-card ${CERT_STATUS_META[status].cls}" id="cert-${c.id}" data-cert-id="${c.id}" data-tier="${tier}"
+    data-domain="${(c.domain || []).join(' ')}" data-cost="${c.cost || ''}"
+    data-search="${escapeHtml([c.name, c.org, c.desc, c.format, ...(domains.map(d => d[1]))].join(' ').toLowerCase())}">
+    <div class="cg-card-top">
+      <span class="level-chip" data-tier="${tier}">${escapeHtml(c.level.replace('-', '–'))}</span>
+      ${c.cost ? `<span class="cr-cost" data-cost="${c.cost}" title="${escapeHtml(CERT_COST_HINT[c.cost] || '')}">${c.cost} cost</span>` : ''}
+      ${status !== 'not-started' ? `<span class="cg-status-pill" data-status="${status}">${escapeHtml(CERT_STATUS_META[status].label.replace(' ✅', ''))}</span>` : ''}
+    </div>
+    <h3 class="cg-name">${escapeHtml(c.name)}</h3>
+    <p class="cg-org">${escapeHtml(c.org)}</p>
+    <p class="cg-desc">${escapeHtml(c.desc)}</p>
+    <dl class="cg-facts">
+      <div><dt>Exam</dt><dd>${escapeHtml(c.format)}</dd></div>
+      <div><dt>Approx. price</dt><dd>${certPriceText(c).replace(/^≈ /, '')}${c.priceNote ? `<span class="cg-price-note">${escapeHtml(c.priceNote)}</span>` : ''}</dd></div>
+      <div><dt>KashSec prep</dt><dd>${escapeHtml(c.prep)}</dd></div>
+    </dl>
+    ${domains.length ? `<div class="cg-domains">${domains.map(d => `<span class="cr-tag">${escapeHtml(d[1])}</span>`).join('')}</div>` : ''}
+    ${(c.note || c.readiness) ? `<details class="cg-more"><summary>Before you book</summary>
+      ${c.readiness ? `<p>${escapeHtml(c.readiness)}</p>` : ''}
+      ${c.note ? `<p class="cr-cert-note">${escapeHtml(c.note)}</p>` : ''}
+      ${c.reviewed ? `<p class="cg-reviewed">Details checked ${escapeHtml(c.reviewed)}</p>` : ''}
+    </details>` : ''}
+    <div class="cg-card-foot">
+      ${c.url ? `<a class="path-provider-link" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Official page ↗<span class="sr-only"> for ${escapeHtml(c.name)} (opens in a new tab)</span></a>` : '<span></span>'}
+      <select class="fc-select cert-status-select" data-cert="${c.id}" aria-label="Status for ${escapeHtml(c.name)}">
+        ${Object.entries(CERT_STATUS_META).map(([k, m]) => `<option value="${k}" ${status === k ? 'selected' : ''}>${m.label}</option>`).join('')}
+      </select>
+    </div>
+    <p class="cert-plan-save path-guide-note" role="status" aria-live="polite"></p>
+  </article>`;
+}
+
+function certLaddersHTML(){
+  return `<div class="cg-ladders">
+    ${CERT_DOMAINS.filter(([k]) => k !== 'foundation').map(([k, label, blurb]) => {
+      const inDomain = sortedCerts().filter(c => (c.domain || []).includes(k));
+      const cols = [['Start', ['start','beginner']], ['Build', ['intermediate']], ['Expert', ['advanced']]];
+      return `<div class="cg-ladder">
+        <div class="cg-ladder-head"><h3>${escapeHtml(label)}</h3><p>${escapeHtml(blurb)}</p></div>
+        <ol class="cg-ladder-cols">
+          ${cols.map(([cl, tiers]) => {
+            const list = inDomain.filter(c => tiers.includes(certTier(c.level)));
+            return `<li class="cg-ladder-col"><span class="cg-ladder-step">${cl}</span>
+              ${list.length ? list.map(c => `<button type="button" class="cg-ladder-cert" data-jump="${c.id}" data-tier="${certTier(c.level)}"${certStatus(c.id) === 'passed' ? ' data-passed="true"' : ''}>${escapeHtml(certShortName(c))}${c.cost ? `<span class="cr-ladder-cost" data-cost="${c.cost}">${c.cost}</span>` : ''}</button>`).join('')
+                : '<span class="cg-ladder-empty">Start with a Foundations cert and hands-on labs</span>'}
+            </li>`;
+          }).join('')}
+        </ol>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function certPlanHTML(){
+  const planned = CERTS.filter(c => ['studying','scheduled'].includes(certStatus(c.id)));
+  const passed = CERTS.filter(c => certStatus(c.id) === 'passed');
+  const priced = planned.filter(c => certMidUSD(c) !== null);
+  const usd = priced.reduce((s, c) => s + certMidUSD(c), 0);
+  const unpriced = planned.length - priced.length;
+  return `
+    <div class="mini-progress cg-plan-progress">
+      <div class="mini-progress-track"><div class="mini-progress-fill" style="width:${Math.round(passed.length / CERTS.length * 100)}%"></div></div>
+      <div class="mini-progress-label"><span id="certOverallStatus">${passed.length}/${CERTS.length} passed (self-reported)</span></div>
+    </div>
+    <div class="cg-plan-stats">
+      <div class="cg-stat"><b>${passed.length}</b><span>passed</span></div>
+      <div class="cg-stat"><b>${planned.length}</b><span>in your plan</span></div>
+      <div class="cg-stat"><b>${usd ? `$${Math.round(usd).toLocaleString('en-US')}` : '$0'}</b><span>${usd ? `≈ ${fmtINR(usd)} planned` : 'planned spend'}</span></div>
+    </div>
+    ${planned.length ? `<ul class="cg-plan-list">${planned.map(c => `<li><button type="button" class="cg-plan-item" data-jump="${c.id}">${escapeHtml(certShortName(c))}</button><span>${escapeHtml(CERT_STATUS_META[certStatus(c.id)].label)}</span></li>`).join('')}</ul>`
+      : `<p class="cg-plan-empty">Set a certification to "Studying" or "Exam scheduled" and it appears here with its approximate cost.</p>`}
+    ${unpriced ? `<p class="cg-plan-note">${unpriced} planned credential${unpriced === 1 ? ' has' : 's have'} no fixed price, so ${unpriced === 1 ? 'it is' : 'they are'} not in the total.</p>` : ''}
+    <p class="cg-plan-note">Mid-point of list prices, before tax and training. Retakes, renewals and courses cost extra.</p>`;
+}
+
 function renderCertTracker(){
-  const statusMeta = {
-    'not-started':{label:'Not started', cls:''},
-    'studying':{label:'Studying', cls:'active'},
-    'scheduled':{label:'Exam scheduled', cls:'active'},
-    'passed':{label:'Passed ✅', cls:'done'}
-  };
-  const passedCount = CERTS.filter(c=>STATE.certTracker[c.id]==='passed').length;
+  const certs = sortedCerts();
+  const free = CERTS.filter(c => c.cost === 'Low').length;
   app.innerHTML = `
-    <section class="sec">
+    <section class="sec cg-page">
       <div class="sec-head" data-reveal>
         <div class="sec-eyebrow">Career</div>
-        <h1>Certification roadmap</h1>
-        <p class="sec-lead">Optional credentials for different roles, from foundations to specialist work. Choose a goal that fits your work, then check the official requirements. KashSec paths cover selected foundations, not a complete exam syllabus. This is your personal planner; statuses are self-reported.</p>
-        <div class="mini-progress" style="max-width:22rem;margin-top:1.2rem">
-          <div class="mini-progress-track"><div class="mini-progress-fill" id="certOverallFill" style="width:0%" data-pct="${Math.round(passedCount/CERTS.length*100)}"></div></div>
-          <div class="mini-progress-label"><span id="certOverallStatus">${passedCount}/${CERTS.length} passed (self-reported)</span></div>
+        <h1>Certification guide</h1>
+        <p class="sec-lead">${CERTS.length} security credentials, from first certificates to expert exams, with the exam format, approximate price and when each one makes sense. Filter by field and level, see the usual order in each field, and plan your budget. Statuses are self-reported and stay on this device.</p>
+        <div class="cg-hero-stats">
+          <span><b>${CERTS.length}</b> certifications</span>
+          <span><b>${CERT_DOMAINS.length}</b> fields</span>
+          <span><b>${free}</b> low-cost options</span>
+          <span><b>${Object.keys(FREE_CERTS).length}</b> free certificates</span>
         </div>
       </div>
-      <label class="cert-directory-filter">Show options for a path<select class="fc-select" id="certPathFilter"><option value="">All credentials</option>${PATHS.map(p=>`<option value="${p.id}">Path ${p.n} · ${escapeHtml(p.title)}</option>`).join('')}</select></label>
-      <p class="path-guide-note" id="certFilterStatus" role="status" aria-live="polite"></p>
-      <h2 class="sr-only">Certifications, entry level to specialist</h2>
-      <div class="labs-grid" data-reveal style="--i:1">
-        ${CERTS.map(c=>{
-          const status = Object.hasOwn(statusMeta, STATE.certTracker[c.id]) ? STATE.certTracker[c.id] : 'not-started';
-          return `
-          <div class="lab-card cert-track-card ${statusMeta[status].cls}" data-cert-id="${c.id}" style="cursor:default">
-            <div class="lab-ico cert-ico" data-tier="${certTier(c.level)}" title="${escapeHtml(c.level)}">${cardIco('award')}</div>
-            <h3>${escapeHtml(c.name)}</h3>
-            <p>${escapeHtml(c.desc)}</p>
-            <div class="lab-related">${escapeHtml(c.org)} · ${escapeHtml(c.level)}${c.cost?` · <span class="cr-cost" data-cost="${c.cost}" title="${escapeHtml(CERT_COST_HINT[c.cost]||'')}">${c.cost} cost</span>`:''}</div>
-            ${c.format?`<div class="lab-related">Exam: <b>${escapeHtml(c.format)}</b></div>`:''}
-            <div class="lab-related">Approx. price: <b>${certPriceText(c).replace(/^≈ /, '')}</b>${c.priceNote?` <span class="cr-cert-price-note">(${escapeHtml(c.priceNote)})</span>`:''}</div>
-            ${c.note?`<p class="cr-cert-note">${escapeHtml(c.note)}</p>`:''}
-            <div class="lab-related">Related foundations: <b>${escapeHtml(c.prep)}</b></div>
-            ${c.readiness?`<p class="path-cert-readiness"><strong>Before you book:</strong> ${escapeHtml(c.readiness)}</p>`:''}
-            ${c.url?`<a class="path-provider-link" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">Official requirements and preparation ↗<span class="sr-only"> for ${escapeHtml(c.name)} (opens in a new tab)</span></a>`:''}
-            <select class="fc-select cert-status-select" data-cert="${c.id}" aria-label="Status for ${escapeHtml(c.name)}" style="margin-top:.8rem">
-              ${Object.entries(statusMeta).map(([k,m])=>`<option value="${k}" ${status===k?'selected':''}>${m.label}</option>`).join('')}
-            </select>
-            <p class="cert-plan-save path-guide-note" role="status" aria-live="polite"></p>
-          </div>
-        `;}).join('')}
+
+      <div class="cg-choose" data-reveal style="--i:1">
+        <div class="cg-choose-card"><span class="cg-choose-n">1</span><h2>Skills first</h2><p>Finish the Foundations stage of your <a href="#/roadmap">career roadmap</a> before paying for any exam. A cert proves skills you already have.</p></div>
+        <div class="cg-choose-card"><span class="cg-choose-n">2</span><h2>One broad, one practical</h2><p>A broad entry cert (ISC2 CC, Security+) gets you past CV filters. A practical one (BTL1, eJPT, PNPT) shows you can do the work.</p></div>
+        <div class="cg-choose-card"><span class="cg-choose-n">3</span><h2>Read job posts</h2><p>Check which certs employers in your city ask for, then pick. Requirements differ by country and sector.</p></div>
+        <div class="cg-choose-card"><span class="cg-choose-n">4</span><h2>Start free</h2><p>Earn the <button type="button" class="cg-inline-link" data-scroll="cgFree">free certificates</button> first, and study with the free material in the <a href="#/resources">resources hub</a>.</p></div>
       </div>
-    </section>
-  `;
-  const certFilter = document.getElementById('certPathFilter');
-  const applyCertFilter = ()=>{
-    const ids = new Set(PATH_GUIDES.find(g=>g.id===certFilter.value)?.certs.map(c=>c.id));
+
+      <h2 class="cr-sec-title">${cardIco('layers')}Certification ladders by field</h2>
+      <p class="cr-sec-lead">The usual order inside each field. You don't need every rung: most people take one or two per step. Select a cert to jump to its details.</p>
+      ${certLaddersHTML()}
+
+      <div class="cg-layout">
+        <aside class="cg-plan" aria-labelledby="cgPlanTitle">
+          <h2 id="cgPlanTitle">${cardIco('calculator')}Your plan</h2>
+          <div id="cgPlan">${certPlanHTML()}</div>
+        </aside>
+        <div class="cg-main">
+          <h2 class="cr-sec-title cg-all-title">${cardIco('award')}All certifications</h2>
+          <div class="cg-toolbar" role="search">
+            <input class="glossary-search cg-search" id="certSearch" type="search" placeholder="Search by name, provider or topic" aria-label="Search certifications" autocomplete="off">
+            <div class="cg-selects">
+              <label>Field<select class="fc-select" id="certDomainFilter"><option value="">All fields</option>${CERT_DOMAINS.map(([k, l]) => `<option value="${k}">${escapeHtml(l)}</option>`).join('')}</select></label>
+              <label>Cost<select class="fc-select" id="certCostFilter"><option value="">Any cost</option>${Object.keys(CERT_COST_HINT).map(k => `<option value="${k}">${k}</option>`).join('')}</select></label>
+              <label>Path<select class="fc-select" id="certPathFilter"><option value="">Any path</option>${PATHS.map(p => `<option value="${p.id}">Path ${p.n} · ${escapeHtml(p.title)}</option>`).join('')}</select></label>
+            </div>
+            <div class="tier-filter cg-tiers" role="group" aria-label="Filter by level">
+              <button type="button" class="tier-chip" data-cg-tier="" aria-pressed="true">All levels</button>
+              ${CERT_TIERS.map(([k, l]) => `<button type="button" class="tier-chip" data-cg-tier="${k}" aria-pressed="false">${l}<span>${CERTS.filter(c => certTier(c.level) === k).length}</span></button>`).join('')}
+              <button type="button" class="tier-chip" data-cg-mine aria-pressed="false">My plan</button>
+            </div>
+          </div>
+          <p class="path-guide-note cg-count" id="certFilterStatus" role="status" aria-live="polite"></p>
+          <h2 class="sr-only">Certifications, entry level to specialist</h2>
+          <div class="cg-grid" id="certGrid">${certs.map(certCardHTML).join('')}</div>
+          <p class="cg-empty" id="certEmpty" hidden>No certification matches those filters. <button type="button" class="btn-ghost sm" id="certClear">Clear filters</button></p>
+        </div>
+      </div>
+      <h2 class="cr-sec-title" id="cgFree" tabindex="-1">${cardIco('award')}Free certificates &amp; badges</h2>
+      <p class="cr-sec-lead">Verifiable credentials you can earn at no cost. They won't replace Security+ or a practical certification, but they show initiative on a fresher CV and LinkedIn. Free offers change often, so check each provider's current terms.</p>
+      <div class="cr-res-grid cr-free-all">${Object.values(FREE_CERTS).map(freeCertCardHTML).join('')}</div>
+      <div class="cr-cta">
+        <a class="btn-amber" href="/certlab/">Practise exam-style questions →</a>
+        <a class="btn-ghost" href="#/roadmap">Career roadmaps</a>
+        <a class="btn-ghost" href="#/resources">Free study resources</a>
+      </div>
+      <p class="tool-note cr-disclaimer">Prices are approximate (USD list price converted at about ₹${USD_TO_INR}/$, checked November 2026) and vary by country, reseller and bundle. Always check the provider's current exam objectives, price and experience requirements before booking. Nothing here is endorsed by any certification body.</p>
+    </section>`;
+
+  const q = id => document.getElementById(id);
+  const search = q('certSearch'), domainSel = q('certDomainFilter'), costSel = q('certCostFilter'), pathSel = q('certPathFilter');
+  let tier = '', mine = false;
+  const apply = () => {
+    const term = search.value.trim().toLowerCase();
+    const pathIds = pathSel.value ? new Set((PATH_GUIDES.find(g => g.id === pathSel.value)?.certs || []).map(c => c.id)) : null;
     let shown = 0;
-    app.querySelectorAll('.cert-track-card').forEach(card=>{
-      card.hidden = !!certFilter.value && !ids.has(card.dataset.certId);
-      if(!card.hidden) shown++;
+    app.querySelectorAll('.cg-card').forEach(card => {
+      const id = card.dataset.certId;
+      const ok = (!term || card.dataset.search.includes(term))
+        && (!domainSel.value || card.dataset.domain.split(' ').includes(domainSel.value))
+        && (!costSel.value || card.dataset.cost === costSel.value)
+        && (!tier || card.dataset.tier === tier)
+        && (!pathIds || pathIds.has(id))
+        && (!mine || certStatus(id) !== 'not-started');
+      card.hidden = !ok;
+      if(ok) shown++;
     });
-    document.getElementById('certFilterStatus').textContent = `${shown} credential${shown===1?'':'s'} shown. ${certFilter.value?'Open the path overview for the reason behind each recommendation.':''}`;
+    q('certFilterStatus').textContent = `${shown} of ${CERTS.length} certification${CERTS.length === 1 ? '' : 's'} shown.${pathSel.value && shown ? ' Open the path overview for the reason behind each recommendation.' : ''}`;
+    q('certEmpty').hidden = shown > 0;
   };
-  certFilter.addEventListener('change',applyCertFilter);
-  applyCertFilter();
-  document.querySelectorAll('.cert-status-select').forEach(sel=>{
-    sel.addEventListener('change', (e)=>{
-      e.stopPropagation();
+  [search].forEach(el => el.addEventListener('input', apply));
+  [domainSel, costSel, pathSel].forEach(el => el.addEventListener('change', apply));
+  app.querySelectorAll('[data-cg-tier]').forEach(btn => btn.addEventListener('click', () => {
+    tier = btn.dataset.cgTier;
+    app.querySelectorAll('[data-cg-tier]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    apply();
+  }));
+  const mineBtn = app.querySelector('[data-cg-mine]');
+  mineBtn.addEventListener('click', () => { mine = !mine; mineBtn.setAttribute('aria-pressed', String(mine)); apply(); });
+  q('certClear').addEventListener('click', () => {
+    search.value = ''; domainSel.value = ''; costSel.value = ''; pathSel.value = ''; tier = ''; mine = false;
+    app.querySelectorAll('[data-cg-tier]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cgTier === '')));
+    mineBtn.setAttribute('aria-pressed', 'false');
+    apply(); search.focus();
+  });
+  app.querySelectorAll('[data-scroll]').forEach(b => b.addEventListener('click', () => {
+    const t = q(b.dataset.scroll);
+    t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    t.focus({preventScroll: true});
+  }));
+
+  // Jump from a ladder rung or plan entry to the card, clearing filters that would hide it.
+  app.querySelector('.cg-page').addEventListener('click', e => {
+    const btn = e.target.closest('[data-jump]');
+    if(!btn) return;
+    const card = q('cert-' + btn.dataset.jump);
+    if(!card) return;
+    if(card.hidden) q('certClear').click();
+    card.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    card.classList.remove('is-flash'); void card.offsetWidth; card.classList.add('is-flash');
+    const sel = card.querySelector('select');
+    if(sel) sel.focus({preventScroll: true});
+  });
+
+  app.querySelectorAll('.cert-status-select').forEach(sel => {
+    sel.addEventListener('change', () => {
       STATE.certTracker[sel.dataset.cert] = sel.value;
       checkAchievements();
       const saved = saveState();
-      const card = sel.closest('.cert-track-card');
-      card.classList.toggle('active',statusMeta[sel.value].cls==='active');
-      card.classList.toggle('done',sel.value==='passed');
-      card.querySelector('.cert-plan-save').textContent = saved?'Plan saved on this device.':'Could not save in this browser. Your selection may be lost on refresh.';
-      const count = CERTS.filter(c=>STATE.certTracker[c.id]==='passed').length;
-      const fill = document.getElementById('certOverallFill');
-      fill.dataset.pct = String(Math.round(count/CERTS.length*100));
-      fill.style.width = fill.dataset.pct+'%';
-      document.getElementById('certOverallStatus').textContent = `${count}/${CERTS.length} passed (self-reported)`;
-      sel.focus({preventScroll:true});
+      const card = sel.closest('.cg-card');
+      card.classList.toggle('active', CERT_STATUS_META[sel.value].cls === 'active');
+      card.classList.toggle('done', sel.value === 'passed');
+      const top = card.querySelector('.cg-card-top');
+      top.querySelector('.cg-status-pill')?.remove();
+      const status = Object.keys(CERT_STATUS_META).find(k => k === sel.value) || 'not-started';
+      if(status !== 'not-started'){
+        const pill = document.createElement('span');
+        pill.className = 'cg-status-pill';
+        pill.dataset.status = status;
+        pill.textContent = CERT_STATUS_META[status].label.replace(' ✅', '');
+        top.append(pill);
+      }
+      card.querySelector('.cert-plan-save').textContent = saved ? 'Plan saved on this device.' : 'Could not save in this browser. Your selection may be lost on refresh.';
+      q('cgPlan').innerHTML = certPlanHTML();
+      app.querySelectorAll(`.cg-ladder-cert[data-jump="${sel.dataset.cert}"]`).forEach(b => b.toggleAttribute('data-passed', sel.value === 'passed'));
+      if(mine) apply();
+      sel.focus({preventScroll: true});
     });
-    sel.addEventListener('click', e=>e.stopPropagation());
   });
+  apply();
+  setupReveal();
+}
+
+/* ============================================================
+   Resources hub: reputable learning material outside KashSec, grouped by
+   what you would use it for. Chosen for being free or free to start where
+   possible, widely used by people who hire in security, and stable enough
+   that the link will still work next year. Checked November 2026.
+   Each entry: [name, url, what it is, cost] where cost is free | freemium | paid.
+   ============================================================ */
+const RESOURCE_HUB = [
+  {id:'learn', title:'Courses & learning platforms', ico:'book', blurb:'Structured courses to learn from, most free or free to start.', items:[
+    ['TryHackMe','https://tryhackme.com/','Guided beginner-friendly rooms in the browser, from first steps to SOC and pentest paths.','freemium'],
+    ['Hack The Box Academy','https://academy.hackthebox.com/','Structured modules and job-role paths from beginner to advanced, with cert exams at the end.','freemium'],
+    ['PortSwigger Web Security Academy','https://portswigger.net/web-security','The best free web-hacking course: written lessons and hundreds of labs from the makers of Burp.','free'],
+    ['CS50 Cybersecurity (Harvard)','https://cs50.harvard.edu/cybersecurity/','A free university course on security concepts for everyone, with a free certificate.','free'],
+    ['Professor Messer','https://www.professormesser.com/','Free video courses that follow the CompTIA A+, Network+ and Security+ objectives.','free'],
+    ['Cisco Networking Academy','https://www.netacad.com/','Free networking and security courses with verifiable badges.','free'],
+    ['Microsoft Learn: Security','https://learn.microsoft.com/en-us/training/browse/?subjects=security','Free learning paths for SC-900, SC-200, SC-300 and Azure security.','free'],
+    ['AWS Skill Builder','https://skillbuilder.aws/','Free AWS courses, including security fundamentals and cloud quests.','freemium'],
+    ['Google Cloud Skills Boost','https://www.cloudskillsboost.google/','Hands-on Google Cloud labs and skill badges; introductory content is free.','freemium'],
+    ['Hacker101','https://www.hacker101.com/','Free web-hacking video lessons and CTF from HackerOne.','free'],
+    ['pwn.college','https://pwn.college/','A free university-built course in Linux, binaries and exploitation, from basics to hard.','free'],
+    ['OpenSecurityTraining2','https://p.ost2.fyi/','Free, deep courses on assembly, reverse engineering, firmware and OS internals.','free'],
+    ['Antisyphon Training','https://www.antisyphontraining.com/','Practitioner-taught courses with pay-what-you-can options and free webcasts.','freemium']
+  ]},
+  {id:'practice', title:'Practice labs & CTFs', ico:'flag', blurb:'Places to practise legally. Hands-on hours are what make the theory stick.', items:[
+    ['OverTheWire: Bandit','https://overthewire.org/wargames/bandit/','The classic free Linux command-line wargame. Start here.','free'],
+    ['picoCTF','https://picoctf.org/','A free, beginner-friendly CTF from Carnegie Mellon, with a year-round practice gym.','free'],
+    ['CTFtime','https://ctftime.org/','The calendar of CTF competitions worldwide, plus team rankings and write-ups.','free'],
+    ['Hack The Box Labs','https://www.hackthebox.com/','Vulnerable machines and challenges for offensive practice; retired boxes have public write-ups.','freemium'],
+    ['VulnHub','https://www.vulnhub.com/','Free downloadable vulnerable VMs to attack in your own lab.','free'],
+    ['CyberDefenders','https://cyberdefenders.org/','Blue-team investigation labs: SIEM, memory, network and endpoint forensics.','freemium'],
+    ['LetsDefend','https://letsdefend.io/','A SOC-analyst simulator with realistic alerts and a case-management workflow.','freemium'],
+    ['Blue Team Labs Online','https://blueteamlabs.online/','Defensive challenges and investigations from the makers of BTL1.','freemium'],
+    ['OWASP Juice Shop','https://owasp.org/www-project-juice-shop/','A deliberately insecure web shop covering the OWASP Top 10. Run it locally.','free'],
+    ['flAWS.cloud and flAWS2','http://flaws.cloud/','Free AWS misconfiguration challenges, attacker and defender tracks.','free'],
+    ['CloudGoat','https://github.com/RhinoSecurityLabs/cloudgoat','Vulnerable-by-design AWS scenarios you deploy into your own account.','free'],
+    ['Game of Active Directory (GOAD)','https://github.com/Orange-Cyberdefense/GOAD','A free vulnerable Active Directory lab to build at home for AD attack practice.','free'],
+    ['crackmes.one','https://crackmes.one/','Community reverse-engineering challenges sorted by difficulty.','free']
+  ]},
+  {id:'ai', title:'AI security', ico:'robot', blurb:'References, tools and practice for securing and testing AI systems.', items:[
+    ['OWASP GenAI Security Project','https://genai.owasp.org/','The LLM Top 10, the Agentic Top 10 and practical guidance employers expect you to know.','free'],
+    ['MITRE ATLAS','https://atlas.mitre.org/','A knowledge base of adversary tactics and techniques against AI systems, in ATT&CK style.','free'],
+    ['NIST AI Risk Management Framework','https://www.nist.gov/itl/ai-risk-management-framework','The US framework for governing and measuring AI risk, with a generative-AI profile.','free'],
+    ['Gandalf by Lakera','https://gandalf.lakera.ai/','A free prompt-injection game: trick the model into revealing its password, level by level.','free'],
+    ['garak','https://github.com/NVIDIA/garak','An open-source LLM vulnerability scanner for jailbreaks, leakage and prompt injection.','free'],
+    ['PyRIT','https://github.com/Azure/PyRIT','Microsoft\'s open-source framework for automating generative-AI red teaming.','free'],
+    ['promptfoo','https://www.promptfoo.dev/','Open-source evals and red-team test suites for LLM apps, runnable in CI.','freemium'],
+    ['Inspect','https://inspect.aisi.org.uk/','The UK AI Security Institute\'s open-source framework for model evaluations.','free'],
+    ['Embrace The Red','https://embracethered.com/blog/','Johann Rehberger\'s research on prompt injection, data exfiltration and agent attacks.','free'],
+    ['Simon Willison on prompt injection','https://simonwillison.net/tags/prompt-injection/','Clear, regularly updated writing on prompt injection and agent security.','free']
+  ]},
+  {id:'reference', title:'Frameworks, references & cheat sheets', ico:'scroll', blurb:'The documents and wikis professionals keep open while they work.', items:[
+    ['MITRE ATT&CK','https://attack.mitre.org/','The shared map of attacker tactics and techniques used by SOC, CTI and red teams.','free'],
+    ['NIST Cybersecurity Framework','https://www.nist.gov/cyberframework','The framework most GRC programmes map to (CSF 2.0).','free'],
+    ['CIS Critical Security Controls','https://www.cisecurity.org/controls','A prioritised set of safeguards, with implementation groups for small to large organisations.','free'],
+    ['OWASP Top 10','https://owasp.org/www-project-top-ten/','The standard list of web application security risks.','free'],
+    ['OWASP ASVS','https://owasp.org/www-project-application-security-verification-standard/','A detailed checklist of application security requirements, used for testing and design.','free'],
+    ['OWASP Cheat Sheet Series','https://cheatsheetseries.owasp.org/','Concise, practical guidance on how to build specific things securely.','free'],
+    ['CISA Known Exploited Vulnerabilities','https://www.cisa.gov/known-exploited-vulnerabilities-catalog','The list of vulnerabilities attackers are actually exploiting. Patch these first.','free'],
+    ['HackTricks','https://book.hacktricks.wiki/','A huge community wiki of pentesting techniques, by protocol and platform.','free'],
+    ['PayloadsAllTheThings','https://github.com/swisskyrepo/PayloadsAllTheThings','Payloads and bypasses for web vulnerabilities, organised by bug class.','free'],
+    ['GTFOBins','https://gtfobins.github.io/','Unix binaries that can be abused to escalate privileges or bypass restrictions.','free'],
+    ['LOLBAS','https://lolbas-project.github.io/','Windows binaries, scripts and libraries attackers "live off the land" with.','free'],
+    ['Sigma rules','https://github.com/SigmaHQ/sigma','The open library of vendor-neutral detection rules.','free'],
+    ['Atomic Red Team','https://github.com/redcanaryco/atomic-red-team','Small tests mapped to ATT&CK, to check your detections actually fire.','free'],
+    ['CyberChef','https://gchq.github.io/CyberChef/','The "cyber Swiss army knife" for decoding, encoding and data analysis in the browser.','free']
+  ]},
+  {id:'lab', title:'Home lab software', ico:'monitor', blurb:'Free software to build your own practice environment.', items:[
+    ['Kali Linux','https://www.kali.org/','The standard penetration-testing Linux distribution.','free'],
+    ['VirtualBox','https://www.virtualbox.org/','Free virtualisation to run lab machines on your own laptop.','free'],
+    ['Wireshark','https://www.wireshark.org/','The packet analyser every network and SOC role uses.','free'],
+    ['Burp Suite Community Edition','https://portswigger.net/burp/communitydownload','The web proxy used for web and API testing; the free edition covers learning.','free'],
+    ['Security Onion','https://securityonionsolutions.com/','A free platform for threat hunting, network monitoring and log management.','free'],
+    ['Wazuh','https://wazuh.com/','A free, open-source SIEM and XDR for a home SOC lab.','free'],
+    ['Ghidra','https://ghidra-sre.org/','A free reverse-engineering suite from the NSA.','free'],
+    ['REMnux','https://remnux.org/','A Linux toolkit for analysing malware safely.','free']
+  ]},
+  {id:'video', title:'YouTube channels', ico:'monitor', blurb:'Free video explanations, walkthroughs and talks.', items:[
+    ['John Hammond','https://www.youtube.com/@_JohnHammond','CTF walkthroughs, malware analysis and security news explained.','free'],
+    ['IppSec','https://www.youtube.com/@ippsec','Detailed walkthroughs of retired Hack The Box machines; searchable by technique on ippsec.rocks.','free'],
+    ['NetworkChuck','https://www.youtube.com/@NetworkChuck','Energetic beginner-friendly networking, Linux and security videos.','free'],
+    ['LiveOverflow','https://www.youtube.com/@LiveOverflow','Deep, thoughtful explanations of exploitation and how hacking really works.','free'],
+    ['13Cubed','https://www.youtube.com/@13Cubed','Digital forensics and incident response, especially Windows and memory.','free'],
+    ['David Bombal','https://www.youtube.com/@davidbombal','Networking, Linux, ethical hacking and career interviews.','free'],
+    ['Black Hills Information Security','https://www.youtube.com/@BlackHillsInformationSecurity','Free webcasts on pentesting, defence and the security industry.','free'],
+    ['InsiderPhD','https://www.youtube.com/@InsiderPhD','Beginner-friendly bug bounty and web/API hacking.','free'],
+    ['SANS Digital Forensics and Incident Response','https://www.youtube.com/@SANSForensics','Talks and summit sessions from DFIR practitioners.','free']
+  ]},
+  {id:'books', title:'Books', ico:'bookmark', blurb:'Worth reading once you have the basics. Several are free online.', items:[
+    ['The Linux Command Line','https://linuxcommand.org/tlcl.php','William Shotts\' complete beginner\'s guide to the shell. Free PDF.','free'],
+    ['Security Engineering (Ross Anderson)','https://www.cl.cam.ac.uk/archive/rja14/book.html','The classic on building dependable systems; earlier editions are free online.','free'],
+    ['Practical Packet Analysis','https://nostarch.com/packetanalysis3','Using Wireshark to solve real network problems.','paid'],
+    ['Real-World Bug Hunting','https://nostarch.com/bughunting','Real bug bounty reports explained, bug class by bug class.','paid'],
+    ['Hacking APIs','https://nostarch.com/hacking-apis','A practical guide to testing web APIs.','paid'],
+    ['Black Hat Python (2nd edition)','https://nostarch.com/black-hat-python2E','Writing your own offensive tools in Python 3.','paid'],
+    ['Practical Malware Analysis','https://nostarch.com/malware','The standard hands-on introduction to analysing Windows malware.','paid'],
+    ['Threat Modeling: Designing for Security','https://shostack.org/books/threat-modeling-book','Adam Shostack\'s guide to finding design flaws before you build.','paid']
+  ]},
+  {id:'listen', title:'Podcasts', ico:'radio', blurb:'Stay current on the commute.', items:[
+    ['Darknet Diaries','https://darknetdiaries.com/','True stories from the dark side of the internet. The best way to fall in love with the field.','free'],
+    ['Risky Business','https://risky.biz/','Weekly news and analysis for security professionals.','free'],
+    ['SANS Internet Stormcast','https://isc.sans.edu/podcast.html','A five-minute daily summary of what attackers are doing.','free'],
+    ['Security Now','https://twit.tv/shows/security-now','Long-running weekly show explaining security news in depth.','free'],
+    ['Smashing Security','https://www.smashingsecurity.com/','Light-hearted weekly security news for a general audience.','free'],
+    ['Critical Thinking Bug Bounty Podcast','https://www.criticalthinkingpodcast.io/','Technical bug bounty techniques from active hunters.','free']
+  ]},
+  {id:'news', title:'News & newsletters', ico:'mail', blurb:'Follow incidents, vulnerabilities and research as they happen.', items:[
+    ['tl;dr sec','https://tldrsec.com/','A weekly curated newsletter of the best security tools, talks and research.','free'],
+    ['SANS NewsBites','https://www.sans.org/newsletters/newsbites/','Twice-weekly news summaries with expert commentary.','free'],
+    ['BleepingComputer','https://www.bleepingcomputer.com/','Fast, detailed reporting on ransomware, breaches and vulnerabilities.','free'],
+    ['Krebs on Security','https://krebsonsecurity.com/','Investigative journalism on cybercrime.','free'],
+    ['The Hacker News','https://thehackernews.com/','Daily security news headlines.','free'],
+    ['CISA advisories','https://www.cisa.gov/news-events/cybersecurity-advisories','Official US alerts and joint advisories on active threats.','free'],
+    ['CERT-In','https://www.cert-in.org.in/','India\'s national computer emergency response team: advisories and vulnerability notes.','free']
+  ]},
+  {id:'community', title:'Communities & events', ico:'chat', blurb:'Meet people. Most security jobs are found through someone you know.', items:[
+    ['OWASP local chapters','https://owasp.org/chapters/','Free meetups on application security in cities worldwide.','free'],
+    ['null community','https://null.community/','India\'s open security community, with free monthly meetups in many cities.','free'],
+    ['Security BSides','https://www.securitybsides.com/','Low-cost, community-run security conferences around the world.','freemium'],
+    ['DEF CON Groups','https://defcongroups.org/','Local hacker meetups affiliated with DEF CON.','free'],
+    ['WiCyS (Women in CyberSecurity)','https://www.wicys.org/','A community with mentoring, scholarships and conference support.','freemium'],
+    ['r/netsec','https://www.reddit.com/r/netsec/','A moderated feed of technical security research and news.','free']
+  ]},
+  {id:'career', title:'Careers, jobs & bug bounty', ico:'idcard', blurb:'Understand the job market and earn from your skills.', items:[
+    ['NICE Workforce Framework','https://niccs.cisa.gov/workforce-development/nice-framework','The standard catalogue of cybersecurity work roles, tasks and skills.','free'],
+    ['CyberSeek','https://www.cyberseek.org/','An interactive map of US security career pathways and job demand.','free'],
+    ['ISC2 Cybersecurity Workforce Study','https://www.isc2.org/research','Yearly research on hiring, skills gaps and salaries.','free'],
+    ['HackerOne','https://hackerone.com/','A bug bounty platform with public programmes and a Hacktivity feed of disclosed reports.','free'],
+    ['Bugcrowd','https://www.bugcrowd.com/','A bug bounty and vulnerability disclosure platform.','free'],
+    ['Intigriti','https://www.intigriti.com/','A European bug bounty platform with monthly challenges.','free'],
+    ['YesWeHack','https://www.yeswehack.com/','A global bug bounty platform with a free training Dojo.','free']
+  ]}
+];
+const RES_COST_LABEL = {free:'Free', freemium:'Free tier', paid:'Paid'};
+const RESOURCE_STARTER = ['OverTheWire: Bandit','TryHackMe','CS50 Cybersecurity (Harvard)','Professor Messer','PortSwigger Web Security Academy','Darknet Diaries'];
+
+function resourceCardHTML(cat, [name, url, what, cost]){
+  let host = '';
+  try{ host = new URL(url).hostname.replace(/^www\./, ''); }catch{}
+  return `<a class="rh-card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+    data-cat="${cat.id}" data-cost="${cost}" data-search="${escapeHtml([name, what, host, cat.title].join(' ').toLowerCase())}">
+    <span class="rh-card-top"><span class="rh-cost" data-res-cost="${cost}">${RES_COST_LABEL[cost]}</span><span class="rh-host">${escapeHtml(host)}</span></span>
+    <span class="rh-name">${escapeHtml(name)} <span aria-hidden="true">↗</span></span>
+    <span class="rh-what">${escapeHtml(what)}</span>
+    <span class="sr-only">(opens in a new tab)</span>
+  </a>`;
+}
+
+function renderResources(){
+  const all = RESOURCE_HUB.flatMap(c => c.items.map(i => [c, i]));
+  const freeCount = all.filter(([, i]) => i[3] === 'free').length;
+  const starter = RESOURCE_STARTER.map(n => all.find(([, i]) => i[0] === n)).filter(Boolean);
+  app.innerHTML = `
+    <section class="sec rh-page">
+      <div class="sec-head" data-reveal>
+        <div class="sec-eyebrow">Career</div>
+        <h1>Free cybersecurity resources</h1>
+        <p class="sec-lead">${all.length} hand-picked courses, labs, tools, references, channels, books and communities outside KashSec. ${freeCount} are completely free and most of the rest have a free tier. Use them alongside the course: learn a topic here, then go deeper there.</p>
+      </div>
+
+      <div class="rh-starter" data-reveal style="--i:1">
+        <h2 class="cr-sec-title">${cardIco('flag')}New to security? Start with these six</h2>
+        <div class="rh-grid">${starter.map(([c, i]) => resourceCardHTML(c, i)).join('')}</div>
+      </div>
+
+      <div class="rh-toolbar" role="search">
+        <input class="glossary-search rh-search" id="resSearch" type="search" placeholder="Search resources, e.g. forensics, AWS, Python" aria-label="Search resources" autocomplete="off">
+        <div class="tier-filter" role="group" aria-label="Filter by cost">
+          <button type="button" class="tier-chip" data-res-cost-filter="" aria-pressed="true">Any cost</button>
+          <button type="button" class="tier-chip" data-res-cost-filter="free" aria-pressed="false">Free only</button>
+          <button type="button" class="tier-chip" data-res-cost-filter="freemium" aria-pressed="false">Free tier</button>
+        </div>
+      </div>
+      <nav class="rh-jump" aria-label="Resource categories">
+        ${RESOURCE_HUB.map(c => `<button type="button" class="rh-jump-btn" data-res-jump="${c.id}">${cardIco(c.ico)}${escapeHtml(c.title)}<span>${c.items.length}</span></button>`).join('')}
+      </nav>
+      <p class="path-guide-note" id="resCount" role="status" aria-live="polite"></p>
+      ${RESOURCE_HUB.map(c => `
+        <section class="rh-cat" id="res-${c.id}" aria-labelledby="resTitle-${c.id}" tabindex="-1">
+          <div class="rh-cat-head">
+            <span class="rh-cat-ico">${cardIco(c.ico)}</span>
+            <div><h2 id="resTitle-${c.id}">${escapeHtml(c.title)}</h2><p>${escapeHtml(c.blurb)}</p></div>
+          </div>
+          <div class="rh-grid">${c.items.map(i => resourceCardHTML(c, i)).join('')}</div>
+        </section>`).join('')}
+      <p class="cg-empty" id="resEmpty" hidden>No resource matches that search. Try a broader word.</p>
+
+      <div class="rh-more">
+        <a class="rh-more-card" href="#/certs"><b>${cardIco('award')}Certification guide</b><span>${CERTS.length} certifications with prices, ladders and free certificates.</span></a>
+        <a class="rh-more-card" href="#/roadmap"><b>${cardIco('mapPin')}Career roadmaps</b><span>${CAREER_ROADMAPS.length} security roles, each with a four-stage plan.</span></a>
+        <a class="rh-more-card" href="#/interview"><b>${cardIco('chat')}Interview bank</b><span>Common security interview questions with model answers.</span></a>
+      </div>
+      <p class="tool-note cr-disclaimer">KashSec has no affiliation with these sites and is not paid for any listing. Pricing and free tiers change, so check each site's terms. Only practise on systems you own or platforms that give you permission.</p>
+    </section>`;
+
+  const search = document.getElementById('resSearch');
+  let cost = '';
+  const apply = () => {
+    const term = search.value.trim().toLowerCase();
+    let shown = 0;
+    app.querySelectorAll('.rh-cat').forEach(sec => {
+      let inCat = 0;
+      sec.querySelectorAll('.rh-card').forEach(card => {
+        const ok = (!term || card.dataset.search.includes(term)) && (!cost || card.dataset.cost === cost);
+        card.hidden = !ok;
+        if(ok) inCat++;
+      });
+      sec.hidden = inCat === 0;
+      shown += inCat;
+    });
+    const filtering = term || cost;
+    app.querySelector('.rh-starter').hidden = !!filtering;
+    document.getElementById('resCount').textContent = filtering ? `${shown} of ${all.length} resources shown.` : '';
+    document.getElementById('resEmpty').hidden = shown > 0;
+  };
+  search.addEventListener('input', apply);
+  app.querySelectorAll('[data-res-cost-filter]').forEach(b => b.addEventListener('click', () => {
+    cost = b.dataset.resCostFilter;
+    app.querySelectorAll('[data-res-cost-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  app.querySelectorAll('[data-res-jump]').forEach(b => b.addEventListener('click', () => {
+    const sec = document.getElementById('res-' + b.dataset.resJump);
+    if(sec.hidden){ search.value = ''; cost = ''; app.querySelectorAll('[data-res-cost-filter]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.resCostFilter === ''))); apply(); }
+    sec.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    sec.focus({preventScroll: true});
+  }));
+  apply();
   setupReveal();
 }
 
@@ -15412,7 +16244,10 @@ function roadmapRoleHTML(r){
         <p class="cr-role-sum">${escapeHtml(r.summary)}</p>
       </div>
     </div>
-    <div class="cr-facts">
+    <nav class="cr-subnav" aria-label="Sections of the ${escapeHtml(r.role)} roadmap">
+      ${[['crSecOverview','Overview'],['crSecCerts','Certifications'],['crSecStages','Four stages'],['crSecRes','Resources'],['crCompare','Compare fields']].map(([id, l]) => `<button type="button" class="cr-subnav-btn" data-cr-jump="${id}">${l}</button>`).join('')}
+    </nav>
+    <div class="cr-facts" id="crSecOverview">
       <div class="cr-fact"><h3>What you'll do</h3><ul>${r.day.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul></div>
       <div class="cr-fact"><h3>Job titles to search for</h3><div class="cr-tags">${r.titles.map(t => `<span class="cr-tag">${escapeHtml(t)}</span>`).join('')}</div></div>
       <div class="cr-fact"><h3>Where it leads next</h3><div class="cr-tags">${r.next.map(t => `<span class="cr-tag is-next">${escapeHtml(t)}</span>`).join('')}</div></div>
@@ -15425,7 +16260,7 @@ function roadmapRoleHTML(r){
       <h3 class="cr-free-title">${cardIco('award')}Free certificates to start with</h3>
       <div class="cr-res-grid">${r.freeCerts.map(k => FREE_CERTS[k]).filter(Boolean).map(freeCertCardHTML).join('')}</div>
     </div>` : ''}
-    <div class="cr-ladder" aria-label="Certification path for ${escapeHtml(r.role)}">
+    <div class="cr-ladder" id="crSecCerts" aria-label="Certification path for ${escapeHtml(r.role)}">
       <h3 class="cr-ladder-title">${cardIco('award')}Your certification path</h3>
       <p class="cr-ladder-sub">Pick one or two per stage, not all of them. Skills and projects get you hired; certifications get your CV past filters. Prices are approximate (USD list price, converted at about ₹94/$, checked November 2026) and vary by country, taxes and reseller, so confirm before you pay. Start with the free certificates further down.</p>
       <ol class="cr-ladder-steps">
@@ -15439,7 +16274,7 @@ function roadmapRoleHTML(r){
         }).join('')}
       </ol>
     </div>
-    <ol class="cr-stages">
+    <ol class="cr-stages" id="crSecStages">
       ${ROADMAP_STAGES.map((st, i) => {
         const stage = r.stages[st.key];
         const pct = roadmapStagePct(stage);
@@ -15483,8 +16318,8 @@ function roadmapRoleHTML(r){
         </li>`;
       }).join('')}
     </ol>
-    <div class="cr-resources">
-      <h3>${cardIco('book')}Free resources outside KashSec</h3>
+    <div class="cr-resources" id="crSecRes">
+      <h3>${cardIco('book')}Free resources outside KashSec <a class="cr-res-all" href="#/resources">See all ${RESOURCE_HUB.reduce((n, c) => n + c.items.length, 0)} →</a></h3>
       <div class="cr-res-grid">
         ${(r.resources || []).map(k => RES[k]).filter(Boolean).map(x => `
           <a class="cr-res" href="${x.url}" target="_blank" rel="noopener noreferrer">
@@ -15496,7 +16331,8 @@ function roadmapRoleHTML(r){
     ${orbitPrepHTML(`roadmap-${r.id}`, ORBIT_ROLE_FOR_ROADMAP[r.id], `Interviewing for ${r.role} roles`)}
     <div class="cr-cta">
       ${track ? `<a class="btn-amber" href="#/track/${track.id}">Follow the guided ${escapeHtml(r.role)} track →</a>` : ''}
-      <a class="btn-ghost" href="#/certs">Track your certifications</a>
+      <a class="btn-ghost" href="#/certs">Certification guide</a>
+      <a class="btn-ghost" href="#/resources">Free resources</a>
       <a class="btn-ghost" href="#/career-quiz">Not sure? Take the career-fit quiz</a>
     </div>
     <p class="tool-note cr-disclaimer">Certifications change: always check the provider's current exam objectives and price before you book. Nothing here is endorsed by any certification body.</p>`;
@@ -15527,6 +16363,43 @@ const ROADMAP_FAQ = [
   ['Is hacking legal?','Only with written permission, on systems you own, or on platforms built for it (labs, CTFs, bug bounty programmes within scope). Testing anything else is a crime in most countries, even "just to look". Path 01 covers the rules.'],
   ['Am I too young or too old to start?','Neither. Students start at school, and people switch into security in their 30s, 40s and later. Employers care what you can do and how you communicate.']
 ];
+
+/* How the fields compare at a glance: how much programming each needs day
+   to day, and whether it is realistic as a first security job. */
+const ROADMAP_COMPARE = {
+  soc:['Some','First job'], pentest:['Some','Second job'], appsec:['Heavy','First job for developers'], bugbounty:['Some','Side income'],
+  cloud:['Some','Second job'], dfir:['Some','Second job'], netsec:['Light','First job from IT'], threatintel:['Light','Second job'],
+  malware:['Heavy','Second job'], ai:['Some','Second job'], grc:['None','First job'], ot:['Light','First job for engineers'],
+  detection:['Some','Second job'], vulnmgmt:['Light','First job'], redteam:['Heavy','Senior'], mobile:['Some','Second job'],
+  devsecops:['Heavy','First job from DevOps'], iam:['Light','First job'], architect:['Light','Senior'], aisec:['Heavy','Second job'],
+  privacy:['None','First job'], threathunter:['Some','Second job'], vulnresearch:['Heavy','Second job'], awareness:['None','First job']
+};
+function roadmapCompareHTML(chosenId){
+  const groupLabel = Object.fromEntries(ROADMAP_GROUPS);
+  return `
+    <div class="cr-compare" id="crCompare">
+      <h2 class="cr-sec-title">${cardIco('chart')}Compare all ${CAREER_ROADMAPS.length} fields</h2>
+      <p class="cr-sec-lead">A quick way to shortlist. "Coding" is how much programming the job needs day to day; "Typical start" is whether people usually get it as a first security job or move into it later.</p>
+      <div class="cr-compare-wrap" role="region" aria-label="Career field comparison" tabindex="0">
+        <table class="cr-compare-table">
+          <thead><tr><th scope="col">Field</th><th scope="col">Area</th><th scope="col">Coding</th><th scope="col">Typical start</th><th scope="col">First certifications</th></tr></thead>
+          <tbody>
+            ${CAREER_ROADMAPS.map(r => {
+              const [coding, start] = ROADMAP_COMPARE[r.id] || ['–','–'];
+              const certs = [...r.stages.foundations.certs, ...r.stages.core.certs].slice(0, 2).map(id => CERTS.find(c => c.id === id)).filter(Boolean);
+              return `<tr${r.id === chosenId ? ' class="is-current"' : ''}>
+                <th scope="row"><button type="button" class="cr-compare-role" data-compare-role="${r.id}"><span class="cr-compare-ico">${cardIco(r.ico)}</span>${escapeHtml(r.role)}</button></th>
+                <td>${escapeHtml(groupLabel[r.group] || '')}</td>
+                <td><span class="cr-coding" data-coding="${coding.toLowerCase()}">${coding}</span></td>
+                <td>${escapeHtml(start)}</td>
+                <td>${certs.map(c => escapeHtml(certShortName(c))).join(', ')}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
 
 function roadmapGuideTopHTML(){
   return `
@@ -15698,6 +16571,7 @@ function renderCareerRoadmap(){
       <div class="cr-detail" id="crDetail" role="tabpanel" aria-labelledby="crTab-${chosen.id}" tabindex="-1">
         ${roadmapRoleHTML(chosen)}
       </div>
+      ${roadmapCompareHTML(chosen.id)}
       ${roadmapGuideBottomHTML()}
     </section>
     <section class="sec cr-course">
@@ -15707,6 +16581,12 @@ function renderCareerRoadmap(){
 
   const tabs = [...app.querySelectorAll('.cr-branch')];
   const detail = document.getElementById('crDetail');
+  detail.addEventListener('click', e => {
+    const b = e.target.closest('[data-cr-jump]');
+    if(!b) return;
+    const t = document.getElementById(b.dataset.crJump);
+    if(t) window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - 140, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
   const select = (id, focus) => {
     const r = CAREER_ROADMAPS.find(x => x.id === id);
     if(!r) return;
@@ -15724,6 +16604,12 @@ function renderCareerRoadmap(){
     history.replaceState(null, '', `#/roadmap/${id}`);
     syncDocTitle();
   };
+  app.querySelectorAll('[data-compare-role]').forEach(b => b.addEventListener('click', () => {
+    select(b.dataset.compareRole);
+    app.querySelectorAll('.cr-compare-table tr').forEach(tr => tr.classList.toggle('is-current', !!tr.querySelector(`[data-compare-role="${b.dataset.compareRole}"]`)));
+    const top = detail.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }));
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => {
       select(t.dataset.role);
