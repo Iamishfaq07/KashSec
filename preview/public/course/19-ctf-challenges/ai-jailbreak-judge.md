@@ -55,4 +55,4 @@ This challenge demonstrates something genuinely important about jailbreak defens
 Memorizing "roleplay framing" and "fiction framing" as two jailbreak techniques is far less valuable than internalizing the underlying pattern: jailbreaks work by reframing a request so it no longer pattern-matches against whatever specific defense was built, while still ultimately extracting the same information or behavior. When testing any AI system, the real skill is generating <em>novel</em> framings, not replaying known ones — because known ones are exactly what a well-tested system has already been hardened against.
 :::
 
-**Next up →** [Crypto — Small Primes, Big Problem](#/lesson/19-ctf-challenges/crypto-weak-rsa)
+**Next up →** [AI — The Invisible Image](#/lesson/19-ctf-challenges/ai-markdown-exfil)

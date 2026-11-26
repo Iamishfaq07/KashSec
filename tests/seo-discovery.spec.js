@@ -43,7 +43,7 @@ try{
   const c=await context({javaScriptEnabled:false}),p=await c.newPage();
   await p.goto(BASE+'/');await p.locator('[data-home-static]').waitFor();
   assert.equal(await p.locator('[data-home-static] a[href^="/lesson/"][href$="/"]').count(),30);
-  assert.ok((await p.locator('main').innerText()).includes('492'));
+  assert.ok((await p.locator('main').innerText()).includes('507'));
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await p.getByRole('link',{name:'AI tool authorization lab',exact:true}).click();
   assert.ok((await p.locator('main').innerText()).includes('agent_tool_allowed'));

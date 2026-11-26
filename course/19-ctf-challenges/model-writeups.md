@@ -186,4 +186,4 @@ A strong write-up is short on narrative and long on evidence. Summarise the goal
 - [Python hmac module](https://docs.python.org/3/library/hmac.html) — including why `compare_digest` is used for comparing signatures
 ???
 
-**Explore more →** [Back to all paths](#/course) · [Your progress & certificate](#/progress)
+**Next up →** [AI Write-ups: Four Complete Solutions](#/lesson/19-ctf-challenges/ai-writeups)

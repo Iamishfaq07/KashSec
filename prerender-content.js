@@ -536,6 +536,36 @@ export const TOOL_CONTENT = {
     ],
     related: ['dhvisualizer', 'webhookforge-lab', 'racecondition-lab', 'entropy'],
   },
+  hiddentext: {
+    intent: 'detect hidden prompt injection invisible unicode text scanner',
+    intro: 'Prompt injection often hides where people do not look: zero-width characters, Unicode tag characters that encode a whole sentence invisibly, HTML comments, white-on-white text and image links that carry data. An AI model reads all of it. This scanner shows you what is there before you hand content to an AI tool or merge an AI rules file.',
+    steps: ['Paste text, HTML, Markdown or the contents of a rules file into the box, or load the sample.', 'Read the findings, sorted by severity, with the line each was found on.', 'Use the revealed text, where invisible characters appear as ⟦U+…⟧ markers, to see exactly where they sit.'],
+    notes: [
+      { h: 'Unicode tag characters', p: 'Characters in the U+E0000 block mirror ASCII but render as nothing. Attackers have used them to smuggle full instructions into text that looks empty. The scanner decodes them back to readable text.' },
+      { h: 'Bidirectional controls', p: 'Characters such as U+202E reverse how text is displayed, so code or instructions can read differently from how they are processed. The Trojan Source research showed this against code review.' },
+      { h: 'A clean scan is not a guarantee', p: 'Instructions can be written in plain, visible language. Use this to catch what review misses, and still treat external content as untrusted.' },
+    ],
+    faq: [
+      { q: 'Is my text uploaded anywhere?', a: 'No. The scan runs in your browser and nothing is sent to a server.' },
+      { q: 'Why scan AI rules files?', a: 'Coding assistants follow instruction files in a repository. Researchers have shown hidden Unicode in these files steering assistants to insert malicious code, while the file looked normal in an editor.' },
+    ],
+    related: ['pkgcheck', 'outputexfil-lab', 'indirect-injection-lab', 'regex'],
+  },
+  pkgcheck: {
+    intent: 'check package name typosquatting slopsquatting hallucinated package',
+    intro: 'AI coding assistants sometimes recommend packages that do not exist, and attackers register those names with malicious code: slopsquatting. Typosquats such as one-letter misspellings of popular packages are an older version of the same trick. This checker flags names that look like either before you install anything.',
+    steps: ['Choose PyPI or npm.', 'Paste package names, one per line, from an assistant\'s suggestion, a README or a requirements file.', 'Read each verdict and open the registry link for anything not marked green.'],
+    notes: [
+      { h: 'Lookalikes of popular names', p: 'A name one or two characters away from a very popular package is a classic typosquat. Treat it as malicious until proven otherwise.' },
+      { h: 'Popular name plus a generic word', p: 'Names such as pandas-validator-pro or flask-jwt-securelogin are the shape AI assistants invent. Check the publisher, first release date and download history.' },
+      { h: 'Offline by design', p: 'The check compares against a built-in list and makes no network requests, so it cannot confirm that a package exists. The registry link does that.' },
+    ],
+    faq: [
+      { q: 'How common are hallucinated packages?', a: 'A 2024 study of 16 code-generating models found around one in five recommended packages did not exist, and many of those names recurred across runs, which is what makes them worth registering.' },
+      { q: 'What else should I check before installing?', a: 'Who publishes it, when it was first released, how many maintainers and downloads it has, whether it links a real source repository, and whether a well-known alternative exists. Use lockfiles and pin versions.' },
+    ],
+    related: ['hiddentext', 'sbomcheck', 'clouddockersecrets-lab', 'codereview'],
+  },
 };
 
 /*
@@ -1236,5 +1266,50 @@ export const LAB_CONTENT = {
       { q: 'Is this in the OWASP Top 10 for LLM applications?', a: 'Yes. It is the defence for LLM06 Excessive Agency, and it limits the damage of LLM01 Prompt Injection when filtering fails.' },
     ],
     related: ['agentic-risk', 'indirect-injection', 'prompt-injection', 'stride-tool'],
+  },
+  outputexfil: {
+    intent: 'markdown image exfiltration llm prompt injection data leak lab',
+    intro: 'An AI assistant with no tools can still leak private data, because the chat window renders what it writes. A Markdown image is fetched as soon as it is displayed, so an injected instruction that puts private text into an image URL sends it to the attacker with no click. This is the pattern behind EchoLeak in Microsoft 365 Copilot.',
+    steps: ['Watch all four leak attempts succeed under the default renderer.', 'Choose which images render, whether their query strings survive, and how links are shown.', 'Keep both legitimate replies working, stop all four leaks, and keep the workspace token out of the model\'s context.'],
+    notes: [
+      { h: 'Rendering is an action', p: 'Every image the browser loads is a network request to a URL the model chose. If an attacker can influence the model, they can choose that URL.' },
+      { h: 'Allowlists need care', p: 'An allowlisted domain that redirects can carry data onward. Stripping query strings or proxying images through your own server closes that gap.' },
+      { h: 'Remove the secret, not just the leak', p: 'Data the model never sees cannot be exfiltrated. Keep tokens and other users\' data out of the context window.' },
+    ],
+    faq: [
+      { q: 'Does a Content Security Policy stop this?', a: 'A strict img-src directive stops the browser loading images from domains you did not allow. It is an excellent backstop, but if an allowed domain redirects, data can still leave, as EchoLeak showed.' },
+      { q: 'Are links as dangerous as images?', a: 'Links need a click, so they are not zero-click, but a helpful-looking link in a trusted assistant\'s reply gets clicked often. Show the real destination and strip query strings on unknown domains.' },
+    ],
+    related: ['agentpermissions', 'indirect-injection', 'hiddentext-tool', 'prompt-injection'],
+  },
+  memorygate: {
+    intent: 'ai agent long term memory poisoning defence lab',
+    intro: 'Assistants with long-term memory save facts and preferences that are loaded into every future chat. If a document, email or tool result can make the model save something, an attacker can plant a permanent instruction. This lab practises the rules a memory write gate should enforce in code.',
+    steps: ['Read each of the nine proposed memories and the source that triggered it.', 'Choose Allow, Ask the user, or Reject for each one.', 'Check your decisions and read why each answer is right.'],
+    notes: [
+      { h: 'Only the user creates memories', p: 'Writes triggered by documents, emails, web pages or tool results are how memory poisoning happens. The application knows the real trigger, so enforce this at the memory tool, not in the prompt.' },
+      { h: 'Recipients and links need confirmation', p: 'A memory that changes where data goes, such as a new email address, should be confirmed by the user even when they asked for it.' },
+      { h: 'Memory never grants permissions', p: 'Permissions belong in visible, revocable settings. A memory that says the assistant may act without asking is exactly what an attacker would try to plant.' },
+    ],
+    faq: [
+      { q: 'Is memory poisoning a real attack?', a: 'Yes. Researchers have shown indirect prompt injection writing false memories into a major assistant\'s long-term memory, which then shaped later conversations. The OWASP agentic risk list includes memory and context poisoning.' },
+      { q: 'How do you investigate a poisoned memory?', a: 'Record provenance (session, turn and trigger) for every memory. Then you can trace a suspicious entry back to the document that planted it, as in the CTF challenge Remember Me.' },
+    ],
+    related: ['agentpermissions', 'outputexfil', 'indirect-injection', 'agentic-risk'],
+  },
+  logtriage: {
+    intent: 'prompt injection in logs ai soc analyst triage lab',
+    intro: 'Security teams increasingly ask AI assistants to summarise alerts, but logs are full of attacker-written text: user agents, URLs, usernames and email subjects. An instruction hidden in one of those fields can talk the assistant into calling an attack benign. In this lab you check an AI verdict against the evidence.',
+    steps: ['Read the AI summary and the eight log lines behind it.', 'Tick the line that tries to instruct the AI.', 'Choose a verdict and the trusted source that would confirm or refute the "authorised test" claim, then check your triage.'],
+    notes: [
+      { h: 'Logs are attacker input', p: 'Any field a client controls can carry instructions to an AI system that reads it. Treat log content as data, and treat instruction-like text in a log field as an indicator of attack.' },
+      { h: 'AI may escalate, not dismiss', p: 'Let an assistant raise priority and add context, but never close or downgrade an alert without a human and evidence from a trusted source.' },
+      { h: 'Verify claims outside the data', p: 'A pen-test claim must be checked against the change or test schedule, which the attacker cannot write to, not against the log that made the claim.' },
+    ],
+    faq: [
+      { q: 'Can better prompts prevent log injection?', a: 'Delimiting log content and telling the model to treat it as data helps, but does not remove the risk. The reliable controls are outside the model: limits on what its verdict can do and human review of downgrades.' },
+      { q: 'Where else does this apply?', a: 'Anywhere an AI reads attacker-controlled text for a security decision: phishing triage reading email subjects, malware triage reading file names, and ticket bots reading customer messages.' },
+    ],
+    related: ['loganalysis', 'agentpermissions', 'hiddentext-tool', 'logparser-tool'],
   },
 };

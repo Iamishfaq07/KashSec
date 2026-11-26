@@ -70,3 +70,5 @@ Source review: 30 October 2026. The release-gate examples are KashSec teaching d
 ???refs
 - [NIST NICE Framework overview](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/about) — describing capabilities through tasks, knowledge, and skills.
 - [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) — risk categories that help select evaluation scenarios.
+
+**Next up →** [Agent Memory & Context Poisoning](#/lesson/18-ai-security/agent-memory-poisoning)
