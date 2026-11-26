@@ -80,9 +80,9 @@ try{
   await test('AI path ZIP includes all new lessons and the exact expert policy exercise',async page=>{
     await page.goto(BASE+'/lesson/18-ai-security/',{waitUntil:'domcontentloaded'});await page.locator('#downloadPackBtn').waitFor();
     const pending=page.waitForEvent('download');await page.locator('#downloadPackBtn').click();const download=await pending;
-    const files=entries(fs.readFileSync(await download.path()));assert.equal(files.size,28);
+    const files=entries(fs.readFileSync(await download.path()));assert.equal(files.size,37);
     assert.equal(files.get('expert_security_lab.py'),fs.readFileSync(path.join(root,'downloads/expert_security_lab.py'),'utf8'));
-    for(const id of ['mcp-tool-authorization','rag-tenant-isolation','ai-security-release-gates'])assert.ok([...files.keys()].some(name=>name.endsWith('-'+id+'.md')));
+    for(const id of ['mcp-tool-authorization','rag-tenant-isolation','ai-security-release-gates','agent-memory-poisoning','llm-output-handling','ai-incident-response'])assert.ok([...files.keys()].some(name=>name.endsWith('-'+id+'.md')));
     assert.match(files.get('00-index.md'),/expert_security_lab.py/);
   });
   await test('HTML practice-file errors block the ZIP, and a fresh retry produces a complete pack',async page=>{
