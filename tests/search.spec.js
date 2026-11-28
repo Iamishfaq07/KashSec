@@ -19,6 +19,7 @@ const t = (name, pass, detail) => (pass ? ok : bad).push(`${name}${detail ? ` â€
 const br = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ctx = await br.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
 await ctx.addInitScript(() => {
+  if (window !== window.top) return;
   if (localStorage.getItem('kashsec_state_v1') === null) {
     localStorage.setItem('kashsec_state_v1', JSON.stringify({tourDone: true, tourSeen: true}));
   }

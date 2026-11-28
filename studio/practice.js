@@ -82,7 +82,52 @@ function sigmaHits(rule) {
   }).map(event => event.id);
 }
 
+const MOBILE_FILES = [
+  { path: 'files/session.cache', kind: 'session', purpose: 'Sign-in state', cloud: false, transfer: false },
+  { path: 'prefs/display.xml', kind: 'preference', purpose: 'Theme and display preferences', cloud: true, transfer: true },
+  { path: 'files/draft.txt', kind: 'private-draft', purpose: 'Private field notes', cloud: false, transfer: false }
+];
+
+function mobileBackupAllows(rule, file) {
+  return rule === 'all' || (rule === 'preferences-only' && file.kind === 'preference');
+}
+
+function checkMobileStorage(policy = {}) {
+  const results = [];
+  for (const [channel, label] of [['cloud', 'Cloud restore'], ['transfer', 'Device transfer']]) {
+    for (const file of MOBILE_FILES) {
+      const got = mobileBackupAllows(policy?.[channel], file);
+      const validRule = ['all', 'none', 'preferences-only'].includes(policy?.[channel]);
+      results.push({
+        id: `${channel}-${file.kind}`, title: `${label}: ${file.path}`,
+        pass: validRule && got === file[channel],
+        why: file[channel] ? 'Keep the harmless display preference after restore.' : 'This private file should stay on the original device.'
+      });
+    }
+  }
+  results.push({ id: 'session', title: 'Session cache contains no reusable credential',
+    pass: policy?.session === 'handle', why: 'Store only a non-secret handle here. Restored state cannot sign in by itself.' });
+  return tally(results);
+}
+
+const mobileRuleOptions = [['all', 'Include all listed files'], ['none', 'Include none'], ['preferences-only', 'Include the display preference only']];
+
 export const PRACTICE_LABS = [
+  {
+    id: 'mobile-storage', title: 'Mobile backup policy review', minutes: 15,
+    summary: 'Repair a fictional Android app’s cloud backup and device transfer policies. Keep display settings available without restoring private drafts or reusable credentials.',
+    skillId: 'mobile.storage.backup', mode: 'policy',
+    preparation: { href: '#/lesson/13-mobile-security/insecure-data-storage', title: 'Secure storage and backup boundaries' },
+    evidence: MOBILE_FILES.map(({ path, purpose }) => ({ path, purpose })),
+    limits: 'The check applies separate policies to three synthetic inventory entries. It does not parse Android XML, inspect a phone, or verify encryption, restore behavior or Keystore hardware.',
+    fields: [
+      { name: 'cloud', label: 'Cloud backup selection', options: mobileRuleOptions },
+      { name: 'transfer', label: 'Device transfer selection', options: mobileRuleOptions },
+      { name: 'session', label: 'What the session cache contains', options: [['credential', 'Reusable credential'], ['handle', 'Non-secret handle only']] }
+    ],
+    secureInput: { cloud: 'preferences-only', transfer: 'preferences-only', session: 'handle' },
+    vulnerableInput: { cloud: 'all', transfer: 'all', session: 'credential' }, check: checkMobileStorage
+  },
   {
     id: 'http',
     title: 'HTTP request inspector',
@@ -289,7 +334,7 @@ export const LAB_ROADMAP = [
   { n: 13, title: 'MCP tool permission', status: 'existing', href: '#/cybercity/agent', note: 'Northbridge assistant boundary, plus the downloadable expert lab.' },
   { n: 14, title: 'RAG isolation', status: 'shipped', href: '#/practice/rag', note: 'Tenant filter and document-as-data. The expert lab is the longer Python exercise.' },
   { n: 15, title: 'Agent memory', status: 'shipped', href: '#/practice/memory', note: 'Who may write memory, and who may read it.' },
-  { n: 16, title: 'Secure mobile storage review', status: 'specified', href: '#/lesson/11-web-security/jwt-advanced-lab', note: 'Not shipped as an interactive lab. There is no mobile runtime in this static app. Read the token lesson, and do not treat a browser demo as a phone’s keystore.' },
+  { n: 16, title: 'Secure mobile storage review', status: 'shipped', href: '#/practice/mobile-storage', note: 'Synthetic Android inventory, cloud backup and device transfer checks. No phone or Keystore access.' },
   { n: 17, title: 'Threat modeling studio', status: 'existing', href: '#/tools/stride', note: 'The STRIDE worksheet exports Markdown. It does not score a model for you.' },
   { n: 18, title: 'Pentest reporting capstone', status: 'existing', href: '#/cybercity/report', note: 'The Northbridge case note. Unrun desks stay blank.' }
 ];
@@ -332,6 +377,10 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  'mobile-storage': {
+    hint: 'Treat cloud restore and device transfer independently. Keep the display preference usable and leave private or authentication data out of both paths.',
+    debrief: 'Both restore paths preserve the display preference while excluding private data. On a real release, verify the actual files restored on each supported platform version.'
+  },
   http: {
     hint: '200, 401, 403, and 404 are different claims. 401 is about identity. 403 is about permission.',
     debrief: 'You can now say what the server claimed. You still have not proved the authorization check was correct.'

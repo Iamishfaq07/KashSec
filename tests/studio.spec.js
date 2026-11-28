@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 import { validatePractice, gradeLab, labById, practiceEvidence, foundationFor } from '../studio/practice.js';
 import {
   CERT_TRACKS, PENTEST_EXCHANGE, RESEARCH, SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, SKILLS, SOC_EVENTS, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
-  buildStudyPlan, buildStartRoute, careerGaps, coachAnswer, esc, explainNext, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, reviewQueue, scoreTrack, shiftQueue, studioPages, validateStudio
+  buildStudyPlan, buildStartRoute, careerGaps, coachAnswer, coverage, esc, explainNext, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, reviewQueue, scoreTrack, shiftQueue, studioPages, summarizeCareerSkills, validateStudio
 } from '../studio/model.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,13 +44,40 @@ assert.ok(open.results.some(result => result.id === 'spoof-role' && result.pass 
 const track = CERT_TRACKS.find(item => item.id === 'security-plus');
 const perfect = Object.fromEntries(track.questions.map(question => [question.id, question.answer]));
 assert.equal(scoreTrack(track, perfect).correct, track.questions.length);
-assert.equal(scoreTrack(track, { 'secplus.q1': 0 }).missed.length > 0, true);
+const [firstQuestion] = track.questions;
+const partial = scoreTrack(track, { [firstQuestion.id]: firstQuestion.answer });
+assert.equal(partial.missed.length, 0);
+assert.equal(partial.unanswered, track.questions.length - 1);
+assert.equal(scoreTrack(track, { [firstQuestion.id]: firstQuestion.choices.length }).unanswered, track.questions.length);
+assert.equal(scoreTrack(track, null).unanswered, track.questions.length);
+const [firstObjective, secondObjective, thirdObjective] = track.objectives;
+const coverageResult = coverage(track, { [firstObjective.id]: 'constructor', [secondObjective.id]: ['practiced'], [thirdObjective.id]: 'demonstrated' });
+assert.equal(coverageResult.touched, 1);
+assert.equal(coverageResult.demonstrated, 1);
+assert.equal(coverage(track, null).touched, 0);
 
 const plan = buildStudyPlan(track, { minutesPerDay: 30, start: '2026-11-18', examDate: '2026-11-19', today: '2026-11-18' });
 assert.ok(plan.days.length > 1);
 assert.equal(plan.overflowsExam, true);
 assert.equal(plan.days[0].date, '2026-11-18');
 assert.equal(localISODate(new Date(2026, 10, 18, 1, 15)), '2026-11-18');
+const long = { id: 'fixture', objectives: [{ id: 'session', minutes: 90 }] };
+const dates = { today: '2028-02-28', start: '2028-02-28', minutesPerDay: 15 };
+const chunks = buildStudyPlan(long, { ...dates, weekdays: [1, 2], examDate: '2028-03-14' });
+assert.deepEqual(chunks.days.map(day => day.date), ['2028-02-28','2028-02-29','2028-03-06','2028-03-07','2028-03-13','2028-03-14']);
+assert.ok(chunks.days.every(day => day.minutes === 15 && !day.overload));
+assert.equal(chunks.totalMinutes, 90);
+assert.equal(chunks.overflowsExam, false);
+assert.equal(buildStudyPlan(long, { ...dates, weekdays: [1, 2], examDate: '2028-03-13' }).overflowsExam, true);
+const dst = buildStudyPlan(long, { ...dates, start: '2026-10-31', today: '2026-10-31' });
+assert.deepEqual(dst.days.slice(0, 3).map(day => day.date), ['2026-10-31', '2026-11-01', '2026-11-02']);
+const indivisible = buildStudyPlan({ ...long, objectives: [{ ...long.objectives[0], indivisible: true }] }, dates);
+assert.equal(indivisible.days.length, 1);
+assert.equal(indivisible.days[0].overload, true);
+for (const patch of [{ weekdays: [] }, { weekdays: [8] }, { minutesPerDay: 15.25 }, { examDate: '2027-02-28' }, { examDate: '2028-02-30' }, { start: 'bad' }]) {
+  assert.throws(() => buildStudyPlan(long, { ...dates, ...patch }), RangeError);
+}
+assert.throws(() => buildStudyPlan({ ...long, objectives: [{ id: 'bad', minutes: 1.5 }] }, dates), RangeError);
 
 const first = explainNext([]);
 assert.equal(first.skill.id, 'foundations.cia');
@@ -100,10 +127,10 @@ assert.equal(practiceEvidence({ oauth: { ran: true, input: oauth.vulnerableInput
 assert.equal(practiceEvidence({ oauth: { ran: true, input: oauth.secureInput } })[0].level, 'auto-verified');
 const downloaded = JSON.parse(passportJson({ mastered: ['foundations.cia'] }));
 assert.match(downloaded.limitation, /Not a certificate/);
-assert.equal(downloaded.careerGaps.length, 21);
+assert.equal(downloaded.careerGaps.length, 24);
 assert.equal(downloaded.careerGaps.find(item => item.id === 'soc').have, 1);
-assert.equal(downloaded.careerGaps.find(item => item.id === 'mobile').total, 0);
-assert.match(passportMarkdown({ mastered: ['foundations.cia'] }), /no starter skill is mapped/);
+assert.equal(downloaded.careerGaps.find(item => item.id === 'mobile').total, 2);
+assert.match(passportMarkdown({ mastered: ['foundations.cia'] }), /Mobile Security Tester: 0 of 2 mapped/);
 for (const skill of SKILLS) {
   for (const lesson of skill.lessons) {
     assert.ok(fs.existsSync(path.join(root, 'course', lesson.path, `${lesson.id}.md`)), `${skill.id} lesson ${lesson.id}`);
@@ -143,11 +170,24 @@ for (const page of studioPages()) {
   assert.ok(html.includes('ca-pub-7042949574293510'), page.file);
 }
 const gaps = careerGaps(['foundations.cia']);
-assert.equal(gaps.length, 21);
+const roadmap = app.match(/const CAREER_ROADMAPS = \[([\s\S]*?)\n\];/)[1];
+const roadmapIds = [...roadmap.matchAll(/^    id:'([^']+)', role:/gm)].map(match => match[1]);
+assert.equal(roadmapIds.length, 24);
+assert.deepEqual(gaps.map(role => role.id).sort(), roadmapIds.sort());
+const mobile = labById('mobile-storage');
+assert.equal(gradeLab(mobile, mobile.secureInput).passedCount, 7);
+assert.equal(gradeLab(mobile, { ...mobile.secureInput, transfer: 'all' }).passedCount, 5);
+assert.equal(gradeLab(mobile, { ...mobile.secureInput, cloud: 'none' }).passedCount, 6);
+assert.equal(gradeLab(mobile, { ...mobile.secureInput, cloud: 'unknown' }).passedCount, 4);
+assert.equal(gradeLab(mobile, { ...mobile.secureInput, session: 'credential' }).passedCount, 6);
+assert.equal(summarizeCareerSkills([], new Set()).mapping, 'unmapped');
+assert.equal(summarizeCareerSkills(['unknown.skill'], new Set(['unknown.skill'])).have, 0);
+assert.equal(summarizeCareerSkills(['unknown.skill', 'foundations.cia'], new Set(['foundations.cia'])).mapping, 'partial');
+assert.equal(gaps.length, 24);
 assert.equal(gaps.find(item => item.id === 'soc').have, 1);
 assert.equal(gaps.find(item => item.id === 'aisec').have, 0);
-assert.equal(gaps.find(item => item.id === 'mobile').total, 0);
-assert.equal(new Set(gaps.map(item => item.id)).size, 21);
+assert.equal(gaps.find(item => item.id === 'mobile').total, 2);
+assert.equal(new Set(gaps.map(item => item.id)).size, 24);
 for (const experience of ['beginner', 'some', 'experienced']) {
   for (const goal of ['unsure', 'pentest', 'soc', 'appsec', 'cloud', 'ai', 'cert', 'grc']) {
     const route = buildStartRoute({ experience, goal, minutes: 15 });

@@ -6,11 +6,13 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8000';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const context = await browser.newContext({ viewport: { width: 320, height: 800 }, serviceWorkers: 'block' });
 context.setDefaultTimeout(15000);
+await context.route('**/*', route => new URL(route.request().url()).origin === new URL(BASE).origin ? route.continue() : route.abort());
 await context.addInitScript(() => {
   if (window !== window.top) return;
   localStorage.setItem('kashsec_state_v1', JSON.stringify({ tourSeen: true, tourDone: true }));
 });
 const page = await context.newPage();
+await page.clock.setFixedTime(new Date('2026-11-18T12:00:00Z'));
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 try {
@@ -25,6 +27,26 @@ try {
   await page.getByText('This plan runs past the exam date').waitFor();
   await page.reload();
   await page.getByText('This plan runs past the exam date').waitFor();
+  for (const day of await page.locator('#ksPlan input[name="weekday"]').all()) await day.uncheck();
+  await page.getByRole('button', { name: 'Rebuild plan' }).click();
+  await page.getByText('Choose at least one valid study day.').waitFor();
+  await page.reload();
+  await page.getByText('This plan runs past the exam date').waitFor();
+  for (const day of await page.locator('#ksPlan input[name="weekday"]').all()) {
+    if (await day.getAttribute('value') !== '3') await day.uncheck();
+  }
+  await page.getByRole('button', { name: 'Rebuild plan' }).click();
+  await page.reload();
+  await page.locator('#ksPlan input[name="weekday"][value="3"]').waitFor();
+  assert.equal(await page.locator('#ksPlan input[name="weekday"]:checked').count(), 1);
+  assert.equal(await page.locator('#ksPlan input[name="weekday"]:checked').inputValue(), '3');
+  const plannedDates = await page.locator('.ks-days time').evaluateAll(days => days.map(day => day.dateTime));
+  assert.ok(plannedDates.length > 0);
+  assert.ok(plannedDates.every(date => new Date(`${date}T00:00:00Z`).getUTCDay() === 3));
+  await page.locator('input[name="secplus.q1"][value="0"]').check();
+  await page.getByRole('button', { name: 'Check answers' }).click();
+  assert.match(await page.locator('#ksQuizResult').innerText(), /3 unanswered/);
+  assert.doesNotMatch(await page.locator('#ksQuizResult').innerText(), /Every answer matched/);
   await page.locator('input[name="secplus.q1"][value="0"]').check();
   await page.locator('input[name="secplus.q2"][value="1"]').check();
   await page.locator('input[name="secplus.q3"][value="0"]').check();
@@ -127,6 +149,21 @@ try {
   assert.equal(await page.locator('#ksPractice select[name="ok"]').inputValue(), 'missing');
   await page.getByText('Expert hides the hint').waitFor();
 
+  await page.goto(BASE + '/practice/mobile-storage/');
+  await page.getByRole('heading', { name: 'Synthetic inventory' }).waitFor();
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  assert.match(await page.locator('#ksPracticeResult').innerText(), /2 of 7 checks match/);
+  await page.getByLabel('Cloud backup selection').selectOption('preferences-only');
+  await page.getByLabel('Device transfer selection').selectOption('preferences-only');
+  await page.getByLabel('What the session cache contains').selectOption('handle');
+  await page.getByRole('button', { name: 'Run checks' }).press('Enter');
+  await page.getByText('All 7 checks passed.', { exact: false }).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await page.reload();
+  await page.getByText('All 7 checks passed.', { exact: false }).waitFor();
+  await page.getByRole('button', { name: 'Reset this lab' }).click();
+  await page.getByText('Run the checks before the expected answers are shown.').waitFor();
+
   await page.goto(BASE + '/foundations/');
   await page.getByRole('heading', { name: 'The CIA triad', level: 2 }).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
@@ -160,7 +197,7 @@ try {
   await page.getByText('This is next because you marked Confidentiality').waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   assert.deepEqual(errors, []);
-  console.log('PASS: CertLab plan, formative check, invoice repair, research filter, and skills recommendation.');
+  console.log('PASS: CertLab weekdays and formative review, mobile policy fail/pass/reset/reload, Northbridge desks, research filter, and skills recommendation.');
 } finally {
   await browser.close();
 }

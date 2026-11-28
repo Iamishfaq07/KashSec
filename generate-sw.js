@@ -30,8 +30,8 @@ for (const p of PATHS) {
 }
 
 const shellUrls = [
+  // Cloudflare redirects /index.html to /. Cache one canonical shell key.
   './',
-  'index.html',
   'styles.css',
   'app.js',
   'quizzes.js',
@@ -268,7 +268,8 @@ async function canonicalNavigation(request, event) {
   // Offline, the cached app shell can render their route from the pathname
   // and fetch the lesson Markdown from the content cache. index.html has a
   // root base URL so its assets still resolve at nested lesson paths.
-  return (await caches.match('index.html')) || response;
+  const shell = await caches.open(SHELL_CACHE);
+  return (await shell.match('./')) || response;
 }
 
 self.addEventListener('fetch', event => {
@@ -289,7 +290,7 @@ self.addEventListener('fetch', event => {
       .some(prefix => url.pathname === prefix || url.pathname.startsWith(prefix));
     const isCoursePage = ['/lesson/', '/labs/', '/tools/', '/expert-labs/'].some(prefix => url.pathname.startsWith(prefix));
     const pagePath = url.pathname.endsWith('.html') ? url.pathname.slice(0, -5) : url.pathname;
-    const isStandalonePage = ['/about', '/contact', '/privacy', '/terms', '/faq', '/practice', '/exam'].includes(pagePath);
+    const isStandalonePage = ['/index', '/about', '/contact', '/privacy', '/terms', '/faq', '/practice', '/exam'].includes(pagePath);
     const isCanonicalPage = request.mode === 'navigate' && (isStudioPage || isCoursePage || isStandalonePage);
     event.respondWith(isCanonicalPage ? canonicalNavigation(request, event) :
       staleWhileRevalidate(request, isLesson || resource ? CONTENT_CACHE : SHELL_CACHE, event, isLesson ? {lesson:true} : resource));

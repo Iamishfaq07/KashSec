@@ -124,6 +124,9 @@ KashSec Academy is built and maintained by **Ishfaq** — connect or send feedba
 
 The site auto-deploys to **Cloudflare Workers** from `main`. Generated pages are committed and served as static files at [kashsec.com](https://kashsec.com/). Lesson, lab, and tool links use canonical paths such as `/lesson/03-linux/terminal-basics`. Existing Vercel URLs redirect to their corresponding pages, and the app resolves older `#/lesson/...` links.
 
+Use the [2027 implementation tracker](IMPLEMENTATION_TRACKER_2027.md) to resume release work. The [verification log](docs/expansion-2027/verification.md) gives the local Wrangler command for checking canonical routes, private authoring files and offline startup. New public routes or root assets must have a matching `.assetsignore` exception.
+
+
 ## ☁️ Optional cloud sync
 
 Progress, bookmarks, notes, and quiz scores live in `localStorage` by
