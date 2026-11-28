@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 const BASE = process.env.BASE || "http://127.0.0.1:8000";
 const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok - " + m); };
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
   const p = await ctx.newPage();
   const errors = [];

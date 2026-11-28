@@ -6,3 +6,22 @@ Environment: full-history Git clone, Node 24.22.3, npm 11.19.1, installed Chromi
 - Baseline Studio UI exercised its flows but failed on page errors from the test harness's storage seed in sandboxed frames. The fixture change keeps the same error assertion and seeds only the top page.
 - `npm exec --yes --package=wrangler@4.169.0 -- wrangler dev --local --ip 127.0.0.1 --port 3001 --persist-to /tmp/kash-2027-wrangler` then `node tests/static-assets.test.js` passed. It checks all generated Studio routes, 12 representative runtime assets/routes and eight exclusions.
 - GitHub workflow run `45850487211` was successful at baseline. Changes are local, so hosted CI has not run on them. Firefox, WebKit, live performance, two-user RLS and worker upgrade compatibility are open.
+
+## Local release candidate
+
+| Check | Result |
+|---|---|
+| `npm run build && git diff --exit-code` | Clean when rebuilt after implementation commit `a863adc3`. 83 generated Studio pages and 718 total sitemap entries. |
+| `npm run test:studio` and `npm run test:data` | Passed. 64 integrity checks plus model regressions for fixed-day allocations, leap day/DST, invalid inputs, unanswered work, imported status values, all 24 role IDs and seven mobile fixture decisions. |
+| `BASE=http://127.0.0.1:3001 CHROMIUM_PATH=/usr/bin/chromium npm run test:studio-ui` | Passed. Selected weekdays and plans survive reload, invalid edits preserve the prior plan, partial answers remain unanswered. Mobile fixtures pass/fail/reset/reload and existing Studio flows remain usable. |
+| `CHROMIUM_PATH=/usr/bin/chromium node tests/static-assets.test.js` | Passed with the local Workers server. All 83 Studio routes, 12 public assets/routes and eight exclusions checked. Fresh service worker installs, warmed mobile lab reloads and grades offline, restores the result, focuses it after keyboard submission and fits 320/390/768/1280/1440 widths. |
+| `test:seo`, `test:discovery`, `test:offline`, `test:progress` | Passed. 718 sitemap pages, nine input-escaping cases, seven discovery and ten offline practice cases, two offline pack checks and four progress recovery checks. |
+| `test:search`, `test:tasks`, `test:audit`, `test:reader`, `test:path-guides` | Passed. Search model/reliability/abort checks plus 15 basic checks, 21 task checks, 507 lesson render and 50 browser lab route checks, 16 reader plus two note checks, 26 roadmap checks and nine path browser checks. |
+| `test:lesson-checks`, `test:expert`, `test:ai-labs`, `test:orbit` | Passed. All 21 lesson checks, six expert cases and local reference suites including drafts/offline/backup checks, three AI labs and two tools, plus 752 Orbit link checks across 25 pages. |
+| `test:career-hub`, `test:fuzz` | Passed during baseline verification. Career filter, planner and roadmap flows worked. 84 existing lab/tool inputs remained inert in the fixture checks. |
+
+The aggregate baseline run passed through exam before the search harness reported opaque-frame init errors. The affected Studio, search and AI test setups now seed only the top-level document, and individual reruns passed. The original assertions remain in place. The baseline sequence also covered CVSS, threat studio, 41 smoke checks, 15 lesson resilience checks, 43 UI and 45 navigation-quality checks, planner, investigations, playground, onboarding, flashcards and study review. These results span multiple runs and are not a single final green aggregate run.
+
+Cloudflare diagnosis: the original worker became redundant during installation when both `/` and `/index.html` were in the blocking precache. Wrangler followed `/index.html` to `/`. With the redirect duplicate removed, the worker activated and the offline lab passed. A local integration run also exposed an omitted `/fix-verify/` allowlist exception. The exception is restored and every generated Studio URL is now tested. Production still serves the old release until an authorized deployment. Browser testing here used Chromium. No remote account or production data was changed.
+
+`test:web-labs` initially required the bundled Playwright binary, which this machine did not have. The test now accepts `CHROMIUM_PATH` like the other suites. Rerun passed all five local lab flows and mobile/catalog checks. The 390px mobile result screenshot was captured during the offline Workers test and inspected.
