@@ -2935,7 +2935,7 @@ function route(){
   else if(hash === '#/career-quiz') renderCareerQuiz();
   else if(hash === '#/transcript') renderTranscript();
   else if(hash === '#/interview/mock') renderMockInterview();
-  else if(hash === '#/certs') renderCertTracker();
+  else if(/^#\/certs(?:\/[a-z0-9-]+)?$/.test(hash)) renderCertTracker(hash.split('/')[2]);
   else if(hash === '#/resources') renderResources();
   else if(hash === '#/certlab' || hash.startsWith('#/certlab/')) renderStudio(hash);
   else if(hash === '#/research' || hash.startsWith('#/research/')) renderStudio(hash);
@@ -6379,7 +6379,8 @@ function certCardHTML(c){
     <dl class="cg-facts">
       <div><dt>Exam</dt><dd>${escapeHtml(c.format)}</dd></div>
       <div><dt>Approx. price</dt><dd>${certPriceText(c).replace(/^≈ /, '')}${c.priceNote ? `<span class="cg-price-note">${escapeHtml(c.priceNote)}</span>` : ''}</dd></div>
-      <div><dt>KashSec prep</dt><dd>${escapeHtml(c.prep)}</dd></div>
+      <div><dt>Suggested study</dt><dd>${escapeHtml(c.prep)}</dd></div>
+      <div><dt>Starter plan</dt><dd data-cert-prep>Checking availability…</dd></div>
     </dl>
     ${domains.length ? `<div class="cg-domains">${domains.map(d => `<span class="cr-tag">${escapeHtml(d[1])}</span>`).join('')}</div>` : ''}
     ${(c.note || c.readiness) ? `<details class="cg-more"><summary>Before you book</summary>
@@ -6440,7 +6441,28 @@ function certPlanHTML(){
     <p class="cg-plan-note">Mid-point of list prices, before tax and training. Retakes, renewals and courses cost extra.</p>`;
 }
 
-function renderCertTracker(){
+function connectCertPreparation(grid){
+  import('/studio/model.js').then(({CERT_TRACKS}) => {
+    if(!grid.isConnected) return;
+    const byCredential = new Map(CERT_TRACKS.map(track => [track.certId, track.id]));
+    grid.querySelectorAll('[data-cert-id]').forEach(card => {
+      const slot = card.querySelector('[data-cert-prep]');
+      const track = byCredential.get(card.dataset.certId);
+      if(!track){ slot.textContent = 'No dedicated plan yet'; return; }
+      const link = document.createElement('a');
+      link.href = `/certlab/${track}/`;
+      link.textContent = 'Open starter plan';
+      slot.replaceChildren(link);
+    });
+  }).catch(() => {
+    if(!grid.isConnected) return;
+    grid.querySelectorAll('[data-cert-prep]').forEach(slot => {
+      slot.textContent = 'Availability could not load';
+    });
+  });
+}
+
+function renderCertTracker(focusId){
   const certs = sortedCerts();
   const free = CERTS.filter(c => c.cost === 'Low').length;
   app.innerHTML = `
@@ -6498,7 +6520,7 @@ function renderCertTracker(){
       <p class="cr-sec-lead">Verifiable credentials you can earn at no cost. They won't replace Security+ or a practical certification, but they show initiative on a fresher CV and LinkedIn. Free offers change often, so check each provider's current terms.</p>
       <div class="cr-res-grid cr-free-all">${Object.values(FREE_CERTS).map(freeCertCardHTML).join('')}</div>
       <div class="cr-cta">
-        <a class="btn-amber" href="/certlab/">Practise exam-style questions →</a>
+        <a class="btn-amber" href="/certlab/">Browse starter prep plans →</a>
         <a class="btn-ghost" href="#/roadmap">Career roadmaps</a>
         <a class="btn-ghost" href="#/resources">Free study resources</a>
       </div>
@@ -6587,6 +6609,16 @@ function renderCertTracker(){
   });
   apply();
   setupReveal();
+  connectCertPreparation(q('certGrid'));
+  const heading = focusId && q('cert-' + focusId)?.querySelector('h3');
+  if(heading){
+    heading.tabIndex = -1;
+    requestAnimationFrame(() => {
+      if(!heading.isConnected) return;
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: 'center', behavior: 'instant'});
+    });
+  }
 }
 
 /* ============================================================

@@ -150,7 +150,7 @@ function renderCertHome() {
         </table>
       </div>
     </section>
-    <p class="ks-note">Prices, languages, and booking rules change. Use the vendor link on the plan before you pay. Formative answers ship in the public source, so this is practice, not a sealed exam. The <a href="#/cybercity">Northbridge case</a> is the shared practical for the invoice bug.</p>`);
+    <p class="ks-note">Prices, languages, and booking rules change. Use the vendor link on the plan before you pay. The browser receives formative answers for local feedback. The <a href="#/cybercity">Northbridge case</a> is the shared practical for the invoice bug.</p>`);
 }
 
 function reviewSection(track, due) {
@@ -236,6 +236,7 @@ function renderCertTrack(track, state) {
         <h3>Official pages</h3>
         <ul>${links}</ul>
         <p class="ks-note">${esc(track.notClaimed)}</p>
+        <p><a href="#/certs/${esc(track.certId)}">View this credential in the certification guide</a></p>
       </section>
       <form class="ks-card" id="ksPlan" aria-labelledby="ks-plan-title">
         <h2 id="ks-plan-title">Study plan</h2>

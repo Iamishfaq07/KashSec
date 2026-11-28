@@ -326,7 +326,7 @@ export const CERT_TRACKS = [
     vendor: 'CompTIA',
     level: 'Entry',
     purpose: 'Entry-level control vocabulary: goals, threats, architecture, operations, and what a written policy does not prove.',
-    status: 'Two versions can overlap. Confirm which code you will sit before you book.',
+    status: 'This starter plan covers shared concepts across the listed versions. Check your exam code and use its official objectives.',
     verifiedOn: VERIFIED_ON,
     official: [
       { label: 'Security+ overview', url: 'https://www.comptia.org/en-us/certifications/security/' },
@@ -357,7 +357,7 @@ export const CERT_TRACKS = [
       { version: 'SY0-701', name: 'Security Operations', weight: '28%' },
       { version: 'SY0-701', name: 'Security Program Management and Oversight', weight: '20%' }
     ],
-    notClaimed: 'KashSec estimated readiness is not a CompTIA pass prediction, and these questions are not from any CompTIA exam bank.',
+    notClaimed: 'These original questions are for practice. Use the provider’s objectives for a complete list of exam topics.',
     objectives: [
       {
         id: 'secplus.concepts',
@@ -583,7 +583,7 @@ export const CERT_TRACKS = [
     level: 'Intermediate',
     purpose: 'Analyst habits on synthetic logs: separate a lead from a conclusion, and say what a filter cannot see.',
     status: 'Conceptual practice only. A real Sentinel or Defender tenant is a separate, optional lab.',
-    verifiedOn: VERIFIED_ON,
+    verifiedOn: '2026-11-28',
     official: [
       { label: 'SC-200 certification page', url: 'https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/' },
       { label: 'SC-200 study guide', url: 'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200' }
@@ -592,13 +592,13 @@ export const CERT_TRACKS = [
       {
         code: 'SC-200',
         name: 'Microsoft Certified: Security Operations Analyst Associate',
-        note: 'The English certification page, last updated 21 Oct 2026 and re-checked 18 Nov 2026, lists three assessed areas: manage a security operations environment, respond to security incidents, and perform threat hunting. It states a 100-minute assessment and a 12-month renewal. It does not show domain percentages or a question count on that page, so KashSec does not invent them.'
+        note: 'Microsoft’s English study guide lists skills measured as of 21 October 2026. The percentages below are from that guide. Use the official guide for the full objective list.'
       }
     ],
     domains: [
-      { version: 'SC-200', name: 'Manage a security operations environment', weight: 'Not shown on the certification page checked 18 Nov 2026' },
-      { version: 'SC-200', name: 'Respond to security incidents', weight: 'Not shown on the certification page checked 18 Nov 2026' },
-      { version: 'SC-200', name: 'Perform threat hunting', weight: 'Not shown on the certification page checked 18 Nov 2026' }
+      { version: 'SC-200', name: 'Manage a security operations environment', weight: '40–45%' },
+      { version: 'SC-200', name: 'Respond to security incidents', weight: '35–40%' },
+      { version: 'SC-200', name: 'Perform threat hunting', weight: '20–25%' }
     ],
     notClaimed: 'These exercises use synthetic logs. They are not Microsoft KQL, not a scoring engine for SC-200, and not evidence that a production tenant is secure.',
     objectives: [
@@ -2224,7 +2224,7 @@ ${track.versions.length ? `<h2>Exam versions</h2>${linkList(track.versions.map(v
 ${track.domains.length ? `<h2>Exam domains</h2>${linkList(track.domains.map(d => `<li>${esc(d.name)}${d.weight ? ` (${esc(d.weight)})` : ''}${d.version ? `, ${esc(d.version)}` : ''}</li>`))}` : ''}
 <h2>Objectives in this starter plan</h2><ul>${track.objectives.map(item => `<li>${esc(item.title)}${item.minutes ? ` (about ${item.minutes} minutes)` : ''}${item.lesson ? `: <a href="/lesson/${esc(item.lesson.path)}/${esc(item.lesson.id)}.html">study lesson</a>` : ''}</li>`).join('')}</ul>
 <p>This plan includes ${track.questions.length} practice questions, answered in the interactive version.</p>
-<h2>Official pages</h2><ul>${official}</ul><p><a href="/certlab/">All three plans</a> · <a href="/#/certs">Certification roadmap</a></p>`
+<h2>Official pages</h2><ul>${official}</ul><p><a href="/certlab/">All starter plans</a> · <a href="/#/certs/${esc(track.certId)}">View this credential in the certification guide</a></p>`
     });
   }
   for (const lab of PRACTICE_LABS) {
