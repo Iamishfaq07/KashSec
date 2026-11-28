@@ -13,7 +13,10 @@ const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log(" 
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" });
-  await ctx.addInitScript(() => localStorage.setItem("kashsec_state_v1", JSON.stringify({ tourSeen: true, tourDone: true, onboarded: true })));
+  await ctx.addInitScript(() => {
+    if (window !== window.top) return;
+    localStorage.setItem("kashsec_state_v1", JSON.stringify({ tourSeen: true, tourDone: true, onboarded: true }));
+  });
   const p = await ctx.newPage();
   const errors = [];
   p.on("pageerror", e => errors.push(e.message));

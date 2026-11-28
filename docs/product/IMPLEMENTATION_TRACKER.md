@@ -1,5 +1,7 @@
 # Implementation tracker
 
+Historical record. See the [2027 tracker](../../IMPLEMENTATION_TRACKER_2027.md) and [current baseline](../expansion-2027/baseline.md) for active release status.
+
 | Phase | Status | What landed |
 |---|---|---|
 | 0 Baseline | partial | Audit written from the reverted main. Full Playwright suite not run |

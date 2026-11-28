@@ -179,3 +179,47 @@ jobs:
         run: npm run test:orbit
         env:
           BASE: http://127.0.0.1:8000
+
+  additional-browser-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [threat-studio, offline, progress, seo, fuzz, ai-labs, career-hub]
+    env:
+      BASE: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Serve and test committed assets
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "$BASE/index.html" -o /dev/null
+          npm run test:${{ matrix.suite }}
+
+  cloudflare-static-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify Cloudflare routing, asset allowlist and offline startup
+        run: |
+          npm exec --yes --package=wrangler@4.169.0 -- wrangler dev --local --ip 127.0.0.1 --port 3001 --persist-to "$RUNNER_TEMP/kashsec-wrangler" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 60 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3001/ -o /dev/null
+          node tests/static-assets.test.js

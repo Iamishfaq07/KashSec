@@ -1,7 +1,7 @@
 /* Browser UI for CertLab, the Research Vault, the skills graph, and Fix & Verify.
    Loaded on demand from app.js. Progress stays in localStorage under its own key. */
 import {
-  CERT_TRACKS, HUNT_SOURCES, HUNT_TOKENS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS, TIMELINE_ITEMS, TRIAGE_LABELS,
+  CERT_TRACKS, HUNT_SOURCES, HUNT_TOKENS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS, STUDY_WEEKDAYS, TIMELINE_ITEMS, TRIAGE_LABELS,
   SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
   buildStudyPlan, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
   lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, reviewQueue, scoreTrack, shiftQueue, skillById, trackById, careerGaps
@@ -119,7 +119,7 @@ function shell(title, lede, crumbs, body) {
 
 function statusOptions(selected) {
   return ['not-started', 'introduced', 'practiced', 'demonstrated', 'review-due'].map(value => {
-    const label = value.replace('-', ' ');
+    const label = value === 'demonstrated' ? 'Demonstrated (self-reported)' : value.replace('-', ' ');
     return `<option value="${value}"${value === selected ? ' selected' : ''}>${label}</option>`;
   }).join('');
 }
@@ -164,9 +164,10 @@ function reviewSection(track, due) {
 function quizResultHtml(track, answers, statuses) {
   if (!answers || !Object.keys(answers).length) return '';
   const result = scoreTrack(track, answers);
-  const details = result.missed.filter(item => item.selected !== null).map(item => `<li>${esc(track.questions.find(question => question.id === item.id)?.prompt || item.id)} — ${esc(item.explanation)}</li>`).join('');
+  const details = result.missed.map(item => `<li>${esc(track.questions.find(question => question.id === item.id)?.prompt || item.id)} — ${esc(item.explanation)}</li>`).join('');
   const due = reviewQueue(track, answers, statuses);
-  return `<p><strong>${result.correct} of ${result.total} correct.</strong> This is a formative score stored in this browser.</p>${details ? `<ul>${details}</ul>` : '<p>Every answer matched. You can still reread the lessons. This is not a vendor score.</p>'}${due.length ? `<p>${due.length} objective${due.length === 1 ? '' : 's'} marked review due.</p>` : ''}`;
+  const feedback = result.unanswered === 0 && !result.missed.length ? '<p>Every answer matched this practice set.</p>' : '';
+  return `<p><strong>${result.correct} of ${result.total} correct.</strong> ${result.missed.length} incorrect · ${result.unanswered} unanswered.</p>${details ? `<ul>${details}</ul>` : feedback}${due.length ? `<p>${due.length} objective${due.length === 1 ? '' : 's'} marked review due.</p>` : ''}`;
 }
 
 function readyLine(track, statuses, answers) {
@@ -209,7 +210,14 @@ function renderCertTrack(track, state) {
         <select data-objective="${esc(item.id)}">${statusOptions(statuses[item.id] || 'not-started')}</select>
       </label>
     </li>`).join('');
-  const days = plan.days.map(day => `<li><time datetime="${esc(day.date)}">${esc(day.date)}</time> · ${day.minutes} min · ${day.objectiveIds.map(id => esc(track.objectives.find(item => item.id === id)?.title || id)).join('; ')}</li>`).join('');
+  const objectiveTitle = id => esc(track.objectives.find(item => item.id === id)?.title || id);
+  const days = plan.days.map(day => {
+    const activities = Array.isArray(day.activities)
+      ? day.activities.map(item => `${objectiveTitle(item.objectiveId)}${item.continuation ? ' (continued)' : ''}, ${esc(item.minutes)} min`)
+      : day.objectiveIds.map(objectiveTitle);
+    return `<li><time datetime="${esc(day.date)}">${esc(day.date)}</time> · ${esc(day.minutes)} min${day.overload ? ' (over your daily limit)' : ''}<ul>${activities.map(label => `<li>${label}</li>`).join('')}</ul></li>`;
+  }).join('');
+  const weekdayChoices = STUDY_WEEKDAYS.map((label, day) => `<label><input type="checkbox" name="weekday" value="${day}"${!Array.isArray(plan.weekdays) || plan.weekdays.includes(day) ? ' checked' : ''}> ${label}</label>`).join('');
   const questions = track.questions.map(question => `<fieldset class="ks-question">
       <legend>${esc(question.prompt)}</legend>
       ${question.choices.map((choice, index) => `<label><input type="radio" name="${esc(question.id)}" value="${index}"${answers[question.id] === index ? ' checked' : ''}> ${esc(choice)}</label>`).join('')}
@@ -231,9 +239,10 @@ function renderCertTrack(track, state) {
       </section>
       <form class="ks-card" id="ksPlan" aria-labelledby="ks-plan-title">
         <h2 id="ks-plan-title">Study plan</h2>
-        <label>Minutes per day <input name="minutes" type="number" min="15" max="180" step="15" value="${plan.minutesPerDay}" required></label>
+        <label>Minutes per day <input name="minutes" type="number" min="15" max="180" step="1" value="${esc(plan.minutesPerDay)}" required></label>
         <label>Start <input name="start" type="date" value="${esc(plan.start || todayISO())}" required></label>
         <label>Exam date, optional <input name="exam" type="date" value="${esc(plan.examDate || '')}"></label>
+        <fieldset class="ks-study-days"><legend>Study days</legend>${weekdayChoices}</fieldset>
         <button class="btn-amber sm" type="submit">Rebuild plan</button>
         <p id="ksPlanStatus" role="status">${plan.overflowsExam ? 'This plan runs past the exam date. Reduce the scope or move the date. The calendar is still saved.' : `${plan.days.length} study days · ${plan.totalMinutes} minutes of starter objectives.`}</p>
         <ol class="ks-days">${days}</ol>
@@ -291,11 +300,13 @@ function renderResearchItem(item, state) {
 }
 
 function renderCareerGaps(mastered) {
-  const rank = career => career.total === 0 ? 2 : career.missing.length ? 1 : 0;
+  const rank = career => career.mapping !== 'mapped' ? 2 : career.missing.length ? 1 : 0;
   const gaps = careerGaps(mastered).slice().sort((a, b) => rank(b) - rank(a) || b.missing.length - a.missing.length || a.title.localeCompare(b.title));
   return `<ul class="ks-gaps">${gaps.map(career => {
-    const detail = !career.total
-      ? 'No starter skill is mapped. Use the career page. A browser exercise is not a phone lab.'
+    const detail = career.mapping === 'unmapped'
+      ? 'No starter skill is mapped. Use the career page.'
+      : career.mapping === 'partial'
+        ? 'Some skill references are unmapped. Use the career page for the full roadmap.'
       : career.missing.length
         ? `Still open: ${career.missing.map(skill => esc(skill.title)).join(', ')}.`
         : 'Every mapped starter skill is marked. The rest of this roadmap is outside the graph.';
@@ -571,7 +582,7 @@ function renderPracticeHome() {
   return shell('Practice labs', 'Graded fixtures in the browser. A pass is not a production test and not a certificate.', '<span>Practice</span>', `
     <div class="ks-grid">${labs}</div>
     <section class="ks-card"><h2>The 18-lab set</h2><ol>${roadmap}</ol>
-      <p class="ks-note">Shipped means this page grades it. Existing means an older KashSec lab already does the job. Specified means it is not interactive here. Mobile storage stays specified because this site cannot review a phone keystore.</p>
+      <p class="ks-note">Shipped means this page grades it. Existing means an older KashSec lab already does the job. Specified means it is not interactive here.</p>
       <p class="ks-note">Classrooms, public writeups, and a live model are not built. This site has no account system for them, and no moderation service.</p>
     </section>`);
 }
@@ -590,13 +601,14 @@ function renderPracticeLab(state, lab) {
   const results = grade ? `<p role="status">${grade.passed ? `All ${grade.total} checks passed. This fixture still is not a production system.` : `${grade.passedCount} of ${grade.total} checks match.`}</p>${debrief}<ul>${grade.results.filter(item => !item.pass).map(item => `<li>${esc(item.title)}. ${esc(item.why)}</li>`).join('')}</ul>` : '<p>Run the checks before the expected answers are shown.</p>';
   return shell(lab.title, lab.summary, `<a href="#/practice">Practice</a> · <span>${esc(lab.title)}</span>`, `
     ${modeSwitch(state.studioMode)}
+    ${lab.evidence ? `<section class="ks-card"><h2>Synthetic inventory</h2><ul>${lab.evidence.map(file => `<li><code>${esc(file.path)}</code> · ${esc(file.purpose)}</li>`).join('')}</ul><p>${esc(lab.limits)}</p><a href="${esc(lab.preparation.href)}">${esc(lab.preparation.title)}</a></section>` : ''}
     ${hint}
     <form class="ks-card" id="ksPractice" data-lab="${esc(lab.id)}">
       <h2>Your choices</h2>
       ${controls}
       <button class="btn-amber sm" type="submit">Run checks</button>
       <button class="btn-ghost sm" type="button" id="ksPracticeReset">Reset this lab</button>
-      <div id="ksPracticeResult">${results}</div>
+      <div id="ksPracticeResult" tabindex="-1">${results}</div>
     </form>`);
 }
 
@@ -757,12 +769,19 @@ function wireCert(root, track) {
   root.querySelector('#ksPlan')?.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const plan = buildStudyPlan(track, {
-      today: todayISO(),
-      minutesPerDay: data.get('minutes'),
-      start: String(data.get('start') || ''),
-      examDate: String(data.get('exam') || '')
-    });
+    let plan;
+    try {
+      plan = buildStudyPlan(track, {
+        today: todayISO(),
+        minutesPerDay: data.get('minutes'),
+        start: String(data.get('start') || ''),
+        examDate: String(data.get('exam') || ''),
+        weekdays: data.getAll('weekday').map(Number)
+      });
+    } catch (error) {
+      root.querySelector('#ksPlanStatus').textContent = error.message;
+      return;
+    }
     const next = loadState();
     next.plans[track.id] = plan;
     saveState(next);
@@ -788,17 +807,18 @@ function wireCert(root, track) {
     next.answers[track.id] = { ...(next.answers[track.id] || {}), ...answers };
     const result = scoreTrack(track, next.answers[track.id]);
     next.objectiveStatus[track.id] = { ...(next.objectiveStatus[track.id] || {}) };
-    if (result.missed.length === 0) {
-      for (const objective of track.objectives) {
-        if ((next.objectiveStatus[track.id][objective.id] || 'not-started') === 'not-started') {
-          next.objectiveStatus[track.id][objective.id] = 'practiced';
-        }
+    const reviewIds = new Set(result.missed.map(item => item.objective));
+    const statuses = next.objectiveStatus[track.id];
+    for (const objective of track.objectives) {
+      const current = statuses[objective.id];
+      if (reviewIds.has(objective.id)) {
+        if (current !== 'demonstrated') statuses[objective.id] = 'review-due';
+        continue;
       }
-    } else {
-      for (const item of result.missed) {
-        if (item.selected === null) continue;
-        const current = next.objectiveStatus[track.id][item.objective] || 'not-started';
-        if (current !== 'demonstrated') next.objectiveStatus[track.id][item.objective] = 'review-due';
+      const questions = track.questions.filter(question => question.objective === objective.id);
+      if (questions.length && questions.every(question => next.answers[track.id][question.id] === question.answer) &&
+          (!current || current === 'not-started' || current === 'introduced' || current === 'review-due')) {
+        statuses[objective.id] = 'practiced';
       }
     }
     saveState(next);
@@ -904,12 +924,15 @@ function wirePractice(root, lab, hash) {
     if (gradeLab(lab, input).passed && lab.skillId && !next.mastered.includes(lab.skillId)) next.mastered.push(lab.skillId);
     saveState(next);
     renderStudio(root, hash);
+    root.querySelector('#ksPracticeResult')?.focus();
   });
   root.querySelector('#ksPracticeReset')?.addEventListener('click', () => {
     const next = loadState();
+    // Reset the attempt while preserving separately recorded skill history.
     delete next.practice[lab.id];
     saveState(next);
     renderStudio(root, hash);
+    root.querySelector('#ksPractice select')?.focus();
   });
 }
 

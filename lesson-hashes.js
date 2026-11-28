@@ -241,7 +241,7 @@ const LESSON_HASHES = {
  "13-mobile-security/owasp-mobile-top-10": "e716e83cfa",
  "13-mobile-security/android-apk-analysis": "e4b893eda3",
  "13-mobile-security/reverse-engineering-mobile-apps": "8a39a2e6ee",
- "13-mobile-security/insecure-data-storage": "2c3cfc85d1",
+ "13-mobile-security/insecure-data-storage": "a23c94952f",
  "13-mobile-security/mobile-authentication-biometrics": "897a040dac",
  "13-mobile-security/intercepting-mobile-traffic": "1e34601f9a",
  "13-mobile-security/mobile-api-security": "700e9da89d",

@@ -1,5 +1,7 @@
 # Baseline audit
 
+Historical record. See the [2027 tracker](../../IMPLEMENTATION_TRACKER_2027.md) and [current baseline](../expansion-2027/baseline.md) for active release status.
+
 Checked against `main` at `bce4c8a` on 18 Nov 2026, after [PR #62](https://github.com/Iamishfaq07/KashSec/pull/62) reverted [PR #57](https://github.com/Iamishfaq07/KashSec/pull/57). The file tree matches `aa1900f` plus that revert commit.
 
 ## Confirmed counts

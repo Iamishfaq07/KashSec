@@ -14,6 +14,23 @@ export function esc(value) {
 
 export const SKILLS = [
   {
+    id: 'mobile.storage.backup', title: 'Review mobile storage and backup rules',
+    outcome: 'Preserve harmless settings across restore while keeping private files and reusable credentials out of backups.',
+    minutes: 25, difficulty: 'core', prerequisites: ['foundations.cia'],
+    lessons: [{ path: '13-mobile-security', id: 'insecure-data-storage', title: 'Insecure data storage' }],
+    labs: [], practice: [{ id: 'mobile-storage', title: 'Mobile backup policy review' }],
+    tools: [], expertLabs: [], research: [], objectives: [],
+    careers: [{ id: 'mobile', title: 'Mobile Security Tester' }]
+  },
+  {
+    id: 'mobile.api.authorization', title: 'Check mobile API authorization',
+    outcome: 'Explain why device authentication and a valid session still require server checks for every protected record.',
+    minutes: 30, difficulty: 'core', prerequisites: ['web.authz.object-level'],
+    lessons: [{ path: '13-mobile-security', id: 'mobile-api-security', title: 'Mobile API security' }],
+    labs: [], tools: [], expertLabs: [], research: ['owasp-api'], objectives: [],
+    careers: [{ id: 'mobile', title: 'Mobile Security Tester' }]
+  },
+  {
     id: 'foundations.cia',
     title: 'Confidentiality, integrity, and availability',
     outcome: 'Explain which security goal a simple control protects, without memorising a slogan.',
@@ -1416,6 +1433,9 @@ export function validateStudio() {
   }
   for (const skill of SKILLS) {
     walk(skill.id, []);
+    for (const practice of skill.practice || []) {
+      if (labById(practice.id)?.skillId !== skill.id) errors.push(`skill ${skill.id} cites unrelated practice ${practice.id}`);
+    }
     for (const objectiveId of skill.objectives) {
       if (!CERT_TRACKS.some(track => track.objectives.some(item => item.id === objectiveId))) {
         errors.push(`skill ${skill.id} cites unknown objective ${objectiveId}`);
@@ -1526,23 +1546,37 @@ export function gradeInvoicePolicy(policy) {
   return { results, passed: results.every(result => result.pass), passedCount: results.filter(result => result.pass).length, total: results.length };
 }
 
+function plainRecord(value) {
+  if (!value || typeof value !== 'object') return {};
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null ? value : {};
+}
+
+function selectedAnswer(answers, question) {
+  const selected = Object.hasOwn(answers, question.id) ? answers[question.id] : null;
+  return Number.isInteger(selected) && selected >= 0 && selected < question.choices.length ? selected : null;
+}
+
 export function scoreTrack(track, answers) {
+  const selections = plainRecord(answers);
   const missed = [];
   let correct = 0;
+  let unanswered = 0;
   for (const question of track.questions) {
-    const selected = answers[question.id];
-    if (selected === question.answer) correct += 1;
-    else missed.push({ id: question.id, objective: question.objective, explanation: question.explanation, selected: Number.isInteger(selected) ? selected : null });
+    const selected = selectedAnswer(selections, question);
+    if (selected === null) unanswered += 1;
+    else if (selected === question.answer) correct += 1;
+    else missed.push({ id: question.id, objective: question.objective, explanation: question.explanation, selected });
   }
-  return { correct, total: track.questions.length, missed };
+  return { correct, total: track.questions.length, unanswered, missed };
 }
 
 export function reviewQueue(track, answers = {}, statusMap = {}) {
   const items = [];
   const seen = new Set();
   for (const question of track.questions) {
-    const selected = answers[question.id];
-    if (Number.isInteger(selected) && selected !== question.answer && !seen.has(question.objective)) {
+    const selected = selectedAnswer(plainRecord(answers), question);
+    if (selected !== null && selected !== question.answer && !seen.has(question.objective)) {
       seen.add(question.objective);
       items.push({ objectiveId: question.objective, questionId: question.id, reason: 'A formative answer on this objective was wrong.' });
     }
@@ -1658,7 +1692,8 @@ export function passportMarkdown(state = {}) {
   for (const item of items) lines.push(`- ${item.level}: ${item.title}. ${item.note}`);
   lines.push('', '## Career gaps in this graph', '');
   for (const career of careerGaps(state.mastered || [])) {
-    if (!career.total) lines.push(`- ${career.title}: no starter skill is mapped. Use the career page.`);
+    if (career.mapping === 'partial') lines.push(`- ${career.title}: ${career.have} of ${career.total} mapped skills marked. Some skill references remain unmapped.`);
+    else if (!career.total) lines.push(`- ${career.title}: no starter skill is mapped. Use the career page.`);
     else if (!career.missing.length) lines.push(`- ${career.title}: ${career.have} of ${career.total} mapped skills are marked. The rest of the roadmap is outside this graph.`);
     else lines.push(`- ${career.title}: ${career.have} of ${career.total} mapped. Still open: ${career.missing.map(skill => skill.title).join(', ')}.`);
   }
@@ -1677,6 +1712,7 @@ export function passportJson(state = {}) {
       title: career.title,
       have: career.have,
       total: career.total,
+      mapping: career.mapping,
       missing: career.missing.map(skill => skill.id)
     }))
   }, null, 2);
@@ -1739,7 +1775,12 @@ export function coachAnswer(kind, state = {}) {
 
 export function coverage(track, statusMap = {}) {
   const counts = { 'not-started': 0, introduced: 0, practiced: 0, demonstrated: 0, 'review-due': 0 };
-  for (const objective of track.objectives) counts[statusMap[objective.id] || 'not-started'] += 1;
+  const statuses = plainRecord(statusMap);
+  for (const objective of track.objectives) {
+    const status = Object.hasOwn(statuses, objective.id) ? statuses[objective.id] : null;
+    const normalized = typeof status === 'string' && Object.hasOwn(counts, status) ? status : 'not-started';
+    counts[normalized] += 1;
+  }
   const demonstrated = counts.demonstrated;
   const touched = track.objectives.length - counts['not-started'];
   return { counts, demonstrated, touched, total: track.objectives.length };
@@ -1750,11 +1791,11 @@ export function readinessLabel(track, statusMap, answers) {
   const score = scoreTrack(track, answers);
   const parts = [
     `${covered.touched} of ${covered.total} objectives started`,
-    `${covered.demonstrated} marked demonstrated`,
-    `${score.correct} of ${score.total} formative questions correct on the latest answers`
+    `${covered.demonstrated} self-marked demonstrated`,
+    `${score.correct} correct across ${score.total - score.unanswered} answered · ${score.unanswered} unanswered (${score.total} starter questions)`
   ];
   return {
-    label: 'KashSec estimated readiness',
+    label: 'KashSec formative progress',
     summary: parts.join(' · '),
     limitation: track.notClaimed
   };
@@ -1767,7 +1808,7 @@ export function localISODate(date = new Date()) {
 }
 
 function parseISODate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const [year, month, day] = value.split('-').map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
   if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
@@ -1778,38 +1819,59 @@ function formatISODate(date) {
   return date.toISOString().slice(0, 10);
 }
 
+export const STUDY_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
 export function buildStudyPlan(track, options = {}) {
-  const minutesPerDay = Math.min(180, Math.max(15, Number(options.minutesPerDay) || 30));
+  const rawMinutes = options.minutesPerDay ?? 30;
+  const minutesPerDay = typeof rawMinutes === 'string' && /^\d+$/.test(rawMinutes) ? Number(rawMinutes) : rawMinutes;
+  if (!Number.isInteger(minutesPerDay) || minutesPerDay < 15 || minutesPerDay > 180) {
+    throw new RangeError('Choose a whole number from 15 to 180 minutes per day.');
+  }
   const today = parseISODate(options.today) || parseISODate(localISODate());
-  const start = parseISODate(options.start) || today;
-  const exam = parseISODate(options.examDate);
+  const start = options.start ? parseISODate(options.start) : today;
+  const exam = options.examDate ? parseISODate(options.examDate) : null;
+  if (!start) throw new RangeError('Enter a valid start date.');
+  if (options.examDate && (!exam || exam < today)) throw new RangeError('Enter an exam date of today or later.');
+  if (exam && exam < start) throw new RangeError('The exam date must be on or after the start date.');
+  const weekdays = options.weekdays ?? STUDY_WEEKDAYS.map((_, index) => index);
+  if (!Array.isArray(weekdays) || !weekdays.length || weekdays.some(day => !Number.isInteger(day) || day < 0 || day > 6)) {
+    throw new RangeError('Choose at least one valid study day.');
+  }
+  const allowedDays = new Set(weekdays);
+  let cursor = new Date(start);
+  function skipUnavailableDays() {
+    while (!allowedDays.has(cursor.getUTCDay())) cursor.setUTCDate(cursor.getUTCDate() + 1);
+    if (cursor.getUTCFullYear() > 9999) throw new RangeError('This plan extends beyond the supported calendar.');
+  }
+  skipUnavailableDays();
   const days = [];
-  let bucket = [];
-  let used = 0;
-  let cursor = new Date(start.getTime());
-  function flush() {
-    if (!bucket.length) return;
-    days.push({ date: formatISODate(cursor), minutes: used, objectiveIds: bucket.map(item => item.id) });
-    cursor = new Date(cursor.getTime() + 86400000);
-    bucket = [];
-    used = 0;
-  }
+  let day = null;
   for (const objective of track.objectives) {
-    if (used > 0 && used + objective.minutes > minutesPerDay) flush();
-    bucket.push(objective);
-    used += objective.minutes;
+    if (!Number.isInteger(objective.minutes) || objective.minutes < 1 || objective.minutes > 1440) {
+      throw new RangeError('An objective has an invalid duration. Report this plan so it can be corrected.');
+    }
+    let remaining = objective.minutes;
+    while (remaining > 0) {
+      if (!day || day.minutes >= minutesPerDay || (objective.indivisible && remaining > minutesPerDay - day.minutes)) {
+        if (day) cursor.setUTCDate(cursor.getUTCDate() + 1);
+        skipUnavailableDays();
+        day = { date: formatISODate(cursor), minutes: 0, objectiveIds: [], activities: [], overload: false };
+        days.push(day);
+      }
+      const minutes = objective.indivisible ? remaining : Math.min(remaining, minutesPerDay - day.minutes);
+      day.objectiveIds.push(objective.id);
+      day.activities.push({ objectiveId: objective.id, minutes, continuation: remaining !== objective.minutes });
+      day.minutes += minutes;
+      day.overload = day.minutes > minutesPerDay;
+      remaining -= minutes;
+    }
   }
-  flush();
-  const last = days.length ? days[days.length - 1].date : formatISODate(start);
-  const overflowsExam = Boolean(exam && last > formatISODate(exam));
+  const last = days.at(-1)?.date;
   return {
-    trackId: track.id,
-    minutesPerDay,
-    start: formatISODate(start),
-    examDate: exam ? formatISODate(exam) : '',
-    days,
-    overflowsExam,
-    totalMinutes: track.objectives.reduce((sum, item) => sum + item.minutes, 0)
+    trackId: track.id, minutesPerDay, weekdays: [...allowedDays].sort(), start: formatISODate(start),
+    examDate: exam ? formatISODate(exam) : '', days,
+    overflowsExam: Boolean(exam && last && last > formatISODate(exam)),
+    totalMinutes: days.reduce((sum, item) => sum + item.minutes, 0)
   };
 }
 
@@ -1850,21 +1912,29 @@ export const CAREER_GAPS = [
   { id: 'detection', title: 'Detection Engineer', href: '#/careers/detection', skills: ['soc.triage.logs', 'detect.rule.precision'] },
   { id: 'vulnmgmt', title: 'Vulnerability Management Analyst', href: '#/careers/vulnmgmt', skills: ['soc.triage.logs', 'appsec.review.trust-boundary'] },
   { id: 'redteam', title: 'Red Team Operator', href: '#/careers/redteam', skills: ['web.http.status', 'web.injection.sql', 'web.authz.object-level'] },
-  { id: 'mobile', title: 'Mobile Security Tester', href: '#/careers/mobile', skills: [] },
+  { id: 'mobile', title: 'Mobile Security Tester', href: '#/careers/mobile', skills: ['mobile.storage.backup', 'mobile.api.authorization'] },
   { id: 'devsecops', title: 'DevSecOps Engineer', href: '#/careers/devsecops', skills: ['appsec.supply.workflow', 'appsec.review.trust-boundary'] },
   { id: 'iam', title: 'IAM Engineer', href: '#/careers/iam', skills: ['cloud.iam.least-privilege', 'web.authn.jwt'] },
   { id: 'architect', title: 'Security Architect', href: '#/careers/architect', skills: ['appsec.review.trust-boundary', 'cloud.iam.least-privilege'] },
   { id: 'aisec', title: 'AI Security Engineer', href: '#/careers/aisec', skills: ['ai.agent.tool-boundary'] },
-  { id: 'privacy', title: 'Privacy and Data Protection', href: '#/careers/privacy', skills: ['privacy.footprint', 'grc.control.evidence'] }
+  { id: 'privacy', title: 'Privacy and Data Protection', href: '#/careers/privacy', skills: ['privacy.footprint', 'grc.control.evidence'] },
+  { id: 'threathunter', title: 'Threat Hunter', href: '#/careers/threathunter', skills: ['soc.triage.logs', 'detect.rule.precision'] },
+  { id: 'vulnresearch', title: 'Vulnerability Researcher', href: '#/careers/vulnresearch', skills: ['appsec.review.trust-boundary', 'malware.triage.static'] },
+  { id: 'awareness', title: 'Security Awareness & Human Risk', href: '#/careers/awareness', skills: ['soc.phishing.signals', 'grc.control.evidence'] }
 ];
 
+export function summarizeCareerSkills(skillIds, done) {
+  const ids = [...new Set(skillIds)];
+  const known = ids.map(skillById).filter(Boolean);
+  const missing = known.filter(skill => !done.has(skill.id));
+  const unmapped = ids.filter(id => !skillById(id));
+  const mapping = !known.length ? 'unmapped' : unmapped.length ? 'partial' : 'mapped';
+  return { mapping, unmapped, have: known.length - missing.length, total: known.length, missing };
+}
+
 export function careerGaps(masteredIds = []) {
-  const done = new Set(masteredIds || []);
-  return CAREER_GAPS.map(career => {
-    const known = career.skills.map(id => skillById(id)).filter(Boolean);
-    const missing = known.filter(skill => !done.has(skill.id));
-    return { id: career.id, title: career.title, href: career.href, have: known.length - missing.length, total: known.length, missing };
-  });
+  const done = new Set(Array.isArray(masteredIds) ? masteredIds : []);
+  return CAREER_GAPS.map(({ id, title, href, skills }) => ({ id, title, href, ...summarizeCareerSkills(skills, done) }));
 }
 
 const startStep = (title, href, why, minutes) => ({ title, href, why, minutes });
@@ -2013,7 +2083,7 @@ export function pageCopies() {
       title: 'Practice labs · KashSec Academy',
       description: 'Graded browser labs for HTTP, OAuth, Kubernetes, CI, phishing, a ransomware timeline, a detection filter, retrieval, and assistant memory. Fixtures only.',
       heading: 'Practice labs',
-      body: `<p>Nine graded labs run in this browser. The other items in the set of 18 link to a lab that already existed, or say plainly that they are not interactive yet. Mobile storage is specified and not shipped, because this site has no phone runtime.</p><p>${esc(PRACTICE_LABS.map(lab => `${lab.title}. ${lab.summary}`).join(' '))}</p><p>${esc(LAB_ROADMAP.map(item => `${item.n}. ${item.title} (${item.status}).`).join(' '))}</p><p><a href="/cybercity/">Northbridge case</a> · <a href="/foundations/">Ten foundation bridges</a> · <a href="/labs/">Original browser labs</a></p>`
+      body: `<p>${PRACTICE_LABS.length} graded fixtures run in this browser. The full practice roadmap also links to earlier exercises. The mobile fixture reviews a synthetic file inventory and does not access a phone.</p><p>${esc(PRACTICE_LABS.map(lab => `${lab.title}. ${lab.summary}`).join(' '))}</p><p>${esc(LAB_ROADMAP.map(item => `${item.n}. ${item.title} (${item.status}).`).join(' '))}</p><p><a href="/cybercity/">Northbridge case</a> · <a href="/foundations/">Ten foundation bridges</a> · <a href="/labs/">Original browser labs</a></p>`
     },
     {
       file: 'foundations/index.html',
@@ -2109,8 +2179,9 @@ export function detailPages() {
       body: `<p>${esc(skill.outcome)}</p>${levelLine(skill)}
 <p><b>Prerequisites:</b> ${skill.prerequisites.length ? skill.prerequisites.map(id => `<a href="/skills/${esc(id)}/">${esc(skillById(id)?.title || id)}</a>`).join(', ') : esc(needs)}</p>
 <h2>Learn it in the course</h2><ul>${lessons}</ul>
-${skill.labs.length || skill.tools.length || skill.expertLabs.length ? `<h2>Practise it</h2>${linkList([
+${skill.labs.length || skill.practice?.length || skill.tools.length || skill.expertLabs.length ? `<h2>Practise it</h2>${linkList([
   ...skill.labs.map(lab => `<li><a href="/labs/${esc(lab.id)}.html">${esc(lab.title)}</a></li>`),
+  ...(skill.practice || []).map(lab => `<li><a href="/practice/${esc(lab.id)}/">${esc(lab.title)}</a></li>`),
   ...skill.tools.map(tool => `<li><a href="/tools/${esc(tool.id)}.html">${esc(tool.title || tool.id)}</a></li>`),
   ...skill.expertLabs.map(lab => `<li><a href="/expert-labs/${esc(lab.id || lab)}.html">${esc(lab.title || lab.id || lab)}</a></li>`)
 ])}` : ''}
@@ -2165,6 +2236,7 @@ ${track.domains.length ? `<h2>Exam domains</h2>${linkList(track.domains.map(d =>
       heading: lab.title,
       body: `<p>${esc(lab.summary)}</p>${levelLine({ minutes: lab.minutes })}
 ${skillById(lab.skillId) ? `<p><b>Skill:</b> <a href="/skills/${esc(lab.skillId)}/">${esc(skillById(lab.skillId).title)}</a></p>` : ''}
+${lab.evidence ? `<h2>Synthetic inventory</h2><ul>${lab.evidence.map(file => `<li><code>${esc(file.path)}</code> · ${esc(file.purpose)}</li>`).join('')}</ul><p>${esc(lab.limits)}</p><p><a href="/${esc(lab.preparation.href)}">${esc(lab.preparation.title)}</a></p>` : ''}
 ${lab.items && lab.items.length ? `<h2>What you will be asked</h2><ol>${lab.items.map(item => `<li>${esc(item.prompt)}</li>`).join('')}</ol><p>Answers and explanations appear in the interactive version after you choose.</p>` : ''}
 <p>The check runs in this browser. A pass is not a production test.</p><p><a href="/practice/">All practice labs</a></p>`
     });
