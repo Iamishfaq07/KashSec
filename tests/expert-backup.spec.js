@@ -68,7 +68,7 @@ try{
   assert.match(await q.locator('#exBackupStatus').innerText(),/could not be backed up/);assert.equal(downloads,0);assert.deepEqual(await state(q),snapshot);
   await upload(q,JSON.stringify(invalid[4]));await q.waitForFunction(()=>document.querySelector('#exBackupStatus').textContent.includes('Could not prepare'));
   assert.deepEqual(await state(q),snapshot);assert.equal(await q.locator('#exBackupPreview').isHidden(),true);
-  await upload(q,'x'.repeat(524289));assert.match(await q.locator('#exBackupStatus').innerText(),/512 KB/);assert.deepEqual(await state(q),snapshot);
+  await upload(q,'x'.repeat(524289));await q.getByText(/Choose a section backup under 512 KB/).waitFor();assert.deepEqual(await state(q),snapshot);
   for(const width of [320,768,1440]){await q.setViewportSize({width,height:900});assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
   await conflict.close();console.log('PASS: new-only restore preserves saved cases; explicit replacement rechecks changed data, cancel/invalid/oversized files leave storage unchanged, and unknown local records survive.');
 

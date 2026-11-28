@@ -524,7 +524,6 @@ function normalizeState(input){
   if(Object.hasOwn(state.certTracker, 'security-plus-adv')){
     if(!Object.hasOwn(state.certTracker, 'pentest-plus')) state.certTracker['pentest-plus'] = state.certTracker['security-plus-adv'];
     delete state.certTracker['security-plus-adv'];
-    repaired = true;
   }
   const flashcards = state.flashcards;
   state.flashcards = {known:{}, reviews:{}};
@@ -2773,6 +2772,9 @@ function renderStudio(hash){
   import('/studio/ui.js').then(mod=>{
     if(generation !== renderGeneration) return;
     mod.renderStudio(app, hash);
+    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js']){
+      cacheOpenedAsset('studio/' + file);
+    }
     const canonical = publicCanonicalUrl(activeRoute());
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
@@ -7022,16 +7024,17 @@ const LEGAL = {
   },
   privacy: {
     eyebrow:'Privacy', title:'Privacy policy',
-    lead:'What this site stores, what leaves your device, and what you can do about it. Last updated 26 November 2026.',
+    lead:'What this site stores, what leaves your device, and what you can do about it. Last updated 28 November 2026.',
     sections:[
       {h:'The short version', p:[
         'You can use the entire course without an account, and if you do, your progress never leaves your browser. If you choose to create an account, your progress is synced to a database so you can pick it up on another device. Page-view and performance analytics are collected for everyone. Advertising may appear and, when it does, is served by Google.',
         'Nothing here is sold, and nothing is shared with anyone beyond the specific services named below.'
       ]},
       {h:'What is stored on your device', p:[
-        'Expert Labs stores its self-check answers and report drafts separately in <code>kashsec_expert_labs_v1</code>. These drafts stay in that browser and are not included in course-progress backups or account sync. Each case has a report download. The Expert Labs collection also offers a JSON backup of supported saved case drafts, containing report notes and self-check answers. These files are not encrypted. The restore tool reads the chosen file in your browser and does not send it to KashSec; it previews affected cases before saving. Draft backups do not include course completion, account data or review scores.',
+        'Expert Labs stores self-check answers and report drafts in <code>kashsec_expert_labs_v1</code>. Studio stores certification plans, skill marks, practice and notes in <code>kashsec_studio_v1</code>. These two records stay on this device unless you download and move a copy. Account sync covers course progress only.',
+        'A full learner backup contains the active course record, saved Studio work and Expert Labs drafts. You can also download each separately. Backup files are unencrypted and may contain notes. KashSec reads them locally and restores the section you choose. If you use account sync, restored course progress can sync to your account.',
         'KashSec progress normally uses one browser-storage entry, <code>kashsec_state_v1</code>. It holds your lesson progress, quiz and exam results, practice-task answers, flashcard scheduling, notes you have written, lessons you have rated, your streak, study-plan settings, starting-route preferences, investigation decisions and analyst notes, playground completion, and display settings. Playground messages and experiment settings are not saved or synced. If this record becomes unreadable, KashSec tries to keep an untouched second local entry, <code>kashsec_state_recovery_v1</code>, so you can download the original data. Clearing this site\'s storage deletes both entries.',
-        'This is stored by your browser, on your device. Without an account it is never transmitted anywhere, and it is not readable by this site\'s author or anyone else. Clearing browser storage for this site erases both entries permanently — export a copy first if you need one.'
+        'This is stored by your browser, on your device. Without an account it is never transmitted anywhere, and it is not readable by this site\'s author or anyone else. Clearing this site’s storage erases its learning records and recovery copies. Export a copy first if you need one.'
       ]},
       {h:'If you create an account (optional)', p:[
         'Accounts are optional and exist for one reason: using the site on more than one device. Sign-in is by a one-time link sent to your email address, or through Google. Authentication and storage are handled by Supabase, a third-party database service.',
@@ -17038,7 +17041,7 @@ async function renderExpertLabsRoute(id=null){
     })(),12000,'Opening Expert Labs');
     if(generation!==renderGeneration)return;
     currentExpertCleanup = expertLabsModule.mountExpertLabs({root:app,id,navigate:lab=>navigateTo(lab?'#/expert-labs/'+lab:'#/expert-labs')});
-    cacheOpenedAsset('expert-labs.js');cacheOpenedAsset('expert-labs.css');
+    cacheOpenedAsset('expert-labs.js');cacheOpenedAsset('expert-labs.css');cacheOpenedAsset('studio/learner-backup.js');
     afterRender();
   }catch(_){
     if(generation!==renderGeneration)return;
@@ -17335,12 +17338,17 @@ function renderProgressHub(){
       <div class="hub-section" data-reveal style="--i:8">
         <div class="hub-section-head"><h2 class="hub-h">${hubIco('save')}Backup</h2></div>
         <div class="hub-list-item" style="cursor:default">
-          <div><div class="hli-t">Download or restore your progress</div><div class="hli-d">Everything (progress, notes, bookmarks, quiz scores) as a JSON file — works without an account.</div></div>
+          <div><div class="hli-t">Download or restore your progress</div><div class="hli-d">Course progress, notes, bookmarks and quiz scores as a private JSON file. <a href="/passport/">Back up Studio progress</a> or <a href="/expert-labs/">back up Expert Labs drafts</a> separately.</div></div>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
             <button class="btn-ghost sm" id="exportProgressBtn" type="button">${cardIco('download')}Export</button>
             <button class="btn-ghost sm" id="importProgressBtn" type="button">${cardIco('upload')}Import</button>
             <input type="file" id="importProgressFile" accept="application/json,.json" hidden>
           </div>
+        </div>
+        <div class="hub-list-item" style="cursor:default">
+          <div><div class="hli-t">Full learner backup</div><div class="hli-d">Download one private file with course progress, saved Studio work and Expert Labs drafts. Restore each section from its own page.</div>
+          <p id="fullBackupStatus" role="status"></p></div>
+          <button class="btn-ghost sm" type="button" id="exportFullBackupBtn">${cardIco('download')}Download full learner backup</button>
         </div>
         ${getRecoveryCopy() ? `<div class="hub-list-item" style="cursor:default">
           <div><div class="hli-t">Original recovery copy</div><div class="hli-d">Saved locally after KashSec found unreadable progress. Download it before clearing site storage.</div></div>
@@ -17349,7 +17357,7 @@ function renderProgressHub(){
       </div>
 
       <div class="hub-section" data-reveal style="--i:9">
-        <button class="btn-ghost sm" id="resetProgressBtn" type="button">Reset all local progress</button>
+        <button class="btn-ghost sm" id="resetProgressBtn" type="button">Reset course progress</button>
       </div>
     </section>
   `;
@@ -17493,6 +17501,30 @@ function renderProgressHub(){
     a.click();
     URL.revokeObjectURL(a.href);
   });
+  document.getElementById('exportFullBackupBtn')?.addEventListener('click', async (event)=>{
+    const button = event.currentTarget;
+    const status = document.getElementById('fullBackupStatus');
+    button.disabled = true;
+    status.textContent = 'Preparing your backup…';
+    try {
+      const [{encodeLearnerBackup}, {studioBackupSection}, {expertBackupSection}] = await withTimeout(Promise.all([
+        import('/studio/learner-backup.js'), import('/studio/ui.js'), import('/expert-labs.js')
+      ]), 12000, 'Preparing your backup');
+      if(!button.isConnected) return;
+      const text = encodeLearnerBackup(STATE, studioBackupSection(), expertBackupSection());
+      const url = URL.createObjectURL(new Blob([text], {type:'application/json;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `kashsec-learner-backup-${new Date().toISOString().slice(0,10)}.json`;
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 1000);
+      status.textContent = 'Full learner backup download started. Keep the file private.';
+    } catch {
+      if(button.isConnected) status.textContent = 'Could not prepare a full backup. Check your browser storage and use the separate sections to recover or download your data.';
+    } finally {
+      button.disabled = false;
+    }
+  });
   document.getElementById('downloadRecoveryBtn')?.addEventListener('click', ()=>{
     const raw = getRecoveryCopy();
     if(raw) downloadRecoveryCopy(raw);
@@ -17500,32 +17532,58 @@ function renderProgressHub(){
   document.getElementById('importProgressBtn')?.addEventListener('click', ()=>{
     document.getElementById('importProgressFile').click();
   });
-  document.getElementById('importProgressFile')?.addEventListener('change', async (e)=>{
-    const file = e.target.files && e.target.files[0];
+  const progressFile = document.getElementById('importProgressFile');
+  let importAttempt = 0;
+  progressFile?.addEventListener('change', async (e)=>{
+    const attempt = ++importAttempt;
+    const file = e.target.files?.[0];
+    e.target.value = '';
     if(!file) return;
-    try{
-      const data = JSON.parse(await file.text());
-      // Minimal shape check so a random JSON file can't wipe real progress.
-      if(typeof data !== 'object' || !data || typeof data.completed !== 'object' || typeof data.quizScores !== 'object'){
-        alert('That file doesn\'t look like a KashSec backup.');
-        return;
-      }
-      const normalized = normalizeState(data);
-      if(normalized.repaired){
-        alert('That backup contains unreadable progress fields. Your current progress was not changed.');
-        return;
-      }
-      if(!confirm('Replace the progress in this browser with the backup? Your current local progress will be overwritten.')) return;
-      STATE = normalized.state;
-      saveState();
-      applyTheme();
-      refreshProgressRing();
-      checkAchievements();
-      renderProgressHub();
-      afterRender();
-    }catch(err){
-      alert('Couldn\'t read that file as a backup (invalid JSON).');
+    const isCurrent = ()=>attempt === importAttempt && progressFile.isConnected;
+    if(file.size > 5 * 1024 * 1024){
+      alert('Choose a course backup under 5 MB.');
+      return;
     }
+    const currentState = JSON.stringify(STATE);
+    let before;
+    try { before = localStorage.getItem(STORE_KEY); }
+    catch { alert('Course progress cannot be restored while browser storage is unavailable.'); return; }
+    let data;
+    try {
+      const { readBackupSection, LEARNER_BACKUP_LIMIT } = await import('/studio/learner-backup.js');
+      data = readBackupSection(await file.text(), 'course', LEARNER_BACKUP_LIMIT);
+    } catch(error) {
+      if(isCurrent()) alert(error instanceof SyntaxError ? 'Could not read that file as a backup (invalid JSON).' : 'Could not open the course section of this backup.');
+      return;
+    }
+    if(!isCurrent()) return;
+    if(!isStateRecord(data) || !Object.hasOwn(data, 'completed') || !Object.hasOwn(data, 'quizScores')){
+      alert('That file does not look like a KashSec course backup.');
+      return;
+    }
+    const normalized = normalizeState(data);
+    if(normalized.repaired){
+      alert('That backup contains unreadable progress fields. Your current progress was not changed.');
+      return;
+    }
+    if(!confirm('Replace course progress in this browser with this backup? If you use account sync, the restored course progress can sync to your account.')) return;
+    try{
+      if(localStorage.getItem(STORE_KEY) !== before || JSON.stringify(STATE) !== currentState){
+        alert('Course progress changed while reading the file. Choose the backup again to retry.');
+        return;
+      }
+      localStorage.setItem(STORE_KEY, JSON.stringify(normalized.state));
+    }catch {
+      alert('Could not save the backup in this browser. Your current course progress was not changed.');
+      return;
+    }
+    STATE = normalized.state;
+    if(typeof SupabaseSync !== 'undefined') SupabaseSync.pushState(STATE);
+    applyTheme();
+    refreshProgressRing();
+    checkAchievements();
+    renderProgressHub();
+    afterRender();
   });
 
   document.getElementById('hubSignInBtn')?.addEventListener('click', openAuth);
@@ -17538,12 +17596,15 @@ function renderProgressHub(){
   });
 
   document.getElementById('resetProgressBtn')?.addEventListener('click', ()=>{
-    if(confirm('This clears all progress, bookmarks, notes, quiz scores, and achievements stored in this browser. This cannot be undone. Continue?')){
-      STATE = defaultState();
+    if(confirm('This clears course progress, bookmarks, lesson notes, quiz scores, and achievements in this browser. Studio progress and Expert Labs drafts stay in place. Continue?')){
+      const cleared = defaultState();
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(cleared)); }
+      catch { alert('Could not reset course progress in this browser. Your progress was not changed.'); return; }
+      STATE = cleared;
       try{ localStorage.removeItem(RECOVERY_KEY);localStorage.removeItem(READER_POSITION_KEY); }catch(_){}
       stateRecovery = null;
       document.querySelector('.state-recovery-notice')?.remove();
-      saveState();
+      if(typeof SupabaseSync !== 'undefined') SupabaseSync.pushState(STATE);
       applyTheme();
       refreshProgressRing();
       renderProgressHub();

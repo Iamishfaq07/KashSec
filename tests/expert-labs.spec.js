@@ -101,7 +101,7 @@ try{
     const offline=await contextFor(null,{serviceWorkers:'allow'});const op=await offline.newPage();await op.goto(labURL('webhook-replay'));await ready(op);
     await poll(op,()=>!!navigator.serviceWorker.controller);
     await op.evaluate(()=>fetch('/downloads/expert_security_lab.py').then(r=>r.text()));
-    await poll(op,async()=>!!navigator.serviceWorker.controller&&!!(await caches.match('/expert-labs.js'))&&!!(await caches.match('/expert-labs.css'))&&!!(await caches.match('/downloads/expert_security_lab.py')));
+    await poll(op,async()=>!!navigator.serviceWorker.controller&&!!(await caches.match('/expert-labs.js'))&&!!(await caches.match('/expert-labs.css'))&&!!(await caches.match('/studio/learner-backup.js'))&&!!(await caches.match('/downloads/expert_security_lab.py')));
     await op.locator('#exNotes').fill('Offline draft retained');await offline.setOffline(true);await op.reload();await ready(op);
     assert.equal(await op.locator('#exNotes').inputValue(),'Offline draft retained');assert.ok((await op.evaluate(()=>fetch('/downloads/expert_security_lab.py').then(r=>r.text()))).includes('class ExpertSecurityTests'));
     await offline.close();console.log('PASS: no-JS briefs and a genuinely offline case reload with exercise and draft.');

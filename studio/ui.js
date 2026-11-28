@@ -1,67 +1,81 @@
 /* Browser UI for CertLab, the Research Vault, the skills graph, and Fix & Verify.
    Loaded on demand from app.js. Progress stays in localStorage under its own key. */
 import {
-  CERT_TRACKS, HUNT_SOURCES, HUNT_TOKENS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS, STUDY_WEEKDAYS, TIMELINE_ITEMS, TRIAGE_LABELS,
+  STUDIO_VERSION, CERT_TRACKS, HUNT_SOURCES, HUNT_TOKENS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS, STUDY_WEEKDAYS, TIMELINE_ITEMS, TRIAGE_LABELS,
   SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
   buildStudyPlan, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
   lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, reviewQueue, scoreTrack, shiftQueue, skillById, trackById, careerGaps
 } from './model.js';
 import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradeLab, labById, labCoaching, practiceEvidence } from './practice.js';
 
-const STORAGE_KEY = 'kashsec_studio_v1';
-let memory = null;
-let persistFailed = false;
+import {
+  decodeStudioProgress, encodeStudioBackup, parseStudioBackup,
+  STUDIO_STORAGE_KEY, STUDIO_RECOVERY_KEY, STUDIO_BACKUP_LIMIT
+} from './progress.js';
+import { LEARNER_BACKUP_LIMIT } from './learner-backup.js';
 
-function emptyState() {
-  return {
-    mastered: [],
-    plans: {},
-    answers: {},
-    objectiveStatus: {},
-    researchRead: [],
-    fix: { policy: { ...VULNERABLE_INVOICE_POLICY }, notes: '', ran: false },
-    cybercity: { pentest: null, triage: {}, triageRan: false, huntSource: 'api', huntToken: 'status=200', huntRan: false, iam: { ...VULNERABLE_IAM_POLICY }, iamRan: false, agent: { ...VULNERABLE_AGENT_POLICY }, agentRan: false, timeline: {}, timelineRan: false },
-    practice: {},
-    studioMode: 'standard'
-  };
-}
+let memory = null;
+let lastRead = null;
+let recovery = null;
+let persistFailed = false;
+let storageConflict = false;
+let unsupportedVersion = false;
 
 export function loadState() {
   if (memory && persistFailed) return memory;
   try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '');
-    const base = emptyState();
-    if (!parsed || parsed.version !== 1) return base;
-    return {
-      ...base,
-      ...parsed,
-      fix: { ...base.fix, ...(parsed.fix || {}), policy: { ...base.fix.policy, ...((parsed.fix && parsed.fix.policy) || {}) } },
-      cybercity: {
-        ...base.cybercity,
-        ...(parsed.cybercity || {}),
-        triage: { ...((parsed.cybercity && parsed.cybercity.triage) || {}) },
-        iam: { ...base.cybercity.iam, ...((parsed.cybercity && parsed.cybercity.iam) || {}) },
-        agent: { ...base.cybercity.agent, ...((parsed.cybercity && parsed.cybercity.agent) || {}) },
-        timeline: { ...((parsed.cybercity && parsed.cybercity.timeline) || {}) }
-      },
-      practice: { ...(parsed.practice || {}) },
-      studioMode: ['guided', 'standard', 'expert'].includes(parsed.studioMode) ? parsed.studioMode : 'standard'
-    };
+    lastRead = localStorage.getItem(STUDIO_STORAGE_KEY);
+    const result = decodeStudioProgress(lastRead);
+    unsupportedVersion = result.unsupported;
+    recovery = result.repaired || result.unsupported ? lastRead : localStorage.getItem(STUDIO_RECOVERY_KEY);
+    memory = result.state;
   } catch {
-    return memory || emptyState();
+    persistFailed = true;
+    memory ||= decodeStudioProgress(null).state;
   }
+  return memory;
+}
+
+export function studioBackupSection() {
+  const raw = localStorage.getItem(STUDIO_STORAGE_KEY);
+  const saved = decodeStudioProgress(raw);
+  if (saved.repaired || saved.unsupported) throw Error('Studio progress needs recovery. Open the Skill record to download its original copy.');
+  if (raw === null && !(memory && persistFailed)) return null;
+  const text = encodeStudioBackup(loadState());
+  parseStudioBackup(text);
+  return JSON.parse(text);
+}
+
+function storeProgress(state, expected) {
+  storageConflict = false;
+  if (localStorage.getItem(STUDIO_STORAGE_KEY) !== expected) {
+    storageConflict = true;
+    throw Error('Studio progress changed in another tab.');
+  }
+  const original = decodeStudioProgress(expected);
+  if (original.unsupported) throw Error('A newer Studio version is saved in this browser.');
+  if (original.repaired) {
+    const savedOriginal = localStorage.getItem(STUDIO_RECOVERY_KEY);
+    if (savedOriginal !== null && savedOriginal !== expected) throw Error('An earlier recovery copy occupies this browser’s recovery slot.');
+    if (savedOriginal === null) localStorage.setItem(STUDIO_RECOVERY_KEY, expected);
+  }
+  const raw = JSON.stringify({ ...state, version: STUDIO_VERSION });
+  localStorage.setItem(STUDIO_STORAGE_KEY, raw);
+  lastRead = raw;
+  memory = state;
+  persistFailed = false;
+  storageConflict = false;
 }
 
 function saveState(state) {
-  const payload = { ...state, version: 1 };
   memory = state;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    persistFailed = false;
+    storeProgress(state, lastRead);
+    return true;
   } catch {
     persistFailed = true;
+    return false;
   }
-  return payload;
 }
 
 function todayISO() {
@@ -113,7 +127,8 @@ function shell(title, lede, crumbs, body) {
       <a href="#/coach">Coach</a>
     </div>
     ${body}
-    ${persistFailed ? '<p class="ks-note" role="status">This browser did not keep the result. It is visible now, but a reload will lose it.</p>' : ''}
+    ${recovery !== null ? `<p class="ks-note" role="status">${unsupportedVersion ? 'A newer Studio save is protected. Changes in this tab cannot replace it.' : 'Some Studio data needed recovery. The original is available in your Skill record.'} <a href="#/passport">Open Skill record</a></p>` : ''}
+    ${persistFailed ? `<p class="ks-note" role="status">${storageConflict ? 'Another tab changed Studio progress. Its save was kept.' : 'Studio could not save to this browser.'} Your current work is in this tab. <a href="#/passport">Download a Studio backup</a> before reloading.</p>` : ''}
   </section>`;
 }
 
@@ -547,6 +562,25 @@ function renderPassport(state) {
       <p id="ksPassportStatus" role="status"></p>
       <p class="ks-note">Levels used here: read, practiced, auto-verified, self-reported. Instructor reviewed is not offered, because nobody else has seen this work. There is no public profile and no account sync.</p>
     </section>
+    <section class="ks-card" id="ksBackup">
+      <h2>Studio progress backup</h2>
+      <p>Move certification plans, skill marks, reading, practice and case notes to another browser. The JSON file contains your notes in plain text. Keep it private.</p>
+      <div class="ks-filters">
+        <button type="button" id="ksBackupDownload">Download Studio backup</button>
+        ${recovery !== null ? '<button type="button" id="ksRecoveryDownload">Download original Studio data</button>' : ''}
+      </div>
+      <label>Choose a Studio or full learner backup <input id="ksBackupFile" type="file" accept=".json,application/json"></label>
+      <p id="ksBackupStatus" role="status"></p>
+      <div id="ksBackupPreview" hidden>
+        <h3 tabindex="-1">Review Studio restore</h3>
+        <p id="ksBackupSummary"></p>
+        <p>This replaces all Studio plans, answers, notes, and practice in this browser, including unsaved changes in this tab. Course progress and Expert Labs drafts stay separate.</p>
+        <div class="ks-filters">
+          <button type="button" id="ksRestoreBackup">Replace Studio progress</button>
+          <button type="button" id="ksCancelBackup">Cancel restore</button>
+        </div>
+      </div>
+    </section>
     <section class="ks-card">
       <h2>Career gaps in this graph</h2>
       ${renderCareerGaps(state.mastered)}
@@ -900,7 +934,83 @@ function wireReport(root) {
   });
 }
 
+function wireStudioBackup(root) {
+  const panel = root.querySelector('#ksBackup');
+  const fileInput = panel.querySelector('#ksBackupFile');
+  const status = panel.querySelector('#ksBackupStatus');
+  const preview = panel.querySelector('#ksBackupPreview');
+  let incoming = null;
+  let expected = null;
+  let attempt = 0;
+  const clear = () => {
+    attempt++;
+    incoming = null;
+    fileInput.value = '';
+    preview.hidden = true;
+  };
+  panel.querySelector('#ksBackupDownload').addEventListener('click', () => {
+    const data = encodeStudioBackup(loadState());
+    if (new Blob([data]).size > STUDIO_BACKUP_LIMIT) {
+      status.textContent = 'This Studio backup exceeds the file limit. Download any original recovery data separately.';
+      return;
+    }
+    downloadText('kashsec-studio-backup.json', data, 'application/json;charset=utf-8');
+    status.textContent = 'Studio backup download started.';
+  });
+  panel.querySelector('#ksRecoveryDownload')?.addEventListener('click', () => {
+    if (recovery !== null) downloadText('kashsec-studio-original.txt', recovery, 'text/plain;charset=utf-8');
+  });
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files[0];
+    clear();
+    status.textContent = '';
+    if (!file) return;
+    const reading = attempt;
+    try {
+      if (file.size > LEARNER_BACKUP_LIMIT) throw Error('Choose a backup under 5 MB.');
+      const saved = localStorage.getItem(STUDIO_STORAGE_KEY);
+      const data = parseStudioBackup(await file.text());
+      if (reading !== attempt || !panel.isConnected) return;
+      if (decodeStudioProgress(saved).unsupported) throw Error('A newer Studio save is protected in this browser.');
+      expected = saved;
+      incoming = data;
+      const plans = Object.keys(data.plans).length;
+      const practices = Object.keys(data.practice).length;
+      panel.querySelector('#ksBackupSummary').textContent =
+        `${data.mastered.length} skill marks · ${plans} saved study plans · ${practices} lab attempts · ${data.fix.notes ? 'includes case notes' : 'no case notes'}.`;
+      preview.hidden = false;
+      preview.querySelector('h3').focus();
+    } catch (error) {
+      if (reading === attempt && panel.isConnected) {
+        status.textContent = error instanceof SyntaxError ? 'This file is not readable JSON.' : error.message + ' Your saved work is unchanged.';
+      }
+    }
+  });
+  panel.querySelector('#ksCancelBackup').addEventListener('click', () => {
+    clear();
+    status.textContent = 'Restore canceled.';
+    fileInput.focus();
+  });
+  panel.querySelector('#ksRestoreBackup').addEventListener('click', () => {
+    if (!incoming) return;
+    try {
+      storeProgress(incoming, expected);
+      clear();
+      renderStudio(root, '#/passport');
+      root.querySelector('#ksBackupStatus').textContent = 'Studio progress restored on this device.';
+      root.querySelector('#ksBackupDownload').focus();
+    } catch {
+      clear();
+      status.textContent = storageConflict
+        ? 'Studio changed in another tab. Select the backup again to review a fresh restore.'
+        : 'This browser could not replace Studio progress. Keep your backup and try again when storage is available.';
+      fileInput.focus();
+    }
+  });
+}
+
 function wirePassport(root) {
+  wireStudioBackup(root);
   root.querySelector('#ksPassportDownload')?.addEventListener('click', () => {
     downloadText('kashsec-skill-record.md', passportMarkdown(loadState()));
     const status = root.querySelector('#ksPassportStatus');
@@ -995,9 +1105,9 @@ function wireFix(root) {
     event.preventDefault();
     const next = loadState();
     next.fix.notes = String(new FormData(event.currentTarget).get('notes') || '').slice(0, 5000);
-    saveState(next);
+    const saved = saveState(next);
     const status = root.querySelector('#ksNoteStatus');
-    if (status) status.textContent = 'Note saved in this browser.';
+    if (status) status.textContent = saved ? 'Note saved in this browser.' : 'Could not save this note. Download a Studio backup from your Skill record before leaving.';
   });
 }
 

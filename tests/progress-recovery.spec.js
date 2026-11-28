@@ -63,6 +63,29 @@ try {
   results.push(['damaged import leaves current progress intact',
     alertText.includes('unreadable progress fields') &&
     await page.evaluate(() => !!STATE.completed['03-linux/terminal-basics'])]);
+  const rawBefore = await page.evaluate(() => localStorage.getItem('kashsec_state_v1'));
+  await page.evaluate(() => {
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'kashsec_state_v1') throw new DOMException('Storage full', 'QuotaExceededError');
+      return set.call(this, key, value);
+    };
+  });
+  const messages = [];
+  const onDialog = async event => { messages.push(event.message()); await event.accept(); };
+  page.on('dialog', onDialog);
+  const failure = page.waitForEvent('dialog', { predicate: d => d.message().includes('Could not save the backup') });
+  await page.locator('#importProgressFile').setInputFiles({
+    name:'valid-empty.json', mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({completed:{},quizScores:{}}))
+  });
+  await failure;
+  await page.locator('#resetProgressBtn').click();
+  page.off('dialog', onDialog);
+  results.push(['rejected restore and reset writes leave course state and saved bytes intact',
+    messages.some(message => message.includes('Could not reset')) &&
+    await page.evaluate(raw => !!STATE.completed['03-linux/terminal-basics'] &&
+      localStorage.getItem('kashsec_state_v1') === raw, rawBefore)]);
   await context.close();
 
   const olderContext = await makeContext(JSON.stringify({
