@@ -7,6 +7,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const context = await browser.newContext({ viewport: { width: 320, height: 800 }, serviceWorkers: 'block' });
 context.setDefaultTimeout(15000);
 await context.addInitScript(() => {
+  if (window !== window.top) return;
   localStorage.setItem('kashsec_state_v1', JSON.stringify({ tourSeen: true, tourDone: true }));
 });
 const page = await context.newPage();
