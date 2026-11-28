@@ -8244,7 +8244,7 @@ const LESSON_CHECKS = {
     options:['Exposure, reachability, exploitation evidence, and business impact','Only the alphabetical order of the package names','Only which scanner reported the most findings','Whether the finding has a longer description'],
     correct:0,
     explain:'A severity score is one input. Actual exposure, reachable vulnerable behavior, active exploitation, and impact make prioritization more useful.',
-    review:'CVSS alone is genuinely insufficient for prioritization'
+    review:'Identify what each signal measures'
   },
   '22-devsecops-appsec/security-champions-programs': {
     q:'What makes a security champions program useful to a development team?',
