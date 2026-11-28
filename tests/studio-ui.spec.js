@@ -45,18 +45,18 @@ try {
   assert.ok(plannedDates.every(date => new Date(`${date}T00:00:00Z`).getUTCDay() === 3));
   await page.locator('input[name="secplus.q1"][value="0"]').check();
   await page.getByRole('button', { name: 'Check answers' }).click();
-  assert.match(await page.locator('#ksQuizResult').innerText(), /3 unanswered/);
+  assert.match(await page.locator('#ksQuizResult').innerText(), /7 unanswered/);
   assert.doesNotMatch(await page.locator('#ksQuizResult').innerText(), /Every answer matched/);
   await page.locator('input[name="secplus.q1"][value="0"]').check();
   await page.locator('input[name="secplus.q2"][value="1"]').check();
   await page.locator('input[name="secplus.q3"][value="0"]').check();
   await page.locator('input[name="secplus.q4"][value="1"]').check();
   await page.getByRole('button', { name: 'Check answers' }).click();
-  await page.getByText('3 of 4 correct').waitFor();
+  await page.getByText('3 of 8 correct').waitFor();
   assert.match(await page.locator('#ksQuizResult').innerText(), /trusted session/);
   assert.match(await page.locator('#ksQuizResult').innerText(), /review due/);
   await page.reload();
-  await page.getByText('3 of 4 correct').waitFor();
+  await page.getByText('3 of 8 correct').waitFor();
   await page.getByRole('heading', { name: 'Review these first' }).waitFor();
   assert.equal(await page.locator('select[data-objective="secplus.architecture"]').inputValue(), 'review-due');
   assert.match(await page.locator('#ksReady').innerText(), /1 marked review due/);
@@ -102,7 +102,7 @@ try {
   const newDates = await persistedDays.evaluateAll(days => days.map(day => day.dateTime));
   assert.equal(newDates.length, plannedDates.length);
   assert.deepEqual(newDates.slice(0, 2), ['2026-11-18', '2026-12-09']);
-  await page.getByText('3 of 4 correct').waitFor();
+  await page.getByText('3 of 8 correct').waitFor();
 
   await page.goto(BASE + '/cybercity/');
   await page.getByRole('heading', { name: 'Northbridge Billing', level: 1 }).waitFor();

@@ -226,3 +226,31 @@ achievements from both sides are combined, and for quiz scores it keeps
 whichever attempt scored higher. After that, changes sync to the cloud
 automatically in the background (debounced ~1 second) every time
 progress changes.
+
+## 10. Optional portfolio publishing
+
+Run the [portfolio migration](supabase/migrations/20261128230000_portfolio.sql) in
+a staging project first. It enables five scoped API functions. Direct table
+access is denied to anonymous and signed-in site roles. Validate with two
+test accounts before applying the same migration to the production project.
+The Skill Record reports unavailable publishing when the migration is absent.
+Private exports continue to work.
+
+A signed-in learner can publish one reviewed snapshot under an alias. An
+anonymous visitor can read a snapshot only with its generated link. Learners
+can revoke their own link and publish a replacement. They can request account
+deletion through the contact page. Once an administrator deletes their
+Supabase account, foreign keys remove their published snapshot and reports.
+Local progress copies remain under the learner's control.
+
+Signed-in visitors can submit one report per snapshot. Review reports in the
+Supabase table editor with administrative access. To take down a snapshot
+while reviewing a report, set its `hidden` column to `true`. That immediately
+blocks new reads by link. The owner can still revoke it. Inspect or delete
+reports through administrative access. Revocation deletes reports tied to
+that snapshot. Saved copies outside KashSec are outside the reach of these
+controls.
+
+Run `npm run test:portfolio-db` to exercise the migration against a disposable
+PostgreSQL instance. `npm run test:studio-ui` exercises the browser workflow
+with local API fixtures.

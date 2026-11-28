@@ -26,3 +26,8 @@ Local candidate adds one Studio lab, improves one existing lesson and adds two r
 - Added original `kashsec-vex-per-build` and `kashsec-mobile-restore-gap`. Catalog now meets the first-wave card count (25 external and eight original). Extended long-form treatment and peer review are open.
 - Added `vex-evidence-review` and its skill `appsec.supply.vex-evidence`. Linked the existing SBOM lesson to the new fictional evidence exercise. Actual SBOM ingestion or signature verification is out of scope for this exercise.
 - The initial dated case-of-the-week queue covers two weeks. The site omits the feature after the last reviewed window until another case is scheduled.
+
+### Certification depth and companion writeups
+
+- Security+ adds three shared objectives and four original questions on cache privacy, evidence-based triage and recovery. SC-200 adds three objectives, four original questions and nine source-mapped groups with explicit coverage gaps. OSCP+ adds an evidence handoff and a two-sided retest objective using synthetic records.
+- The sign-in hunt and evidence handoff labs each have a source-linked original writeup. Learners can read the case, run the checks, and save a private note using the existing templates.

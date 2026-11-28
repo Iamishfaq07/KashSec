@@ -160,8 +160,11 @@ export function decodeStudioProgress(raw) {
       const attempt = object(src[lab.id], ['ran', 'input']);
       const choices = new Map(lab.mode === 'choices'
         ? lab.items.map(item => [item.id, item.options.map(option => option[0])])
-        : lab.fields.map(item => [item.name, item.options.map(option => option[0])]));
-      const values = map(attempt.input, [...choices.keys()], (value, key) => choices.get(key).includes(value));
+        : lab.fields.map(item => [item.name, item.maxLength || item.options.map(option => option[0])]));
+      const values = map(attempt.input, [...choices.keys()], (value, key) => {
+        const rule = choices.get(key);
+        return typeof rule === 'number' ? typeof value === 'string' && value.length <= rule : rule.includes(value);
+      });
       if (Object.hasOwn(attempt, 'ran') && (!bool(attempt.ran) || (attempt.ran && Object.keys(values).length !== choices.size))) repaired = true;
       state.practice[lab.id] = { input: values, ran: attempt.ran === true && Object.keys(values).length === choices.size };
     }

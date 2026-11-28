@@ -127,10 +127,11 @@ export const SKILLS = [
     prerequisites: ['web.authz.object-level'],
     lessons: [{ path: '22-devsecops-appsec', id: 'secure-code-review', title: 'Secure code review' }],
     labs: [],
+    practice: [{ id: 'evidence-handoff', title: 'Review an evidence handoff' }],
     tools: [{ id: 'stride', title: 'STRIDE worksheet' }],
     expertLabs: [{ id: 'tenant-boundary', title: 'Tenant isolation under pressure' }],
-    research: ['owasp-asvs', 'kashsec-invoice-boundary'],
-    objectives: ['oscp.report', 'secplus.operations'],
+    research: ['owasp-asvs', 'kashsec-invoice-boundary', 'kashsec-evidence-handoff'],
+    objectives: ['oscp.report', 'oscp.handoff', 'sc200.handoff', 'secplus.operations'],
     careers: [{ id: 'appsec', title: 'AppSec Engineer' }]
   },
   {
@@ -142,10 +143,11 @@ export const SKILLS = [
     prerequisites: ['foundations.cia'],
     lessons: [{ path: '10-fundamentals', id: 'incident-response-basics', title: 'Incident response basics' }],
     labs: [{ id: 'loganalysis', title: 'Log analysis lab' }],
+    practice: [{ id: 'signin-hunt-query', title: 'Write a sign-in hunt query' }],
     tools: [{ id: 'logparser', title: 'Log filter playground' }, { id: 'cvss', title: 'CVSS calculator' }],
     expertLabs: [],
-    research: ['mitre-attack', 'cisa-advisories', 'kashsec-northbridge-soc'],
-    objectives: ['sc200.respond', 'secplus.operations'],
+    research: ['mitre-attack', 'cisa-advisories', 'kashsec-northbridge-soc', 'kashsec-signin-hunt-handoff'],
+    objectives: ['sc200.respond', 'sc200.query', 'sc200.ingest', 'secplus.operations'],
     careers: [{ id: 'soc', title: 'SOC Analyst' }]
   },
   {
@@ -628,7 +630,7 @@ export const CERT_TRACKS = [
       { version: 'SC-200', name: 'Respond to security incidents', weight: '35–40%' },
       { version: 'SC-200', name: 'Perform threat hunting', weight: '20–25%' }
     ],
-    notClaimed: 'These exercises use synthetic logs. They are not Microsoft KQL, not a scoring engine for SC-200, and not evidence that a production tenant is secure.',
+    notClaimed: 'These exercises use synthetic logs. The sign-in lab supports a small KQL syntax subset. Scoring uses local fixtures. Use Microsoft Learn for full syntax and tenant exercises.',
     objectives: [
       {
         id: 'sc200.environment',
@@ -715,7 +717,114 @@ export const CERT_TRACKS = [
   }
 ];
 
+function depthObjective(id, domain, title, minutes, skill, path, lesson, href, label) {
+  return { id, domain, title, minutes, skills: [skill], lesson: { path, id: lesson }, practice: { kind: 'exercise', href, label } };
+}
+
+function depthQuestion(id, objective, prompt, choices, answer, explanation) {
+  return { id, objective, prompt, choices, answer, explanation };
+}
+
+const certDepth = {
+  'security-plus': {
+    objectives: [
+      depthObjective('secplus.data', 'Security architecture', 'Choose a storage policy for each audience', 25, 'web.cache.response-privacy',
+        '05-web-basics', 'cookies-sessions', '#/practice/cache-privacy', 'Review cache policy'),
+      depthObjective('secplus.risk', 'Security operations', 'Prioritize a fix using exposure and evidence', 30, 'appsec.risk.prioritize',
+        '22-devsecops-appsec', 'vulnerability-management-and-prioritization', '#/practice/risk-triage', 'Triage a fictional inventory'),
+      depthObjective('secplus.continuity', 'Program management', 'Compare recovery time and data loss', 25, 'foundations.cia',
+        '10-fundamentals', 'business-continuity-disaster-recovery', '#/lesson/10-fundamentals/business-continuity-disaster-recovery', 'Review recovery objectives')
+    ],
+    questions: [
+      depthQuestion('secplus.q5', 'secplus.data', 'A receipt contains sensitive payment details and must not be retained by any HTTP cache. Which policy meets the requirement?',
+        ['Allow shared storage', 'Allow each browser to store its own copy', 'Disable storage for the response', 'Allow storage but require revalidation'], 2, 'No-store addresses retention. Private permits browser storage, and revalidation controls reuse rather than storage.'),
+      depthQuestion('secplus.q6', 'secplus.risk', 'One reachable service has a confirmed affected build and confirmed exploitation. A higher-severity finding has no verified deployment. Which action comes first?',
+        ['Contain the reachable service and assign someone to verify the other deployment', 'Wait for both scanners to agree', 'Ignore the reachable service', 'Close both as false positives'], 0, 'Use confirmed reachability, affected version and active exploitation for action. Keep the unverified finding open with a named next check.'),
+      depthQuestion('secplus.q7', 'secplus.continuity', 'The team can recover service in one hour but restores a backup six hours old. Which measurement describes the potential lost writes?',
+        ['Recovery time', 'Mean time to detect', 'Maximum tolerable downtime', 'Recovery point gap'], 3, 'The recovery point concerns data rewind. The recovery time concerns how long the service takes to return.'),
+      depthQuestion('secplus.q8', 'secplus.data', 'After changing a cache rule for a receipt, which pair of regression tests gives the strongest evidence?',
+        ['Only check the status code', 'Check that a receipt is never stored and a public help response still benefits from caching', 'Disable all caches and skip normal flows', 'Compare the two response sizes'], 1, 'Include a sensitive case and an intended normal case. The second check catches a change that disables the public workflow.')
+    ]
+  },
+  'oscp-plus': {
+    objectives: [
+      depthObjective('oscp.handoff', 'Evidence and reporting', 'Hand off a finding another reviewer can verify', 35, 'appsec.review.trust-boundary',
+        '22-devsecops-appsec', 'secure-code-review', '#/practice/evidence-handoff', 'Review a redacted evidence handoff'),
+      depthObjective('oscp.retest', 'Evidence and reporting', 'Explain what a two-sided retest proves', 35, 'web.authz.object-level',
+        '21-api-security', 'bola-and-bfla', '#/research/kashsec-evidence-handoff', 'Draft a finding and retest plan')
+    ]
+  },
+  'sc-200': {
+    objectives: [
+      depthObjective('sc200.query', 'Threat hunting', 'Write a bounded KQL-style query', 30, 'soc.triage.logs',
+        '16-advanced', 'threat-hunting-fundamentals', '#/practice/signin-hunt-query', 'Write the sign-in hunt query'),
+      depthObjective('sc200.ingest', 'Security operations environment', 'Check whether a telemetry source is arriving', 25, 'soc.triage.logs',
+        '08-cloud-basics', 'cloud-logging-monitoring-basics', '#/lesson/08-cloud-basics/cloud-logging-monitoring-basics', 'Review log collection and monitoring'),
+      depthObjective('sc200.handoff', 'Incident response', 'Hand over the evidence and its limits', 30, 'appsec.review.trust-boundary',
+        '10-fundamentals', 'incident-response-basics', '#/practice/evidence-handoff', 'Prepare an evidence handoff')
+    ],
+    questions: [
+      depthQuestion('sc200.q5', 'sc200.query', 'Which stage limits a KQL result to the evidence columns the next analyst needs?',
+        ['project', 'where', 'The input table name', 'A wider time range'], 0, 'Use where to filter rows and project to choose and order columns. Keep only the fields the handoff needs.'),
+      depthQuestion('sc200.q6', 'sc200.ingest', 'A hunt suddenly returns no rows after a connector change. What should you check first?',
+        ['Disable the detections', 'Assume the activity stopped', 'Check connector health, timestamps and the latest expected sample', 'Close all open investigations'], 2, 'A missing source and a real absence look the same in the result. Verify ingestion, time window and expected coverage before drawing conclusions.'),
+      depthQuestion('sc200.q7', 'sc200.handoff', 'How should you describe two successful sign-ins from new devices?',
+        ['The account is safe', 'Two leads with row IDs and known gaps, pending further correlation', 'A confirmed compromise of both accounts', 'Two unrelated incidents with no evidence needed'], 1, 'A new device can be legitimate. Preserve the IDs and uncertainty while checking authentication history, device context and other signals.'),
+      depthQuestion('sc200.q8', 'sc200.query', 'When looking for successful sign-ins from new devices, how should the two predicates be combined?',
+        ['Keep all new devices regardless of result', 'Keep every success or every new device', 'Keep all successes regardless of device', 'Require both success and a new device'], 3, 'Both conditions must hold. An or condition includes rows that meet only one requirement.')
+    ],
+    groups: [
+      ['Manage a security operations environment', 'Configure Defender XDR and Sentinel automation', '', 'No product configuration exercise yet'],
+      ['Manage a security operations environment', 'Configure the Sentinel platform', 'sc200.environment', 'Concepts only'],
+      ['Manage a security operations environment', 'Ingest data into Sentinel', 'sc200.ingest', 'Collection and coverage check'],
+      ['Manage a security operations environment', 'Configure detections', '', 'No edition-specific exercise yet'],
+      ['Respond to security incidents', 'Respond in Defender XDR', 'sc200.handoff', 'Evidence handoff only'],
+      ['Respond to security incidents', 'Respond in Defender for Endpoint', '', 'No tenant exercise yet'],
+      ['Respond to security incidents', 'Investigate Microsoft 365 activity', 'sc200.respond', 'Synthetic mail and identity evidence'],
+      ['Perform threat hunting', 'Detect threats using Defender XDR', '', 'No product-specific exercise yet'],
+      ['Perform threat hunting', 'Detect threats using Sentinel', 'sc200.query', 'Local query subset']
+    ]
+  }
+};
+
+for (const track of CERT_TRACKS) {
+  const depth = certDepth[track.id];
+  track.objectives.push(...(depth?.objectives || []));
+  track.questions.push(...(depth?.questions || []));
+  track.objectiveGroups = depth?.groups || [];
+}
+
 export const RESEARCH = [
+  {
+    id: 'kashsec-signin-hunt-handoff', title: 'Writeup: turn new-device sign-ins into a defensible hunt',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/signin-hunt-query', published: '2026-11-28', checked: '2026-11-28',
+    license: 'Original fictional case. All sign-ins and user aliases are synthetic.',
+    topics: ['soc', 'detection'], minutes: 18, difficulty: 'core', skills: ['soc.triage.logs'], objectives: ['sc200.query'],
+    summary: 'Build a small query, validate its result against known examples and document what to investigate next.',
+    happened: 'In the fictional morning handoff, the initial filter selected every new device. A02 and A05 were failures, so the results mixed unsuccessful attempts with the particular leads that the reviewer requested.',
+    evidence: 'A03 and A06 both show Success and New. A04 is a successful sign-in from a known device. A02 and A05 show why a device-only condition overcounts. Keep the synthetic event ID in the result so a second reviewer can reproduce the selection.',
+    uncertainty: 'There is no MFA context, geolocation history or device enrollment data in this sample. Success and New alone do not establish account compromise. A report with zero rows would also need a telemetry coverage check.',
+    defensive: 'Keep only the requested fields. Test one matching row and one row failing each condition. Ask the identity team to correlate the two leads with authentication and enrollment records before escalating.',
+    check: 'Would an or condition keep A02 or A04? Which missing field would help separate a new company device from unexpected access?',
+    portfolio: 'Provide the query, the expected row IDs, one negative control for each condition, and the observation that would change your decision.',
+    reference: { title: 'Microsoft Learn Kusto where operator', url: 'https://learn.microsoft.com/en-us/kusto/query/where-operator?view=microsoft-fabric' }
+  },
+  {
+    id: 'kashsec-evidence-handoff', title: 'Writeup: hand off a finding with evidence and a retest',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/evidence-handoff', published: '2026-11-28', checked: '2026-11-28',
+    license: 'Original fictional report. The sample contains no customer data or live targets.',
+    topics: ['appsec', 'reporting'], minutes: 18, difficulty: 'core', skills: ['appsec.review.trust-boundary'], objectives: ['oscp.handoff', 'oscp.retest', 'sc200.handoff'],
+    summary: 'Write a narrow evidence statement, disclose missing coverage, and specify the regression tests that support closure.',
+    happened: 'A fictional access-control review handed over an invoice sample at 09:10 UTC. The first note claimed every invoice was exposed. A second reviewer only had one synthetic fixture result and a short sample window.',
+    evidence: 'E-14 at 09:10 supports one unexpected read. E-19 at 09:26 describes the legitimate read that the fix must preserve. Record the fixture version and sample window so the reviewer can find both observations without copying invoice contents.',
+    uncertainty: 'This sample does not establish historical incidence, the number of affected customers or whether other resource types shared the policy. A retest checks the repaired behavior within its scope.',
+    defensive: 'Give the developer two explicit acceptance criteria. The other group must be denied, and the owning group must retain access. Keep substantive unresolved impact separate from the patch status.',
+    check: 'What would a test that only checks denial miss? Which evidence supports the finding, and which item only defines expected behavior?',
+    portfolio: 'Write five short sections covering scope, evidence, impact and limitations, remediation, and verification. Use redacted fixture references in place of invoice contents.',
+    reference: { title: 'OffSec OSCP+ reporting guidance', url: 'https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide' }
+  },
     {
       "id": "cloudflare-kv-june-2025",
       "title": "Cloudflare June 2025 shared dependency outage",
@@ -1741,6 +1850,14 @@ export function validateStudio() {
         errors.push(`unknown starter objective for ${domain.name}`);
       }
     }
+    const groupNames = new Set();
+    for (const [domain, name, objectiveId, coverage] of track.objectiveGroups) {
+      if (!track.domains.some(item => item.name === domain) || !name || groupNames.has(name) || !coverage ||
+          (objectiveId && !track.objectives.some(item => item.id === objectiveId))) {
+        errors.push(`invalid objective group ${track.id}: ${name}`);
+      }
+      groupNames.add(name);
+    }
     for (const objective of track.objectives) {
       if (objectiveIds.has(objective.id)) errors.push(`duplicate objective ${objective.id}`);
       objectiveIds.add(objective.id);
@@ -2546,6 +2663,10 @@ ${item.skills.length ? `<h2>Skills it supports</h2>${linkList(item.skills.map(sk
   for (const track of CERT_TRACKS) {
     const objectives = track.objectives.map(item => `<li>${esc(item.title)}</li>`).join('');
     const official = track.official.map(link => `<li><a href="${esc(link.url)}">${esc(link.label)}</a></li>`).join('');
+    const groups = track.objectiveGroups.map(([domain, name, id, coverage]) => {
+      const practice = track.objectives.find(objective => objective.id === id)?.practice;
+      return `<li>${esc(domain)} · ${esc(name)} · ${esc(coverage)}${practice ? ` · <a href="/${esc(practice.href)}">${esc(practice.label)}</a>` : ''}</li>`;
+    }).join('');
     pages.push({
       file: `certlab/${track.id}/index.html`,
       path: `/certlab/${track.id}/`,
@@ -2555,6 +2676,7 @@ ${item.skills.length ? `<h2>Skills it supports</h2>${linkList(item.skills.map(sk
       body: `<p>${esc(track.purpose)}</p><p><b>Level:</b> ${esc(track.level)} · <b>Vendor:</b> ${esc(track.vendor)}</p><p>${esc(track.status)} ${esc(track.notClaimed)}</p>
 ${track.versions.length ? `<h2>Exam versions</h2>${linkList(track.versions.map(v => `<li><b>${esc(v.code)}</b> (${esc(v.name)}): ${esc(v.note)}</li>`))}` : ''}
 ${track.domains.length ? `<h2>Exam domains</h2>${linkList(track.domains.map(d => `<li>${esc(d.name)}${d.weight ? ` (${esc(d.weight)})` : ''}${d.version ? `, ${esc(d.version)}` : ''}</li>`))}` : ''}
+${groups ? `<h2>Published objective groups</h2><ul>${groups}</ul>` : ''}
 <h2>Objectives in this starter plan</h2><ul>${track.objectives.map(item => `<li>${esc(item.title)}${item.minutes ? ` (about ${item.minutes} minutes)` : ''}${item.lesson ? `: <a href="/lesson/${esc(item.lesson.path)}/${esc(item.lesson.id)}.html">study lesson</a>` : ''}</li>`).join('')}</ul>
 <p>This plan includes ${track.questions.length} practice questions, answered in the interactive version.</p>
 <h2>Official pages</h2><ul>${official}</ul><p><a href="/certlab/">All starter plans</a> · <a href="/#/certs/${esc(track.certId)}">View this credential in the certification guide</a></p>`

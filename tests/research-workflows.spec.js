@@ -195,6 +195,31 @@ try {
   assert.match(calendar.filename, /\.ics$/);
   assert.match(calendar.text, /DTSTART;VALUE=DATE:\d{8}/);
   assert.equal(calendar.text.match(/BEGIN:VEVENT/g).length, await page.locator('#ksPlan .ks-days time').count());
+  await go(page, '/certlab/sc-200/');
+  const objectiveGroups = page.locator('section[aria-labelledby="ks-objective-groups"]');
+  await objectiveGroups.waitFor();
+  assert.equal(await objectiveGroups.locator('tbody tr').count(), 9);
+  await objectiveGroups.getByRole('link', { name: 'Write the sign-in hunt query' }).click();
+  const queryText = page.getByRole('textbox', { name: 'Query', exact: true });
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/1 of 3 checks match/).waitFor();
+  const query = 'SignIns | where Device == "New" and Result == "Success" | project Id, Device';
+  await queryText.fill(query);
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/All 3 checks passed/).waitFor();
+  assert.deepEqual(await page.getByRole('table', { name: 'Query results' }).locator('tbody tr td:first-child').allInnerTexts(), ['A03', 'A06']);
+  await page.reload();
+  assert.equal(await queryText.inputValue(), query);
+  await page.getByRole('link', { name: 'Read the hunt and handoff writeup' }).click();
+  await page.getByRole('heading', { name: 'Write a private case note' }).waitFor();
+  await go(page, '/practice/evidence-handoff/');
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/0 of 4 checks match/).waitFor();
+  for (const [name, value] of Object.entries({ observation: 'narrow', confidence: 'unknown', verification: 'paired', sharing: 'references' })) {
+    await page.locator(`#ksPractice select[name="${name}"]`).selectOption(value);
+  }
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/All 4 checks passed/).waitFor();
   assert.deepEqual(errors, []);
-  console.log('PASS: Research Vault, draft handling, cache/triage/VEX labs, selective portfolio exports with redaction, skill record exports, edition views, and calendar.');
+  console.log('PASS: Research Vault, draft handling, cache/triage/VEX labs, selective portfolio exports with redaction, skill record exports, edition views, calendar, and both new certification-linked labs.');
 } finally { await browser.close(); }

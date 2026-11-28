@@ -83,6 +83,7 @@ const deferredUrls = [
   'studio/calendar.js',
   'studio/research.js',
   'studio/portfolio.js',
+  'studio/portfolio-share.js',
   'studio/discovery.json',
   'threat-studio.js',
   'expert-labs.js',

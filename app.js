@@ -2791,7 +2791,7 @@ function renderStudio(hash){
     if(generation !== renderGeneration) return;
     mod.renderStudio(app, hash);
     currentStudioFlush = mod.flushStudioDraft;
-    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js']){
+    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js','portfolio-share.js']){
       cacheOpenedAsset('studio/' + file);
     }
     const canonical = publicCanonicalUrl(activeRoute());
@@ -7052,15 +7052,19 @@ const LEGAL = {
         'Nothing here is sold, and nothing is shared with anyone beyond the specific services named below.'
       ]},
       {h:'What is stored on your device', p:[
-        'Expert Labs stores self-check answers and report drafts in <code>kashsec_expert_labs_v1</code>. Studio stores certification plans, skill marks, practice and notes in <code>kashsec_studio_v1</code>. These two records stay on this device unless you download and move a copy. Account sync covers course progress only.',
+        'Expert Labs stores self-check answers and report drafts in <code>kashsec_expert_labs_v1</code>. Studio stores certification plans, skill marks, practice and notes in <code>kashsec_studio_v1</code>. These records stay on this device. You can export a copy or choose separate text for an unlisted portfolio. Account sync covers course progress.',
         'A full learner backup contains the active course record, saved Studio work and Expert Labs drafts. You can also download each separately. Backup files are unencrypted and may contain notes. KashSec reads them locally and restores the section you choose. If you use account sync, restored course progress can sync to your account.',
         'KashSec progress normally uses one browser-storage entry, <code>kashsec_state_v1</code>. It holds your lesson progress, quiz and exam results, practice-task answers, flashcard scheduling, notes you have written, lessons you have rated, your streak, study-plan settings, starting-route preferences, investigation decisions and analyst notes, playground completion, and display settings. Playground messages and experiment settings are not saved or synced. If this record becomes unreadable, KashSec tries to keep an untouched second local entry, <code>kashsec_state_recovery_v1</code>, so you can download the original data. Clearing this site\'s storage deletes both entries.',
         'This is stored by your browser, on your device. Without an account it is never transmitted anywhere, and it is not readable by this site\'s author or anyone else. Clearing this site’s storage erases its learning records and recovery copies. Export a copy first if you need one.'
       ]},
       {h:'If you create an account (optional)', p:[
-        'Accounts are optional and exist for one reason: using the site on more than one device. Sign-in is by a one-time link sent to your email address, or through Google. Authentication and storage are handled by Supabase, a third-party database service.',
+        'Accounts are optional. They enable progress sync and portfolio publishing where available. Sign-in is by a one-time link sent to your email address, or through Google. Authentication and storage are handled by Supabase, a third-party database service.',
         'With an account, the following is stored on Supabase\'s servers: your email address, held for authentication; the progress record described above; your lesson ratings, if you rate any lessons; and — only if you separately opt in to the public leaderboard — a display name of your choosing and a count of lessons completed. The leaderboard is off unless you turn it on, and turning it off removes your row.',
-        'You can export everything from the progress page at any time, and deleting your account deletes the stored record.'
+        'You can export your progress and request account deletion from the contact page. Deleting your account removes its saved progress and public portfolio snapshot.'
+      ]},
+      {h:'Optional portfolio publishing', p:[
+        'The Skill Record lets you preview a separate public alias, selected evidence text and an optional repository link. Publishing stores that snapshot in Supabase. Anyone with the unlisted link can see it. Course progress and private Studio drafts stay out of the snapshot unless you deliberately include selected text.',
+        'Revoke the link from the Skill Record to remove the online snapshot. Other people may keep copies. If you report a snapshot while signed in, Supabase stores the category and your account ID for moderation.'
       ]},
       {h:'Analytics', p:[
         'The site is served by Cloudflare. Cloudflare Web Analytics counts page views and measures how fast pages load, without cookies and without tracking you across other sites. It is used in aggregate to see which lessons people read and which pages are slow. It is not used to build a profile of you and is not tied to an account.',
@@ -7072,7 +7076,7 @@ const LEGAL = {
         'You can control this directly at Google\'s <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>, and opt out of personalised advertising there or at <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">aboutads.info</a>. In the EU and UK, a consent prompt is shown before any personalised advertising cookie is set.'
       ]},
       {h:'What this site does not do', p:[
-        'There is no tracking pixel, no session recording, no heatmap tool, no fingerprinting script, and no advertising network other than the one named above. Your notes, your answers and your search queries are never transmitted to the author. Nothing is sold or licensed to a data broker.',
+        'There is no tracking pixel, no session recording, no heatmap tool, no fingerprinting script, and no advertising network other than the one named above. Private course work follows the storage and sync options above. Search queries and tool input stay in your browser. Nothing is sold or licensed to a data broker.',
         'The security tools on this site process everything in your browser. Text you paste into an encoder, a hash identifier or a header analyser is not uploaded anywhere.'
       ]},
       {h:'Links to other sites', p:[
@@ -7082,7 +7086,7 @@ const LEGAL = {
         'This site is not directed at children under 13 and no account should be created by one. Nothing here is knowingly collected from a child.'
       ]},
       {h:'Your choices', p:[
-        'You can use the site without an account; your learning progress then stays in your browser, while page analytics and any advertising still operate as described above. Delete local progress by clearing site storage in your browser settings. Export or delete an account and its data from the progress page. Opt out of personalised advertising with the links above. The lessons and tools work if third-party analytics are blocked.'
+        'You can use the site without an account; your learning progress then stays in your browser, while page analytics and any advertising still operate as described above. Delete local progress by clearing site storage in your browser settings. Export progress from the progress page, revoke portfolio links from the Skill Record, or request account deletion from the contact page. Opt out of personalised advertising with the links above. The lessons and tools work if third-party analytics are blocked.'
       ]},
       {h:'Changes and contact', p:[
         'If what the site collects changes, this page changes in the same update, and the date at the top moves. Questions about any of it go through the <a href="#/contact">contact page</a>.'

@@ -3,7 +3,7 @@ import { studyPlanCalendar } from '../studio/calendar.js';
 import { draftMarkdown, emptyWriteup, researchMatches, validWriteup, researchCaseOfWeek, RESEARCH_CASE_SLOTS } from '../studio/research.js';
 import { buildStudyPlan, rescheduleStudyPlan, CERT_TRACKS, RESEARCH } from '../studio/model.js';
 import { emptyStudioProgress, encodeStudioBackup, parseStudioBackup } from '../studio/progress.js';
-import { gradeLab, labById } from '../studio/practice.js';
+import { evaluateHuntQuery, gradeLab, labById } from '../studio/practice.js';
 
 const track = CERT_TRACKS[0];
 const plan = buildStudyPlan(track, { today: '2028-02-28', minutesPerDay: 15, weekdays: [1, 2] });
@@ -56,6 +56,22 @@ assert.equal(gradeLab(lab, lab.secureInput).passedCount, 3);
 assert.equal(gradeLab(lab, { ...lab.secureInput, summary: 'no-store' }).passed, true);
 assert.equal(gradeLab(lab, { summary: 'no-store', receipt: 'no-store', help: 'no-store' }).passed, false);
 assert.equal(gradeLab(lab, lab.vulnerableInput).passedCount, 1);
+const huntLab = labById('signin-hunt-query');
+assert.equal(gradeLab(huntLab, huntLab.secureInput).passed, true);
+assert.deepEqual(evaluateHuntQuery(huntLab.secureInput.query).rows.map(row => row[0]), ['A03', 'A06']);
+for (const query of [
+  'SignIns | where Result == "Success" or Device == "New" | project Id, Device',
+  'SignIns | where Result == "Success" | project Id, Id',
+  'SignIns | where Result == "Success" | project Id | take 1',
+  ' '.repeat(241)
+]) assert.equal(evaluateHuntQuery(query), null);
+assert.equal(gradeLab(huntLab, { query: 'SignIns | where Result == "Success" | project Id, Device' }).passed, false);
+const huntBackup = emptyStudioProgress();
+huntBackup.practice[huntLab.id] = { input: huntLab.secureInput, ran: true };
+assert.deepEqual(parseStudioBackup(encodeStudioBackup(huntBackup)), huntBackup);
+huntBackup.practice[huntLab.id].input = { query: 'x'.repeat(241) };
+assert.throws(() => parseStudioBackup(encodeStudioBackup(huntBackup)));
+
 const risk = labById('risk-triage');
 assert.equal(gradeLab(risk, risk.secureInput).passedCount, 4);
 assert.equal(gradeLab(risk, risk.vulnerableInput).passedCount, 0);

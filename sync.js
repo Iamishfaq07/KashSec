@@ -42,8 +42,14 @@ const SupabaseSync = (function(){
           resolve(client);
         }catch(e){ reject(e); }
       };
-      s.onerror = ()=>reject(new Error('Failed to load the Supabase client library'));
+      s.onerror = ()=>{
+        s.remove();
+        reject(new Error('Failed to load the Supabase client library'));
+      };
       document.head.appendChild(s);
+    }).catch(error=>{
+      clientLoadPromise = null;
+      throw error;
     });
     return clientLoadPromise;
   }
@@ -316,12 +322,45 @@ const SupabaseSync = (function(){
     }
   }
 
+  async function portfolioRequest(action, args = {}, expectedUser) {
+    if (!['view', 'mine', 'publish', 'revoke', 'report'].includes(action)) throw Error('Unsupported portfolio action');
+    const headers = { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
+    let viewer;
+    if (action === 'view' && SUPABASE_ANON_KEY.startsWith('eyJ')) {
+      headers.Authorization = 'Bearer ' + SUPABASE_ANON_KEY;
+    }
+    if (action !== 'view') {
+      let timer;
+      try {
+        const session = await Promise.race([
+          loadClientLib().then(async sb => (await sb.auth.getSession()).data.session),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Account service unavailable')), 10000); })
+        ]);
+        if (!session?.access_token || (expectedUser && expectedUser !== session.user.id)) {
+          throw Object.assign(Error('Check the current account'), { code: 'signed-out' });
+        }
+        viewer = session.user.id;
+        // Reuse the checked session token even if another tab switches accounts.
+        headers.Authorization = 'Bearer ' + session.access_token;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/portfolio_' + action, {
+      method: 'POST', cache: 'no-store', credentials: 'omit',
+      headers, body: JSON.stringify(args), signal: AbortSignal.timeout(12000)
+    });
+    const data = await response.json();
+    if (!response.ok) throw Object.assign(Error('Portfolio service unavailable'), { code: data?.code });
+    return action === 'mine' ? { share: data, viewer } : data;
+  }
+
   return {
     CONFIGURED, init, onAuthChange, isAuthCallbackUrl,
     signInWithEmail, signInWithGoogle, signOut,
     isSignedIn, userEmail, pullAndMerge, pushState, pushNow,
     pushLeaderboardEntry, removeLeaderboardEntry, fetchLeaderboard, fetchProfile,
-    pushLessonRating,
+    pushLessonRating, portfolioRequest,
     get currentUser(){ return currentUser; }
   };
 })();

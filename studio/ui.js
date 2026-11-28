@@ -1,3 +1,4 @@
+import { publishingControls, wirePublishing } from './portfolio-share.js';
 import { WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches, researchCaseOfWeek } from './research.js';
 import { studyPlanCalendar } from './calendar.js';
 import { PORTFOLIO_ARTIFACT_KINDS, PORTFOLIO_BODY_LIMIT, portfolioSources, portfolioPacket, portfolioMarkdown, portfolioHtml, portfolioText } from './portfolio.js';
@@ -277,6 +278,16 @@ function renderCertTrack(track, state) {
         `<p><a href="${lessonHref(objective.lesson)}">${esc(objective.title)}</a> · ${count ? `${count} shared formative question${count === 1 ? '' : 's'}` : 'No starter question yet'}.</p>` : ''}</li>`;
     }).join('')}</ul>
   </section>`).join('');
+  const groups = track.objectiveGroups.length ? `<section class="ks-card" aria-labelledby="ks-objective-groups">
+    <h2 id="ks-objective-groups">Published objective groups</h2>
+    <p>Microsoft’s October 2026 groups with KashSec coverage. The study guide lists the detailed tasks under each group.</p>
+    <div class="ks-table-wrap"><table class="ks-compare"><thead><tr><th scope="col">Domain</th><th scope="col">Group</th><th scope="col">KashSec coverage</th></tr></thead>
+      <tbody>${track.objectiveGroups.map(([domain, name, id, note]) => {
+        const objective = track.objectives.find(item => item.id === id);
+        return `<tr><td>${esc(domain)}</td><th scope="row">${esc(name)}</th><td>${objective
+          ? `<a href="${esc(objective.practice.href)}">${esc(objective.practice.label)}</a> · ` : ''}${esc(note)}</td></tr>`;
+      }).join('')}</tbody></table></div>
+  </section>` : '';
   const links = track.official.map(link => `<li><a href="${esc(link.url)}" rel="noopener noreferrer">${esc(link.label)}</a></li>`).join('');
   const due = reviewQueue(track, answers, statuses);
   const review = reviewSection(track, due);
@@ -311,6 +322,7 @@ function renderCertTrack(track, state) {
         </form>
       </section>
     </div>
+    ${groups}
     <section class="ks-card" aria-labelledby="ks-cover">
       <h2 id="ks-cover">Objective coverage</h2>
       <p id="ksReady">${esc(readyLine(track, statuses, answers))}</p>
@@ -740,6 +752,7 @@ function renderPortfolio(sources) {
       <button type="button" data-portfolio-export="print" disabled>Print or save portfolio as PDF</button>
     </div>
     <p id="ksPortfolioStatus" role="status"></p>
+    ${publishingControls()}
   </section>`;
 }
 
@@ -752,7 +765,7 @@ function renderPassport(state, items, sources) {
       <button class="btn-amber sm" type="button" id="ksPassportDownload">Download Markdown</button>
       <button class="btn-ghost sm" type="button" id="ksPassportJson">Download JSON</button>
       <p id="ksPassportStatus" role="status"></p>
-      <p class="ks-note">Levels used here: read, practiced, auto-verified, self-reported. Instructor reviewed is not offered, because nobody else has seen this work. There is no public profile and no account sync.</p>
+      <p class="ks-note">Levels used here: read, practiced, auto-verified, self-reported. Instructor reviewed is not offered, because nobody else has seen this work. Only a separately published portfolio snapshot can be shared.</p>
     </section>
     ${renderPortfolio(sources)}
     <section class="ks-card" id="ksBackup">
@@ -820,7 +833,10 @@ function renderPracticeLab(state, lab) {
   const input = saved.input || (lab.mode === 'policy' ? { ...lab.vulnerableInput } : {});
   const controls = lab.mode === 'choices'
     ? lab.items.map(item => `<label>${esc(item.prompt)} <select name="${esc(item.id)}">${item.options.map(([value, label]) => `<option value="${esc(value)}"${input[item.id] === value ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></label>`).join('')
-    : lab.fields.map(field => `<label>${esc(field.label)} <select name="${esc(field.name)}">${field.options.map(([value, label]) => `<option value="${esc(value)}"${input[field.name] === value ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></label>`).join('');
+    : lab.fields.map(field => field.maxLength
+      ? `<label>${esc(field.label)} <textarea name="${esc(field.name)}" maxlength="${field.maxLength}" rows="4" spellcheck="false">
+${esc(input[field.name])}</textarea></label>`
+      : `<label>${esc(field.label)} <select name="${esc(field.name)}">${field.options.map(([value, label]) => `<option value="${esc(value)}"${input[field.name] === value ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></label>`).join('');
   const grade = saved.ran ? gradeLab(lab, saved.input || {}) : null;
   const coaching = labCoaching(lab.id);
   const showHint = state.studioMode === 'guided' || state.studioMode === 'standard' || (grade && !grade.passed);
@@ -829,14 +845,16 @@ function renderPracticeLab(state, lab) {
   const results = grade ? `<p role="status">${grade.passed ? `All ${grade.total} checks passed. This fixture still is not a production system.` : `${grade.passedCount} of ${grade.total} checks match.`}</p>${debrief}<ul>${grade.results.filter(item => !item.pass).map(item => `<li>${esc(item.title)}. ${esc(item.why)}</li>`).join('')}</ul>` : '<p>Run the checks before the expected answers are shown.</p>';
   return shell(lab.title, lab.summary, `<a href="#/practice">Practice</a> · <span>${esc(lab.title)}</span>`, `
     ${modeSwitch(state.studioMode)}
-    ${lab.evidence ? `<section class="ks-card"><h2>Synthetic inventory</h2><ul>${lab.evidence.map(file => `<li><code>${esc(file.path)}</code> · ${esc(file.purpose)}</li>`).join('')}</ul><p>${esc(lab.limits)}</p><a href="${esc(lab.preparation.href)}">${esc(lab.preparation.title)}</a></section>` : ''}
+    ${lab.evidence ? `<section class="ks-card"><h2>${esc(lab.evidenceTitle || 'Synthetic inventory')}</h2><ul>${lab.evidence.map(file => `<li><code>${esc(file.path)}</code> · ${esc(file.purpose)}</li>`).join('')}</ul><p>${esc(lab.limits)}</p><a href="${esc(lab.preparation.href)}">${esc(lab.preparation.title)}</a></section>` : ''}
     ${hint}
     <form class="ks-card" id="ksPractice" data-lab="${esc(lab.id)}">
-      <h2>Your choices</h2>
+      <h2>${lab.fields?.some(field => field.maxLength) ? 'Your query' : 'Your choices'}</h2>
       ${controls}
       <button class="btn-amber sm" type="submit">Run checks</button>
       <button class="btn-ghost sm" type="button" id="ksPracticeReset">Reset this lab</button>
-      <div id="ksPracticeResult" tabindex="-1">${results}</div>
+      <div id="ksPracticeResult" tabindex="-1">${results}
+        ${grade?.output ? `<div class="ks-table-wrap"><table class="ks-compare"><caption>Query results</caption><thead><tr>${grade.output.columns.map(col => `<th scope="col">${esc(col)}</th>`).join('')}</tr></thead><tbody>${grade.output.rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+      </div>
     </form>`);
 }
 
@@ -1303,6 +1321,7 @@ function wirePortfolio(panel, sources) {
   const buttons = [...panel.querySelectorAll('[data-portfolio-export]')];
   const nothingSelected = preview.textContent;
   let packet;
+  const resetPublishing = wirePublishing(panel.querySelector('#ksPortfolioPublishing'), () => packet);
   const updateButtons = () => {
     for (const button of buttons) button.disabled = review.disabled || !review.checked;
   };
@@ -1317,9 +1336,11 @@ function wirePortfolio(panel, sources) {
     review.disabled = !packet.entries.length;
     preview.textContent = review.disabled ? nothingSelected : portfolioText(packet);
     status.textContent = '';
+    resetPublishing();
     updateButtons();
   };
   panel.addEventListener('input', event => {
+    if (event.target.closest('#ksPortfolioPublishing')) return;
     if (event.target === review) updateButtons();
     else updatePreview();
   });
@@ -1362,7 +1383,11 @@ function wirePractice(root, lab, hash) {
     const data = new FormData(event.currentTarget);
     const names = lab.mode === 'choices' ? lab.items.map(item => item.id) : lab.fields.map(field => field.name);
     const input = {};
-    for (const name of names) input[name] = String(data.get(name) || '');
+    for (const name of names) {
+      const maximum = lab.fields?.find(field => field.name === name)?.maxLength;
+      const value = String(data.get(name) || '');
+      input[name] = maximum ? value.slice(0, maximum) : value;
+    }
     const next = loadState();
     next.practice[lab.id] = { ran: true, input };
     if (gradeLab(lab, input).passed && lab.skillId && !next.mastered.includes(lab.skillId)) next.mastered.push(lab.skillId);
@@ -1376,7 +1401,7 @@ function wirePractice(root, lab, hash) {
     delete next.practice[lab.id];
     saveState(next);
     renderStudio(root, hash);
-    root.querySelector('#ksPractice select')?.focus();
+    root.querySelector('#ksPractice select, #ksPractice textarea')?.focus();
   });
 }
 

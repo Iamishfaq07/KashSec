@@ -164,7 +164,101 @@ function checkVexReview(input) {
   ]);
 }
 
+const HUNT_ROWS = [
+  { Id: 'A01', Result: 'Failure', Device: 'Known', User: 'test-a' },
+  { Id: 'A02', Result: 'Failure', Device: 'New', User: 'test-b' },
+  { Id: 'A03', Result: 'Success', Device: 'New', User: 'test-b' },
+  { Id: 'A04', Result: 'Success', Device: 'Known', User: 'test-c' },
+  { Id: 'A05', Result: 'Failure', Device: 'New', User: 'test-d' },
+  { Id: 'A06', Result: 'Success', Device: 'New', User: 'test-e' }
+];
+const HUNT_QUERY_LIMIT = 240;
+
+export function evaluateHuntQuery(query, rows = HUNT_ROWS) {
+  if (typeof query !== 'string' || query.length > HUNT_QUERY_LIMIT) return null;
+  const parts = query.trim().split(/\s*\|\s*/);
+  if (parts.shift() !== 'SignIns' || parts.length !== 2) return null;
+  const [where, projection] = parts;
+  if (!/^where\s+/.test(where) || !/^project\s+/.test(projection)) return null;
+  const columns = projection.replace(/^project\s+/, '').split(/\s*,\s*/);
+  const allowed = ['Id', 'Result', 'Device', 'User'];
+  if (new Set(columns).size !== columns.length || columns.some(column => !allowed.includes(column))) return null;
+  const conditions = where.replace(/^where\s+/, '').split(/\s+and\s+/).map(clause => {
+    const match = /^(Result|Device)\s*==\s*(?:"([A-Za-z]+)"|'([A-Za-z]+)')$/.exec(clause);
+    return match && [match[1], match[2] ?? match[3]];
+  });
+  if (conditions.length > 2 || conditions.some(condition => !condition)) return null;
+  return {
+    columns,
+    rows: rows.filter(row => conditions.every(([field, value]) => row[field] === value))
+      .map(row => columns.map(column => row[column]))
+  };
+}
+
+function checkSignInQuery(input) {
+  const result = evaluateHuntQuery(input.query);
+  // An unseen row of each type checks the predicate independently of the visible sample.
+  const review = evaluateHuntQuery(input.query, [
+    { Id: 'B01', Result: 'Success', Device: 'New', User: 'review-a' },
+    { Id: 'B02', Result: 'Failure', Device: 'New', User: 'review-b' },
+    { Id: 'B03', Result: 'Success', Device: 'Known', User: 'review-c' }
+  ]);
+  return {
+    ...tally([
+      { id: 'syntax', title: 'Supported query syntax', pass: Boolean(result), why: 'Use SignIns, one where stage, and one project stage. Only case-sensitive equality and and are supported.' },
+      { id: 'filter', title: 'Find successful sign-ins from new devices', pass: Boolean(review) && review.rows.length === 1 && Boolean(result) &&
+        result.rows.length === 2 && review.columns.includes('Id') && review.rows[0][review.columns.indexOf('Id')] === 'B01',
+        why: 'Require both a successful result and a new device. Include Id so an analyst can retrieve the evidence.' },
+      { id: 'columns', title: 'Return only the needed columns in the requested order', pass: result?.columns.join(',') === 'Id,Device', why: 'Project Id, Device. The handoff does not need user aliases.' }
+    ]), output: result
+  };
+}
+
+function checkEvidenceHandoff(input) {
+  return tally([
+    { id: 'observation', title: 'Keep the observed fact tied to its evidence', pass: input.observation === 'narrow', why: 'The recorded policy only proves one specific unexpected read was permitted.' },
+    { id: 'confidence', title: 'Keep unresolved impact open', pass: input.confidence === 'unknown', why: 'One event and an incomplete history cannot establish the scope or absence of other affected files.' },
+    { id: 'verification', title: 'Verify expected access and the blocked boundary', pass: input.verification === 'paired', why: 'A deny alone could mean everything broke. Use both authorized and unauthorized fixture cases.' },
+    { id: 'sharing', title: 'Minimize data in the report', pass: input.sharing === 'references', why: 'Use redacted evidence references with timestamps. Raw invoice contents and credentials do not belong in the handoff.' }
+  ]);
+}
+
 export const PRACTICE_LABS = [
+  {
+    id: 'signin-hunt-query', title: 'Write a sign-in hunt query', minutes: 18,
+    summary: 'Filter synthetic sign-in events using a small KQL syntax subset and return the evidence an analyst needs.',
+    skillId: 'soc.triage.logs', mode: 'policy',
+    preparation: { href: '#/research/kashsec-signin-hunt-handoff', title: 'Read the hunt and handoff writeup' },
+    evidenceTitle: 'Synthetic sign-ins',
+    evidence: HUNT_ROWS.map(row => ({ path: row.Id, purpose: `Result: ${row.Result}. Device: ${row.Device}. User: ${row.User}.` })),
+    limits: 'Use the SignIns table, where with == and and, then project. This interpreter supports only this fixed schema and syntax subset. No Microsoft tenant, data upload, or shell is involved.',
+    fields: [{ name: 'query', label: 'Query', maxLength: HUNT_QUERY_LIMIT }],
+    secureInput: { query: 'SignIns | where Result == "Success" and Device == "New" | project Id, Device' },
+    vulnerableInput: { query: 'SignIns | where Device == "New" | project Id, User' },
+    check: checkSignInQuery
+  },
+  {
+    id: 'evidence-handoff', title: 'Review an evidence handoff', minutes: 18,
+    summary: 'Turn a fictional permission-test result into a redacted handoff that another reviewer can verify.',
+    skillId: 'appsec.review.trust-boundary', mode: 'policy',
+    preparation: { href: '#/research/kashsec-evidence-handoff', title: 'Read the findings and retest writeup' },
+    evidenceTitle: 'Synthetic evidence',
+    evidence: [
+      { path: 'E-14 · 09:10 UTC', purpose: 'One synthetic invoice was marked readable by a user outside its assigned group.' },
+      { path: 'E-19 · 09:26 UTC', purpose: 'The unchanged signed-in user in the owning group still expects read access.' },
+      { path: 'Coverage note', purpose: 'Test evidence covers one invoice and a twenty-minute sample. Historical access is unknown.' }
+    ],
+    limits: 'This exercise reviews synthetic evidence and reporting decisions. There is no target, exploit, or live request.',
+    fields: [
+      { name: 'observation', label: 'Finding statement', options: [['broad', 'All customer invoices were exposed'], ['narrow', 'The fixture recorded one unexpected read on E-14']] },
+      { name: 'confidence', label: 'Extent of prior exposure', options: [['unknown', 'Unknown outside the sampled evidence'], ['closed', 'No other access was possible']] },
+      { name: 'verification', label: 'Closure evidence', options: [['paired', 'Confirm the wrong group is denied and the owning group still works'], ['deny', 'Check only a deny response']] },
+      { name: 'sharing', label: 'Include in the report', options: [['raw', 'Copy the invoice and any credentials'], ['references', 'Use redacted evidence references and times']] }
+    ],
+    secureInput: { observation: 'narrow', confidence: 'unknown', verification: 'paired', sharing: 'references' },
+    vulnerableInput: { observation: 'broad', confidence: 'closed', verification: 'deny', sharing: 'raw' },
+    check: checkEvidenceHandoff
+  },
   {
     id: 'vex-evidence-review', title: 'Review a VEX statement against build evidence', minutes: 15,
     summary: 'Compare fictional software inventories and decide which product builds are affected, not affected, or still being investigated.',
@@ -496,6 +590,14 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  'signin-hunt-query': {
+    hint: 'Build the pipeline in order. Start with the table, require both conditions in where, then choose which columns the analyst receives.',
+    debrief: 'The query finds two leads. It does not establish compromise. Correlate time, authentication context and device history before closing the incident.'
+  },
+  'evidence-handoff': {
+    hint: 'Separate the observed event, the limits of the sample, and a two-sided retest.',
+    debrief: 'The handoff records the evidence and its limits and protects customer data. A reviewer can distinguish a useful patch from a change that denies every request.'
+  },
   'vex-evidence-review': {
     hint: 'Match each statement to the exact build. Start by finding missing inventory evidence.',
     debrief: 'The evidence supports a different outcome for each of the three builds. Re-evaluate the decision when the deployment digest changes.'

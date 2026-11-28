@@ -16,7 +16,7 @@ for (const page of studioPages()) {
 
 for (const [path, token] of [
   ['/', 'KashSec'], ['/lesson/03-linux/terminal-basics', '<article'],
-  ['/practice/', 'Practice'], ['/certlab/security-plus/', 'Security+'],
+  ['/practice/', 'Practice'], ['/passport/view/', 'noindex,nofollow,noarchive'], ['/certlab/security-plus/', 'Security+'],
   ['/research/', 'Research'], ['/course/03-linux/terminal-basics.md', '# '],
   ['/tasks.js', 'const TASKS'], ['/downloads/expert_security_lab.py', 'import '],
   ['/studio/model.js', 'STUDIO_VERSION'], ['/sw.js', 'CACHE'],
@@ -29,6 +29,7 @@ for (const [path, token] of [
 
 for (const path of [
   '/tasks-source.js', '/generate-tasks.js', '/package-lock.json', '/README.md',
+  '/supabase/migrations/20261128230000_portfolio.sql',
   '/tests/tasks.spec.js', '/docs/product/BASELINE_AUDIT.md', '/preview/package.json',
   '/.wrangler/state/v3/cache/miniflare-CacheObject/metadata.sqlite'
 ]) {
@@ -55,7 +56,7 @@ try {
   await page.goto(new URL(labPath, base).href);
   const form = page.locator('#ksPractice');
   await form.waitFor();
-  const requiredAssets = [labPath, '/studio/ui.js', '/studio/model.js', '/studio/practice.js', '/studio/progress.js', '/studio/learner-backup.js', '/studio/research.js', '/studio/calendar.js', '/studio/portfolio.js'];
+  const requiredAssets = [labPath, '/studio/ui.js', '/studio/model.js', '/studio/practice.js', '/studio/progress.js', '/studio/learner-backup.js', '/studio/research.js', '/studio/calendar.js', '/studio/portfolio.js', '/studio/portfolio-share.js'];
   let cached = false;
   for (let attempt = 0; attempt < 30 && !cached; attempt++) {
     cached = await page.evaluate(async paths => {
