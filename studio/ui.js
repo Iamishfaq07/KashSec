@@ -1,4 +1,4 @@
-import { WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches } from './research.js';
+import { WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches, researchCaseOfWeek } from './research.js';
 import { studyPlanCalendar } from './calendar.js';
 /* Browser UI for CertLab, the Research Vault, the skills graph, and Fix & Verify.
    Loaded on demand from app.js. Progress stays in localStorage under its own key. */
@@ -297,6 +297,8 @@ function renderCertTrack(track, state) {
 }
 
 function renderResearchHome(state) {
+  const slot = researchCaseOfWeek();
+  const weekly = slot && researchById(slot.id);
   const topics = ['all', ...new Set(RESEARCH.flatMap(item => item.topics))];
   const kinds = [...new Set(RESEARCH.map(item => item.kind))];
   const cards = RESEARCH.map(item => `<article class="ks-card" data-source-id="${esc(item.id)}" data-read="${state.researchRead.includes(item.id)}">
@@ -307,6 +309,12 @@ function renderResearchHome(state) {
     </article>`).join('');
   const filters = topics.map((topic, index) => `<button type="button" data-topic="${esc(topic)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${esc(topic)}</button>`).join('');
   return shell('Research vault', 'Curated links and original fictional cases. External articles stay on their own sites.', '<span>Research</span>', `
+    ${weekly ? `<section class="ks-card" id="ksWeeklyCase">
+      <h2>Case of the week</h2>
+      <p><a href="/research/${esc(weekly.id)}/">${esc(weekly.title)}</a></p>
+      <p>${esc(slot.prompt)}</p>
+      <p class="ks-meta">From ${esc(slot.start)} until ${esc(slot.end)} UTC.</p>
+    </section>` : ''}
     <form class="ks-card" id="ksResearchFilters" role="search" aria-label="Find research">
       <label>Search research <input type="search" name="query" maxlength="100" placeholder="Try cloud, cache, or a publisher"></label>
       <label>Source type <select name="kind"><option value="">All sources</option>${kinds.map(kind => `<option value="${esc(kind)}">${esc(researchKindLabel(kind))}</option>`).join('')}</select></label>

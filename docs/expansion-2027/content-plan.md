@@ -19,3 +19,10 @@ Local candidate adds one Studio lab, improves one existing lesson and adds two r
 - Two original fictional cases: `kashsec-cache-privacy-review` and `kashsec-triage-three-signals`. Both link the lesson, practice, evidence limits, closure checks and a private writeup prompt.
 - Five external incident reports: `github-october-2018-recovery`, `cloudflare-june-2022-outage`, `cloudflare-2017-cache-cleanup`, `cloudflare-2023-credential-rotation`, and `github-2022-oauth-integrator-advisory`. Local catalog totals 20 external and six original cards. Keep working toward the first-wave 25 external and eight original targets without duplicating reports.
 - No tool, expert case, or full new credential track was added in this batch.
+
+### First-wave Vault extension
+
+- Added external reports `cloudflare-kv-june-2025`, `aws-s3-february-2017`, `github-february-2024-queues`, `github-april-2024-changes`, and `google-cloud-june-2025-control-plane`. These are primary reports with link-only summaries. The AWS and Google date-of-publication fields remain blank where the page did not expose a verified publication date.
+- Added original `kashsec-vex-per-build` and `kashsec-mobile-restore-gap`. Catalog now meets the first-wave card count (25 external and eight original). Extended long-form treatment and peer review are open.
+- Added `vex-evidence-review` and its skill `appsec.supply.vex-evidence`. Linked the existing SBOM lesson to the new fictional evidence exercise. Actual SBOM ingestion or signature verification is out of scope for this exercise.
+- The initial dated case-of-the-week queue covers two weeks. The site omits the feature after the last reviewed window until another case is scheduled.

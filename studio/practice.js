@@ -149,7 +149,45 @@ function checkRiskTriage(decisions) {
   ]);
 }
 
+const VEX_STATES = [['affected', 'Affected'], ['not_affected', 'Not affected'], ['under_investigation', 'Under investigation']];
+
+function checkVexReview(input) {
+  return tally([
+    { id: 'release', title: 'Current deployed build is affected', pass: input.release === 'affected',
+      why: 'The deployed artifact contains the affected runtime component. Do not reuse a newer build’s statement.' },
+    { id: 'next', title: 'Evidence supports exclusion for the staged build only', pass: input.staged === 'not_affected',
+      why: 'The staged product digest matches the verified inventory and omits the affected component.' },
+    { id: 'legacy', title: 'Unknown inventory stays under investigation', pass: input.legacy === 'under_investigation',
+      why: 'Without the deployed digest and authoritative inventory, the vendor assertion alone cannot close the finding.' },
+    { id: 'retain', title: 'Record what supports the disposition', pass: input.retain === 'evidence',
+      why: 'Keep the product digest, evidence, review time and next check together. Reassess when the product changes.' }
+  ]);
+}
+
 export const PRACTICE_LABS = [
+  {
+    id: 'vex-evidence-review', title: 'Review a VEX statement against build evidence', minutes: 15,
+    summary: 'Compare fictional software inventories and decide which product builds are affected, not affected, or still being investigated.',
+    skillId: 'appsec.supply.vex-evidence', mode: 'policy',
+    preparation: { href: '#/research/kashsec-vex-per-build', title: 'Read the build evidence case' },
+    evidence: [
+      { path: 'Production build A', purpose: 'Verified inventory for deployed digest A contains the affected runtime component.' },
+      { path: 'Staged build B', purpose: 'Verified runtime inventory for digest B omits that component. The supplier’s statement applies to B only.' },
+      { path: 'Legacy batch worker', purpose: 'Inventory is stale and the deployed digest is unknown.' }
+    ],
+    limits: 'This is a fictional review. It does not parse, verify signatures on, or publish real SBOMs or VEX documents.',
+    fields: [
+      { name: 'release', label: 'Production build A', options: VEX_STATES },
+      { name: 'staged', label: 'Staged build B', options: VEX_STATES },
+      { name: 'legacy', label: 'Legacy batch worker', options: VEX_STATES },
+      { name: 'retain', label: 'Keep with the decision', options: [
+        ['status', 'Only the status'], ['vendor', 'Only the vendor’s name'], ['evidence', 'Product digest, evidence, owner and next review']
+      ] }
+    ],
+    secureInput: { release: 'affected', staged: 'not_affected', legacy: 'under_investigation', retain: 'evidence' },
+    vulnerableInput: { release: 'not_affected', staged: 'not_affected', legacy: 'not_affected', retain: 'status' },
+    check: checkVexReview
+  },
   {
     id: 'risk-triage', title: 'Prioritize three findings from evidence', minutes: 15,
     summary: 'Separate technical severity, likelihood, evidence of exploitation and what is exposed in this fictional inventory.',
@@ -458,6 +496,10 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  'vex-evidence-review': {
+    hint: 'Match each statement to the exact build. Start by finding missing inventory evidence.',
+    debrief: 'The evidence supports a different outcome for each of the three builds. Re-evaluate the decision when the deployment digest changes.'
+  },
   'risk-triage': {
     hint: 'Read exposure and affected-version evidence alongside severity. Identify which item calls for investigation rather than a guess.',
     debrief: 'The urgent issue gets containment and verification. The other two findings still have clear next actions, owners and evidence needs.'

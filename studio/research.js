@@ -35,3 +35,19 @@ export function researchMatches(item, { query, topic, kind, unread }, read) {
   const haystack = normalize([item.title, item.summary, item.publisher, item.author, ...item.topics].join(' '));
   return normalize(query).trim().split(/\s+/).every(word => haystack.includes(word));
 }
+
+/* Assigned case prompts. Dates are UTC civil days with an exclusive end. */
+export const RESEARCH_CASE_SLOTS = [
+  {
+    id: 'kashsec-cache-privacy-review', start: '2026-11-28', end: '2026-12-05',
+    prompt: 'Spend ten minutes sorting the three response types into allowed audiences. Write one check for privacy and one for normal public cache behavior.'
+  },
+  {
+    id: 'kashsec-vex-per-build', start: '2026-12-05', end: '2026-12-12',
+    prompt: 'Spend ten minutes matching the two verified inventories to their builds. Write down which deployment remains unknown and what evidence would change that decision.'
+  }
+];
+
+export function researchCaseOfWeek(today = new Date().toISOString().slice(0, 10)) {
+  return RESEARCH_CASE_SLOTS.find(slot => slot.start <= today && today < slot.end) || null;
+}

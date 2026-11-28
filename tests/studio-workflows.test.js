@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { studyPlanCalendar } from '../studio/calendar.js';
-import { draftMarkdown, emptyWriteup, researchMatches, validWriteup } from '../studio/research.js';
+import { draftMarkdown, emptyWriteup, researchMatches, validWriteup, researchCaseOfWeek, RESEARCH_CASE_SLOTS } from '../studio/research.js';
 import { buildStudyPlan, CERT_TRACKS, RESEARCH } from '../studio/model.js';
 import { emptyStudioProgress, encodeStudioBackup, parseStudioBackup } from '../studio/progress.js';
 import { gradeLab, labById } from '../studio/practice.js';
@@ -44,6 +44,15 @@ const risk = labById('risk-triage');
 assert.equal(gradeLab(risk, risk.secureInput).passedCount, 4);
 assert.equal(gradeLab(risk, risk.vulnerableInput).passedCount, 0);
 assert.equal(gradeLab(risk, { ...risk.secureInput, verify: 'version' }).passedCount, 3);
+const vex = labById('vex-evidence-review');
+assert.equal(gradeLab(vex, vex.secureInput).passedCount, 4);
+assert.equal(gradeLab(vex, vex.vulnerableInput).passedCount, 1);
+assert.equal(gradeLab(vex, { ...vex.secureInput, legacy: 'not_affected' }).passed, false);
+assert.equal(researchCaseOfWeek('2026-11-27'), null);
+assert.equal(researchCaseOfWeek('2026-11-28').id, 'kashsec-cache-privacy-review');
+assert.equal(researchCaseOfWeek('2026-12-05').id, 'kashsec-vex-per-build');
+assert.equal(researchCaseOfWeek('2026-12-12'), null);
+assert.ok(RESEARCH_CASE_SLOTS.every(slot => RESEARCH.some(item => item.id === slot.id && item.kind === 'original-kashsec')));
 console.log('PASS: calendar civil dates and UTF-8, Research Vault query filters, bounded portable writeups, and cache privacy policies.');
 
 const { readFile } = await import('node:fs/promises');

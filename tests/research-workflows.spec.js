@@ -37,7 +37,9 @@ try {
   await go(page, '/#/search?q=github%20october%202018');
   await page.locator('#searchPageResults a[href="#/research/github-october-2018-recovery"]').waitFor();
   page.off('request', watch);
+  await page.clock.setFixedTime(new Date('2026-11-28T12:00:00Z'));
   await go(page, '/research/');
+  await page.locator('#ksWeeklyCase a[href="/research/kashsec-cache-privacy-review/"]').waitFor();
   await page.getByRole('searchbox', { name: 'Search research' }).fill('Cloudflare 2022');
   const cards = page.locator('#ksResearchGrid article:visible');
   assert.equal(await cards.count(), 1);
@@ -45,7 +47,7 @@ try {
   await page.getByLabel('Source type').selectOption('original-kashsec');
   await page.getByText('No matching sources. Try clearing a filter.').waitFor();
   await page.getByRole('searchbox', { name: 'Search research' }).fill('account responses');
-  await page.getByRole('link', { name: 'Case: keep account responses out of shared caches' }).click();
+  await page.locator('#ksResearchGrid').getByRole('link', { name: 'Case: keep account responses out of shared caches' }).click();
   await page.locator('#ksWriteup').waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   const log = '<img src=x> café 🔐';
@@ -111,6 +113,18 @@ try {
   await page.getByRole('button', { name: 'Reset this lab' }).click();
   await page.getByText(/Run the checks before/).waitFor();
 
+  await go(page, '/practice/vex-evidence-review/');
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/1 of 4 checks match/).waitFor();
+  for (const [name, value] of Object.entries({ release: 'affected', staged: 'not_affected', legacy: 'under_investigation', retain: 'evidence' })) {
+    await page.locator(`#ksPractice select[name="${name}"]`).selectOption(value);
+  }
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/All 4 checks passed/).waitFor();
+  await page.reload();
+  await page.getByText(/All 4 checks passed/).waitFor();
+  await page.getByRole('button', { name: 'Reset this lab' }).click();
+  await page.getByText(/Run the checks before/).waitFor();
   await go(page, '/certlab/security-plus/');
   assert.match(await page.locator('[data-edition="SY0-801"]').innerText(), /Attacks · 24%/);
   await page.getByLabel('Exam edition').selectOption('SY0-701');
@@ -121,5 +135,5 @@ try {
   assert.match(calendar.text, /DTSTART;VALUE=DATE:\d{8}/);
   assert.equal(calendar.text.match(/BEGIN:VEVENT/g).length, await page.locator('#ksPlan .ks-days time').count());
   assert.deepEqual(errors, []);
-  console.log('PASS: Research Vault filters, writeup autosave and exports, cross-tab editing guard, cache and triage policy labs, edition views, and calendar download.');
+  console.log('PASS: Research Vault filters, writeup autosave and exports, cross-tab editing guard, cache, triage and VEX policy labs, edition views, and calendar download.');
 } finally { await browser.close(); }

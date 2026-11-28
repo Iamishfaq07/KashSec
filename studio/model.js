@@ -14,6 +14,15 @@ export function esc(value) {
 
 export const SKILLS = [
   {
+    id: 'appsec.supply.vex-evidence', title: 'Verify the evidence behind a VEX status',
+    outcome: 'Bind a vulnerability status to a product build and explain the next check for unknown inventory.',
+    minutes: 20, difficulty: 'core', prerequisites: ['appsec.supply.workflow'],
+    lessons: [{ path: '22-devsecops-appsec', id: 'sbom-and-software-bill-of-materials', title: 'SBOM & Software Bill of Materials' }],
+    labs: [], practice: [{ id: 'vex-evidence-review', title: 'Review a VEX statement against build evidence' }],
+    tools: [], expertLabs: [], research: ['kashsec-vex-per-build'], objectives: [],
+    careers: [{ id: 'devsecops', title: 'DevSecOps Engineer' }]
+  },
+  {
     id: 'appsec.risk.prioritize', title: 'Prioritize vulnerabilities with evidence',
     outcome: 'Decide what to contain now, what to investigate, and what belongs in a tracked remediation plan.',
     minutes: 20, difficulty: 'core', prerequisites: ['appsec.review.trust-boundary'],
@@ -38,7 +47,7 @@ export const SKILLS = [
     minutes: 25, difficulty: 'core', prerequisites: ['foundations.cia'],
     lessons: [{ path: '13-mobile-security', id: 'insecure-data-storage', title: 'Insecure data storage' }],
     labs: [], practice: [{ id: 'mobile-storage', title: 'Mobile backup policy review' }],
-    tools: [], expertLabs: [], research: [], objectives: [],
+    tools: [], expertLabs: [], research: ['kashsec-mobile-restore-gap'], objectives: [],
     careers: [{ id: 'mobile', title: 'Mobile Security Tester' }]
   },
   {
@@ -707,6 +716,166 @@ export const CERT_TRACKS = [
 ];
 
 export const RESEARCH = [
+    {
+      "id": "cloudflare-kv-june-2025",
+      "title": "Cloudflare June 2025 shared dependency outage",
+      "kind": "curated-external",
+      "author": "Jeremy Hartman and CJ Desai",
+      "publisher": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/",
+      "published": "2025-06-12",
+      "checked": "2026-11-28",
+      "license": "Link and original summary only.",
+      "topics": [
+        "cloud",
+        "soc"
+      ],
+      "minutes": 15,
+      "difficulty": "core",
+      "skills": [
+        "cloud.shared.responsibility"
+      ],
+      "objectives": [],
+      "summary": "Several services shared a dependency on Workers KV storage. The incident report traces how availability of that dependency affected authentication, configuration and asset delivery.",
+      "evidence": "Cloudflare reports that the outage involved underlying KV storage infrastructure and that multiple services using KV were affected.",
+      "uncertainty": "The report describes Cloudflare’s dependency chain. It does not establish how an unrelated application handles loss of that dependency.",
+      "defensive": "Inventory critical shared dependencies. Exercise degraded operation and confirm that essential access decisions fail safely.",
+      "check": "Describe a safe degraded mode for one service that normally reads policy from a shared store."
+    },
+    {
+      "id": "aws-s3-february-2017",
+      "title": "AWS February 2017 S3 service disruption",
+      "kind": "curated-external",
+      "author": "Amazon Web Services",
+      "publisher": "AWS Service Event Summary",
+      "url": "https://aws.amazon.com/message/41926/",
+      "published": null,
+      "checked": "2026-11-28",
+      "license": "Link and original summary only.",
+      "topics": [
+        "cloud",
+        "ops"
+      ],
+      "minutes": 15,
+      "difficulty": "core",
+      "skills": [
+        "cloud.shared.responsibility"
+      ],
+      "objectives": [],
+      "summary": "AWS describes a regional S3 disruption following a maintenance action that removed more capacity than intended.",
+      "evidence": "The publisher says the removed capacity supported core subsystems and that the index had to recover before dependent functions could resume.",
+      "uncertainty": "The publication details behavior of S3 in the affected region. It is not a capacity estimate or a recovery plan for another system.",
+      "defensive": "Limit maintenance blast radius and rehearse subsystem restarts at realistic scale. Include dependent control paths and customer-facing checks.",
+      "check": "Name one guardrail for a high-impact maintenance command and how the team would verify it."
+    },
+    {
+      "id": "github-february-2024-queues",
+      "title": "GitHub February 2024 availability report",
+      "kind": "curated-external",
+      "author": "Jakub Oleksy",
+      "publisher": "The GitHub Blog",
+      "url": "https://github.blog/news-insights/company-news/github-availability-report-february-2024/",
+      "published": "2024-03-13",
+      "checked": "2026-11-28",
+      "license": "Link and original summary only.",
+      "topics": [
+        "soc",
+        "ops"
+      ],
+      "minutes": 15,
+      "difficulty": "core",
+      "skills": [
+        "soc.triage.logs"
+      ],
+      "objectives": [],
+      "summary": "Read about delayed background jobs and the recovery work behind otherwise familiar product screens.",
+      "evidence": "The report describes capacity constraints, a failover problem and processing delays affecting workflows, webhooks and UI updates.",
+      "uncertainty": "Exact incident timings vary within the public article. This card uses only the qualitative findings the publisher reports.",
+      "defensive": "Monitor job age and backlog recovery alongside request success. Verify both the secondary service and a real downstream job in failover exercises.",
+      "check": "Which user-visible problem can a request-success dashboard miss when a job queue backs up?"
+    },
+    {
+      "id": "github-april-2024-changes",
+      "title": "GitHub April 2024 availability report",
+      "kind": "curated-external",
+      "author": "Jakub Oleksy",
+      "publisher": "The GitHub Blog",
+      "url": "https://github.blog/news-insights/company-news/github-availability-report-april-2024/",
+      "published": "2024-05-10",
+      "checked": "2026-11-28",
+      "license": "Link and original summary only.",
+      "topics": [
+        "ops",
+        "appsec"
+      ],
+      "minutes": 15,
+      "difficulty": "core",
+      "skills": [
+        "soc.triage.logs"
+      ],
+      "objectives": [],
+      "summary": "Two separate April incidents illustrate configuration rollback and demand bounds in data paths.",
+      "evidence": "GitHub describes rollback after a database load balancer change and a separate database overload from an unbounded query.",
+      "uncertainty": "The publication treats these as separate incidents. Avoid attributing every April symptom to a single failure.",
+      "defensive": "Test rollout canaries and rollback independently of resource limits. Include a realistic load pattern and error-budget trigger in both plans.",
+      "check": "Write separate guardrails for configuration rollout and a resource-intensive query."
+    },
+    {
+      "id": "google-cloud-june-2025-control-plane",
+      "title": "Google Cloud June 2025 control-plane incident",
+      "kind": "curated-external",
+      "author": "Google Cloud",
+      "publisher": "Google Cloud Service Health",
+      "url": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW",
+      "published": null,
+      "checked": "2026-11-28",
+      "license": "Link and original summary only.",
+      "topics": [
+        "cloud",
+        "ops"
+      ],
+      "minutes": 15,
+      "difficulty": "core",
+      "skills": [
+        "cloud.shared.responsibility"
+      ],
+      "objectives": [],
+      "summary": "An incident report traces a dormant policy path that ordinary regional rollout did not exercise.",
+      "evidence": "Google describes a change to Service Control and explains that the failing path needed a later policy change to become active.",
+      "uncertainty": "Cloud and provider timestamps may use different time zones. Normalize dates before comparing reports. Time alignment alone does not prove a dependency.",
+      "defensive": "Exercise production-like configuration combinations before enabling a new control path. Ensure the disable control is independent of the failure path.",
+      "check": "What case would expose a dormant branch before a new policy activates it?"
+    },
+  {
+    id: 'kashsec-vex-per-build', title: 'Case: the supplier statement was for a different build',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/vex-evidence-review', published: '2026-11-28', checked: '2026-11-28',
+    license: 'Original fictional case. No customer inventories, vulnerable package names or live vulnerability records are used.',
+    topics: ['appsec', 'supply-chain'], minutes: 14, difficulty: 'core', skills: ['appsec.supply.vex-evidence'], objectives: [],
+    summary: 'Read an inventory and a VEX assertion together. Find what applies to production, what was tested only in staging, and what remains unknown.',
+    happened: 'A supplier published a not-affected statement for a staged image. An analyst applied it to an older production image and to an untracked worker. The same package family appeared across the reports, but the product builds differed.',
+    evidence: 'Trace the deployment digest to the build inventory, then match the VEX statement to that product build. The fictional production digest A contains the affected runtime component. Staged digest B has verified evidence of absence. The worker’s deployed digest has not been located.',
+    uncertainty: 'An SBOM may omit runtime packages or reflect the wrong build. A VEX status is an assertion about the stated product and issue. Keep missing verification explicit and do not propagate a status between builds.',
+    defensive: 'Treat A as affected and assign remediation. Accept not affected for B only with the evidence and justification attached. Keep the worker under investigation until you can verify deployment identity and inventory. After the fix, check what is deployed and run an ordinary workflow as part of the release gate.',
+    check: 'Which evidence ties a statement to a release? What supports the staged disposition? What observation would let you close the worker as affected or not affected?',
+    portfolio: 'Write a short review table with digest, component evidence, disposition, an owner and a review date. Add a trigger for re-review when the digest changes.',
+    reference: { title: 'OpenVEX specification and status justifications', url: 'https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md#status-justifications' }
+  },
+  {
+    id: 'kashsec-mobile-restore-gap', title: 'Case: cloud restore passed, device transfer was untested',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/mobile-storage', published: '2026-11-28', checked: '2026-11-28',
+    license: 'Original fictional mobile QA review. The Android documentation remains with its publisher.',
+    topics: ['mobile', 'appsec'], minutes: 12, difficulty: 'core', skills: ['mobile.storage.backup'], objectives: [],
+    summary: 'A clean cloud restore result leaves an evidence gap for device-to-device transfer. Write separate checks for both workflows.',
+    happened: 'The release team used a test account and verified that cloud restore returned only display preferences. The sign-off then treated a separate phone-to-phone transfer path as covered, even though no one had run it.',
+    evidence: 'The team recorded the app build, operating system, and restored inventory for cloud backup. There is no equivalent run for device transfer, and no evidence that a restored session stays signed out in that path.',
+    uncertainty: 'The incomplete test does not establish a disclosure. The platform version, manufacturer behavior and effective rules determine which separate test cases are needed.',
+    defensive: 'Keep independent checks for both restore paths. Use synthetic draft content, a display preference and a fresh sign-in state. On each supported combination, verify that the preference returns, that private drafts do not return, and that the user must sign in.',
+    check: 'Which result can the team actually sign off? Which path still needs evidence? Name one normal user behavior that should work after the fix.',
+    portfolio: 'Write a short test matrix with platform, app build, restore method, expected files, result, and known omissions.',
+    reference: { title: 'Android Developers Auto Backup and device transfer', url: 'https://developer.android.com/identity/data/autobackup' }
+  },
   {
     id: 'kashsec-triage-three-signals', title: 'Case: three findings and one urgent patch window',
     kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
@@ -2044,7 +2213,7 @@ export const CAREER_GAPS = [
   { id: 'vulnmgmt', title: 'Vulnerability Management Analyst', href: '#/careers/vulnmgmt', skills: ['soc.triage.logs', 'appsec.review.trust-boundary', 'appsec.risk.prioritize'] },
   { id: 'redteam', title: 'Red Team Operator', href: '#/careers/redteam', skills: ['web.http.status', 'web.injection.sql', 'web.authz.object-level'] },
   { id: 'mobile', title: 'Mobile Security Tester', href: '#/careers/mobile', skills: ['mobile.storage.backup', 'mobile.api.authorization'] },
-  { id: 'devsecops', title: 'DevSecOps Engineer', href: '#/careers/devsecops', skills: ['appsec.supply.workflow', 'appsec.review.trust-boundary'] },
+  { id: 'devsecops', title: 'DevSecOps Engineer', href: '#/careers/devsecops', skills: ['appsec.supply.workflow', 'appsec.review.trust-boundary', 'appsec.supply.vex-evidence'] },
   { id: 'iam', title: 'IAM Engineer', href: '#/careers/iam', skills: ['cloud.iam.least-privilege', 'web.authn.jwt'] },
   { id: 'architect', title: 'Security Architect', href: '#/careers/architect', skills: ['appsec.review.trust-boundary', 'cloud.iam.least-privilege'] },
   { id: 'aisec', title: 'AI Security Engineer', href: '#/careers/aisec', skills: ['ai.agent.tool-boundary'] },

@@ -40,6 +40,12 @@ Directly connecting to Path 23's GRC/compliance coverage: SBOM requirements have
 Why does a vulnerability disclosed in a transitive dependency several layers deep in an application's dependency tree pose a genuine risk-visibility problem, even for a development team that carefully vets every dependency they directly choose?
 :::
 
+## Review an inventory with VEX
+
+An SBOM describes what a product build contains. A Vulnerability Exploitability eXchange (VEX) statement describes a vulnerability's status for a named product. It may say affected, not affected, fixed or under investigation. In OpenVEX, a not-affected statement needs a justification or an impact statement. Check the product identifiers, exact build, evidence, and what was included in the runtime inventory before accepting the claim.
+
+Try [Review a VEX statement against build evidence](#/practice/vex-evidence-review) and read the [fictional build review](#/research/kashsec-vex-per-build). Compare a deployed build, a staging build, and an unknown legacy deployment. Explain why a claim about staging cannot close the production ticket. The exercise uses fabricated records and does not parse real SBOMs or VEX documents. See the [OpenVEX specification](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md) for the statement format and status definitions.
+
 ## Key terms
 
 - **SBOM (Software Bill of Materials)** — a formal, machine-readable inventory of every component in a piece of software, including transitive dependencies.

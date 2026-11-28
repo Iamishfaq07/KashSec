@@ -452,7 +452,7 @@ const LESSON_HASHES = {
  "22-devsecops-appsec/cicd-security": "829a45669d",
  "22-devsecops-appsec/container-image-and-registry-security": "9c0a7f558b",
  "22-devsecops-appsec/secrets-supply-chain": "75e87cccfa",
- "22-devsecops-appsec/sbom-and-software-bill-of-materials": "62113ef5be",
+ "22-devsecops-appsec/sbom-and-software-bill-of-materials": "3ea90b987c",
  "22-devsecops-appsec/vulnerability-management-and-prioritization": "ba3c2cd890",
  "22-devsecops-appsec/security-champions-programs": "f92bd3f593",
  "22-devsecops-appsec/metrics-that-matter": "4454b66720",
