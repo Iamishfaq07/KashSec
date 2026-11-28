@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { marked } from 'marked';
 import { parseStudioBackup } from '../studio/progress.js';
 
 const base = new URL(process.env.BASE || 'http://127.0.0.1:8000');
@@ -123,6 +124,66 @@ try {
   await page.getByText(/All 4 checks passed/).waitFor();
   await page.reload();
   await page.getByText(/All 4 checks passed/).waitFor();
+  await go(page, '/passport/');
+  const portfolio = page.locator('#ksPortfolio');
+  const packetButton = '[data-portfolio-export="json"]';
+  const previewPacket = portfolio.getByRole('region', { name: 'Portfolio export preview' });
+  const confirm = portfolio.getByRole('checkbox', { name: /I reviewed the preview/ });
+  assert.ok(await portfolio.locator(packetButton).isDisabled());
+  assert.doesNotMatch(await previewPacket.innerText(), /case:|VEX|newer note/i);
+  await portfolio.getByText(/Choose from \d+ saved items/).click();
+  await portfolio.getByRole('checkbox', { name: /shared caches.*Learner-authored case note/ }).check();
+  assert.match(await previewPacket.innerText(), /newer note from second tab/);
+  const share = portfolio.getByRole('textbox', { name: /Shareable copy of/ });
+  const edited = 'Confirmed filter\n~~~~\n<img src=x onerror=alert(1)>\n';
+  await share.fill(edited);
+  await portfolio.getByRole('checkbox', { name: /VEX.*Local fixture passed/ }).check();
+  await portfolio.getByText('Add your own artifact', { exact: true }).click();
+  await portfolio.getByLabel('Artifact type').selectOption('Threat model');
+  await portfolio.getByLabel('Artifact text').fill('Trust boundary: sign-in service');
+  await confirm.check();
+  assert.ok(await portfolio.locator(packetButton).isEnabled());
+  await portfolio.getByLabel('Artifact text').fill('Trust boundary: recovery service');
+  assert.ok(await portfolio.locator(packetButton).isDisabled());
+  await confirm.check();
+  const json = JSON.parse((await download(page, packetButton)).text);
+  assert.deepEqual(json.entries.map(entry => [entry.id, entry.evidence]), [
+    [`writeup.${slug}`, 'Learner-authored case note'],
+    ['practice.vex-evidence-review', 'Local fixture passed'],
+    ['artifact', 'Learner-supplied artifact']
+  ]);
+  assert.equal(json.entries[0].text, edited.trim());
+  assert.equal(json.entries[2].text, 'Trust boundary: recovery service');
+  assert.doesNotMatch(JSON.stringify(json), /newer note|Navigation flush|risk-triage/);
+  const previewText = await previewPacket.innerText();
+  const markdown = await marked((await download(page, '[data-portfolio-export="md"]')).text);
+  const html = (await download(page, '[data-portfolio-export="html"]')).text;
+  for (const exported of [markdown, html]) {
+    const parsed = await page.evaluate(content => {
+      const doc = new DOMParser().parseFromString(content, 'text/html');
+      return { text: doc.body.textContent, active: doc.querySelectorAll('img,script,iframe').length };
+    }, exported);
+    assert.ok(parsed.text.includes(edited.trim()));
+    assert.equal(parsed.active, 0);
+    assert.doesNotMatch(parsed.text, /newer note|Navigation flush|risk-triage/);
+  }
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.locator('[data-portfolio-export="print"]').click();
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('#app').isVisible(), false);
+  assert.equal(await page.locator('.ks-print-draft').innerText(), previewText);
+  assert.equal((await page.pdf()).toString('ascii', 0, 4), '%PDF');
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({ media: 'screen' });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  const record = JSON.parse((await download(page, '#ksPassportJson')).text);
+  assert.equal(record.entries.find(entry => entry.id === 'practice.vex-evidence-review').level, 'auto-verified');
+  assert.match((await download(page, '#ksPassportDownload')).text, /auto-verified: Review a VEX statement/);
+  await page.reload();
+  assert.ok(await portfolio.locator(packetButton).isDisabled());
+  await go(page, article);
+  assert.equal(await page.getByLabel('Observed behavior').inputValue(), 'newer note from second tab');
+  await go(page, '/practice/vex-evidence-review/');
   await page.getByRole('button', { name: 'Reset this lab' }).click();
   await page.getByText(/Run the checks before/).waitFor();
   await go(page, '/certlab/security-plus/');
@@ -135,5 +196,5 @@ try {
   assert.match(calendar.text, /DTSTART;VALUE=DATE:\d{8}/);
   assert.equal(calendar.text.match(/BEGIN:VEVENT/g).length, await page.locator('#ksPlan .ks-days time').count());
   assert.deepEqual(errors, []);
-  console.log('PASS: Research Vault filters, writeup autosave and exports, cross-tab editing guard, cache, triage and VEX policy labs, edition views, and calendar download.');
+  console.log('PASS: Research Vault, draft handling, cache/triage/VEX labs, selective portfolio exports with redaction, skill record exports, edition views, and calendar.');
 } finally { await browser.close(); }

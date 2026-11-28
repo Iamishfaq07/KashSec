@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { studyPlanCalendar } from '../studio/calendar.js';
 import { draftMarkdown, emptyWriteup, researchMatches, validWriteup, researchCaseOfWeek, RESEARCH_CASE_SLOTS } from '../studio/research.js';
-import { buildStudyPlan, CERT_TRACKS, RESEARCH } from '../studio/model.js';
+import { buildStudyPlan, rescheduleStudyPlan, CERT_TRACKS, RESEARCH } from '../studio/model.js';
 import { emptyStudioProgress, encodeStudioBackup, parseStudioBackup } from '../studio/progress.js';
 import { gradeLab, labById } from '../studio/practice.js';
 
@@ -18,6 +18,22 @@ const unicode = studyPlanCalendar(unicodeTrack, { days: [plan.days[0]] }, new Da
 assert.ok(unicode.split('\r\n').every(line => Buffer.byteLength(line) <= 75));
 assert.ok(unicode.replace(/\r\n /g, '').includes('ünicode\\, separator\\; slash\\\\ and newline\\n'));
 assert.deepEqual(cal.match(/UID:[^\r]+/g), studyPlanCalendar(track, plan).match(/UID:[^\r]+/g));
+
+const postponed = rescheduleStudyPlan({ ...plan, examDate: '2028-03-01' }, {
+  today: '2028-03-01', start: '2028-03-03', completedDates: [plan.days[0].date]
+});
+assert.deepEqual(postponed.completedDates, ['2028-02-28']);
+assert.equal(postponed.days[1].date, '2028-03-06');
+assert.equal(postponed.overflowsExam, true);
+assert.equal(postponed.totalMinutes, plan.totalMinutes);
+assert.deepEqual(postponed.days.map(day => day.activities), plan.days.map(day => day.activities));
+assert.throws(() => rescheduleStudyPlan(plan, { today: '2028-03-01', start: '2028-02-29', completedDates: [] }), /today or later/);
+assert.throws(() => rescheduleStudyPlan(plan, { today: '2028-02-28', start: '2028-03-03', completedDates: ['2028-02-29'] }), /past study days/);
+const catchUpSave = emptyStudioProgress();
+catchUpSave.plans[track.id] = postponed;
+assert.deepEqual(parseStudioBackup(encodeStudioBackup(catchUpSave)), catchUpSave);
+catchUpSave.plans[track.id].completedDates = ['2030-04-01'];
+assert.throws(() => parseStudioBackup(encodeStudioBackup(catchUpSave)));
 
 const item = RESEARCH.find(entry => entry.id === 'kashsec-cache-privacy-review');
 const draft = emptyWriteup();

@@ -2791,7 +2791,7 @@ function renderStudio(hash){
     if(generation !== renderGeneration) return;
     mod.renderStudio(app, hash);
     currentStudioFlush = mod.flushStudioDraft;
-    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js']){
+    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js']){
       cacheOpenedAsset('studio/' + file);
     }
     const canonical = publicCanonicalUrl(activeRoute());

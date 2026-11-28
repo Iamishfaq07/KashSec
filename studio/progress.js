@@ -39,13 +39,19 @@ const date = value => {
 
 function savedPlan(plan, track) {
   const objectives = new Set(track.objectives.map(item => item.id));
-  const fields = ['trackId', 'minutesPerDay', 'weekdays', 'start', 'examDate', 'days', 'overflowsExam', 'totalMinutes'];
+  const fields = ['trackId', 'minutesPerDay', 'weekdays', 'start', 'examDate', 'days', 'overflowsExam', 'totalMinutes', 'completedDates'];
   if (!record(plan) || Object.keys(plan).some(key => !fields.includes(key)) ||
       plan.trackId !== track.id || !Number.isFinite(plan.minutesPerDay) || plan.minutesPerDay < 15 || plan.minutesPerDay > 180 ||
       !date(plan.start) || !(plan.examDate === '' || date(plan.examDate)) || !bool(plan.overflowsExam) ||
       !integer(plan.totalMinutes, 0, 14400) || !Array.isArray(plan.days) || plan.days.length > 960 ||
       (Object.hasOwn(plan, 'weekdays') && (!Array.isArray(plan.weekdays) || !integer(plan.weekdays.length, 1, 7) ||
         !plan.weekdays.every(day => integer(day, 0, 6))))) return false;
+  if (Object.hasOwn(plan, 'completedDates')) {
+    if (!Array.isArray(plan.completedDates) || plan.completedDates.length > plan.days.length) return false;
+    const scheduled = new Set(plan.days.map(day => day?.date));
+    if (new Set(plan.completedDates).size !== plan.completedDates.length ||
+        !plan.completedDates.every(day => date(day) && scheduled.has(day))) return false;
+  }
   return plan.days.every(day => record(day) &&
     Object.keys(day).every(key => ['date', 'minutes', 'objectiveIds', 'activities', 'overload'].includes(key)) &&
     date(day.date) && integer(day.minutes, 1, 1440) && Array.isArray(day.objectiveIds) &&

@@ -64,6 +64,46 @@ try {
   await page.locator('section[aria-labelledby="ks-review"]').getByRole('link', { name: 'Name the goal a control protects' }).waitFor();
   assert.match(await page.locator('#ksReady').innerText(), /2 marked review due/);
 
+  await page.clock.setFixedTime(new Date('2026-12-02T12:00:00Z'));
+  await page.reload();
+  const catchUp = page.locator('#ksCatchUp');
+  await catchUp.getByText('Catch up or reschedule').click();
+  await catchUp.getByRole('checkbox', { name: /2026-11-18/ }).check();
+  await catchUp.getByLabel('Restart on or after').fill('2026-12-04');
+  await catchUp.getByRole('button', { name: 'Preview catch-up' }).click();
+  await catchUp.getByText(/extends past your exam date/).waitFor();
+  const moved = catchUp.locator('#ksCatchUpSchedule time');
+  assert.equal(await moved.nth(1).getAttribute('datetime'), '2026-12-09');
+  const persistedDays = page.locator('#ksSavedStudyDays time');
+  assert.deepEqual(await persistedDays.evaluateAll(days => days.map(day => day.dateTime)), plannedDates);
+  await catchUp.getByLabel('Restart on or after').fill('2026-12-05');
+  assert.ok(await catchUp.getByRole('button', { name: 'Save catch-up plan' }).isDisabled());
+  await catchUp.getByRole('button', { name: 'Preview catch-up' }).click();
+  const parallelTab = await context.newPage();
+  await parallelTab.clock.setFixedTime(new Date('2026-11-18T12:00:00Z'));
+  await parallelTab.goto(BASE + '/certlab/security-plus/');
+  await parallelTab.locator('#ksPlan input[name="exam"]').fill('2026-11-20');
+  await parallelTab.getByRole('button', { name: 'Rebuild plan' }).click();
+  await parallelTab.getByText('This plan runs past the exam date').waitFor();
+  await parallelTab.close();
+  await catchUp.getByRole('button', { name: 'Save catch-up plan' }).click();
+  await catchUp.getByText('The saved plan changed. Reload CertLab before rescheduling.').waitFor();
+  await page.clock.setFixedTime(new Date('2026-12-02T12:00:00Z'));
+  await page.reload();
+  assert.equal(await page.locator('#ksPlan input[name="exam"]').inputValue(), '2026-11-20');
+  await catchUp.getByText('Catch up or reschedule').click();
+  await catchUp.getByRole('checkbox', { name: /2026-11-18/ }).check();
+  await catchUp.getByLabel('Restart on or after').fill('2026-12-05');
+  await catchUp.getByRole('button', { name: 'Preview catch-up' }).click();
+  await catchUp.getByRole('button', { name: 'Save catch-up plan' }).click();
+  await page.getByText(/Catch-up plan saved/).waitFor();
+  await page.reload();
+  await page.locator('#ksSavedStudyDays').getByText(/marked finished/).waitFor();
+  const newDates = await persistedDays.evaluateAll(days => days.map(day => day.dateTime));
+  assert.equal(newDates.length, plannedDates.length);
+  assert.deepEqual(newDates.slice(0, 2), ['2026-11-18', '2026-12-09']);
+  await page.getByText('3 of 4 correct').waitFor();
+
   await page.goto(BASE + '/cybercity/');
   await page.getByRole('heading', { name: 'Northbridge Billing', level: 1 }).waitFor();
   await page.getByRole('link', { name: 'Open the exchange' }).click();
@@ -114,7 +154,7 @@ try {
 
   await page.goto(BASE + '/passport/');
   await page.getByRole('heading', { name: 'Skill record', level: 1 }).waitFor();
-  await page.getByText('Cloud desk: billing role').waitFor();
+  await page.getByRole('listitem').getByText('Cloud desk: billing role').waitFor();
   await page.goto(BASE + '/coach/');
   await page.getByRole('link', { name: 'What should I do next?' }).click();
   await page.getByText('starting skill').waitFor();

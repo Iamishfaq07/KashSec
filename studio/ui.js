@@ -1,14 +1,15 @@
 import { WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches, researchCaseOfWeek } from './research.js';
 import { studyPlanCalendar } from './calendar.js';
+import { PORTFOLIO_ARTIFACT_KINDS, PORTFOLIO_BODY_LIMIT, portfolioSources, portfolioPacket, portfolioMarkdown, portfolioHtml, portfolioText } from './portfolio.js';
 /* Browser UI for CertLab, the Research Vault, the skills graph, and Fix & Verify.
    Loaded on demand from app.js. Progress stays in localStorage under its own key. */
 import {
   STUDIO_VERSION, CERT_TRACKS, HUNT_SOURCES, HUNT_TOKENS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS, STUDY_WEEKDAYS, TIMELINE_ITEMS, TRIAGE_LABELS,
   SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
   buildStudyPlan, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
-  lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, reviewQueue, scoreTrack, shiftQueue, skillById, trackById, careerGaps
+  lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, rescheduleStudyPlan, reviewQueue, scoreTrack, shiftQueue, skillById, trackById, careerGaps
 } from './model.js';
-import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradeLab, labById, labCoaching, practiceEvidence } from './practice.js';
+import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradeLab, labById, labCoaching } from './practice.js';
 
 import {
   decodeStudioProgress, encodeStudioBackup, parseStudioBackup,
@@ -213,8 +214,41 @@ function refreshCertChrome(root, track, state) {
   }
 }
 
+function renderCatchUp(plan, today) {
+  const elapsed = plan?.days.filter(day => day.date < today);
+  if (!elapsed?.length) return '';
+  return `<details id="ksCatchUp">
+    <summary>Catch up or reschedule</summary>
+    <p>Mark the days you finished. Catch-up moves every remaining block to your study weekdays, starting on or after the date you choose.</p>
+    <fieldset class="ks-catch-up-days">
+      <legend>Finished study days</legend>
+      ${elapsed.map(day => `<label class="ks-inline-check"><input type="checkbox" value="${esc(day.date)}"${plan.completedDates?.includes(day.date) ? ' checked' : ''}>
+        <span>${esc(day.date)} · ${esc(day.minutes)} min</span></label>`).join('')}
+    </fieldset>
+    <label>Restart on or after <input id="ksCatchUpDate" type="date" value="${esc(today)}"></label>
+    <div class="ks-filters">
+      <button type="button" id="ksCatchUpPreview">Preview catch-up</button>
+      <button type="button" id="ksCatchUpSave" disabled>Save catch-up plan</button>
+    </div>
+    <p id="ksCatchUpStatus" role="status"></p>
+    <ol id="ksCatchUpSchedule" class="ks-days" aria-label="Preview schedule" hidden></ol>
+  </details>`;
+}
+
+function renderPlanDays(track, plan) {
+  const objectiveTitle = id => esc(track.objectives.find(item => item.id === id)?.title || id);
+  return plan.days.map(day => {
+    const activities = Array.isArray(day.activities)
+      ? day.activities.map(item => `${objectiveTitle(item.objectiveId)}${item.continuation ? ' (continued)' : ''}, ${esc(item.minutes)} min`)
+      : day.objectiveIds.map(objectiveTitle);
+    return `<li><time datetime="${esc(day.date)}">${esc(day.date)}</time> · ${esc(day.minutes)} min${plan.completedDates?.includes(day.date) ? ' · marked finished' : ''}${day.overload ? ' (over your daily limit)' : ''}<ul>${activities.map(label => `<li>${label}</li>`).join('')}</ul></li>`;
+  }).join('');
+}
+
 function renderCertTrack(track, state) {
-  const plan = state.plans[track.id] || buildStudyPlan(track, { today: todayISO(), minutesPerDay: 30 });
+  const today = todayISO();
+  const savedPlan = state.plans[track.id];
+  const plan = savedPlan || buildStudyPlan(track, { today, minutesPerDay: 30 });
   const answers = state.answers[track.id] || {};
   const statuses = state.objectiveStatus[track.id] || {};
   const objectives = track.objectives.map(item => `<li class="ks-objective">
@@ -227,13 +261,6 @@ function renderCertTrack(track, state) {
         <select data-objective="${esc(item.id)}">${statusOptions(statuses[item.id] || 'not-started')}</select>
       </label>
     </li>`).join('');
-  const objectiveTitle = id => esc(track.objectives.find(item => item.id === id)?.title || id);
-  const days = plan.days.map(day => {
-    const activities = Array.isArray(day.activities)
-      ? day.activities.map(item => `${objectiveTitle(item.objectiveId)}${item.continuation ? ' (continued)' : ''}, ${esc(item.minutes)} min`)
-      : day.objectiveIds.map(objectiveTitle);
-    return `<li><time datetime="${esc(day.date)}">${esc(day.date)}</time> · ${esc(day.minutes)} min${day.overload ? ' (over your daily limit)' : ''}<ul>${activities.map(label => `<li>${label}</li>`).join('')}</ul></li>`;
-  }).join('');
   const weekdayChoices = STUDY_WEEKDAYS.map((label, day) => `<label><input type="checkbox" name="weekday" value="${day}"${!Array.isArray(plan.weekdays) || plan.weekdays.includes(day) ? ' checked' : ''}> ${label}</label>`).join('');
   const questions = track.questions.map(question => `<fieldset class="ks-question">
       <legend>${esc(question.prompt)}</legend>
@@ -267,18 +294,22 @@ function renderCertTrack(track, state) {
         <p class="ks-note">${esc(track.notClaimed)}</p>
         <p><a href="#/certs/${esc(track.certId)}">View this credential in the certification guide</a></p>
       </section>
-      <form class="ks-card" id="ksPlan" aria-labelledby="ks-plan-title">
-        <h2 id="ks-plan-title">Study plan</h2>
+      <section class="ks-card" aria-labelledby="ks-plan-title">
+        <h2 id="ks-plan-title" tabindex="-1">Study plan</h2>
+        ${renderCatchUp(savedPlan, today)}
+        <form id="ksPlan" aria-labelledby="ks-plan-title">
         <label>Minutes per day <input name="minutes" type="number" min="15" max="180" step="1" value="${esc(plan.minutesPerDay)}" required></label>
         <label>Start <input name="start" type="date" value="${esc(plan.start || todayISO())}" required></label>
         <label>Exam date, optional <input name="exam" type="date" value="${esc(plan.examDate || '')}"></label>
         <fieldset class="ks-study-days"><legend>Study days</legend>${weekdayChoices}</fieldset>
         <button class="btn-amber sm" type="submit">Rebuild plan</button>
+        ${plan.completedDates?.length ? '<p class="ks-note">Rebuilding starts a fresh schedule and clears the finished day marks. Use catch-up to keep those marks.</p>' : ''}
         <p id="ksPlanStatus" role="status">${plan.overflowsExam ? 'This plan runs past the exam date. Reduce the scope or move the date. The calendar is still saved.' : `${plan.days.length} study days · ${plan.totalMinutes} minutes of starter objectives.`}</p>
         <button class="btn-ghost sm" type="button" id="ksDownloadCalendar"${plan.days.length ? '' : ' disabled'}>Download study calendar</button>
-        <p class="ks-note">Imports as all-day study blocks. Choose your own start times in your calendar.</p>
-        <ol class="ks-days">${days}</ol>
-      </form>
+        <p class="ks-note">Imports as all-day study blocks. Choose your own start times in your calendar. After rescheduling, remove the old imported blocks before importing again.</p>
+        <ol id="ksSavedStudyDays" class="ks-days">${renderPlanDays(track, plan)}</ol>
+        </form>
+      </section>
     </div>
     <section class="ks-card" aria-labelledby="ks-cover">
       <h2 id="ks-cover">Objective coverage</h2>
@@ -422,20 +453,28 @@ function wireWriteup(root, item, initial) {
   panel.querySelector('#ksWriteupJson').addEventListener('click', () =>
     downloadText(`kashsec-${item.id}-draft.json`, JSON.stringify({ version: 1, caseId: item.id, draft: read() }, null, 2), 'application/json'));
   panel.querySelector('#ksWriteupPrint').addEventListener('click', () => {
-    if (document.body.classList.contains('ks-printing-draft')) return;
-    const copy = document.createElement('pre');
-    copy.className = 'ks-print-draft';
-    copy.textContent = draftMarkdown(item, read());
-    const done = () => {
-      copy.remove();
-      document.body.classList.remove('ks-printing-draft');
-    };
-    window.addEventListener('afterprint', done, { once: true });
-    document.body.append(copy);
-    document.body.classList.add('ks-printing-draft');
-    try { window.print(); }
-    catch { window.removeEventListener('afterprint', done); done(); status.textContent = 'Print could not open. Download Markdown instead.'; }
+    printStudioText(draftMarkdown(item, read()), status);
   });
+}
+
+function printStudioText(text, status) {
+  if (document.body.classList.contains('ks-printing-draft')) return;
+  const copy = document.createElement('pre');
+  copy.className = 'ks-print-draft';
+  copy.textContent = text;
+  const done = () => {
+    copy.remove();
+    document.body.classList.remove('ks-printing-draft');
+  };
+  window.addEventListener('afterprint', done, { once: true });
+  document.body.append(copy);
+  document.body.classList.add('ks-printing-draft');
+  try { window.print(); }
+  catch {
+    window.removeEventListener('afterprint', done);
+    done();
+    status.textContent = 'Print could not open. Download Markdown instead.';
+  }
 }
 
 function renderCareerGaps(mastered) {
@@ -673,8 +712,38 @@ function renderReport(state) {
     </form>`);
 }
 
-function renderPassport(state) {
-  const items = passportEntries(state).concat(practiceEvidence(state.practice));
+function renderPortfolio(sources) {
+  return `<section class="ks-card" id="ksPortfolio" aria-labelledby="ksPortfolioTitle">
+    <h2 id="ksPortfolioTitle">Build a private portfolio</h2>
+    <p>Choose evidence or add your own artifact. Edits here do not change saved case notes. Your selections and edits clear when you leave this page.</p>
+    ${sources.length ? `<details>
+      <summary>Choose from ${sources.length} saved items</summary>
+      ${sources.map(source => `<div class="ks-portfolio-item" data-portfolio-id="${esc(source.id)}">
+        <label class="ks-inline-check"><input type="checkbox"><span>${esc(source.title)} · ${esc(source.evidence)}</span></label>
+        ${source.source ? `<div hidden data-portfolio-copy><label>Shareable copy of ${esc(source.title)}
+          <textarea maxlength="${PORTFOLIO_BODY_LIMIT}" rows="4">\n${esc(source.text)}</textarea></label></div>` : ''}
+      </div>`).join('')}
+    </details>` : '<p>Saved case notes and activity results will appear here. <a href="#/research">Write a case note</a> or <a href="#/practice">try a practice lab</a>.</p>'}
+    <details>
+      <summary>Add your own artifact</summary>
+      <label>Artifact type <select id="ksPortfolioKind">${PORTFOLIO_ARTIFACT_KINDS.map(kind => `<option>${esc(kind)}</option>`).join('')}</select></label>
+      <label>Artifact text <textarea id="ksPortfolioArtifact" maxlength="${PORTFOLIO_BODY_LIMIT}" rows="4"></textarea></label>
+    </details>
+    <h3>Export preview</h3>
+    <p>Remove names, contact details, credentials and private system information from your copies before sharing.</p>
+    <pre class="ks-log" id="ksPortfolioPreview" role="region" aria-label="Portfolio export preview">Choose or add an item to see what goes into the file.</pre>
+    <label class="ks-inline-check"><input type="checkbox" id="ksPortfolioReviewed" disabled> I reviewed the preview and removed sensitive details.</label>
+    <div class="ks-filters">
+      <button type="button" data-portfolio-export="md" disabled>Download portfolio Markdown</button>
+      <button type="button" data-portfolio-export="html" disabled>Download portfolio HTML</button>
+      <button type="button" data-portfolio-export="json" disabled>Download portfolio JSON</button>
+      <button type="button" data-portfolio-export="print" disabled>Print or save portfolio as PDF</button>
+    </div>
+    <p id="ksPortfolioStatus" role="status"></p>
+  </section>`;
+}
+
+function renderPassport(state, items, sources) {
   const list = items.length ? `<ul>${items.map(item => `<li><strong>${esc(item.level)}</strong> · ${esc(item.title)}. ${esc(item.note)}</li>`).join('')}</ul>` : '<p>Nothing recorded yet. Finish a Northbridge desk, a practice lab, mark a source read, or mark a skill.</p>';
   return shell('Skill record', 'Private to this browser. Auto-verified means a fixture passed. It is not a certificate and not an instructor review.', '<span>Skill record</span>', `
     <section class="ks-card">
@@ -685,6 +754,7 @@ function renderPassport(state) {
       <p id="ksPassportStatus" role="status"></p>
       <p class="ks-note">Levels used here: read, practiced, auto-verified, self-reported. Instructor reviewed is not offered, because nobody else has seen this work. There is no public profile and no account sync.</p>
     </section>
+    ${renderPortfolio(sources)}
     <section class="ks-card" id="ksBackup">
       <h2>Studio progress backup</h2>
       <p>Move certification plans, skill marks, reading, practice and case notes to another browser. The JSON file contains your notes in plain text. Keep it private.</p>
@@ -820,7 +890,7 @@ export function renderStudio(root, hash) {
     else {
       root.innerHTML = renderCertTrack(track, state);
       title = `${track.name} prep · KashSec Academy`;
-      wireCert(root, track);
+      wireCert(root, track, state.plans[track.id]);
     }
   } else if (section === 'research' && !id) {
     root.innerHTML = renderResearchHome(state);
@@ -889,9 +959,12 @@ export function renderStudio(root, hash) {
   } else if (section === 'cybercity') {
     root.innerHTML = shell('Desk not found', 'That Northbridge desk is not in this case.', `<a href="#/cybercity">Northbridge</a>`, '<p><a href="#/cybercity">Back to the desks</a></p>');
   } else if (section === 'passport') {
-    root.innerHTML = renderPassport(state);
+    const entries = passportEntries(state);
+    const sources = portfolioSources(state, entries);
+    root.innerHTML = renderPassport(state, entries, sources);
     title = 'Skill record · KashSec Academy';
     wirePassport(root);
+    wirePortfolio(root.querySelector('#ksPortfolio'), sources);
   } else if (section === 'coach') {
     root.innerHTML = renderCoach(state, id, parts[2] ? decodeURIComponent(parts[2]) : '');
     title = 'Offline coach · KashSec Academy';
@@ -926,7 +999,64 @@ export function renderStudio(root, hash) {
   });
 }
 
-function wireCert(root, track) {
+function wireCatchUp(root, track, savedPlan) {
+  const panel = root.querySelector('#ksCatchUp');
+  if (!panel) return;
+  const date = panel.querySelector('#ksCatchUpDate');
+  const status = panel.querySelector('#ksCatchUpStatus');
+  const schedule = panel.querySelector('#ksCatchUpSchedule');
+  const save = panel.querySelector('#ksCatchUpSave');
+  let preview;
+  const clear = () => {
+    preview = null;
+    save.disabled = true;
+    schedule.hidden = true;
+    schedule.replaceChildren();
+    status.textContent = '';
+  };
+  panel.addEventListener('input', clear);
+  panel.querySelector('#ksCatchUpPreview').addEventListener('click', () => {
+    clear();
+    try {
+      preview = rescheduleStudyPlan(savedPlan, {
+        today: todayISO(),
+        start: date.value,
+        completedDates: [...panel.querySelectorAll('input:checked')].map(input => input.value)
+      });
+    } catch (error) {
+      status.textContent = error.message;
+      return;
+    }
+    const kept = preview.completedDates.length;
+    status.textContent = `${kept} finished blocks kept · ${preview.days.length - kept} blocks scheduled. ${preview.overflowsExam ? 'This schedule extends past your exam date.' : 'Review these dates before saving.'}`;
+    schedule.innerHTML = renderPlanDays(track, preview);
+    schedule.hidden = false;
+    save.disabled = false;
+  });
+  save.addEventListener('click', () => {
+    if (!preview) return;
+    const next = loadState();
+    if (JSON.stringify(next.plans[track.id]) !== JSON.stringify(savedPlan)) {
+      clear();
+      status.textContent = 'The saved plan changed. Reload CertLab before rescheduling.';
+      return;
+    }
+    const updated = { ...next, plans: { ...next.plans, [track.id]: preview } };
+    try {
+      storeProgress(updated, lastRead);
+    } catch {
+      status.textContent = 'Could not save the catch-up plan. Your current plan is still in place.';
+      return;
+    }
+    renderStudio(root, `#/certlab/${track.id}`);
+    const planStatus = root.querySelector('#ksPlanStatus');
+    planStatus.textContent = `Catch-up plan saved. ${planStatus.textContent}`;
+    root.querySelector('#ks-plan-title').focus();
+  });
+}
+
+function wireCert(root, track, savedPlan) {
+  wireCatchUp(root, track, savedPlan);
   root.querySelector('#ksCertEdition')?.addEventListener('change', event => {
     for (const panel of root.querySelectorAll('[data-edition]')) panel.hidden = panel.dataset.edition !== event.target.value;
   });
@@ -1156,6 +1286,60 @@ function wireStudioBackup(root) {
       fileInput.focus();
     }
   });
+}
+
+function wirePortfolio(panel, sources) {
+  const items = [...panel.querySelectorAll('[data-portfolio-id]')].map(item => ({
+    id: item.dataset.portfolioId,
+    checkbox: item.querySelector('input'),
+    copy: item.querySelector('[data-portfolio-copy]'),
+    text: item.querySelector('textarea')
+  }));
+  const artifact = panel.querySelector('#ksPortfolioArtifact');
+  const kind = panel.querySelector('#ksPortfolioKind');
+  const preview = panel.querySelector('#ksPortfolioPreview');
+  const review = panel.querySelector('#ksPortfolioReviewed');
+  const status = panel.querySelector('#ksPortfolioStatus');
+  const buttons = [...panel.querySelectorAll('[data-portfolio-export]')];
+  const nothingSelected = preview.textContent;
+  let packet;
+  const updateButtons = () => {
+    for (const button of buttons) button.disabled = review.disabled || !review.checked;
+  };
+  const updatePreview = () => {
+    const selection = new Map();
+    for (const item of items) {
+      if (item.copy) item.copy.hidden = !item.checkbox.checked;
+      if (item.checkbox.checked) selection.set(item.id, item.text?.value);
+    }
+    packet = portfolioPacket(sources, selection, { kind: kind.value, text: artifact.value });
+    review.checked = false;
+    review.disabled = !packet.entries.length;
+    preview.textContent = review.disabled ? nothingSelected : portfolioText(packet);
+    status.textContent = '';
+    updateButtons();
+  };
+  panel.addEventListener('input', event => {
+    if (event.target === review) updateButtons();
+    else updatePreview();
+  });
+  const formats = {
+    md: [portfolioMarkdown, 'text/markdown;charset=utf-8'],
+    html: [portfolioHtml, 'text/html;charset=utf-8'],
+    json: [value => JSON.stringify(value, null, 2), 'application/json']
+  };
+  for (const button of buttons) button.addEventListener('click', () => {
+    if (!review.checked || review.disabled) return;
+    const extension = button.dataset.portfolioExport;
+    if (extension === 'print') {
+      printStudioText(portfolioText(packet), status);
+      return;
+    }
+    const [serialize, type] = formats[extension];
+    downloadText(`kashsec-portfolio.${extension}`, serialize(packet), type);
+    status.textContent = 'Portfolio download started. The selected items stay on this device until you share the file.';
+  });
+  updatePreview();
 }
 
 function wirePassport(root) {

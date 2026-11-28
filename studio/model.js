@@ -1,7 +1,7 @@
 /* KashSec studio model: skills graph, CertLab, Research Vault, Fix & Verify.
    Pure data and functions. No DOM. Safe to import from Node tests and the browser. */
 
-import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, gradeLab, labById } from './practice.js';
+import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, gradeLab, labById, practiceEvidence } from './practice.js';
 
 export const STUDIO_VERSION = 1;
 export const VERIFIED_ON = '2026-11-18';
@@ -1977,7 +1977,7 @@ export function passportEntries(state = {}) {
     const skill = skillById(id);
     if (skill) items.push({ id: `skill.${id}`, title: skill.title, level: 'self-reported', note: 'You marked this skill, or a desk recorded it. This is not an instructor review.' });
   }
-  return items;
+  return items.concat(practiceEvidence(state.practice));
 }
 
 export function passportMarkdown(state = {}) {
@@ -2175,6 +2175,37 @@ export function buildStudyPlan(track, options = {}) {
   };
 }
 
+export function rescheduleStudyPlan(plan, { today, start, completedDates }) {
+  const first = parseISODate(start);
+  if (!first || !parseISODate(today) || start < today) {
+    throw new RangeError('Choose a valid catch-up date of today or later.');
+  }
+  const ordered = [...plan.days].sort((a, b) => a.date.localeCompare(b.date));
+  const past = new Set(ordered.filter(day => day.date < today).map(day => day.date));
+  const completed = new Set(completedDates);
+  if ([...completed].some(date => !past.has(date))) {
+    throw new RangeError('Only past study days can be kept as finished.');
+  }
+  const weekdays = new Set(plan.weekdays ?? STUDY_WEEKDAYS.map((_, index) => index));
+  const finished = ordered.filter(day => completed.has(day.date));
+  const cursor = new Date(first);
+  const remaining = ordered.filter(day => !completed.has(day.date)).map(day => {
+    while (!weekdays.has(cursor.getUTCDay())) cursor.setUTCDate(cursor.getUTCDate() + 1);
+    if (cursor.getUTCFullYear() > 9999) throw new RangeError('This plan extends beyond the supported calendar.');
+    const date = formatISODate(cursor);
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+    return { ...day, date };
+  });
+  const days = finished.concat(remaining);
+  return {
+    ...plan,
+    start: days[0]?.date || start,
+    days,
+    completedDates: finished.map(day => day.date),
+    overflowsExam: Boolean(plan.examDate && days.at(-1)?.date > plan.examDate)
+  };
+}
+
 export function explainNext(masteredIds) {
   const done = new Set(masteredIds || []);
   const ready = SKILLS.filter(skill => !done.has(skill.id) && skill.prerequisites.every(id => done.has(id)));
@@ -2367,7 +2398,7 @@ export function pageCopies() {
       title: 'Skill record · KashSec Academy',
       description: 'A private browser record of KashSec practice. Auto-verified only when a fixture passes. Not a certificate.',
       heading: 'Skill record',
-      body: `<p>This page lists what this browser has recorded: a source you marked read, a desk you attempted, or a fixture you passed. Self-marked skills stay labeled self-reported. Nothing here is instructor reviewed, and nothing is sent to a server.</p><p>You can download a Markdown note. It includes the Northbridge case note, and unrun desks stay marked as not checked.</p><p><a href="/cybercity/">Work the Northbridge case</a> · <a href="/skills/">Open the skills graph</a> · <a href="/coach/">Ask what is next</a></p>`
+      body: `<p>See your reading marks, lab attempts and local fixture results. Build a private portfolio from selected evidence and editable copies of your case notes. Review exactly what will go into each export.</p><p><a href="/cybercity/">Work the Northbridge case</a> · <a href="/skills/">Open the skills graph</a> · <a href="/research/">Write a case note</a></p>`
     },
     {
       file: 'coach/index.html',

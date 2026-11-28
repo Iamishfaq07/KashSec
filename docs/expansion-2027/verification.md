@@ -48,3 +48,9 @@ Cloudflare diagnosis: the original worker became redundant during installation w
 - Local search, progress recovery, canonical navigation, and SEO suites passed. SEO checked 729 sitemap pages. The local Wrangler asset contract passed and confirmed that cached discovery metadata and the Studio lab remain usable offline.
 
 The first-wave extension passed the Studio unit checks and the Research workflow end to end, including the dated featured-case window and VEX lab fail/pass/reload/reset. SEO checked 738 sitemap pages and nine input-escaping cases. All 65 data checks passed. The Wrangler contract again passed, including offline discovery. These were local runs. The production merge is PR #76; the research/study branch remains local.
+
+## Private portfolio and study catch-up
+
+- Chromium checks confirm that portfolio exports start empty, require a fresh review after edits, and include only selected evidence and edited copies. The Markdown renderer and standalone HTML keep supplied markup literal. The PDF print view contains the inspected packet and excludes the surrounding app. Redaction leaves original drafts intact, and both Skill Record downloads include the displayed practice results.
+- CertLab browser coverage moves unfinished blocks to the learner's allowed weekdays, warns when they cross the exam date, and preserves quiz results and marked dates after reload. A stale preview cannot replace a newer plan. Model tests check the leap-day calendar, retention of exact workloads and backup round-tripping for the new completion marks.
+- Local Wrangler serves all Studio routes and caches the new module. The offline test adds a restored local fixture result to the portfolio after reload. Progress recovery and a three-store backup transfer passed. Data integrity passed 65 checks, SEO checked 738 sitemap pages, and all 15 lesson-load resilience checks passed in Chromium.
