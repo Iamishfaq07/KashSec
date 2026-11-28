@@ -14,6 +14,25 @@ export function esc(value) {
 
 export const SKILLS = [
   {
+    id: 'appsec.risk.prioritize', title: 'Prioritize vulnerabilities with evidence',
+    outcome: 'Decide what to contain now, what to investigate, and what belongs in a tracked remediation plan.',
+    minutes: 20, difficulty: 'core', prerequisites: ['appsec.review.trust-boundary'],
+    lessons: [{ path: '22-devsecops-appsec', id: 'vulnerability-management-and-prioritization', title: 'Vulnerability Management & Prioritization' }],
+    labs: [], practice: [{ id: 'risk-triage', title: 'Prioritize three findings from evidence' }],
+    tools: [{ id: 'cvss', title: 'CVSS calculator' }], expertLabs: [], research: ['kashsec-triage-three-signals'],
+    objectives: [], careers: [{ id: 'vulnmgmt', title: 'Vulnerability Management Analyst' }]
+  },
+  {
+    id: 'web.cache.response-privacy', title: 'Review HTTP response storage rules',
+    outcome: 'Choose a cache policy based on who may receive a response and verify that public content still caches.',
+    minutes: 17, difficulty: 'core', prerequisites: ['web.http.status'],
+    lessons: [{ path: '05-web-basics', id: 'web-caching-basics', title: 'Web caching basics' }],
+    labs: [], practice: [{ id: 'cache-privacy', title: 'Cache privacy policy review' }],
+    tools: [{ id: 'headers', title: 'Security header analyzer' }], expertLabs: [],
+    research: ['kashsec-cache-privacy-review'], objectives: [],
+    careers: [{ id: 'appsec', title: 'AppSec Engineer' }]
+  },
+  {
     id: 'mobile.storage.backup', title: 'Review mobile storage and backup rules',
     outcome: 'Preserve harmless settings across restore while keeping private files and reusable credentials out of backups.',
     minutes: 25, difficulty: 'core', prerequisites: ['foundations.cia'],
@@ -346,16 +365,16 @@ export const CERT_TRACKS = [
       }
     ],
     domains: [
-      { version: 'SY0-801', name: 'General Security Concepts', weight: '16%' },
-      { version: 'SY0-801', name: 'Threats, Vulnerabilities, and Attacks', weight: '24%' },
-      { version: 'SY0-801', name: 'Security Architecture', weight: '19%' },
-      { version: 'SY0-801', name: 'Security Operations', weight: '27%' },
-      { version: 'SY0-801', name: 'Security Program Management and Oversight', weight: '14%' },
-      { version: 'SY0-701', name: 'General Security Concepts', weight: '12%' },
-      { version: 'SY0-701', name: 'Threats, Vulnerabilities, and Mitigations', weight: '22%' },
-      { version: 'SY0-701', name: 'Security Architecture', weight: '18%' },
-      { version: 'SY0-701', name: 'Security Operations', weight: '28%' },
-      { version: 'SY0-701', name: 'Security Program Management and Oversight', weight: '20%' }
+      { version: 'SY0-801', name: 'General Security Concepts', weight: '16%', starterObjective: 'secplus.concepts' },
+      { version: 'SY0-801', name: 'Threats, Vulnerabilities, and Attacks', weight: '24%', starterObjective: 'secplus.threats' },
+      { version: 'SY0-801', name: 'Security Architecture', weight: '19%', starterObjective: 'secplus.architecture' },
+      { version: 'SY0-801', name: 'Security Operations', weight: '27%', starterObjective: 'secplus.operations' },
+      { version: 'SY0-801', name: 'Security Program Management and Oversight', weight: '14%', starterObjective: 'secplus.program' },
+      { version: 'SY0-701', name: 'General Security Concepts', weight: '12%', starterObjective: 'secplus.concepts' },
+      { version: 'SY0-701', name: 'Threats, Vulnerabilities, and Mitigations', weight: '22%', starterObjective: 'secplus.threats' },
+      { version: 'SY0-701', name: 'Security Architecture', weight: '18%', starterObjective: 'secplus.architecture' },
+      { version: 'SY0-701', name: 'Security Operations', weight: '28%', starterObjective: 'secplus.operations' },
+      { version: 'SY0-701', name: 'Security Program Management and Oversight', weight: '20%', starterObjective: 'secplus.program' }
     ],
     notClaimed: 'These original questions are for practice. Use the provider’s objectives for a complete list of exam topics.',
     objectives: [
@@ -688,6 +707,98 @@ export const CERT_TRACKS = [
 ];
 
 export const RESEARCH = [
+  {
+    id: 'kashsec-triage-three-signals', title: 'Case: three findings and one urgent patch window',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/risk-triage', published: '2026-11-28', checked: '2026-11-28',
+    license: 'Original fictional case. No vulnerability identifiers or inventory records are from a real system.',
+    topics: ['appsec', 'grc'], minutes: 12, difficulty: 'core', skills: ['appsec.risk.prioritize'], objectives: [],
+    summary: 'Choose a response when the highest severity score belongs to a finding with important missing evidence.',
+    happened: 'A small operations team has one immediate maintenance slot. The gateway serves external customers, the migration worker has incomplete inventory, and the batch job is isolated. The team must preserve the legitimate customer workflow during remediation.',
+    evidence: 'The gateway has a confirmed affected version, external exposure and a fictional exploitation signal. The worker only has a scanner ticket without deployment evidence. The batch job has a confirmed version, a tested network boundary, an owner and a patch window.',
+    uncertainty: 'The worker has no current likelihood estimate or exposure evidence. Record these as unknowns. Existing isolation evidence can become stale after network or deployment changes.',
+    defensive: 'Contain and schedule the affected gateway. Verify the migration worker version and exposure. Keep a dated patch ticket for the batch job and recheck isolation before renewing the decision. Require evidence of the deployed update and expected access behavior before closing the gateway issue, and verify a normal customer request works.',
+    check: 'Which finding needs action now? What missing fact could change the worker’s priority? Which check would catch a remediation that breaks customer access?',
+    portfolio: 'Write a short decision note with a time, owner, evidence, next action, and closure check for each finding.',
+    reference: { title: 'FIRST EPSS, published threat estimate', url: 'https://www.first.org/epss/' }
+  },
+  {
+    id: 'github-october-2018-recovery', title: 'GitHub October 2018 post-incident analysis',
+    kind: 'curated-external', author: 'GitHub', publisher: 'The GitHub Blog',
+    url: 'https://github.blog/news-insights/company-news/oct21-post-incident-analysis/',
+    published: '2018-10-30', checked: '2026-11-28', license: 'Link and original summary only.',
+    topics: ['soc', 'cloud'], minutes: 18, difficulty: 'core', skills: ['soc.triage.logs'], objectives: [],
+    summary: 'Read how GitHub recovered from divergent database writes after a regional connectivity interruption.',
+    evidence: 'GitHub reports that a brief connectivity loss was followed by separate writes in two regions. Responders paused some work while restoring data consistency and a supported topology.',
+    uncertainty: 'The publisher describes its internal response. Its report is not evidence that the same recovery sequence applies to another database or architecture.',
+    defensive: 'Before failover testing, define how you will detect divergent writes and verify recovery. Include both integrity and availability in the acceptance criteria.',
+    portfolio: 'Draft a timeline with separate markers for incident detection, data reconciliation, feature restoration, and residual verification.'
+  },
+  {
+    id: 'cloudflare-june-2022-outage', title: 'Cloudflare June 2022 network outage',
+    kind: 'curated-external', author: 'Cloudflare', publisher: 'Cloudflare Blog',
+    url: 'https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/',
+    published: '2022-06-21', checked: '2026-11-28', license: 'Link and original summary only.',
+    topics: ['cloud', 'networking'], minutes: 15, difficulty: 'core', skills: ['cloud.shared.responsibility'], objectives: [],
+    summary: 'A network configuration rollout affected 19 data centers. The postmortem describes staggered rollout and automated rollback improvements.',
+    evidence: 'The publisher identifies the configuration change and documents a UTC incident timeline and recovery by location.',
+    uncertainty: 'The published impact is specific to this incident. The report does not establish the effect of any proposed change in your own network.',
+    defensive: 'Require a healthy canary before widening a rollout. Test rollback under conditions where normal access to a location is degraded.',
+    check: 'Which measurement should stop the rollout, and who can revert the change if the management path becomes unavailable?'
+  },
+  {
+    id: 'cloudflare-2017-cache-cleanup', title: 'Cloudflare 2017 incident report and cache cleanup',
+    kind: 'curated-external', author: 'Cloudflare', publisher: 'Cloudflare Blog',
+    url: 'https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/',
+    published: '2017-02-23', checked: '2026-11-28', license: 'Link and original summary only.',
+    topics: ['web', 'appsec'], minutes: 18, difficulty: 'core', skills: ['web.cache.response-privacy'], objectives: [],
+    summary: 'A historical incident illustrates why fixing an upstream defect and clearing downstream copies are separate response tasks.',
+    evidence: 'Cloudflare reports that incident response included identifying cached copies and coordinating cleanup with search engines.',
+    uncertainty: 'This report describes publisher findings about a historical incident. It does not establish what every third party retained.',
+    defensive: 'Track purge requests and confirmations separately from the upstream patch. Record which cache providers you cannot verify directly.',
+    portfolio: 'Write a short closure checklist with separate rows for stop, purge, confirm, and communicate.'
+  },
+  {
+    id: 'cloudflare-2023-credential-rotation', title: 'Cloudflare Thanksgiving 2023 security incident',
+    kind: 'curated-external', author: 'Cloudflare', publisher: 'Cloudflare Blog',
+    url: 'https://blog.cloudflare.com/thanksgiving-2023-security-incident/',
+    published: '2024-02-01', checked: '2026-11-28', license: 'Link and original summary only.',
+    topics: ['cloud', 'identity', 'soc'], minutes: 20, difficulty: 'core', skills: ['cloud.iam.least-privilege'], objectives: [],
+    summary: 'A published incident report shows why rotation needs a complete inventory and evidence that old credentials are rejected.',
+    evidence: 'Cloudflare attributes the incident to credentials that had not been rotated after a separate identity-provider compromise. Its response covered rotation and investigation.',
+    uncertainty: 'This is the affected organization’s account. The scope and credential types may differ in other environments.',
+    defensive: 'Inventory service owners, tracked rotation status, and verification that replacements work and retired credentials cannot authenticate.',
+    portfolio: 'Build an example service-account rotation checklist with owner, dependency, replacement proof, and old-credential rejection proof.'
+  },
+  {
+    id: 'github-2022-oauth-integrator-advisory', title: 'GitHub 2022 OAuth integration security advisory',
+    kind: 'curated-external', author: 'GitHub', publisher: 'The GitHub Blog',
+    url: 'https://github.blog/news-insights/company-news/security-alert-stolen-oauth-user-tokens/',
+    published: '2022-04-15', checked: '2026-11-28', license: 'Link and original summary only.',
+    topics: ['identity', 'appsec', 'soc'], minutes: 18, difficulty: 'core', skills: ['appsec.review.trust-boundary'], objectives: [],
+    summary: 'Read a disclosed integration incident from the perspective of application ownership, token revocation, and account audit evidence.',
+    evidence: 'GitHub reported stolen OAuth user tokens issued to two third-party integrators. The advisory records affected-user notifications and subsequent updates.',
+    uncertainty: 'The advisory updates describe known findings at each publication point. The absence of a notice alone does not demonstrate that every integration is healthy.',
+    defensive: 'Maintain an inventory of approved integrations. Know who can revoke a grant and which audit records will verify the action.',
+    check: 'What evidence would show a retired grant cannot authorize requests while a legitimate integration still works?'
+  },
+  {
+    id: 'kashsec-cache-privacy-review',
+    title: 'Case: keep account responses out of shared caches',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/cache-privacy', published: '2026-11-28', checked: '2026-11-28',
+    license: 'Original KashSec explanation based on a fictional review. The linked RFC stays at its publisher.',
+    topics: ['web', 'appsec'], minutes: 12, difficulty: 'core',
+    skills: ['web.cache.response-privacy'], objectives: [],
+    summary: 'Review a fictional billing portal before release. Protect personalized replies and keep public help cacheable.',
+    happened: 'The review team finds that a single default caching policy was assigned to account summaries, payment receipts, and public help. These responses have different audiences. The team has header observations from a staging fixture and has not established that a shared copy was served.',
+    evidence: 'The staging inventory contains three route classes and the intended audience for each. Product policy allows the account summary in a private browser cache, forbids HTTP cache storage for receipts, and expects public help to be shareable. No production traffic or personal data was used.',
+    uncertainty: 'Headers show the policy sent by the origin. They do not prove that an intermediary, custom service worker or existing cached entry respects the policy. A real rollout also needs deployment, invalidation and cache-behavior checks.',
+    defensive: 'Assign storage policy by response class. Review CDN overrides, browser behavior, and any app-managed Cache API rules independently. If old shared entries exist, coordinate invalidation and verify the result before closing the issue. Test that a new receipt loads from the origin, account summaries are never reused by a shared cache, and the public help page still gets a normal cache hit.',
+    check: 'Which document may stay in a private browser cache? Which response must avoid private storage too? What evidence would prove public help remains cacheable after the fix?',
+    portfolio: 'Create a three-row table with the response class, authorized audience, intended cache scope, and a safe verification step for each. Record which layers were observed and which remain unknown.',
+    reference: { title: 'RFC 9111, Sections 5.2.2.5 and 5.2.2.7', url: 'https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.5' }
+  },
   {
     id: 'owasp-api',
     title: 'OWASP API Security Top 10',
@@ -1455,6 +1566,12 @@ export function validateStudio() {
   for (const track of CERT_TRACKS) {
     if (!track.official.length) errors.push(`track ${track.id} has no official link`);
     if (!track.notClaimed) errors.push(`track ${track.id} missing limitation statement`);
+    for (const domain of track.domains) {
+      if (!track.versions.some(version => version.code === domain.version)) errors.push(`unknown edition for ${domain.name}`);
+      if (domain.starterObjective && !track.objectives.some(objective => objective.id === domain.starterObjective)) {
+        errors.push(`unknown starter objective for ${domain.name}`);
+      }
+    }
     for (const objective of track.objectives) {
       if (objectiveIds.has(objective.id)) errors.push(`duplicate objective ${objective.id}`);
       objectiveIds.add(objective.id);
@@ -1474,9 +1591,23 @@ export function validateStudio() {
       }
     }
   }
+  const researchIds = new Set();
+  const sourceUrls = new Set();
   for (const item of RESEARCH) {
-    if (!item.license || !item.url || !item.kind) errors.push(`research ${item.id} missing provenance`);
-    if (item.kind === 'curated-external' && item.url.startsWith('#')) errors.push(`research ${item.id} external item has no source URL`);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || researchIds.has(item.id)) errors.push(`invalid or duplicate research ID ${item.id}`);
+    researchIds.add(item.id);
+    if (!item.license || !item.url || !item.kind || !item.author || !item.publisher) errors.push(`research ${item.id} missing provenance`);
+    if (item.checked && !parseISODate(item.checked)) errors.push(`research ${item.id} has an invalid review date`);
+    if (item.kind === 'curated-external') {
+      try {
+        const url = new URL(item.url);
+        if (url.protocol !== 'https:' || url.username || url.password) throw Error();
+        url.hash = '';
+        const canonical = url.href.replace(/\/$/, '');
+        if (sourceUrls.has(canonical)) errors.push(`research ${item.id} repeats an external source`);
+        sourceUrls.add(canonical);
+      } catch { errors.push(`research ${item.id} must have a safe external source URL`); }
+    }
     for (const skillId of item.skills) {
       if (!skillById(skillId)) errors.push(`research ${item.id} cites unknown skill ${skillId}`);
     }
@@ -1910,7 +2041,7 @@ export const CAREER_GAPS = [
   { id: 'grc', title: 'GRC Analyst', href: '#/careers/grc', skills: ['foundations.cia', 'grc.control.evidence'] },
   { id: 'ot', title: 'OT / ICS Security', href: '#/careers/ot', skills: ['ot.boundary.safety'] },
   { id: 'detection', title: 'Detection Engineer', href: '#/careers/detection', skills: ['soc.triage.logs', 'detect.rule.precision'] },
-  { id: 'vulnmgmt', title: 'Vulnerability Management Analyst', href: '#/careers/vulnmgmt', skills: ['soc.triage.logs', 'appsec.review.trust-boundary'] },
+  { id: 'vulnmgmt', title: 'Vulnerability Management Analyst', href: '#/careers/vulnmgmt', skills: ['soc.triage.logs', 'appsec.review.trust-boundary', 'appsec.risk.prioritize'] },
   { id: 'redteam', title: 'Red Team Operator', href: '#/careers/redteam', skills: ['web.http.status', 'web.injection.sql', 'web.authz.object-level'] },
   { id: 'mobile', title: 'Mobile Security Tester', href: '#/careers/mobile', skills: ['mobile.storage.backup', 'mobile.api.authorization'] },
   { id: 'devsecops', title: 'DevSecOps Engineer', href: '#/careers/devsecops', skills: ['appsec.supply.workflow', 'appsec.review.trust-boundary'] },
@@ -2192,7 +2323,7 @@ ${skill.careers.length ? `<h2>Careers that use it</h2>${linkList(skill.careers.m
     });
   }
   for (const item of RESEARCH) {
-    const source = item.url.startsWith('http') ? `<p><a href="${esc(item.url)}">Open the source</a></p>` : `<p><a href="/cybercity/">Open the related exercise</a></p>`;
+    const source = item.url.startsWith('https://') ? `<p><a href="${esc(item.url)}" rel="noopener noreferrer">Open the source</a></p>` : `<p><a href="/${esc(item.url)}">Open the related exercise</a></p>`;
     pages.push({
       file: `research/${item.id}/index.html`,
       path: `/research/${item.id}/`,
@@ -2203,6 +2334,8 @@ ${skill.careers.length ? `<h2>Careers that use it</h2>${linkList(skill.careers.m
 <p><b>Source:</b> ${esc([item.author, item.publisher].filter((v, i, a) => v && a.indexOf(v) === i).join(' · ') || 'KashSec')}${item.checked ? ` · checked ${esc(item.checked)}` : ''}</p>${levelLine(item)}
 ${item.happened ? `<h2>What goes wrong</h2><p>${esc(item.happened)}</p>` : ''}
 ${item.defensive ? `<h2>How to defend</h2><p>${esc(item.defensive)}</p>` : ''}
+${item.evidence ? `<h2>Evidence</h2><p>${esc(item.evidence)}</p>` : ''}
+${item.reference ? `<p><a href="${esc(item.reference.url)}" rel="noopener noreferrer">${esc(item.reference.title)}</a></p>` : ''}
 ${item.uncertainty ? `<h2>What to be careful about</h2><p>${esc(item.uncertainty)}</p>` : ''}
 ${item.check ? `<h2>Check yourself</h2><p>${esc(item.check)}</p>` : ''}
 ${item.portfolio ? `<h2>Portfolio task</h2><p>${esc(item.portfolio)}</p>` : ''}

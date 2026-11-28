@@ -7,6 +7,7 @@ import {
   SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY
 } from './model.js';
 import { PRACTICE_LABS } from './practice.js';
+import { validWriteup, WRITEUP_COUNT_LIMIT } from './research.js';
 import { readBackupSection } from './learner-backup.js';
 
 export const STUDIO_STORAGE_KEY = 'kashsec_studio_v1';
@@ -22,7 +23,7 @@ export function emptyStudioProgress() {
       iam: { ...VULNERABLE_IAM_POLICY }, iamRan: false, agent: { ...VULNERABLE_AGENT_POLICY }, agentRan: false,
       timeline: {}, timelineRan: false
     },
-    practice: {}, studioMode: 'standard'
+    practice: {}, writeups: {}, studioMode: 'standard'
   };
 }
 
@@ -159,6 +160,14 @@ export function decodeStudioProgress(raw) {
       state.practice[lab.id] = { input: values, ran: attempt.ran === true && Object.keys(values).length === choices.size };
     }
   }
+  if (Object.hasOwn(input, 'writeups')) {
+    state.writeups = map(input.writeups, RESEARCH.map(item => item.id), validWriteup);
+    const entries = Object.entries(state.writeups);
+    if (entries.length > WRITEUP_COUNT_LIMIT) {
+      state.writeups = Object.fromEntries(entries.slice(0, WRITEUP_COUNT_LIMIT));
+      repaired = true;
+    }
+  }
   return { state, repaired, unsupported: false };
 }
 
@@ -170,7 +179,7 @@ export function parseStudioBackup(text) {
   const data = readBackupSection(text, 'studio', STUDIO_BACKUP_LIMIT);
   if (!record(data) || data.format !== 'kashsec-studio-progress' || data.version !== 1 ||
       Object.keys(data).length !== 3 || !record(data.progress) ||
-      !Object.keys(emptyStudioProgress()).every(key => Object.hasOwn(data.progress, key))) throw Error('That file is not a supported Studio backup.');
+      !Object.keys(emptyStudioProgress()).every(key => key === 'writeups' || Object.hasOwn(data.progress, key))) throw Error('That file is not a supported Studio backup.');
   const result = decodeStudioProgress(JSON.stringify(data.progress));
   if (result.repaired || result.unsupported) throw Error('This backup contains unreadable Studio progress.');
   return result.state;

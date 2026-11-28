@@ -15,7 +15,8 @@ const m = appJs.match(/const PATHS = \[[\s\S]*?\n\];/);
 if (!m) throw new Error('Could not find PATHS array in app.js');
 const PATHS = new Function(m[0] + '; return PATHS;')();
 const searchParser=appJs.match(/function parseSearchIndex\(source, expectedName\)\{[\s\S]*?\n\}/)?.[0];
-if(!searchParser)throw new Error('Search index parser unavailable');
+const discoveryParser=appJs.match(/function parseAcademyDiscovery\(source\)\{[\s\S]*?\n\}/)?.[0];
+if(!searchParser || !discoveryParser)throw new Error('Search index parser unavailable');
 
 const guideMatch = appJs.match(/const PATH_GUIDES = \[[\s\S]*?\n\];/);
 if(!guideMatch) throw new Error('Could not find PATH_GUIDES array in app.js');
@@ -79,6 +80,9 @@ const deferredUrls = [
   'studio/practice.js',
   'studio/progress.js',
   'studio/learner-backup.js',
+  'studio/calendar.js',
+  'studio/research.js',
+  'studio/discovery.json',
   'threat-studio.js',
   'expert-labs.js',
   'expert-labs.css',
@@ -127,6 +131,7 @@ const LESSON_PATHS = new Set(LESSON_URLS.map(url => '/' + url));
 const RESOURCE_PATHS = new Map(Object.values(PATH_ASSETS).flat().map(asset => [asset.url,asset]));
 RESOURCE_PATHS.set('/search-preview.js',{search:'SEARCH_PREVIEW'});
 RESOURCE_PATHS.set('/search-index.js',{search:'SEARCH_CONTENT'});
+RESOURCE_PATHS.set('/studio/discovery.json',{academyDiscovery:true});
 RESOURCE_PATHS.set('/downloads/expert_security_lab.py',{startsWith:'#!/usr/bin/env python3',marker:'class ExpertSecurityTests(unittest.TestCase):'});
 
 const RUNTIME_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -205,6 +210,7 @@ self.addEventListener('message', event => {
 });
 
 ${searchParser}
+${discoveryParser}
 
 async function validPathContent(response, file) {
   if(!response?.ok || /text\\/html/i.test(response.headers.get('content-type') || '')) return false;
@@ -212,6 +218,7 @@ async function validPathContent(response, file) {
     const text = await response.clone().text();
     if(/^\\s*</.test(text)) return false;
     if(file.search){parseSearchIndex(text,file.search);return true;}
+    if(file.academyDiscovery){parseAcademyDiscovery(text);return true;}
     return file.lesson ? /^#\\s+\\S/m.test(text) : text.startsWith(file.startsWith) && text.includes(file.marker);
   }catch(_){return false;}
 }

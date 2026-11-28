@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { studyPlanCalendar } from '../studio/calendar.js';
+import { draftMarkdown, emptyWriteup, researchMatches, validWriteup } from '../studio/research.js';
+import { buildStudyPlan, CERT_TRACKS, RESEARCH } from '../studio/model.js';
+import { emptyStudioProgress, encodeStudioBackup, parseStudioBackup } from '../studio/progress.js';
+import { gradeLab, labById } from '../studio/practice.js';
+
+const track = CERT_TRACKS[0];
+const plan = buildStudyPlan(track, { today: '2028-02-28', minutesPerDay: 15, weekdays: [1, 2] });
+const cal = studyPlanCalendar(track, plan, new Date('2027-01-01T00:00:00Z'));
+assert.match(cal, /DTSTAMP:20270101T000000Z/);
+assert.match(cal, /DTSTART;VALUE=DATE:20280229/);
+assert.equal(cal.match(/BEGIN:VEVENT/g).length, plan.days.length);
+assert.ok(cal.split('\r\n').every(line => Buffer.byteLength(line) <= 75));
+const title = 'ünicode, separator; slash\\ and newline\n' + '🧪'.repeat(50);
+const unicodeTrack = { ...track, name: title };
+const unicode = studyPlanCalendar(unicodeTrack, { days: [plan.days[0]] }, new Date('2027-01-01T00:00:00Z'));
+assert.ok(unicode.split('\r\n').every(line => Buffer.byteLength(line) <= 75));
+assert.ok(unicode.replace(/\r\n /g, '').includes('ünicode\\, separator\\; slash\\\\ and newline\\n'));
+assert.deepEqual(cal.match(/UID:[^\r]+/g), studyPlanCalendar(track, plan).match(/UID:[^\r]+/g));
+
+const item = RESEARCH.find(entry => entry.id === 'kashsec-cache-privacy-review');
+const draft = emptyWriteup();
+draft.sections.evidence = 'Headers were observed. CDN reuse is unverified.';
+assert.ok(validWriteup(draft));
+assert.match(draftMarkdown(item, draft), /Headers were observed/);
+assert.match(draftMarkdown(item, draft), /https:\/\/kashsec.com\/research\//);
+assert.ok(researchMatches(item, { query: 'cache appsec', topic: 'web', kind: 'original-kashsec', unread: true }, false));
+assert.ok(!researchMatches(item, { query: 'cache', topic: 'web', kind: 'original-kashsec', unread: true }, true));
+const state = emptyStudioProgress();
+state.writeups[item.id] = draft;
+assert.deepEqual(parseStudioBackup(encodeStudioBackup(state)), state);
+const previous = JSON.parse(encodeStudioBackup(emptyStudioProgress()));
+delete previous.progress.writeups;
+assert.deepEqual(parseStudioBackup(JSON.stringify(previous)).writeups, {});
+assert.throws(() => parseStudioBackup(encodeStudioBackup({ ...state, writeups: { [item.id]: { ...draft, sections: { ...draft.sections, evidence: 'a'.repeat(801) } } } })));
+
+const lab = labById('cache-privacy');
+assert.equal(gradeLab(lab, lab.secureInput).passedCount, 3);
+assert.equal(gradeLab(lab, { ...lab.secureInput, summary: 'no-store' }).passed, true);
+assert.equal(gradeLab(lab, { summary: 'no-store', receipt: 'no-store', help: 'no-store' }).passed, false);
+assert.equal(gradeLab(lab, lab.vulnerableInput).passedCount, 1);
+const risk = labById('risk-triage');
+assert.equal(gradeLab(risk, risk.secureInput).passedCount, 4);
+assert.equal(gradeLab(risk, risk.vulnerableInput).passedCount, 0);
+assert.equal(gradeLab(risk, { ...risk.secureInput, verify: 'version' }).passedCount, 3);
+console.log('PASS: calendar civil dates and UTF-8, Research Vault query filters, bounded portable writeups, and cache privacy policies.');
+
+const { readFile } = await import('node:fs/promises');
+const appSource = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+const parse = new Function(appSource.match(/function parseAcademyDiscovery\(source\)\{[\s\S]*?\n\}/)[0] + '\nreturn parseAcademyDiscovery;')();
+const index = parse(await readFile(new URL('../studio/discovery.json', import.meta.url), 'utf8'));
+assert.ok(index.some(row => row.url === '#/research/kashsec-cache-privacy-review'));
+assert.ok(index.some(row => row.context === 'Expert Lab'));
+assert.throws(() => parse(JSON.stringify([...index, index[0]])));
+assert.throws(() => parse(JSON.stringify([{ ...index[0], url: 'https://other.test/' }])));
+console.log('PASS: generated discovery index has safe unique routes and rejects unsafe or duplicate entries.');

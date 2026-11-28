@@ -28,3 +28,14 @@ The public pages below returned HTTP 200 on 28 November 2026. Observations conce
 The [SC-200 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200) was checked on 28 November 2026. The English objectives effective 21 October 2026 publish ranges of 40–45% for environment management, 35–40% for incident response, and 20–25% for hunting. CertLab presents these ranges as provider information. Its local score uses the original starter questions without provider weighting.
 
 CompTIA's V7 and V8 pages were fetched separately. They identify SY0-701 and SY0-801 respectively, with V8 launched on 17 November 2026. OffSec's current exam guide confirms the December 1, 2026 at 08:00 GMT scaled-scoring transition. These checks update the source register. Full objective licensing and version-specific maps still need review.
+
+## Research and study sources checked 28 November 2026
+
+| Source | Scope checked |
+|---|---|
+| [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html) | Sections 5.2.2.5 and 5.2.2.7 distinguish no-store from unqualified private. Used for the caching lesson and fictional policy fixture. |
+| [FIRST CVSS v4.0 specification](https://www.first.org/cvss/v4.0/specification-document), [FIRST EPSS](https://www.first.org/epss/), [CISA KEV data documentation](https://github.com/cisagov/kev-data) | CVSS describes severity, while EPSS estimates exploitation probability within 30 days for a published CVE. CISA's official data repository provides the catalog documentation. The public catalog page returned HTTP 403 in this client, so the lesson links the publisher’s official repository. No live data is mirrored in the triage fixture. |
+| [CompTIA V7](https://www.comptia.org/en-us/certifications/security/v7/), [CompTIA V8](https://www.comptia.org/en-us/certifications/security/v8/) | Rechecked separate five-domain lists and weights. The interactive browser distinguishes the two domain views. Mapped links are shared KashSec starter practice with incomplete topic coverage. |
+| [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545.html) | DATE events keep an assigned civil day in the exported calendar. Text escaping and UTF-8 content-line folding preserve punctuation and non-ASCII titles. |
+
+The two GitHub and three Cloudflare incident reports were fetched from their publishers and returned 200. Checked publication dates and the specific source claims used in each entry. The Vault links these original sources and provides independently written defensive summaries. It does not mirror the articles or claim general reuse rights. Source attribution, edition/date and correction links remain visible on generated and interactive pages.

@@ -61,7 +61,7 @@ try {
   assert.equal(await page.locator('select[data-objective="secplus.architecture"]').inputValue(), 'review-due');
   assert.match(await page.locator('#ksReady').innerText(), /1 marked review due/);
   await page.locator('select[data-objective="secplus.concepts"]').selectOption('review-due');
-  await page.getByRole('link', { name: 'Name the goal a control protects' }).waitFor();
+  await page.locator('section[aria-labelledby="ks-review"]').getByRole('link', { name: 'Name the goal a control protects' }).waitFor();
   assert.match(await page.locator('#ksReady').innerText(), /2 marked review due/);
 
   await page.goto(BASE + '/cybercity/');

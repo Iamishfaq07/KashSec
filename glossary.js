@@ -6205,15 +6205,6 @@ const GLOSSARY = [
   "subTitle": "AI Incident Response"
  },
  {
-  "term": "Known Exploited Vulnerabilities (KEV)",
-  "def": "a tracked catalog of vulnerabilities with confirmed active, real-world exploitation.",
-  "pathId": "22-devsecops-appsec",
-  "pathN": "22",
-  "pathTitle": "DevSecOps & AppSec Program",
-  "subId": "vulnerability-management-and-prioritization",
-  "subTitle": "Vulnerability Management & Prioritization"
- },
- {
   "term": "Kubernetes RBAC",
   "def": "the cluster-level, Kubernetes-native access control system, analogous to cloud IAM.",
   "pathId": "16-advanced",
@@ -9283,15 +9274,6 @@ const GLOSSARY = [
   "subTitle": "RDP & Remote Access Security"
  },
  {
-  "term": "Reachability analysis",
-  "def": "determining whether a vulnerable dependency function is actually called by an application's own code.",
-  "pathId": "22-devsecops-appsec",
-  "pathN": "22",
-  "pathTitle": "DevSecOps & AppSec Program",
-  "subId": "vulnerability-management-and-prioritization",
-  "subTitle": "Vulnerability Management & Prioritization"
- },
- {
   "term": "React Native bridge",
   "def": "the communication layer between an app's JavaScript logic and native platform code, a distinct attack surface.",
   "pathId": "13-mobile-security",
@@ -9794,15 +9776,6 @@ const GLOSSARY = [
   "pathTitle": "Cybersecurity Fundamentals",
   "subId": "threats-risk",
   "subTitle": "Threats, vulns & risk"
- },
- {
-  "term": "Risk acceptance",
-  "def": "a documented, time-bound, formally approved decision not to remediate a specific finding.",
-  "pathId": "22-devsecops-appsec",
-  "pathN": "22",
-  "pathTitle": "DevSecOps & AppSec Program",
-  "subId": "vulnerability-management-and-prioritization",
-  "subTitle": "Vulnerability Management & Prioritization"
  },
  {
   "term": "Risk register",

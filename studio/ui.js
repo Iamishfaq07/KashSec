@@ -1,3 +1,5 @@
+import { WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches } from './research.js';
+import { studyPlanCalendar } from './calendar.js';
 /* Browser UI for CertLab, the Research Vault, the skills graph, and Fix & Verify.
    Loaded on demand from app.js. Progress stays in localStorage under its own key. */
 import {
@@ -238,7 +240,16 @@ function renderCertTrack(track, state) {
       ${question.choices.map((choice, index) => `<label><input type="radio" name="${esc(question.id)}" value="${index}"${answers[question.id] === index ? ' checked' : ''}> ${esc(choice)}</label>`).join('')}
     </fieldset>`).join('');
   const versions = track.versions.map(version => `<li><strong>${esc(version.code)}</strong> — ${esc(version.note)}</li>`).join('');
-  const domains = track.domains.map(domain => `<li>${esc(domain.version)}: ${esc(domain.name)} — ${esc(domain.weight)}</li>`).join('');
+  const editions = track.versions.filter(version => track.domains.some(domain => domain.version === version.code));
+  const domainViews = editions.map((version, index) => `<section data-edition="${esc(version.code)}"${index ? ' hidden' : ''}>
+    <h4>${esc(version.code)} exam domains</h4>
+    <ul>${track.domains.filter(domain => domain.version === version.code).map(domain => {
+      const objective = track.objectives.find(item => item.id === domain.starterObjective);
+      const count = track.questions.filter(question => question.objective === objective?.id).length;
+      return `<li><strong>${esc(domain.name)} · ${esc(domain.weight)}</strong>${objective ?
+        `<p><a href="${lessonHref(objective.lesson)}">${esc(objective.title)}</a> · ${count ? `${count} shared formative question${count === 1 ? '' : 's'}` : 'No starter question yet'}.</p>` : ''}</li>`;
+    }).join('')}</ul>
+  </section>`).join('');
   const links = track.official.map(link => `<li><a href="${esc(link.url)}" rel="noopener noreferrer">${esc(link.label)}</a></li>`).join('');
   const due = reviewQueue(track, answers, statuses);
   const review = reviewSection(track, due);
@@ -247,7 +258,10 @@ function renderCertTrack(track, state) {
       <section class="ks-card" aria-labelledby="ks-official">
         <h2 id="ks-official">What was checked</h2>
         <ul>${versions}</ul>
-        ${domains ? `<h3>Published groupings</h3><ul>${domains}</ul>` : ''}
+        ${domainViews ? `<h3>Published exam domains</h3>
+          ${editions.length > 1 ? `<label>Exam edition <select id="ksCertEdition">${editions.map(version => `<option value="${esc(version.code)}">${esc(version.code)}</option>`).join('')}</select></label>
+            <p class="ks-note">Each link is a starting point for one topic. Use the provider’s objectives for the rest of the domain. The study plan and practice answers are shared across editions.</p>` : ''}
+          ${domainViews}` : ''}
         <h3>Official pages</h3>
         <ul>${links}</ul>
         <p class="ks-note">${esc(track.notClaimed)}</p>
@@ -261,6 +275,8 @@ function renderCertTrack(track, state) {
         <fieldset class="ks-study-days"><legend>Study days</legend>${weekdayChoices}</fieldset>
         <button class="btn-amber sm" type="submit">Rebuild plan</button>
         <p id="ksPlanStatus" role="status">${plan.overflowsExam ? 'This plan runs past the exam date. Reduce the scope or move the date. The calendar is still saved.' : `${plan.days.length} study days · ${plan.totalMinutes} minutes of starter objectives.`}</p>
+        <button class="btn-ghost sm" type="button" id="ksDownloadCalendar"${plan.days.length ? '' : ' disabled'}>Download study calendar</button>
+        <p class="ks-note">Imports as all-day study blocks. Choose your own start times in your calendar.</p>
         <ol class="ks-days">${days}</ol>
       </form>
     </div>
@@ -282,7 +298,8 @@ function renderCertTrack(track, state) {
 
 function renderResearchHome(state) {
   const topics = ['all', ...new Set(RESEARCH.flatMap(item => item.topics))];
-  const cards = RESEARCH.map(item => `<article class="ks-card" data-topics="${esc(item.topics.join(' '))}">
+  const kinds = [...new Set(RESEARCH.map(item => item.kind))];
+  const cards = RESEARCH.map(item => `<article class="ks-card" data-source-id="${esc(item.id)}" data-read="${state.researchRead.includes(item.id)}">
       <p class="ks-kicker">${esc(researchKindLabel(item.kind))}${state.researchRead.includes(item.id) ? ' · read' : ''}</p>
       <h2><a href="#/research/${item.id}">${esc(item.title)}</a></h2>
       <p>${esc(item.summary)}</p>
@@ -290,16 +307,22 @@ function renderResearchHome(state) {
     </article>`).join('');
   const filters = topics.map((topic, index) => `<button type="button" data-topic="${esc(topic)}" aria-pressed="${index === 0 ? 'true' : 'false'}">${esc(topic)}</button>`).join('');
   return shell('Research vault', 'Curated links and original fictional cases. External articles stay on their own sites.', '<span>Research</span>', `
+    <form class="ks-card" id="ksResearchFilters" role="search" aria-label="Find research">
+      <label>Search research <input type="search" name="query" maxlength="100" placeholder="Try cloud, cache, or a publisher"></label>
+      <label>Source type <select name="kind"><option value="">All sources</option>${kinds.map(kind => `<option value="${esc(kind)}">${esc(researchKindLabel(kind))}</option>`).join('')}</select></label>
+      <label class="ks-inline-check"><input type="checkbox" name="unread"> Unread only</label>
+    </form>
     <div class="ks-filters" role="group" aria-label="Filter by topic">${filters}</div>
+    <p id="ksResearchStatus" role="status"></p>
     <div class="ks-grid" id="ksResearchGrid">${cards}</div>`);
 }
 
 function renderResearchItem(item, state) {
-  const href = item.url.startsWith('#') ? item.url : item.url;
+  const href = item.url;
   const external = item.url.startsWith('http');
   return shell(esc(item.title), esc(researchKindLabel(item.kind)), `<a href="#/research">Research</a> · <span>${esc(item.title)}</span>`, `
     <article class="ks-card">
-      <p class="ks-meta">${esc(item.author)} · ${esc(item.publisher)}. ${item.checked ? `Checked ${esc(item.checked)}.` : 'Not re-fetched for this release.'}</p>
+      <p class="ks-meta">${esc(item.author)} · ${esc(item.publisher)}. ${item.published ? `Published ${esc(item.published)}. ` : ''}${esc(item.minutes)} min · ${esc(item.difficulty)}. ${item.checked ? `Checked ${esc(item.checked)}.` : 'Not re-fetched for this release.'}</p>
       <p>${esc(item.license)}</p>
       <h2>Why it is here</h2>
       <p>${esc(item.happened || item.summary)}</p>
@@ -308,11 +331,103 @@ function renderResearchItem(item, state) {
       ${item.defensive ? `<h2>Defensive angle</h2><p>${esc(item.defensive)}</p>` : ''}
       ${item.check ? `<h2>Check yourself</h2><p>${esc(item.check)}</p>` : ''}
       ${item.portfolio ? `<h2>Portfolio prompt</h2><p>${esc(item.portfolio)}</p>` : ''}
+      ${item.reference ? `<p><a href="${esc(item.reference.url)}" rel="noopener noreferrer">${esc(item.reference.title)}</a></p>` : ''}
       <p><a href="${esc(href)}"${external ? ' rel="noopener noreferrer"' : ''}>${external ? 'Open the source' : 'Open the related exercise'}</a></p>
       <p><a href="#/contact">Request a correction</a> if a date, link, or summary is wrong.</p>
       <p>Related skills: ${item.skills.map(id => `<a href="#/skills/${id}">${esc(skillById(id)?.title || id)}</a>`).join(' · ')}</p>
       <button type="button" class="btn-ghost sm" id="ksMarkRead" aria-pressed="${state.researchRead.includes(item.id) ? 'true' : 'false'}">${state.researchRead.includes(item.id) ? 'Marked as read' : 'Mark as read'}</button>
-    </article>`);
+    </article>
+    ${renderWriteup(item, state.writeups[item.id] || emptyWriteup())}`);
+}
+
+function renderWriteup(item, draft) {
+  const labels = WRITEUP_TEMPLATES[draft.template];
+  return `<section class="ks-card ks-writeup" id="ksWriteup">
+    <h2>Write a private case note</h2>
+    <p>Work from the linked evidence and write down what you could verify. Remove names, credentials and sensitive details before exporting.</p>
+    <label>Template <select name="writeupTemplate">${Object.keys(WRITEUP_TEMPLATES).map(key =>
+      `<option value="${key}"${key === draft.template ? ' selected' : ''}>${key === 'review' ? 'Security review' : key === 'disclosure' ? 'Disclosure summary' : 'Incident investigation'}</option>`).join('')}</select></label>
+    ${WRITEUP_FIELDS.map((key, index) => `<label><span data-writeup-label="${key}">${labels[index]}</span>
+      <textarea name="${key}" rows="3" maxlength="${WRITEUP_FIELD_LIMIT}">${esc(draft.sections[key])}</textarea></label>`).join('')}
+    <p id="ksWriteupStatus" role="status">Drafts save in this browser and are included in Studio backups.</p>
+    <details><summary>Preview Markdown</summary><pre class="ks-log" id="ksWriteupPreview">${esc(draftMarkdown(item, draft))}</pre></details>
+    <div class="ks-filters">
+      <button type="button" id="ksWriteupMd">Download draft Markdown</button>
+      <button type="button" id="ksWriteupJson">Download draft JSON</button>
+      <button type="button" id="ksWriteupPrint">Print or save draft as PDF</button>
+    </div>
+  </section>`;
+}
+
+let pendingWriteup = null;
+export function flushStudioDraft() {
+  pendingWriteup?.();
+}
+
+function wireWriteup(root, item, initial) {
+  const panel = root.querySelector('#ksWriteup');
+  const status = panel.querySelector('#ksWriteupStatus');
+  const select = panel.querySelector('select');
+  let last = JSON.stringify(initial ?? null);
+  let timer;
+  let dirty = false;
+  const read = () => ({
+    template: select.value,
+    sections: Object.fromEntries(WRITEUP_FIELDS.map(field => [field, panel.querySelector(`textarea[name="${field}"]`).value]))
+  });
+  const save = () => {
+    clearTimeout(timer);
+    if (!dirty || !panel.isConnected) return;
+    const draft = read();
+    const state = loadState();
+    if (JSON.stringify(state.writeups[item.id] ?? null) !== last) {
+      status.textContent = 'Another tab saved a newer draft. Download your edits before reloading.';
+      return;
+    }
+    const hasText = Object.values(draft.sections).some(Boolean);
+    if (!hasText) delete state.writeups[item.id];
+    else {
+      if (!Object.hasOwn(state.writeups, item.id) && Object.keys(state.writeups).length >= WRITEUP_COUNT_LIMIT) {
+        status.textContent = `You have ${WRITEUP_COUNT_LIMIT} saved writeups. Download this draft or clear an older one.`;
+        return;
+      }
+      state.writeups[item.id] = draft;
+    }
+    const saved = saveState(state);
+    dirty = false;
+    last = JSON.stringify(state.writeups[item.id] ?? null);
+    status.textContent = saved ? 'Draft saved in this browser.' : 'Could not save this draft. Download a copy before leaving.';
+  };
+  pendingWriteup = save;
+  panel.addEventListener('input', () => {
+    const draft = read();
+    for (const [index, field] of WRITEUP_FIELDS.entries()) {
+      panel.querySelector(`[data-writeup-label="${field}"]`).textContent = WRITEUP_TEMPLATES[draft.template][index];
+    }
+    panel.querySelector('#ksWriteupPreview').textContent = draftMarkdown(item, draft);
+    dirty = true;
+    clearTimeout(timer);
+    status.textContent = 'Saving draft…';
+    timer = setTimeout(save, 400);
+  });
+  panel.querySelector('#ksWriteupMd').addEventListener('click', () => downloadText(`kashsec-${item.id}-draft.md`, draftMarkdown(item, read())));
+  panel.querySelector('#ksWriteupJson').addEventListener('click', () =>
+    downloadText(`kashsec-${item.id}-draft.json`, JSON.stringify({ version: 1, caseId: item.id, draft: read() }, null, 2), 'application/json'));
+  panel.querySelector('#ksWriteupPrint').addEventListener('click', () => {
+    if (document.body.classList.contains('ks-printing-draft')) return;
+    const copy = document.createElement('pre');
+    copy.className = 'ks-print-draft';
+    copy.textContent = draftMarkdown(item, read());
+    const done = () => {
+      copy.remove();
+      document.body.classList.remove('ks-printing-draft');
+    };
+    window.addEventListener('afterprint', done, { once: true });
+    document.body.append(copy);
+    document.body.classList.add('ks-printing-draft');
+    try { window.print(); }
+    catch { window.removeEventListener('afterprint', done); done(); status.textContent = 'Print could not open. Download Markdown instead.'; }
+  });
 }
 
 function renderCareerGaps(mastered) {
@@ -681,6 +796,8 @@ function downloadText(filename, text, type = 'text/markdown;charset=utf-8') {
 }
 
 export function renderStudio(root, hash) {
+  flushStudioDraft();
+  pendingWriteup = null;
   const state = loadState();
   const parts = hash.replace(/^#\//, '').split('/');
   const section = parts[0];
@@ -706,6 +823,7 @@ export function renderStudio(root, hash) {
     if (!item) root.innerHTML = shell('Source not found', 'That card is not in the vault.', `<a href="#/research">Research</a>`, '<p><a href="#/research">Back to the vault</a></p>');
     else {
       root.innerHTML = renderResearchItem(item, state);
+      wireWriteup(root, item, state.writeups[item.id]);
       title = `${item.title} · Research vault`;
       root.querySelector('#ksMarkRead')?.addEventListener('click', () => {
         const next = loadState();
@@ -801,6 +919,14 @@ export function renderStudio(root, hash) {
 }
 
 function wireCert(root, track) {
+  root.querySelector('#ksCertEdition')?.addEventListener('change', event => {
+    for (const panel of root.querySelectorAll('[data-edition]')) panel.hidden = panel.dataset.edition !== event.target.value;
+  });
+  root.querySelector('#ksDownloadCalendar')?.addEventListener('click', () => {
+    const plan = loadState().plans[track.id] || buildStudyPlan(track, { today: todayISO(), minutesPerDay: 30 });
+    downloadText(`kashsec-${track.id}-study.ics`, studyPlanCalendar(track, plan), 'text/calendar;charset=utf-8');
+  });
+
   root.querySelector('#ksPlan')?.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -863,13 +989,28 @@ function wireCert(root, track) {
 
 function wireResearchFilters(root) {
   const buttons = [...root.querySelectorAll('[data-topic]')];
+  const form = root.querySelector('#ksResearchFilters');
+  const cards = [...root.querySelectorAll('#ksResearchGrid article')];
+  const entries = new Map(RESEARCH.map(item => [item.id, item]));
+  let topic = 'all';
+  const apply = () => {
+    const values = new FormData(form);
+    const filters = { topic, query: String(values.get('query') ?? ''), kind: values.get('kind'), unread: values.has('unread') };
+    let count = 0;
+    for (const card of cards) {
+      card.hidden = !researchMatches(entries.get(card.dataset.sourceId), filters, card.dataset.read === 'true');
+      if (!card.hidden) count++;
+    }
+    root.querySelector('#ksResearchStatus').textContent = count ? `${count} of ${cards.length} sources shown.` : 'No matching sources. Try clearing a filter.';
+  };
+  form.addEventListener('input', apply);
+  form.addEventListener('submit', event => event.preventDefault());
   buttons.forEach(button => button.addEventListener('click', () => {
-    buttons.forEach(other => other.setAttribute('aria-pressed', other === button ? 'true' : 'false'));
-    const topic = button.dataset.topic;
-    root.querySelectorAll('#ksResearchGrid article').forEach(card => {
-      card.hidden = topic !== 'all' && !card.dataset.topics.split(' ').includes(topic);
-    });
+    buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    topic = button.dataset.topic;
+    apply();
   }));
+  apply();
 }
 
 function wireAgent(root) {

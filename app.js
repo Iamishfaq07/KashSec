@@ -276,13 +276,30 @@ function parseSearchIndex(source, expectedName){
     row.n.length<=40 && row.pt.length<=600 && row.t.length<=600 && row.b.length<=3000)) throw new Error('Invalid search rows');
   return rows;
 }
+function parseAcademyDiscovery(source){
+  if(typeof source !== 'string' || source.length > 256000) throw Error('Invalid academy discovery data');
+  const rows = JSON.parse(source);
+  const seen = new Set();
+  if(!Array.isArray(rows) || !rows.length || rows.length > 1000) throw Error('Invalid academy discovery rows');
+  for(const row of rows){
+    if(!row || Object.keys(row).length !== 4 ||
+       typeof row.title !== 'string' || !row.title.trim() || row.title.length > 300 ||
+       typeof row.desc !== 'string' || row.desc.length > 1500 ||
+       !['Certification prep','Research','Practice fixture','Skill','Case desk','Expert Lab'].includes(row.context) ||
+       typeof row.url !== 'string' || !/^#\/(certlab|research|practice|skills|cybercity|expert-labs)\/[a-z0-9.-]{1,100}$/.test(row.url) ||
+       seen.has(row.url)) throw Error('Invalid academy discovery row');
+    seen.add(row.url);
+  }
+  return rows;
+}
 async function fetchSearchIndex(src,name){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),12000);
   try{
     const response=await fetch(src,{signal:controller.signal});
     if(!response.ok || /text\/html/i.test(response.headers.get('content-type')||'')) throw new Error('Search index unavailable');
-    const rows=parseSearchIndex(await response.text(),name);
+    const text=await response.text();
+    const rows=name === 'ACADEMY_DISCOVERY' ? parseAcademyDiscovery(text) : parseSearchIndex(text,name);
     if(controller.signal.aborted) throw new Error('Search index timed out');
     return rows;
   }finally{clearTimeout(timer);}
@@ -2758,12 +2775,13 @@ let currentPathPackAbort = null;
 const lessonFallbacks = new Map();
 let currentLabMessageController = null;
 let currentExpertCleanup = null;
+let currentStudioFlush = null;
 let currentCvssWorker = null;
 
 // Flush the debounce before navigation, backgrounding, or a page refresh.
-window.addEventListener('pagehide', ()=>{currentLessonNotesFlush?.();currentReaderFlush?.();currentInvestigationFlush?.();});
+window.addEventListener('pagehide', ()=>{currentLessonNotesFlush?.();currentReaderFlush?.();currentInvestigationFlush?.();currentStudioFlush?.();});
 document.addEventListener('visibilitychange', ()=>{
-  if(document.visibilityState === 'hidden'){currentLessonNotesFlush?.();currentReaderFlush?.();currentInvestigationFlush?.();}
+  if(document.visibilityState === 'hidden'){currentLessonNotesFlush?.();currentReaderFlush?.();currentInvestigationFlush?.();currentStudioFlush?.();}
 });
 
 function renderStudio(hash){
@@ -2772,7 +2790,8 @@ function renderStudio(hash){
   import('/studio/ui.js').then(mod=>{
     if(generation !== renderGeneration) return;
     mod.renderStudio(app, hash);
-    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js']){
+    currentStudioFlush = mod.flushStudioDraft;
+    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js']){
       cacheOpenedAsset('studio/' + file);
     }
     const canonical = publicCanonicalUrl(activeRoute());
@@ -2787,6 +2806,8 @@ function renderStudio(hash){
 }
 
 function route(){
+  currentStudioFlush?.();
+  currentStudioFlush = null;
   currentExpertCleanup?.();
   currentExpertCleanup = null;
   currentPathPackAbort?.();
@@ -17941,7 +17962,7 @@ function renderSearchPage(rawQuery){
 function searchAll(q){
   const ql = q.trim().toLowerCase();
   if(!ql) return [];
-  const titleHits = SEARCH_INDEX
+  const titleHits = SEARCH_INDEX.concat(academyDiscovery)
     .map(item=>{
       const t = item.title.toLowerCase(), d = item.desc.toLowerCase();
       let score = -1;
@@ -18071,9 +18092,22 @@ function openSearch(){
    re-runs the query so results appear immediately, then pulls the full
    index in behind it and re-runs once more. */
 let searchLoadState = 'idle', searchLoadPromise = null, refreshSearchPage = null;
+let academyDiscovery = [], academyDiscoveryPromise = null, academyDiscoveryFailed = false;
+
+function loadAcademyDiscovery(retry){
+  if(academyDiscovery.length || academyDiscoveryPromise || (academyDiscoveryFailed && !retry)) return;
+  academyDiscoveryFailed = false;
+  academyDiscoveryPromise = fetchSearchIndex('/studio/discovery.json', 'ACADEMY_DISCOVERY')
+    .then(rows => { academyDiscovery = rows.map(row => ({...row, type:'academy'})); })
+    .catch(() => { academyDiscoveryFailed = true; })
+    .finally(() => { academyDiscoveryPromise = null; refreshSearchViews(); });
+}
+
 function searchStatus(q){
   if(q.length < 2) return q ? '<p class="search-hint">Type at least two characters to search inside lessons.</p>' : '';
-  if(searchLoadState === 'ready') return '';
+  if(searchLoadState === 'ready'){
+    return academyDiscoveryFailed ? '<p class="search-hint">Research, Studio and certification results are unavailable. <button type="button" data-search-retry>Retry academy search</button></p>' : '';
+  }
   if(searchLoadState === 'error' || searchLoadState === 'partial'){
     return `<p class="search-hint">${searchBodies() ? 'Showing titles and a preview of lesson text.' : 'Showing titles, tools and labs.'} Full lesson search is unavailable. <button type="button" data-search-retry>Retry lesson search</button></p>`;
   }
@@ -18084,6 +18118,7 @@ function refreshSearchViews(){
   if(searchOverlay?.classList.contains('open')) runSearch(document.getElementById('searchInput').value, true);
 }
 function loadSearchBodies(retry = false){
+  loadAcademyDiscovery(retry);
   if(searchLoadPromise || searchLoadState === 'ready' || (!retry && searchLoadState !== 'idle')) return;
   searchLoadState = 'loading';
   refreshSearchViews();

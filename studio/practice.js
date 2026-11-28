@@ -112,7 +112,88 @@ function checkMobileStorage(policy = {}) {
 
 const mobileRuleOptions = [['all', 'Include all listed files'], ['none', 'Include none'], ['preferences-only', 'Include the display preference only']];
 
+const CACHE_POLICIES = [
+  ['public', 'Allow shared storage'],
+  ['private', 'Allow private browser storage only'],
+  ['no-store', 'Do not store']
+];
+
+function checkCachePrivacy(policy) {
+  const allowedPrivate = ['private', 'no-store'];
+  return tally([
+    { id: 'shared-summary', title: 'Personalized summaries stay out of shared storage',
+      pass: allowedPrivate.includes(policy.summary), why: 'This fictional response contains account-specific details. Choose private or no-store.' },
+    { id: 'receipt', title: 'Receipts are not stored by any HTTP cache',
+      pass: policy.receipt === 'no-store', why: 'This product requires no HTTP cache storage for receipts, including inside the browser.' },
+    { id: 'help', title: 'Generic help still benefits from shared caching',
+      pass: policy.help === 'public', why: 'The help page is the same for all readers. Keeping it shareable preserves the intended performance benefit.' }
+  ]);
+}
+
+const TRIAGE_ACTIONS = [
+  ['now', 'Contain and schedule urgent remediation'],
+  ['investigate', 'Verify exposure and version before deciding'],
+  ['planned', 'Keep a dated remediation ticket with supporting evidence']
+];
+
+function checkRiskTriage(decisions) {
+  return tally([
+    { id: 'external', title: 'Reachable affected service with confirmed exploitation',
+      pass: decisions.gateway === 'now', why: 'The affected version and external exposure are confirmed. The incident policy calls for immediate containment and urgent remediation.' },
+    { id: 'uncertain', title: 'Unknown affected version remains a question',
+      pass: decisions.worker === 'investigate', why: 'Verify ownership, deployed version and network exposure. Missing likelihood data is not a prediction of zero.' },
+    { id: 'isolated', title: 'Documented isolation changes the order of work',
+      pass: decisions.batch === 'planned', why: 'This affected job has documented isolation and an owner. Keep it in the schedule and reconsider if the isolation changes.' },
+    { id: 'closure', title: 'Closure checks security and normal operation',
+      pass: decisions.verify === 'both', why: 'Verify the deployed fix and its reachability, then check that the legitimate workflow succeeds.' }
+  ]);
+}
+
 export const PRACTICE_LABS = [
+  {
+    id: 'risk-triage', title: 'Prioritize three findings from evidence', minutes: 15,
+    summary: 'Separate technical severity, likelihood, evidence of exploitation and what is exposed in this fictional inventory.',
+    skillId: 'appsec.risk.prioritize', mode: 'policy',
+    preparation: { href: '#/research/kashsec-triage-three-signals', title: 'Read the triage case and verification checklist' },
+    evidence: [
+      { path: 'Customer gateway', purpose: 'Severity 7.5. Affected version and internet reachability confirmed. Listed on the fictional exploited list.' },
+      { path: 'Migration worker', purpose: 'Severity 9.8. Deployed version and exposure unconfirmed. Likelihood estimate missing.' },
+      { path: 'Nightly batch', purpose: 'Severity 9.0. Affected version confirmed. Tested network isolation, assigned owner and patch window.' }
+    ],
+    limits: 'All scores, inventories and decisions are fictional. The lab checks this incident policy. It does not query a scanner, active exploit catalog or live service.',
+    fields: [
+      { name: 'gateway', label: 'Customer gateway', options: TRIAGE_ACTIONS },
+      { name: 'worker', label: 'Migration worker', options: TRIAGE_ACTIONS },
+      { name: 'batch', label: 'Nightly batch', options: TRIAGE_ACTIONS },
+      { name: 'verify', label: 'Evidence needed to close the urgent issue', options: [
+        ['ticket', 'The ticket status says done'], ['version', 'Only a version check'],
+        ['both', 'Deployed fix and intended access, plus successful normal use']
+      ] }
+    ],
+    secureInput: { gateway: 'now', worker: 'investigate', batch: 'planned', verify: 'both' },
+    vulnerableInput: { gateway: 'planned', worker: 'now', batch: 'now', verify: 'ticket' },
+    check: checkRiskTriage
+  },
+  {
+    id: 'cache-privacy', title: 'Cache privacy policy review', minutes: 12,
+    summary: 'Choose which fictional responses may be stored in a shared cache, a browser cache, or neither. Keep the public help page fast.',
+    skillId: 'web.cache.response-privacy', mode: 'policy',
+    preparation: { href: '#/research/kashsec-cache-privacy-review', title: 'Read the case and review checklist' },
+    evidence: [
+      { path: 'Account summary', purpose: 'Personalized. A private browser cache is acceptable.' },
+      { path: 'Payment receipt', purpose: 'Sensitive. Neither cache should store it.' },
+      { path: 'Public help', purpose: 'Identical for every reader. Shared caching is expected.' }
+    ],
+    limits: 'This fixture scores policy selections. It does not make HTTP requests or test a cache, proxy, or service worker.',
+    fields: [
+      { name: 'summary', label: 'Account summary', options: CACHE_POLICIES },
+      { name: 'receipt', label: 'Payment receipt', options: CACHE_POLICIES },
+      { name: 'help', label: 'Public help', options: CACHE_POLICIES }
+    ],
+    secureInput: { summary: 'private', receipt: 'no-store', help: 'public' },
+    vulnerableInput: { summary: 'public', receipt: 'public', help: 'public' },
+    check: checkCachePrivacy
+  },
   {
     id: 'mobile-storage', title: 'Mobile backup policy review', minutes: 15,
     summary: 'Repair a fictional Android app’s cloud backup and device transfer policies. Keep display settings available without restoring private drafts or reusable credentials.',
@@ -377,6 +458,14 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  'risk-triage': {
+    hint: 'Read exposure and affected-version evidence alongside severity. Identify which item calls for investigation rather than a guess.',
+    debrief: 'The urgent issue gets containment and verification. The other two findings still have clear next actions, owners and evidence needs.'
+  },
+  'cache-privacy': {
+    hint: 'Start with the intended audience for each response. Private allows a private cache to store the response. Receipts in this scenario require both caches to avoid storage.',
+    debrief: 'The policy keeps personal records out of shared storage and preserves normal cache behavior for public help. A real test must also verify the CDN and service worker separately.'
+  },
   'mobile-storage': {
     hint: 'Treat cloud restore and device transfer independently. Keep the display preference usable and leave private or authentication data out of both paths.',
     debrief: 'Both restore paths preserve the display preference while excluding private data. On a real release, verify the actual files restored on each supported platform version.'

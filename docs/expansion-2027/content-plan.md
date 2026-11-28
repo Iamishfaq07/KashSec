@@ -10,3 +10,12 @@ Local candidate adds one Studio lab, improves one existing lesson and adds two r
 | AppSec, release trust and cloud IAM | AppSec path, Trust Boundary fixture, existing expert cases | Add evidence traceability and underrepresented requirements. |
 | Research Vault | 19 Studio entries and 101 separately curated career resources | Deduplicate canonical URLs and distinguish article, documentation and original exercise. |
 | Certifications | 58 catalog credentials, seven ladders and three starter prep tracks | Check provider versions, exact objectives and eligibility for each selected version before producing a new question bank. |
+
+
+## Research and study batch
+
+- New graded fixtures and skills: `cache-privacy` / `web.cache.response-privacy` and `risk-triage` / `appsec.risk.prioritize`. Both are deterministic decision exercises. Cache protocol conformance, real deployment verification, upstream security feeds and production scanning are outside these fixtures.
+- Lesson updates: `05-web-basics/web-caching-basics` and `22-devsecops-appsec/vulnerability-management-and-prioritization`. Existing lesson counts and slugs are preserved.
+- Two original fictional cases: `kashsec-cache-privacy-review` and `kashsec-triage-three-signals`. Both link the lesson, practice, evidence limits, closure checks and a private writeup prompt.
+- Five external incident reports: `github-october-2018-recovery`, `cloudflare-june-2022-outage`, `cloudflare-2017-cache-cleanup`, `cloudflare-2023-credential-rotation`, and `github-2022-oauth-integrator-advisory`. Local catalog totals 20 external and six original cards. Keep working toward the first-wave 25 external and eight original targets without duplicating reports.
+- No tool, expert case, or full new credential track was added in this batch.
