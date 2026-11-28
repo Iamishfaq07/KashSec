@@ -158,7 +158,8 @@ const oscp = CERT_TRACKS.find(item => item.id === 'oscp-plus');
 assert.match(oscp.versions[0].note, /23 hours and 45 minutes/);
 assert.match(oscp.versions[0].note, /scaled scoring/);
 const sc200 = CERT_TRACKS.find(item => item.id === 'sc-200');
-assert.match(sc200.versions[0].note, /does not show domain percentages/);
+assert.match(sc200.versions[0].note, /21 October 2026/);
+assert.deepEqual(sc200.domains.map(domain => domain.weight), ['40–45%', '35–40%', '20–25%']);
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const page of studioPages()) {

@@ -490,6 +490,13 @@ check('the privacy policy is substantial enough to be useful',
    has been renumbered before, so a cert can quietly point at a path that does
    not exist — and the page still renders, because it is only a string. */
 const CERTS = extractArray(appJs, 'CERTS');
+const { CERT_TRACKS } = await import('../studio/model.js');
+const catalogIds = new Set(CERTS.map(cert => cert.id));
+check('every CertLab plan resolves to a distinct certification guide credential',
+  new Set(CERT_TRACKS.map(track => track.certId)).size === CERT_TRACKS.length &&
+    CERT_TRACKS.every(track => catalogIds.has(track.certId) && /^[a-z0-9-]+$/.test(track.id)),
+  CERT_TRACKS.map(track => `${track.id} → ${track.certId}`).join(', '));
+
 const pathNumbers = new Set(PATHS.map(p => p.n));
 const badPrep = [];
 CERTS.forEach(c => {

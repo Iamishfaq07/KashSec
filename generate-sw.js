@@ -77,6 +77,8 @@ const deferredUrls = [
   'studio/model.js',
   'studio/ui.js',
   'studio/practice.js',
+  'studio/progress.js',
+  'studio/learner-backup.js',
   'threat-studio.js',
   'expert-labs.js',
   'expert-labs.css',

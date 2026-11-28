@@ -7,6 +7,7 @@
  *   node tests/career-hub.spec.js   (expects a server on :8000)
  */
 import { chromium } from 'playwright';
+import { CERT_TRACKS } from '../studio/model.js';
 const BASE = process.env.BASE || "http://127.0.0.1:8000";
 const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok - " + m); };
 (async () => {
@@ -29,6 +30,21 @@ const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log(" 
   assert(await p.evaluate(() => STATE.certTracker["pentest-plus"] === "studying" && !("security-plus-adv" in STATE.certTracker)), "old duplicate status moves to PenTest+");
   assert(await p.evaluate(() => CERTS.every(c => Array.isArray(c.domain) && c.domain.length && c.domain.every(d => CERT_DOMAINS.some(x => x[0] === d)))), "every certification has a known field");
   assert(await visible(".cg-card") === total, "all cards shown by default");
+  await p.locator('#cert-security-plus [data-cert-prep] a').waitFor();
+  for (const track of CERT_TRACKS) {
+    const link = p.locator(`#cert-${track.certId} [data-cert-prep] a`);
+    assert(await link.getAttribute('href') === `/certlab/${track.id}/`, `starter plan resolves for ${track.certId}`);
+  }
+  assert(await p.getByText('No dedicated plan yet', { exact: true }).count() === total - CERT_TRACKS.length,
+    'catalog-only credentials are labeled without dead links');
+  await p.selectOption('#cert-security-plus select', 'studying');
+  await p.locator('#cert-security-plus [data-cert-prep] a').click();
+  await p.getByRole('link', {name: 'View this credential in the certification guide'}).click();
+  await p.locator('#cert-security-plus h3:focus').waitFor();
+  assert(p.url().endsWith('#/certs/security-plus'), 'return lands on the credential and focuses its heading');
+  assert(await p.locator('#cert-security-plus select').inputValue() === 'studying', 'return preserves certification status');
+  await p.selectOption('#cert-security-plus select', 'not-started');
+
   await p.fill("#certSearch", "kubernetes");
   assert(await visible(".cg-card") >= 1 && await visible(".cg-card") < 5, "search narrows the list");
   await p.fill("#certSearch", "");
@@ -96,6 +112,11 @@ const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log(" 
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);
   }
+  await ctx.route('**/studio/model.js', route => route.abort());
+  await open('certs');
+  await p.getByText('Availability could not load', {exact: true}).first().waitFor();
+  await p.fill('#certSearch', 'Security+');
+  assert(!(await p.locator('#cert-security-plus').isHidden()), 'catalog still works when the prep module fails');
   assert(errors.length === 0, "no page errors: " + errors.join(" | "));
   await b.close();
   console.log("Career hub: certification guide, resources hub and roadmap checked.");

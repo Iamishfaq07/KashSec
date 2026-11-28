@@ -55,7 +55,7 @@ try {
   await page.goto(new URL(labPath, base).href);
   const form = page.locator('#ksPractice');
   await form.waitFor();
-  const requiredAssets = [labPath, '/studio/ui.js', '/studio/model.js', '/studio/practice.js'];
+  const requiredAssets = [labPath, '/studio/ui.js', '/studio/model.js', '/studio/practice.js', '/studio/progress.js', '/studio/learner-backup.js'];
   let cached = false;
   for (let attempt = 0; attempt < 30 && !cached; attempt++) {
     cached = await page.evaluate(async paths => {

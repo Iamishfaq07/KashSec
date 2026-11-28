@@ -25,3 +25,17 @@ The aggregate baseline run passed through exam before the search harness reporte
 Cloudflare diagnosis: the original worker became redundant during installation when both `/` and `/index.html` were in the blocking precache. Wrangler followed `/index.html` to `/`. With the redirect duplicate removed, the worker activated and the offline lab passed. A local integration run also exposed an omitted `/fix-verify/` allowlist exception. The exception is restored and every generated Studio URL is now tested. Production still serves the old release until an authorized deployment. Browser testing here used Chromium. No remote account or production data was changed.
 
 `test:web-labs` initially required the bundled Playwright binary, which this machine did not have. The test now accepts `CHROMIUM_PATH` like the other suites. Rerun passed all five local lab flows and mobile/catalog checks. The 390px mobile result screenshot was captured during the offline Workers test and inspected.
+
+## PR #75 and certification discovery follow-up
+
+- PR #75 merged at `bc2ec348`. The Cloudflare preview and production build checks passed. The live mobile lab returned 200, its service worker returned 200, and the authoring source returned 404. GitHub Actions did not start because of billing. The legacy Vercel integration rejected the branch author for preview deployment.
+- The follow-up validates that all CertLab plans map to distinct catalog IDs. The career hub Chromium check covers all three forward links, the focused return to a credential, preservation of its existing status, accurate catalog-only labels, and failure of the optional prep module without disabling catalog search.
+- The follow-up also passes 65 data checks, Studio model and browser checks, 27 auth navigation and 32 refresh-free navigation checks, and 718 sitemap page checks. The SC-200 model assertion now verifies the dated provider ranges. This work stays on the follow-up branch.
+
+## Learner backup and Studio storage
+
+- `npm run test:studio` covers the Studio v1 shape, current and older plans, recovery of valid fields, corrupted nested data, unsupported versions, and file bounds. The 65 integrity checks and 718-page SEO suite also pass.
+- `BASE=http://127.0.0.1:3000 CHROMIUM_PATH=/usr/bin/chromium npm run test:progress` passed five recovery checks and the full cross-browser transfer. A single file larger than 512 KB restored into three separate stores through their existing pages. Each restore preserved the other stores. A simulated quota error preserved course progress during both import and reset.
+- `npm run test:studio-ui` with the same local browser settings passed existing Studio flows and six backup scenarios. These cover exact download, restore and cancel, second-tab changes, invalid/oversized files, raw recovery after repair, future-version protection and locally downloadable edits after a failed save.
+- `npm run test:expert` passed the existing main Expert Labs suite, and the standalone Expert backup suite passed in the React preview at port 3010. The first offline run caught a shared module loaded before the service worker controlled the page. Studio and Expert Labs now explicitly warm opened module dependencies. The offline regression waits for the new shared dependency and passes.
+- `ASSET_BASE=http://127.0.0.1:3002 CHROMIUM_PATH=/usr/bin/chromium node tests/static-assets.test.js` passed against local Wrangler. The Studio module graph caches and the opened lab remains usable offline. Production and hosted CI were not exercised for this local batch.
