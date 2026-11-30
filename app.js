@@ -7894,6 +7894,7 @@ async function renderSubLesson(pathId, subId){
       buildLessonToc(contentEl);
       enhanceCodeBlocks(contentEl);
       enhanceKeyTerms(contentEl,ctx);
+      enhanceCtfFlag(contentEl,ctx);
       markScrollableTables(contentEl);
       renderMicroCheck(ctx);
       animateLessonBlocks(contentEl);
@@ -8865,6 +8866,34 @@ function markScrollableTables(root){
     queued = true;
     requestAnimationFrame(()=>{ queued = false; const md = document.getElementById('content'); if(md?.classList.contains('md')) markScrollableTables(md); });
   }, {passive:true});
+}
+
+/* CTF challenge lessons end with "## Submit the flag". The flag box is the
+   lesson's typed-answer task (hashed in tasks.js, like every practice task),
+   so a solve earns its points and rank, and it marks the lesson complete.
+   tasks.js loads only on these lessons, and the lesson text never waits
+   for it. */
+function enhanceCtfFlag(contentEl, ctx){
+  const h = [...contentEl.querySelectorAll('h2')].find(x => /^submit the flag$/i.test(x.textContent.trim()));
+  if(!h || !ctx) return;
+  const slot = document.createElement('div');
+  slot.className = 'ctf-flag-slot';
+  slot.innerHTML = '<p class="tool-note" role="status">Loading the flag box…</p>';
+  (h.nextElementSibling?.tagName === 'P' ? h.nextElementSibling : h).after(slot);
+  ensureTasks().then(() => {
+    if(!slot.isConnected) return; // the learner has moved on
+    const task = TASKS.find(t => t.path === ctx.path.id && t.lesson === ctx.sub.id);
+    if(!task){ slot.remove(); return; }
+    slot.innerHTML = taskCardHTML(task, 0).replace('>Task 1<', '>Flag<');
+    slot.querySelector('.task-card')?.removeAttribute('data-reveal');
+    slot.querySelector('.task-src')?.remove(); // already on the challenge
+    wireTaskCards(slot, () => {
+      const btn = document.getElementById('completeBtn');
+      if(btn && !isComplete(ctx.path.id, ctx.sub.id)) btn.click();
+    });
+  }).catch(() => {
+    slot.innerHTML = '<p class="tool-note" role="status">The flag box could not load. Check your connection and reopen the lesson to record your solve.</p>';
+  });
 }
 
 function enhanceKeyTerms(contentEl,ctx){
@@ -16615,6 +16644,7 @@ function taskCardHTML(task, i){
             stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>` : ''}
       </div>
       <div class="task-q">${escapeHtml(task.q).replace(/\n/g,'<br>')}</div>
+      ${task.lesson ? `<p class="task-src"><a href="#/lesson/${task.path}/${task.lesson}">Open the challenge →</a></p>` : ''}
       <form class="task-form" autocomplete="off">
         <input class="task-input" type="text" placeholder="${done?'Solved':'Your answer'}"
           aria-label="Answer for task ${i+1}" ${done?'disabled':''}>

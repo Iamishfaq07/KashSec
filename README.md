@@ -2,12 +2,13 @@
 
 **A completely free cybersecurity course, from absolute zero to job-ready.**
 
-27 learning paths · 543 sub-lessons · 114 typed-answer practice tasks · 67 interactive labs · 34 browser-based tools · timed mock exams · always free
+27 learning paths · 543 sub-lessons · 139 typed-answer practice tasks · 67 interactive labs · 34 browser-based tools · timed mock exams · always free
 
 [![Live Site](https://img.shields.io/badge/live-kashsec.com-EFA43A?style=for-the-badge)](https://kashsec.com/)
 
 ## What's new
 
+- **CTF challenges now count** — each of the 25 challenge lessons in Path 19 has a flag box. Submitting the right flag earns 5 to 10 points by difficulty, moves your rank, and marks the lesson complete. The printed flag is now behind a spoiler, and the flags also appear on the practice tasks page.
 - **Accessibility and speed** — an axe-core scan of 33 pages in light and dark themes now finds no violations: the light-mode Learn AI link and a career-table tag meet AA contrast, and promo boxes no longer create nested landmarks. Lesson pages preload their Markdown and the renderer, and the app loads the renderer in parallel with the lesson text, so lessons finish rendering about 0.3 s sooner on a slow phone connection.
 - **Three more AI labs** — [Spot the AI Scam](https://kashsec.com/labs/ai-scamspot.html) (voice clones, deepfakes and AI phishing), [Grounded Answer Builder](https://kashsec.com/labs/ai-grounding.html) (how RAG answers from your notes, and why injected notes are dangerous) and [Bias Detective](https://kashsec.com/labs/ai-bias.html) (measuring and fixing bias in a hiring AI). AI for Everyone now has 17 labs.
 - **Daily AI practice** — [three AI questions a day](https://kashsec.com/#/daily/ai) drawn from the AI for Everyone quiz and lesson checks, with its own streak and a 14-day calendar. Linked from the Practice menu, the daily challenge and the path's final lesson.

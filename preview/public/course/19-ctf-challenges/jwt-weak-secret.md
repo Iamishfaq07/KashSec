@@ -30,11 +30,17 @@ HS256 verification means: `HMAC-SHA256(header + "." + payload, secret)` must equ
 <details><summary>Show full answer</summary>Testing each candidate against the token's actual header.payload segment, <code>dev-secret-key</code> produces a matching HMAC-SHA256 signature. With the real secret in hand, you can now sign <em>any</em> payload yourself: build <code>{"user":"guest","role":"admin"}</code>, Base64URL-encode it alongside the same header, and compute a fresh HMAC-SHA256 signature using <code>dev-secret-key</code>. The server verifies it as fully legitimate — because, cryptographically, it is: you signed it with the correct secret, you just weren't supposed to know it. Submitting the forged token to the API's <code>/whoami</code> endpoint returns <code>{"user":"guest","role":"admin","flag":"KASHSEC{n3v3r_r0ll_y0ur_0wn_s3cr3t_w34kly}"}</code>.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{n3v3r_r0ll_y0ur_0wn_s3cr3t_w34kly}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

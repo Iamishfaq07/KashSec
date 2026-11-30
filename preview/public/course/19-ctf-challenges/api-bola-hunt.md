@@ -46,11 +46,17 @@ Find the flag hidden in whatever `/api/v2/orders/5509` actually returns.
 <details><summary>Show full answer</summary>The API accepts a valid, authenticated request and then fetches whatever order ID appears in the URL — without ever checking that <code>order_id 5509</code>'s owner matches the <code>user_id</code> encoded in your bearer token. Requesting <code>/api/v2/orders/5509</code> returns: <code>{"order_id": 5509, "user_id": 4420, "item": "Server rack cooling fan", "shipping_address": "KASHSEC{bol4_1s_th3_new_1dor}", "payment_last4": "8810"}</code> — someone else's full order, including their address, with the flag planted directly in the address field. This is <strong>BOLA (Broken Object Level Authorization)</strong>, the API Security path's #1 risk: your token proves identity, but the server never separately verified <em>authorization</em> for this specific object.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{bol4_1s_th3_new_1dor}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

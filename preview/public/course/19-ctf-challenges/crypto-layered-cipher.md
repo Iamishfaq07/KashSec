@@ -26,11 +26,17 @@ Recover the original flag. You'll need to identify and reverse **two separate la
 <strong>Layer 2 — Caesar cipher:</strong> Comparing <code>R</code> → <code>K</code> shows a shift of 7 places forward was applied to encode it (R is 7 letters after K in the alphabet), so decoding requires shifting every letter <em>back</em> by 7, leaving digits/symbols untouched. Applying that to every letter: <code>R→K</code>, <code>H→A</code>, <code>Z→S</code>, <code>O→H</code>, and so on, while <code>4</code>, <code>6</code>, <code>_</code> and the braces stay as they are. The result is <code>KASHSEC{c4es4r_4nd_b4se64_l4yers}</code>.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{c4es4r_4nd_b4se64_l4yers}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

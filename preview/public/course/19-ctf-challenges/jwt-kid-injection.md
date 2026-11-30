@@ -42,11 +42,17 @@ The key-lookup service reads a file path built directly from the token's own `ki
 <details><summary>Show full answer</summary>Setting the header's <code>kid</code> to <code>../../../../dev/null</code> makes the vulnerable key-lookup service resolve and read <code>/etc/jwt-keys/../../../../dev/null</code> — which path-traversal-collapses down to just <code>/dev/null</code>, a file guaranteed to be empty on virtually any Unix-like system. The server then uses those zero bytes (an empty string) as the HMAC-SHA256 secret to verify your token. Since you know the "secret" is empty, you can forge a completely new token: header <code>{"alg":"HS256","typ":"JWT","kid":"../../../../dev/null"}</code>, payload <code>{"user":"guest","role":"admin"}</code>, signed with HMAC-SHA256 using an empty-string secret — something anyone can compute locally with no guessing involved. The server verifies it as fully legitimate. Submitting it returns: <code>{"user":"guest","role":"admin","flag":"KASHSEC{k1d_tr4v3rs4l_1s_st1ll_tr4v3rs4l}"}</code>.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{k1d_tr4v3rs4l_1s_st1ll_tr4v3rs4l}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

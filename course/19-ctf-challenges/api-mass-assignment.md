@@ -37,11 +37,17 @@ The server's update logic is, in essence, `Object.assign(user, request.body)` â€
 <details><summary>Show full answer</summary>Sending <code>{"bio": "testing", "role": "moderator"}</code> succeeds, and the server responds: <code>{"display_name": "kash_fan_92", "bio": "testing", "role": "moderator", "verified": false, "flag": "KASHSEC{m4ss_4ssignment_4dmin_f0r_free}"}</code>. The endpoint never restricts which fields a client may set â€” it binds the entire request body onto the account record. Because <code>role</code> happens to be one of those fields, a "profile update" endpoint becomes a privilege-escalation vector. The forum's response even includes a bonus flag field once you're recognized as staff-tier, confirming the escalation worked.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{m4ss_4ssignment_4dmin_f0r_free}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

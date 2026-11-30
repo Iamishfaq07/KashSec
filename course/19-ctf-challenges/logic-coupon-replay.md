@@ -32,11 +32,17 @@ There's no injection, no broken authentication, nothing a scanner would flag. So
 <details><summary>Show full answer</summary>This is a classic <strong>Time-Of-Check to Time-Of-Use (TOCTOU) race condition</strong>. If two redemption requests for the same coupon arrive close enough together, both can pass <code>coupon.used_by_user(user)</code> — which returns <code>false</code> for both, since neither has been marked used yet — before either one reaches <code>mark_coupon_used()</code> at the end. Both requests then proceed to apply the discount, create an order, and charge payment, and only afterward does the coupon finally get marked used (twice, redundantly, by two separate requests). The double-click behavior mentioned in the scenario is exactly the trigger: two near-simultaneous requests exploit the gap between the check and the action. In this scenario, successfully firing two overlapping redemption requests returns a second order confirmation containing: <code>{"order_id": 9021, "discount_applied": true, "flag": "KASHSEC{r4c3_c0nd1t10ns_d0nt_c4re_4b0ut_0rder}"}</code> — a second 15%-off order the coupon was never supposed to permit.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{r4c3_c0nd1t10ns_d0nt_c4re_4b0ut_0rder}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

@@ -41,11 +41,17 @@ Use the rate-limit's actual identification logic — not the real client IP — 
 <details><summary>Show full answer</summary>Because the app keys its rate limit off a client-influenceable value, sending your own <code>X-Forwarded-For</code> header with a fresh, made-up IP on every single request resets the "which IP is this" bucket the rate limiter uses — even though your real, underlying network connection never changes. Sending each of the five candidate passwords with a distinct fake <code>X-Forwarded-For</code> value (e.g. <code>10.0.0.1</code>, <code>10.0.0.2</code>, <code>10.0.0.3</code>...) lets all five attempts through without ever hitting the 3-attempt cap. The correct password is <code>KashSecAdmin!</code>, and a successful login returns: <code>{"token": "...", "flag": "KASHSEC{sp00f_th3_h34der_sk1p_th3_l1m1t}"}</code>.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{sp00f_th3_h34der_sk1p_th3_l1m1t}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

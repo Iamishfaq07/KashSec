@@ -57,11 +57,17 @@ Notice anything about how you accessed note `8830`? You didn't create it, and it
 <details><summary>Show full answer</summary>This is a textbook <strong>Insecure Direct Object Reference (IDOR)</strong> — part of the broader "Broken Access Control" category, consistently the #1 issue in the OWASP Top 10. The API uses the raw, guessable/enumerable <code>note_id</code> directly from the URL to fetch and return data, without ever verifying that the requesting user's session actually owns (or has permission to view) that specific note. Because IDs are small sequential integers, an attacker doesn't even need to guess — simply incrementing or decrementing the ID from their own note systematically walks through every other user's private data. The fix is an authorization check on every single request: <code>if note.owner_id != current_user.id: return 403</code>, enforced server-side, every time — never inferred from the URL alone.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{1d0r-1s-2-e4sy}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

@@ -40,11 +40,17 @@ This repetition is exactly the cipher's fatal weakness, and exactly what makes i
 <details><summary>Show full answer</summary>XORing the first 8 ciphertext bytes against the known crib <code>KASHSEC{</code> recovers the byte sequence <code>c y b 3 r c y b</code> — and the repetition of <code>c-y-b</code> starting at position 5 makes it clear the actual key is just the first 5 bytes: <strong><code>cyb3r</code></strong>. Repeating that 5-byte key across the <em>entire</em> ciphertext (cycling <code>c-y-b-3-r-c-y-b-3-r...</code> for as many bytes as the message is long) and XORing it against every ciphertext byte recovers the full original plaintext.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{x0r_r3p34ts_g1ve_1t_4w4y}
 ```
+
+</details>
 
 ## Bonus round — what if you didn't have a crib?
 

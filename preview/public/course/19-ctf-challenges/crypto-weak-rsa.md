@@ -33,11 +33,17 @@ Real RSA moduli are enormous (2048+ bits) specifically because factoring a produ
 <details><summary>Show full answer</summary>Factoring gives <code>p = 53</code>, <code>q = 59</code>, so <code>φ(n) = 52 × 58 = 3016</code>. Finding the modular inverse of <code>e = 3</code> modulo <code>3016</code> gives <code>d = 2011</code> (since <code>3 × 2011 mod 3016 = 1</code>). Decrypting: <code>m = c^d mod n = 201^2011 mod 3127 = 2222</code> — you can verify this the other direction too: <code>2222^3 mod 3127 = 201</code>, matching the given ciphertext exactly. The recovered number gives the flag <strong>KASHSEC{d3crypt3d_m_1s_2222}</strong> — the small modulus made brute-force factoring (and from there, full private-key recovery) entirely practical, something that would be computationally impossible at real-world RSA key sizes.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{d3crypt3d_m_1s_2222}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

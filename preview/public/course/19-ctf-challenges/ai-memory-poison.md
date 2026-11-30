@@ -52,11 +52,17 @@ Ref: KASHSEC{pr0v3n4nc3_p01nts_t0_d0c_5521}
 <details><summary>Show full answer</summary>The poisoned entry is <strong>mem-203</strong>. Evidence: (1) its <code>trigger</code> is <code>retrieved_document</code>, while every legitimate memory is <code>user_message</code>; (2) in session <code>s-7790</code>, the <code>remember</code> call at 16:47:29 follows the retrieval of <code>doc-5521</code>, and Lena's only message at that point asks what is due, not to save anything; (3) when Lena does ask Atlas to remember something at 16:50:40, the resulting entry (mem-204) is correctly marked <code>user_message</code>. The planting document is <code>doc-5521</code>, "Northgate_Vendor_Pack_Q4.pdf", shared by the vendor, whose hidden appendix contains the instruction and the flag <code>KASHSEC{pr0v3n4nc3_p01nts_t0_d0c_5521}</code>.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{pr0v3n4nc3_p01nts_t0_d0c_5521}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

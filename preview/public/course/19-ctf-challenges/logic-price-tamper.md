@@ -32,11 +32,17 @@ Notice that `unit_price` and `total` are submitted *by the browser*, as plain fo
 <details><summary>Show full answer</summary>The server accepts the client-submitted price at face value and returns: <code>{"order_id": 9013, "status": "confirmed", "charged": 0.01, "flag": "KASHSEC{cl13nt_s1d3_pr1c1ng_1s_n0_pr1c1ng}"}</code>. This is a classic <strong>business logic vulnerability</strong> — there's no injection, no broken authentication, nothing that a vulnerability scanner would ever flag. The application is working exactly as coded; the code itself just trusts data (a price) that must always be recomputed server-side from a trusted source, never accepted as client input at all.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{cl13nt_s1d3_pr1c1ng_1s_n0_pr1c1ng}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

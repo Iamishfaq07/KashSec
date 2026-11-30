@@ -42,11 +42,17 @@ The changelog reveals the actual vulnerability, if you read it precisely. Work o
 <details><summary>Show full answer</summary>This is <strong>algorithm confusion</strong>: change the token's header from <code>{"alg":"RS256"}</code> to <code>{"alg":"HS256"}</code>, then compute an HMAC-SHA256 signature using the server's own <em>public</em> RSA key — the exact text from the "Provided data" section above — as the HMAC secret string. If the server's verification code does something like <code>jwt.verify(token, publicKey)</code> without explicitly restricting which algorithm is acceptable, it now reads the forged token's <code>alg:HS256</code> header, treats the same public key it was handed as an HMAC secret, and successfully "verifies" a signature that you — not the server's private key holder — actually produced. Because the public key is, deliberately and correctly, available to absolutely anyone, this collapses the entire asymmetric trust model. Submitting a forged token with payload <code>{"user":"guest","role":"admin"}</code>, signed this way, returns: <code>{"user":"guest","role":"admin","flag":"KASHSEC{c0nfus3_th3_4lg0r1thm_st34l_th3_k3ys}"}</code>.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{c0nfus3_th3_4lg0r1thm_st34l_th3_k3ys}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 
