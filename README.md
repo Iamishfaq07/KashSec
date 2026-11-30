@@ -8,6 +8,7 @@
 
 ## What's new
 
+- **Accessibility and speed** — an axe-core scan of 33 pages in light and dark themes now finds no violations: the light-mode Learn AI link and a career-table tag meet AA contrast, and promo boxes no longer create nested landmarks. Lesson pages preload their Markdown and the renderer, and the app loads the renderer in parallel with the lesson text, so lessons finish rendering about 0.3 s sooner on a slow phone connection.
 - **Three more AI labs** — [Spot the AI Scam](https://kashsec.com/labs/ai-scamspot.html) (voice clones, deepfakes and AI phishing), [Grounded Answer Builder](https://kashsec.com/labs/ai-grounding.html) (how RAG answers from your notes, and why injected notes are dangerous) and [Bias Detective](https://kashsec.com/labs/ai-bias.html) (measuring and fixing bias in a hiring AI). AI for Everyone now has 17 labs.
 - **Daily AI practice** — [three AI questions a day](https://kashsec.com/#/daily/ai) drawn from the AI for Everyone quiz and lesson checks, with its own streak and a 14-day calendar. Linked from the Practice menu, the daily challenge and the path's final lesson.
 - **More flashcards** — 16 lessons that had no key terms (Windows hardening, mobile testing, malware analysis and reverse engineering, YARA, API basics, vulnerability prioritisation, AI release gates and others) now end with one, and two AI security lessons whose terms were skipped are now parsed. The glossary and flashcards grow from 1,667 to 1,739 terms.
