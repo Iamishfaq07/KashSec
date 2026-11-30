@@ -8,6 +8,7 @@
 
 ## What's new
 
+- **Daily AI practice** — [three AI questions a day](https://kashsec.com/#/daily/ai) drawn from the AI for Everyone quiz and lesson checks, with its own streak and a 14-day calendar. Linked from the Practice menu, the daily challenge and the path's final lesson.
 - **More flashcards** — 16 lessons that had no key terms (Windows hardening, mobile testing, malware analysis and reverse engineering, YARA, API basics, vulnerability prioritisation, AI release gates and others) now end with one, and two AI security lessons whose terms were skipped are now parsed. The glossary and flashcards grow from 1,667 to 1,739 terms.
 - **Course content fixes** — six lesson diagrams that showed a syntax error or a literal `\n` now render correctly, and 16 AI security and CTF lessons whose reference list showed a raw `???refs` marker now get the styled reference list. New data-integrity checks keep both from coming back.
 - **AI certification study plans** — free starter plans for [AWS Certified AI Practitioner (AIF-C01)](https://kashsec.com/certlab/aws-ai-practitioner/) and [Azure AI Fundamentals (AI-901)](https://kashsec.com/certlab/azure-ai-fundamentals/), with each exam's domain weights, objectives mapped to Path 26 lessons and labs, and 22 original practice questions. A new skill, *Check an AI answer before you trust it*, links them together.

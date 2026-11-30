@@ -336,9 +336,40 @@ const PATH = "26-ai-for-everyone";
     assert(await p.locator(`#cert-${id} [data-cert-prep] a[href="/certlab/${id}/"]`).count() === 1, `${id} card links to its study plan`);
   }
 
+  console.log("Daily AI practice");
+  await open("daily");
+  assert(await p.locator('.dai-cross a[href="#/daily/ai"]').count() === 1, "daily challenge links to Daily AI practice");
+  await open("daily/ai");
+  const ids = await p.evaluate(() => STATE.dailyAI?.[studyDayKey(new Date())]?.ids || dailyAIPicks(dailyAIPool(), studyDayKey(new Date())));
+  assert(ids.length === 3 && new Set(ids).size === 3, "three different questions are picked for today");
+  assert(await p.evaluate(() => dailyAIPool().length) >= 60, "the pool uses the path quiz and lesson checks");
+  assert(await p.locator(".dai-card").count() === 1, "questions appear one at a time");
+  for (let i = 0; i < 3; i++) {
+    const correct = await p.evaluate(([id]) => dailyAIPool().find(x => x.id === id).correct, [ids[i]]);
+    await p.click(`.dai-card .quiz-opt[data-qi="${i}"][data-oi="${i === 1 ? (correct + 1) % 4 : correct}"]`);
+  }
+  assert((await p.textContent("#daiDone")).includes("2 of 3"), "the summary shows today's score");
+  assert(await p.evaluate(() => dailyAIStreak()) === 1 && (await p.textContent(".dai-stat-n")).trim() === "1", "finishing today starts a one-day streak");
+  assert(await p.locator(".dai-dot.done.today").count() === 1, "today's dot is filled in");
+  const stored = await p.evaluate(() => JSON.parse(localStorage.getItem("kashsec_state_v1")).dailyAI[studyDayKey(new Date())].answers.length);
+  assert(stored === 3, "today's answers are saved to storage");
+  await p.evaluate(() => { location.hash = "#/daily"; }); await p.waitForSelector(".dai-cross");
+  await p.evaluate(() => { location.hash = "#/daily/ai"; }); await p.waitForSelector("#daiDone");
+  assert(await p.locator(".dai-card .quiz-opt:not([disabled])").count() === 0 && await p.locator(".dai-card").count() === 3, "answered questions stay locked when you come back");
+  const streak3 = await p.evaluate(() => {
+    const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return studyDayKey(d); };
+    STATE.dailyAI[day(1)] = { ids: ["a", "b", "c"], answers: [1, 2, 3].map(() => ({ id: "x", chosen: 0, correct: true })) };
+    STATE.dailyAI[day(2)] = { ids: ["a", "b", "c"], answers: [1, 2, 3].map(() => ({ id: "x", chosen: 0, correct: true })) };
+    STATE.dailyAI[day(4)] = { ids: ["a", "b", "c"], answers: [1, 2, 3].map(() => ({ id: "x", chosen: 0, correct: true })) };
+    return dailyAIStreak();
+  });
+  assert(streak3 === 3, "the streak counts consecutive finished days and stops at a gap");
+  const kept = await p.evaluate(() => normalizeState(JSON.parse(JSON.stringify(STATE))).state.dailyAI[studyDayKey(new Date())].answers.length);
+  assert(kept === 3, "saved Daily AI progress passes state validation");
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "certlab/aws-ai-practitioner", "track/ai-everyone", `review?path=${PATH}`, "lesson/14-ethical-hacking/reporting", `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "certlab/aws-ai-practitioner", "daily/ai", "track/ai-everyone", `review?path=${PATH}`, "lesson/14-ethical-hacking/reporting", `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);
