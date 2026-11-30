@@ -67,6 +67,15 @@ const GLOSSARY = [
   "subTitle": "Threat Modeling in the SDLC"
  },
  {
+  "term": "Academic integrity",
+  "def": "using sources and tools honestly and within the rules.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "using-ai-safely",
+  "subTitle": "Using AI safely: privacy, honesty and good habits"
+ },
+ {
   "term": "Acceptance criterion",
   "def": "a specific behavior that can be checked and can fail",
   "pathId": "22-devsecops-appsec",
@@ -137,6 +146,15 @@ const GLOSSARY = [
   "pathTitle": "Introduction to Cybersecurity",
   "subId": "why-it-matters",
   "subTitle": "Why it matters to you"
+ },
+ {
+  "term": "Actions",
+  "def": "connections from a GPT to outside services through an API.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "custom-gpts",
+  "subTitle": "Custom GPTs: build your own study assistant"
  },
  {
   "term": "Active Directory (AD)",
@@ -229,6 +247,15 @@ const GLOSSARY = [
   "subTitle": "Symmetric Encryption"
  },
  {
+  "term": "Agent",
+  "def": "an AI system that pursues a goal by deciding its own steps and using tools in a loop.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-an-agent",
+  "subTitle": "What is an AI agent?"
+ },
+ {
   "term": "Agent2Agent (A2A)",
   "def": "an open protocol for AI agents to discover each other and exchange tasks, messages and results",
   "pathId": "18-ai-security",
@@ -256,6 +283,15 @@ const GLOSSARY = [
   "subTitle": "Agentic AI Risks"
  },
  {
+  "term": "Agentic loop",
+  "def": "plan → act → check → repeat.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-code-basics",
+  "subTitle": "Claude Code: your first AI coding agent"
+ },
+ {
   "term": "Agentic system",
   "def": "an LLM-based system that takes real-world actions via tools, not just generating text for human review.",
   "pathId": "18-ai-security",
@@ -263,6 +299,51 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "how-llms-work",
   "subTitle": "How LLMs actually work"
+ },
+ {
+  "term": "Agent loop",
+  "def": "think → act → observe, repeated.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-an-agent",
+  "subTitle": "What is an AI agent?"
+ },
+ {
+  "term": "Agent loop",
+  "def": "repeatedly calling the model, running requested tools and returning results until it stops.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "build-simple-agent",
+  "subTitle": "Build a simple agent in Python"
+ },
+ {
+  "term": "Agent mode",
+  "def": "ChatGPT carrying out multi-step tasks with its own browser and tools.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-tools",
+  "subTitle": "ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents"
+ },
+ {
+  "term": "AGENTS.md",
+  "def": "a project file with instructions for coding agents.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "codex-basics",
+  "subTitle": "Codex: OpenAI's coding agent"
+ },
+ {
+  "term": "AI agent",
+  "def": "an AI that can take actions with tools in a plan-act-check loop.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "kinds-of-ai",
+  "subTitle": "The kinds of AI, from spam filters to chatbots"
  },
  {
   "term": "AI attack surface",
@@ -281,6 +362,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "computer-use-agent-security",
   "subTitle": "Browser & Computer-Use Agents"
+ },
+ {
+  "term": "AI Fluency (4Ds)",
+  "def": "Anthropic Academy's framework of Delegation, Description, Discernment and Diligence.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-recipe",
+  "subTitle": "What a prompt is: the six-ingredient recipe"
  },
  {
   "term": "AI Governance and Policy",
@@ -335,6 +425,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "what-is-ot-ics",
   "subTitle": "What is OT/ICS Security?"
+ },
+ {
+  "term": "AI security",
+  "def": "protecting AI systems from attacks such as prompt injection and data leakage.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-in-security-work",
+  "subTitle": "AI in cybersecurity: a learner's guide"
  },
  {
   "term": "AI supply chain",
@@ -436,6 +535,15 @@ const GLOSSARY = [
   "subTitle": "Phase 2: Scan & enumerate"
  },
  {
+  "term": "Anthropic",
+  "def": "the AI safety company that makes Claude.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-claude",
+  "subTitle": "Meet Claude: models, apps and how to choose"
+ },
+ {
   "term": "Anti-tampering check",
   "def": "a runtime verification that an app's code hasn't been modified since signing.",
   "pathId": "13-mobile-security",
@@ -481,6 +589,24 @@ const GLOSSARY = [
   "subTitle": "Why API Security Matters"
  },
  {
+  "term": "API",
+  "def": "a way for programs to use an AI model directly, usually paid per token.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tokens-and-context",
+  "subTitle": "Tokens and the context window"
+ },
+ {
+  "term": "API",
+  "def": "a way for one program to request something from another.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-api-first-steps",
+  "subTitle": "The Claude API: your first program that talks to Claude"
+ },
+ {
   "term": "API gateway",
   "def": "infrastructure centralizing cross-cutting API concerns (authentication, rate limiting, routing) in front of backend services.",
   "pathId": "21-api-security",
@@ -517,6 +643,15 @@ const GLOSSARY = [
   "subTitle": "API Key & Secret Management"
  },
  {
+  "term": "API key",
+  "def": "a secret that authenticates your requests and links them to your bill.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-api-first-steps",
+  "subTitle": "The Claude API: your first program that talks to Claude"
+ },
+ {
   "term": "API / UI",
   "def": "machine-callable / human-facing surfaces.",
   "pathId": "05-web-basics",
@@ -551,6 +686,15 @@ const GLOSSARY = [
   "pathTitle": "Windows Security Basics",
   "subId": "windows-group-policy-basics",
   "subTitle": "Windows Group Policy Basics"
+ },
+ {
+  "term": "Approval mode",
+  "def": "a setting for how much the agent can do without asking.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "codex-basics",
+  "subTitle": "Codex: OpenAI's coding agent"
  },
  {
   "term": "AppSec",
@@ -625,6 +769,15 @@ const GLOSSARY = [
   "subTitle": "Man-in-the-Middle"
  },
  {
+  "term": "Artifact",
+  "def": "a standalone document, tool, diagram or app Claude creates in a panel beside the chat.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-artifacts",
+  "subTitle": "Claude Artifacts: building documents, tools and apps in chat"
+ },
+ {
   "term": "Artifact signing",
   "def": "cryptographic proof of who built a binary/image, checkable before it's ever deployed",
   "pathId": "22-devsecops-appsec",
@@ -632,6 +785,15 @@ const GLOSSARY = [
   "pathTitle": "DevSecOps & AppSec Program",
   "subId": "cicd-security",
   "subTitle": "Securing the CI/CD Pipeline"
+ },
+ {
+  "term": "Artificial intelligence (AI)",
+  "def": "computer systems that do tasks linked to human thinking, such as recognising, understanding, predicting and deciding.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-ai",
+  "subTitle": "What is AI? A plain-English start"
  },
  {
   "term": "ASCII / Unicode",
@@ -742,6 +904,24 @@ const GLOSSARY = [
   "subTitle": "Building your security resume"
  },
  {
+  "term": "Attachment",
+  "def": "a file or image you upload into the chat.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "your-first-ai-chat",
+  "subTitle": "Your first AI chat: a guided tour"
+ },
+ {
+  "term": "Attacker-controlled data",
+  "def": "any text an attacker can influence, such as user agents, emails and filenames.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-in-security-work",
+  "subTitle": "AI in cybersecurity: a learner's guide"
+ },
+ {
   "term": "Attacker / threat actor",
   "def": "a person or program trying to break in.",
   "pathId": "01-introduction",
@@ -841,6 +1021,15 @@ const GLOSSARY = [
   "subTitle": "Linux Logging Basics"
  },
  {
+  "term": "Authorisation (in testing)",
+  "def": "written permission to test a system; required before any security testing.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-in-security-work",
+  "subTitle": "AI in cybersecurity: a learner's guide"
+ },
+ {
   "term": "Authorisation / permission",
   "def": "explicit approval to test a system.",
   "pathId": "01-introduction",
@@ -875,6 +1064,15 @@ const GLOSSARY = [
   "pathTitle": "Operating Systems & Linux",
   "subId": "why-linux",
   "subTitle": "Why hackers love Linux"
+ },
+ {
+  "term": "Autonomy",
+  "def": "how much an agent may do without asking a human.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-an-agent",
+  "subTitle": "What is an AI agent?"
  },
  {
   "term": "Autorize",
@@ -1084,6 +1282,15 @@ const GLOSSARY = [
   "subTitle": "Case Studies & Capstone: Assess a Zero Trust Maturity"
  },
  {
+  "term": "Bias",
+  "def": "unfair or uneven results caused by unbalanced training data.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-machines-learn",
+  "subTitle": "How machines learn from examples"
+ },
+ {
   "term": "Billing alert / budget",
   "def": "a configured notification that fires when cloud spending crosses a defined threshold.",
   "pathId": "08-cloud-basics",
@@ -1181,6 +1388,15 @@ const GLOSSARY = [
   "pathTitle": "Web Security & Hacking",
   "subId": "cmd-and-upload",
   "subTitle": "Command inj. & uploads"
+ },
+ {
+  "term": "Blind comparison",
+  "def": "judging answers without knowing which tool produced them.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "choosing-ai-tools",
+  "subTitle": "Claude, ChatGPT and friends: choosing the right AI for the job"
  },
  {
   "term": "Blockchain",
@@ -1516,6 +1732,33 @@ const GLOSSARY = [
   "subTitle": "Path Traversal Basics"
  },
  {
+  "term": "Canvas",
+  "def": "a side panel for editing writing or code with ChatGPT.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-tools",
+  "subTitle": "ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents"
+ },
+ {
+  "term": "Capabilities",
+  "def": "built-in tools a GPT is allowed to use.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "custom-gpts",
+  "subTitle": "Custom GPTs: build your own study assistant"
+ },
+ {
+  "term": "Capstone",
+  "def": "a final project that combines everything learned in a course.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "capstone-study-agent",
+  "subTitle": "Capstone: build your own AI study assistant"
+ },
+ {
   "term": "CCNA (Cisco Certified Network Associate)",
   "def": "a widely respected, vendor-specific networking certification.",
   "pathId": "02-networking",
@@ -1651,6 +1894,15 @@ const GLOSSARY = [
   "subTitle": "Digital forensics & IR"
  },
  {
+  "term": "Chain-of-thought",
+  "def": "asking the model to reason step by step before answering.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "step-by-step-thinking",
+  "subTitle": "Better reasoning: step by step, and one piece at a time"
+ },
+ {
   "term": "Champion recruiting pipeline",
   "def": "the organic path from demonstrated Champion engagement into a formal AppSec career transition.",
   "pathId": "22-devsecops-appsec",
@@ -1658,6 +1910,33 @@ const GLOSSARY = [
   "pathTitle": "DevSecOps & AppSec Program",
   "subId": "security-champions-programs",
   "subTitle": "Security Champions Programs"
+ },
+ {
+  "term": "Chatbot / AI assistant",
+  "def": "a generative AI you talk to by typing or speaking, such as Claude or ChatGPT.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-ai",
+  "subTitle": "What is AI? A plain-English start"
+ },
+ {
+  "term": "ChatGPT",
+  "def": "OpenAI's chat app built on GPT models.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-chatgpt",
+  "subTitle": "Meet ChatGPT: OpenAI, GPT models and the app"
+ },
+ {
+  "term": "Chat history reference",
+  "def": "ChatGPT drawing on past chats to personalise answers.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-projects-memory",
+  "subTitle": "ChatGPT personalisation, memory and Projects"
  },
  {
   "term": "Check-then-act flaw",
@@ -1759,6 +2038,15 @@ const GLOSSARY = [
   "subTitle": "Certifications that actually help"
  },
  {
+  "term": "Clarifying questions",
+  "def": "questions the AI asks you to fill in missing context.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "step-by-step-thinking",
+  "subTitle": "Better reasoning: step by step, and one piece at a time"
+ },
+ {
   "term": "Class",
   "def": "a blueprint for creating objects that bundle data and behavior together.",
   "pathId": "04-python",
@@ -1766,6 +2054,24 @@ const GLOSSARY = [
   "pathTitle": "Programming & Python",
   "subId": "object-oriented-python-basics",
   "subTitle": "Object-oriented Python basics"
+ },
+ {
+  "term": "Claude Code",
+  "def": "Anthropic's agentic coding tool that reads, edits and runs code with your permission.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-code-basics",
+  "subTitle": "Claude Code: your first AI coding agent"
+ },
+ {
+  "term": "CLAUDE.md",
+  "def": "a file of lasting instructions for a project.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-code-basics",
+  "subTitle": "Claude Code: your first AI coding agent"
  },
  {
   "term": "Cleanup",
@@ -1874,6 +2180,24 @@ const GLOSSARY = [
   "pathTitle": "Malware & Reverse Engineering",
   "subId": "static-analysis-deep-dive",
   "subTitle": "Static Analysis Deep Dive"
+ },
+ {
+  "term": "Codex",
+  "def": "OpenAI's AI coding agent.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "codex-basics",
+  "subTitle": "Codex: OpenAI's coding agent"
+ },
+ {
+  "term": "Codex CLI",
+  "def": "the terminal version of Codex.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "codex-basics",
+  "subTitle": "Codex: OpenAI's coding agent"
  },
  {
   "term": "Coding agent",
@@ -2173,6 +2497,15 @@ const GLOSSARY = [
   "subTitle": "Python for network scripting"
  },
  {
+  "term": "Connector",
+  "def": "a link between Claude and another app or service.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-research-tools",
+  "subTitle": "Claude's tools: files, web search, Research, connectors and skills"
+ },
+ {
   "term": "Consensus mechanism",
   "def": "the method a decentralized network uses to agree on transaction order and validity (e.g., Proof of Work, Proof of Stake).",
   "pathId": "06-crypto-fundamentals",
@@ -2200,6 +2533,15 @@ const GLOSSARY = [
   "subTitle": "Browser DevTools"
  },
  {
+  "term": "Constitution",
+  "def": "the written principles Anthropic uses to shape Claude's behaviour.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-claude",
+  "subTitle": "Meet Claude: models, apps and how to choose"
+ },
+ {
   "term": "Constitutional AI",
   "def": "an alignment approach aiming for more robust, generalisable safety reasoning.",
   "pathId": "18-ai-security",
@@ -2216,6 +2558,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "jailbreak-defenses-and-guardrails",
   "subTitle": "Jailbreak Defenses & Guardrails"
+ },
+ {
+  "term": "Constraints",
+  "def": "rules and limits the answer must follow.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-recipe",
+  "subTitle": "What a prompt is: the six-ingredient recipe"
  },
  {
   "term": "Container",
@@ -2290,6 +2641,24 @@ const GLOSSARY = [
   "subTitle": "Content Security Policy basics"
  },
  {
+  "term": "Context",
+  "def": "all the text the model looks at for the current reply.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tokens-and-context",
+  "subTitle": "Tokens and the context window"
+ },
+ {
+  "term": "Context",
+  "def": "background about you, your audience and your goal.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-recipe",
+  "subTitle": "What a prompt is: the six-ingredient recipe"
+ },
+ {
   "term": "Context window",
   "def": "the complete set of text (instructions, history, current input) fed into the model for a single generation.",
   "pathId": "18-ai-security",
@@ -2306,6 +2675,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "transformer-architecture-deep-dive",
   "subTitle": "Transformer Architecture, Deep Dive"
+ },
+ {
+  "term": "Context window",
+  "def": "the maximum amount of context, measured in tokens.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tokens-and-context",
+  "subTitle": "Tokens and the context window"
  },
  {
   "term": "Continuous monitoring",
@@ -2396,6 +2774,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "iiot-cloud-convergence",
   "subTitle": "IIoT & Cloud Convergence"
+ },
+ {
+  "term": "Conversation starters",
+  "def": "suggested first messages shown to users.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "custom-gpts",
+  "subTitle": "Custom GPTs: build your own study assistant"
  },
  {
   "term": "Cookie",
@@ -2560,6 +2947,15 @@ const GLOSSARY = [
   "subTitle": "Linux Cron & Scheduling"
  },
  {
+  "term": "Cross-checking",
+  "def": "asking more than one assistant to catch errors.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "choosing-ai-tools",
+  "subTitle": "Claude, ChatGPT and friends: choosing the right AI for the job"
+ },
+ {
   "term": "Cross-functional ownership",
   "def": "explicit, shared accountability across teams (identity, network, endpoint, cloud) for a program that no single team fully controls",
   "pathId": "24-zero-trust",
@@ -2686,6 +3082,33 @@ const GLOSSARY = [
   "subTitle": "Elliptic Curve Cryptography"
  },
  {
+  "term": "Custom GPT",
+  "def": "a version of ChatGPT configured for one job, which can be shared.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "custom-gpts",
+  "subTitle": "Custom GPTs: build your own study assistant"
+ },
+ {
+  "term": "Custom instructions",
+  "def": "saved information and response preferences ChatGPT uses in every chat.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-projects-memory",
+  "subTitle": "ChatGPT personalisation, memory and Projects"
+ },
+ {
+  "term": "Custom instructions / preferences",
+  "def": "saved settings that add your preferences to every chat.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-templates",
+  "subTitle": "Your prompt toolkit: templates for everyday tasks"
+ },
+ {
   "term": "CVE (Common Vulnerabilities and Exposures)",
   "def": "a standardized, unique identifier for a specific publicly known vulnerability.",
   "pathId": "10-fundamentals",
@@ -2776,6 +3199,15 @@ const GLOSSARY = [
   "subTitle": "What is cybersecurity?"
  },
  {
+  "term": "Data analysis",
+  "def": "ChatGPT writing and running code on uploaded files.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-tools",
+  "subTitle": "ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents"
+ },
+ {
   "term": "Data broker",
   "def": "a company that aggregates and sells personal information, often compiled from public records.",
   "pathId": "09-digital-privacy",
@@ -2801,6 +3233,15 @@ const GLOSSARY = [
   "pathTitle": "Zero Trust Architecture",
   "subId": "zero-trust-data-security",
   "subTitle": "Data-Centric Zero Trust"
+ },
+ {
+  "term": "Data controls",
+  "def": "ChatGPT settings for training, export and deletion of your data.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-chatgpt",
+  "subTitle": "Meet ChatGPT: OpenAI, GPT models and the app"
  },
  {
   "term": "Data exfiltration via markdown rendering",
@@ -2891,6 +3332,33 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "deepfakes-ai-social-engineering",
   "subTitle": "Deepfakes & AI-Powered Social Engineering"
+ },
+ {
+  "term": "Deepfake",
+  "def": "AI-generated fake video, image or audio of a real person.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "using-ai-safely",
+  "subTitle": "Using AI safely: privacy, honesty and good habits"
+ },
+ {
+  "term": "Deep learning",
+  "def": "machine learning using neural networks with many layers.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "kinds-of-ai",
+  "subTitle": "The kinds of AI, from spam filters to chatbots"
+ },
+ {
+  "term": "Deep research",
+  "def": "a multi-step mode that writes a long, cited report.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-tools",
+  "subTitle": "ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents"
  },
  {
   "term": "Default-deny",
@@ -3019,6 +3487,15 @@ const GLOSSARY = [
   "subTitle": "Deleting Your Digital Footprint"
  },
  {
+  "term": "Delimiters",
+  "def": "markers such as `\"\"\"` or `<article>` tags that separate instructions from pasted material.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-recipe",
+  "subTitle": "What a prompt is: the six-ingredient recipe"
+ },
+ {
   "term": "Deny by default",
   "def": "requiring explicit authorization rather than assuming access unless denied.",
   "pathId": "11-web-security",
@@ -3145,6 +3622,15 @@ const GLOSSARY = [
   "subTitle": "Dictionaries & sets"
  },
  {
+  "term": "Diff",
+  "def": "a view of exactly which lines were removed and added.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "codex-basics",
+  "subTitle": "Codex: OpenAI's coding agent"
+ },
+ {
   "term": "Differential privacy",
   "def": "a mathematical guarantee, achieved by adding calibrated noise, that limits how much any single record can affect a model or result",
   "pathId": "18-ai-security",
@@ -3199,6 +3685,15 @@ const GLOSSARY = [
   "subTitle": "Asymmetric Encryption"
  },
  {
+  "term": "Diligence",
+  "def": "taking responsibility for and being honest about how you used AI.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-study-buddy",
+  "subTitle": "AI as your study buddy (without cheating yourself)"
+ },
+ {
   "term": "Directive-based authorization",
   "def": "declaring access requirements directly in the GraphQL schema using custom directives, rather than scattering checks across resolver code.",
   "pathId": "21-api-security",
@@ -3242,6 +3737,15 @@ const GLOSSARY = [
   "pathTitle": "Cybersecurity Fundamentals",
   "subId": "business-continuity-disaster-recovery",
   "subTitle": "Business Continuity & Disaster Recovery"
+ },
+ {
+  "term": "Discernment",
+  "def": "judging whether AI output and reasoning are actually good.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "fixing-bad-answers",
+  "subTitle": "Fixing bad answers: follow-ups, critique and refine"
  },
  {
   "term": "Dispatcher loop",
@@ -3919,6 +4423,15 @@ const GLOSSARY = [
   "subTitle": "Writing Secure Python Code"
  },
  {
+  "term": "Evaluation (eval)",
+  "def": "a set of test cases and grading method for an AI system.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "multi-agent-and-evals",
+  "subTitle": "Teams of agents, and testing whether they work"
+ },
+ {
   "term": "Evaluation set",
   "def": "a fixed collection of cases with known correct answers, used to measure an AI workflow's accuracy",
   "pathId": "18-ai-security",
@@ -4171,6 +4684,15 @@ const GLOSSARY = [
   "subTitle": "Malware Triage Methodology"
  },
  {
+  "term": "Feature",
+  "def": "a measurable detail the model looks at, such as length or colour.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-machines-learn",
+  "subTitle": "How machines learn from examples"
+ },
+ {
   "term": "Featured section",
   "def": "a pinned area for showcasing top portfolio pieces directly on a profile, above the normal scroll.",
   "pathId": "20-career-prep",
@@ -4214,6 +4736,15 @@ const GLOSSARY = [
   "pathTitle": "Computer Basics & Security Mindset",
   "subId": "how-to-learn-tech",
   "subTitle": "How to learn tech effectively"
+ },
+ {
+  "term": "Feynman technique",
+  "def": "learning by explaining a topic simply to someone else.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-study-buddy",
+  "subTitle": "AI as your study buddy (without cheating yourself)"
  },
  {
   "term": "FIDO2 / TOTP / SMS MFA",
@@ -4297,6 +4828,15 @@ const GLOSSARY = [
   "subTitle": "Files & folders"
  },
  {
+  "term": "Fine-tuning",
+  "def": "extra training on examples of the behaviour you want.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-chatbots-write",
+  "subTitle": "How a chatbot writes: one word at a time"
+ },
+ {
   "term": "Firewall",
   "def": "a device or software that inspects traffic and allows or blocks it based on defined rules.",
   "pathId": "02-networking",
@@ -4369,6 +4909,24 @@ const GLOSSARY = [
   "subTitle": "Network Forensics Basics"
  },
  {
+  "term": "Follow-up",
+  "def": "a message that steers the previous answer.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "your-first-ai-chat",
+  "subTitle": "Your first AI chat: a guided tour"
+ },
+ {
+  "term": "Follow-up",
+  "def": "a message that steers the previous answer.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "fixing-bad-answers",
+  "subTitle": "Fixing bad answers: follow-ups, critique and refine"
+ },
+ {
   "term": "`for` loop",
   "def": "repeat for each item.",
   "pathId": "04-python",
@@ -4376,6 +4934,15 @@ const GLOSSARY = [
   "pathTitle": "Programming & Python",
   "subId": "loops",
   "subTitle": "Loops: repeat things"
+ },
+ {
+  "term": "Format",
+  "def": "the shape and length of the answer.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-recipe",
+  "subTitle": "What a prompt is: the six-ingredient recipe"
  },
  {
   "term": "Forward secrecy",
@@ -4558,6 +5125,15 @@ const GLOSSARY = [
   "subTitle": "AI Regulation & Frameworks"
  },
  {
+  "term": "Generative AI",
+  "def": "AI that creates new content such as text, images, audio or code.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-ai",
+  "subTitle": "What is AI? A plain-English start"
+ },
+ {
   "term": "Get-out-of-jail letter",
   "def": "an authorization document a tester carries to prove legitimate engagement if testing activity triggers a security response.",
   "pathId": "14-ethical-hacking",
@@ -4621,6 +5197,15 @@ const GLOSSARY = [
   "subTitle": "OT/ICS Careers & Certifications"
  },
  {
+  "term": "Git",
+  "def": "a tool that saves snapshots of code so changes can be reviewed and undone.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-code-basics",
+  "subTitle": "Claude Code: your first AI coding agent"
+ },
+ {
   "term": "`.gitignore`",
   "def": "a file listing paths Git should never track (secrets, build artifacts, local config).",
   "pathId": "20-career-prep",
@@ -4682,6 +5267,24 @@ const GLOSSARY = [
   "pathTitle": "GRC & Compliance",
   "subId": "nist-csf-overview",
   "subTitle": "NIST Cybersecurity Framework Overview"
+ },
+ {
+  "term": "GPT",
+  "def": "OpenAI's family of language models.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-chatgpt",
+  "subTitle": "Meet ChatGPT: OpenAI, GPT models and the app"
+ },
+ {
+  "term": "GPT store",
+  "def": "the directory of public GPTs.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "custom-gpts",
+  "subTitle": "Custom GPTs: build your own study assistant"
  },
  {
   "term": "Grading methodology",
@@ -4828,6 +5431,15 @@ const GLOSSARY = [
   "subTitle": "Linux privesc tools, deep dive"
  },
  {
+  "term": "Guardrail",
+  "def": "a limit or check that keeps an agent safe, such as a maximum number of steps.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "build-simple-agent",
+  "subTitle": "Build a simple agent in Python"
+ },
+ {
   "term": "Guest Additions",
   "def": "VirtualBox add-ons for smooth display, clipboard, and shared folders.",
   "pathId": "03-linux",
@@ -4862,6 +5474,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "why-ai-security",
   "subTitle": "Why AI security is new"
+ },
+ {
+  "term": "Hallucination",
+  "def": "a false statement an AI presents as true.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "why-ai-makes-mistakes",
+  "subTitle": "Why AI makes things up, and how to check it"
  },
  {
   "term": "Handshake capture",
@@ -5006,6 +5627,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "ai-regulation-frameworks",
   "subTitle": "AI Regulation & Frameworks"
+ },
+ {
+  "term": "High-stakes question",
+  "def": "one where a wrong answer could cause real harm or cost.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "why-ai-makes-mistakes",
+  "subTitle": "Why AI makes things up, and how to check it"
  },
  {
   "term": "HIPAA / GDPR",
@@ -5224,6 +5854,15 @@ const GLOSSARY = [
   "subTitle": "LLMs in the SOC: Using AI for Defence"
  },
  {
+  "term": "Human in the loop",
+  "def": "requiring a person to approve important actions.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "agent-safety",
+  "subTitle": "Keeping agents safe: permissions, injection and human control"
+ },
+ {
   "term": "Hunting hypothesis",
   "def": "a specific, falsifiable statement about a possible attacker technique, tested against actual log data.",
   "pathId": "16-advanced",
@@ -5249,6 +5888,15 @@ const GLOSSARY = [
   "pathTitle": "Malware & Reverse Engineering",
   "subId": "malware-families-deep-dive",
   "subTitle": "Malware Families Deep Dive"
+ },
+ {
+  "term": "Hype",
+  "def": "exaggerated claims; test before you believe.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-next-steps",
+  "subTitle": "What's next: certificates, careers and staying current"
  },
  {
   "term": "Hyper-V",
@@ -5584,6 +6232,15 @@ const GLOSSARY = [
   "subTitle": "The Purdue Model: Segmenting IT from OT"
  },
  {
+  "term": "Inference",
+  "def": "using a trained model to answer a new question.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-machines-learn",
+  "subTitle": "How machines learn from examples"
+ },
+ {
   "term": "Info.plist",
   "def": "iOS's app manifest/configuration file, roughly analogous to AndroidManifest.xml.",
   "pathId": "13-mobile-security",
@@ -5656,6 +6313,15 @@ const GLOSSARY = [
   "subTitle": "Multi-Agent Systems & A2A Security"
  },
  {
+  "term": "input",
+  "def": "the user's message or messages in the Responses API.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "openai-api-first-steps",
+  "subTitle": "The OpenAI API: your first GPT program, and how it compares"
+ },
+ {
   "term": "Input/output classifiers",
   "def": "separate models screening prompts before processing or responses before display, independent of the main model's own judgment.",
   "pathId": "18-ai-security",
@@ -5717,6 +6383,24 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "prompt-injection",
   "subTitle": "Prompt injection"
+ },
+ {
+  "term": "Instructions",
+  "def": "the GPT's system prompt: role, rules and style.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "custom-gpts",
+  "subTitle": "Custom GPTs: build your own study assistant"
+ },
+ {
+  "term": "instructions",
+  "def": "the OpenAI parameter for role and rules (Claude's `system`).",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "openai-api-first-steps",
+  "subTitle": "The OpenAI API: your first GPT program, and how it compares"
  },
  {
   "term": "Integrity",
@@ -6007,6 +6691,15 @@ const GLOSSARY = [
   "subTitle": "APIs & JSON"
  },
  {
+  "term": "JSON Schema",
+  "def": "a standard way to describe the shape of data, used for tool inputs.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tool-calling",
+  "subTitle": "Tool calling: how AI uses tools"
+ },
+ {
   "term": "Jump host / bastion host",
   "def": "a single, tightly controlled and monitored system that all remote or vendor access must pass through",
   "pathId": "25-ot-ics-security",
@@ -6205,6 +6898,33 @@ const GLOSSARY = [
   "subTitle": "AI Incident Response"
  },
  {
+  "term": "Knowledge",
+  "def": "files a GPT can search and use in answers.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "custom-gpts",
+  "subTitle": "Custom GPTs: build your own study assistant"
+ },
+ {
+  "term": "Knowledge cutoff",
+  "def": "the date the model's training data ends.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-machines-learn",
+  "subTitle": "How machines learn from examples"
+ },
+ {
+  "term": "Knowledge cutoff",
+  "def": "the date after which the model has no training data.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "why-ai-makes-mistakes",
+  "subTitle": "Why AI makes things up, and how to check it"
+ },
+ {
   "term": "Kubernetes RBAC",
   "def": "the cluster-level, Kubernetes-native access control system, analogous to cloud IAM.",
   "pathId": "16-advanced",
@@ -6212,6 +6932,15 @@ const GLOSSARY = [
   "pathTitle": "Advanced Cyber Topics",
   "subId": "containers-k8s",
   "subTitle": "Containers & Kubernetes"
+ },
+ {
+  "term": "Label",
+  "def": "the correct answer attached to a training example.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-machines-learn",
+  "subTitle": "How machines learn from examples"
  },
  {
   "term": "Landing zone",
@@ -6230,6 +6959,15 @@ const GLOSSARY = [
   "pathTitle": "Programming & Python",
   "subId": "what-is-programming",
   "subTitle": "What is programming?"
+ },
+ {
+  "term": "Large language model (LLM)",
+  "def": "a generative AI model trained on huge amounts of text.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "kinds-of-ai",
+  "subTitle": "The kinds of AI, from spam filters to chatbots"
  },
  {
   "term": "Lateral move",
@@ -6277,6 +7015,15 @@ const GLOSSARY = [
   "subTitle": "What is Zero Trust?"
  },
  {
+  "term": "Leaderboard",
+  "def": "a public ranking of models on standard tests; useful but quickly out of date.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "choosing-ai-tools",
+  "subTitle": "Claude, ChatGPT and friends: choosing the right AI for the job"
+ },
+ {
   "term": "Least privilege",
   "def": "granting only the minimum access necessary for a given task",
   "pathId": "24-zero-trust",
@@ -6284,6 +7031,15 @@ const GLOSSARY = [
   "pathTitle": "Zero Trust Architecture",
   "subId": "what-is-zero-trust",
   "subTitle": "What is Zero Trust?"
+ },
+ {
+  "term": "Least privilege",
+  "def": "giving an agent only the access its task needs.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "agent-safety",
+  "subTitle": "Keeping agents safe: permissions, injection and human control"
  },
  {
   "term": "Least-privilege tool access",
@@ -6302,6 +7058,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "ot-ics-capstone-lab",
   "subTitle": "Capstone: Secure a Realistic Industrial Network"
+ },
+ {
+  "term": "Lethal trifecta",
+  "def": "private data + untrusted content + a way to send data out.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "agent-safety",
+  "subTitle": "Keeping agents safe: permissions, injection and human control"
  },
  {
   "term": "LFI (Local File Inclusion)",
@@ -6493,6 +7258,15 @@ const GLOSSARY = [
   "subTitle": "Windows Services & Task Manager, for Security"
  },
  {
+  "term": "Local vs. remote server",
+  "def": "running on your computer vs. over the internet.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "mcp-explained",
+  "subTitle": "MCP: the universal plug for AI tools"
+ },
+ {
   "term": "Location history",
   "def": "a persistent, often long-retained timeline of a device's past locations, frequently maintained at the account level rather than per-app.",
   "pathId": "09-digital-privacy",
@@ -6527,6 +7301,15 @@ const GLOSSARY = [
   "pathTitle": "Web Security & Hacking",
   "subId": "file-inclusion-lfi-rfi",
   "subTitle": "Local & Remote File Inclusion (LFI/RFI)"
+ },
+ {
+  "term": "Log triage",
+  "def": "reviewing logs or alerts to decide what needs attention.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-in-security-work",
+  "subTitle": "AI in cybersecurity: a learner's guide"
  },
  {
   "term": "LOLBins",
@@ -6572,6 +7355,15 @@ const GLOSSARY = [
   "pathTitle": "Operating Systems & Linux",
   "subId": "linux-hardening-checklist",
   "subTitle": "A Practical Linux Hardening Checklist"
+ },
+ {
+  "term": "Machine learning",
+  "def": "a way of building AI by learning patterns from examples instead of hand-written rules.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-ai",
+  "subTitle": "What is AI? A plain-English start"
  },
  {
   "term": "Magic bytes",
@@ -6736,6 +7528,42 @@ const GLOSSARY = [
   "subTitle": "NIST Cybersecurity Framework Overview"
  },
  {
+  "term": "MCP host",
+  "def": "the AI application that connects to servers.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "mcp-explained",
+  "subTitle": "MCP: the universal plug for AI tools"
+ },
+ {
+  "term": "MCP (Model Context Protocol)",
+  "def": "an open standard for connecting AI apps to tools and data.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-research-tools",
+  "subTitle": "Claude's tools: files, web search, Research, connectors and skills"
+ },
+ {
+  "term": "MCP (Model Context Protocol)",
+  "def": "an open standard for connecting AI apps to tools and data.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "mcp-explained",
+  "subTitle": "MCP: the universal plug for AI tools"
+ },
+ {
+  "term": "MCP server",
+  "def": "a program that offers tools, resources and prompts to AI apps.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "mcp-explained",
+  "subTitle": "MCP: the universal plug for AI tools"
+ },
+ {
   "term": "MDM (Mobile Device Management)",
   "def": "software for centrally enforcing security policy and managing a fleet of mobile devices.",
   "pathId": "13-mobile-security",
@@ -6772,6 +7600,24 @@ const GLOSSARY = [
   "subTitle": "ELF Format & Linux Malware"
  },
  {
+  "term": "Memory",
+  "def": "an app feature that saves notes about you and adds them to new chats.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tokens-and-context",
+  "subTitle": "Tokens and the context window"
+ },
+ {
+  "term": "Memory",
+  "def": "facts Claude saves from your chats to use later; viewable and editable.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-projects-memory",
+  "subTitle": "Claude Projects, preferences and memory"
+ },
+ {
   "term": "Memory forensics / Volatility",
   "def": "analysing volatile RAM contents, revealing evidence that never touches disk.",
   "pathId": "16-advanced",
@@ -6797,6 +7643,15 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "websocket-security",
   "subTitle": "WebSocket Security"
+ },
+ {
+  "term": "Messages API",
+  "def": "Claude's main API endpoint for sending conversations and getting replies.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-api-first-steps",
+  "subTitle": "The Claude API: your first program that talks to Claude"
  },
  {
   "term": "Metadata",
@@ -6943,6 +7798,15 @@ const GLOSSARY = [
   "subTitle": "Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems"
  },
  {
+  "term": "Model",
+  "def": "the learned pattern-finder that machine learning produces.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-ai",
+  "subTitle": "What is AI? A plain-English start"
+ },
+ {
   "term": "Model drift",
   "def": "a model's real-world behavior gradually diverging from its originally tested/approved state.",
   "pathId": "18-ai-security",
@@ -6970,6 +7834,15 @@ const GLOSSARY = [
   "subTitle": "LLM Attack Taxonomy"
  },
  {
+  "term": "Model family / tier",
+  "def": "Claude's versions by size and speed: Haiku, Sonnet, Opus and Fable.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-claude",
+  "subTitle": "Meet Claude: models, apps and how to choose"
+ },
+ {
   "term": "Model inventory",
   "def": "a centralized record of every LLM deployed across an organization and its associated data flows.",
   "pathId": "18-ai-security",
@@ -6995,6 +7868,24 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "poisoning-adv-ml",
   "subTitle": "Poisoning & adversarial ML"
+ },
+ {
+  "term": "Model picker",
+  "def": "the menu that chooses which AI model answers.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "your-first-ai-chat",
+  "subTitle": "Your first AI chat: a guided tour"
+ },
+ {
+  "term": "Model picker",
+  "def": "the menu where you choose which Claude model answers.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-claude",
+  "subTitle": "Meet Claude: models, apps and how to choose"
  },
  {
   "term": "Model provenance",
@@ -7094,6 +7985,24 @@ const GLOSSARY = [
   "pathTitle": "Bug Bounty",
   "subId": "hunting-idor",
   "subTitle": "Hunting IDOR"
+ },
+ {
+  "term": "Multi-agent system",
+  "def": "several agents working together on one task.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "multi-agent-and-evals",
+  "subTitle": "Teams of agents, and testing whether they work"
+ },
+ {
+  "term": "Multimodal",
+  "def": "able to work with more than one type of input or output, such as text, images and audio.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "kinds-of-ai",
+  "subTitle": "The kinds of AI, from spam filters to chatbots"
  },
  {
   "term": "Mutual TLS (mTLS)",
@@ -7240,6 +8149,24 @@ const GLOSSARY = [
   "subTitle": "Why network security matters"
  },
  {
+  "term": "Neural network",
+  "def": "a web of simple connected maths units that learns by adjusting connection strengths.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "kinds-of-ai",
+  "subTitle": "The kinds of AI, from spam filters to chatbots"
+ },
+ {
+  "term": "New chat",
+  "def": "a conversation that starts with an empty context.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "your-first-ai-chat",
+  "subTitle": "Your first AI chat: a guided tour"
+ },
+ {
   "term": "Newman",
   "def": "Postman's command-line runner, enabling collections to run automatically in CI/CD pipelines.",
   "pathId": "21-api-security",
@@ -7247,6 +8174,15 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "api-documentation-and-postman-workflows",
   "subTitle": "API Documentation & Postman Workflows"
+ },
+ {
+  "term": "Next-word (next-token) prediction",
+  "def": "how a language model writes, one piece at a time.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-chatbots-write",
+  "subTitle": "How a chatbot writes: one word at a time"
  },
  {
   "term": "NGFW / WAF",
@@ -7519,6 +8455,15 @@ const GLOSSARY = [
   "subTitle": "Control Flow Obfuscation, Deep Dive"
  },
  {
+  "term": "OpenAI",
+  "def": "the company that makes ChatGPT and the GPT models.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-chatgpt",
+  "subTitle": "Meet ChatGPT: OpenAI, GPT models and the app"
+ },
+ {
   "term": "OpenAPI import",
   "def": "automatically generating a complete request collection directly from an API's OpenAPI specification.",
   "pathId": "21-api-security",
@@ -7562,6 +8507,15 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "oauth2-and-oidc-deep-dive",
   "subTitle": "OAuth2 & OIDC, Deep Dive"
+ },
+ {
+  "term": "Open model",
+  "def": "a model whose weights are released so it can be run on your own hardware.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "choosing-ai-tools",
+  "subTitle": "Claude, ChatGPT and friends: choosing the right AI for the job"
  },
  {
   "term": "Open network",
@@ -7643,6 +8597,24 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "ai-red-teaming-tools",
   "subTitle": "AI Red Teaming Tools: garak, PyRIT & promptfoo"
+ },
+ {
+  "term": "Orchestrator",
+  "def": "a model that splits a job and hands parts to other models.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-an-agent",
+  "subTitle": "What is an AI agent?"
+ },
+ {
+  "term": "Orchestrator / lead agent",
+  "def": "the agent that plans, delegates and combines results.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "multi-agent-and-evals",
+  "subTitle": "Teams of agents, and testing whether they work"
  },
  {
   "term": "Organizational ceiling",
@@ -7744,6 +8716,15 @@ const GLOSSARY = [
   "subTitle": "Cross-Site Scripting"
  },
  {
+  "term": "Output format",
+  "def": "the shape of the answer: table, bullets, email, JSON and so on.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "examples-and-format",
+  "subTitle": "Show, don't just tell: examples and output formats"
+ },
+ {
   "term": "Output moderation",
   "def": "an independent check on a model's response before it reaches a user or triggers an action.",
   "pathId": "18-ai-security",
@@ -7751,6 +8732,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "securing-llm-apps",
   "subTitle": "Securing LLM Applications"
+ },
+ {
+  "term": "output_text",
+  "def": "an SDK shortcut to a response's text.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "openai-api-first-steps",
+  "subTitle": "The OpenAI API: your first GPT program, and how it compares"
  },
  {
   "term": "Over-fetching",
@@ -7949,6 +8939,15 @@ const GLOSSARY = [
   "pathTitle": "Web Security & Hacking",
   "subId": "sqli",
   "subTitle": "SQL Injection"
+ },
+ {
+  "term": "Parameters",
+  "def": "the adjustable connection strengths inside a model; big chatbots have billions.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "kinds-of-ai",
+  "subTitle": "The kinds of AI, from spam filters to chatbots"
  },
  {
   "term": "Parkerian Hexad",
@@ -8176,6 +9175,15 @@ const GLOSSARY = [
   "subTitle": "What is Zero Trust?"
  },
  {
+  "term": "Permission request",
+  "def": "Claude asking before it edits files or runs a command.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-code-basics",
+  "subTitle": "Claude Code: your first AI coding agent"
+ },
+ {
   "term": "Persisted query",
   "def": "a pre-registered, allow-listed query the client references by ID instead of sending arbitrary query text",
   "pathId": "21-api-security",
@@ -8201,6 +9209,15 @@ const GLOSSARY = [
   "pathTitle": "Windows Security Basics",
   "subId": "recognizing-windows-compromise",
   "subTitle": "Recognizing a Compromised Windows Machine"
+ },
+ {
+  "term": "Personality",
+  "def": "a preset tone for ChatGPT's replies.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-projects-memory",
+  "subTitle": "ChatGPT personalisation, memory and Projects"
  },
  {
   "term": "Personal toolkit",
@@ -8356,6 +9373,15 @@ const GLOSSARY = [
   "subTitle": "Pivoting & Tunneling"
  },
  {
+  "term": "Placeholder",
+  "def": "a stand-in like [NAME] that replaces private details.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "using-ai-safely",
+  "subTitle": "Using AI safely: privacy, honesty and good habits"
+ },
+ {
   "term": "Plaintext / ciphertext",
   "def": "readable original data, and its encrypted, unreadable form.",
   "pathId": "06-crypto-fundamentals",
@@ -8363,6 +9389,15 @@ const GLOSSARY = [
   "pathTitle": "Cryptography Fundamentals",
   "subId": "what-is-cryptography",
   "subTitle": "What is cryptography?"
+ },
+ {
+  "term": "Plan mode",
+  "def": "a read-only mode where Claude proposes a plan before changing anything.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-code-basics",
+  "subTitle": "Claude Code: your first AI coding agent"
  },
  {
   "term": "PLC (Programmable Logic Controller)",
@@ -8471,6 +9506,24 @@ const GLOSSARY = [
   "pathTitle": "Networking Fundamentals",
   "subId": "ports",
   "subTitle": "Ports: the doors"
+ },
+ {
+  "term": "Portfolio",
+  "def": "a collection of real work that shows your skills.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-next-steps",
+  "subTitle": "What's next: certificates, careers and staying current"
+ },
+ {
+  "term": "Portfolio evidence",
+  "def": "work you can show others to prove a skill.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "capstone-study-agent",
+  "subTitle": "Capstone: build your own AI study assistant"
  },
  {
   "term": "Portfolio project",
@@ -8588,6 +9641,15 @@ const GLOSSARY = [
   "pathTitle": "Cybersecurity Fundamentals",
   "subId": "phishing",
   "subTitle": "Phishing & social eng."
+ },
+ {
+  "term": "Pre-training",
+  "def": "the first, huge training stage on general text.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-chatbots-write",
+  "subTitle": "How a chatbot writes: one word at a time"
  },
  {
   "term": "Preventive / detective / corrective / deterrent controls",
@@ -8725,6 +9787,15 @@ const GLOSSARY = [
   "subTitle": "Why AI security is new"
  },
  {
+  "term": "Probability",
+  "def": "how likely the model thinks each possible next piece is.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-chatbots-write",
+  "subTitle": "How a chatbot writes: one word at a time"
+ },
+ {
   "term": "Probe",
   "def": "in garak, a module that sends prompts for one attack technique",
   "pathId": "18-ai-security",
@@ -8788,6 +9859,15 @@ const GLOSSARY = [
   "subTitle": "Writing Technical Blog Posts"
  },
  {
+  "term": "Profile preferences",
+  "def": "lasting information about you added to every chat.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-projects-memory",
+  "subTitle": "Claude Projects, preferences and memory"
+ },
+ {
   "term": "Profile README",
   "def": "a special GitHub repo (named after your username) that renders on your profile page.",
   "pathId": "20-career-prep",
@@ -8806,6 +9886,42 @@ const GLOSSARY = [
   "subTitle": "What is programming?"
  },
  {
+  "term": "Project",
+  "def": "a workspace in Claude or ChatGPT with its own instructions and files.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-templates",
+  "subTitle": "Your prompt toolkit: templates for everyday tasks"
+ },
+ {
+  "term": "Project",
+  "def": "a workspace with its own instructions, files, chats and memory.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-projects-memory",
+  "subTitle": "Claude Projects, preferences and memory"
+ },
+ {
+  "term": "Project",
+  "def": "a workspace with its own instructions, files and chats.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-projects-memory",
+  "subTitle": "ChatGPT personalisation, memory and Projects"
+ },
+ {
+  "term": "Project knowledge",
+  "def": "files Claude can read in every chat of a Project.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-projects-memory",
+  "subTitle": "Claude Projects, preferences and memory"
+ },
+ {
   "term": "Prompt",
   "def": "the `user@host:path$` line waiting for input.",
   "pathId": "03-linux",
@@ -8813,6 +9929,24 @@ const GLOSSARY = [
   "pathTitle": "Operating Systems & Linux",
   "subId": "terminal-basics",
   "subTitle": "Meet the terminal"
+ },
+ {
+  "term": "Prompt",
+  "def": "the instructions and material you give an AI.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-recipe",
+  "subTitle": "What a prompt is: the six-ingredient recipe"
+ },
+ {
+  "term": "Prompt chaining",
+  "def": "splitting a big task into a sequence of smaller prompts.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "step-by-step-thinking",
+  "subTitle": "Better reasoning: step by step, and one piece at a time"
  },
  {
   "term": "Prompt hardening",
@@ -8833,6 +9967,15 @@ const GLOSSARY = [
   "subTitle": "Prompt injection"
  },
  {
+  "term": "Prompt injection",
+  "def": "hidden or malicious instructions in content an AI reads.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "agent-safety",
+  "subTitle": "Keeping agents safe: permissions, injection and human control"
+ },
+ {
   "term": "Prompt leaking",
   "def": "extracting a model's own system prompt/instructions rather than harmful content.",
   "pathId": "18-ai-security",
@@ -8840,6 +9983,24 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "jailbreaks",
   "subTitle": "Jailbreaks & bypasses"
+ },
+ {
+  "term": "Prompt library",
+  "def": "your personal collection of prompts that work.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-templates",
+  "subTitle": "Your prompt toolkit: templates for everyday tasks"
+ },
+ {
+  "term": "Prompt template",
+  "def": "a reusable prompt with blanks to fill in.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-templates",
+  "subTitle": "Your prompt toolkit: templates for everyday tasks"
  },
  {
   "term": "Proof of Concept (PoC)",
@@ -8993,6 +10154,24 @@ const GLOSSARY = [
   "pathTitle": "Career Prep",
   "subId": "writing-technical-blog-posts",
   "subTitle": "Writing Technical Blog Posts"
+ },
+ {
+  "term": "Publish / share",
+  "def": "giving others a link to use an Artifact.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-artifacts",
+  "subTitle": "Claude Artifacts: building documents, tools and apps in chat"
+ },
+ {
+  "term": "Pull request",
+  "def": "a proposed set of code changes for review before merging.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "codex-basics",
+  "subTitle": "Codex: OpenAI's coding agent"
  },
  {
   "term": "`pull_request_target`",
@@ -9283,6 +10462,15 @@ const GLOSSARY = [
   "subTitle": "Cross-Platform Mobile Security"
  },
  {
+  "term": "Reading level",
+  "def": "how simple or advanced the language should be.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "examples-and-format",
+  "subTitle": "Show, don't just tell: examples and output formats"
+ },
+ {
   "term": "README",
   "def": "the landing document explaining what a repo does, why, and how to use it.",
   "pathId": "20-career-prep",
@@ -9308,6 +10496,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "ai-incident-response",
   "subTitle": "AI Incident Response"
+ },
+ {
+  "term": "Reasoning / thinking mode",
+  "def": "a model working through steps before answering a hard question.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-chatbots-write",
+  "subTitle": "How a chatbot writes: one word at a time"
  },
  {
   "term": "Recon pipeline",
@@ -9382,6 +10579,15 @@ const GLOSSARY = [
   "subTitle": "LLM Red Teaming Playbooks"
  },
  {
+  "term": "Reference text",
+  "def": "material you provide for the AI to base its answer on.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "examples-and-format",
+  "subTitle": "Show, don't just tell: examples and output formats"
+ },
+ {
   "term": "Referral",
   "def": "an internal employee vouching for or forwarding a candidate, which meaningfully increases interview odds.",
   "pathId": "20-career-prep",
@@ -9434,6 +10640,24 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "broken-auth-jwt",
   "subTitle": "Broken Authentication & JWT Attacks"
+ },
+ {
+  "term": "Regenerate",
+  "def": "getting a fresh version of the same reply.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "fixing-bad-answers",
+  "subTitle": "Fixing bad answers: follow-ups, critique and refine"
+ },
+ {
+  "term": "Regenerate / retry",
+  "def": "ask for a fresh version of the last reply.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "your-first-ai-chat",
+  "subTitle": "Your first AI chat: a guided tour"
  },
  {
   "term": "Register",
@@ -9499,6 +10723,15 @@ const GLOSSARY = [
   "subTitle": "Files, folders & organizing yourself"
  },
  {
+  "term": "Release notes",
+  "def": "official lists of what changed in a product version.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-next-steps",
+  "subTitle": "What's next: certificates, careers and staying current"
+ },
+ {
   "term": "Remediation",
   "def": "the concrete fix that would close the vulnerability in a real system",
   "pathId": "19-ctf-challenges",
@@ -9506,6 +10739,15 @@ const GLOSSARY = [
   "pathTitle": "CTF Challenges",
   "subId": "ctf-writeup-template",
   "subTitle": "Solution Write-ups: The Template Every Good CTF Player Uses"
+ },
+ {
+  "term": "Remix",
+  "def": "making your own copy of someone else's shared Artifact to change it.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-artifacts",
+  "subTitle": "Claude Artifacts: building documents, tools and apps in chat"
  },
  {
   "term": "Repeater",
@@ -9625,6 +10867,15 @@ const GLOSSARY = [
   "subTitle": "Why Python for security"
  },
  {
+  "term": "Research",
+  "def": "a mode where Claude runs many searches and writes a cited report.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-research-tools",
+  "subTitle": "Claude's tools: files, web search, Research, connectors and skills"
+ },
+ {
   "term": "Residual risk",
   "def": "whatever risk remains after mitigations are applied, which is what a pentest should actually be checking",
   "pathId": "22-devsecops-appsec",
@@ -9661,6 +10912,33 @@ const GLOSSARY = [
   "subTitle": "GraphQL Security"
  },
  {
+  "term": "Resource",
+  "def": "data an MCP server lets the AI read.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "mcp-explained",
+  "subTitle": "MCP: the universal plug for AI tools"
+ },
+ {
+  "term": "Responses API",
+  "def": "OpenAI's main API for generating model responses.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "openai-api-first-steps",
+  "subTitle": "The OpenAI API: your first GPT program, and how it compares"
+ },
+ {
+  "term": "Responsible AI use",
+  "def": "using AI honestly, safely and with human judgement in charge.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-next-steps",
+  "subTitle": "What's next: certificates, careers and staying current"
+ },
+ {
   "term": "Responsible disclosure",
   "def": "reporting a discovered vulnerability to the affected organization through an official channel, rather than exploiting or publicizing it.",
   "pathId": "01-introduction",
@@ -9695,6 +10973,15 @@ const GLOSSARY = [
   "pathTitle": "Windows Security Basics",
   "subId": "windows-backup-and-recovery",
   "subTitle": "Windows Backup & Recovery"
+ },
+ {
+  "term": "Retrieval practice",
+  "def": "learning by recalling information from memory, for example in quizzes.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-study-buddy",
+  "subTitle": "AI as your study buddy (without cheating yourself)"
  },
  {
   "term": "`return` / parameters / default arguments",
@@ -9823,6 +11110,15 @@ const GLOSSARY = [
   "subTitle": "How LLMs actually work"
  },
  {
+  "term": "Role",
+  "def": "who you ask the AI to act as.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "prompt-recipe",
+  "subTitle": "What a prompt is: the six-ingredient recipe"
+ },
+ {
   "term": "Role-play/persona framing",
   "def": "attempting to create narrative distance from direct responsibility for harmful output.",
   "pathId": "18-ai-security",
@@ -9947,6 +11243,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "scada-ics-fundamentals",
   "subTitle": "SCADA & ICS Architecture Fundamentals"
+ },
+ {
+  "term": "Rubric",
+  "def": "the criteria used to grade an answer.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "multi-agent-and-evals",
+  "subTitle": "Teams of agents, and testing whether they work"
  },
  {
   "term": "Rules file",
@@ -10093,6 +11398,24 @@ const GLOSSARY = [
   "subTitle": "Malware analysis basics"
  },
  {
+  "term": "Sandbox",
+  "def": "a restricted environment where an agent's commands run.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "codex-basics",
+  "subTitle": "Codex: OpenAI's coding agent"
+ },
+ {
+  "term": "Sandbox",
+  "def": "a restricted environment where an agent's actions can't harm the real system.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "agent-safety",
+  "subTitle": "Keeping agents safe: permissions, injection and human control"
+ },
+ {
   "term": "Sandboxing",
   "def": "isolating each app's process and storage from every other app by default.",
   "pathId": "13-mobile-security",
@@ -10109,6 +11432,15 @@ const GLOSSARY = [
   "pathTitle": "DevSecOps & AppSec Program",
   "subId": "sast-dast-sca",
   "subTitle": "SAST, DAST & SCA — The Core Scanning Trio"
+ },
+ {
+  "term": "Saved memories",
+  "def": "specific facts ChatGPT keeps about you, viewable and deletable.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-projects-memory",
+  "subTitle": "ChatGPT personalisation, memory and Projects"
  },
  {
   "term": "SBOM (Software Bill of Materials)",
@@ -10237,6 +11569,15 @@ const GLOSSARY = [
   "subTitle": "What is a bug bounty?"
  },
  {
+  "term": "SDK",
+  "def": "an official library that makes calling the API easier from a programming language.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-api-first-steps",
+  "subTitle": "The Claude API: your first program that talks to Claude"
+ },
+ {
   "term": "SDLC",
   "def": "the software development lifecycle, from planning through maintenance",
   "pathId": "22-devsecops-appsec",
@@ -10244,6 +11585,15 @@ const GLOSSARY = [
   "pathTitle": "DevSecOps & AppSec Program",
   "subId": "what-is-devsecops",
   "subTitle": "AppSec and DevSecOps: Where to Start"
+ },
+ {
+  "term": "Search",
+  "def": "looking up live web pages with links to sources.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-tools",
+  "subTitle": "ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents"
  },
  {
   "term": "searchsploit",
@@ -10516,6 +11866,15 @@ const GLOSSARY = [
   "subTitle": "Mentorship & Imposter Syndrome"
  },
  {
+  "term": "Self-critique",
+  "def": "asking the AI to review and improve its own answer.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "fixing-bad-answers",
+  "subTitle": "Fixing bad answers: follow-ups, critique and refine"
+ },
+ {
   "term": "Separation of duties",
   "def": "requiring more than one person to complete a sensitive action, preventing any single insider from acting alone.",
   "pathId": "10-fundamentals",
@@ -10568,6 +11927,15 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "grpc-and-protobuf-security",
   "subTitle": "gRPC & Protobuf Security"
+ },
+ {
+  "term": "Server tool",
+  "def": "a tool the AI company runs for you, such as web search.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tool-calling",
+  "subTitle": "Tool calling: how AI uses tools"
  },
  {
   "term": "Service",
@@ -10948,6 +12316,15 @@ const GLOSSARY = [
   "subTitle": "AD persistence & detection"
  },
  {
+  "term": "Skill",
+  "def": "a packaged set of instructions and files that teaches Claude a task your way.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-research-tools",
+  "subTitle": "Claude's tools: files, web search, Research, connectors and skills"
+ },
+ {
   "term": "SLA",
   "def": "service level agreement for fixing findings by severity, e.g. \"critical findings fixed within 15 days\"",
   "pathId": "22-devsecops-appsec",
@@ -11119,6 +12496,15 @@ const GLOSSARY = [
   "subTitle": "Pivoting & Tunneling"
  },
  {
+  "term": "Socratic tutoring",
+  "def": "teaching by asking guiding questions.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-study-buddy",
+  "subTitle": "AI as your study buddy (without cheating yourself)"
+ },
+ {
   "term": "Software",
   "def": "instructions that tell hardware what to do.",
   "pathId": "00-fresher-basics",
@@ -11162,6 +12548,15 @@ const GLOSSARY = [
   "pathTitle": "How the Web Works",
   "subId": "html-css-js",
   "subTitle": "HTML, CSS & JavaScript"
+ },
+ {
+  "term": "Spaced practice",
+  "def": "reviewing material over increasing gaps of time.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "ai-study-buddy",
+  "subTitle": "AI as your study buddy (without cheating yourself)"
  },
  {
   "term": "Spaced repetition",
@@ -11216,6 +12611,15 @@ const GLOSSARY = [
   "pathTitle": "Advanced Cyber Topics",
   "subId": "specialise",
   "subTitle": "Advanced career paths"
+ },
+ {
+  "term": "Specification (spec)",
+  "def": "a clear written description of what a system must and must not do.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "capstone-study-agent",
+  "subTitle": "Capstone: build your own AI study assistant"
  },
  {
   "term": "`split` / `join`",
@@ -11398,6 +12802,15 @@ const GLOSSARY = [
   "subTitle": "Firewalls, VPNs, proxies"
  },
  {
+  "term": "Stateless",
+  "def": "the API keeps no memory between requests; your program sends the history.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-api-first-steps",
+  "subTitle": "The Claude API: your first program that talks to Claude"
+ },
+ {
   "term": "Statement of Applicability (SoA)",
   "def": "the document justifying which Annex A controls apply and which are excluded",
   "pathId": "23-grc-compliance",
@@ -11488,6 +12901,24 @@ const GLOSSARY = [
   "subTitle": "Identity as the New Perimeter"
  },
  {
+  "term": "Stop reason",
+  "def": "why Claude stopped writing a reply.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-api-first-steps",
+  "subTitle": "The Claude API: your first program that talks to Claude"
+ },
+ {
+  "term": "`stop_reason: \"tool_use\"`",
+  "def": "the model's signal that it wants a tool run.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "build-simple-agent",
+  "subTitle": "Build a simple agent in Python"
+ },
+ {
   "term": "Storage",
   "def": "slower, permanent memory (HDD or SSD).",
   "pathId": "00-fresher-basics",
@@ -11495,6 +12926,15 @@ const GLOSSARY = [
   "pathTitle": "Computer Basics & Security Mindset",
   "subId": "what-is-a-computer",
   "subTitle": "What is a computer really?"
+ },
+ {
+  "term": "Stored conversation",
+  "def": "a provider keeping conversation history so you can continue it by ID.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "openai-api-first-steps",
+  "subTitle": "The OpenAI API: your first GPT program, and how it compares"
  },
  {
   "term": "Stored XSS",
@@ -11549,6 +12989,42 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "llm-output-handling",
   "subTitle": "Improper Output Handling & Data Exfiltration"
+ },
+ {
+  "term": "Study mode",
+  "def": "a tutoring mode that guides you with questions and hints.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-tools",
+  "subTitle": "ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents"
+ },
+ {
+  "term": "Style",
+  "def": "a setting that changes how Claude writes.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-claude",
+  "subTitle": "Meet Claude: models, apps and how to choose"
+ },
+ {
+  "term": "Style",
+  "def": "a setting for how Claude writes.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-projects-memory",
+  "subTitle": "Claude Projects, preferences and memory"
+ },
+ {
+  "term": "Subagent / worker",
+  "def": "an agent given one focused part of the job.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "multi-agent-and-evals",
+  "subTitle": "Teams of agents, and testing whether they work"
  },
  {
   "term": "Subdomain",
@@ -11704,6 +13180,24 @@ const GLOSSARY = [
   "subTitle": "Switches & VLANs"
  },
  {
+  "term": "Sycophancy",
+  "def": "an AI's tendency to agree with the user even when the user is wrong.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "why-ai-makes-mistakes",
+  "subTitle": "Why AI makes things up, and how to check it"
+ },
+ {
+  "term": "Sycophancy",
+  "def": "an AI agreeing with you under pressure even when you are wrong.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "fixing-bad-answers",
+  "subTitle": "Fixing bad answers: follow-ups, critique and refine"
+ },
+ {
   "term": "Symmetric encryption",
   "def": "encryption where the same key both encrypts and decrypts.",
   "pathId": "06-crypto-fundamentals",
@@ -11810,6 +13304,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "ot-ics-careers-and-certifications",
   "subTitle": "OT/ICS Careers & Certifications"
+ },
+ {
+  "term": "System prompt",
+  "def": "instructions that apply across the conversation.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-api-first-steps",
+  "subTitle": "The Claude API: your first program that talks to Claude"
  },
  {
   "term": "Tab completion / history",
@@ -11929,6 +13432,15 @@ const GLOSSARY = [
   "subTitle": "Common tech scams for beginners"
  },
  {
+  "term": "Temperature",
+  "def": "a setting that controls how predictable or creative the word choices are.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-chatbots-write",
+  "subTitle": "How a chatbot writes: one word at a time"
+ },
+ {
   "term": "Template categories",
   "def": "cves/, exposures/, misconfiguration/, vulnerabilities/, takeovers/, default-logins/.",
   "pathId": "15-bug-bounty",
@@ -11938,6 +13450,42 @@ const GLOSSARY = [
   "subTitle": "Automation & nuclei"
  },
  {
+  "term": "Temporary chat",
+  "def": "a chat mode that is not saved to your history.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "using-ai-safely",
+  "subTitle": "Using AI safely: privacy, honesty and good habits"
+ },
+ {
+  "term": "Temporary chat",
+  "def": "a chat that isn't saved to your history.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "your-first-ai-chat",
+  "subTitle": "Your first AI chat: a guided tour"
+ },
+ {
+  "term": "Temporary Chat",
+  "def": "a ChatGPT chat that isn't saved to history, memory or training.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-chatgpt",
+  "subTitle": "Meet ChatGPT: OpenAI, GPT models and the app"
+ },
+ {
+  "term": "Temporary Chat",
+  "def": "a chat kept out of history, memory and training.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "chatgpt-projects-memory",
+  "subTitle": "ChatGPT personalisation, memory and Projects"
+ },
+ {
   "term": "Terminal / shell",
   "def": "the text interface for typing commands.",
   "pathId": "03-linux",
@@ -11945,6 +13493,15 @@ const GLOSSARY = [
   "pathTitle": "Operating Systems & Linux",
   "subId": "terminal-basics",
   "subTitle": "Meet the terminal"
+ },
+ {
+  "term": "Test case",
+  "def": "one input with a clear pass condition.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "capstone-study-agent",
+  "subTitle": "Capstone: build your own AI study assistant"
  },
  {
   "term": "TGT (Ticket Granting Ticket)",
@@ -11963,6 +13520,24 @@ const GLOSSARY = [
   "pathTitle": "Networking Fundamentals",
   "subId": "what-is-a-network",
   "subTitle": "What is a network?"
+ },
+ {
+  "term": "Thinking model",
+  "def": "a model option that reasons longer before answering.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "meet-chatgpt",
+  "subTitle": "Meet ChatGPT: OpenAI, GPT models and the app"
+ },
+ {
+  "term": "Thinking / reasoning mode",
+  "def": "a built-in setting that lets the model work through steps before replying.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "step-by-step-thinking",
+  "subTitle": "Better reasoning: step by step, and one piece at a time"
  },
  {
   "term": "Third-party cookie",
@@ -12100,6 +13675,42 @@ const GLOSSARY = [
   "subTitle": "How LLMs actually work"
  },
  {
+  "term": "Token",
+  "def": "a chunk of text (a word or part of a word) that a model reads and writes.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tokens-and-context",
+  "subTitle": "Tokens and the context window"
+ },
+ {
+  "term": "Tokenizer",
+  "def": "the tool that splits text into tokens; each model family has its own.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tokens-and-context",
+  "subTitle": "Tokens and the context window"
+ },
+ {
+  "term": "Tool",
+  "def": "a function an agent can ask to use, such as search, read a file or send a message.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-an-agent",
+  "subTitle": "What is an AI agent?"
+ },
+ {
+  "term": "Tool calling / function calling",
+  "def": "a model requesting that a program run a function with given inputs.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tool-calling",
+  "subTitle": "Tool calling: how AI uses tools"
+ },
+ {
   "term": "Tool-calling risk",
   "def": "the elevated severity a prompt injection carries when the LLM's output can trigger automated, consequential actions.",
   "pathId": "18-ai-security",
@@ -12107,6 +13718,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "ai-threat-modeling",
   "subTitle": "AI Threat Modeling"
+ },
+ {
+  "term": "Tool call (`tool_use`)",
+  "def": "the model's structured request to use a tool.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tool-calling",
+  "subTitle": "Tool calling: how AI uses tools"
  },
  {
   "term": "Tool consolidation",
@@ -12118,6 +13738,33 @@ const GLOSSARY = [
   "subTitle": "AppSec Tooling & Orchestration"
  },
  {
+  "term": "Tool definition",
+  "def": "a tool's name, description and input schema.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tool-calling",
+  "subTitle": "Tool calling: how AI uses tools"
+ },
+ {
+  "term": "Tool result",
+  "def": "the output your program sends back after running the tool.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "tool-calling",
+  "subTitle": "Tool calling: how AI uses tools"
+ },
+ {
+  "term": "Tool runner / agent SDK",
+  "def": "libraries that run the agent loop for you.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "build-simple-agent",
+  "subTitle": "Build a simple agent in Python"
+ },
+ {
   "term": "Tool sprawl",
   "def": "the accumulation of many disconnected security scanning tools, each with its own dashboard and finding format.",
   "pathId": "22-devsecops-appsec",
@@ -12125,6 +13772,15 @@ const GLOSSARY = [
   "pathTitle": "DevSecOps & AppSec Program",
   "subId": "appsec-tooling-and-orchestration",
   "subTitle": "AppSec Tooling & Orchestration"
+ },
+ {
+  "term": "`tool_use_id`",
+  "def": "the ID linking a tool result to the call it answers.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "build-simple-agent",
+  "subTitle": "Build a simple agent in Python"
  },
  {
   "term": "Tor",
@@ -12163,6 +13819,24 @@ const GLOSSARY = [
   "subTitle": "The bug-bounty career"
  },
  {
+  "term": "Training",
+  "def": "the repeated guess-check-adjust loop that builds a model from examples.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-machines-learn",
+  "subTitle": "How machines learn from examples"
+ },
+ {
+  "term": "Training data",
+  "def": "the examples a model learns from.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "how-machines-learn",
+  "subTitle": "How machines learn from examples"
+ },
+ {
   "term": "Training data extraction",
   "def": "getting a model to output text it memorised from its training data, word for word",
   "pathId": "18-ai-security",
@@ -12188,6 +13862,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "poisoning-adv-ml",
   "subTitle": "Poisoning & adversarial ML"
+ },
+ {
+  "term": "Training on user data",
+  "def": "when a company uses chats to improve future models; usually controlled in settings.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "using-ai-safely",
+  "subTitle": "Using AI safely: privacy, honesty and good habits"
  },
  {
   "term": "Transitive dependency",
@@ -12604,6 +14287,15 @@ const GLOSSARY = [
   "subTitle": "Why Python for security"
  },
  {
+  "term": "Verification",
+  "def": "checking a claim against a reliable, independent source.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "why-ai-makes-mistakes",
+  "subTitle": "Why AI makes things up, and how to check it"
+ },
+ {
   "term": "Verification evidence",
   "def": "a recorded test or review result tied to a requirement and version",
   "pathId": "22-devsecops-appsec",
@@ -12611,6 +14303,15 @@ const GLOSSARY = [
   "pathTitle": "DevSecOps & AppSec Program",
   "subId": "security-requirements-asvs",
   "subTitle": "Security Requirements with OWASP ASVS"
+ },
+ {
+  "term": "Version",
+  "def": "a saved state of an Artifact after each change.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-artifacts",
+  "subTitle": "Claude Artifacts: building documents, tools and apps in chat"
  },
  {
   "term": "Versioning",
@@ -12737,6 +14438,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "deepfakes-ai-social-engineering",
   "subTitle": "Deepfakes & AI-Powered Social Engineering"
+ },
+ {
+  "term": "Voice cloning",
+  "def": "using AI to imitate a specific person's voice.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "using-ai-safely",
+  "subTitle": "Using AI safely: privacy, honesty and good habits"
  },
  {
   "term": "VPC / security group",
@@ -12881,6 +14591,15 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "webhook-security",
   "subTitle": "Webhook Security"
+ },
+ {
+  "term": "Web search",
+  "def": "a tool that lets Claude look up live web pages and cite them.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "claude-research-tools",
+  "subTitle": "Claude's tools: files, web search, Research, connectors and skills"
  },
  {
   "term": "Web shell",
@@ -13072,6 +14791,15 @@ const GLOSSARY = [
   "subTitle": "Shell Scripting Security Pitfalls"
  },
  {
+  "term": "Workflow",
+  "def": "a system where the programmer fixes the steps and the model fills them in.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "what-is-an-agent",
+  "subTitle": "What is an AI agent?"
+ },
+ {
   "term": "Workload identity",
   "def": "a cryptographically verifiable, typically short-lived identity issued to a cloud workload (container, function, VM) rather than a human",
   "pathId": "24-zero-trust",
@@ -13214,6 +14942,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "llm-output-handling",
   "subTitle": "Improper Output Handling & Data Exfiltration"
+ },
+ {
+  "term": "Zero-shot / one-shot / few-shot",
+  "def": "prompting with no, one, or several examples.",
+  "pathId": "26-ai-for-everyone",
+  "pathN": "26",
+  "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
+  "subId": "examples-and-format",
+  "subTitle": "Show, don't just tell: examples and output formats"
  },
  {
   "term": "Zero Trust",
