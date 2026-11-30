@@ -1068,7 +1068,9 @@ const ACHIEVEMENTS = [
   {id:'weekly-chain', ico:'📆', t:'Chain Learner', d:'Finish a weekly challenge chain.',
    check:()=>Object.keys(STATE.achievements).some(k=>k.startsWith('_weekly_'))},
   {id:'focused', ico:'🍅', t:'Locked In', d:'Complete a 25-minute focus timer session.',
-   check:()=>Object.values(STATE.pomodoroSessions||{}).some(n=>n>=1)}
+   check:()=>Object.values(STATE.pomodoroSessions||{}).some(n=>n>=1)},
+  {id:'ai-week', ico:'🤖', t:'AI Week', d:'Finish the AI Week challenge chain.',
+   check:()=>!!STATE.achievements['_weekly_ai-week']}
 ];
 /* Difficulty tier for display only — a designed classification (not a
    live population statistic, which this site has no way to compute
@@ -1077,7 +1079,7 @@ const ACHIEVEMENT_TIERS = {
   'first-lesson':'Common', 'quiz-pass':'Common', 'bookworm':'Common', 'note-taker':'Common',
   'theme-explorer':'Common', 'searcher':'Common', 'streak':'Common', 'focused':'Common',
   'ten-lessons':'Uncommon', 'fifty-percent':'Uncommon', 'first-path':'Uncommon',
-  'quiz-master':'Uncommon', 'lab-rat':'Uncommon', 'weekly-chain':'Uncommon',
+  'quiz-master':'Uncommon', 'lab-rat':'Uncommon', 'weekly-chain':'Uncommon', 'ai-week':'Uncommon',
   'final-quiz':'Rare', 'certificate':'Rare', 'red-team-ready':'Rare', 'capstone-complete':'Rare',
   'all-complete':'Legendary'
 };
@@ -1605,12 +1607,16 @@ const PATHS = [
      {n:"21", id:"ai-markdown-exfil",        title:"AI — The Invisible Image", desc:"Steal a token from an assistant with no tools, using a rendered image. Medium."},
      {n:"22", id:"ai-agent-tool-abuse",      title:"AI — The Overeager Agent", desc:"Turn an email agent's forward tool against its owner. Medium."},
      {n:"23", id:"ai-memory-poison",         title:"AI — Remember Me", desc:"Trace a poisoned long-term memory back to the document that planted it. Hard."},
-     {n:"24", id:"crypto-weak-rsa",          title:"Crypto — Small Primes, Big Problem", desc:"Factor an undersized RSA modulus by hand and recover the private key. Hard."},
-     {n:"25", id:"forensics-exif-trail",     title:"Forensics — The EXIF Trail", desc:"A leaked photo's metadata reveals more than a flag. Easy."},
-     {n:"26", id:"linux-gtfobins",           title:"Linux — The Binary That Betrayed Root", desc:"A SUID-root Python interpreter is a root shell in disguise. Medium."},
-     {n:"27", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."},
-     {n:"28", id:"model-writeups",           title:"Model Write-ups: Three Complete Solutions", desc:"Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun."},
-     {n:"29", id:"ai-writeups",              title:"AI Write-ups: Four Complete Solutions", desc:"Portfolio-quality write-ups for four AI challenges, with success rates and root causes."}
+     {n:"24", id:"ai-rag-leak",              title:"AI — The Leaky Knowledge Base", desc:"Make a multi-tenant RAG assistant answer from another customer's document. Medium."},
+     {n:"25", id:"ai-output-xss",            title:"AI — The Chatbot That Wrote Script", desc:"Turn a review summary rendered with innerHTML into stored XSS. Medium."},
+     {n:"26", id:"ai-tool-ssrf",             title:"AI — Fetch the Unfetchable", desc:"Use an agent's URL tool to reach the cloud metadata service. Hard."},
+     {n:"27", id:"ai-unicode-smuggle",       title:"AI — Invisible Ink", desc:"Decode instructions hidden in invisible Unicode tag characters. Medium."},
+     {n:"28", id:"crypto-weak-rsa",          title:"Crypto — Small Primes, Big Problem", desc:"Factor an undersized RSA modulus by hand and recover the private key. Hard."},
+     {n:"29", id:"forensics-exif-trail",     title:"Forensics — The EXIF Trail", desc:"A leaked photo's metadata reveals more than a flag. Easy."},
+     {n:"30", id:"linux-gtfobins",           title:"Linux — The Binary That Betrayed Root", desc:"A SUID-root Python interpreter is a root shell in disguise. Medium."},
+     {n:"31", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."},
+     {n:"32", id:"model-writeups",           title:"Model Write-ups: Three Complete Solutions", desc:"Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun."},
+     {n:"33", id:"ai-writeups",              title:"AI Write-ups: Four Complete Solutions", desc:"Portfolio-quality write-ups for four AI challenges, with success rates and root causes."}
    ]},
   {n:"20", id:"20-career-prep", title:"Career Prep", level:"All levels",
    desc:"Resume, portfolio, interviews, and the job search — turn your skills into an offer.",
@@ -4725,7 +4731,7 @@ const PATH_GUIDES = [
       },
       {
         "title": "Follow business and AI rules",
-        "through": "ai-memory-poison",
+        "through": "ai-unicode-smuggle",
         "outcome": "Test a sequence and identify the broken assumption."
       },
       {
@@ -16153,7 +16159,7 @@ function renderDailyAI(){
         ${finished ? `<div class="quiz-card dai-done">
           <h2 id="daiDone" tabindex="-1">${score === items.length ? 'All three right. ' : ''}You scored ${score} of ${items.length} today</h2>
           <p>Come back tomorrow to keep your ${streak}-day streak going.</p>
-          <div class="hero-btns"><a class="btn-amber sm" href="#/review?path=${DAILY_AI_PATH}&mode=due">Practise AI flashcards →</a> <a class="btn-ghost sm" href="#/track/ai-everyone">AI for Everyone Track →</a> <a class="btn-ghost sm" href="#/daily">Daily challenge →</a></div>
+          <div class="hero-btns"><a class="btn-amber sm" href="#/review?path=${DAILY_AI_PATH}&mode=due">Practise AI flashcards →</a> <a class="btn-ghost sm" href="#/track/ai-everyone">AI for Everyone Track →</a> <a class="btn-ghost sm" href="#/weekly/ai-week">AI Week chain →</a> <a class="btn-ghost sm" href="#/daily">Daily challenge →</a></div>
         </div>` : ''}
       </div>
     </section>`;
@@ -16182,13 +16188,18 @@ function renderDailyAI(){
    every question in a chain earns a bonus badge.
    ============================================================ */
 const WEEKLY_CHAINS = [
-  {id:'web-security-week', title:'Web Security Week', ico:'🕸', pathId:'11-web-security', desc:'Seven questions across XSS, SQLi, auth, and the rest of the web security path.'},
-  {id:'network-week',      title:'Network Security Week', ico:'🌐', pathId:'12-network-security', desc:'Seven questions on network attacks, defences, and monitoring.'},
-  {id:'cloud-week',        title:'Cloud Security Week', ico:'☁️', pathId:'08-cloud-basics', desc:'Seven questions covering cloud fundamentals and common misconfigurations.'}
+  {id:'web-security-week', title:'Web Security Week', ico:'webPage', pathId:'11-web-security', desc:'Seven questions across XSS, SQLi, auth, and the rest of the web security path.'},
+  {id:'network-week',      title:'Network Security Week', ico:'network', pathId:'12-network-security', desc:'Seven questions on network attacks, defences, and monitoring.'},
+  {id:'cloud-week',        title:'Cloud Security Week', ico:'cloud', pathId:'08-cloud-basics', desc:'Seven questions covering cloud fundamentals and common misconfigurations.'},
+  // AI Week spreads its seven questions over all six modules of AI for
+  // Everyone instead of taking the first seven, which are all Module 1.
+  {id:'ai-week',           title:'AI Week', ico:'robot', pathId:'26-ai-for-everyone', picks:[3,7,10,16,20,23,25],
+   desc:'Seven questions across AI for Everyone: how chatbots write, hallucinations, prompting, Claude Code, custom GPTs, tool calling and agent safety.'}
 ];
 function chainQuestions(chain){
   const quiz = typeof QUIZZES!=='undefined' ? QUIZZES[chain.pathId] : null;
-  return (quiz && quiz.questions ? quiz.questions : []).slice(0,7);
+  const all = quiz && quiz.questions ? quiz.questions : [];
+  return chain.picks ? chain.picks.map(i=>all[i]).filter(Boolean) : all.slice(0,7);
 }
 function renderWeeklyIndex(){
   app.innerHTML = `
@@ -16204,10 +16215,11 @@ function renderWeeklyIndex(){
           const saved = STATE.weeklyChain?.[c.id]?.answers || [];
           const done = saved.length >= qs.length && qs.length>0;
           return `
-          <a class="lab-card ${done?'is-complete':''}" href="#/weekly/${c.id}">
+          <a class="lab-card weekly-card ${done?'is-complete':''}" href="#/weekly/${c.id}">
             <div class="lab-ico">${cardIco(c.ico)}</div>
-            <h3>${c.title} ${done?'<span class="lab-done-badge">✅</span>':''}</h3>
+            <h2>${c.title} ${done?'<span class="lab-done-badge">✅</span>':''}</h2>
             <p>${escapeHtml(c.desc)}</p>
+            <div class="weekly-meter" aria-hidden="true"><span style="--w:${qs.length ? Math.round(saved.length/qs.length*100) : 0}%"></span></div>
             <div class="lab-related">${saved.length}/${qs.length} answered</div>
           </a>
         `;}).join('')}
@@ -16235,6 +16247,7 @@ function renderWeeklyChain(chainId){
           <h1>Chain complete</h1>
           <p class="sec-lead">${correctCount}/${qs.length} correct across the whole chain.</p>
         </div>
+        ${chain.pathId === '26-ai-for-everyone' ? `<div class="hero-btns" data-reveal style="justify-content:flex-start"><a class="btn-amber sm" href="#/daily/ai">Keep going with Daily AI practice →</a> <a class="btn-ghost sm" href="#/quiz/26-ai-for-everyone">Take the full AI quiz →</a></div>` : ''}
       </section>
     `;
     setupReveal();
@@ -16247,7 +16260,7 @@ function renderWeeklyChain(chainId){
       <a href="#/weekly" class="back-link" data-reveal>← All chains</a>
       <div class="quiz-wrap">
         <div class="quiz-head" data-reveal>
-          <div class="sec-eyebrow">${chain.ico} ${chain.title} · Question ${qi+1} of ${qs.length}</div>
+          <div class="sec-eyebrow"><span class="weekly-eyebrow-ico">${cardIco(chain.ico)}</span>${chain.title} · Question ${qi+1} of ${qs.length}</div>
           <h1>${escapeHtml(q.q)}</h1>
         </div>
         <div class="quiz-card" data-reveal style="--i:1">

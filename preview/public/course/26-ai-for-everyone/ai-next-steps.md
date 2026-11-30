@@ -70,6 +70,7 @@ Write your own version, or use this one:
 
 - Finish the **path quiz** for this path, and revisit any labs you skipped.
 - Do [Daily AI practice](#/daily/ai): three questions a day from this path, with a streak to keep your knowledge fresh.
+- Take the [AI Week challenge chain](#/weekly/ai-week): seven questions spanning all six modules, with its own badge.
 - Review this path's key terms with the [AI for Everyone flashcards](#/review?path=26-ai-for-everyone&mode=all): short spaced-repetition sessions that fix the vocabulary in memory.
 - Follow the [AI for Everyone Track](#/track/ai-everyone) to see your progress across digital basics, this path and the first lessons of AI security in one list.
 - Add your **capstone report** to your Skill record.

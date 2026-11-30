@@ -18,7 +18,7 @@ const PATHS = new Function(app.match(/const PATHS = \[[\s\S]*?\n\];/)[0] + '; re
 const subs = PATHS.find(p => p.id === PATH).subs.map(s => s.id);
 const flagTasks = TASK_SOURCE.filter(t => t.path === PATH && t.lesson);
 const withFlag = subs.filter(id => /^## Submit the flag$/m.test(fs.readFileSync(`course/${PATH}/${id}.md`, 'utf8')));
-assert(withFlag.length === 25, `25 challenge lessons have a flag section (${withFlag.length})`);
+assert(withFlag.length === 29, `29 challenge lessons have a flag section (${withFlag.length})`);
 assert(withFlag.every(id => flagTasks.filter(t => t.lesson === id).length === 1), 'every flag section has exactly one task');
 assert(flagTasks.every(t => subs.includes(t.lesson)), 'every flag task points at a real lesson');
 // Flags still appear inside some puzzles' evidence (an EXIF field, a log
