@@ -72,6 +72,10 @@ Now every chat in the Project already knows your goal, rules and materials. Rece
 | Learning to code | "Explain code line by line for a beginner." | Your practice files |
 | A club or society | "Help me write friendly posts and plan events." | Club calendar, past posts |
 
+:::lab Try it: Grounded Answer Builder
+Projects work best when the AI answers from the right parts of your files. In the [Grounded Answer Builder lab](#/labs/ai-grounding), pick which notes an AI should see, check its citations, and keep a hidden instruction out of its context.
+:::
+
 ## 3. Memory: what Claude remembers about you
 
 **Memory** lets Claude remember useful things from past chats (for example "is preparing for a chemistry exam in June", "prefers bullet points") and use them in later conversations. It can save you repeating yourself.
