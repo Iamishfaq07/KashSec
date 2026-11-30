@@ -1387,4 +1387,34 @@ export const LAB_CONTENT = {
     ],
     related: ['ai-factcheck', 'phishing', 'passpolicy-tool', 'ai-teach'],
   },
+  'ai-promptbuilder': {
+    intent: 'how to write a good prompt for chatgpt and claude practice for students',
+    intro: 'A good prompt is a clear brief. Anthropic and OpenAI both give the same first advice in their official prompting guides: be clear and specific. This lab gives you four real student scenarios, from explaining a science topic to planning revision, and checks your prompt for six ingredients: role, task, context, format, examples and constraints.',
+    steps: ['Choose a scenario and read the brief.', 'Write the prompt you would send to an AI assistant and watch the ingredient checklist update as you type.', 'Compare with a model prompt, then reach at least five of six ingredients in two different scenarios.'],
+    notes: [
+      { h: 'Context is the most-forgotten ingredient', p: 'The AI does not know your age, level, deadline or what you already tried. Telling it removes most of the guessing that produces generic answers.' },
+      { h: 'Format saves follow-ups', p: 'Naming the shape and length, such as five bullet points or a table with three columns, gets a usable answer the first time.' },
+      { h: 'A checklist is not a judge', p: 'The checker looks for words that usually signal each ingredient. Whether the prompt is actually good is your call, so try it in a real assistant and compare the answers.' },
+    ],
+    faq: [
+      { q: 'Do I need all six ingredients every time?', a: 'No. Simple questions work fine with a clear task. The more the answer matters, the more ingredients you should add.' },
+      { q: 'Does this work for both Claude and ChatGPT?', a: 'Yes. The same principles appear in both companies\' prompting guides and work with any major assistant.' },
+    ],
+    related: ['ai-promptfix', 'ai-factcheck', 'ai-nextword', 'ai-safeshare'],
+  },
+  'ai-promptfix': {
+    intent: 'why chatgpt gives bad answers fix your prompt examples',
+    intro: 'Most disappointing AI answers come from a prompt that left something out, not from a weak model. In this lab you examine six real-looking cases: the prompt a student typed, the answer they got and what they actually wanted. You diagnose the missing ingredient, then see the improved prompt.',
+    steps: ['Read each case: the prompt, the answer it produced and the goal.', 'Choose the main cause: missing context, format, step-by-step thinking, an example, clarifying questions or a constraint.', 'Check your diagnoses and study the improved prompts.'],
+    notes: [
+      { h: 'Diagnose before you retry', p: 'Asking the same vague question again rarely helps. Name what was wrong, such as too long or too advanced, and fix that ingredient.' },
+      { h: 'Ask for steps on tricky problems', p: 'Forcing an instant answer to a multi-step problem invites mistakes. Asking for step-by-step working gives the model room to reason.' },
+      { h: 'Let the AI interview you', p: 'For personal writing, asking the AI to question you first produces work that sounds like you instead of a generic template.' },
+    ],
+    faq: [
+      { q: 'Should I edit my message or send a follow-up?', a: 'If your first prompt was the problem, edit it so the AI gets a clean context. If the answer is close, a specific follow-up is quicker.' },
+      { q: 'What if the AI agrees with me when I am wrong?', a: 'That is sycophancy. Ask it to explain step by step which answer is correct, and verify important facts yourself.' },
+    ],
+    related: ['ai-promptbuilder', 'ai-factcheck', 'ai-tokens', 'ai-nextword'],
+  },
 };

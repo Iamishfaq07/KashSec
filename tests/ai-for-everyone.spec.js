@@ -136,14 +136,43 @@ const PATH = "26-ai-for-everyone";
   await p.click("#ssCheck");
   assert(await done("ai-safeshare"), "all correct completes it");
 
+  console.log("Prompt Builder");
+  await open("labs/ai-promptbuilder");
+  await p.fill("#pbInput", "explain ice");
+  assert((await p.textContent("#pbScore")).startsWith("1 of 6") || (await p.textContent("#pbScore")).startsWith("2 of 6"), "a bare request finds only the task");
+  const strong = "You are a patient tutor. Explain why ice floats. I'm 14 and have a test on Friday. Use 5 bullet points, for example one kitchen example. Keep it under 150 words.";
+  await p.fill("#pbInput", strong);
+  assert((await p.textContent("#pbScore")).startsWith("6 of 6"), "a complete prompt finds all six ingredients");
+  assert(!(await done("ai-promptbuilder")), "one scenario is not enough");
+  await p.click('#pbModel');
+  assert((await p.textContent("#pbModelOut")).includes("model prompt"), "model prompt can be shown");
+  await p.check('input[name="pbScenario"][value="email"]');
+  assert(await p.inputValue("#pbInput") === "", "each scenario keeps its own draft");
+  await p.fill("#pbInput", "<img src=x onerror=alert(1)> Act as a writing assistant. Help me write an email to my teacher because I was ill. Under 120 words with a subject line, for example 'Extension'.");
+  assert(await p.locator(".ai-lab img").count() === 0, "typed HTML stays text");
+  assert(await done("ai-promptbuilder"), "two strong scenarios complete the lab");
+  await p.check('input[name="pbScenario"][value="explain"]');
+  assert((await p.inputValue("#pbInput")).startsWith("You are a patient tutor"), "switching back restores the first draft");
+
+  console.log("Prompt Doctor");
+  await open("labs/ai-promptfix");
+  const diagnoses = ["context", "format", "steps", "examples", "questions", "constraints"];
+  for (let i = 0; i < 6; i++) await p.selectOption(`[data-pf="${i}"]`, i === 0 ? "format" : diagnoses[i]);
+  await p.click("#pfCheck");
+  assert((await p.textContent("#pfResult")).includes("5 of 6"), "a wrong diagnosis is counted");
+  assert(!(await done("ai-promptfix")), "not complete with a wrong diagnosis");
+  await p.selectOption('[data-pf="0"]', "context");
+  await p.click("#pfCheck");
+  assert(await done("ai-promptfix"), "all correct diagnoses complete it");
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);
   }
   assert(errors.length === 0, "no page errors: " + errors.join(" | "));
   await b.close();
-  console.log("AI for Everyone: lessons and five labs checked.");
+  console.log("AI for Everyone: lessons and labs checked.");
 })().catch(e => { console.error(e.message); process.exit(1); });
