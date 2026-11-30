@@ -1,8 +1,8 @@
 # KashSec Academy
 
 > A completely free cybersecurity course for absolute beginners — 27 learning
-> paths and 533 lessons running from "what is a computer?" to malware reverse
-> engineering, plus 61 interactive browser labs, 34 security tools, 104 typed-answer
+> paths and 539 lessons running from "what is a computer?" to malware reverse
+> engineering, plus 63 interactive browser labs, 34 security tools, 104 typed-answer
 > practice tasks and timed mock exams. No account, no paywall, no trial. Every
 > page works offline once visited.
 
@@ -50,11 +50,11 @@ The 27 paths in teaching order. Each links to an overview listing its lessons.
 - [Path 23 — GRC & Compliance (All levels)](https://kashsec.com/lesson/23-grc-compliance/): Governance, Risk, and Compliance — the non-coding path into security. ISO 27001, NIST CSF, SOC 2, vendor risk, and how to actually break into a GRC career.
 - [Path 24 — Zero Trust Architecture (Advanced)](https://kashsec.com/lesson/24-zero-trust/): Never trust, always verify — identity, device trust, micro-segmentation, ZTNA, continuous verification, and how to actually roll this out.
 - [Path 25 — OT/ICS & Critical Infrastructure Security (Advanced)](https://kashsec.com/lesson/25-ot-ics-security/): A different world from IT: SCADA, industrial protocols, the Purdue Model, real-world ICS attacks (Stuxnet, Ukraine grid), and practical controls that respect physical safety constraints.
-- [Path 26 — AI for Everyone: Claude, ChatGPT & Agents (Absolute beginner)](https://kashsec.com/lesson/26-ai-for-everyone/): Start from zero: what AI is, how chatbots write, how to use them safely, how to write great prompts, and how to use Claude and ChatGPT from chat to coding agents and APIs, with hands-on labs. AI agents follow.
+- [Path 26 — AI for Everyone: Claude, ChatGPT & Agents (Absolute beginner)](https://kashsec.com/lesson/26-ai-for-everyone/): Start from zero: what AI is, how chatbots write, how to use them safely, how to write great prompts, how to use Claude and ChatGPT from chat to coding agents and APIs, and how to build and secure AI agents, with hands-on labs.
 
 ## Lessons
 
-All 533 lessons, grouped by path. This is the section to search when
+All 539 lessons, grouped by path. This is the section to search when
 looking for a specific topic rather than a place to start.
 
 ### Path 00 — Computer Basics & Security Mindset
@@ -670,6 +670,12 @@ looking for a specific topic rather than a place to start.
 - [ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents](https://kashsec.com/lesson/26-ai-for-everyone/chatgpt-tools): When to use each tool, and how to keep agents on a short leash.
 - [Codex: OpenAI's coding agent](https://kashsec.com/lesson/26-ai-for-everyone/codex-basics): The agentic loop, sandboxes, approval modes, AGENTS.md and reviewing diffs.
 - [The OpenAI API: your first GPT program, and how it compares](https://kashsec.com/lesson/26-ai-for-everyone/openai-api-first-steps): The Responses API in Python, side by side with Claude's Messages API.
+- [What is an AI agent?](https://kashsec.com/lesson/26-ai-for-everyone/what-is-an-agent): The think-act-observe loop, the parts of an agent, workflows vs. agents, and autonomy.
+- [Tool calling: how AI uses tools](https://kashsec.com/lesson/26-ai-for-everyone/tool-calling): Tool definitions, tool calls and results, and how to design tools a model uses well.
+- [MCP: the universal plug for AI tools](https://kashsec.com/lesson/26-ai-for-everyone/mcp-explained): Hosts, clients and servers, a tiny Python MCP server, and installing servers safely.
+- [Build a simple agent in Python](https://kashsec.com/lesson/26-ai-for-everyone/build-simple-agent): A complete 50-line study-helper agent with the Claude API, explained line by line.
+- [Teams of agents, and testing whether they work](https://kashsec.com/lesson/26-ai-for-everyone/multi-agent-and-evals): Orchestrators and subagents, costs, and building a small evaluation.
+- [Keeping agents safe: permissions, injection and human control](https://kashsec.com/lesson/26-ai-for-everyone/agent-safety): Prompt injection, the lethal trifecta, least privilege and a pre-flight checklist.
 
 ## Interactive labs
 
@@ -682,7 +688,7 @@ looking for a specific topic rather than a place to start.
 - [AI tools inside the task boundary](https://kashsec.com/expert-labs/agent-tool-boundary): Repair a tool gateway where retrieved instructions try to turn an authorized invoice read into a different action.
 - [RAG documents before model context](https://kashsec.com/expert-labs/rag-document-scope): Repair retrieval eligibility so another tenant, a revoked document, or a caller-supplied tenant cannot enter model context.
 
-61 hands-on exercises that run in the browser — simulated terminals,
+63 hands-on exercises that run in the browser — simulated terminals,
 deliberately vulnerable apps, packet captures, attack chains. Each lab page
 describes what it teaches and how to work through it.
 
@@ -747,6 +753,8 @@ describes what it teaches and how to work through it.
 - [API Request Builder](https://kashsec.com/labs/ai-apirequest): Build a real Claude Messages API request, send it to a simulated Claude, read the response, then fix four broken requests. No account or key needed.
 - [Custom GPT Builder](https://kashsec.com/labs/ai-gptbuilder): Design a study GPT field by field: instructions, starters, knowledge files and tools. Check it against eight rules for a good, safe assistant.
 - [API Compare: Claude vs. OpenAI](https://kashsec.com/labs/ai-apicompare): Write one request and see it in both Anthropic's Messages API and OpenAI's Responses API, then match each part to its twin.
+- [Agent Loop Simulator](https://kashsec.com/labs/ai-agentloop): Step through an AI agent planning a study week. Approve or block each tool call, including one a malicious web page tried to trigger.
+- [Tool Designer](https://kashsec.com/labs/ai-tooldesign): Design a tool an AI agent can call: name, description and inputs. Watch the JSON definition build and check it against seven rules.
 
 ## Security tools
 

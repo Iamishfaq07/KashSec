@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>What is an AI agent? — Path 26 · KashSec Academy</title>
+<meta name="description" content="You've already met agents twice: Claude Code and Codex edit code on their own, and ChatGPT's agent mode browses the web for you. Module 5 explains how…">
+<link rel="canonical" href="https://kashsec.com/lesson/26-ai-for-everyone/what-is-an-agent">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<meta property="og:title" content="What is an AI agent? — Path 26 · KashSec Academy">
+<meta property="og:description" content="You've already met agents twice: Claude Code and Codex edit code on their own, and ChatGPT's agent mode browses the web for you. Module 5 explains how…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kashsec.com/lesson/26-ai-for-everyone/what-is-an-agent">
+<meta property="og:site_name" content="KashSec Academy">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kashsec.com/og/26-ai-for-everyone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KashSec Academy · Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What is an AI agent? — Path 26 · KashSec Academy">
+<meta name="twitter:description" content="You've already met agents twice: Claude Code and Codex edit code on their own, and ChatGPT's agent mode browses the web for you. Module 5 explains how…">
+<meta name="twitter:image" content="https://kashsec.com/og/26-ai-for-everyone.jpg">
+<meta name="twitter:image:alt" content="KashSec Academy · Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents">
+<meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
+<meta name="google-adsense-account" content="ca-pub-7042949574293510">
+<link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="KashSec Academy — What's new" href="/feed.xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
+<link rel="stylesheet" href="/styles.css">
+<script src="/ads.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.com/lesson/"},{"@type":"ListItem","position":3,"name":"Path 26 — AI for Everyone: Claude, ChatGPT & Agents","item":"https://kashsec.com/lesson/26-ai-for-everyone/"},{"@type":"ListItem","position":4,"name":"What is an AI agent?","item":"https://kashsec.com/lesson/26-ai-for-everyone/what-is-an-agent"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"What is an AI agent?","headline":"What is an AI agent?","description":"You've already met agents twice: Claude Code and Codex edit code on their own, and ChatGPT's agent mode browses the web for you. Module 5 explains how agents actually work, so you can use them wisely, build a simple one yourself, and keep them safe. This lesson starts with the big idea: what makes…","url":"https://kashsec.com/lesson/26-ai-for-everyone/what-is-an-agent","inLanguage":"en","dateModified":"2026-11-30","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.com/og/26-ai-for-everyone.jpg","educationalLevel":"Absolute beginner","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"The think-act-observe loop, the parts of an agent, workflows vs. agents, and autonomy.","isPartOf":{"@type":"Course","name":"Path 26: AI for Everyone: Claude, ChatGPT & Agents","url":"https://kashsec.com/lesson/26-ai-for-everyone/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.com/lesson/26-ai-for-everyone/what-is-an-agent"}}
+</script>
+</head>
+<body>
+<a class="skip" href="/lesson/26-ai-for-everyone/what-is-an-agent#app">Skip to content</a>
+<header class="nav" id="siteNav">
+  <a class="brand" href="/" aria-label="KashSec Academy — home">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+    </span>
+    <span class="brand-txt">KashSec<span class="amber">.</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/lesson/26-ai-for-everyone/" class="nav-ai">Learn AI <span class="nav-new">New</span></a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/26-ai-for-everyone/"><span class="nav-item-label">Learn AI <span class="nav-new">New</span></span><span class="nav-item-desc">AI from zero: Claude, ChatGPT &amp; agents</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 27 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/tools/"><span class="nav-item-label">Tools</span><span class="nav-item-desc">Browser security tools, no install</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="#/resources"><span class="nav-item-label">Free resources</span><span class="nav-item-desc">Courses, labs, books and communities</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
+    <a href="#/progress">My Progress</a>
+    <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
+    <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="icon-btn" id="searchBtn" aria-label="Search lessons (Ctrl+K)" type="button" title="Search (Ctrl+K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" aria-pressed="false" type="button">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn" id="randomLessonBtn" aria-label="Jump to a random lesson" type="button" title="Random lesson (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></svg>
+    </button>
+    <span class="streak-badge" id="streakBadge" title="Learning streak — visit on consecutive days to grow it" hidden>🔥<b id="streakN">0</b></span>
+    <a class="icon-btn progress-ring-btn" id="progressRingBtn" href="#/progress" aria-label="Your progress">
+      <svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.5"/><circle class="ring-fill" id="ringFill" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg>
+    </a>
+    <button class="icon-btn" id="installBtn" aria-label="Install KashSec app for offline use" type="button" title="Install app" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+    </button>
+    <a class="btn-amber sm" id="startBtn" href="/lesson/01-introduction/">Start</a>
+    <button class="hamb" id="hamb" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="app" tabindex="-1">
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/26-ai-for-everyone/what-is-ai.html">26.1 What is AI? A plain-English start</a></li><li><a href="/lesson/26-ai-for-everyone/how-machines-learn.html">26.2 How machines learn from examples</a></li><li><a href="/lesson/26-ai-for-everyone/kinds-of-ai.html">26.3 The kinds of AI, from spam filters to chatbots</a></li><li><a href="/lesson/26-ai-for-everyone/how-chatbots-write.html">26.4 How a chatbot writes: one word at a time</a></li><li><a href="/lesson/26-ai-for-everyone/tokens-and-context.html">26.5 Tokens and the context window</a></li><li><a href="/lesson/26-ai-for-everyone/why-ai-makes-mistakes.html">26.6 Why AI makes things up, and how to check it</a></li><li><a href="/lesson/26-ai-for-everyone/using-ai-safely.html">26.7 Using AI safely: privacy, honesty and good habits</a></li><li><a href="/lesson/26-ai-for-everyone/your-first-ai-chat.html">26.8 Your first AI chat: a guided tour</a></li><li><a href="/lesson/26-ai-for-everyone/prompt-recipe.html">26.9 What a prompt is: the six-ingredient recipe</a></li><li><a href="/lesson/26-ai-for-everyone/examples-and-format.html">26.10 Show, don't just tell: examples and output formats</a></li><li><a href="/lesson/26-ai-for-everyone/step-by-step-thinking.html">26.11 Better reasoning: step by step, and one piece at a time</a></li><li><a href="/lesson/26-ai-for-everyone/fixing-bad-answers.html">26.12 Fixing bad answers: follow-ups, critique and refine</a></li><li><a href="/lesson/26-ai-for-everyone/ai-study-buddy.html">26.13 AI as your study buddy (without cheating yourself)</a></li><li><a href="/lesson/26-ai-for-everyone/prompt-templates.html">26.14 Your prompt toolkit: templates for everyday tasks</a></li><li><a href="/lesson/26-ai-for-everyone/meet-claude.html">26.15 Meet Claude: models, apps and how to choose</a></li><li><a href="/lesson/26-ai-for-everyone/claude-projects-memory.html">26.16 Claude Projects, preferences and memory</a></li><li><a href="/lesson/26-ai-for-everyone/claude-artifacts.html">26.17 Claude Artifacts: building documents, tools and apps in chat</a></li><li><a href="/lesson/26-ai-for-everyone/claude-research-tools.html">26.18 Claude's tools: files, web search, Research, connectors and skills</a></li><li><a href="/lesson/26-ai-for-everyone/claude-code-basics.html">26.19 Claude Code: your first AI coding agent</a></li><li><a href="/lesson/26-ai-for-everyone/claude-api-first-steps.html">26.20 The Claude API: your first program that talks to Claude</a></li><li><a href="/lesson/26-ai-for-everyone/meet-chatgpt.html">26.21 Meet ChatGPT: OpenAI, GPT models and the app</a></li><li><a href="/lesson/26-ai-for-everyone/chatgpt-projects-memory.html">26.22 ChatGPT personalisation, memory and Projects</a></li><li><a href="/lesson/26-ai-for-everyone/custom-gpts.html">26.23 Custom GPTs: build your own study assistant</a></li><li><a href="/lesson/26-ai-for-everyone/chatgpt-tools.html">26.24 ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents</a></li><li><a href="/lesson/26-ai-for-everyone/codex-basics.html">26.25 Codex: OpenAI's coding agent</a></li><li><a href="/lesson/26-ai-for-everyone/openai-api-first-steps.html">26.26 The OpenAI API: your first GPT program, and how it compares</a></li><li><a href="/lesson/26-ai-for-everyone/what-is-an-agent.html" aria-current="page">26.27 What is an AI agent?</a></li><li><a href="/lesson/26-ai-for-everyone/tool-calling.html">26.28 Tool calling: how AI uses tools</a></li><li><a href="/lesson/26-ai-for-everyone/mcp-explained.html">26.29 MCP: the universal plug for AI tools</a></li><li><a href="/lesson/26-ai-for-everyone/build-simple-agent.html">26.30 Build a simple agent in Python</a></li><li><a href="/lesson/26-ai-for-everyone/multi-agent-and-evals.html">26.31 Teams of agents, and testing whether they work</a></li><li><a href="/lesson/26-ai-for-everyone/agent-safety.html">26.32 Keeping agents safe: permissions, injection and human control</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/26-ai-for-everyone/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents</a> &nbsp;·&nbsp; Sub-lesson 26.27 &nbsp;·&nbsp; <time datetime="2026-11-30">Updated Nov 30, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 27 of 32</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>What is an AI agent?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#from-answering-to-acting">From answering to acting</a></li><li><a href="#the-parts-of-an-agent">The parts of an agent</a></li><li><a href="#workflows-vs-agents">Workflows vs. agents</a></li><li><a href="#how-autonomous-should-an-agent-be">How autonomous should an agent be?</a></li><li><a href="#where-you-ll-meet-agents">Where you'll meet agents</a></li><li><a href="#when-is-an-agent-the-right-choice">When is an agent the right choice?</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
+<p>You've already met agents twice: <strong>Claude Code</strong> and <strong>Codex</strong> edit code on their own, and ChatGPT's <strong>agent mode</strong> browses the web for you. Module 5 explains how agents actually work, so you can use them wisely, build a simple one yourself, and keep them safe. This lesson starts with the big idea: what makes something an <em>agent</em> rather than just a chatbot.</p>
+<h2 id="from-answering-to-acting">From answering to acting</h2>
+<p>A <strong>chatbot</strong> answers and stops. An <strong>agent</strong> is given a <strong>goal</strong>, then works in a <strong>loop</strong>: decide on the next step, use a <strong>tool</strong> to take it, look at the result, and decide again, until the goal is reached or it needs your help. Anthropic's guide to building agents describes them as systems where the model <strong>directs its own process and tool use</strong>, rather than following steps fixed in advance.</p>
+<h2 id="the-parts-of-an-agent">The parts of an agent</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Example (a homework-planner agent)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Model</strong></td>
+<td>The "brain" that decides</td>
+<td>Claude or a GPT model</td>
+</tr>
+<tr>
+<td><strong>Instructions</strong></td>
+<td>Its role, goal and rules (system prompt)</td>
+<td>"Plan the student's week; never submit work for them."</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Functions it can call to act or look things up</td>
+<td>read_calendar, list_homework, create_reminder</td>
+</tr>
+<tr>
+<td><strong>Memory / context</strong></td>
+<td>What it knows so far in the task</td>
+<td>The plan so far, tool results</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>Where tools act</td>
+<td>The student's calendar and to-do app</td>
+</tr>
+<tr>
+<td><strong>Stopping rule</strong></td>
+<td>When to finish or ask for help</td>
+<td>"Ask before creating more than 10 reminders."</td>
+</tr>
+</tbody></table></div>
+<p>The model never touches the world directly. It can only <strong>ask</strong> to use a tool; your program (or the app) decides whether to run it and passes back the result. That's the key to keeping agents safe (lesson 32).</p>
+<h2 id="workflows-vs-agents">Workflows vs. agents</h2>
+<p>Not every AI system needs to be a fully independent agent. Anthropic's guide makes a useful distinction:</p>
+<ul>
+<li><strong>Workflows</strong>: the steps are fixed by a programmer; the model fills in each step. Predictable and easy to test.</li>
+<li><strong>Agents</strong>: the model decides the steps itself. Flexible, but less predictable and more expensive.</li>
+</ul>
+<p>Some common <strong>workflow patterns</strong> (you've used several already):</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How it works</th>
+<th>You saw it in…</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Prompt chaining</strong></td>
+<td>Step 1's output feeds step 2</td>
+<td>Lesson 11</td>
+</tr>
+<tr>
+<td><strong>Routing</strong></td>
+<td>Sort the input, then send it to the right specialist prompt</td>
+<td>A help desk sorting questions by subject</td>
+</tr>
+<tr>
+<td><strong>Parallel work</strong></td>
+<td>Several calls at once, then combine</td>
+<td>Asking three reviewers, then merging their notes</td>
+</tr>
+<tr>
+<td><strong>Orchestrator and workers</strong></td>
+<td>One model splits a big job and hands parts to others</td>
+<td>Research mode reading many sources</td>
+</tr>
+<tr>
+<td><strong>Evaluator and optimiser</strong></td>
+<td>One model drafts, another critiques, repeat</td>
+<td>Self-critique in lesson 12</td>
+</tr>
+</tbody></table></div>
+<p>The guide's advice is worth remembering: <strong>start with the simplest thing that works</strong>. A single good prompt beats a workflow, and a workflow beats an agent, <em>unless</em> the task really needs the flexibility.</p>
+<h2 id="how-autonomous-should-an-agent-be">How autonomous should an agent be?</h2>
+<p>More autonomy saves time but raises risk. Good agents (and good settings) put <strong>low-risk actions</strong> (reading, searching, drafting) on autopilot and <strong>high-risk actions</strong> (sending, paying, deleting, publishing) behind a human "yes". You saw this with Claude Code's permission requests and ChatGPT agent asking you to take over for payments.</p>
+<h2 id="where-you-ll-meet-agents">Where you'll meet agents</h2>
+<ul>
+<li><strong>Coding agents</strong>: Claude Code, Codex (lessons 19 and 25).</li>
+<li><strong>Browsing agents</strong>: ChatGPT agent mode, browser extensions that act on web pages.</li>
+<li><strong>Research agents</strong>: Research and deep research modes.</li>
+<li><strong>Work agents</strong>: assistants that read your email and calendar and take actions in connected apps.</li>
+<li><strong>Custom agents</strong>: ones developers build with APIs, which you'll do in lesson 30.</li>
+</ul>
+<p>Open the <a href="/labs/ai-agentloop.html">Agent Loop Simulator</a>. Step through an agent planning a student's study week, one think-act-observe cycle at a time. At key moments you decide whether to approve its tool calls, including one that a sneaky web page tried to trigger.</p>
+<h2 id="when-is-an-agent-the-right-choice">When is an agent the right choice?</h2>
+<p>Ask four questions (a short version of the checklist Anthropic gives developers):</p>
+<ol>
+<li><strong>Is the task multi-step and hard to script in advance?</strong> If not, use a prompt or a workflow.</li>
+<li><strong>Is it worth the extra time and cost?</strong> Agents make many model calls.</li>
+<li><strong>Can the model actually do this well?</strong> Test first.</li>
+<li><strong>Can mistakes be caught and undone?</strong> If an error would be costly or permanent, keep a human in the loop.</li>
+</ol>
+<p>What's the main difference between a chatbot and an agent?</p>
+<details><summary>Show answer</summary>A chatbot answers a question and stops. An agent pursues a <strong>goal</strong> in a <strong>loop</strong>: it decides on steps, uses <strong>tools</strong> to act, observes the results and continues until it's done or needs help.</details><p>A school wants every incoming email sorted into "absence", "homework question" or "other", then answered with a template. Agent or workflow?</p>
+<details><summary>Show answer</summary>A <strong>workflow</strong> (routing). The steps are known in advance and the same every time, so a predictable workflow is simpler, cheaper and easier to test than an agent.</details><h2 id="key-terms">Key terms</h2>
+<ul>
+<li><strong>Agent</strong>: an AI system that pursues a goal by deciding its own steps and using tools in a loop.</li>
+<li><strong>Tool</strong>: a function an agent can ask to use, such as search, read a file or send a message.</li>
+<li><strong>Agent loop</strong>: think → act → observe, repeated.</li>
+<li><strong>Workflow</strong>: a system where the programmer fixes the steps and the model fills them in.</li>
+<li><strong>Orchestrator</strong>: a model that splits a job and hands parts to other models.</li>
+<li><strong>Autonomy</strong>: how much an agent may do without asking a human.</li>
+</ul>
+<h3>References</h3>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a> — Anthropic's guide to workflows, agents and when to use each.</li>
+<li><a href="https://anthropic.skilljar.com/">Anthropic Academy</a> — free courses, including building with the Claude API and agent skills.</li>
+<li><a href="https://developers.openai.com/">OpenAI developer docs</a> — OpenAI's guides to agents and tools.</li>
+</ul>
+<nav class="pager"><a href="/lesson/26-ai-for-everyone/openai-api-first-steps.html">← The OpenAI API: your first GPT program, and how it compares</a><a href="/lesson/26-ai-for-everyone/tool-calling.html">Tool calling: how AI uses tools →</a></nav></article></div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        </span>
+        <span class="brand-txt">KashSec<span class="amber">.</span></span>
+      </div>
+      <p>Free cybersecurity education for complete beginners. Start from zero, learn by doing, and reach a real career.</p>
+      <div class="foot-social">
+        <a class="icon-btn" href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me" aria-label="KashSec's author on LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"/><line x1="7.5" y1="10.5" x2="7.5" y2="16.5"/><line x1="7.5" y1="7.4" x2="7.5" y2="7.4"/><path d="M11.5 16.5v-6"/><path d="M11.5 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></svg>
+        </a>
+        <a class="icon-btn" href="/feed.xml" aria-label="RSS feed — what's new" title="RSS feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h2>Learn</h2>
+        <a href="/lesson/">All paths</a>
+        <a href="#/tracks">Tracks</a>
+        <a href="/labs/">Labs</a>
+        <a href="#/glossary">Glossary</a>
+        <a href="#/search">Search</a>
+      </div>
+      <div><h2>Practice</h2>
+        <a href="#/review">Flashcards</a>
+        <a href="#/daily">Daily challenge</a>
+        <a href="#/weekly">Weekly challenges</a>
+        <a href="#/quiz/shuffle">Shuffle quiz</a>
+        <a href="/practice.html">Practice tasks</a>
+        <a href="/exam.html">Timed mock exam</a>
+      </div>
+      <div><h2>Explore</h2>
+        <a href="/tools/">Tools</a>
+        <a href="#/roadmap">Career roadmap</a>
+        <a href="#/interview">Interview bank</a>
+        <a href="#/certs">Certification guide</a>
+        <a href="#/resources">Free resources</a>
+        <a href="/certlab/">Certification prep</a>
+        <a href="/cybercity/">Northbridge case</a>
+        <a href="/passport/">Skill record</a>
+        <a href="/coach/">Offline coach</a>
+        <a href="/practice/">Practice labs</a>
+        <a href="/shift/">Analyst shift</a>
+        <a href="/start/">Start here</a>
+        <a href="/foundations/">Foundation bridges</a>
+        <a href="/faq.html">FAQ</a>
+      </div>
+      <div><h2>About</h2>
+        <a href="/about.html">About KashSec</a>
+        <a href="/contact.html">Contact</a>
+        <a href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+        <a href="#/changelog">What's new</a>
+        <a href="/feed.xml">RSS feed</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="/terms.html">Terms of use</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span id="year"></span> KashSec Academy · Free forever</span>
+    <span class="made">Learn · Practise · Get hired</span>
+  </div>
+</footer>
+<script src="quizzes.js" defer></script>
+<script src="lesson-hashes.js" defer></script>
+<script src="lesson-updated.js" defer></script>
+<script src="vendor/purify.min.js" defer></script>
+<script src="sync.js" defer></script>
+<script src="app.js" defer></script>
+<script src="analytics.js" defer></script>
+<script type="module" src="speed-insights.js"></script>
+<script type="module" src="web-analytics.js"></script>
+
+</body>
+</html>

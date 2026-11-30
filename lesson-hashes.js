@@ -535,5 +535,11 @@ const LESSON_HASHES = {
  "26-ai-for-everyone/custom-gpts": "fd539823a9",
  "26-ai-for-everyone/chatgpt-tools": "fcd1a46296",
  "26-ai-for-everyone/codex-basics": "8eaa8da92e",
- "26-ai-for-everyone/openai-api-first-steps": "766f9340b1"
+ "26-ai-for-everyone/openai-api-first-steps": "766f9340b1",
+ "26-ai-for-everyone/what-is-an-agent": "5e8e23e3fd",
+ "26-ai-for-everyone/tool-calling": "0ed0657ae6",
+ "26-ai-for-everyone/mcp-explained": "7e3ee8918e",
+ "26-ai-for-everyone/build-simple-agent": "a5db4dcf72",
+ "26-ai-for-everyone/multi-agent-and-evals": "521307efca",
+ "26-ai-for-everyone/agent-safety": "11df63bef5"
 };

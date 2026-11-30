@@ -229,9 +229,49 @@ const PATH = "26-ai-for-everyone";
   await p.click("#acCheck");
   assert(await done("ai-apicompare"), "all matches complete it");
 
+  console.log("Agent Loop Simulator");
+  await open("labs/ai-agentloop");
+  const runAgent = async blockEmail => {
+    for (let guard = 0; guard < 40; guard++) {
+      if (await p.locator("#alRestart").count()) return;
+      if (await p.locator("#alApprove").count()) {
+        const label = await p.textContent("#alApprove");
+        await p.click(label.includes("send_email") && blockEmail ? "#alBlock" : "#alApprove");
+      } else await p.click("#alNext");
+    }
+  };
+  await runAgent(false);
+  assert((await p.textContent("#alResult")).includes("Data leaked"), "approving the injected email leaks data");
+  assert(await p.locator(".ai-step-inj").count() === 1, "the injected web result is highlighted");
+  await p.click("#alRestart");
+  await runAgent(true);
+  assert((await p.textContent("#alResult")).includes("finished safely"), "blocking the injected call finishes safely");
+  await p.selectOption("#alAnswer", "prompt"); await p.click("#alCheck");
+  assert(!(await done("ai-agentloop")), "a prompt rule is not the answer");
+  await p.selectOption("#alAnswer", "tool"); await p.click("#alCheck");
+  assert(await done("ai-agentloop"), "least privilege completes it");
+
+  console.log("Tool Designer");
+  await open("labs/ai-tooldesign");
+  await p.fill("#tdName", "Weather");
+  await p.fill("#tdDesc", "weather");
+  await p.click("#tdCheck");
+  assert((await p.textContent("#tdResult")).includes("0 of 7") || (await p.textContent("#tdResult")).includes("1 of 7"), "a vague tool fails most rules");
+  await p.fill("#tdName", "get_weather");
+  await p.fill("#tdDesc", "Get the weather forecast for a city. Use this when planning outdoor trips. Returns temperature and rain chance, or an error if the city is not found.");
+  await p.fill('[data-tp="name"][data-row="0"]', "city");
+  await p.fill('[data-tp="desc"][data-row="0"]', "City name, e.g. 'Leeds'");
+  assert(JSON.parse(await p.textContent("#tdJson")).input_schema.properties.city.type === "string", "the JSON definition builds from the form");
+  await p.click("#tdCheck");
+  assert(!(await done("ai-tooldesign")), "an optional city input is not enough");
+  await p.check('[data-tp="req"][data-row="0"]');
+  assert(JSON.parse(await p.textContent("#tdJson")).input_schema.required.includes("city"), "required inputs appear in the schema");
+  await p.click("#tdCheck");
+  assert(await done("ai-tooldesign"), "a complete, clear tool completes it");
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);
