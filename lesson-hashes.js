@@ -545,5 +545,5 @@ const LESSON_HASHES = {
  "26-ai-for-everyone/choosing-ai-tools": "b689f1ec14",
  "26-ai-for-everyone/ai-in-security-work": "65519cfbd0",
  "26-ai-for-everyone/capstone-study-agent": "412f315bba",
- "26-ai-for-everyone/ai-next-steps": "1f318acc36"
+ "26-ai-for-everyone/ai-next-steps": "9e16a5109f"
 };
