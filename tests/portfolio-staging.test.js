@@ -53,6 +53,9 @@ try {
     create role authenticated nologin;
     create role authenticator noinherit login password '${password}';
     grant anon, authenticated to authenticator;
+    create function auth.jwt() returns jsonb language sql stable as $$
+      select coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb)
+    $$;
     create function auth.uid() returns uuid language sql stable as $$
       select (nullif(current_setting('request.jwt.claims', true), '')::jsonb->>'sub')::uuid
     $$;
@@ -67,6 +70,16 @@ try {
   const auth = 'http://auth:9999';
   await ready(() => request(auth + '/health').status === 200, 'auth');
   pg(db, readFileSync(new URL('../supabase/migrations/20261128230000_portfolio.sql', import.meta.url), 'utf8'));
+  pg(db, readFileSync(new URL('../supabase/migrations/20261130104000_delete_own_account.sql', import.meta.url), 'utf8'));
+  pg(db, `
+    create table public.user_state (user_id uuid primary key references auth.users(id) on delete cascade, state jsonb not null);
+    grant select, insert, update on public.user_state to authenticated;
+    alter table public.user_state enable row level security;
+    create policy view_own on public.user_state for select using (auth.uid() = user_id);
+    create policy insert_own on public.user_state for insert with check (auth.uid() = user_id);
+    create policy update_own on public.user_state for update using (auth.uid() = user_id);
+    grant usage on schema auth to authenticated;
+  `);
   start('api', 'postgrest/postgrest:v12.2.12', {
     PGRST_DB_URI: `postgres://authenticator:${password}@pg/postgres`, PGRST_DB_SCHEMAS: 'public',
     PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: signingKey
@@ -97,7 +110,27 @@ try {
   assert.equal(pg(db, 'select count(*) from public.portfolio_reports'), '1');
   assert.equal((await call('revoke', { p_id: share }, owner)).json, true);
   assert.equal((await call('view', { p_id: share })).json, null);
-  console.log('PASS: GoTrue issued two distinct sessions. Real PostgREST RPCs enforced publish, view, report and owner-only revocation.');
+  const remove = (confirmation, token) => request(rest + '/rpc/kashsec_delete_my_account', { p_confirmation: confirmation }, token);
+  assert.equal((await remove('DELETE')).status, 401);
+  assert.equal((await remove('no', owner)).status, 400);
+  const active = await call('publish', { p_snapshot: snapshot }, owner);
+  assert.equal(active.status, 200);
+  pg(db, "insert into public.user_state select id, '{}'::jsonb from auth.users");
+  const userId = token => JSON.parse(Buffer.from(token.split('.')[1], 'base64url')).sub;
+  assert.deepEqual((await request(rest + '/user_state?select=user_id', undefined, visitor)).json, [{ user_id: userId(visitor) }]);
+  assert.equal((await request(rest + '/user_state', { user_id: userId(owner), state: {} }, visitor)).status, 403);
+  pg(db, "update auth.sessions set created_at = now() - interval '11 minutes' where user_id in (select id from auth.users where email = 'owner@example.test')");
+  assert.equal((await remove('DELETE', owner)).status, 403);
+  assert.equal((await call('view', { p_id: active.json })).json.handle, 'Local fixture');
+  const fresh = await request(auth + '/token?grant_type=password', { email: 'owner@example.test', password: password + 'Aa1!' });
+  assert.equal(fresh.status, 200);
+  const deletion = await remove('DELETE', fresh.json.access_token);
+  assert.equal(deletion.json, true);
+  assert.equal((await call('view', { p_id: active.json })).json, null);
+  assert.equal(pg(db, 'select count(*) from auth.users'), '1');
+  assert.equal(pg(db, 'select count(*) from public.user_state'), '1');
+  assert.equal((await call('publish', { p_snapshot: snapshot }, visitor)).status, 200);
+  console.log('PASS: GoTrue issued two distinct sessions. Real PostgREST RPCs enforced publish, view, report, owner-only revocation and recent-session account deletion.');
 } catch (error) {
   // Emit service state without printing disposable credentials or session tokens.
   for (const id of containers) {

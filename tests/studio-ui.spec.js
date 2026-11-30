@@ -18,7 +18,7 @@ page.on('pageerror', error => errors.push(error.message));
 try {
   await page.goto(BASE + '/certlab/');
   await page.getByRole('heading', { name: 'Certification prep', level: 1 }).waitFor();
-  assert.equal(await page.getByRole('link', { name: 'Open plan' }).count(), 3);
+  assert.equal(await page.getByRole('link', { name: 'Open plan' }).count(), 4);
   await page.getByRole('link', { name: 'CompTIA Security+' }).click();
   await page.getByRole('heading', { name: 'CompTIA Security+', level: 1 }).waitFor();
   await page.locator('#ksPlan input[name="minutes"]').fill('45');
@@ -45,18 +45,18 @@ try {
   assert.ok(plannedDates.every(date => new Date(`${date}T00:00:00Z`).getUTCDay() === 3));
   await page.locator('input[name="secplus.q1"][value="0"]').check();
   await page.getByRole('button', { name: 'Check answers' }).click();
-  assert.match(await page.locator('#ksQuizResult').innerText(), /11 unanswered/);
+  assert.match(await page.locator('#ksQuizResult').innerText(), /23 unanswered/);
   assert.doesNotMatch(await page.locator('#ksQuizResult').innerText(), /Every answer matched/);
   await page.locator('input[name="secplus.q1"][value="0"]').check();
   await page.locator('input[name="secplus.q2"][value="1"]').check();
   await page.locator('input[name="secplus.q3"][value="0"]').check();
   await page.locator('input[name="secplus.q4"][value="1"]').check();
   await page.getByRole('button', { name: 'Check answers' }).click();
-  await page.getByText('3 of 12 correct').waitFor();
+  await page.getByText('3 of 24 correct').waitFor();
   assert.match(await page.locator('#ksQuizResult').innerText(), /trusted session/);
   assert.match(await page.locator('#ksQuizResult').innerText(), /review due/);
   await page.reload();
-  await page.getByText('3 of 12 correct').waitFor();
+  await page.getByText('3 of 24 correct').waitFor();
   await page.getByRole('heading', { name: 'Review these first' }).waitFor();
   assert.equal(await page.locator('select[data-objective="secplus.architecture"]').inputValue(), 'review-due');
   assert.match(await page.locator('#ksReady').innerText(), /1 marked review due/);
@@ -102,7 +102,7 @@ try {
   const newDates = await persistedDays.evaluateAll(days => days.map(day => day.dateTime));
   assert.equal(newDates.length, plannedDates.length);
   assert.deepEqual(newDates.slice(0, 2), ['2026-11-18', '2026-12-09']);
-  await page.getByText('3 of 12 correct').waitFor();
+  await page.getByText('3 of 24 correct').waitFor();
 
   await page.goto(BASE + '/cybercity/');
   await page.getByRole('heading', { name: 'Northbridge Billing', level: 1 }).waitFor();

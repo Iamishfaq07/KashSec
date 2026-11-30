@@ -1,13 +1,13 @@
 import { publishingControls, wirePublishing } from './portfolio-share.js';
-import { WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches, researchCaseOfWeek } from './research.js';
+import { CASE_RUBRICS, WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches, researchCaseOfWeek } from './research.js';
 import { studyPlanCalendar } from './calendar.js';
 import { PORTFOLIO_ARTIFACT_KINDS, PORTFOLIO_BODY_LIMIT, portfolioSources, portfolioPacket, portfolioMarkdown, portfolioHtml, portfolioText } from './portfolio.js';
 /* Browser UI for CertLab, the Research Vault, the skills graph, and Fix & Verify.
    Loaded on demand from app.js. Progress stays in localStorage under its own key. */
 import {
-  STUDIO_VERSION, CERT_TRACKS, HUNT_SOURCES, HUNT_TOKENS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS, STUDY_WEEKDAYS, TIMELINE_ITEMS, TRIAGE_LABELS,
+  STUDIO_VERSION, CERT_TRACKS, CAREER_GAPS, HUNT_SOURCES, HUNT_TOKENS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS, STUDY_WEEKDAYS, TIMELINE_ITEMS, TRIAGE_LABELS,
   SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
-  buildStudyPlan, STUDY_PRESETS, certWorkspace, certWorkspaceRoute, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
+  buildStudyPlan, STUDY_PRESETS, securityPlusObjectiveHtml, certWorkspace, certWorkspaceRoute, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
   lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, rescheduleStudyPlan, reviewQueue, scoreTrack, shiftQueue, skillById, skillsForPath, trackById, careerGaps
 } from './model.js';
 import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradeLab, labById, labCoaching } from './practice.js';
@@ -157,10 +157,10 @@ function renderCertHome() {
       <td>${esc(track.purpose || '')}</td>
       <td>${esc(track.notClaimed)}</td>
     </tr>`).join('');
-  return shell('Certification prep', 'Three starter plans. They reuse KashSec lessons and labs. They are not official exams, vouchers, or pass predictions.', '<span>Cert prep</span>', `
+  return shell('Certification prep', 'Choose a credential and build a practice plan from KashSec lessons, cases and original checks.', '<span>Cert prep</span>', `
     <div class="ks-grid">${cards}</div>
     <section class="ks-card">
-      <h2>Compare the three plans</h2>
+      <h2>Compare preparation tracks</h2>
       <div class="ks-table-wrap">
         <table class="ks-compare">
           <caption>What each plan is for, and what KashSec will not claim.</caption>
@@ -263,7 +263,7 @@ function renderCertTrack(track, state) {
       </label>
     </li>`).join('');
   const weekdayChoices = STUDY_WEEKDAYS.map((label, day) => `<label><input type="checkbox" name="weekday" value="${day}"${!Array.isArray(plan.weekdays) || plan.weekdays.includes(day) ? ' checked' : ''}> ${label}</label>`).join('');
-  const questions = track.questions.map(question => `<fieldset class="ks-question">
+  const questions = track.questions.map(question => `<fieldset class="ks-question" data-question-domain="${esc(track.objectives.find(item => item.id === question.objective).domain)}">
       <legend>${esc(question.prompt)}</legend>
       ${question.choices.map((choice, index) => `<label><input type="radio" name="${esc(question.id)}" value="${index}"${answers[question.id] === index ? ' checked' : ''}> ${esc(choice)}</label>`).join('')}
     </fieldset>`).join('');
@@ -278,6 +278,7 @@ function renderCertTrack(track, state) {
       return `<li><strong>${esc(domain.name)} · ${esc(domain.weight)}</strong>${objective ?
         `<p><a href="${lessonHref(objective.lesson)}">${esc(objective.title)}</a> · ${count ? `${count} shared formative question${count === 1 ? '' : 's'}` : 'No starter question yet'}.</p>` : ''}</li>`;
     }).join('')}</ul>
+    ${track.certId === 'security-plus' ? securityPlusObjectiveHtml(version.code) : ''}
   </section>`).join('');
   const groups = track.objectiveGroups.length ? `<section class="ks-card" aria-labelledby="ks-objective-groups">
     <h2 id="ks-objective-groups">Published objective groups</h2>
@@ -350,6 +351,10 @@ function renderCertTrack(track, state) {
     <form class="ks-card" id="ksQuiz" aria-labelledby="ks-quiz-title">
       <h2 id="ks-quiz-title">Formative check</h2>
       <p>Original questions. Explanations appear after you check them. They are not timed and they are not sealed.</p>
+      <label>Question focus <select id="ksQuestionFocus">
+        <option value="">All topics</option>
+        ${[...new Set(track.objectives.map(item => item.domain))].map(domain => `<option>${esc(domain)}</option>`).join('')}
+      </select></label>
       ${questions}
       <button class="btn-amber sm" type="submit">Check answers</button>
       <div id="ksQuizResult" role="status">${quizResultHtml(track, answers, statuses)}</div>
@@ -405,19 +410,32 @@ function renderResearchItem(item, state) {
       <p>Related skills: ${item.skills.map(id => `<a href="#/skills/${id}">${esc(skillById(id)?.title || id)}</a>`).join(' · ')}</p>
       <button type="button" class="btn-ghost sm" id="ksMarkRead" aria-pressed="${state.researchRead.includes(item.id) ? 'true' : 'false'}">${state.researchRead.includes(item.id) ? 'Marked as read' : 'Mark as read'}</button>
     </article>
-    ${renderWriteup(item, state.writeups[item.id] || emptyWriteup())}`);
+    ${renderWriteup(item, state.writeups[item.id] || { ...emptyWriteup(), template: CASE_RUBRICS[item.id]?.template || 'investigation' })}`);
 }
 
 function renderWriteup(item, draft) {
   const labels = WRITEUP_TEMPLATES[draft.template];
+  const names = { review: 'Security review', disclosure: 'Disclosure summary', report: 'Assessment report', interview: 'Interview response', investigation: 'Incident investigation' };
+  const rubric = CASE_RUBRICS[item.id];
   return `<section class="ks-card ks-writeup" id="ksWriteup">
     <h2>Write a private case note</h2>
     <p>Work from the linked evidence and write down what you could verify. Remove names, credentials and sensitive details before exporting.</p>
+    ${rubric ? `<p>${esc(rubric.exercise)}</p>` : ''}
     <label>Template <select name="writeupTemplate">${Object.keys(WRITEUP_TEMPLATES).map(key =>
-      `<option value="${key}"${key === draft.template ? ' selected' : ''}>${key === 'review' ? 'Security review' : key === 'disclosure' ? 'Disclosure summary' : 'Incident investigation'}</option>`).join('')}</select></label>
+      `<option value="${key}"${key === draft.template ? ' selected' : ''}>${names[key]}</option>`).join('')}</select></label>
     ${WRITEUP_FIELDS.map((key, index) => `<label><span data-writeup-label="${key}">${labels[index]}</span>
       <textarea name="${key}" rows="3" maxlength="${WRITEUP_FIELD_LIMIT}">${esc(draft.sections[key])}</textarea></label>`).join('')}
     <p id="ksWriteupStatus" role="status">Drafts save in this browser and are included in Studio backups.</p>
+    ${rubric ? `<section aria-labelledby="ksRubricTitle">
+      <h3 id="ksRubricTitle">Review your draft</h3>
+      <button id="ksRubricReview" type="button">Open self-review and example</button>
+      <p id="ksRubricStatus" role="status"></p>
+      <div id="ksRubricResult" hidden>
+        <p>Use each criterion to review your own answer. These marks are temporary.</p>
+        ${rubric.checks.map(([title, detail]) => `<label class="ks-inline-check"><input type="checkbox"><span><strong>${esc(title)}</strong> · ${esc(detail)}</span></label>`).join('')}
+        <h4>Example response</h4><p>${esc(rubric.example)}</p>
+      </div>
+    </section>` : ''}
     <details><summary>Preview Markdown</summary><pre class="ks-log" id="ksWriteupPreview">${esc(draftMarkdown(item, draft))}</pre></details>
     <div class="ks-filters">
       <button type="button" id="ksWriteupMd">Download draft Markdown</button>
@@ -467,7 +485,8 @@ function wireWriteup(root, item, initial) {
     status.textContent = saved ? 'Draft saved in this browser.' : 'Could not save this draft. Download a copy before leaving.';
   };
   pendingWriteup = save;
-  panel.addEventListener('input', () => {
+  panel.addEventListener('input', event => {
+    if (event.target.closest('#ksRubricResult')) return;
     const draft = read();
     for (const [index, field] of WRITEUP_FIELDS.entries()) {
       panel.querySelector(`[data-writeup-label="${field}"]`).textContent = WRITEUP_TEMPLATES[draft.template][index];
@@ -477,6 +496,13 @@ function wireWriteup(root, item, initial) {
     clearTimeout(timer);
     status.textContent = 'Saving draft…';
     timer = setTimeout(save, 400);
+  });
+  panel.querySelector('#ksRubricReview')?.addEventListener('click', () => {
+    const result = panel.querySelector('#ksRubricResult');
+    const hasDraft = Object.values(read().sections).some(text => text.trim());
+    panel.querySelector('#ksRubricStatus').textContent = hasDraft ? '' : 'Write a short draft first so you can compare your reasoning.';
+    result.hidden = !hasDraft;
+    if (hasDraft) result.querySelector('input').focus();
   });
   panel.querySelector('#ksWriteupMd').addEventListener('click', () => downloadText(`kashsec-${item.id}-draft.md`, draftMarkdown(item, read())));
   panel.querySelector('#ksWriteupJson').addEventListener('click', () =>
@@ -504,6 +530,62 @@ function printStudioText(text, status) {
     done();
     status.textContent = 'Print could not open. Download Markdown instead.';
   }
+}
+
+function careerPractice(career, mastered) {
+  const gaps = careerGaps(mastered).find(item => item.id === career);
+  if (!gaps) return null;
+  const skills = CAREER_GAPS.find(item => item.id === career).skills.map(skillById).filter(Boolean);
+  const next = [...gaps.missing, ...skills.filter(item => mastered.includes(item.id))];
+  const scenario = career === 'soc' || career === 'detection' || career === 'dfir' || career === 'threathunter'
+    ? 'kashsec-silent-collector' : career === 'cloud' || career === 'iam' || career === 'architect' || career === 'devsecops'
+      ? 'kashsec-northbridge-closure' : 'kashsec-cache-privacy-review';
+  const work = next.slice(0, 3);
+  return {
+    title: gaps.title,
+    phases: [
+      { title: 'Days 1–30 · Build the foundation', actions: work.slice(0, 2).map(skill => [skill.title, `#/skills/${skill.id}`, skill.outcome]) },
+      { title: 'Days 31–60 · Produce one work sample', actions: [
+        [researchById(scenario).title, `#/research/${scenario}`, 'Write a private response and compare it with the self-review checklist.'],
+        ...work.slice(2).map(skill => [skill.title, `#/skills/${skill.id}`, skill.outcome])
+      ] },
+      { title: 'Days 61–90 · Revise and explain your work', actions: [
+        ['Revise the same case and explain one limitation', `#/research/${scenario}`, 'Keep one observation, one decision and one follow-up.'],
+        ['Assemble a private portfolio', '#/passport', 'Select a redacted work sample and preview its export.']
+      ] }
+    ]
+  };
+}
+
+function renderCareerPractice(state) {
+  const careers = careerGaps(state.mastered);
+  return `<section class="ks-card" id="ksCareerPractice" aria-labelledby="ksCareerPracticeTitle">
+    <h2 id="ksCareerPracticeTitle">90-day career practice plan</h2>
+    <p>Choose a role to prioritise open skills, draft a work sample, and practise explaining it.</p>
+    <label>Target role <select id="ksCareerRole">${careers.map(item => `<option value="${esc(item.id)}">${esc(item.title)}</option>`).join('')}</select></label>
+    <div id="ksCareerPlan"></div>
+    <button type="button" id="ksCareerExport">Download career plan</button>
+  </section>`;
+}
+
+function wireCareerPractice(root, state) {
+  const select = root.querySelector('#ksCareerRole');
+  const output = root.querySelector('#ksCareerPlan');
+  if (!select || !output) return;
+  let plan;
+  function paint() {
+    plan = careerPractice(select.value, state.mastered);
+    output.innerHTML = plan.phases.map(phase => `<section><h3>${esc(phase.title)}</h3><ul>${phase.actions.map(([label, href, note]) =>
+      `<li><a href="${esc(href)}">${esc(label)}</a><p>${esc(note)}</p></li>`).join('')}</ul></section>`).join('');
+  }
+  select.addEventListener('change', paint);
+  root.querySelector('#ksCareerExport').addEventListener('click', () => {
+    const lines = [`# ${plan.title} practice plan`, '', ...plan.phases.flatMap(phase => [
+      `## ${phase.title}`, ...phase.actions.map(([label, href, note]) => `- [${label}](https://kashsec.com/${href}) · ${note}`), ''
+    ])];
+    downloadText('kashsec-career-plan.md', lines.join('\n'));
+  });
+  paint();
 }
 
 function renderCareerGaps(mastered) {
@@ -561,6 +643,7 @@ function renderSkills(state, focusId) {
         return links.length ? `<ul>${links.join('')}</ul>` : '<p>No lab or tool is linked yet.</p>';
       })()}
       ${focus.research.length ? `<h2>Research</h2><ul>${focus.research.map(id => `<li><a href="#/research/${id}">${esc(researchById(id)?.title || id)}</a></li>`).join('')}</ul>` : ''}
+      <p class="ks-note">Mark this skill after you can explain the outcome and apply it. Fixture results stay on the Skill Record separately.</p>
       <button type="button" class="btn-amber sm" id="ksToggleSkill" aria-pressed="${state.mastered.includes(focus.id) ? 'true' : 'false'}">${state.mastered.includes(focus.id) ? 'Marked done' : 'Mark this skill done'}</button>
     </article>` : `<article class="ks-card"><h2>Pick a skill</h2><p>Open one to see the lesson, lab, tool, research note, and certification objective it supports.</p></article>`;
   return shell(focus ? esc(focus.title) : 'Skills graph', `A connected map of ${SKILLS.length} skills. Completing a path still lives in the course. This graph only records what you explicitly mark.`, focus ? `<a href="#/skills">Skills</a> · <span>${esc(focus.title)}</span>` : '<span>Skills</span>', `
@@ -803,6 +886,7 @@ function renderPassport(state, items, sources) {
       <p class="ks-note">Levels used here: read, practiced, auto-verified, self-reported. Instructor reviewed is not offered, because nobody else has seen this work. Only a separately published portfolio snapshot can be shared.</p>
     </section>
     ${renderPortfolio(sources)}
+    ${renderCareerPractice(state)}
     <section class="ks-card" id="ksBackup">
       <h2>Studio progress backup</h2>
       <p>Move certification plans, skill marks, reading, practice and case notes to another browser. The JSON file contains your notes in plain text. Keep it private.</p>
@@ -863,6 +947,62 @@ function renderPracticeHome() {
     </section>`);
 }
 
+function renderEvidenceDigest() {
+  return `<form class="ks-card" id="ksEvidenceDigest">
+    <h2>Compare a file digest</h2>
+    <p>Use a synthetic file of up to 5 MB. The browser reads the bytes locally. A match checks integrity against the value you enter.</p>
+    <label>Evidence file <input name="evidence" type="file" required></label>
+    <label>Expected SHA-256, optional <input name="expected" maxlength="64" autocomplete="off" spellcheck="false"></label>
+    <button type="submit">Calculate SHA-256</button>
+    <p id="ksDigestStatus" role="status"></p>
+    <output class="ks-log" id="ksDigestOutput"></output>
+  </form>`;
+}
+
+function wireEvidenceDigest(root) {
+  const form = root.querySelector('#ksEvidenceDigest');
+  if (!form) return;
+  const status = form.querySelector('#ksDigestStatus');
+  const output = form.querySelector('#ksDigestOutput');
+  const button = form.querySelector('button');
+  let generation = 0;
+  function clear() {
+    generation++;
+    output.textContent = '';
+    status.textContent = '';
+    button.disabled = false;
+  }
+  form.addEventListener('input', clear);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    clear();
+    const current = generation;
+    const file = form.elements.evidence.files[0];
+    const expected = form.elements.expected.value.trim().toLowerCase();
+    if (!file || file.size > 5 * 1024 * 1024 || (expected && !/^[0-9a-f]{64}$/.test(expected))) {
+      status.textContent = 'Choose a file up to 5 MB and enter a 64-character hex digest if you have one.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Calculating locally…';
+    try {
+      const bytes = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+      if (current !== generation || !form.isConnected) return;
+      const digest = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
+      output.textContent = digest;
+      if (expected) {
+        status.textContent = digest === expected ? 'Digest matches the supplied value.' : 'Digest differs from the supplied value.';
+      } else {
+        status.textContent = 'SHA-256 calculated.';
+      }
+    } catch {
+      if (current === generation) status.textContent = 'This browser could not calculate the digest. Try again over a secure connection.';
+    } finally {
+      if (current === generation) button.disabled = false;
+    }
+  });
+}
+
 function renderPracticeLab(state, lab) {
   const saved = state.practice[lab.id] || {};
   const input = saved.input || (lab.mode === 'policy' ? { ...lab.vulnerableInput } : {});
@@ -881,7 +1021,8 @@ ${esc(input[field.name])}</textarea></label>`
   return shell(lab.title, lab.summary, `<a href="#/practice">Practice</a> · <span>${esc(lab.title)}</span>`, `
     ${modeSwitch(state.studioMode)}
     ${lab.evidence ? `<section class="ks-card"><h2>${esc(lab.evidenceTitle || 'Synthetic inventory')}</h2><ul>${lab.evidence.map(file => `<li><code>${esc(file.path)}</code> · ${esc(file.purpose)}</li>`).join('')}</ul><p>${esc(lab.limits)}</p><a href="${esc(lab.preparation.href)}">${esc(lab.preparation.title)}</a></section>` : ''}
-${hint}
+    ${hint}
+    ${lab.id === 'evidence-custody' ? renderEvidenceDigest() : ''}
     ${lab.id === 'telemetry-gap' ? '<p><a href="#/practice/northbridge-closure">Continue to Northbridge rollout verification</a></p>' : ''}
     ${lab.id === 'northbridge-closure' ? '<p><a href="#/practice/telemetry-gap">Review the missing telemetry</a> · <a href="#/cybercity/report">Open the combined case note</a></p>' : ''}
     <form class="ks-card" id="ksPractice" data-lab="${esc(lab.id)}">
@@ -945,7 +1086,7 @@ export function renderStudio(root, hash) {
   } else if (section === 'certlab') {
     const base = trackById(id);
     const track = base && certWorkspace(base, decode(parts[2]));
-    if (!track || (parts[2] && !track.edition) || parts.length > 3) root.innerHTML = shell('Plan not found', 'That certification plan is not in this starter set.', `<a href="#/certlab">Cert prep</a>`, '<p><a href="#/certlab">Back to the three plans</a></p>');
+    if (!track || (parts[2] && !track.edition) || parts.length > 3) root.innerHTML = shell('Plan not found', 'That certification plan is not in this starter set.', `<a href="#/certlab">Cert prep</a>`, '<p><a href="#/certlab">Back to certification prep</a></p>');
     else {
       root.innerHTML = renderCertTrack(track, state);
       title = `${track.name} prep · KashSec Academy`;
@@ -1026,6 +1167,7 @@ export function renderStudio(root, hash) {
     root.innerHTML = renderPassport(state, entries, sources);
     title = 'Skill record · KashSec Academy';
     wirePassport(root);
+    wireCareerPractice(root, state);
     wirePortfolio(root.querySelector('#ksPortfolio'), sources);
   } else if (section === 'coach') {
     root.innerHTML = renderCoach(state, id, parts[2] ? decodeURIComponent(parts[2]) : '');
@@ -1159,6 +1301,13 @@ function wireCert(root, track, savedPlan) {
       refreshCertChrome(root, track, next);
     });
   });
+  root.querySelector('#ksQuestionFocus')?.addEventListener('change', event => {
+    for (const item of root.querySelectorAll('[data-question-domain]')) {
+      const hidden = Boolean(event.target.value && item.dataset.questionDomain !== event.target.value);
+      item.hidden = hidden;
+      item.disabled = hidden;
+    }
+  });
   root.querySelector('#ksQuiz')?.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -1228,9 +1377,6 @@ function wireAgent(root) {
       honorApproved: String(data.get('honorApproved') || 'yes')
     };
     next.cybercity.agentRan = true;
-    if (gradeAgentPolicy(next.cybercity.agent).passed && !next.mastered.includes('ai.agent.tool-boundary')) {
-      next.mastered.push('ai.agent.tool-boundary');
-    }
     saveState(next);
     renderStudio(root, '#/cybercity/agent');
   });
@@ -1261,9 +1407,6 @@ function wireCloud(root) {
       principal: String(data.get('principal') || 'star')
     };
     next.cybercity.iamRan = true;
-    if (gradeIamPolicy(next.cybercity.iam).passed && !next.mastered.includes('cloud.iam.least-privilege')) {
-      next.mastered.push('cloud.iam.least-privilege');
-    }
     saveState(next);
     renderStudio(root, '#/cybercity/cloud');
   });
@@ -1425,6 +1568,7 @@ function wirePassport(root) {
 }
 
 function wirePractice(root, lab, hash) {
+  wireEvidenceDigest(root);
   root.querySelector('#ksPractice')?.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -1437,7 +1581,6 @@ function wirePractice(root, lab, hash) {
     }
     const next = loadState();
     next.practice[lab.id] = { ran: true, input };
-    if (gradeLab(lab, input).passed && lab.skillId && !next.mastered.includes(lab.skillId)) next.mastered.push(lab.skillId);
     saveState(next);
     renderStudio(root, hash);
     root.querySelector('#ksPracticeResult')?.focus();
@@ -1472,7 +1615,6 @@ function wireSoc(root) {
     for (const item of SOC_EVENTS) triage[item.id] = String(data.get(item.id) || '');
     next.cybercity.triage = triage;
     next.cybercity.triageRan = true;
-    if (gradeTriage(triage).passed && !next.mastered.includes('soc.triage.logs')) next.mastered.push('soc.triage.logs');
     saveState(next);
     renderStudio(root, '#/cybercity/soc');
   });
@@ -1500,9 +1642,6 @@ function wireFix(root) {
       supportScope: String(data.get('supportScope'))
     };
     next.fix.ran = true;
-    if (gradeInvoicePolicy(next.fix.policy).passed && !next.mastered.includes('web.authz.object-level')) {
-      next.mastered.push('web.authz.object-level');
-    }
     saveState(next);
     renderStudio(root, '#/fix-verify');
   });

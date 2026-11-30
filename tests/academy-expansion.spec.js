@@ -21,7 +21,7 @@ try {
   const check = page.getByRole('button', { name: 'Check answers' });
   await question(1).check();
   await check.click();
-  await page.getByText('1 of 12 correct.', { exact: true }).waitFor();
+  await page.getByText('1 of 24 correct.', { exact: true }).waitFor();
   await page.getByLabel('Target window').selectOption('15');
   await page.getByLabel('Skip topics with all formative answers correct').check();
   await page.getByRole('button', { name: 'Rebuild plan' }).click();
@@ -34,7 +34,7 @@ try {
   assert.equal(await question(1).isChecked(), false);
   await question(0).check();
   await check.click();
-  await page.getByText('0 of 12 correct.', { exact: true }).waitFor();
+  await page.getByText('0 of 24 correct.', { exact: true }).waitFor();
   await page.getByLabel('Minutes per day').fill('45');
   await page.getByRole('button', { name: 'Rebuild plan' }).click();
   await edition.selectOption('SY0-801');

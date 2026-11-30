@@ -166,6 +166,55 @@ try {
   await signedOutPage.locator('#content h1').waitFor();
   await expectLocation(signedOutPage, '/lesson/03-linux/terminal-basics.html');
   await signedOut.close();
+  const switched = await browser.newContext({ serviceWorkers: 'block' });
+  await switched.route('**/*', route => new URL(route.request().url()).origin === new URL(BASE).origin ? route.continue() : route.abort());
+  await switched.addInitScript(() => {
+    if (window !== top) return;
+    localStorage.setItem('kashsec_state_v1', '{"tourSeen":true}');
+    const first = { id: 'account-a', email: 'first@example.test' };
+    const second = { id: 'account-b', email: 'second@example.test' };
+    const firstReady = new Promise(resolve => { window.__releaseFirstAccount = resolve; });
+    window.__syncAccountReads = [];
+    window.__syncAccountWrites = [];
+    window.supabase = { createClient: () => ({
+      auth: {
+        getSession: async () => ({ data: { session: { user: first } } }),
+        onAuthStateChange: listener => { window.__switchAccount = value => listener('SIGNED_IN', { user: value === 'first' ? first : second }); }
+      },
+      from: () => {
+        let user;
+        return {
+          select() { return this; },
+          eq(column, id) { user = id; return this; },
+          async maybeSingle() {
+            window.__syncAccountReads.push(user);
+            if (user === first.id) await firstReady;
+            return { data: { state: { notes: { '03-linux/terminal-basics': user } } } };
+          },
+          async upsert(entry) { window.__syncAccountWrites.push(entry); return {}; }
+        };
+      }
+    }) };
+  });
+  const switchedPage = await switched.newPage();
+  await switchedPage.goto(BASE + '/#/progress');
+  await switchedPage.waitForFunction(() => window.__syncAccountReads.includes('account-a'));
+  await switchedPage.evaluate(() => window.__switchAccount('second'));
+  await switchedPage.waitForFunction(() => STATE.notes['03-linux/terminal-basics'] === 'account-b');
+  await switchedPage.evaluate(() => {
+    SupabaseSync.pushState(STATE);
+    window.__switchAccount('first');
+    window.__releaseFirstAccount();
+  });
+  await switchedPage.waitForFunction(() => SupabaseSync.progressSyncBlocked());
+  await switchedPage.evaluate(() => SupabaseSync.pushNow(STATE));
+  await switchedPage.waitForTimeout(1000); // Give the interrupted debounce a chance to run.
+  assert.deepEqual(await switchedPage.evaluate(() => window.__syncAccountReads), ['account-a', 'account-b']);
+  assert.deepEqual(await switchedPage.evaluate(() => window.__syncAccountWrites.map(row => [row.user_id, row.state.notes['03-linux/terminal-basics']])),
+    [['account-b', 'account-b']]);
+  assert.equal(await switchedPage.evaluate(() => STATE.notes['03-linux/terminal-basics']), 'account-b');
+  assert.equal(await switchedPage.evaluate(() => localStorage.getItem('kashsec_course_sync_owner_v1')), 'account-b');
+  await switched.close(); checks++;
   console.log(`Auth navigation: ${checks} checks passed.`);
 } finally {
   await browser.close();

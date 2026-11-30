@@ -30,6 +30,8 @@ for (const [path, token] of [
 for (const path of [
   '/tasks-source.js', '/generate-tasks.js', '/package-lock.json', '/README.md',
   '/supabase/migrations/20261128230000_portfolio.sql',
+  '/supabase/migrations/20261130104000_delete_own_account.sql',
+  '/scripts/review-research-sources.js',
   '/tests/tasks.spec.js', '/docs/product/BASELINE_AUDIT.md', '/preview/package.json',
   '/.wrangler/state/v3/cache/miniflare-CacheObject/metadata.sqlite'
 ]) {

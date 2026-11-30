@@ -112,3 +112,17 @@ Threat modeling is design-time security — the one control in this path that ca
 - [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/)
 - [Elevation of Privilege card game](https://shostack.org/games/elevation-of-privilege) — a free, low-friction way to run a STRIDE session with a team new to the practice
 ???
+
+## Turn one threat into a test
+
+Start with a specific boundary. For example, a project attachment belongs to one workspace. The control derives workspace membership from the server-side session and checks the attachment's owner. Keep the threat, the control, and the test in the same review record.
+
+Test both outcomes against the same revision. A member of the owning workspace should still read the allowed attachment. A user outside that workspace should be denied. Testing only denial can hide a regression that blocks everyone.
+
+| Keep in the review record | What to write |
+| --- | --- |
+| Threat and control | The boundary and which decision protects it |
+| Test and revision | The allowed and denied scenarios, and which revision you tested |
+| Outcome and follow-up | What happened, what remains untested, and who owns the next check |
+
+[Practise tracing a threat to its tests](#/practice/control-verification).

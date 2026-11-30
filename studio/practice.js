@@ -225,6 +225,52 @@ function checkEvidenceHandoff(input) {
 
 export const PRACTICE_LABS = [
   {
+    id: "control-verification",
+    title: "Turn a threat model into regression tests",
+    summary: "Map a cross-tenant read risk to acceptance checks that cover blocked and legitimate paths.",
+    minutes: 15,
+    skillId: "appsec.review.trust-boundary",
+    mode: "choices",
+    preparation: {"href": "#/research/kashsec-threat-to-test", "title": "Read the case writeup"},
+    evidenceTitle: "Synthetic evidence",
+    evidence: [
+      {"path": "Risk TM-7", "purpose": "A project attachment must stay inside its workspace."},
+      {"path": "Control A-2", "purpose": "The application derives the workspace from the verified session and checks attachment ownership."},
+      {"path": "Acceptance record", "purpose": "Owner access and deny behavior must be observed on the same build."},
+    ],
+    limits: "This is an original local exercise using synthetic evidence.",
+    items: [
+      {"id": "identity", "prompt": "Which value should the policy trust for the workspace?", "options": [["a", "Workspace typed into a form"], ["b", "Workspace bound to the verified session"]], "answer": "b", "why": "The session establishes the workspace for this decision."},
+      {"id": "pair", "prompt": "Which regression pair is useful?", "options": [["a", "Authorized owner reads and out-of-scope reads are blocked"], ["b", "Two blocked requests from the same user"]], "answer": "a", "why": "The test must also catch disruption to the legitimate path."},
+      {"id": "record", "prompt": "What should the release record retain?", "options": [["a", "Only a green dashboard"], ["b", "Risk ID, policy revision, scoped cases and actual outcomes"]], "answer": "b", "why": "The trace links the priority to a specific control and the test evidence."},
+    ],
+    secureInput: {"identity": "b", "pair": "a", "record": "b"},
+    vulnerableInput: {"identity": "a", "pair": "b", "record": "a"},
+  },
+  {
+    id: "evidence-custody",
+    title: "Verify evidence custody and integrity",
+    summary: "Trace a synthetic collection record and distinguish byte integrity from provenance.",
+    minutes: 15,
+    skillId: "soc.triage.logs",
+    mode: "choices",
+    preparation: {"href": "#/research/kashsec-evidence-custody", "title": "Read the case writeup"},
+    evidenceTitle: "Synthetic evidence",
+    evidence: [
+      {"path": "Artifact F-08 · intake", "purpose": "Recorded SHA-256 and collecting analyst. Original preserved read-only."},
+      {"path": "Working copy", "purpose": "Digest matches the intake record."},
+      {"path": "Transfer register", "purpose": "The interval between intake and analysis has a missing recipient entry."},
+    ],
+    limits: "This is an original local exercise using synthetic evidence.",
+    items: [
+      {"id": "integrity", "prompt": "What does the matching digest support?", "options": [["a", "The file’s author is known"], ["b", "The bytes match the intake record"]], "answer": "b", "why": "A digest match ties the bytes to the recorded input. It does not identify its origin by itself."},
+      {"id": "custody", "prompt": "How should the missing transfer be recorded?", "options": [["a", "Keep an explicit gap and request independent transfer evidence"], ["b", "Fill in the most likely recipient without a source"]], "answer": "a", "why": "Record gaps honestly and preserve the auditable request for clarification."},
+      {"id": "original", "prompt": "Where should analysis run?", "options": [["a", "On the only preserved original"], ["b", "On a verified working copy, keeping the original protected"]], "answer": "b", "why": "Preserve the original so another reviewer can reproduce the comparison."},
+    ],
+    secureInput: {"integrity": "b", "custody": "a", "original": "b"},
+    vulnerableInput: {"integrity": "a", "custody": "b", "original": "a"},
+  },
+  {
     id: 'northbridge-closure', title: 'Verify an invoice-policy rollout', minutes: 18,
     summary: 'Review the patch rollout as an analyst and an AppSec engineer. Separate working access, blocked access and missing telemetry.',
     skillId: 'appsec.review.trust-boundary', mode: 'choices',
@@ -631,6 +677,8 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  "control-verification": { hint: "Link the risk to one preventive control and paired tests. Store actual outcome and build for each test. Retest when the authorization input or download path changes.", debrief: "A sampled test only assesses its revision, identities and action. Other storage paths and service accounts remain separate cases." },
+  "evidence-custody": { hint: "Keep a verified working copy and protect the original. Record the known collection and transfer references, flag the unknown interval, and ask for independent transfer evidence.", debrief: "Matching bytes do not establish who held, created or inspected the artifact. This exercise does not model legal admissibility." },
   'northbridge-closure': {
     hint: 'Keep evidence separated by environment. Pair expected denial with continued legitimate access.',
     debrief: 'The canary supports two claims about its policy. Production closure still depends on scoped results and verified logging.'

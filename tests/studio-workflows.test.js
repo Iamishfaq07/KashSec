@@ -103,7 +103,8 @@ assert.equal(gradeLab(vex, { ...vex.secureInput, legacy: 'not_affected' }).passe
 assert.equal(researchCaseOfWeek('2026-11-27'), null);
 assert.equal(researchCaseOfWeek('2026-11-28').id, 'kashsec-cache-privacy-review');
 assert.equal(researchCaseOfWeek('2026-12-05').id, 'kashsec-vex-per-build');
-assert.equal(researchCaseOfWeek('2026-12-12'), null);
+assert.equal(researchCaseOfWeek('2026-12-12').id, 'kashsec-evidence-custody');
+assert.equal(researchCaseOfWeek('2026-12-26'), null);
 assert.ok(RESEARCH_CASE_SLOTS.every(slot => RESEARCH.some(item => item.id === slot.id && item.kind === 'original-kashsec')));
 console.log('PASS: calendar civil dates and UTF-8, Research Vault query filters, bounded portable writeups, and cache privacy policies.');
 

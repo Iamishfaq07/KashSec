@@ -7059,7 +7059,7 @@ const LEGAL = {
       {h:'If you create an account (optional)', p:[
         'Accounts are optional. They enable progress sync and portfolio publishing where available. Sign-in is by a one-time link sent to your email address, or through Google. Authentication and storage are handled by Supabase, a third-party database service.',
         'With an account, the following is stored on Supabase\'s servers: your email address, held for authentication; the progress record described above; your lesson ratings, if you rate any lessons; and — only if you separately opt in to the public leaderboard — a display name of your choosing and a count of lessons completed. The leaderboard is off unless you turn it on, and turning it off removes your row.',
-        'You can export your progress and request account deletion from the contact page. Deleting your account removes its saved progress and public portfolio snapshot.'
+        'You can export your progress and delete your cloud account through the account menu where available. The contact page also accepts deletion requests. Deleting your account removes its saved progress and public portfolio snapshot.'
       ]},
       {h:'Optional portfolio publishing', p:[
         'The Skill Record lets you preview a separate public alias, selected evidence text and an optional repository link. Publishing stores that snapshot in Supabase. Anyone with the unlisted link can see it. Course progress and private Studio drafts stay out of the snapshot unless you deliberately include selected text.',
@@ -17155,8 +17155,9 @@ function renderProgressHub(){
         <div class="hub-section" data-reveal style="--i:1">
           <div class="hub-section-head"><h2 class="hub-h">${hubIco('cloud')}Sync</h2></div>
           ${SupabaseSync.isSignedIn()
-            ? `<div class="hub-list-item" style="cursor:default"><div><div class="hli-t">Signed in as ${escapeHtml(SupabaseSync.userEmail()||'')}</div><div class="hli-d">Progress syncs automatically</div></div><button class="btn-ghost sm" id="hubSignOutBtn" type="button">Sign out</button></div>`
+            ? `<div class="hub-list-item" style="cursor:default"><div><div class="hli-t">Signed in as ${escapeHtml(SupabaseSync.userEmail()||'')}</div><div class="hli-d">${SupabaseSync.progressSyncBlocked?.() ? 'Sync is paused for this browser record. Use a separate browser profile for this account.' : 'Progress syncs automatically'}</div></div><button class="btn-ghost sm" id="hubSignOutBtn" type="button">Sign out</button></div>`
             : `<div class="hub-list-item" style="cursor:default"><div><div class="hli-t">Not signed in</div><div class="hli-d">Sign in to back up and sync across devices</div></div><button class="btn-amber sm" id="hubSignInBtn" type="button">Sign in →</button></div>`}
+          ${SupabaseSync.isSignedIn() ? '<p><button class="btn-ghost sm" id="hubManageAccountBtn" type="button">Manage cloud account</button></p>' : ''}
         </div>
       ` : ''}
 
@@ -17611,6 +17612,7 @@ function renderProgressHub(){
   });
 
   document.getElementById('hubSignInBtn')?.addEventListener('click', openAuth);
+  document.getElementById('hubManageAccountBtn')?.addEventListener('click', openAuth);
   document.getElementById('hubSignOutBtn')?.addEventListener('click', async ()=>{
     const genAtClick = renderGeneration;
     await SupabaseSync.signOut();
@@ -18320,17 +18322,55 @@ function paintAuthSignedOut(){
 }
 
 function paintAuthSignedIn(){
+  const accountId = SupabaseSync.currentUser?.id;
   const body = document.getElementById('authBody');
   body.innerHTML = `
     <div class="sec-eyebrow">Signed in</div>
     <h3 class="auth-title" style="word-break:break-all">${escapeHtml(SupabaseSync.userEmail()||'')}</h3>
-    <p class="auth-sub">Your progress syncs automatically in the background.</p>
+    <p class="auth-sub">${SupabaseSync.progressSyncBlocked?.() ? 'This browser record is linked to another account or storage is unavailable. Sync is paused. Use a separate browser profile for this account.' : 'Your progress syncs automatically in the background.'}</p>
     <button class="btn-ghost auth-google" id="signOutBtn" type="button">Sign out</button>
+    <details class="auth-delete">
+      <summary>Delete my cloud account</summary>
+      <p>This permanently removes this account’s synced progress, feedback and published portfolio. Drafts and progress saved on this device stay here. Sign in again if your session is more than 10 minutes old.</p>
+      <form id="accountDeleteForm">
+        <label>Type DELETE to confirm <input name="confirmation" autocomplete="off" required maxlength="6"></label>
+        <button class="btn-ghost sm" type="submit">Permanently delete cloud account</button>
+        <p id="accountDeleteStatus" role="status"></p>
+      </form>
+    </details>
   `;
   document.getElementById('signOutBtn').addEventListener('click', async ()=>{
     await SupabaseSync.signOut();
     closeAuth();
   });
+  document.getElementById('accountDeleteForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('button');
+    const status = form.querySelector('[role="status"]');
+    const confirmation = new FormData(form).get('confirmation');
+    if (confirmation !== 'DELETE') {
+      status.textContent = 'Type DELETE exactly to confirm.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Deleting your cloud account…';
+    try {
+      await SupabaseSync.deleteAccount(confirmation, accountId);
+      closeAuth();
+      if (activeRoute() === '#/progress') {
+        renderProgressHub();
+        afterRender();
+      }
+      showToast('Cloud account deleted. Your local progress is still on this device.');
+    } catch (error) {
+      button.disabled = false;
+      status.textContent = error.code === '42501' || error.code === 'signed-out'
+        ? 'Sign out and sign in again before confirming deletion.'
+        : 'Deletion could not be confirmed. Check your connection or contact KashSec.';
+    }
+  });
+
 }
 
 function openAuth(){
@@ -18363,12 +18403,18 @@ if(typeof SupabaseSync !== 'undefined' && SupabaseSync.CONFIGURED){
   // before it reports the session. A restored session on a canonical page
   // (which normally has no hash) must keep the reader's chosen destination.
   const authCallbackUrl = SupabaseSync.isAuthCallbackUrl() ? new URL(location.href) : null;
-  let handledInitialSignIn = false;
+  let handledAccount = null;
+  let activeAuthUpdate = 0;
   SupabaseSync.onAuthChange(async (user)=>{
     updateAccountNav(user);
-    if(user && !handledInitialSignIn){
-      handledInitialSignIn = true;
-      STATE = normalizeState(await SupabaseSync.pullAndMerge(STATE)).state;
+    const account = user?.id || null;
+    if (account === handledAccount) return;
+    handledAccount = account;
+    const attempt = ++activeAuthUpdate;
+    if(user){
+      const merged = await SupabaseSync.pullAndMerge(STATE);
+      if (attempt !== activeAuthUpdate) return;
+      STATE = normalizeState(merged).state;
       try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
       refreshProgressRing();
       if(authCallbackUrl && location.pathname === authCallbackUrl.pathname &&
@@ -18406,7 +18452,6 @@ if(typeof SupabaseSync !== 'undefined' && SupabaseSync.CONFIGURED){
       currentReviewRefresh?.();
       if(authOverlay && authOverlay.classList.contains('open')) closeAuth();
     }
-    if(!user) handledInitialSignIn = false;
   });
   SupabaseSync.init();
 } else {

@@ -262,3 +262,23 @@ generated test credentials, creates two synthetic accounts, makes real
 portfolio RPC requests, and removes the temporary services afterward.
 Hosted staging still needs the production project's own gateway, SMTP
 and moderation configuration checks.
+
+## 11. Self-service deletion and browser ownership
+
+Apply the [account deletion migration](supabase/migrations/20261130104000_delete_own_account.sql)
+on staging after the portfolio migration. The account menu requires the word
+`DELETE` and a Supabase session created within the last 10 minutes. When the
+server confirms deletion, KashSec signs out that session. The migration is
+scoped to the caller and relies on the foreign keys in this guide to remove
+cloud progress, feedback, leaderboard entries, portfolio snapshots and
+reports. Verify any additional tables and Storage ownership in the staging
+project before enabling it in production.
+
+Browser-local progress stays on its device. Once cloud progress has synced,
+the browser record is associated with that account. Switching accounts
+pauses progress sync for that record. Use a separate browser profile for a
+different account. This association is separate from the portable backup
+so that a learner can still choose where to import a backup.
+
+The local integration test also checks rejection of stale sessions and
+verifies that deleting an account leaves a second account intact.

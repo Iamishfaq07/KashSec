@@ -127,7 +127,7 @@ export const SKILLS = [
     prerequisites: ['web.authz.object-level'],
     lessons: [{ path: '22-devsecops-appsec', id: 'secure-code-review', title: 'Secure code review' }],
     labs: [],
-    practice: [{ id: 'evidence-handoff', title: 'Review an evidence handoff' }, { id: 'northbridge-closure', title: 'Verify an invoice-policy rollout' }],
+    practice: [{ id: 'evidence-handoff', title: 'Review an evidence handoff' }, { id: 'northbridge-closure', title: 'Verify an invoice-policy rollout' }, { id: 'control-verification', title: 'Turn a threat model into regression tests' }],
     tools: [{ id: 'stride', title: 'STRIDE worksheet' }],
     expertLabs: [{ id: 'tenant-boundary', title: 'Tenant isolation under pressure' }],
     research: ['owasp-asvs', 'kashsec-invoice-boundary', 'kashsec-evidence-handoff'],
@@ -143,7 +143,7 @@ export const SKILLS = [
     prerequisites: ['foundations.cia'],
     lessons: [{ path: '10-fundamentals', id: 'incident-response-basics', title: 'Incident response basics' }],
     labs: [{ id: 'loganalysis', title: 'Log analysis lab' }],
-    practice: [{ id: 'signin-hunt-query', title: 'Write a sign-in hunt query' }, { id: 'telemetry-gap', title: 'Investigate a silent log source' }],
+    practice: [{ id: 'signin-hunt-query', title: 'Write a sign-in hunt query' }, { id: 'telemetry-gap', title: 'Investigate a silent log source' }, { id: 'evidence-custody', title: 'Verify evidence custody and integrity' }],
     tools: [{ id: 'logparser', title: 'Log filter playground' }, { id: 'cvss', title: 'CVSS calculator' }],
     expertLabs: [],
     research: ['mitre-attack', 'cisa-advisories', 'kashsec-northbridge-soc', 'kashsec-signin-hunt-handoff'],
@@ -347,6 +347,80 @@ export const SKILLS = [
     careers: [{ id: 'ot', title: 'OT / ICS Security' }]
   }
 ];
+
+// Numbered objectives are paraphrased from CompTIA's provider-authored outlines.
+const securityPlusMaps = {
+  'SY0-701': [
+    ['1.1', 'Control categories and functions', '10-fundamentals/security-controls-types'],
+    ['1.2', 'Core security concepts', '01-introduction/cia-triad-explained'],
+    ['1.3', 'Security requirements for change', '23-grc-compliance/policies-and-procedures'],
+    ['1.4', 'Select appropriate cryptography', '06-crypto-fundamentals/what-is-cryptography'],
+    ['2.1', 'Threat actors and incentives', '10-fundamentals/phishing'],
+    ['2.2', 'Vectors and exposure surfaces', '22-devsecops-appsec/threat-modeling-sdlc'],
+    ['2.3', 'Recognize vulnerability categories', '22-devsecops-appsec/vulnerability-management-and-prioritization'],
+    ['2.4', 'Interpret indicators of activity', '10-fundamentals/incident-response-basics', 'telemetry-gap'],
+    ['2.5', 'Choose enterprise mitigations', '12-network-security/network-segmentation-in-practice'],
+    ['3.1', 'Compare architecture risks', '08-cloud-basics/shared-responsibility-model'],
+    ['3.2', 'Protect enterprise infrastructure', '12-network-security/network-segmentation-in-practice'],
+    ['3.3', 'Protect data by sensitivity and use', '05-web-basics/web-caching-basics', 'cache-privacy'],
+    ['3.4', 'Design for resilience and recovery', '10-fundamentals/business-continuity-disaster-recovery'],
+    ['4.1', 'Apply safer host and system settings', '07-windows-security/windows-backup-and-recovery'],
+    ['4.2', 'Manage hardware, software and data assets', '25-ot-ics-security/ot-asset-inventory'],
+    ['4.3', 'Run a vulnerability management workflow', '22-devsecops-appsec/vulnerability-management-and-prioritization', 'risk-triage'],
+    ['4.4', 'Understand monitoring and alerting', '08-cloud-basics/cloud-logging-monitoring-basics', 'telemetry-gap'],
+    ['4.5', 'Adjust a defensive capability', '21-api-security/bola-and-bfla', 'northbridge-closure'],
+    ['4.6', 'Operate identity and access controls', '08-cloud-basics/cloud-identity-access'],
+    ['4.7', 'Apply automation and orchestration', '18-ai-security/mcp-tool-authorization'],
+    ['4.8', 'Apply incident response practices', '10-fundamentals/incident-response-basics', 'evidence-handoff'],
+    ['4.9', 'Interpret evidence sources in an investigation', '16-advanced/threat-hunting-fundamentals', 'signin-hunt-query'],
+    ['5.1', 'Understand governance responsibilities', '23-grc-compliance/governance-basics'],
+    ['5.2', 'Assess and treat risk', '23-grc-compliance/risk-management-fundamentals'],
+    ['5.3', 'Assess suppliers and third parties', '23-grc-compliance/third-party-vendor-risk'],
+    ['5.4', 'Explain compliance obligations and evidence', '23-grc-compliance/other-compliance-frameworks'],
+    ['5.5', 'Distinguish audits and assessments', '23-grc-compliance/isms-documentation-and-internal-audit'],
+    ['5.6', 'Apply awareness and training concepts', '23-grc-compliance/security-awareness-training-programs']
+  ],
+  'SY0-801': [
+    ['1.1', 'Core concepts and controls', '10-fundamentals/security-controls-types'],
+    ['1.2', 'Assess changes and their security impact', '23-grc-compliance/policies-and-procedures'],
+    ['1.3', 'Select suitable cryptographic solutions', '06-crypto-fundamentals/what-is-cryptography'],
+    ['2.1', 'Distinguish threats, vulnerabilities and consequences', '23-grc-compliance/risk-management-fundamentals'],
+    ['2.2', 'Recognize actors and incentives', '10-fundamentals/phishing'],
+    ['2.3', 'Understand sources and vectors', '22-devsecops-appsec/threat-modeling-sdlc'],
+    ['2.4', 'Identify vulnerability and exposure categories', '22-devsecops-appsec/vulnerability-management-and-prioritization'],
+    ['2.5', 'Assess indicators of activity', '10-fundamentals/incident-response-basics', 'telemetry-gap'],
+    ['2.6', 'Recognize AI-related security risks', '18-ai-security/ai-threat-modeling'],
+    ['3.1', 'Compare architectural security implications', '08-cloud-basics/shared-responsibility-model'],
+    ['3.2', 'Secure enterprise architecture', '12-network-security/network-segmentation-in-practice'],
+    ['3.3', 'Select data protection controls', '05-web-basics/web-caching-basics', 'cache-privacy'],
+    ['3.4', 'Design for resilience and recovery', '10-fundamentals/business-continuity-disaster-recovery'],
+    ['4.1', 'Select and verify mitigations', '21-api-security/bola-and-bfla', 'northbridge-closure'],
+    ['4.2', 'Manage hardware, software and data assets', '25-ot-ics-security/ot-asset-inventory'],
+    ['4.3', 'Apply vulnerability management practices', '22-devsecops-appsec/vulnerability-management-and-prioritization', 'risk-triage'],
+    ['4.4', 'Explain monitoring and alerting', '08-cloud-basics/cloud-logging-monitoring-basics', 'telemetry-gap'],
+    ['4.5', 'Apply identity and access controls', '08-cloud-basics/cloud-identity-access'],
+    ['4.6', 'Use automation and orchestration safely', '18-ai-security/mcp-tool-authorization'],
+    ['4.7', 'Explain incident response activities', '10-fundamentals/incident-response-basics', 'evidence-handoff'],
+    ['4.8', 'Use artifacts and evidence sources', '16-advanced/threat-hunting-fundamentals', 'signin-hunt-query'],
+    ['5.1', 'Interpret governance, risk and compliance records', '23-grc-compliance/governance-basics'],
+    ['5.2', 'Assess risk management decisions', '23-grc-compliance/risk-management-fundamentals'],
+    ['5.3', 'Assess third-party risk', '23-grc-compliance/third-party-vendor-risk'],
+    ['5.4', 'Describe effective compliance', '23-grc-compliance/other-compliance-frameworks'],
+    ['5.5', 'Explain audits and assessments', '23-grc-compliance/isms-documentation-and-internal-audit'],
+    ['5.6', 'Apply security-awareness practices', '23-grc-compliance/security-awareness-training-programs']
+  ]
+};
+
+export function securityPlusObjectiveHtml(edition, base = '') {
+  const rows = Object.hasOwn(securityPlusMaps, edition) ? securityPlusMaps[edition] : null;
+  if (!rows) return '';
+  return `<details class="ks-objective-map"><summary>All ${rows.length} numbered objectives · ${esc(edition)}</summary>
+    <p>Each row links to related KashSec material. The published outline includes further details and tasks.</p>
+    <ul>${rows.map(([code, title, lesson, practice]) => `<li><strong>${code} · ${esc(title)}</strong>
+      <a href="${base}#/lesson/${esc(lesson)}">Study concept</a>
+      ${practice ? `<a href="${base}#/practice/${esc(practice)}">Practise one scenario</a>` : '<span>Provider exercises still needed</span>'}</li>`).join('')}</ul>
+  </details>`;
+}
 
 export const CERT_TRACKS = [
   {
@@ -726,11 +800,68 @@ function depthQuestion(id, objective, prompt, choices, answer, explanation) {
   return { id, objective, prompt, choices, answer, explanation };
 }
 
+const ccDomains = [
+  ['Security Principles', '24%', 'cc.principles'],
+  ['Security Governance', '17.3%', 'cc.governance'],
+  ['Identity and Access Management Concepts', '20%', 'cc.identity'],
+  ['Networking and Cloud Security Concepts', '21.3%', 'cc.network'],
+  ['Security Operations and Incident Response', '17.3%', 'cc.operations']
+];
+CERT_TRACKS.push({
+  id: 'isc2-cc', certId: 'isc2-cc', name: 'ISC2 Certified in Cybersecurity (CC)', vendor: 'ISC2', level: 'Entry',
+  purpose: 'Build a foundation in controls, risk, access decisions, networks, and incident response.',
+  status: 'Starter practice for the September 2026 outline. Provider materials cover the rest of the exam.',
+  verifiedOn: '2026-11-30',
+  official: [
+    { label: 'CC certification information', url: 'https://www.isc2.org/certifications/cc' },
+    { label: 'ISC2 CC exam outline and policies', url: 'https://www.isc2.org/certifications/cc/cc-certification-exam-outline' }
+  ],
+  versions: [{ code: 'CC', workspace: 'CC-2026-09-01', name: 'September 2026 outline', note: 'ISC2 lists five domains in its outline effective September 1, 2026. Published rounded weights are reproduced as displayed.' }],
+  domains: ccDomains.map(([name, weight, starterObjective]) => ({ version: 'CC', name, weight, starterObjective })),
+  notClaimed: 'These are original formative questions. ISC2 handles the adaptive exam and registration.',
+  objectives: [
+    depthObjective('cc.principles', ccDomains[0][0], 'Choose a control for a stated security goal', 25, 'foundations.cia',
+      '10-fundamentals', 'security-controls-types', '#/lesson/01-introduction/cia-triad-explained', 'Review the three security goals'),
+    depthObjective('cc.governance', ccDomains[1][0], 'Describe risk ownership and recovery objectives', 25, 'grc.control.evidence',
+      '23-grc-compliance', 'risk-management-fundamentals', '#/lesson/10-fundamentals/business-continuity-disaster-recovery', 'Compare recovery objectives'),
+    depthObjective('cc.identity', ccDomains[2][0], 'Review authorization and the life of an account', 30, 'cloud.iam.least-privilege',
+      '08-cloud-basics', 'cloud-identity-access', '#/fix-verify', 'Check fictional invoice permissions'),
+    depthObjective('cc.network', ccDomains[3][0], 'Explain a network boundary and ownership', 30, 'cloud.shared.responsibility',
+      '12-network-security', 'network-segmentation-in-practice', '#/lesson/08-cloud-basics/shared-responsibility-model', 'Review cloud responsibility'),
+    depthObjective('cc.operations', ccDomains[4][0], 'Record an observation and a defensible next action', 30, 'soc.triage.logs',
+      '10-fundamentals', 'incident-response-basics', '#/practice/evidence-handoff', 'Review a redacted evidence handoff')
+  ],
+  questions: [
+    depthQuestion('cc.q1', 'cc.principles', 'A file is available to staff, but its contents were changed without approval. Which property was lost first?',
+      ['Availability', 'Integrity', 'Confidentiality', 'Resilience'], 1, 'Integrity is about accuracy and authorized changes. Staff can still reach the file.'),
+    depthQuestion('cc.q2', 'cc.principles', 'A service reports unexpected activity so an operator can investigate it. Which function does the alert itself perform?',
+      ['Recovery', 'Deterrence', 'Prevention', 'Detection'], 3, 'The alert signals an observed event. Other controls may prevent or repair it.'),
+    depthQuestion('cc.q3', 'cc.governance', 'Which decision needs a named risk owner and a future review date?',
+      ['Accept a documented residual risk', 'Rename the inventory export', 'Sort open issues alphabetically', 'Choose a dashboard color'], 0, 'Recorded acceptance connects the risk to an accountable owner and a review trigger.'),
+    depthQuestion('cc.q4', 'cc.governance', 'A team can lose at most fifteen minutes of writes after disruption. Which objective describes that boundary?',
+      ['Recovery time objective', 'Mean time to detect', 'Recovery point objective', 'Service response time'], 2, 'The recovery point objective describes acceptable data loss measured in time.'),
+    depthQuestion('cc.q5', 'cc.identity', 'A staff member leaves. What closes the access lifecycle?',
+      ['Hide the account from the directory search', 'Disable access, revoke active sessions and review shared credentials', 'Only change the display name', 'Ask the former employee to delete a bookmark'], 1, 'Offboarding should remove usable access and review credentials that may have been shared.'),
+    depthQuestion('cc.q6', 'cc.identity', 'Two people can sign in, but only one may approve a payment. Which control distinguishes them?',
+      ['Authentication', 'Accounting', 'Authorization', 'Availability'], 2, 'Authentication identifies the user. Authorization decides which action that user may take.'),
+    depthQuestion('cc.q7', 'cc.network', 'A maintenance tool only needs one internal service endpoint. Which design best limits it?',
+      ['Allow the required flow and test that unrelated routes stay blocked', 'Allow all private network traffic', 'Disable all traffic, including maintenance', 'Trust traffic based on its display name'], 0, 'A specific allowed flow preserves the task and limits access beyond it.'),
+    depthQuestion('cc.q8', 'cc.network', 'A cloud provider secures its physical facilities. Who checks permissions configured by the customer?',
+      ['The domain registrar', 'Nobody, because physical security covers it', 'Every end user', 'The customer under the service responsibility model'], 3, 'The provider and customer own different layers. Review the service’s documented roles.'),
+    depthQuestion('cc.q9', 'cc.operations', 'A log collector is silent during an investigation. What would you write?',
+      ['No incidents happened', 'This time range has incomplete evidence. Check coverage before concluding', 'Every account is compromised', 'Close after testing the login page'], 1, 'Missing telemetry limits the claim. Compare independent evidence of collection and activity.'),
+    depthQuestion('cc.q10', 'cc.operations', 'Which handoff best lets another analyst retrace a decision?',
+      ['Only a severity label', 'All raw records including credentials', 'Timestamped evidence IDs, the decision, and unresolved questions', 'A private opinion with no references'], 2, 'Retain minimally necessary references and communicate what the evidence cannot yet show.')
+  ]
+});
+
 const certDepth = {
   'security-plus': {
     objectives: [
       depthObjective('secplus.data', 'Security architecture', 'Choose a storage policy for each audience', 25, 'web.cache.response-privacy',
         '05-web-basics', 'cookies-sessions', '#/practice/cache-privacy', 'Review cache policy'),
+      depthObjective('secplus.boundary', 'Security architecture', 'Verify a least-privilege boundary', 25, 'web.authz.object-level',
+        '21-api-security', 'bola-and-bfla', '#/practice/northbridge-closure', 'Retest both access paths'),
       depthObjective('secplus.risk', 'Security operations', 'Prioritize a fix using exposure and evidence', 30, 'appsec.risk.prioritize',
         '22-devsecops-appsec', 'vulnerability-management-and-prioritization', '#/practice/risk-triage', 'Triage a fictional inventory'),
       depthObjective('secplus.continuity', 'Program management', 'Compare recovery time and data loss', 25, 'foundations.cia',
@@ -762,7 +893,7 @@ const certDepth = {
   'oscp-plus': {
     objectives: [
       depthObjective('oscp.handoff', 'Evidence and reporting', 'Hand off a finding another reviewer can verify', 35, 'appsec.review.trust-boundary',
-        '22-devsecops-appsec', 'secure-code-review', '#/practice/evidence-handoff', 'Review a redacted evidence handoff'),
+        '22-devsecops-appsec', 'secure-code-review', '#/research/kashsec-authorized-report', 'Write and review an authorized-scope report'),
       depthObjective('oscp.retest', 'Evidence and reporting', 'Explain what a two-sided retest proves', 35, 'web.authz.object-level',
         '21-api-security', 'bola-and-bfla', '#/practice/northbridge-closure', 'Verify the Northbridge rollout')
     ]
@@ -812,6 +943,36 @@ const certDepth = {
   }
 };
 
+// Additional original scenarios for the shared practice bank.
+certDepth["security-plus"].questions.push(
+  depthQuestion("secplus.q13", "secplus.concepts", "A signed package is mirrored across several regional caches. Which property does signature verification directly support?", ["Signer and package integrity", "Availability of each cache", "Confidentiality of the package", "Freshness of the mirror"], 0, "A valid signature links the expected signer to the bytes. Availability and freshness need separate checks."),
+  depthQuestion("secplus.q14", "secplus.concepts", "A rule blocks requests before they reach a service. Which function describes that rule?", ["Prevention", "Detection", "Correction", "Recovery"], 1, "The rule prevents an unwanted request. An alert raised afterward would be detective."),
+  depthQuestion("secplus.q15", "secplus.boundary", "The service reads the account ID from a server session. What should a regression test pair include?", ["Two denied requests", "An authorized owner and a signed-in non-owner", "Two authorized requests", "A public status probe and a DNS lookup"], 2, "The pair tests both the intended path and the boundary being enforced."),
+  depthQuestion("secplus.q16", "secplus.boundary", "A worker requests read access to invoices and write access to payroll. Its task only reads invoices. Which grant fits?", ["Read payroll so the worker can infer ownership", "Both actions from a separate account", "Invoice read on the intended resource", "All requested actions for a short token"], 3, "Least privilege limits actions and resources to the task."),
+  depthQuestion("secplus.q17", "secplus.operations", "Two events appear in logs from systems with different local clocks. What should the analyst do first?", ["Normalize the timestamps and retain the original clock values", "Sort the raw strings alphabetically", "Discard the older event without checking skew", "Replace both timestamps with the collection date"], 0, "Normalized timestamps enable comparison while original values preserve evidence."),
+  depthQuestion("secplus.q18", "secplus.operations", "An alert fires for every routine deployment. What should rule tuning preserve?", ["Coverage of known positive examples", "The deployment alert count", "The old notification channel", "Every currently matched event"], 1, "Test the revised rule against both representative benign deployments and known positive examples."),
+  depthQuestion("secplus.q19", "secplus.program", "A supplier provides a policy and a dated control test. Which item supports whether the control operated?", ["A proposal to run the control next year", "The dated test with a known scope", "The supplier’s logo", "A generic compliance badge"], 2, "A scoped test provides evidence about operation. Policy describes intent."),
+  depthQuestion("secplus.q20", "secplus.program", "Which acceptance record is useful when a control cannot be fully implemented this quarter?", ["Record the most recent alert date", "Change the risk label to accepted without review", "Record owner, rationale, conditions and review date", "List only the issue ID"], 3, "Risk acceptance is an explicit, reviewable decision with someone accountable."),
+  depthQuestion("secplus.q21", "secplus.threats", "A file is unexpected but there is no execution evidence. What statement is best supported?", ["The file is a lead that needs context", "All credentials are compromised", "The host is clean", "The file definitely caused the outage"], 0, "Treat the observed file as a lead and collect independent signals before attributing an incident."),
+  depthQuestion("secplus.q22", "secplus.threats", "An assistant tool receives text from a support ticket. Which field is safe to treat as permission?", ["A trusted authorization result checked for the requested action", "A sentence in the ticket body", "The assistant’s confidence score", "The sender’s self-selected display name"], 1, "Authority belongs to the verified access decision. Input content is evidence to consider."),
+  depthQuestion("secplus.q23", "secplus.data", "Which data-handling change limits exposure in a shared handoff?", ["Replace the case ID with the affected customer’s name", "Keep evidence IDs and relevant facts while removing raw credentials", "Copy the entire log as an attachment", "Publish the same note under a new filename"], 2, "Redacted references support review without distributing unnecessary sensitive values."),
+  depthQuestion("secplus.q24", "secplus.risk", "A VEX assertion applies to a build different from production. How should it be used?", ["Override the deployment inventory", "Copy the status across every service", "Confirm production’s product identity and evidence separately", "Close production if both builds share a product name"], 3, "The status applies to the stated product and issue. Verify the actual deployed build.")
+);
+certDepth["sc-200"].questions.push(
+  depthQuestion("sc200.q13", "sc200.environment", "A monitoring workspace has a separate source for service and identity records. Which one validates an application event arrived?", ["The documented application event source", "The browser history", "An unrelated identity event", "The public status page"], 0, "Check the source that should contain the specific observation."),
+  depthQuestion("sc200.q14", "sc200.environment", "A reviewer needs to read incident evidence but has no configuration duties. Which access pattern fits?", ["Scoped read rights for the relevant evidence", "Workspace owner for convenience", "One shared admin credential", "Full write rights until the review ends"], 1, "Use a specific role that permits evidence access without unrelated changes."),
+  depthQuestion("sc200.q15", "sc200.respond", "An identity alert and a later device alert share a user name. What supports joining them into one incident?", ["Their shared severity alone", "Verified identifiers, a coherent time window and contextual evidence", "The alert banner colors", "Their fact of arriving on the same day"], 2, "Correlation needs reliable entity and time matches. A display name can be ambiguous."),
+  depthQuestion("sc200.q16", "sc200.respond", "A suspicious sign-in needs escalation during a shift handoff. What belongs in the handoff?", ["Only the analyst’s username", "A guarantee that the device is compromised", "Observed events, confidence, scope and next action", "Every raw field, including secrets"], 3, "Give the next analyst enough context to act and record the uncertainty explicitly."),
+  depthQuestion("sc200.q17", "sc200.hunt", "Which note makes a hunt hypothesis testable?", ["Describe the pattern, time range and expected observations", "State that attacks sometimes happen", "Only name a product", "Ask for a higher alert severity"], 0, "A falsifiable hypothesis describes what the data should show and when."),
+  depthQuestion("sc200.q18", "sc200.hunt", "An analyst finds three matches on a test fixture. What does that tell you about the wider environment?", ["The predicate selects three rows in this sample", "Every environment has exactly three incidents", "No other activity is possible", "The analyst’s access is complete"], 1, "A fixture result is evidence about the input. Wider detection needs validated coverage."),
+  depthQuestion("sc200.q19", "sc200.query", "A handoff requires only event ID and device class. Which output is best?", ["Only the user's password reset history", "Two projected evidence fields after filtering", "Every field from all input records", "A screen capture without query details"], 2, "Select just the relevant fields and keep the query that produced them."),
+  depthQuestion("sc200.q20", "sc200.query", "A colleague changed a conjunction to a disjunction and more rows appeared. Which extra row is expected?", ["A row meeting neither predicate", "Only duplicate rows", "A row meeting exactly one predicate", "A row meeting both predicates only"], 3, "Disjunction accepts either condition. The original conjunction requires both."),
+  depthQuestion("sc200.q21", "sc200.ingest", "Which result directly verifies fresh collection after connector repair?", ["A fresh source event also appears at the destination", "A vendor status email arrives", "The destination shows yesterday’s data", "The configuration page opens"], 0, "A control event present at both ends demonstrates that path is working now."),
+  depthQuestion("sc200.q22", "sc200.ingest", "The destination timestamps events later than the source. Which fields help distinguish delayed ingestion from a clock mismatch?", ["Original event time and ingestion time with timezone context", "User display name and job title", "Alert color and device icon", "Policy name and team name"], 1, "Comparing recorded event time with ingestion time helps locate delays and clock issues."),
+  depthQuestion("sc200.q23", "sc200.handoff", "An evidence ID exists but review access must stay restricted. What travels with the report?", ["Everything in the evidence store", "A redacted reference and restricted retrieval path", "A copied raw credential", "A public link to the record"], 2, "Keep evidence references reviewable without expanding access to sensitive data."),
+  depthQuestion("sc200.q24", "sc200.handoff", "A change passed canary verification but production lacks complete monitoring. What is the next decision?", ["Treat test and production as equivalent", "Delete the known canary results", "Preserve the canary result and leave production verification open", "Close every case"], 3, "A result only supports what was sampled. Confirm current deployment and monitoring before closure.")
+);
+
 // Paraphrases of the nine skills groups in the 21 October 2026 Microsoft guide.
 // A linked study objective is conceptual coverage unless the lab runs that task.
 const sc200Tasks = [
@@ -835,6 +996,69 @@ for (const track of CERT_TRACKS) {
 }
 
 export const RESEARCH = [
+  {
+    id: "kashsec-threat-to-test",
+    title: "Writeup: trace an access risk to its regression tests",
+    kind: "original-kashsec",
+    author: "KashSec",
+    publisher: "KashSec Academy",
+    url: "#/practice/control-verification",
+    published: "2026-11-30",
+    checked: "2026-11-30",
+    license: "Original fictional exercise.",
+    topics: ["appsec", "testing"],
+    minutes: 14,
+    difficulty: "core",
+    skills: ["appsec.review.trust-boundary"],
+    objectives: [],
+    summary: "Follow the project attachment boundary from a threat-model note to revision-specific acceptance evidence.",
+    happened: "A fictional project team recorded a workspace boundary in its threat model but deployed from a suite that only checked denial. Reviewers could not tell whether attachment sharing still worked for its owner.",
+    evidence: "Risk TM-7. A project attachment must stay inside its workspace. Control A-2. The application derives the workspace from the verified session and checks attachment ownership. Acceptance record. Owner access and deny behavior must be observed on the same build.",
+    uncertainty: "A sampled test only assesses its revision, identities and action. Other storage paths and service accounts remain separate cases.",
+    defensive: "Link the risk to one preventive control and paired tests. Store actual outcome and build for each test. Retest when the authorization input or download path changes.",
+    check: "Write a supported claim and one observation you would need before making a stronger claim.",
+    portfolio: "Draft a trace with columns for risk, control, fixture cases, expected and observed behavior, build, owner and next review.",
+    reference: {"title": "OWASP Threat Modeling Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"},
+  },
+  {
+    id: "kashsec-evidence-custody",
+    title: "Writeup: a matching digest with a missing transfer record",
+    kind: "original-kashsec",
+    author: "KashSec",
+    publisher: "KashSec Academy",
+    url: "#/practice/evidence-custody",
+    published: "2026-11-30",
+    checked: "2026-11-30",
+    license: "Original fictional exercise.",
+    topics: ["soc", "dfir"],
+    minutes: 14,
+    difficulty: "core",
+    skills: ["soc.triage.logs"],
+    objectives: [],
+    summary: "Review a working copy and document the missing transfer without overstating what its digest proves.",
+    happened: "The fictional analyst received a working copy whose digest matches intake. The register lacks one transfer. A supervisor drafted a note claiming both integrity and complete custody.",
+    evidence: "Artifact F-08 · intake. Recorded SHA-256 and collecting analyst. Original preserved read-only. Working copy. Digest matches the intake record. Transfer register. The interval between intake and analysis has a missing recipient entry.",
+    uncertainty: "Matching bytes do not establish who held, created or inspected the artifact. This exercise does not model legal admissibility.",
+    defensive: "Keep a verified working copy and protect the original. Record the known collection and transfer references, flag the unknown interval, and ask for independent transfer evidence.",
+    check: "Write a supported claim and one observation you would need before making a stronger claim.",
+    portfolio: "Draft two evidence statements: one that says what the digest supports and one that describes the unresolved custody interval.",
+    reference: {"title": "NIST SP 800-86 forensic guidance", "url": "https://csrc.nist.gov/pubs/sp/800/86/final"},
+  },
+  {
+    id: 'kashsec-authorized-report', title: 'Practical reporting: assess evidence within an authorized scope',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy', url: '#/practice/evidence-handoff',
+    published: '2026-11-30', checked: '2026-11-30', difficulty: 'core', minutes: 25,
+    license: 'Original fictional assessment. The evidence contains no live targets, real accounts or customer data.',
+    topics: ['reporting', 'appsec'], skills: ['appsec.review.trust-boundary'], objectives: ['oscp.handoff', 'oscp.retest'],
+    summary: 'Turn pre-collected access-control observations into a scoped report and evaluate it against an original checklist.',
+    happened: 'The fictional operations team authorized a review of the inventory service from 14:00 through 14:30 UTC. The billing service stayed outside the assessment. The assessor received two sanitized observations and a deployment record.',
+    evidence: 'T-04 at 14:05 recorded one non-owner read of a synthetic item on revision R7. T-05 at 14:07 recorded the expected owner read on the same revision. The deployment record lists R7 for the fixture environment only.',
+    uncertainty: 'The review covers one item and two synthetic identities. There is no later revision result or evidence about historical access. Billing remains outside the scope.',
+    defensive: 'Record the observed access boundary and report the claim to its owner. Ask for revision-specific verification with one allowed and one denied fixture. Retain references and timestamps in place of record contents.',
+    check: 'Which claim is supported by the evidence, and which finding would need a separate authorized review?',
+    portfolio: 'Write the report privately. Use the rubric to review it, then export a PDF or a redacted portfolio artifact.',
+    reference: { title: 'OffSec OSCP+ reporting requirements', url: 'https://help.offsec.com/hc/en-us/articles/360046787731-OSCP-Reporting-Requirements' }
+  },
   {
     id: 'kashsec-northbridge-closure', title: 'Writeup: verifying a Northbridge rollout before closure',
     kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
@@ -1155,7 +1379,7 @@ export const RESEARCH = [
     kind: 'curated-external',
     author: 'OWASP',
     publisher: 'OWASP',
-    url: 'https://owasp.org/API-Security/',
+    url: 'https://api-security.owasp.org/',
     published: null,
     checked: VERIFIED_ON,
     license: 'Link only. KashSec does not republish the OWASP document.',
@@ -1178,7 +1402,7 @@ export const RESEARCH = [
     kind: 'curated-external',
     author: 'OWASP',
     publisher: 'OWASP',
-    url: 'https://owasp.org/www-project-application-security-verification-standard/',
+    url: 'https://asvs.owasp.org/',
     published: null,
     checked: null,
     license: 'Link only. Not re-fetched for this release.',
@@ -1293,7 +1517,7 @@ export const RESEARCH = [
     kind: 'curated-external',
     author: 'OWASP',
     publisher: 'OWASP',
-    url: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/',
+    url: 'https://owasp.org/projects/top-10-for-large-language-model-applications',
     published: null,
     checked: null,
     license: 'Link only. Not re-fetched for this release.',
@@ -1459,7 +1683,7 @@ export const RESEARCH = [
     kind: 'curated-external',
     author: 'IETF',
     publisher: 'RFC Editor',
-    url: 'https://www.rfc-editor.org/rfc/rfc6749',
+    url: 'https://www.rfc-editor.org/rfc/rfc6749.html',
     published: '2012-10',
     checked: VERIFIED_ON,
     license: 'IETF RFC. Open the RFC for the copyright notice. Summary is KashSec’s.',
@@ -1476,7 +1700,7 @@ export const RESEARCH = [
     kind: 'curated-external',
     author: 'IETF',
     publisher: 'RFC Editor',
-    url: 'https://www.rfc-editor.org/rfc/rfc9110',
+    url: 'https://www.rfc-editor.org/rfc/rfc9110.html',
     published: '2022-06',
     checked: VERIFIED_ON,
     license: 'IETF RFC. Open the RFC for the copyright notice. Summary is KashSec’s.',
@@ -1527,7 +1751,7 @@ export const RESEARCH = [
     kind: 'curated-external',
     author: 'Microsoft',
     publisher: 'Microsoft Learn',
-    url: 'https://learn.microsoft.com/en-us/kusto/query/',
+    url: 'https://learn.microsoft.com/en-us/kusto/query/?view=microsoft-fabric',
     published: '',
     checked: VERIFIED_ON,
     license: 'Microsoft Learn. Open the page for its terms. Summary is KashSec’s.',
@@ -2229,7 +2453,7 @@ export function passportEntries(state = {}) {
   }
   for (const id of state.mastered || []) {
     const skill = skillById(id);
-    if (skill) items.push({ id: `skill.${id}`, title: skill.title, level: 'self-reported', note: 'You marked this skill, or a desk recorded it. This is not an instructor review.' });
+    if (skill) items.push({ id: `skill.${id}`, title: skill.title, level: 'self-reported', note: 'Saved skill mark. Earlier browser versions also recorded marks after fixtures.' });
   }
   return items.concat(practiceEvidence(state.practice));
 }
@@ -2625,9 +2849,9 @@ export function pageCopies() {
       file: 'certlab/index.html',
       path: '/certlab/',
       title: 'Certification prep hub · KashSec Academy',
-      description: 'Free Security+, OSCP+, and SC-200 study plans mapped to KashSec lessons. Official links, original questions, and no vendor pass guarantee.',
+      description: 'Free preparation for Security+, OSCP+, SC-200 and ISC2 CC, with original checks, official outlines and separate edition records.',
       heading: 'Certification prep',
-      body: `<p>Prepare for CompTIA Security+, OffSec OSCP+, or Microsoft SC-200 without leaving the course. Each plan uses lessons and labs that already exist, plus a short formative check. Passing a check is not an official score.</p><p>${esc(certText)}</p><p><a href="/skills/">See the skills behind the plans</a> · <a href="/cybercity/">Open the Northbridge case</a> · <a href="/fix-verify/">Fix an authorization bug</a> · <a href="/research/">Read the source notes</a></p>`
+      body: `<p>Prepare for CompTIA Security+, OffSec OSCP+, Microsoft SC-200, or ISC2 CC. Each plan links to lessons, local cases, provider resources and original formative practice.</p><p>${esc(certText)}</p><p><a href="/skills/">See the skills behind the plans</a> · <a href="/cybercity/">Open the Northbridge case</a> · <a href="/fix-verify/">Fix an authorization bug</a> · <a href="/research/">Read the source notes</a></p>`
     },
     {
       file: 'research/index.html',
@@ -2828,6 +3052,7 @@ ${item.skills.length ? `<h2>Skills it supports</h2>${linkList(item.skills.map(sk
       body: `<p>${esc(track.purpose)}</p><p><b>Level:</b> ${esc(track.level)} · <b>Vendor:</b> ${esc(track.vendor)}</p><p>${esc(track.status)} ${esc(track.notClaimed)}</p>
 ${track.versions.length ? `<h2>Exam versions</h2>${linkList(track.versions.map(v => `<li><b>${esc(v.code)}</b> (${esc(v.name)}): ${esc(v.note)}</li>`))}` : ''}
 ${track.domains.length ? `<h2>Exam domains</h2>${linkList(track.domains.map(d => `<li>${esc(d.name)}${d.weight ? ` (${esc(d.weight)})` : ''}${d.version ? `, ${esc(d.version)}` : ''}</li>`))}` : ''}
+<div>${track.id === 'security-plus' ? track.versions.map(version => securityPlusObjectiveHtml(version.code, '/')).join('') : ''}</div>
 ${groups ? `<h2>Published objective groups</h2><ul>${groups}</ul>` : ''}
 <h2>Objectives in this starter plan</h2><ul>${track.objectives.map(item => `<li>${esc(item.title)}${item.minutes ? ` (about ${item.minutes} minutes)` : ''}${item.lesson ? `: <a href="/lesson/${esc(item.lesson.path)}/${esc(item.lesson.id)}.html">study lesson</a>` : ''}</li>`).join('')}</ul>
 <p>This plan includes ${track.questions.length} practice questions, answered in the interactive version.</p>

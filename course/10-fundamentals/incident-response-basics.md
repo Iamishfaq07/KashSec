@@ -51,3 +51,11 @@ Why is "Lessons Learned" considered a genuinely important phase of incident resp
 - Lessons Learned is a genuinely important, often-skipped final phase, turning each incident into improved preparation for the next one rather than a one-time, non-recurring cost.
 
 **Next up →** [Business Continuity & Disaster Recovery](#/lesson/10-fundamentals/business-continuity-disaster-recovery)
+
+## Separate evidence integrity from custody
+
+A SHA-256 digest helps you compare the bytes of a working copy with a known intake value. A matching digest supports that comparison. The transfer record answers a different question: who handled the artifact, when, and under what conditions?
+
+Keep the original protected and work from a verified copy. Record the collection time, the evidence reference, and each known transfer. If an entry is missing, write down the gap and ask for another source that can confirm it. The handoff should say clearly which claim each piece of evidence supports.
+
+[Practise with a synthetic custody record](#/practice/evidence-custody).
