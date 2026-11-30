@@ -200,9 +200,38 @@ const PATH = "26-ai-for-everyone";
   await p.click("#abCheck");
   assert(await done("ai-apirequest"), "sending and diagnosing all four completes it");
 
+  console.log("Custom GPT Builder");
+  await open("labs/ai-gptbuilder");
+  await p.fill("#gbName", "<img src=x onerror=alert(1)>Quiz Coach");
+  assert(await p.locator(".ai-gpt-card img").count() === 0 && (await p.textContent("#gbPName")).includes("<img"), "the preview shows typed HTML as text");
+  await p.fill("#gbName", "Chemistry Quiz Coach");
+  await p.fill("#gbDesc", "Practise GCSE chemistry with hints, not answers, for ages 14 to 16.");
+  await p.fill("#gbInstr", "You are a patient chemistry tutor. Ask one question at a time and give a hint before the answer. Never write homework or coursework for the student. Never ask for personal information such as a full name or address.");
+  await p.fill('[data-gs="0"]', "Quiz me on atoms"); await p.fill('[data-gs="1"]', "Explain bonding simply");
+  await p.check('[data-gf="terms"]'); await p.check('[data-gf="register"]');
+  await p.check('[data-gc="actions"]');
+  await p.click("#gbCheck");
+  assert((await p.textContent("#gbResult")).includes("6 of 8"), "unsafe files and Actions fail their rules");
+  assert(!(await done("ai-gptbuilder")), "not complete with an unsafe file");
+  await p.uncheck('[data-gf="register"]'); await p.uncheck('[data-gc="actions"]');
+  await p.click("#gbCheck");
+  assert(await done("ai-gptbuilder"), "a safe, complete design completes it");
+
+  console.log("API Compare");
+  await open("labs/ai-apicompare");
+  await p.fill("#acSys", 'Say "hi"');
+  assert((await p.textContent("#acClaude")).includes('system="Say \\"hi\\""') && (await p.textContent("#acOpenai")).includes('instructions="Say \\"hi\\""'), "both programs update and quote safely");
+  const twins = ["instructions", "input", "max_output_tokens", "output_text", "OPENAI_API_KEY"];
+  for (let i = 0; i < 5; i++) await p.selectOption(`[data-ac="${i}"]`, i === 0 ? "input" : twins[i]);
+  await p.click("#acCheck");
+  assert(!(await done("ai-apicompare")), "a wrong match does not complete it");
+  await p.selectOption('[data-ac="0"]', "instructions");
+  await p.click("#acCheck");
+  assert(await done("ai-apicompare"), "all matches complete it");
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);
