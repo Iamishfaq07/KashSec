@@ -1,6 +1,6 @@
 /* About, contact, privacy policy and terms of use. Loaded on demand by renderLegal in
    app.js and read at build time by generate-prerender.js for the static
-   privacy and terms pages. Paragraph bodies may contain authored HTML
+   about, contact, privacy and terms pages. Paragraph bodies may contain authored HTML
    (links, <code>), so only trusted, hand-written text belongs here. */
 const LEGAL = {
   about: {
