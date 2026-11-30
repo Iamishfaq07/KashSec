@@ -1061,7 +1061,9 @@ const ACHIEVEMENTS = [
   {id:'weekly-chain', ico:'📆', t:'Chain Learner', d:'Finish a weekly challenge chain.',
    check:()=>Object.keys(STATE.achievements).some(k=>k.startsWith('_weekly_'))},
   {id:'focused', ico:'🍅', t:'Locked In', d:'Complete a 25-minute focus timer session.',
-   check:()=>Object.values(STATE.pomodoroSessions||{}).some(n=>n>=1)}
+   check:()=>Object.values(STATE.pomodoroSessions||{}).some(n=>n>=1)},
+  {id:'ai-week', ico:'🤖', t:'AI Week', d:'Finish the AI Week challenge chain.',
+   check:()=>!!STATE.achievements['_weekly_ai-week']}
 ];
 /* Difficulty tier for display only — a designed classification (not a
    live population statistic, which this site has no way to compute
@@ -1070,7 +1072,7 @@ const ACHIEVEMENT_TIERS = {
   'first-lesson':'Common', 'quiz-pass':'Common', 'bookworm':'Common', 'note-taker':'Common',
   'theme-explorer':'Common', 'searcher':'Common', 'streak':'Common', 'focused':'Common',
   'ten-lessons':'Uncommon', 'fifty-percent':'Uncommon', 'first-path':'Uncommon',
-  'quiz-master':'Uncommon', 'lab-rat':'Uncommon', 'weekly-chain':'Uncommon',
+  'quiz-master':'Uncommon', 'lab-rat':'Uncommon', 'weekly-chain':'Uncommon', 'ai-week':'Uncommon',
   'final-quiz':'Rare', 'certificate':'Rare', 'red-team-ready':'Rare', 'capstone-complete':'Rare',
   'all-complete':'Legendary'
 };
@@ -16131,7 +16133,7 @@ function renderDailyAI(){
         ${finished ? `<div class="quiz-card dai-done">
           <h2 id="daiDone" tabindex="-1">${score === items.length ? 'All three right. ' : ''}You scored ${score} of ${items.length} today</h2>
           <p>Come back tomorrow to keep your ${streak}-day streak going.</p>
-          <div class="hero-btns"><a class="btn-amber sm" href="#/review?path=${DAILY_AI_PATH}&mode=due">Practise AI flashcards →</a> <a class="btn-ghost sm" href="#/track/ai-everyone">AI for Everyone Track →</a> <a class="btn-ghost sm" href="#/daily">Daily challenge →</a></div>
+          <div class="hero-btns"><a class="btn-amber sm" href="#/review?path=${DAILY_AI_PATH}&mode=due">Practise AI flashcards →</a> <a class="btn-ghost sm" href="#/track/ai-everyone">AI for Everyone Track →</a> <a class="btn-ghost sm" href="#/weekly/ai-week">AI Week chain →</a> <a class="btn-ghost sm" href="#/daily">Daily challenge →</a></div>
         </div>` : ''}
       </div>
     </section>`;
@@ -16162,11 +16164,16 @@ function renderDailyAI(){
 const WEEKLY_CHAINS = [
   {id:'web-security-week', title:'Web Security Week', ico:'🕸', pathId:'11-web-security', desc:'Seven questions across XSS, SQLi, auth, and the rest of the web security path.'},
   {id:'network-week',      title:'Network Security Week', ico:'🌐', pathId:'12-network-security', desc:'Seven questions on network attacks, defences, and monitoring.'},
-  {id:'cloud-week',        title:'Cloud Security Week', ico:'☁️', pathId:'08-cloud-basics', desc:'Seven questions covering cloud fundamentals and common misconfigurations.'}
+  {id:'cloud-week',        title:'Cloud Security Week', ico:'☁️', pathId:'08-cloud-basics', desc:'Seven questions covering cloud fundamentals and common misconfigurations.'},
+  // AI Week spreads its seven questions over all six modules of AI for
+  // Everyone instead of taking the first seven, which are all Module 1.
+  {id:'ai-week',           title:'AI Week', ico:'🤖', pathId:'26-ai-for-everyone', picks:[3,7,10,16,20,23,25],
+   desc:'Seven questions across AI for Everyone: how chatbots write, hallucinations, prompting, Claude Code, custom GPTs, tool calling and agent safety.'}
 ];
 function chainQuestions(chain){
   const quiz = typeof QUIZZES!=='undefined' ? QUIZZES[chain.pathId] : null;
-  return (quiz && quiz.questions ? quiz.questions : []).slice(0,7);
+  const all = quiz && quiz.questions ? quiz.questions : [];
+  return chain.picks ? chain.picks.map(i=>all[i]).filter(Boolean) : all.slice(0,7);
 }
 function renderWeeklyIndex(){
   app.innerHTML = `
@@ -16213,6 +16220,7 @@ function renderWeeklyChain(chainId){
           <h1>Chain complete</h1>
           <p class="sec-lead">${correctCount}/${qs.length} correct across the whole chain.</p>
         </div>
+        ${chain.pathId === '26-ai-for-everyone' ? `<div class="hero-btns" data-reveal style="justify-content:flex-start"><a class="btn-amber sm" href="#/daily/ai">Keep going with Daily AI practice →</a> <a class="btn-ghost sm" href="#/quiz/26-ai-for-everyone">Take the full AI quiz →</a></div>` : ''}
       </section>
     `;
     setupReveal();
