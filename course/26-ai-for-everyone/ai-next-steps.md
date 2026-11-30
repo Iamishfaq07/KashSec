@@ -28,7 +28,7 @@ Show what you know with certificates from the companies that build these tools. 
 
 ### Paid exams (optional)
 
-If you want an exam-based credential, especially for cloud or IT careers, the **certification guide** on this site lists entry-level AI exams such as **AWS Certified AI Practitioner** and **Microsoft Azure AI Fundamentals**, with costs and preparation tips. You don't need an exam to use AI well; a strong portfolio (your capstone!) often says more.
+If you want an exam-based credential, especially for cloud or IT careers, the **certification guide** on this site lists entry-level AI exams such as **AWS Certified AI Practitioner** and **Microsoft Azure AI Fundamentals**, with costs and preparation tips. KashSec also has free study plans with original practice questions, mapped to each exam's domains and this path's lessons: [AWS AI Practitioner plan](#/certlab/aws-ai-practitioner) and [Azure AI Fundamentals plan](#/certlab/azure-ai-fundamentals). You don't need an exam to use AI well; a strong portfolio (your capstone!) often says more.
 
 ## Careers that use these skills
 

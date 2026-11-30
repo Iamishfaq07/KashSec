@@ -322,9 +322,23 @@ const PATH = "26-ai-for-everyone";
     assert(bad.length === 0, `${rel} tip links all resolve ${bad.join(", ")}`);
   }
 
+  console.log("AI certification plans");
+  for (const [id, name, focus, count] of [["aws-ai-practitioner", /AWS Certified AI Practitioner/, "Fundamentals of Generative AI", 2], ["azure-ai-fundamentals", /Azure AI Fundamentals/, "Implement AI solutions by using Microsoft Foundry", 4]]) {
+    await p.goto(`${BASE}/certlab/${id}/`);
+    await p.getByRole("heading", { level: 1, name }).waitFor();
+    await p.getByLabel("Question focus").selectOption(focus);
+    assert(await p.locator("[data-question-domain]:visible").count() === count, `${id} plan filters its questions by domain (${count})`);
+    const lessons = await p.locator(`a[href*="26-ai-for-everyone"]`).count();
+    assert(lessons >= 4, `${id} plan links its objectives to AI for Everyone lessons`);
+  }
+  await open("certs");
+  for (const id of ["aws-ai-practitioner", "azure-ai-fundamentals"]) {
+    assert(await p.locator(`#cert-${id} [data-cert-prep] a[href="/certlab/${id}/"]`).count() === 1, `${id} card links to its study plan`);
+  }
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "track/ai-everyone", `review?path=${PATH}`, "lesson/14-ethical-hacking/reporting", `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "certlab/aws-ai-practitioner", "track/ai-everyone", `review?path=${PATH}`, "lesson/14-ethical-hacking/reporting", `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);
