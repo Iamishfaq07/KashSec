@@ -1312,4 +1312,79 @@ export const LAB_CONTENT = {
     ],
     related: ['loganalysis', 'agentpermissions', 'hiddentext-tool', 'logparser-tool'],
   },
+  'ai-teach': {
+    intent: 'how machine learning works for beginners interactive classifier lab',
+    intro: 'Machine learning means a computer learns patterns from labelled examples instead of following rules a person wrote. This beginner lab uses one of the simplest real methods, nearest neighbour, to sort fruit into apples and bananas from two features: length and roundness. You add the examples, so you control what the machine learns.',
+    steps: ['Look at the two starting examples and the coloured map of what the machine currently predicts.', 'Choose a label and add examples by clicking the chart or typing a length and roundness.', 'Press Test my machine to try it on six fruits it has never seen, then improve your examples until every test fruit is right.'],
+    notes: [
+      { h: 'Examples decide everything', p: 'The model only knows what its training data shows it. Too few examples leave large areas guessed badly, which is why real systems need lots of varied data.' },
+      { h: 'One wrong label changes the map', p: 'Add a banana labelled as an apple and watch a patch of the chart flip. This is garbage in, garbage out, and it is how biased or mislabelled data causes unfair results.' },
+      { h: 'Features are what the machine sees', p: 'The computer never sees a fruit, only numbers describing it. Choosing useful features is a big part of building a good model.' },
+    ],
+    faq: [
+      { q: 'Do chatbots learn this way?', a: 'The core idea is the same: adjust a model until its predictions match examples. Chatbots use huge neural networks trained on text rather than two features, but they still only know patterns found in their training data.' },
+      { q: 'Do I need maths or coding?', a: 'No. This lab is part of Path 26, AI for Everyone, which starts from zero.' },
+    ],
+    related: ['ai-nextword', 'ai-tokens', 'ai-factcheck', 'ai-safeshare'],
+  },
+  'ai-nextword': {
+    intent: 'how chatbots work next word prediction temperature interactive lab',
+    intro: 'Chatbots such as Claude and ChatGPT write one small piece of text at a time, each time predicting what should come next. This lab contains a real but tiny language model trained on sixteen short sentences. It counts which word tends to follow which, turns those counts into probabilities, and lets you build sentences word by word.',
+    steps: ['Click a word to start a sentence and watch the probability bars update for the next word.', 'Choose five words yourself, then press Let the model pick to sample a word from the probabilities.', 'Move the temperature slider low and high and let the model pick again to compare predictable and creative choices.'],
+    notes: [
+      { h: 'Probabilities, not facts', p: 'The model does not know what is true. It knows what usually comes next in the text it learned from, which is why chatbots can sound confident while being wrong.' },
+      { h: 'Temperature controls randomness', p: 'At low temperature the most likely word nearly always wins. At high temperature unlikely words get a real chance, which adds variety but can wander off track.' },
+      { h: 'Real models look further back', p: 'This tiny model only looks at the previous word. Large language models weigh the whole conversation, which is what keeps long answers on topic.' },
+    ],
+    faq: [
+      { q: 'Why does the same question get different answers?', a: 'Each next word is sampled from probabilities, so there is a little chance involved. The retry or regenerate button in a chat app simply samples again.' },
+      { q: 'Is this how ChatGPT and Claude work?', a: 'At heart, yes: predict the next token, add it, repeat. They are vastly larger, trained on far more text, and further trained to be helpful and safe.' },
+    ],
+    related: ['ai-tokens', 'ai-teach', 'ai-factcheck', 'prompt-injection'],
+  },
+  'ai-tokens': {
+    intent: 'what are tokens context window explained interactive token counter',
+    intro: 'AI models read and write text in chunks called tokens, and they can only look at a limited number of tokens at once, called the context window. This lab shows both ideas. First you type text and see it split into tokens with a running count. Then you watch a conversation grow inside a small window until an important early message falls out of view.',
+    steps: ['Type or paste text in Part 1 and compare the character, word and token counts.', 'In Part 2, send the conversation messages one at a time and watch the window meter fill.', 'Answer whether the model can still see the first message, and read why.'],
+    notes: [
+      { h: 'A rule of thumb', p: 'In English one token is about four characters or three quarters of a word, so 100 tokens is roughly 75 words. Other languages and code usually need more tokens.' },
+      { h: 'Context is the model\'s desk', p: 'Everything the model uses for its reply must fit in the window: instructions, files, earlier messages and the reply itself. What falls off the desk cannot be used.' },
+      { h: 'Habits that help', p: 'Start a new chat for a new topic, repeat important rules, and summarise long chats into a fresh one. Apps with memory or custom instructions add saved notes back into the context for you.' },
+    ],
+    faq: [
+      { q: 'Is the token count exact?', a: 'No. Each company uses its own tokenizer, so real counts differ a little. The lab uses a simple approximation to show the idea.' },
+      { q: 'Why do AI services charge per token?', a: 'Each token takes computing work to read or write. Developers using an API usually pay per million input and output tokens, and app users meet the same cost as usage limits.' },
+    ],
+    related: ['ai-nextword', 'ai-teach', 'ai-factcheck', 'memorygate'],
+  },
+  'ai-factcheck': {
+    intent: 'ai hallucination examples fact checking practice for students',
+    intro: 'AI chatbots sometimes state false things with complete confidence. These hallucinations include wrong facts, swapped names and invented sources. In this lab you read three AI-style answers on history, science and computing, each mixing true statements with hallucinations, and flag every claim you would not trust.',
+    steps: ['Read each question and the AI answer, which is split into one claim per line.', 'Tick every claim that is false or that you could not verify, such as an unfamiliar source.', 'Check your answers and read why each claim is true or a hallucination.'],
+    notes: [
+      { h: 'False claims look exactly like true ones', p: 'Hallucinations are fluent and well formatted, so style tells you nothing. Check names, numbers, dates, quotes and links against reliable sources.' },
+      { h: 'Invented citations are common', p: 'An AI can produce a plausible author, title and journal for a paper that does not exist. Look up every source before you use it.' },
+      { h: 'Use the CHECK routine', p: 'Consider the stakes, hunt for specific claims, find evidence, cross-examine the AI about its confidence, then keep only what you verified.' },
+    ],
+    faq: [
+      { q: 'Why do AI models hallucinate?', a: 'They predict text that looks like a good answer. When they did not learn something clearly, they can still produce convincing text, especially for rare, recent or very specific details.' },
+      { q: 'Does web search fix it?', a: 'It helps a lot, because the answer can be based on pages you can open. You still need to check that the pages say what the AI claims.' },
+    ],
+    related: ['ai-safeshare', 'ai-nextword', 'phishing', 'osint'],
+  },
+  'ai-safeshare': {
+    intent: 'what not to share with ai chatbots privacy practice for students',
+    intro: 'Anything you type into an AI chatbot goes to the company that runs it and may be stored, reviewed or used to improve future models depending on your settings. This lab gives you twelve realistic things people paste into chatbots, from homework questions to passwords, and asks you to decide what is safe, what needs details removed, and what must never be shared.',
+    steps: ['Read each of the twelve items.', 'Choose Safe to share, Remove details first, or Never share for each one.', 'Check your decisions and read the reason behind each answer.'],
+    notes: [
+      { h: 'Secrets never go in', p: 'Passwords, one-time codes, card numbers and confidential work data should never be pasted into a chatbot, whatever the settings say.' },
+      { h: 'Placeholders keep the help', p: 'Most tasks work just as well with [NAME], [ADDRESS] or [ORDER NUMBER] in place of the real values, which you add back yourself afterwards.' },
+      { h: 'Other people\'s data is not yours', p: 'Friends\' names, phone numbers, health details or screenshots of group chats belong to them. Remove or blur them before asking for help.' },
+    ],
+    faq: [
+      { q: 'Can I stop my chats being used for training?', a: 'Most assistants, including Claude and ChatGPT, have a setting for this, and some offer temporary chats that are not saved to your history. Check the current privacy settings in the app you use.' },
+      { q: 'What if I already pasted something private?', a: 'Delete the chat, change any password or code you shared, contact your bank if card details were involved, and tell your school or employer if their data was affected.' },
+    ],
+    related: ['ai-factcheck', 'phishing', 'passpolicy-tool', 'ai-teach'],
+  },
 };

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>How a chatbot writes: one word at a time · KashSec Academy</title>
+<meta name="description" content="When you ask Claude or ChatGPT a question, the answer appears word by word, as if someone is typing. That is not just a visual effect. It is genuinely how…">
+<link rel="canonical" href="https://kashsec.com/lesson/26-ai-for-everyone/how-chatbots-write">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<meta property="og:title" content="How a chatbot writes: one word at a time · KashSec Academy">
+<meta property="og:description" content="When you ask Claude or ChatGPT a question, the answer appears word by word, as if someone is typing. That is not just a visual effect. It is genuinely how…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kashsec.com/lesson/26-ai-for-everyone/how-chatbots-write">
+<meta property="og:site_name" content="KashSec Academy">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kashsec.com/og/26-ai-for-everyone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KashSec Academy · Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How a chatbot writes: one word at a time · KashSec Academy">
+<meta name="twitter:description" content="When you ask Claude or ChatGPT a question, the answer appears word by word, as if someone is typing. That is not just a visual effect. It is genuinely how…">
+<meta name="twitter:image" content="https://kashsec.com/og/26-ai-for-everyone.jpg">
+<meta name="twitter:image:alt" content="KashSec Academy · Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents">
+<meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
+<meta name="google-adsense-account" content="ca-pub-7042949574293510">
+<link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="KashSec Academy — What's new" href="/feed.xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
+<link rel="stylesheet" href="/styles.css">
+<script src="/ads.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.com/lesson/"},{"@type":"ListItem","position":3,"name":"Path 26 — AI for Everyone: Claude, ChatGPT & Agents","item":"https://kashsec.com/lesson/26-ai-for-everyone/"},{"@type":"ListItem","position":4,"name":"How a chatbot writes: one word at a time","item":"https://kashsec.com/lesson/26-ai-for-everyone/how-chatbots-write"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"How a chatbot writes: one word at a time","headline":"How a chatbot writes: one word at a time","description":"When you ask Claude or ChatGPT a question, the answer appears word by word, as if someone is typing. That is not just a visual effect. It is genuinely how the AI works: it writes one small piece at a time, each time predicting what should come next. Once you understand this one idea, almost…","url":"https://kashsec.com/lesson/26-ai-for-everyone/how-chatbots-write","inLanguage":"en","dateModified":"2026-11-30","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.com/og/26-ai-for-everyone.jpg","educationalLevel":"Absolute beginner","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"Next-word prediction, probabilities and temperature, in a lab you can play with.","isPartOf":{"@type":"Course","name":"Path 26: AI for Everyone: Claude, ChatGPT & Agents","url":"https://kashsec.com/lesson/26-ai-for-everyone/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.com/lesson/26-ai-for-everyone/how-chatbots-write"}}
+</script>
+</head>
+<body>
+<a class="skip" href="/lesson/26-ai-for-everyone/how-chatbots-write#app">Skip to content</a>
+<header class="nav" id="siteNav">
+  <a class="brand" href="/" aria-label="KashSec Academy — home">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+    </span>
+    <span class="brand-txt">KashSec<span class="amber">.</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="/">Home</a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 27 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="#/resources"><span class="nav-item-label">Free resources</span><span class="nav-item-desc">Courses, labs, books and communities</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
+    <a href="/tools/">Tools</a>
+    <a href="#/progress">My Progress</a>
+    <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
+    <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="icon-btn" id="searchBtn" aria-label="Search lessons (Ctrl+K)" type="button" title="Search (Ctrl+K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" aria-pressed="false" type="button">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn" id="randomLessonBtn" aria-label="Jump to a random lesson" type="button" title="Random lesson (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></svg>
+    </button>
+    <span class="streak-badge" id="streakBadge" title="Learning streak — visit on consecutive days to grow it" hidden>🔥<b id="streakN">0</b></span>
+    <a class="icon-btn progress-ring-btn" id="progressRingBtn" href="#/progress" aria-label="Your progress">
+      <svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.5"/><circle class="ring-fill" id="ringFill" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg>
+    </a>
+    <button class="icon-btn" id="installBtn" aria-label="Install KashSec app for offline use" type="button" title="Install app" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+    </button>
+    <a class="btn-amber sm" id="startBtn" href="/lesson/01-introduction/">Start</a>
+    <button class="hamb" id="hamb" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="app" tabindex="-1">
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/26-ai-for-everyone/what-is-ai.html">26.1 What is AI? A plain-English start</a></li><li><a href="/lesson/26-ai-for-everyone/how-machines-learn.html">26.2 How machines learn from examples</a></li><li><a href="/lesson/26-ai-for-everyone/kinds-of-ai.html">26.3 The kinds of AI, from spam filters to chatbots</a></li><li><a href="/lesson/26-ai-for-everyone/how-chatbots-write.html" aria-current="page">26.4 How a chatbot writes: one word at a time</a></li><li><a href="/lesson/26-ai-for-everyone/tokens-and-context.html">26.5 Tokens and the context window</a></li><li><a href="/lesson/26-ai-for-everyone/why-ai-makes-mistakes.html">26.6 Why AI makes things up, and how to check it</a></li><li><a href="/lesson/26-ai-for-everyone/using-ai-safely.html">26.7 Using AI safely: privacy, honesty and good habits</a></li><li><a href="/lesson/26-ai-for-everyone/your-first-ai-chat.html">26.8 Your first AI chat: a guided tour</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/26-ai-for-everyone/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents</a> &nbsp;·&nbsp; Sub-lesson 26.4 &nbsp;·&nbsp; <time datetime="2026-11-30">Updated Nov 30, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~6 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 4 of 8</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>How a chatbot writes: one word at a time</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-world-s-most-advanced-autocomplete">The world's most advanced autocomplete</a></li><li><a href="#it-picks-from-probabilities">It picks from probabilities</a></li><li><a href="#how-it-learned-to-predict-so-well">How it learned to predict so well</a></li><li><a href="#why-this-explains-the-strange-behaviour">Why this explains the strange behaviour</a></li><li><a href="#what-is-a-model-vs-an-app">What is a &quot;model&quot; vs. an &quot;app&quot;?</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
+<p>When you ask Claude or ChatGPT a question, the answer appears word by word, as if someone is typing. That is not just a visual effect. It is genuinely how the AI works: it writes <strong>one small piece at a time, each time predicting what should come next</strong>. Once you understand this one idea, almost everything about chatbots (their strengths, their weird mistakes, why prompts matter) starts to make sense.</p>
+<h2 id="the-world-s-most-advanced-autocomplete">The world's most advanced autocomplete</h2>
+<p>Your phone keyboard suggests the next word as you type. Type "See you" and it suggests "tomorrow", "soon" or "later". It learned that from lots of messages.</p>
+<p>A large language model does the same thing, but trained on a gigantic amount of text (books, websites, articles, code) and with a far deeper sense of context. Give it "The capital of France is" and the most likely next word is "Paris". Give it a whole question, and it predicts the first word of a good answer, then the next, then the next.</p>
+<p>Each time round the loop, the model looks at <strong>everything so far</strong> (your question plus the reply it has written up to that point) and predicts the next piece. That is why it can keep a long answer on topic.</p>
+<h2 id="it-picks-from-probabilities">It picks from probabilities</h2>
+<p>The model does not know a single "right" next word. It calculates a <strong>probability</strong> for many possible next words. For "I had cereal for ___", it might think:</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Possible next word</th>
+<th>Chance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>breakfast</td>
+<td>82%</td>
+</tr>
+<tr>
+<td>dinner</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>lunch</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>fun</td>
+<td>1%</td>
+</tr>
+</tbody></table></div>
+<p>Usually it picks a likely word, but not always the single top one. A setting often called <strong>temperature</strong> controls how adventurous it is:</p>
+<ul>
+<li><strong>Low temperature</strong>: almost always the most likely word. Answers are predictable and consistent. Good for facts and code.</li>
+<li><strong>High temperature</strong>: more willing to pick less likely words. Answers are more varied and creative, but can drift off track.</li>
+</ul>
+<p>This is why asking the <strong>same question twice can give different answers</strong>. There is a bit of chance in every reply. Chat apps let you <strong>regenerate</strong> a reply to get a different version.</p>
+<p>Open the <a href="/labs/ai-nextword.html">Next-Word Predictor lab</a>. It contains a tiny language model trained on a few short stories. You start a sentence, see the probability bars for the next word, and pick words to build a sentence. Then turn the temperature up and down to see why chatbots can be both reliable and surprising.</p>
+<h2 id="how-it-learned-to-predict-so-well">How it learned to predict so well</h2>
+<p>A chatbot is built in stages:</p>
+<ol>
+<li><strong>Pre-training.</strong> The model reads trillions of words and practises one thing billions of times: guess the next word, check, adjust. To get good at this, it has to absorb grammar, facts, writing styles, and even some reasoning patterns, because those all help predict text.</li>
+<li><strong>Fine-tuning.</strong> A pre-trained model just continues text. Ask it a question and it might reply with more questions. So it is then trained on examples of good assistant conversations: question in, helpful answer out.</li>
+<li><strong>Learning from human feedback.</strong> People compare and rate answers. The model is adjusted toward replies people judged helpful, honest and safe. Companies also use written principles; Anthropic, for example, trains Claude with a written set of values it calls a constitution.</li>
+</ol>
+<h2 id="why-this-explains-the-strange-behaviour">Why this explains the strange behaviour</h2>
+<p>Knowing "it predicts the next piece of text" explains a lot:</p>
+<p><strong>It sounds confident even when wrong.</strong> The model is trained to produce text that <em>sounds</em> like a good answer. If it has no real knowledge of something, it can still produce fluent, confident-sounding text. That is the root of <strong>hallucinations</strong> (lesson 6).</p>
+<p><strong>Your wording changes the answer.</strong> Because it predicts from everything you wrote, a clearer question with more detail leads to better predictions. That is the whole idea behind <strong>prompting</strong>, which Module 2 teaches.</p>
+<p><strong>It can be bad at counting letters and exact maths.</strong> The model sees text in chunks called tokens (next lesson), not individual letters, and it predicts answers rather than calculating them. Modern assistants often fix this by using a calculator or running code as a tool, but it is a good reminder to check numbers.</p>
+<p><strong>It does not look things up by default.</strong> Unless the app gives it a web search tool, the answer comes from patterns it learned in training, not from checking a source.</p>
+<p>Newer models can spend extra time "thinking": writing out working steps privately before giving the final answer. Apps call this <strong>reasoning</strong>, <strong>extended thinking</strong> or <strong>thinking mode</strong>. It is still next-word prediction, but spending more steps on a hard problem (maths, planning, code) usually gives better answers. It is slower, so you do not need it for simple questions.</p>
+<h2 id="what-is-a-model-vs-an-app">What is a "model" vs. an "app"?</h2>
+<p>People mix these up, so be clear:</p>
+<ul>
+<li>The <strong>model</strong> is the trained AI itself, for example a Claude model or a GPT model. It is the "brain" that predicts text.</li>
+<li>The <strong>app</strong> (the Claude app, the ChatGPT app, a website) is the program you use. It sends your messages to the model and adds extras: chat history, file uploads, web search, memory, voice.</li>
+</ul>
+<p>Companies release new, improved models regularly and give them names and version numbers. Apps usually let you choose between a faster, cheaper model and a slower, smarter one. You will learn how in the Claude and ChatGPT modules.</p>
+<p>You ask a chatbot the same question twice and get two slightly different answers. Is it broken?</p>
+<details><summary>Show answer</summary>No. The model picks each next word from probabilities with a little randomness (controlled by <strong>temperature</strong>), so replies vary. For important facts, that variation is one more reason to check the answer against a reliable source.</details><p>In one or two sentences, explain to a younger student how a chatbot writes its answer.</p>
+<details><summary>Show a model answer</summary>"It's like a super-powered autocomplete. It read a huge amount of writing, and now it guesses the next word of a good answer, adds it, and keeps guessing until the answer is done."</details><h2 id="key-terms">Key terms</h2>
+<ul>
+<li><strong>Next-word (next-token) prediction</strong>: how a language model writes, one piece at a time.</li>
+<li><strong>Probability</strong>: how likely the model thinks each possible next piece is.</li>
+<li><strong>Temperature</strong>: a setting that controls how predictable or creative the word choices are.</li>
+<li><strong>Pre-training</strong>: the first, huge training stage on general text.</li>
+<li><strong>Fine-tuning</strong>: extra training on examples of the behaviour you want.</li>
+<li><strong>Reasoning / thinking mode</strong>: a model working through steps before answering a hard question.</li>
+</ul>
+<nav class="pager"><a href="/lesson/26-ai-for-everyone/kinds-of-ai.html">← The kinds of AI, from spam filters to chatbots</a><a href="/lesson/26-ai-for-everyone/tokens-and-context.html">Tokens and the context window →</a></nav></article></div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        </span>
+        <span class="brand-txt">KashSec<span class="amber">.</span></span>
+      </div>
+      <p>Free cybersecurity education for complete beginners. Start from zero, learn by doing, and reach a real career.</p>
+      <div class="foot-social">
+        <a class="icon-btn" href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me" aria-label="KashSec's author on LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"/><line x1="7.5" y1="10.5" x2="7.5" y2="16.5"/><line x1="7.5" y1="7.4" x2="7.5" y2="7.4"/><path d="M11.5 16.5v-6"/><path d="M11.5 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></svg>
+        </a>
+        <a class="icon-btn" href="/feed.xml" aria-label="RSS feed — what's new" title="RSS feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h2>Learn</h2>
+        <a href="/lesson/">All paths</a>
+        <a href="#/tracks">Tracks</a>
+        <a href="/labs/">Labs</a>
+        <a href="#/glossary">Glossary</a>
+        <a href="#/search">Search</a>
+      </div>
+      <div><h2>Practice</h2>
+        <a href="#/review">Flashcards</a>
+        <a href="#/daily">Daily challenge</a>
+        <a href="#/weekly">Weekly challenges</a>
+        <a href="#/quiz/shuffle">Shuffle quiz</a>
+        <a href="/practice.html">Practice tasks</a>
+        <a href="/exam.html">Timed mock exam</a>
+      </div>
+      <div><h2>Explore</h2>
+        <a href="/tools/">Tools</a>
+        <a href="#/roadmap">Career roadmap</a>
+        <a href="#/interview">Interview bank</a>
+        <a href="#/certs">Certification guide</a>
+        <a href="#/resources">Free resources</a>
+        <a href="/certlab/">Certification prep</a>
+        <a href="/cybercity/">Northbridge case</a>
+        <a href="/passport/">Skill record</a>
+        <a href="/coach/">Offline coach</a>
+        <a href="/practice/">Practice labs</a>
+        <a href="/shift/">Analyst shift</a>
+        <a href="/start/">Start here</a>
+        <a href="/foundations/">Foundation bridges</a>
+        <a href="/faq.html">FAQ</a>
+      </div>
+      <div><h2>About</h2>
+        <a href="/about.html">About KashSec</a>
+        <a href="/contact.html">Contact</a>
+        <a href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+        <a href="#/changelog">What's new</a>
+        <a href="/feed.xml">RSS feed</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="/terms.html">Terms of use</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span id="year"></span> KashSec Academy · Free forever</span>
+    <span class="made">Learn · Practise · Get hired</span>
+  </div>
+</footer>
+<script src="quizzes.js" defer></script>
+<script src="lesson-hashes.js" defer></script>
+<script src="lesson-updated.js" defer></script>
+<script src="vendor/purify.min.js" defer></script>
+<script src="sync.js" defer></script>
+<script src="app.js" defer></script>
+<script src="analytics.js" defer></script>
+<script type="module" src="speed-insights.js"></script>
+<script type="module" src="web-analytics.js"></script>
+
+</body>
+</html>

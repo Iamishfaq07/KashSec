@@ -32,7 +32,7 @@ try{
       assert.match(await fallback.locator('#content h1').innerText(),/AppSec and DevSecOps/);
     }finally{await context.close();}
   });
-  await test('all 26 paths expose a connected roadmap, evidence and official credentials',async page=>{
+  await test('all 27 paths expose a connected roadmap, evidence and official credentials',async page=>{
     for(const path of paths){
       await open(page,path.id);
       assert.equal(await page.locator('.path-map-step').count(),4,path.id);

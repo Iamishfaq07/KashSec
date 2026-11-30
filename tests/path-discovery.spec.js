@@ -31,7 +31,7 @@ try{
   });
   await test('empty results explain recovery and reset restores all paths and keyboard focus',async page=>{
     await open(page);await page.locator('#pathSearch').fill('no-such-topic-19344');assert.equal(await visible(page).count(),0);assert.ok(await page.locator('#tierEmpty').isVisible());
-    await page.locator('#resetPathFilters').click();assert.equal(await visible(page).count(),26);assert.equal(await page.evaluate(()=>document.activeElement.id),'pathSearch');assert.equal(new URL(page.url()).search,'');
+    await page.locator('#resetPathFilters').click();assert.equal(await visible(page).count(),27);assert.equal(await page.evaluate(()=>document.activeElement.id),'pathSearch');assert.equal(new URL(page.url()).search,'');
   });
   await test('same-page browser history updates filters and untrusted query text stays plain',async page=>{
     await open(page,'?q=CSSLP&level=not-a-level');assert.equal(await visible(page).count(),1);assert.equal(await page.locator('.tier-chip[aria-pressed="true"]').getAttribute('data-tier'),'all');

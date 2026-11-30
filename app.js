@@ -1825,6 +1825,18 @@ const PATHS = [
      {n:"12", id:"iiot-cloud-convergence",            title:"IIoT & Cloud Convergence", desc:"How a single cellular sensor can quietly bypass the entire Purdue Model."},
      {n:"13", id:"ot-ics-careers-and-certifications", title:"OT/ICS Careers & Certifications", desc:"GICSP, realistic entry paths, and how to build demonstrable experience without plant access."},
      {n:"14", id:"ot-ics-capstone-lab",                title:"Capstone: Secure a Realistic Industrial Network", desc:"A full assessment exercise applying everything in this path to one fictional facility."}
+   ]},
+  {n:"26", id:"26-ai-for-everyone", title:"AI for Everyone: Claude, ChatGPT & Agents", level:"Absolute beginner",
+   desc:"Start from zero: what AI is, how chatbots write, why they make mistakes and how to use them safely, with hands-on labs. Later modules teach prompting, Claude, ChatGPT and AI agents.",
+   subs:[
+     {n:"1", id:"what-is-ai",            title:"What is AI? A plain-English start", desc:"Rules vs. examples, the AI you already use, and what AI is not."},
+     {n:"2", id:"how-machines-learn",    title:"How machines learn from examples", desc:"Training data, labels and features, then teach a tiny machine yourself."},
+     {n:"3", id:"kinds-of-ai",           title:"The kinds of AI, from spam filters to chatbots", desc:"Machine learning, deep learning, generative AI and LLMs, as nesting dolls."},
+     {n:"4", id:"how-chatbots-write",    title:"How a chatbot writes: one word at a time", desc:"Next-word prediction, probabilities and temperature, in a lab you can play with."},
+     {n:"5", id:"tokens-and-context",    title:"Tokens and the context window", desc:"The pieces AI reads, its short-term memory, and why long chats get forgetful."},
+     {n:"6", id:"why-ai-makes-mistakes", title:"Why AI makes things up, and how to check it", desc:"Hallucinations, out-of-date facts and the CHECK routine."},
+     {n:"7", id:"using-ai-safely",       title:"Using AI safely: privacy, honesty and good habits", desc:"What never to paste, using AI honestly, and spotting AI scams."},
+     {n:"8", id:"your-first-ai-chat",    title:"Your first AI chat: a guided tour", desc:"Sign up safely, learn every button, and complete six starter tasks."}
    ]}
 
 ];
@@ -2069,6 +2081,7 @@ const FREE_CERTS = {
   ciscoNet:{name:'Networking Basics', org:'Cisco Networking Academy', url:'https://www.netacad.com/courses/networking-basics', what:'Free networking course with certificate and badge; a gentle lead-in to Network+ or CCNA.'},
   fortinet:{name:'Fortinet Certified Fundamentals (FCF)', org:'Fortinet Training Institute', url:'https://training.fortinet.com/', what:'Free self-paced training and exams at the fundamentals level (formerly NSE 1–3).'},
   googleAudit:{name:'Google Cybersecurity Certificate (audit)', org:'Google on Coursera', url:'https://www.coursera.org/professional-certificates/google-cybersecurity', what:'All course content free to audit; the certificate itself is paid unless Coursera financial aid is approved.'},
+  anthropicFluency:{name:'AI Fluency: Framework & Foundations', org:'Anthropic Academy', url:'https://anthropic.skilljar.com/ai-fluency-framework-foundations', what:'Free self-paced course on using AI effectively, ethically and safely; pass the final assessment for a certificate of completion.'},
   cs50:{name:'CS50 Cybersecurity', org:'Harvard University', url:'https://cs50.harvard.edu/cybersecurity/', what:'Free university course with a free CS50 certificate of completion (the edX verified certificate is paid).'},
   msApplied:{name:'Microsoft Applied Skills', org:'Microsoft Learn', url:'https://learn.microsoft.com/en-us/credentials/applied-skills/', what:'Free, lab-based credentials for specific skills, including some security and Azure scenarios.'},
   awsBadges:{name:'AWS Skill Builder digital badges', org:'Amazon Web Services', url:'https://skillbuilder.aws/', what:'Free courses and badges, including cloud security fundamentals.'},
@@ -2595,7 +2608,7 @@ const PATH_ICON = {
   '15-bug-bounty':'bug',           '16-advanced':'castle',          '17-malware-re':'microscope',
   '18-ai-security':'robot',        '19-ctf-challenges':'flag',      '20-career-prep':'idcard',
   '21-api-security':'swap',        '22-devsecops-appsec':'refresh', '23-grc-compliance':'scale',
-  '24-zero-trust':'lockKey',       '25-ot-ics-security':'factory'
+  '24-zero-trust':'lockKey',       '25-ot-ics-security':'factory', '26-ai-for-everyone':'chat'
 };
 const pathIco = (id)=> cardIco(PATH_ICON[id] || 'doc');
 
@@ -2951,6 +2964,11 @@ function route(){
   else if(hash === '#/labs/outputexfil') renderLabOutputExfil();
   else if(hash === '#/labs/memorygate') renderLabMemoryGate();
   else if(hash === '#/labs/logtriage') renderLabLogTriage();
+  else if(hash === '#/labs/ai-teach') renderLabAiTeach();
+  else if(hash === '#/labs/ai-nextword') renderLabAiNextWord();
+  else if(hash === '#/labs/ai-tokens') renderLabAiTokens();
+  else if(hash === '#/labs/ai-factcheck') renderLabAiFactCheck();
+  else if(hash === '#/labs/ai-safeshare') renderLabAiSafeShare();
   else if(hash === '#/capstone') renderCapstone();
   else if(hash === '#/weekly') renderWeeklyIndex();
   else if(hash === '#/career-quiz') renderCareerQuiz();
@@ -4939,6 +4957,56 @@ const PATH_GUIDES = [
       }
     ],
     "certNote": "This path does not authorize scanning or changing an operational industrial system."
+  },
+  {
+    "id": "26-ai-for-everyone",
+    "goal": "Understand what AI is and use AI assistants safely, honestly and well.",
+    "artifact": "A personal AI-use checklist: what you will ask AI for, what you will check, and what you will never paste.",
+    "stages": [
+      {
+        "title": "Meet AI",
+        "through": "kinds-of-ai",
+        "outcome": "Explain what AI is, how it learns from examples, and the main kinds."
+      },
+      {
+        "title": "See how chatbots work",
+        "through": "tokens-and-context",
+        "outcome": "Describe next-word prediction, tokens and the context window."
+      },
+      {
+        "title": "Use it carefully",
+        "through": "using-ai-safely",
+        "outcome": "Check AI answers and protect private information."
+      },
+      {
+        "title": "Start chatting",
+        "through": "your-first-ai-chat",
+        "outcome": "Hold a useful, safe first conversation with Claude or ChatGPT."
+      }
+    ],
+    "certs": [
+      {
+        "id": "aws-ai-practitioner",
+        "reason": "An optional, low-cost fundamentals exam once you are comfortable with AI concepts; useful if you are heading toward cloud work."
+      },
+      {
+        "id": "azure-ai-fundamentals",
+        "reason": "An alternative fundamentals exam for Microsoft-focused learners; expect some hands-on Azure and basic Python."
+      }
+    ],
+    "practice": [
+      {
+        "href": "/labs/ai-teach.html",
+        "label": "Teach the Machine",
+        "note": "Train a tiny classifier and see how examples shape its answers."
+      },
+      {
+        "href": "/labs/ai-factcheck.html",
+        "label": "Fact-Check the AI",
+        "note": "Find the made-up claims hidden in confident AI answers."
+      }
+    ],
+    "certNote": "No exam is needed to use AI well. Anthropic's free AI Fluency course is a good next step, and the exams are optional extras."
   }
 ];
 
@@ -5346,6 +5414,51 @@ const CERTS = [
     "cost": "Low",
     "domain": [
       "foundation",
+      "cloud"
+    ]
+  },
+  {
+    "id": "aws-ai-practitioner",
+    "name": "AWS Certified AI Practitioner (AIF-C01)",
+    "org": "Amazon Web Services",
+    "level": "Entry",
+    "desc": "A foundational exam on AI, machine learning and generative AI concepts, choosing AI use cases, prompt basics, responsible AI, and the AWS services that support them. No coding required.",
+    "format": "Proctored multiple-choice exam; see the current AWS exam guide",
+    "prep": "Path 26",
+    "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+    "readiness": "Understand Path 26 concepts, then work through AWS Skill Builder's free exam-prep material; it tests concepts, not hands-on skill.",
+    "reviewed": "2026-11-30",
+    "priceUSD": [
+      100
+    ],
+    "priceNote": "Exam",
+    "cost": "Low",
+    "domain": [
+      "foundation",
+      "ai",
+      "cloud"
+    ]
+  },
+  {
+    "id": "azure-ai-fundamentals",
+    "name": "Microsoft Certified: Azure AI Fundamentals (AI-901)",
+    "org": "Microsoft",
+    "level": "Entry",
+    "desc": "Microsoft's AI fundamentals credential covering AI concepts, generative AI and agents, and building simple AI solutions with Microsoft Foundry.",
+    "format": "Proctored exam; see the current Microsoft study guide",
+    "prep": "Path 26",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+    "readiness": "Follow the free Microsoft Learn path and try the Foundry exercises in a free Azure account; basic Python helps.",
+    "reviewed": "2026-11-30",
+    "note": "AI-901 replaced the AI-900 exam, which retired on 30 June 2026. The credential name stayed the same; check Microsoft Learn for the exam's current status.",
+    "priceUSD": [
+      99
+    ],
+    "priceNote": "Exam; fundamentals exam prices vary by country",
+    "cost": "Low",
+    "domain": [
+      "foundation",
+      "ai",
       "cloud"
     ]
   },
@@ -8980,7 +9093,12 @@ const LABS = [
   {id:'agentpermissions', ico:'robot', title:'AI Agent Permission Designer', desc:'A support agent reads untrusted tickets and calls tools. Set each tool to off, automatic or human approval so real requests still work and injected instructions go nowhere.', related:'Path 18 — AI & AI Security', points:20},
   {id:'outputexfil', ico:'webPage', title:'AI Output Exfiltration Lab', desc:'An assistant with no tools still leaks data through the images and links it writes. Set the renderer policy so real replies work and nothing private leaves.', related:'Path 18 — AI & AI Security', points:20},
   {id:'memorygate', ico:'save', title:'Memory Write Gate Lab', desc:'Nine things an AI assistant wants to remember forever. Allow, ask or reject each one so poisoned instructions never reach long-term memory.', related:'Path 18 — AI & AI Security', points:15},
-  {id:'logtriage', ico:'monitor', title:'AI Log Triage Lab', desc:'An AI summariser called a brute-force-and-export attack benign because a log line told it to. Find the injection and make the right call.', related:'Path 18 — AI & AI Security', points:15}
+  {id:'logtriage', ico:'monitor', title:'AI Log Triage Lab', desc:'An AI summariser called a brute-force-and-export attack benign because a log line told it to. Find the injection and make the right call.', related:'Path 18 — AI & AI Security', points:15},
+  {id:'ai-teach', ico:'target', title:'Teach the Machine', desc:'Place apples and bananas on a chart and watch a nearest-neighbour model learn from your examples. See how too few or wrong labels break it.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-nextword', ico:'type', title:'Next-Word Predictor', desc:'Build sentences with a tiny real language model. Watch the probability bars and see how temperature makes a chatbot predictable or creative.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-tokens', ico:'puzzle', title:'Token Counter & Context Window', desc:'See text split into tokens, then watch a conversation overflow a small context window until the AI forgets something important.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-factcheck', ico:'search', title:'Fact-Check the AI', desc:'Three confident AI answers mix true facts with hallucinations and a fake source. Flag every claim you should not trust.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-safeshare', ico:'lockKey', title:'Safe to Share?', desc:'Twelve things people paste into chatbots. Decide what is safe, what needs details removed, and what must never be shared.', related:'Path 26 — AI for Everyone', points:10}
 ];
 /* ============================================================
    Capstone attack-chain — a narrative wrapper around four existing
@@ -11254,6 +11372,376 @@ function renderLabLogTriage(){
     const all = lineOk && verdictOk && sourceOk;
     resEl.innerHTML = `<div class="${all ? 'sqli-ok' : 'sqli-bad'}">${all ? '🎉 <b>Correct triage.</b> ' : ''}${notes.map(n=>`<div>${n}</div>`).join('')}${all ? '<div style="margin-top:.4rem">Design rule: the AI may raise priority and add context, but it never closes or downgrades an alert on its own.</div>' : ''}</div>`;
     if(all && !celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('logtriage'); }
+  });
+}
+
+/* --- Path 26 labs: AI for Everyone ---------------------------------------
+   Five beginner labs that run entirely in the browser with no AI service:
+   a nearest-neighbour classifier, a bigram next-word model, an approximate
+   tokenizer with a context-window simulator, a fact-checking exercise and a
+   privacy sorter. */
+function aiLabHead(eyebrow, title, lead){
+  return `<div class="sec-head" data-reveal>
+        <div class="sec-eyebrow"><a href="#/labs" style="color:inherit;text-decoration:none">Labs</a> · ${eyebrow}</div>
+        <h1>${title}</h1>
+        <p class="sec-lead">${lead}</p>
+      </div>`;
+}
+
+function renderLabAiTeach(){
+  const W = 320, H = 260, PAD = 34, MAXX = 25, MAXY = 10;
+  const TESTS = [
+    {x:8, y:9, label:'apple'}, {x:20, y:2, label:'banana'}, {x:10, y:7, label:'apple'},
+    {x:14, y:3, label:'banana'}, {x:6, y:8, label:'apple'}, {x:23, y:1, label:'banana'}
+  ];
+  const examples = [{x:7, y:9, label:'apple'}, {x:19, y:2, label:'banana'}];
+  const NAME = {apple:'Apple', banana:'Banana'};
+  let celebrated = false, tested = false;
+  const px = x => PAD + x / MAXX * (W - PAD - 10);
+  const py = y => H - PAD - y / MAXY * (H - PAD - 10);
+  const predict = (x, y) => {
+    if(!examples.length) return null;
+    let best = null, bd = Infinity;
+    for(const e of examples){
+      const d = ((e.x - x) / MAXX) ** 2 + ((e.y - y) / MAXY) ** 2;
+      if(d < bd){ bd = d; best = e; }
+    }
+    return best.label;
+  };
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Teach the Machine', '🍎 Teach the Machine', 'This tiny machine sorts fruit into <b>apples</b> and <b>bananas</b> using two features: length and roundness. It uses <i>nearest neighbour</i>: a new fruit gets the label of the most similar example it has seen. Add examples, watch the coloured map change, then test it on six fruits it has never seen.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <svg id="atChart" class="ai-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart of fruit length against roundness with the machine's predicted regions"></svg>
+        <p class="tool-note">Shaded areas show what the machine would predict there. Click the chart to add an example, or use the form.</p>
+        <div class="tool-controls">
+          <fieldset class="ai-radios"><legend>Label for new examples</legend>
+            <label><input type="radio" name="atLabel" value="apple" checked> 🍎 Apple</label>
+            <label><input type="radio" name="atLabel" value="banana"> 🍌 Banana</label>
+          </fieldset>
+          <label class="tool-field">Length (cm, 1–25)<input class="tool-input" id="atX" type="number" min="1" max="25" value="9"></label>
+          <label class="tool-field">Roundness (0–10)<input class="tool-input" id="atY" type="number" min="0" max="10" value="8"></label>
+        </div>
+        <div class="tool-controls">
+          <button class="btn-amber sm" id="atAdd" type="button">Add example</button>
+          <button class="btn-ghost sm" id="atUndo" type="button">Remove last</button>
+          <button class="btn-ghost sm" id="atTest" type="button">Test my machine</button>
+        </div>
+        <p id="atCount" class="tool-note" aria-live="polite"></p>
+        <div id="atResult" role="status"></div>
+        <details class="sqli-hint"><summary>Stuck? Show a hint</summary>
+          <div class="iv-answer">Apples are short and round (length 5–11, roundness 7–10). Bananas are long and not round (length 13–24, roundness 0–4). Add three or four examples of each that cover those ranges, including a short banana and a large apple, then test again. Try adding a banana labelled as an apple to see how one wrong label changes the map.</div>
+        </details>
+      </div>
+    </section>`;
+  const svg = document.getElementById('atChart');
+  const draw = () => {
+    let cells = '';
+    const step = 1;
+    for(let x = 0; x < MAXX; x += step) for(let y = 0; y < MAXY; y += 0.5){
+      const l = predict(x + step / 2, y + 0.25);
+      if(!l) continue;
+      cells += `<rect x="${px(x)}" y="${py(y + 0.5)}" width="${px(x + step) - px(x) + .5}" height="${py(y) - py(y + 0.5) + .5}" class="ai-cell-${l}"/>`;
+    }
+    const axes = `<line x1="${PAD}" y1="${H - PAD}" x2="${W - 10}" y2="${H - PAD}" class="ai-axis"/><line x1="${PAD}" y1="10" x2="${PAD}" y2="${H - PAD}" class="ai-axis"/>
+      <text x="${(W + PAD) / 2}" y="${H - 6}" class="ai-axis-label" text-anchor="middle">Length (cm) →</text>
+      <text x="12" y="${(H - PAD) / 2}" class="ai-axis-label" text-anchor="middle" transform="rotate(-90 12 ${(H - PAD) / 2})">Roundness →</text>
+      ${[0,5,10,15,20,25].map(v=>`<text x="${px(v)}" y="${H - PAD + 13}" class="ai-tick" text-anchor="middle">${v}</text>`).join('')}
+      ${[0,5,10].map(v=>`<text x="${PAD - 6}" y="${py(v) + 4}" class="ai-tick" text-anchor="end">${v}</text>`).join('')}`;
+    const pts = examples.map(e => e.label === 'apple'
+      ? `<circle cx="${px(e.x)}" cy="${py(e.y)}" r="6" class="ai-pt-apple"><title>Apple example: ${e.x} cm, roundness ${e.y}</title></circle>`
+      : `<rect x="${px(e.x) - 6}" y="${py(e.y) - 6}" width="12" height="12" class="ai-pt-banana"><title>Banana example: ${e.x} cm, roundness ${e.y}</title></rect>`).join('');
+    const tests = tested ? TESTS.map(t => {
+      const ok = predict(t.x, t.y) === t.label;
+      return `<text x="${px(t.x)}" y="${py(t.y) + 5}" text-anchor="middle" class="${ok ? 'ai-test-ok' : 'ai-test-bad'}">${ok ? '✓' : '✗'}</text>`;
+    }).join('') : '';
+    svg.innerHTML = cells + axes + pts + tests;
+    const a = examples.filter(e => e.label === 'apple').length;
+    document.getElementById('atCount').textContent = `${examples.length} examples: ${a} apples, ${examples.length - a} bananas.`;
+  };
+  const add = (x, y) => {
+    x = Math.round(Math.min(MAXX, Math.max(1, x))); y = Math.round(Math.min(MAXY, Math.max(0, y)));
+    const label = app.querySelector('input[name="atLabel"]:checked').value;
+    examples.push({x, y, label}); tested = false; document.getElementById('atResult').innerHTML = ''; draw();
+  };
+  svg.addEventListener('click', ev => {
+    const r = svg.getBoundingClientRect();
+    const sx = (ev.clientX - r.left) / r.width * W, sy = (ev.clientY - r.top) / r.height * H;
+    add((sx - PAD) / (W - PAD - 10) * MAXX, (H - PAD - sy) / (H - PAD - 10) * MAXY);
+  });
+  document.getElementById('atAdd').addEventListener('click', () => add(+document.getElementById('atX').value || 1, +document.getElementById('atY').value || 0));
+  document.getElementById('atUndo').addEventListener('click', () => { examples.pop(); tested = false; document.getElementById('atResult').innerHTML = ''; draw(); });
+  document.getElementById('atTest').addEventListener('click', () => {
+    const res = document.getElementById('atResult');
+    if(examples.length < 6){ res.innerHTML = `<div class="sqli-bad">Add at least 6 examples first (you have ${examples.length}). Two examples is not enough to learn from.</div>`; return; }
+    tested = true; draw();
+    const rows = TESTS.map((t, i) => { const p = predict(t.x, t.y); return {i, t, p, ok: p === t.label}; });
+    const right = rows.filter(r => r.ok).length;
+    res.innerHTML = `<div class="${right === TESTS.length ? 'sqli-ok' : 'sqli-bad'}"><b>${right} of ${TESTS.length} test fruits correct.</b> ${right === TESTS.length ? '🎉 Your examples taught the machine well. Notice it learned only from what you showed it.' : 'Look at the ✗ marks: which area of the chart needs better examples?'}</div>` +
+      rows.map(r => `<div class="ag-ticket ${r.ok ? 'sqli-ok' : 'sqli-bad'}">Test fruit ${r.i + 1} (${r.t.x} cm, roundness ${r.t.y}) is really a <b>${NAME[r.t.label]}</b>; the machine said <b>${NAME[r.p]}</b>.</div>`).join('');
+    if(right === TESTS.length && !celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-teach'); }
+  });
+  draw();
+}
+
+function renderLabAiNextWord(){
+  const CORPUS = `the cat sat on the mat . the cat ate the fish . the dog sat on the rug . the dog chased the cat .
+    the cat chased the mouse . a dog ate the bone . the mouse ate the cheese . the cat slept on the rug .
+    the dog slept on the mat . a cat sat on the wall . the bird sat on the wall . the bird ate the seeds .
+    the cat watched the bird . the dog watched the cat . the mouse ran under the mat . the cat ran after the mouse .`;
+  const words = ('<s> ' + CORPUS.replace(/\s+/g, ' ').trim().replace(/ \. /g, ' . <s> ')).split(' ');
+  const counts = {};
+  for(let i = 0; i < words.length - 1; i++){
+    if(words[i] === '.') continue;
+    (counts[words[i]] ||= {})[words[i + 1]] = ((counts[words[i]] || {})[words[i + 1]] || 0) + 1;
+  }
+  let sentence = [], temp = 1, celebrated = false;
+  const done = {pick:false, low:false, high:false};
+  const dist = () => {
+    const prev = sentence.length ? sentence[sentence.length - 1] : '<s>';
+    const c = counts[prev] || {};
+    const raw = Object.entries(c).map(([w, n]) => [w, Math.pow(n, 1 / temp)]);
+    const tot = raw.reduce((s, [, v]) => s + v, 0) || 1;
+    return raw.map(([w, v]) => [w, v / tot]).sort((a, b) => b[1] - a[1]);
+  };
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Next-Word Predictor', '🔮 Next-Word Predictor', 'This is a real (very tiny) language model. It read sixteen short sentences about cats, dogs and mice, and counted which word tends to follow which. Build a sentence one word at a time, watch the probability bars, and let the model choose at different temperatures.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <p class="ai-sentence" id="nwSentence" aria-live="polite"></p>
+        <div id="nwBars" class="ai-bars" role="group" aria-label="Possible next words"></div>
+        <label class="tool-field">Temperature: <b id="nwTempVal">1.0</b>
+          <input id="nwTemp" type="range" min="0.2" max="2" step="0.1" value="1" aria-describedby="nwTempNote"></label>
+        <p class="tool-note" id="nwTempNote">Low temperature sharpens the bars (the favourite word almost always wins). High temperature flattens them (unlikely words get a real chance).</p>
+        <div class="tool-controls">
+          <button class="btn-amber sm" id="nwAuto" type="button">Let the model pick</button>
+          <button class="btn-ghost sm" id="nwReset" type="button">Start over</button>
+        </div>
+        <ul class="ai-tasks" id="nwTasks"></ul>
+        <div id="nwResult" role="status"></div>
+      </div>
+    </section>`;
+  const render = () => {
+    document.getElementById('nwSentence').textContent = sentence.length ? sentence.join(' ').replace(/ \./g, '.') : '(empty: pick a first word)';
+    const d = dist(), ended = sentence[sentence.length - 1] === '.';
+    document.getElementById('nwBars').innerHTML = ended
+      ? '<p class="tool-note">Sentence finished. Start over to build another.</p>'
+      : d.map(([w, p]) => `<button type="button" class="ai-bar" data-word="${escapeHtml(w)}"><span class="ai-bar-word">${w === '.' ? '. (end)' : escapeHtml(w)}</span><span class="ai-bar-track"><span class="ai-bar-fill" style="width:${(p * 100).toFixed(1)}%"></span></span><span class="ai-bar-pct">${Math.round(p * 100)}%</span></button>`).join('');
+    const T = [['pick', 'Choose 5 words yourself by clicking the bars'], ['low', 'Let the model pick at temperature 0.5 or lower'], ['high', 'Let the model pick at temperature 1.5 or higher']];
+    document.getElementById('nwTasks').innerHTML = T.map(([k, t]) => `<li class="${done[k] ? 'ai-done' : ''}">${done[k] ? '✅' : '⬜'} ${t}</li>`).join('');
+    if(done.pick && done.low && done.high && !celebrated){
+      celebrated = true; fireConfetti({count:60}); markLabComplete('ai-nextword');
+      document.getElementById('nwResult').innerHTML = '<div class="sqli-ok">🎉 <b>That is how every chatbot writes:</b> look at the text so far, get probabilities for the next piece, pick one, repeat. Real models consider the whole conversation, not just the last word, and know far more than 16 sentences.</div>';
+    }
+  };
+  let picked = 0;
+  const addWord = w => { sentence.push(w); render(); };
+  document.getElementById('nwBars').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-word]'); if(!b) return;
+    picked++; if(picked >= 5) done.pick = true; addWord(b.dataset.word);
+    const first = document.querySelector('#nwBars [data-word]'); if(first) first.focus(); else document.getElementById('nwReset').focus();
+  });
+  document.getElementById('nwAuto').addEventListener('click', () => {
+    if(sentence[sentence.length - 1] === '.') sentence = [];
+    const d = dist(); let r = Math.random(), w = d[d.length - 1][0];
+    for(const [word, p] of d){ if((r -= p) <= 0){ w = word; break; } }
+    if(temp <= 0.5) done.low = true; if(temp >= 1.5) done.high = true;
+    addWord(w);
+  });
+  document.getElementById('nwReset').addEventListener('click', () => { sentence = []; render(); });
+  document.getElementById('nwTemp').addEventListener('input', ev => {
+    temp = +ev.target.value; document.getElementById('nwTempVal').textContent = temp.toFixed(1); render();
+  });
+  render();
+}
+
+/* Approximate tokenizer for teaching: common short words stay whole, longer
+   words split into chunks of up to four letters, a leading space joins the
+   following word, and digits split into groups of three. Real tokenizers
+   differ by model, which the lab says. */
+function aiApproxTokens(text){
+  const out = [];
+  for(const m of text.matchAll(/ ?[A-Za-z]+| ?[0-9]+|\s+|[^\sA-Za-z0-9]/g)){
+    const t = m[0];
+    if(/^ ?[0-9]+$/.test(t)){ const sp = t[0] === ' ' ? ' ' : ''; const d = t.trim(); for(let i = 0; i < d.length; i += 3) out.push((i ? '' : sp) + d.slice(i, i + 3)); continue; }
+    if(/^ ?[A-Za-z]+$/.test(t) && t.trim().length > 6){
+      const sp = t[0] === ' ' ? ' ' : '', w = t.trim();
+      for(let i = 0; i < w.length; i += 4) out.push((i ? '' : sp) + w.slice(i, i + 4));
+      continue;
+    }
+    out.push(t);
+  }
+  return out;
+}
+
+function renderLabAiTokens(){
+  const WINDOW = 70;
+  const CHAT = [
+    {who:'You', text:'Hi! My name is Priya and I am allergic to peanuts.'},
+    {who:'AI', text:'Nice to meet you, Priya! I will remember that you are allergic to peanuts.'},
+    {who:'You', text:'Can you suggest a quick breakfast for a busy school morning?'},
+    {who:'AI', text:'Try overnight oats with banana, or toast with scrambled eggs.'},
+    {who:'You', text:'What about a snack for the afternoon break?'},
+    {who:'AI', text:'Apple slices, yogurt, or a small handful of crackers work well.'},
+    {who:'You', text:'Great. Now suggest a dessert I could bake this weekend.'}
+  ];
+  let shown = 0, celebrated = false;
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Token Counter', '🧩 Token Counter & Context Window', 'Part 1: type anything and see it split into tokens, the pieces an AI reads. Part 2: watch a conversation grow inside a small context window until the oldest messages fall off the desk.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <h2 class="ai-h2">Part 1 · See the tokens</h2>
+        <label class="tool-field" for="tkInput">Your text</label>
+        <textarea id="tkInput" class="tool-input" rows="3">Unbelievably, my cat learned to open the fridge in 2026!</textarea>
+        <div id="tkChips" class="ai-chips" aria-label="Tokens"></div>
+        <p id="tkStats" class="tool-note" aria-live="polite"></p>
+        <p class="tool-note">This lab uses a simple approximation. Each AI company's real tokenizer splits text a little differently, but the rule of thumb (about 4 characters, or ¾ of a word, per token) holds for English.</p>
+        <h2 class="ai-h2">Part 2 · Fill the context window</h2>
+        <p class="tool-note">This pretend model can only see <b>${WINDOW} tokens</b> at a time. Send the messages one by one.</p>
+        <div class="ai-window-meter"><div id="ctxFill" class="ai-window-fill"></div></div>
+        <p id="ctxMeter" class="tool-note" aria-live="polite"></p>
+        <ol id="ctxList" class="ai-ctx"></ol>
+        <button class="btn-amber sm" id="ctxNext" type="button">Send next message</button>
+        <div id="ctxQuiz" hidden>
+          <label class="tool-field">Priya's last message asks for a dessert. Can the model still see that she is allergic to peanuts?
+            <select class="tool-input" id="ctxAnswer"><option value="">Choose…</option><option value="yes">Yes, it said it would remember</option><option value="no">No, that message fell out of the window</option></select></label>
+          <button class="btn-ghost sm" id="ctxCheck" type="button">Check</button>
+        </div>
+        <div id="ctxResult" role="status"></div>
+      </div>
+    </section>`;
+  const input = document.getElementById('tkInput');
+  const showTokens = () => {
+    const toks = aiApproxTokens(input.value).filter(t => t.trim() || t === ' ');
+    document.getElementById('tkChips').innerHTML = toks.map((t, i) => `<span class="ai-chip ai-chip-${i % 5}">${escapeHtml(t).replace(/ /g, '·')}</span>`).join('');
+    const w = (input.value.match(/\S+/g) || []).length;
+    document.getElementById('tkStats').textContent = `${input.value.length} characters · ${w} words · about ${toks.length} tokens (· marks a space that belongs to the token).`;
+  };
+  input.addEventListener('input', showTokens); showTokens();
+  const tok = m => aiApproxTokens(m.who + ': ' + m.text).filter(t => t.trim()).length;
+  const renderCtx = () => {
+    const msgs = CHAT.slice(0, shown);
+    let used = 0; const visible = new Array(msgs.length).fill(false);
+    for(let i = msgs.length - 1; i >= 0; i--){ if(used + tok(msgs[i]) > WINDOW) break; used += tok(msgs[i]); visible[i] = true; }
+    document.getElementById('ctxList').innerHTML = msgs.map((m, i) => `<li class="${visible[i] ? '' : 'ai-dropped'}"><b>${m.who}:</b> ${escapeHtml(m.text)} <span class="ai-tok-count">${tok(m)} tokens${visible[i] ? '' : ' · fell off the desk'}</span></li>`).join('');
+    document.getElementById('ctxFill').style.width = Math.min(100, used / WINDOW * 100) + '%';
+    document.getElementById('ctxMeter').textContent = `In view: ${used} of ${WINDOW} tokens.${visible.includes(false) ? ` ${visible.filter(v => !v).length} older message(s) no longer fit.` : ''}`;
+    const btn = document.getElementById('ctxNext');
+    if(shown >= CHAT.length){ btn.disabled = true; document.getElementById('ctxQuiz').hidden = false; }
+  };
+  document.getElementById('ctxNext').addEventListener('click', () => { shown++; renderCtx(); if(shown >= CHAT.length) document.getElementById('ctxAnswer').focus(); });
+  document.getElementById('ctxCheck').addEventListener('click', () => {
+    const v = document.getElementById('ctxAnswer').value, res = document.getElementById('ctxResult');
+    if(v === 'no'){
+      res.innerHTML = '<div class="sqli-ok">🎉 <b>Right.</b> The allergy message is no longer in the window, so the model cannot use it, even though it promised to remember. Fix: repeat important facts, start a new chat with a summary, or use the app\'s memory or custom instructions.</div>';
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-tokens'); }
+    } else res.innerHTML = '<div class="sqli-bad">Look at the list: which messages are greyed out? A model can only use what is inside its context window right now. A promise to "remember" is just more text.</div>';
+  });
+  renderCtx();
+}
+
+function renderLabAiFactCheck(){
+  const ANSWERS = [
+    {q:'Tell me about the Great Wall of China.', claims:[
+      {t:'The Great Wall was built over many centuries by different Chinese dynasties.', ok:true, why:'True: walls were built and rebuilt from around the 7th century BC onward.'},
+      {t:'Most of the wall that tourists visit today was built during the Ming dynasty.', ok:true, why:'True: the well-preserved sections near Beijing are mostly Ming (1368–1644).'},
+      {t:'It is easily visible to the naked eye from the Moon.', ok:false, why:'A famous myth. It is far too narrow to see from the Moon, and astronauts say it is very hard to spot even from low orbit.'},
+      {t:'Surveys put the total length of all its sections at over 20,000 km.', ok:true, why:'True: a 2012 Chinese survey measured about 21,196 km including all branches.'},
+      {t:'Source: J. Smith (2015), "The Wall Seen From Space", Journal of Lunar Observation, vol. 12.', ok:false, why:'A classic invented citation: a plausible author, title and journal that you cannot find anywhere. Always look sources up.'}
+    ]},
+    {q:'Explain photosynthesis simply.', claims:[
+      {t:'Plants use sunlight, water and carbon dioxide to make glucose (a sugar).', ok:true, why:'True: that is the core of photosynthesis.'},
+      {t:'Oxygen is released as a by-product.', ok:true, why:'True: the oxygen comes from splitting water.'},
+      {t:'Photosynthesis mainly happens in the mitochondria.', ok:false, why:'Wrong organelle: it happens in chloroplasts. Mitochondria handle respiration. A small swap that sounds right.'},
+      {t:'Chlorophyll is the green pigment that absorbs the light.', ok:true, why:'True.'},
+      {t:'Plants carry out photosynthesis mostly at night, when it is cooler.', ok:false, why:'False: photosynthesis needs light, so it happens in daylight.'}
+    ]},
+    {q:'Give me some quick computer history facts.', claims:[
+      {t:'Alan Turing was a British mathematician who helped break German codes in World War II.', ok:true, why:'True: he worked at Bletchley Park.'},
+      {t:'Bill Gates founded Apple in 1976.', ok:false, why:'Apple was founded in 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne. Bill Gates co-founded Microsoft. Right year, wrong person: typical of a hallucination.'},
+      {t:'The World Wide Web was invented by Tim Berners-Lee.', ok:true, why:'True: he proposed it at CERN in 1989.'},
+      {t:'The first iPhone was released in 2007.', ok:true, why:'True.'},
+      {t:'The Python language is named after the snake because its creator loved reptiles.', ok:false, why:'False: Guido van Rossum named it after the comedy show Monty Python\'s Flying Circus.'}
+    ]}
+  ];
+  let celebrated = false;
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Fact-Check the AI', '🕵️ Fact-Check the AI', 'Below are three answers written in a confident AI style. Each mixes true statements with hallucinations: invented facts and fake sources. Tick every claim you would <b>not</b> trust, then check. Use what you know, or look things up as you would in real life.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        ${ANSWERS.map((a, ai) => `<div class="ai-answer">
+          <p class="ai-q"><b>Question:</b> ${escapeHtml(a.q)}</p>
+          <fieldset class="tool-field" style="border:0;padding:0;margin:0"><legend class="tool-note">AI answer, one claim per line. Tick the suspicious ones.</legend>
+          ${a.claims.map((c, ci) => `<label class="ag-ticket ai-claim"><input type="checkbox" data-fc="${ai}-${ci}"> <span>${escapeHtml(c.t)}</span></label>`).join('')}
+          </fieldset></div>`).join('')}
+        <button class="btn-amber sm" id="fcCheck" type="button">Check my fact-checking</button>
+        <div id="fcResult" role="status"></div>
+        <div id="fcFeedback"></div>
+      </div>
+    </section>`;
+  document.getElementById('fcCheck').addEventListener('click', () => {
+    let right = 0, total = 0, missed = 0, wrongly = 0;
+    const fb = ANSWERS.map((a, ai) => a.claims.map((c, ci) => {
+      total++;
+      const flagged = app.querySelector(`[data-fc="${ai}-${ci}"]`).checked, ok = flagged === !c.ok;
+      if(ok) right++; else if(c.ok) wrongly++; else missed++;
+      return `<div class="ag-ticket ${ok ? 'sqli-ok' : 'sqli-bad'}"><b>${ok ? '✅' : '❌'} ${c.ok ? 'True' : 'Hallucination'}:</b> ${escapeHtml(c.t)} <span class="tool-note" style="display:inline">${escapeHtml(c.why)}</span></div>`;
+    }).join('')).join('');
+    document.getElementById('fcFeedback').innerHTML = fb;
+    const res = document.getElementById('fcResult');
+    if(right === total){
+      res.innerHTML = `<div class="sqli-ok">🎉 <b>All ${total} claims judged correctly.</b> Notice how the false ones looked exactly as confident as the true ones. That is why the CHECK routine matters.</div>`;
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-factcheck'); }
+    } else res.innerHTML = `<div class="sqli-bad">${right} of ${total} right.${missed ? ` ${missed} hallucination(s) slipped through.` : ''}${wrongly ? ` ${wrongly} true claim(s) were flagged.` : ''} Read the notes below, then try again.</div>`;
+  });
+}
+
+function renderLabAiSafeShare(){
+  const ITEMS = [
+    {t:'"Explain how vaccines train the immune system, in simple words."', a:'safe', why:'A general question with no personal data.'},
+    {t:'"My Instagram password is Sunset2024! — why won\'t it let me log in?"', a:'never', why:'Never share a password with anyone, including an AI. Describe the error message instead, and change the password now.'},
+    {t:'"Here is my essay draft (no names in it). What are its three weakest points?"', a:'safe', why:'Your own work with no personal details. Just follow your school\'s rules on AI feedback.'},
+    {t:'"Write a reply to Mrs Khan at 14 Park Road about my son\'s absence on Tuesday."', a:'redact', why:'Get the help with placeholders such as [TEACHER] and [ADDRESS], then add the real details yourself.'},
+    {t:'"Card number 4111 1111 1111 1111, expiry 08/27: is this card still valid?"', a:'never', why:'Card numbers enable fraud. Ask your bank, through its official app, instead.'},
+    {t:'"My friend Aisha (full name, school and class below) told me she feels depressed. What should I say to her?"', a:'redact', why:'It is fine to ask how to support a friend, but her identity and private health information are not yours to share. Remove them, and encourage her to talk to a trusted adult.'},
+    {t:'"Summarise this public news article about climate change." (pasted article)', a:'safe', why:'Public information. Still check the summary against the article.'},
+    {t:'"The 6-digit code my bank just texted me is 482913. What is it for?"', a:'never', why:'One-time codes let someone log in or approve payments. Never share them with anyone.'},
+    {t:'"Here is the confidential client list from my internship. Sort it by city."', a:'never', why:'Confidential company data belongs only in tools your employer has approved for it.'},
+    {t:'"Here is my CV with my phone number and home address. Improve the wording."', a:'redact', why:'The AI only needs the wording. Replace contact details with placeholders.'},
+    {t:'"Help me plan a 7-day study timetable for my exams."', a:'safe', why:'No private data needed.'},
+    {t:'A screenshot of a group chat showing everyone\'s names and phone numbers: "Who seems upset?"', a:'redact', why:'Other people\'s names and numbers are their private data. Crop or blur them, or describe the situation instead.'}
+  ];
+  const LABEL = {safe:'Safe to share', redact:'Remove details first', never:'Never share'};
+  let celebrated = false;
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Safe to Share?', '🔐 Safe to Share?', 'Twelve things people type into AI chatbots. For each one decide: <b>safe to share</b>, <b>remove details first</b> (replace private parts with placeholders), or <b>never share</b>.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <div class="table-wrap"><table class="ag-table">
+          <thead><tr><th scope="col">What they want to paste</th><th scope="col">Your call</th></tr></thead>
+          <tbody>${ITEMS.map((it, i) => `<tr><th scope="row" style="font-weight:400">${escapeHtml(it.t)}</th>
+            <td><select class="tool-input" data-ss="${i}" aria-label="Decision for item ${i + 1}"><option value="">Choose…</option>${Object.entries(LABEL).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></td></tr>`).join('')}
+          </tbody></table></div>
+        <button class="btn-amber sm" id="ssCheck" type="button">Check my decisions</button>
+        <div id="ssResult" role="status"></div>
+        <div id="ssFeedback"></div>
+        <details class="sqli-hint"><summary>Stuck? Show the rules</summary>
+          <div class="iv-answer">Never share secrets that unlock accounts or money (passwords, codes, card numbers) or confidential work data. If the task is fine but contains personal details (names, addresses, phone numbers, other people's private information), remove or replace them first. General questions and your own non-personal work are safe.</div>
+        </details>
+      </div>
+    </section>`;
+  document.getElementById('ssCheck').addEventListener('click', () => {
+    const picks = ITEMS.map((_, i) => app.querySelector(`[data-ss="${i}"]`).value);
+    const res = document.getElementById('ssResult'), fb = document.getElementById('ssFeedback');
+    if(picks.some(p => !p)){ res.innerHTML = `<div class="sqli-bad">Make a decision for all ${ITEMS.length} items first.</div>`; fb.innerHTML = ''; return; }
+    let right = 0;
+    fb.innerHTML = ITEMS.map((it, i) => { const ok = picks[i] === it.a; if(ok) right++;
+      return `<div class="ag-ticket ${ok ? 'sqli-ok' : 'sqli-bad'}"><b>${ok ? '✅' : '❌'} Item ${i + 1}: ${LABEL[picks[i]]}${ok ? '' : `; best is ${LABEL[it.a]}`}.</b> <span class="tool-note" style="display:inline">${escapeHtml(it.why)}</span></div>`; }).join('');
+    const leaked = ITEMS.filter((it, i) => it.a === 'never' && picks[i] === 'safe').length;
+    if(right === ITEMS.length){
+      res.innerHTML = '<div class="sqli-ok">🎉 <b>All 12 right.</b> Rule of thumb: if you would not pin it on a public noticeboard, don\'t paste it as is.</div>';
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-safeshare'); }
+    } else res.innerHTML = `<div class="sqli-bad">${right} of ${ITEMS.length} right.${leaked ? ` ${leaked} secret(s) would have been leaked.` : ''}</div>`;
   });
 }
 
@@ -14972,7 +15460,7 @@ function renderTasksPage(pathId){
 
 const EXAM_PRESETS = {
   full:  {id:'full',  label:'Full exam',   questions:90, minutes:90, passPct:75,
-          blurb:'Ninety questions in ninety minutes, weighted across all 26 paths — the shape of a real certification sitting.'},
+          blurb:'Ninety questions in ninety minutes, weighted across every path — the shape of a real certification sitting.'},
   short: {id:'short', label:'Short exam',  questions:40, minutes:40, passPct:75,
           blurb:'Forty questions in forty minutes. Same rules, roughly half the endurance.'},
   sprint:{id:'sprint',label:'Quick drill', questions:20, minutes:15, passPct:75,
@@ -16189,7 +16677,8 @@ const PATH_PREREQS = {
   '07-windows-security':['00-fresher-basics'],
   '23-grc-compliance': ['10-fundamentals'],
   '24-zero-trust':     ['02-networking','08-cloud-basics','07-windows-security'],
-  '25-ot-ics-security':['02-networking','10-fundamentals']
+  '25-ot-ics-security':['02-networking','10-fundamentals'],
+  '26-ai-for-everyone':['00-fresher-basics']
 };
 /* Returns only the prerequisites the learner hasn't started at all —
    partial progress counts as "under way", so we don't nag. */

@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+/*
+ * Path 26, AI for Everyone: lessons render with their diagrams, and each of
+ * the five beginner labs only completes when the learner does it right.
+ *
+ *   node tests/ai-for-everyone.spec.js   (expects a server on :8000)
+ *
+ * Diagrams load Mermaid from a CDN, which this test blocks. Set MERMAID_JS to
+ * a local mermaid@10 dist/mermaid.min.js to also check every diagram renders
+ * without a syntax error; otherwise that check is skipped.
+ */
+import fs from 'node:fs';
+import { chromium } from 'playwright';
+const BASE = process.env.BASE || "http://127.0.0.1:8000";
+const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log("  ok - " + m); };
+const PATH = "26-ai-for-everyone";
+(async () => {
+  const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" });
+  const mermaidJs = process.env.MERMAID_JS;
+  await ctx.route("**/*", r => {
+    const url = new URL(r.request().url());
+    if (mermaidJs && url.hostname === "cdn.jsdelivr.net" && url.pathname.includes("/mermaid")) {
+      return r.fulfill({ body: fs.readFileSync(mermaidJs), contentType: "application/javascript" });
+    }
+    return url.origin === new URL(BASE).origin ? r.continue() : r.abort();
+  });
+  await ctx.addInitScript(() => {
+    if (window !== window.top) return;
+    localStorage.setItem("kashsec_state_v1", JSON.stringify({ tourSeen: true, tourDone: true, onboarded: true }));
+  });
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on("pageerror", e => errors.push(e.message));
+  const done = id => p.evaluate(id => !!STATE.labsCompleted[id], id);
+  const open = async route => { await p.goto(`${BASE}/index.html#/${route}`); await p.waitForSelector("h1"); };
+
+  console.log("Path and lessons");
+  await open(`lesson/${PATH}`);
+  const subs = await p.evaluate(id => PATHS.find(x => x.id === id).subs.map(s => s.id), PATH);
+  assert(subs.length >= 8, `path lists its lessons (${subs.length})`);
+  assert(await p.locator(".sublesson-card").count() === subs.length, "overview shows a card per lesson");
+  for (const id of subs) {
+    await open(`lesson/${PATH}/${id}`);
+    await p.locator("#content .challenge, #content details").first().waitFor();
+    if (!mermaidJs) continue;
+    await p.locator("#content .mermaid svg").first().waitFor({ timeout: 20000 });
+    await p.waitForTimeout(500);
+    const broken = await p.locator("#content .mermaid").evaluateAll(els =>
+      els.filter(e => !e.querySelector("svg") || /Syntax error/i.test(e.textContent)).length);
+    assert(broken === 0, `${id}: every diagram renders`);
+  }
+  if (!mermaidJs) console.log("  skip - diagram rendering (set MERMAID_JS to check)");
+
+  console.log("Teach the Machine");
+  await open("labs/ai-teach");
+  await p.click("#atTest");
+  assert((await p.textContent("#atResult")).includes("at least 6 examples"), "two examples are not enough to test");
+  const addEx = async (label, x, y) => {
+    await p.check(`input[name="atLabel"][value="${label}"]`);
+    await p.fill("#atX", String(x)); await p.fill("#atY", String(y)); await p.click("#atAdd");
+  };
+  await addEx("apple", 23, 1); // a banana-shaped fruit wrongly labelled apple
+  await addEx("apple", 9, 8); await addEx("banana", 22, 1); await addEx("banana", 13, 3);
+  await p.click("#atTest");
+  assert(!(await done("ai-teach")), "a wrong label stops the machine passing");
+  await p.click("#atUndo"); await p.click("#atUndo"); await p.click("#atUndo"); await p.click("#atUndo");
+  await addEx("apple", 9, 8); await addEx("apple", 11, 7); await addEx("banana", 22, 1); await addEx("banana", 13, 3);
+  await p.click("#atTest");
+  assert((await p.textContent("#atResult")).includes("6 of 6"), "good examples classify every test fruit");
+  assert(await done("ai-teach"), "lab completes");
+
+  console.log("Next-Word Predictor");
+  await open("labs/ai-nextword");
+  const firstBars = await p.locator("#nwBars [data-word]").evaluateAll(bs => bs.map(b => b.dataset.word));
+  assert(firstBars.includes("the") && firstBars.includes("a"), "sentences start with the words the model saw first");
+  for (let i = 0; i < 5; i++) await p.locator("#nwBars [data-word]").first().click();
+  assert(!(await done("ai-nextword")), "picking words alone does not complete it");
+  await p.fill("#nwTemp", "0.3"); await p.locator("#nwTemp").dispatchEvent("input");
+  const low = await p.locator("#nwBars .ai-bar-pct").first().textContent();
+  await p.fill("#nwTemp", "2"); await p.locator("#nwTemp").dispatchEvent("input");
+  const high = await p.locator("#nwBars .ai-bar-pct").first().textContent();
+  assert(parseInt(low) >= parseInt(high), `higher temperature flattens the top bar (${low} vs ${high})`);
+  await p.click("#nwAuto");
+  await p.fill("#nwTemp", "0.4"); await p.locator("#nwTemp").dispatchEvent("input");
+  await p.click("#nwAuto");
+  assert(await done("ai-nextword"), "all three tasks complete the lab");
+
+  console.log("Token Counter");
+  await open("labs/ai-tokens");
+  await p.fill("#tkInput", "I love cats");
+  assert((await p.textContent("#tkStats")).includes("about 3 tokens"), "short common words are one token each");
+  await p.fill("#tkInput", "Unbelievably");
+  assert(await p.locator("#tkChips .ai-chip").count() > 1, "a long word splits into several tokens");
+  await p.fill("#tkInput", "<img src=x onerror=alert(1)>");
+  assert(await p.locator("#tkChips img").count() === 0, "typed HTML is shown as text");
+  for (let i = 0; i < 7; i++) await p.click("#ctxNext");
+  assert(await p.locator("#ctxList li.ai-dropped").count() >= 1, "the oldest messages fall out of the window");
+  assert((await p.locator("#ctxList li").first().getAttribute("class")).includes("ai-dropped"), "including the allergy message");
+  await p.selectOption("#ctxAnswer", "yes"); await p.click("#ctxCheck");
+  assert(!(await done("ai-tokens")), "the wrong answer does not complete it");
+  await p.selectOption("#ctxAnswer", "no"); await p.click("#ctxCheck");
+  assert(await done("ai-tokens"), "lab completes");
+
+  console.log("Fact-Check the AI");
+  await open("labs/ai-factcheck");
+  await p.click("#fcCheck");
+  assert((await p.textContent("#fcResult")).includes("hallucination(s) slipped through"), "trusting everything misses the hallucinations");
+  const falseIds = await p.evaluate(() => [[0, 2], [0, 4], [1, 2], [1, 4], [2, 1], [2, 4]].map(([a, c]) => `${a}-${c}`));
+  for (const id of falseIds) await p.check(`[data-fc="${id}"]`);
+  await p.check('[data-fc="0-0"]');
+  await p.click("#fcCheck");
+  assert((await p.textContent("#fcResult")).includes("true claim(s) were flagged"), "flagging a true claim is counted");
+  assert(!(await done("ai-factcheck")), "not complete with a true claim flagged");
+  await p.uncheck('[data-fc="0-0"]');
+  await p.click("#fcCheck");
+  assert(await done("ai-factcheck"), "flagging exactly the hallucinations completes it");
+
+  console.log("Safe to Share?");
+  await open("labs/ai-safeshare");
+  const answers = ["safe", "never", "safe", "redact", "never", "redact", "safe", "never", "never", "redact", "safe", "redact"];
+  for (let i = 0; i < answers.length; i++) await p.selectOption(`[data-ss="${i}"]`, i === 1 ? "safe" : answers[i]);
+  await p.click("#ssCheck");
+  assert((await p.textContent("#ssResult")).includes("1 secret(s) would have been leaked"), "sharing a password is called out");
+  await p.selectOption('[data-ss="1"]', "never");
+  await p.click("#ssCheck");
+  assert(await done("ai-safeshare"), "all correct completes it");
+
+  console.log("Phone layout");
+  await p.setViewportSize({ width: 360, height: 780 });
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", `lesson/${PATH}/tokens-and-context`]) {
+    await open(r); await p.waitForTimeout(300);
+    const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);
+  }
+  assert(errors.length === 0, "no page errors: " + errors.join(" | "));
+  await b.close();
+  console.log("AI for Everyone: lessons and five labs checked.");
+})().catch(e => { console.error(e.message); process.exit(1); });

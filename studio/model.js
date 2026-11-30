@@ -1887,7 +1887,8 @@ export const PATH_SKILL_LINKS = {
   '22-devsecops-appsec': ['appsec.review.trust-boundary', 'appsec.supply.workflow', 'appsec.supply.vex-evidence'],
   '23-grc-compliance': ['grc.control.evidence', 'appsec.risk.prioritize'],
   '24-zero-trust': ['cloud.iam.least-privilege', 'web.authz.object-level'],
-  '25-ot-ics-security': ['ot.boundary.safety', 'soc.triage.logs']
+  '25-ot-ics-security': ['ot.boundary.safety', 'soc.triage.logs'],
+  '26-ai-for-everyone': ['privacy.footprint', 'soc.phishing.signals']
 };
 
 export function skillsForPath(pathId, marked = []) {
@@ -2705,7 +2706,7 @@ export function explainNext(masteredIds) {
   if (!ready.length) {
     const allDone = SKILLS.every(skill => done.has(skill.id));
     return allDone
-      ? { skill: null, reason: 'You have marked every skill in this starter graph. The rest of the 26 paths are still outside this graph.' }
+      ? { skill: null, reason: 'You have marked every skill in this starter graph. The rest of the 27 paths are still outside this graph.' }
       : { skill: null, reason: 'Nothing is ready. Mark a prerequisite, or clear a skill you did not mean to skip.' };
   }
   const skill = ready.slice().sort((a, b) => a.minutes - b.minutes || a.title.localeCompare(b.title))[0];
@@ -2867,7 +2868,7 @@ export function pageCopies() {
       title: 'Skills graph · KashSec Academy',
       description: 'A small connected map from lessons and labs to certification objectives and job skills. Recommendations explain why they are next.',
       heading: 'Skills graph',
-      body: `<p>This starter graph connects ${SKILLS.length} skills. It does not replace the 26 learning paths. Mark a skill only after you can do the outcome, not after you open the page.</p><p>${esc(skillText)}</p><p><a href="/certlab/">Open certification prep</a> · <a href="/cybercity/">Practise the Northbridge case</a> · <a href="/passport/">Open the skill record</a> · <a href="/labs/">Browse labs</a></p>`
+      body: `<p>This starter graph connects ${SKILLS.length} skills. It does not replace the 27 learning paths. Mark a skill only after you can do the outcome, not after you open the page.</p><p>${esc(skillText)}</p><p><a href="/certlab/">Open certification prep</a> · <a href="/cybercity/">Practise the Northbridge case</a> · <a href="/passport/">Open the skill record</a> · <a href="/labs/">Browse labs</a></p>`
     },
     {
       file: 'fix-verify/index.html',
