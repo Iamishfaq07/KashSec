@@ -1447,4 +1447,34 @@ export const LAB_CONTENT = {
     ],
     related: ['ai-claudepicker', 'ai-tokens', 'ai-promptbuilder', 'ai-nextword'],
   },
+  'ai-gptbuilder': {
+    intent: 'how to make a custom gpt for studying safely instructions knowledge',
+    intro: 'A custom GPT is a version of ChatGPT set up for one job, with its own name, instructions, conversation starters, knowledge files and tools, that other people can use. This lab lets you design a study GPT field by field and checks it against eight rules: a clear purpose, a role, tutoring behaviour, refusing to do homework, never asking for personal information, useful starters, knowledge files that are safe to share and only the tools it needs.',
+    steps: ['Name your GPT and describe who it is for.', 'Write its instructions, add conversation starters, pick knowledge files and choose its capabilities.', 'Check your design against the eight rules and fix anything that fails.'],
+    notes: [
+      { h: 'Assume shared files can leak', p: 'People can try to make a GPT reveal its instructions and knowledge. Never upload other people\'s data, private details or material you have no right to share.' },
+      { h: 'Tutor, do not cheat', p: 'A good study GPT asks one question at a time, gives hints before answers and refuses to write graded work for students.' },
+      { h: 'Fewer tools, fewer surprises', p: 'A quiz coach does not need actions that connect to outside services. Switch on only what the job needs.' },
+    ],
+    faq: [
+      { q: 'Does this create a GPT in ChatGPT?', a: 'No. It is design practice. When your design passes, build it in ChatGPT and test it by trying to misuse it before sharing the link.' },
+      { q: 'Can I build a GPT for free?', a: 'Using GPTs is widely available, while creating them may need a paid plan. Check the ChatGPT Help Center for current rules.' },
+    ],
+    related: ['ai-apicompare', 'ai-promptbuilder', 'ai-safeshare', 'ai-claudepicker'],
+  },
+  'ai-apicompare': {
+    intent: 'claude api vs openai api comparison messages vs responses python',
+    intro: 'Anthropic\'s Messages API and OpenAI\'s Responses API do the same job with different names: a model, role and rules, the user\'s input and a length limit go in, and the reply\'s text and token usage come out. This lab writes your request for both APIs side by side in Python, then asks you to match each Claude parameter to its OpenAI twin.',
+    steps: ['Type a role, a user message and a reply length.', 'Read the two generated Python programs side by side.', 'Match system, messages, max_tokens, the reply text and the API key variable to their OpenAI equivalents.'],
+    notes: [
+      { h: 'system becomes instructions', p: 'Both set the role and rules. Claude calls it system; OpenAI\'s Responses API calls it instructions.' },
+      { h: 'Reading the reply differs', p: 'Claude returns a list of content blocks you loop over; OpenAI\'s SDK offers an output_text shortcut.' },
+      { h: 'Same safety rules', p: 'Both read keys from environment variables, bill per input and output token, and need error and refusal handling.' },
+    ],
+    faq: [
+      { q: 'Which API should I learn first?', a: 'Either. The concepts are the same, so learning one makes the other quick to pick up. Choose based on which model does your task best and what it costs.' },
+      { q: 'Does the code run here?', a: 'No. The lab only shows the code. Lessons 26.20 and 26.26 explain how to run it with your own key.' },
+    ],
+    related: ['ai-apirequest', 'ai-gptbuilder', 'ai-claudepicker', 'ai-tokens'],
+  },
 };

@@ -529,5 +529,11 @@ const LESSON_HASHES = {
  "26-ai-for-everyone/claude-artifacts": "1787674f5a",
  "26-ai-for-everyone/claude-research-tools": "82141734e8",
  "26-ai-for-everyone/claude-code-basics": "c3bf2c120d",
- "26-ai-for-everyone/claude-api-first-steps": "ba2acbda0f"
+ "26-ai-for-everyone/claude-api-first-steps": "ba2acbda0f",
+ "26-ai-for-everyone/meet-chatgpt": "2353453a67",
+ "26-ai-for-everyone/chatgpt-projects-memory": "1428450167",
+ "26-ai-for-everyone/custom-gpts": "fd539823a9",
+ "26-ai-for-everyone/chatgpt-tools": "fcd1a46296",
+ "26-ai-for-everyone/codex-basics": "8eaa8da92e",
+ "26-ai-for-everyone/openai-api-first-steps": "766f9340b1"
 };

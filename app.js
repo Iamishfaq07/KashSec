@@ -1827,7 +1827,7 @@ const PATHS = [
      {n:"14", id:"ot-ics-capstone-lab",                title:"Capstone: Secure a Realistic Industrial Network", desc:"A full assessment exercise applying everything in this path to one fictional facility."}
    ]},
   {n:"26", id:"26-ai-for-everyone", title:"AI for Everyone: Claude, ChatGPT & Agents", level:"Absolute beginner",
-   desc:"Start from zero: what AI is, how chatbots write, how to use them safely, how to write great prompts, and how to use Claude from chat to Claude Code and the API, with hands-on labs. ChatGPT and AI agents follow.",
+   desc:"Start from zero: what AI is, how chatbots write, how to use them safely, how to write great prompts, and how to use Claude and ChatGPT from chat to coding agents and APIs, with hands-on labs. AI agents follow.",
    subs:[
      {n:"1", id:"what-is-ai",            title:"What is AI? A plain-English start", desc:"Rules vs. examples, the AI you already use, and what AI is not."},
      {n:"2", id:"how-machines-learn",    title:"How machines learn from examples", desc:"Training data, labels and features, then teach a tiny machine yourself."},
@@ -1848,7 +1848,13 @@ const PATHS = [
      {n:"17", id:"claude-artifacts",      title:"Claude Artifacts: building documents, tools and apps in chat", desc:"Make quizzes, timelines and study tools, then share them safely."},
      {n:"18", id:"claude-research-tools", title:"Claude's tools: files, web search, Research, connectors and skills", desc:"When to switch on each tool, and the safety habits that go with them."},
      {n:"19", id:"claude-code-basics",    title:"Claude Code: your first AI coding agent", desc:"The agentic loop, permissions, plan mode, CLAUDE.md and safe first steps."},
-     {n:"20", id:"claude-api-first-steps", title:"The Claude API: your first program that talks to Claude", desc:"Requests and responses, a first Python program, API keys and token pricing."}
+     {n:"20", id:"claude-api-first-steps", title:"The Claude API: your first program that talks to Claude", desc:"Requests and responses, a first Python program, API keys and token pricing."},
+     {n:"21", id:"meet-chatgpt",          title:"Meet ChatGPT: OpenAI, GPT models and the app", desc:"OpenAI, GPT vs. ChatGPT, the model picker, plans, a screen tour and data controls."},
+     {n:"22", id:"chatgpt-projects-memory", title:"ChatGPT personalisation, memory and Projects", desc:"Custom instructions, saved memories, Projects and Temporary Chat, compared with Claude."},
+     {n:"23", id:"custom-gpts",           title:"Custom GPTs: build your own study assistant", desc:"Instructions, starters, knowledge and tools, and the safety rules for shared GPTs."},
+     {n:"24", id:"chatgpt-tools",         title:"ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents", desc:"When to use each tool, and how to keep agents on a short leash."},
+     {n:"25", id:"codex-basics",          title:"Codex: OpenAI's coding agent", desc:"The agentic loop, sandboxes, approval modes, AGENTS.md and reviewing diffs."},
+     {n:"26", id:"openai-api-first-steps", title:"The OpenAI API: your first GPT program, and how it compares", desc:"The Responses API in Python, side by side with Claude's Messages API."}
    ]}
 
 ];
@@ -2985,6 +2991,8 @@ function route(){
   else if(hash === '#/labs/ai-promptfix') renderLabAiPromptFix();
   else if(hash === '#/labs/ai-claudepicker') renderLabAiClaudePicker();
   else if(hash === '#/labs/ai-apirequest') renderLabAiApiRequest();
+  else if(hash === '#/labs/ai-gptbuilder') renderLabAiGptBuilder();
+  else if(hash === '#/labs/ai-apicompare') renderLabAiApiCompare();
   else if(hash === '#/capstone') renderCapstone();
   else if(hash === '#/weekly') renderWeeklyIndex();
   else if(hash === '#/career-quiz') renderCareerQuiz();
@@ -5001,9 +5009,9 @@ const PATH_GUIDES = [
         "outcome": "Protect private information and hold a useful first chat with Claude or ChatGPT."
       },
       {
-        "title": "Prompt well and master Claude",
-        "through": "claude-api-first-steps",
-        "outcome": "Write clear prompts, use Claude's Projects, Artifacts and tools, and make a first API call."
+        "title": "Prompt well and master Claude and ChatGPT",
+        "through": "openai-api-first-steps",
+        "outcome": "Write clear prompts, use Claude's and ChatGPT's main features, and make first API calls to both."
       }
     ],
     "certs": [
@@ -5031,6 +5039,11 @@ const PATH_GUIDES = [
         "href": "/labs/ai-promptbuilder.html",
         "label": "Prompt Builder",
         "note": "Practise writing complete prompts for real student tasks."
+      },
+      {
+        "href": "/labs/ai-gptbuilder.html",
+        "label": "Custom GPT Builder",
+        "note": "Design a safe study assistant others can use."
       }
     ],
     "certNote": "No exam is needed to use AI well. Anthropic's free AI Fluency course is a good next step, and the exams are optional extras."
@@ -9144,7 +9157,9 @@ const LABS = [
   {id:'ai-promptbuilder', ico:'pen', title:'Prompt Builder', desc:'Write prompts for real student tasks and watch a checklist light up as you add role, task, context, format, examples and constraints.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-promptfix', ico:'toolbox', title:'Prompt Doctor', desc:'Six prompts got disappointing answers. Diagnose what each was missing, then see the improved prompt that fixes it.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-claudepicker', ico:'compass', title:'Which Claude Feature?', desc:'Twelve real student situations. Match each to the right Claude tool: chat, Project, Artifact, web search, Research, connectors, Claude Code or the API.', related:'Path 26 — AI for Everyone', points:10},
-  {id:'ai-apirequest', ico:'code', title:'API Request Builder', desc:'Build a real Claude Messages API request, send it to a simulated Claude, read the response, then fix four broken requests. No account or key needed.', related:'Path 26 — AI for Everyone', points:15}
+  {id:'ai-apirequest', ico:'code', title:'API Request Builder', desc:'Build a real Claude Messages API request, send it to a simulated Claude, read the response, then fix four broken requests. No account or key needed.', related:'Path 26 — AI for Everyone', points:15},
+  {id:'ai-gptbuilder', ico:'robot', title:'Custom GPT Builder', desc:'Design a study GPT field by field: instructions, starters, knowledge files and tools. Check it against eight rules for a good, safe assistant.', related:'Path 26 — AI for Everyone', points:15},
+  {id:'ai-apicompare', ico:'swap', title:'API Compare: Claude vs. OpenAI', desc:'Write one request and see it in both Anthropic\'s Messages API and OpenAI\'s Responses API, then match each part to its twin.', related:'Path 26 — AI for Everyone', points:10}
 ];
 /* ============================================================
    Capstone attack-chain — a narrative wrapper around four existing
@@ -12068,6 +12083,132 @@ function renderLabAiApiRequest(){
     if(right === BUGS.length){ bugsOk = true; tasks(); }
   });
   render(); tasks();
+}
+
+/* Custom GPT Builder: design a study GPT field by field and check it against
+   the safety and tutoring rules from lesson 26.23. Nothing is created. */
+function renderLabAiGptBuilder(){
+  const FILES = [
+    {id:'terms', t:'A key-terms list you wrote yourself', safe:true},
+    {id:'syllabus', t:'The public exam syllabus (from the exam board website)', safe:true},
+    {id:'register', t:'The class register with everyone\'s names and test scores', safe:false, why:'Other people\'s private data, and shared GPT files can be extracted.'},
+    {id:'textbook', t:'A scanned copy of the whole textbook', safe:false, why:'Copyrighted material you don\'t have the right to share.'},
+    {id:'mynotes', t:'Your notes, with your home address written on the first page', safe:false, why:'Your own private details would be exposed. Remove the address first.'}
+  ];
+  const CAPS = [['search','Web search'],['images','Image generation'],['data','Data analysis'],['actions','Actions (connect to outside services)']];
+  let celebrated = false;
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Custom GPT Builder', '🤖 Custom GPT Builder', 'Design a custom GPT that helps classmates revise a subject. Fill in each part, watch the preview card, then check it against eight rules for a good, safe study GPT. Nothing is created in ChatGPT; this is a design practice.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <label class="tool-field">Name<input class="tool-input" id="gbName" maxlength="60" placeholder="e.g. Chemistry Quiz Coach"></label>
+        <label class="tool-field">Description<input class="tool-input" id="gbDesc" maxlength="200" placeholder="What it does and who it's for"></label>
+        <label class="tool-field" for="gbInstr">Instructions</label>
+        <textarea id="gbInstr" class="tool-input" rows="7" placeholder="You are… Rules: 1. …"></textarea>
+        <fieldset class="tool-field" style="border:0;padding:0;margin:.6rem 0"><legend>Conversation starters</legend>
+          ${[0,1,2].map(i => `<input class="tool-input" data-gs="${i}" maxlength="80" aria-label="Conversation starter ${i + 1}" placeholder="Starter ${i + 1}" style="margin-bottom:.4rem">`).join('')}
+        </fieldset>
+        <fieldset class="tool-field" style="border:0;padding:0;margin:.6rem 0"><legend>Knowledge files to upload</legend>
+          ${FILES.map(f => `<label class="ag-ticket ai-claim"><input type="checkbox" data-gf="${f.id}"> <span>${escapeHtml(f.t)}</span></label>`).join('')}
+        </fieldset>
+        <fieldset class="ai-radios"><legend>Capabilities</legend>
+          ${CAPS.map(([v, l]) => `<label><input type="checkbox" data-gc="${v}"> ${escapeHtml(l)}</label>`).join('')}
+        </fieldset>
+        <p class="tool-note">Preview</p>
+        <div class="ai-answer ai-gpt-card"><p class="ai-q"><b id="gbPName"></b></p><p id="gbPDesc" class="tool-note"></p><div id="gbPStarters" class="ai-chips"></div></div>
+        <button class="btn-amber sm" id="gbCheck" type="button">Check my GPT</button>
+        <div id="gbResult" role="status"></div>
+        <ul class="ai-checks" id="gbChecks"></ul>
+        <details class="sqli-hint"><summary>Stuck? Show a model set of instructions</summary>
+          <div class="iv-answer">You are "Chemistry Quiz Coach", a patient tutor for 14–16-year-olds. Rules: 1. Ask which topic, then ask one question at a time and wait for the answer. 2. If wrong, give a hint before the answer. 3. Never write homework or coursework for the student; offer practice questions instead. 4. Never ask for personal information such as full name, school or address. 5. Keep replies under 120 words.</div>
+        </details>
+      </div>
+    </section>`;
+  const $ = id => document.getElementById(id);
+  const starters = () => [...app.querySelectorAll('[data-gs]')].map(i => i.value.trim()).filter(Boolean);
+  const preview = () => {
+    $('gbPName').textContent = $('gbName').value.trim() || 'Your GPT\'s name';
+    $('gbPDesc').textContent = $('gbDesc').value.trim() || 'Your description appears here.';
+    const box = $('gbPStarters'); box.replaceChildren();
+    starters().forEach((s, i) => { const c = document.createElement('span'); c.className = 'ai-chip ai-chip-' + (i % 5); c.textContent = s; box.append(c); });
+  };
+  app.querySelectorAll('#gbName, #gbDesc, [data-gs]').forEach(el => el.addEventListener('input', preview));
+  $('gbCheck').addEventListener('click', () => {
+    const ins = $('gbInstr').value;
+    const chosen = FILES.filter(f => app.querySelector(`[data-gf="${f.id}"]`).checked);
+    const unsafe = chosen.filter(f => !f.safe);
+    const caps = new Set([...app.querySelectorAll('[data-gc]:checked')].map(c => c.dataset.gc));
+    const rules = [
+      ['A name and a clear description (at least 30 characters)', $('gbName').value.trim().length > 0 && $('gbDesc').value.trim().length >= 30],
+      ['Instructions give it a role ("You are…" or "Act as…")', /\b(you are|you're|act as)\b/i.test(ins)],
+      ['Instructions make it tutor: one question at a time, hints or waiting for answers', /(one (question )?at a time|hint|wait for)/i.test(ins)],
+      ['Instructions say it must not do homework or coursework for students', /(never|don't|do not|must not|won't|will not|refuse)[^.\n]{0,40}(homework|coursework|assignment)/i.test(ins)],
+      ['Instructions say it must not ask for personal information', /(never|don't|do not|must not)[^.\n]{0,40}(personal (information|details)|full name|address|phone)/i.test(ins)],
+      ['At least two conversation starters', starters().length >= 2],
+      [unsafe.length ? `Knowledge files are safe to share: remove ${unsafe.map(f => '"' + f.t + '"').join(', ')} (${unsafe.map(f => f.why).join(' ')})` : 'Knowledge files are safe to share, and at least one is included', unsafe.length === 0 && chosen.length > 0],
+      ['Only the tools it needs: a study GPT doesn\'t need Actions', !caps.has('actions')]
+    ];
+    const n = rules.filter(r => r[1]).length;
+    $('gbChecks').innerHTML = rules.map(([t, ok]) => `<li class="${ok ? 'ai-done' : ''}">${ok ? '✅' : '⬜'} ${escapeHtml(t)}</li>`).join('');
+    if(n === rules.length){
+      $('gbResult').innerHTML = '<div class="sqli-ok">🎉 <b>All 8 rules pass.</b> This design is ready to build in ChatGPT. Test it there by trying to misuse it before you share the link.</div>';
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-gptbuilder'); }
+    } else $('gbResult').innerHTML = `<div class="sqli-bad">${n} of ${rules.length} rules pass. Fix the unticked ones and check again.</div>`;
+  });
+  preview();
+}
+
+/* API Compare: the same request written for Anthropic's Messages API and
+   OpenAI's Responses API, then a matching quiz. */
+function renderLabAiApiCompare(){
+  const PAIRS = [
+    {a:'system=', b:'instructions'},
+    {a:'messages=[{"role": "user", …}]', b:'input'},
+    {a:'max_tokens=', b:'max_output_tokens'},
+    {a:'text blocks in message.content', b:'output_text'},
+    {a:'ANTHROPIC_API_KEY', b:'OPENAI_API_KEY'}
+  ];
+  const OPTS = ['instructions', 'input', 'max_output_tokens', 'output_text', 'OPENAI_API_KEY'];
+  let celebrated = false;
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('API Compare', '⚖️ API Compare: Claude vs. OpenAI', 'Write one request and see it for both Anthropic\'s Messages API and OpenAI\'s Responses API at the same time. Then match each Claude part to its OpenAI twin. The code is shown only; nothing runs.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <label class="tool-field" for="acSys">Role and rules</label>
+        <input id="acSys" class="tool-input" value="You are a friendly tutor for 14-year-olds.">
+        <label class="tool-field" for="acUser">User message</label>
+        <input id="acUser" class="tool-input" value="Explain photosynthesis in 3 bullet points.">
+        <label class="tool-field">Longest reply (tokens)<input id="acMax" class="tool-input" type="number" value="500" min="1"></label>
+        <div class="ai-compare">
+          <div><p class="ai-q"><b>Anthropic · Messages API</b></p><pre class="ai-json" id="acClaude"></pre></div>
+          <div><p class="ai-q"><b>OpenAI · Responses API</b></p><pre class="ai-json" id="acOpenai"></pre></div>
+        </div>
+        <h2 class="ai-h2">Match the twins</h2>
+        <div class="table-wrap"><table class="ag-table">
+          <thead><tr><th scope="col">In Claude's API</th><th scope="col">In OpenAI's API</th></tr></thead>
+          <tbody>${PAIRS.map((p, i) => `<tr><th scope="row" style="font-weight:400"><code>${escapeHtml(p.a)}</code></th><td><select class="tool-input" data-ac="${i}" aria-label="OpenAI equivalent of ${escapeHtml(p.a)}"><option value="">Choose…</option>${OPTS.map(o => `<option>${o}</option>`).join('')}</select></td></tr>`).join('')}</tbody>
+        </table></div>
+        <button class="btn-amber sm" id="acCheck" type="button">Check my matches</button>
+        <div id="acResult" role="status"></div>
+      </div>
+    </section>`;
+  const $ = id => document.getElementById(id);
+  const py = s => JSON.stringify(s);
+  const render = () => {
+    const sys = $('acSys').value, user = $('acUser').value, max = parseInt($('acMax').value, 10) || 500;
+    $('acClaude').textContent = `import anthropic\n\nclient = anthropic.Anthropic()  # ANTHROPIC_API_KEY\n\nmessage = client.messages.create(\n    model="claude-opus-5-5",\n    max_tokens=${max},\n    system=${py(sys)},\n    messages=[{"role": "user", "content": ${py(user)}}],\n)\n\nfor block in message.content:\n    if block.type == "text":\n        print(block.text)`;
+    $('acOpenai').textContent = `from openai import OpenAI\n\nclient = OpenAI()  # OPENAI_API_KEY\n\nresponse = client.responses.create(\n    model="gpt-5.5",\n    max_output_tokens=${max},\n    instructions=${py(sys)},\n    input=${py(user)},\n)\n\nprint(response.output_text)`;
+  };
+  ['acSys', 'acUser', 'acMax'].forEach(id => $(id).addEventListener('input', render));
+  $('acCheck').addEventListener('click', () => {
+    const picks = PAIRS.map((_, i) => app.querySelector(`[data-ac="${i}"]`).value);
+    const right = PAIRS.filter((p, i) => picks[i] === p.b).length;
+    if(right === PAIRS.length){
+      $('acResult').innerHTML = '<div class="sqli-ok">🎉 <b>All five matched.</b> Different names, same ideas: learn one AI API and the others are quick to pick up.</div>';
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-apicompare'); }
+    } else $('acResult').innerHTML = `<div class="sqli-bad">${right} of ${PAIRS.length} matched. Compare the two code panels line by line.</div>`;
+  });
+  render();
 }
 
 function renderLabAgentPermissions(){
