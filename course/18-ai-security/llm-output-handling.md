@@ -125,5 +125,6 @@ Model output is untrusted input. Encode it for wherever it goes, never build cod
 - [OWASP Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) — output encoding rules that apply to model output
 - [MDN: Content-Security-Policy img-src](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/img-src) — restricting where images may load from
 - [Embrace The Red](https://embracethered.com/blog/) — many published Markdown and link exfiltration findings against AI products
+???
 
 **Next up →** [AI Privacy Attacks: Extraction, Inference & Embeddings](#/lesson/18-ai-security/ai-privacy-attacks)

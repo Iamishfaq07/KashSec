@@ -198,5 +198,6 @@ Why is it important to test the *same* attack many times with small variations?
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) — the categories to design your test cases around
 - [PyPI JSON API](https://docs.pypi.org/api/json/) — the registry endpoint used in Lab 9
 - [MDN: Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) — background for Lab 6
+???
 
 **Next up →** [Securing LLM Applications](#/lesson/18-ai-security/securing-llm-apps)

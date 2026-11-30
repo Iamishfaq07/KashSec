@@ -16,7 +16,7 @@ sequenceDiagram
     participant B as Browser
     participant S as Server
     B->>S: POST /login {user, password}
-    S->>B: Set-Cookie: session=abc123; HttpOnly; Secure
+    S->>B: Set-Cookie: session=abc123 (HttpOnly, Secure)
     Note right of B: Browser stores the cookie
     B->>S: GET /profile<br/>Cookie: session=abc123
     S->>B: 200 OK — welcome Alice

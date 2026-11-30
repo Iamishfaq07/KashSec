@@ -114,5 +114,6 @@ LLMs help defenders with summaries, queries, explanations and reports, as long a
 - [Sigma rules](https://github.com/SigmaHQ/sigma) — the open detection rule format mentioned above, with thousands of examples
 - [NCSC: AI and cyber security, what you need to know](https://www.ncsc.gov.uk/guidance/ai-and-cyber-security-what-you-need-to-know) — balanced guidance on using AI in security teams
 - [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) — defences that apply to AI tools reading logs
+???
 
 **Next up →** [AI Incident Response](#/lesson/18-ai-security/ai-incident-response)

@@ -103,5 +103,6 @@ Laws such as the EU AI Act set required outcomes by risk level; frameworks such 
 - [NIST AI 600-1: Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1) — generative AI risks and suggested actions
 - [ISO/IEC 42001:2023](https://www.iso.org/standard/42001) — the AI management system standard
 - [Guidelines for secure AI system development](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development) — joint guidance from the NCSC, CISA and partners
+???
 
 **Next up →** [Hands-on: AI CTF challenges](#/lesson/19-ctf-challenges/ai-markdown-exfil)

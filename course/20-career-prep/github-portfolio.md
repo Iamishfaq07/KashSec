@@ -8,8 +8,8 @@ A hiring manager reading "OSCP certified" knows you passed an exam. A hiring man
 
 ```mermaid
 flowchart LR
-    A[Resume claim: "Skilled in Python"] -.->|"Hiring manager\nmust just trust it"| B[Uncertain signal]
-    C[GitHub repo: working tool\n+ clean README + commits] -->|"Directly observable"| D[Strong, verifiable signal]
+    A["Resume claim: 'Skilled in Python'"] -.->|"Hiring manager<br/>must just trust it"| B[Uncertain signal]
+    C["GitHub repo: working tool<br/>+ clean README + commits"] -->|"Directly observable"| D[Strong, verifiable signal]
 ```
 
 ## Good project ideas for a security portfolio

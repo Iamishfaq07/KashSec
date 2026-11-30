@@ -74,3 +74,4 @@ Source review: 30 October 2026. Check your deployed protocol version before impl
 ???refs
 - [MCP security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) — token passthrough, consent, SSRF, and local-server risks.
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — a broader agent risk framework.
+???
