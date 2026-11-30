@@ -367,6 +367,24 @@ const PATH = "26-ai-for-everyone";
   const kept = await p.evaluate(() => normalizeState(JSON.parse(JSON.stringify(STATE))).state.dailyAI[studyDayKey(new Date())].answers.length);
   assert(kept === 3, "saved Daily AI progress passes state validation");
 
+  console.log("AI Week chain");
+  await p.evaluate(() => { location.hash = "#/weekly"; }); await p.waitForSelector('a[href="#/weekly/ai-week"]');
+  assert((await p.textContent('a[href="#/weekly/ai-week"]')).includes("0/7"), "the weekly page lists AI Week with 7 questions");
+  const picks = await p.evaluate(() => chainQuestions(WEEKLY_CHAINS.find(c => c.id === "ai-week")).map(q => q.q));
+  const quizQs = await p.evaluate(() => QUIZZES["26-ai-for-everyone"].questions.map(q => q.q));
+  assert(picks.length === 7 && new Set(picks).size === 7 && picks.every(q => quizQs.includes(q)), "AI Week uses seven different AI quiz questions");
+  assert(quizQs.indexOf(picks[0]) > 0 && quizQs.indexOf(picks[6]) >= 20, "the questions span the whole path, not just Module 1");
+  await p.evaluate(() => { location.hash = "#/weekly/ai-week"; });
+  for (let i = 0; i < 7; i++) {
+    await p.waitForSelector("#weeklyOpts .quiz-opt:not([disabled])");
+    const correct = await p.evaluate(i => chainQuestions(WEEKLY_CHAINS.find(c => c.id === "ai-week"))[i].correct, i);
+    await p.click(`#weeklyOpts .quiz-opt[data-oi="${correct}"]`);
+    await p.click("#weeklyNext");
+  }
+  await p.waitForSelector('#app a.btn-amber[href="#/daily/ai"]', { state: "attached" });
+  assert((await p.textContent("main")).includes("7/7 correct"), "finishing the chain shows the score");
+  assert(await p.evaluate(() => !!STATE.achievements["ai-week"] && !!STATE.achievements["weekly-chain"]), "finishing AI Week unlocks the AI Week and Chain Learner badges");
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
   for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "certlab/aws-ai-practitioner", "daily/ai", "track/ai-everyone", `review?path=${PATH}`, "lesson/14-ethical-hacking/reporting", `lesson/${PATH}/tokens-and-context`]) {
