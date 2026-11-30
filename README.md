@@ -2,12 +2,13 @@
 
 **A completely free cybersecurity course, from absolute zero to job-ready.**
 
-27 learning paths · 543 sub-lessons · 139 typed-answer practice tasks · 67 interactive labs · 34 browser-based tools · timed mock exams · always free
+27 learning paths · 547 sub-lessons · 143 typed-answer practice tasks · 67 interactive labs · 34 browser-based tools · timed mock exams · always free
 
 [![Live Site](https://img.shields.io/badge/live-kashsec.com-EFA43A?style=for-the-badge)](https://kashsec.com/)
 
 ## What's new
 
+- **Four new AI security CTF challenges** — The Leaky Knowledge Base (cross-tenant RAG leak), The Chatbot That Wrote Script (XSS through model output), Fetch the Unfetchable (SSRF through an agent's URL tool) and Invisible Ink (instructions hidden in invisible Unicode tag characters), each with a flag box. Path 19 now has 29 challenges and 10 AI challenges.
 - **AI & CTF progress** — the Progress page now shows your Daily AI streak, AI for Everyone lessons, AI labs completed and CTF flags captured, with links to what to do next. Learners who have started AI for Everyone get a Daily AI reminder on the home page until today's questions are done.
 - **CTF challenges now count** — each of the 25 challenge lessons in Path 19 has a flag box. Submitting the right flag earns 5 to 10 points by difficulty, moves your rank, and marks the lesson complete. The printed flag is now behind a spoiler, and the flags also appear on the practice tasks page.
 - **Accessibility and speed** — an axe-core scan of 33 pages in light and dark themes now finds no violations: the light-mode Learn AI link and a career-table tag meet AA contrast, and promo boxes no longer create nested landmarks. Lesson pages preload their Markdown and the renderer, and the app loads the renderer in parallel with the lesson text, so lessons finish rendering about 0.3 s sooner on a slow phone connection.
