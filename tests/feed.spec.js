@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {buildFeed} from '../generate-feed.js';
 
-const source=await fs.readFile(new URL('../app.js',import.meta.url),'utf8');
+const source=await fs.readFile(new URL('../changelog.js',import.meta.url),'utf8');
 const declaration=source.match(/const CHANGELOG = \[[\s\S]*?\n\];/)[0];
 const entries=new Function(declaration+';return CHANGELOG')();
 const xml=await fs.readFile(new URL('../feed.xml',import.meta.url),'utf8');

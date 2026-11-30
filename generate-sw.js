@@ -72,6 +72,9 @@ const deferredUrls = [
   'vendor/cvss4/cvss_score.js',
   // Lazily loaded on #/tasks.
   'tasks.js',
+  // Lazily loaded on #/changelog and the about, contact, privacy and terms pages.
+  'changelog.js',
+  'legal.js',
   'investigations.js',
   'playground.js',
   'learning-guide.js',
