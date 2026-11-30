@@ -627,6 +627,46 @@ check('llms.txt opens with a title and summary (llmstxt.org format)',
   check('every lesson callout closes at its own :::', runaway.length === 0, runaway.slice(0, 5).join('; '));
 }
 
+/* ---- reference blocks ---- */
+// An unclosed '???refs' prints the marker as text and loses the styled list.
+{
+  const open = [];
+  for (const p of PATHS) for (const sub of p.subs) {
+    const file = path.join(ROOT, 'course', p.id, sub.id + '.md');
+    if (!fs.existsSync(file)) continue;
+    const md = fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
+    if ((md.match(/^\?{3}\s*refs\s*$/gm) || []).length !== (md.match(/^\?{3}\s*$/gm) || []).length) open.push(`${p.id}/${sub.id}`);
+  }
+  check('every ???refs block is closed', open.length === 0, open.slice(0, 5).join(', '));
+}
+
+/* ---- Mermaid diagram syntax ---- */
+// Mermaid isn't installed for tests, so catch the mistakes that have broken
+// lesson diagrams before: ';' or a literal '\n' in a sequence diagram (a
+// statement break, and text shown as-is), and double quotes or brackets in
+// an unquoted flowchart label.
+{
+  const problems = [];
+  for (const p of PATHS) for (const sub of p.subs) {
+    const file = path.join(ROOT, 'course', p.id, sub.id + '.md');
+    if (!fs.existsSync(file)) continue;
+    const md = fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
+    for (const [, code] of md.matchAll(/^```mermaid\n([\s\S]*?)\n```$/gm)) {
+      const where = `${p.id}/${sub.id}: ${code.split('\n')[0].trim()}`;
+      if (/^\s*sequenceDiagram/.test(code)) {
+        if (code.includes('\\n')) problems.push(`${where} uses \\n (use <br/>)`);
+        if (code.split('\n').some(line => line.includes(';') && !/^\s*%%/.test(line))) problems.push(`${where} has ';' in a line`);
+      } else if (/^\s*(flowchart|graph)\b/.test(code)) {
+        for (const line of code.split('\n')) {
+          if (/\[(?![[(/\\]?")[^\]\n]*"[^\]\n]*\]/.test(line)) problems.push(`${where} unquoted [label] contains '"': ${line.trim()}`);
+          if (/\|(?!")[^|\n]*[()][^|\n]*\|/.test(line)) problems.push(`${where} unquoted |edge label| contains brackets: ${line.trim()}`);
+        }
+      }
+    }
+  }
+  check('lesson Mermaid diagrams avoid known syntax breakers', problems.length === 0, problems.slice(0, 5).join('; '));
+}
+
 /* ---- report ---- */
 console.log(`\n  Data integrity — ${PATHS.length} paths, ${totalLessons} lessons, ` +
   `${Object.values(QUIZZES).reduce((s, q) => s + q.questions.length, 0)} quiz questions\n`);

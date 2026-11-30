@@ -12,9 +12,9 @@ An encryption scheme is only as secure as its key management — and a key hardc
 
 ```mermaid
 flowchart LR
-    A["Strong algorithm\n(AES-256)"] --> B{Key management}
-    B -->|Hardcoded in app/source| C["Effectively worthless —\nanyone can extract it"]
-    B -->|Properly secured\n(Keystore/Keychain, HSM,\nsecrets manager)| D[Actually secure]
+    A["Strong algorithm<br/>(AES-256)"] --> B{Key management}
+    B -->|Hardcoded in app/source| C["Effectively worthless —<br/>anyone can extract it"]
+    B -->|"Properly secured<br/>(Keystore/Keychain, HSM,<br/>secrets manager)"| D[Actually secure]
 ```
 
 ## Mistake 3: Weak or outdated algorithms

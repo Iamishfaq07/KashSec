@@ -86,5 +86,6 @@ Models can memorise and repeat training data, reveal whether a record was used, 
 - [Shokri et al., Membership Inference Attacks against Machine Learning Models (2017)](https://arxiv.org/abs/1610.05820) — the foundational membership inference paper
 - [Morris et al., Text Embeddings Reveal (Almost) As Much As Text (2023)](https://arxiv.org/abs/2310.06816) — embedding inversion with vec2text
 - [NIST AI 100-2: Adversarial Machine Learning taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) — NIST's terminology for privacy and other attacks on AI
+???
 
 **Next up →** [AI Coding Assistants & Slopsquatting](#/lesson/18-ai-security/ai-coding-assistant-security)

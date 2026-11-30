@@ -97,5 +97,6 @@ AI coding assistants reproduce common insecure patterns, invent package names at
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) — supply chain and excessive agency risks that apply to coding agents
 - [OpenSSF: Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/) — guidance from the Open Source Security Foundation's best-practices group
 - [SLSA](https://slsa.dev/) — a framework for software supply-chain integrity that covers dependencies AI suggests
+???
 
 **Next up →** [Deepfakes & AI-Powered Social Engineering](#/lesson/18-ai-security/deepfakes-ai-social-engineering)

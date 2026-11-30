@@ -76,3 +76,4 @@ Source review: 30 October 2026.
 ???refs
 - [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) — vector/embedding weaknesses and sensitive information disclosure.
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — how retrieved data can interact with agent actions.
+???

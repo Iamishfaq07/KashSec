@@ -115,5 +115,6 @@ AI incident response follows the familiar phases, but depends on preparation: lo
 - [AI Incident Database](https://incidentdatabase.ai/) — a public collection of real-world AI incidents to learn from
 - [OWASP GenAI Security Project](https://genai.owasp.org/) — includes incident response guidance for generative AI systems
 - [MITRE ATLAS](https://atlas.mitre.org/) — case studies of attacks on AI systems, useful for tabletop scenarios
+???
 
 **Next up →** [AI Red Teaming Tools: garak, PyRIT & promptfoo](#/lesson/18-ai-security/ai-red-teaming-tools)

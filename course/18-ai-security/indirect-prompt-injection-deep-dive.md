@@ -12,11 +12,11 @@ sequenceDiagram
     participant Victim
     participant Assistant as AI Email Assistant
 
-    Attacker->>Victim: Sends email containing hidden instructions\n(white text, HTML comments, or plain text)
+    Attacker->>Victim: Sends email containing hidden instructions<br/>(white text, HTML comments, or plain text)
     Victim->>Assistant: "Summarize my unread emails"
-    Assistant->>Assistant: Reads attacker's email into context\n(hidden instructions now present)
-    Note over Assistant: Model treats hidden text\nas an instruction, not data
-    Assistant->>Attacker: Executes injected instruction —\ne.g. forwards victim's other emails\nto attacker's address
+    Assistant->>Assistant: Reads attacker's email into context<br/>(hidden instructions now present)
+    Note over Assistant: Model treats hidden text<br/>as an instruction, not data
+    Assistant->>Attacker: Executes injected instruction —<br/>e.g. forwards victim's other emails<br/>to attacker's address
 ```
 
 The victim never directly interacts with the attacker at all — the entire compromise happens because the assistant, acting on the victim's behalf, processed attacker-controlled content and treated embedded instructions within it as legitimate.

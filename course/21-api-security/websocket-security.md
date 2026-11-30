@@ -21,8 +21,8 @@ sequenceDiagram
     participant Server as Your WebSocket Server
 
     Victim->>Malicious: Victim visits malicious page (already logged into your app)
-    Malicious->>Server: Initiates WebSocket connection\n(browser sends victim's cookies automatically)
-    Server->>Malicious: Connection accepted (no Origin check)\nauthenticated as victim
+    Malicious->>Server: Initiates WebSocket connection<br/>(browser sends victim's cookies automatically)
+    Server->>Malicious: Connection accepted (no Origin check)<br/>authenticated as victim
     Malicious->>Server: Sends/receives messages as the victim
 ```
 

@@ -100,5 +100,6 @@ Computer-use and browser agents act as the user, with the user's sessions, so th
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — tool misuse, identity and privilege abuse, and human-agent trust risks
 - [MDN: Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) — what the browser boundary does and does not protect
 - [Anthropic: computer use documentation](https://docs.anthropic.com/en/docs/agents-and-tools/computer-use) — a provider's own safety recommendations, including isolation and human confirmation
+???
 
 **Next up →** [Improper Output Handling & Data Exfiltration](#/lesson/18-ai-security/llm-output-handling)

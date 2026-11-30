@@ -81,5 +81,6 @@ Generative AI makes impersonation cheap and realistic, from fluent phishing to c
 - [CISA: Contextualizing Deepfake Threats to Organizations](https://www.cisa.gov/resources-tools/resources/contextualizing-deepfake-threats-organizations) — joint NSA, FBI and CISA guidance
 - [C2PA](https://c2pa.org/) — the open standard for content provenance and content credentials
 - [NCSC: Phishing attacks, defending your organisation](https://www.ncsc.gov.uk/guidance/phishing) — layered defences that still apply to AI-written phishing
+???
 
 **Next up →** [LLMs in the SOC: Using AI for Defence](#/lesson/18-ai-security/llms-for-defenders)

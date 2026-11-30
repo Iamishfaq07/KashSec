@@ -133,5 +133,6 @@ Automated tools let you run hundreds of AI attacks repeatably: garak scans broad
 - [PyRIT](https://github.com/Azure/PyRIT) — Microsoft's Python Risk Identification Tool for generative AI
 - [promptfoo](https://www.promptfoo.dev/docs/intro/) — documentation for the open-source testing and red-teaming tool
 - [OWASP GenAI Red Teaming Guide](https://genai.owasp.org/) — methodology for planning and scoping AI red teams
+???
 
 **Next up →** [AI Regulation & Frameworks](#/lesson/18-ai-security/ai-regulation-frameworks)

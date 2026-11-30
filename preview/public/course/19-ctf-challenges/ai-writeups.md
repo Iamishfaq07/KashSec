@@ -158,5 +158,6 @@ AI write-ups follow the same six parts as any other, with three additions: recor
 - [MITRE ATLAS](https://atlas.mitre.org/) — technique IDs and case studies you can cite in AI findings
 - [Embrace The Red](https://embracethered.com/blog/) — long-running, well-documented write-ups of real AI vulnerabilities
 - [HackerOne Hacktivity](https://hackerone.com/hacktivity) — disclosed reports, including AI findings, showing professional write-up style
+???
 
 **Explore more →** [Back to all paths](#/course) · [Your progress & certificate](#/progress)

@@ -99,5 +99,6 @@ Multi-agent systems turn every agent's output into another agent's input, so pro
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — insecure inter-agent communication, cascading failures and related risks
 - [OWASP Multi-Agentic System Threat Modelling Guide](https://genai.owasp.org/) — find it in the OWASP GenAI Security Project's agentic resources
 - [MCP security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) — the tool-side counterpart, including the confused deputy problem
+???
 
 **Next up →** [Browser & Computer-Use Agents](#/lesson/18-ai-security/computer-use-agent-security)

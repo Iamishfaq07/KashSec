@@ -116,5 +116,6 @@ Memory turns a one-time prompt injection into a persistent one. Name the kind of
 - [Embrace The Red](https://embracethered.com/blog/) — Johann Rehberger's research blog, including the long-term memory injection work described above
 - [MITRE ATLAS](https://atlas.mitre.org/) — adversary techniques against AI systems, including LLM prompt injection
 - [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) — defences that also apply to memory write paths
+???
 
 **Next up →** [Multi-Agent Systems & A2A Security](#/lesson/18-ai-security/multi-agent-security)
