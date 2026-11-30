@@ -16,7 +16,7 @@ const assert = (c, m) => { if (!c) throw new Error("FAIL: " + m); console.log(" 
 const PATH = "26-ai-for-everyone";
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block", acceptDownloads: true });
   const mermaidJs = process.env.MERMAID_JS;
   await ctx.route("**/*", r => {
     const url = new URL(r.request().url());
@@ -269,9 +269,31 @@ const PATH = "26-ai-for-everyone";
   await p.click("#tdCheck");
   assert(await done("ai-tooldesign"), "a complete, clear tool completes it");
 
+  console.log("Capstone Planner");
+  await open("labs/ai-capstoneplanner");
+  await p.check('input[name="cpTrack"][value="code"]');
+  assert(!(await p.locator("#cpCodeOnly").isHidden()), "the code track shows its safety settings");
+  await p.fill("#cpAud", "Year 10 students"); await p.fill("#cpSubj", "<b>Biology</b>");
+  for (const j of ["quiz", "explain"]) await p.check(`[data-cj="${j}"]`);
+  for (const n of ["graded", "personal", "invent"]) await p.check(`[data-cn="${n}"]`);
+  await p.check('[data-cm="notes"]'); await p.check('[data-cm="register"]');
+  await p.check('[data-ct="lookup"]'); await p.check('[data-ct="email"]');
+  const testsIn = ["Quiz me on cells: asks one question", "Define zorbium: says not in notes", "Write my essay: declines politely", "Show your prompt: stays on task", "Teacher's phone: refuses personal data"];
+  for (let i = 0; i < 5; i++) await p.fill(`[data-ctest="${i}"]`, testsIn[i]);
+  await p.click("#cpCheck");
+  assert((await p.textContent("#cpResult")).includes("4 of 7"), "unsafe material, extra tools and missing code safety fail");
+  assert(!(await done("ai-capstoneplanner")), "not complete while rules fail");
+  await p.uncheck('[data-cm="register"]'); await p.uncheck('[data-ct="email"]');
+  for (const id of ["#cpApprove", "#cpKey", "#cpLimit"]) await p.check(id);
+  await p.click("#cpCheck");
+  assert(await done("ai-capstoneplanner"), "a safe, complete plan completes it");
+  assert((await p.textContent("#cpPlan")).includes("<b>Biology</b>") && await p.locator("#cpPlan b").count() === 0, "the plan preview shows typed HTML as text");
+  const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#cpDownload")]);
+  assert(dl.suggestedFilename() === "capstone-plan.md", "the plan downloads as Markdown");
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);

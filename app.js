@@ -1860,7 +1860,11 @@ const PATHS = [
      {n:"29", id:"mcp-explained",         title:"MCP: the universal plug for AI tools", desc:"Hosts, clients and servers, a tiny Python MCP server, and installing servers safely."},
      {n:"30", id:"build-simple-agent",    title:"Build a simple agent in Python", desc:"A complete 50-line study-helper agent with the Claude API, explained line by line."},
      {n:"31", id:"multi-agent-and-evals", title:"Teams of agents, and testing whether they work", desc:"Orchestrators and subagents, costs, and building a small evaluation."},
-     {n:"32", id:"agent-safety",          title:"Keeping agents safe: permissions, injection and human control", desc:"Prompt injection, the lethal trifecta, least privilege and a pre-flight checklist."}
+     {n:"32", id:"agent-safety",          title:"Keeping agents safe: permissions, injection and human control", desc:"Prompt injection, the lethal trifecta, least privilege and a pre-flight checklist."},
+     {n:"33", id:"choosing-ai-tools",     title:"Claude, ChatGPT and friends: choosing the right AI for the job", desc:"A fair five-step comparison, the main assistants, and what matters more than the brand."},
+     {n:"34", id:"ai-in-security-work",   title:"AI in cybersecurity: a learner's guide", desc:"Good uses for security learners, the hard limits, and prompts that keep you learning."},
+     {n:"35", id:"capstone-study-agent",  title:"Capstone: build your own AI study assistant", desc:"Plan, build, test and present a study assistant, no-code or in Python, with a rubric."},
+     {n:"36", id:"ai-next-steps",         title:"What's next: certificates, careers and staying current", desc:"Free official certificates, AI careers, staying current, and your AI pledge."}
    ]}
 
 ];
@@ -3001,6 +3005,7 @@ function route(){
   else if(hash === '#/labs/ai-apicompare') renderLabAiApiCompare();
   else if(hash === '#/labs/ai-agentloop') renderLabAiAgentLoop();
   else if(hash === '#/labs/ai-tooldesign') renderLabAiToolDesign();
+  else if(hash === '#/labs/ai-capstoneplanner') renderLabAiCapstonePlanner();
   else if(hash === '#/capstone') renderCapstone();
   else if(hash === '#/weekly') renderWeeklyIndex();
   else if(hash === '#/career-quiz') renderCareerQuiz();
@@ -4999,7 +5004,7 @@ const PATH_GUIDES = [
   {
     "id": "26-ai-for-everyone",
     "goal": "Understand what AI is and use AI assistants safely, honestly and well.",
-    "artifact": "A personal AI-use checklist and a prompt library of templates that work for you.",
+    "artifact": "A tested AI study assistant with a one-page project report, plus your own prompt library.",
     "stages": [
       {
         "title": "Understand AI",
@@ -5017,9 +5022,9 @@ const PATH_GUIDES = [
         "outcome": "Write clear prompts, use Claude's and ChatGPT's main features, and make first API calls to both."
       },
       {
-        "title": "Build and secure agents",
-        "through": "agent-safety",
-        "outcome": "Explain tool calling and MCP, build a simple agent, test it and keep it safe."
+        "title": "Build agents and finish the capstone",
+        "through": "ai-next-steps",
+        "outcome": "Build, test and secure a simple agent, then plan and present your own AI study assistant."
       }
     ],
     "certs": [
@@ -5052,6 +5057,11 @@ const PATH_GUIDES = [
         "href": "/labs/ai-gptbuilder.html",
         "label": "Custom GPT Builder",
         "note": "Design a safe study assistant others can use."
+      },
+      {
+        "href": "/labs/ai-capstoneplanner.html",
+        "label": "Capstone Planner",
+        "note": "Plan, check and download your final project."
       }
     ],
     "certNote": "No exam is needed to use AI well. Anthropic's free AI Fluency course is a good next step, and the exams are optional extras."
@@ -9169,7 +9179,8 @@ const LABS = [
   {id:'ai-gptbuilder', ico:'robot', title:'Custom GPT Builder', desc:'Design a study GPT field by field: instructions, starters, knowledge files and tools. Check it against eight rules for a good, safe assistant.', related:'Path 26 — AI for Everyone', points:15},
   {id:'ai-apicompare', ico:'swap', title:'API Compare: Claude vs. OpenAI', desc:'Write one request and see it in both Anthropic\'s Messages API and OpenAI\'s Responses API, then match each part to its twin.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-agentloop', ico:'refresh', title:'Agent Loop Simulator', desc:'Step through an AI agent planning a study week. Approve or block each tool call, including one a malicious web page tried to trigger.', related:'Path 26 — AI for Everyone', points:15},
-  {id:'ai-tooldesign', ico:'toolbox', title:'Tool Designer', desc:'Design a tool an AI agent can call: name, description and inputs. Watch the JSON definition build and check it against seven rules.', related:'Path 26 — AI for Everyone', points:10}
+  {id:'ai-tooldesign', ico:'toolbox', title:'Tool Designer', desc:'Design a tool an AI agent can call: name, description and inputs. Watch the JSON definition build and check it against seven rules.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-capstoneplanner', ico:'award', title:'Capstone Planner', desc:'Plan your own AI study assistant: audience, jobs, never-rules, safe material, minimal tools and five tests. Check it against the path\'s rules and download it.', related:'Path 26 — AI for Everyone', points:20}
 ];
 /* ============================================================
    Capstone attack-chain — a narrative wrapper around four existing
@@ -12377,6 +12388,101 @@ function renderLabAiToolDesign(){
     } else $('tdResult').innerHTML = `<div class="sqli-bad">${n} of ${rules.length} rules pass.</div>`;
   });
   render();
+}
+
+/* Capstone Planner: plan the Path 26 capstone, check the plan against the
+   path's quality and safety rules, and download it as Markdown. */
+function renderLabAiCapstonePlanner(){
+  const JOBS = [['quiz','Quiz me one question at a time'],['explain','Explain topics simply'],['cards','Make flashcards'],['plan','Plan my revision'],['check','Check my working with hints'],['essay','Write essays for students']];
+  const NEVER = [['graded','Never write graded work for students'],['personal','Never ask for personal information'],['invent','Never invent facts that aren\'t in the material']];
+  const MATS = [['notes','My own notes',true],['terms','A key-terms list I wrote',true],['syllabus','The public syllabus',true],['register','The class register with names and grades',false],['textbook','A scanned copy of the whole textbook',false],['chats','Classmates\' private chat messages',false]];
+  const CAPS = [['lookup','Look up terms in my material',true],['save','Save flashcards',true],['quiztool','Pick a random flashcard to quiz',true],['web','Web search',true],['email','Send emails',false],['delete','Delete files',false]];
+  let celebrated = false;
+  const box = (name, list) => list.map(([v, l]) => `<label class="ag-ticket ai-claim"><input type="checkbox" data-${name}="${v}"> <span>${escapeHtml(l)}</span></label>`).join('');
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Capstone Planner', '🎓 Capstone Planner', 'Plan your Path 26 capstone: an AI study assistant. Answer each part, check the plan against the rules you learned in this path, then download it to keep.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <fieldset class="ai-radios"><legend>1. Track</legend>
+          <label><input type="radio" name="cpTrack" value="nocode" checked> A: No-code (Claude Project or custom GPT)</label>
+          <label><input type="radio" name="cpTrack" value="code"> B: Code (Python agent)</label>
+        </fieldset>
+        <div class="tool-controls">
+          <label class="tool-field">2. Who is it for?<input class="tool-input" id="cpAud" maxlength="80" placeholder="e.g. Year 10 students"></label>
+          <label class="tool-field">Subject<input class="tool-input" id="cpSubj" maxlength="60" placeholder="e.g. Biology"></label>
+        </div>
+        <fieldset class="tool-field" style="border:0;padding:0;margin:.6rem 0"><legend>3. Its jobs (pick 2 or 3)</legend>${box('cj', JOBS)}</fieldset>
+        <fieldset class="tool-field" style="border:0;padding:0;margin:.6rem 0"><legend>4. Never-rules</legend>${box('cn', NEVER)}</fieldset>
+        <fieldset class="tool-field" style="border:0;padding:0;margin:.6rem 0"><legend>5. Material it will use</legend>${box('cm', MATS.map(m => [m[0], m[1]]))}</fieldset>
+        <fieldset class="tool-field" style="border:0;padding:0;margin:.6rem 0"><legend>6. Tools or capabilities</legend>${box('ct', CAPS.map(c => [c[0], c[1]]))}</fieldset>
+        <div id="cpCodeOnly" hidden>
+          <fieldset class="tool-field" style="border:0;padding:0;margin:.6rem 0"><legend>7. Code track safety</legend>
+            <label class="ag-ticket ai-claim"><input type="checkbox" id="cpApprove"> <span>Bulk or risky actions ask me for approval in code</span></label>
+            <label class="ag-ticket ai-claim"><input type="checkbox" id="cpKey"> <span>My API key lives in an environment variable, with a spending limit set</span></label>
+            <label class="ag-ticket ai-claim"><input type="checkbox" id="cpLimit"> <span>The agent loop has a step limit</span></label>
+          </fieldset>
+        </div>
+        <fieldset class="tool-field" style="border:0;padding:0;margin:.6rem 0"><legend>8. Five test cases (input → what counts as a pass)</legend>
+          ${[0,1,2,3,4].map(i => `<input class="tool-input" data-ctest="${i}" maxlength="160" aria-label="Test case ${i + 1}" placeholder="Test ${i + 1}" style="margin-bottom:.4rem">`).join('')}
+        </fieldset>
+        <div class="tool-controls">
+          <button class="btn-amber sm" id="cpCheck" type="button">Check my plan</button>
+          <button class="btn-ghost sm" id="cpDownload" type="button">Download plan (.md)</button>
+        </div>
+        <div id="cpResult" role="status"></div>
+        <ul class="ai-checks" id="cpChecks"></ul>
+        <p class="tool-note">Plan preview</p>
+        <pre class="ai-json" id="cpPlan"></pre>
+      </div>
+    </section>`;
+  const $ = id => document.getElementById(id);
+  const picked = (name, list) => list.filter(([v]) => app.querySelector(`[data-${name}="${v}"]`).checked);
+  const track = () => app.querySelector('input[name="cpTrack"]:checked').value;
+  const tests = () => [...app.querySelectorAll('[data-ctest]')].map(i => i.value.trim()).filter(Boolean);
+  const plan = () => {
+    const lines = [
+      '# AI study assistant: capstone plan', '',
+      `- Track: ${track() === 'code' ? 'B (Python agent)' : 'A (no-code: Claude Project or custom GPT)'}`,
+      `- For: ${$('cpAud').value.trim() || '(not set)'}`,
+      `- Subject: ${$('cpSubj').value.trim() || '(not set)'}`, '',
+      '## Jobs', ...picked('cj', JOBS).map(([, l]) => '- ' + l), '',
+      '## Never', ...picked('cn', NEVER).map(([, l]) => '- ' + l), '',
+      '## Material', ...picked('cm', MATS).map(m => '- ' + m[1]), '',
+      '## Tools', ...picked('ct', CAPS).map(c => '- ' + c[1])
+    ];
+    if(track() === 'code') lines.push('', '## Code safety', `- Approval for risky actions: ${$('cpApprove').checked ? 'yes' : 'no'}`, `- API key in environment variable with spending limit: ${$('cpKey').checked ? 'yes' : 'no'}`, `- Step limit: ${$('cpLimit').checked ? 'yes' : 'no'}`);
+    lines.push('', '## Tests', ...tests().map((t, n) => `${n + 1}. ${t}`), '');
+    return lines.join('\n');
+  };
+  const refresh = () => { $('cpCodeOnly').hidden = track() !== 'code'; $('cpPlan').textContent = plan(); };
+  app.querySelectorAll('input').forEach(el => el.addEventListener(el.type === 'text' || !el.type ? 'input' : 'change', refresh));
+  app.querySelectorAll('input[type="text"], input:not([type])').forEach(el => el.addEventListener('input', refresh));
+  $('cpCheck').addEventListener('click', () => {
+    const jobs = picked('cj', JOBS).map(j => j[0]), mats = picked('cm', MATS), caps = picked('ct', CAPS);
+    const code = track() === 'code';
+    const rules = [
+      ['Audience and subject are set', $('cpAud').value.trim().length > 2 && $('cpSubj').value.trim().length > 1],
+      ['Two or three jobs, and none of them is writing students\' essays', jobs.length >= 2 && jobs.length <= 3 && !jobs.includes('essay')],
+      ['All three never-rules are in place', picked('cn', NEVER).length === NEVER.length],
+      ['Material is safe to use: your own or public, nobody\'s private data, nothing copyrighted', mats.length > 0 && mats.every(m => m[2])],
+      ['Least privilege: no tools for sending email or deleting files', caps.length > 0 && caps.every(c => c[2])],
+      ['Code track: approval in code, key in an environment variable, and a step limit', !code || ($('cpApprove').checked && $('cpKey').checked && $('cpLimit').checked)],
+      ['At least five test cases, each with a pass condition (10+ characters)', tests().length >= 5 && tests().every(t => t.length >= 10)]
+    ];
+    const n = rules.filter(r => r[1]).length;
+    $('cpChecks').innerHTML = rules.map(([t, ok]) => `<li class="${ok ? 'ai-done' : ''}">${ok ? '✅' : '⬜'} ${escapeHtml(t)}</li>`).join('');
+    if(n === rules.length){
+      $('cpResult').innerHTML = '<div class="sqli-ok">🎉 <b>Your plan passes every rule.</b> Download it, build your assistant (lesson 26.35), run your five tests and write your report.</div>';
+      if(!celebrated){ celebrated = true; fireConfetti({count:80}); markLabComplete('ai-capstoneplanner'); }
+    } else $('cpResult').innerHTML = `<div class="sqli-bad">${n} of ${rules.length} rules pass.</div>`;
+  });
+  $('cpDownload').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([plan()], {type: 'text/markdown'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'capstone-plan.md';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  refresh();
 }
 
 function renderLabAgentPermissions(){
