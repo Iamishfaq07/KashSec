@@ -5205,7 +5205,7 @@ function renderPathOverview(pathId){
           </div>
           <div class="hero-btns" style="justify-content:flex-start;margin-bottom:0">
             <a class="btn-amber" href="#/lesson/${p.id}/${firstUnfinished.id}">${startLabel} →</a>
-            ${quiz ? `<a class="btn-ghost" href="#/quiz/${p.id}">${quizResult ? (quizResult.passed?'✅ Retake quiz':'Retake quiz') : '📝 Take the path quiz'}</a>` : ''}
+            ${quiz ? `<a class="btn-ghost" href="#/quiz/${p.id}">${quizResult ? (quizResult.passed?cardIco('check')+'Retake quiz':'Retake quiz') : cardIco('clipboard')+'Take the path quiz'}</a>` : ''}
             <button class="btn-ghost" id="savePathOfflineBtn" type="button">Save path for offline use</button>
             <button class="btn-ghost" id="downloadPackBtn" type="button">${cardIco('download')}Download offline pack (.zip)</button>
             <button class="btn-ghost" id="cancelPackBtn" type="button" hidden>Cancel download</button>

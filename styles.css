@@ -3280,8 +3280,8 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
    behind the title, so a route change feels like arriving somewhere rather
    than a blank sheet. Pure CSS (no extra request), drawn in theme tokens,
    faded out with a mask so it never sits under body text. */
-.sec:has(> .sec-head),.sec:has(> .nf-layout){isolation:isolate}
-.sec:has(> .sec-head)::before,.sec:has(> .nf-layout)::before{
+#app > .sec:first-child:has(> .sec-head),#app > .sec:first-child:has(> .nf-layout){isolation:isolate}
+#app > .sec:first-child:has(> .sec-head)::before,#app > .sec:first-child:has(> .nf-layout)::before{
   content:"";position:absolute;z-index:-1;pointer-events:none;top:0;right:0;
   width:min(620px,70%);height:min(420px,100%);
   background:
@@ -3292,8 +3292,8 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
           mask-image:radial-gradient(closest-side at 55% 50%,#000 25%,transparent 100%);
   animation:secGlow 16s var(--ease) infinite alternate}
 @keyframes secGlow{from{transform:translate3d(0,0,0);opacity:.85}to{transform:translate3d(-18px,10px,0);opacity:1}}
-@media(max-width:640px){.sec:has(> .sec-head)::before{width:100%;height:300px;opacity:.7}}
-@media(prefers-reduced-motion:reduce){.sec:has(> .sec-head)::before,.sec:has(> .nf-layout)::before{animation:none}}
+@media(max-width:640px){#app > .sec:first-child:has(> .sec-head)::before{width:100%;height:300px;opacity:.7}}
+@media(prefers-reduced-motion:reduce){#app > .sec:first-child:has(> .sec-head)::before,#app > .sec:first-child:has(> .nf-layout)::before{animation:none}}
 @media print{.sec::before{display:none!important}}
 
 /* Lab, tool and challenge cards share the cursor spotlight the path cards have. */
@@ -3321,3 +3321,11 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 @keyframes nfBlip{0%,8%{opacity:0}12%{opacity:.9}40%,100%{opacity:0}}
 @media(max-width:700px){.nf-layout{grid-template-columns:1fr}.nf-art-wrap{max-width:200px;order:-1}}
 @media(prefers-reduced-motion:reduce){.nf-sweep,.nf-blips circle,.nf-lost{animation:none}.nf-blips circle{opacity:.7}}
+
+/* Quiz feedback motion: the right answer pops, a wrong pick shakes once. */
+.quiz-opt.correct{animation:qPop .42s var(--ease-spring)}
+.quiz-opt.wrong{animation:qShake .38s var(--ease)}
+.quiz-opt.correct .opt-letter,.quiz-opt.wrong .opt-letter{transition:background .2s var(--ease),color .2s var(--ease)}
+@keyframes qPop{0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes qShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce){.quiz-opt.correct,.quiz-opt.wrong{animation:none}}
