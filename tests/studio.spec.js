@@ -5,11 +5,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { validatePractice, gradeLab, labById, practiceEvidence, foundationFor } from '../studio/practice.js';
 import {
-  CERT_TRACKS, PENTEST_EXCHANGE, RESEARCH, SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, SKILLS, SOC_EVENTS, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
+  CERT_TRACKS, PATH_SKILL_LINKS, PENTEST_EXCHANGE, RESEARCH, SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, SKILLS, SOC_EVENTS, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
   buildStudyPlan, buildStartRoute, careerGaps, coachAnswer, coverage, esc, explainNext, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, reviewQueue, scoreTrack, shiftQueue, studioPages, summarizeCareerSkills, validateStudio
 } from '../studio/model.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pathIds = fs.readdirSync(path.join(root, 'course')).filter(name => /^\d{2}-/.test(name)).sort();
+assert.deepEqual(Object.keys(PATH_SKILL_LINKS).sort(), pathIds, 'every course path has Studio skill links');
 const errors = validateStudio().concat(validatePractice());
 assert.deepEqual(errors, [], errors.join('\n'));
 assert.equal(esc('<script>"&"</script>'), '&lt;script&gt;&quot;&amp;&quot;&lt;/script&gt;');
@@ -143,7 +145,7 @@ for (const skill of SKILLS) {
 assert.equal(foundationFor('10-fundamentals', 'cia-triad').title, 'The CIA triad');
 assert.equal(foundationFor('10-fundamentals', 'missing'), null);
 const shift = shiftQueue({});
-assert.equal(shift.length, 6);
+assert.equal(shift.length, 8);
 assert.equal(shift.every(item => item.level === 'not-started'), true);
 const verifiedShift = shiftQueue({ practice: { phish: { ran: true, input: labById('phish').secureInput } }, cybercity: { triageRan: true, triage: Object.fromEntries(SOC_EVENTS.map(event => [event.id, event.verdict])) } });
 assert.equal(verifiedShift.find(item => item.id === 'phish').level, 'verified');

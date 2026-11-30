@@ -254,3 +254,11 @@ controls.
 Run `npm run test:portfolio-db` to exercise the migration against a disposable
 PostgreSQL instance. `npm run test:studio-ui` exercises the browser workflow
 with local API fixtures.
+
+For an integration check without a hosted project, run `npm run test:portfolio-staging`
+with Docker available. The test starts disposable PostgreSQL 16, GoTrue
+and PostgREST services on an isolated local network. It uses randomly
+generated test credentials, creates two synthetic accounts, makes real
+portfolio RPC requests, and removes the temporary services afterward.
+Hosted staging still needs the production project's own gateway, SMTP
+and moderation configuration checks.

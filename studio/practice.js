@@ -225,6 +225,47 @@ function checkEvidenceHandoff(input) {
 
 export const PRACTICE_LABS = [
   {
+    id: 'northbridge-closure', title: 'Verify an invoice-policy rollout', minutes: 18,
+    summary: 'Review the patch rollout as an analyst and an AppSec engineer. Separate working access, blocked access and missing telemetry.',
+    skillId: 'appsec.review.trust-boundary', mode: 'choices',
+    preparation: { href: '#/research/kashsec-northbridge-closure', title: 'Read the rollout verification writeup' },
+    evidenceTitle: 'Synthetic rollout evidence',
+    evidence: [
+      { path: 'R-21 · 10:00 UTC', purpose: 'Canary policy revision P2 returned 403 for the non-owning group.' },
+      { path: 'R-22 · 10:02 UTC', purpose: 'Canary policy revision P2 returned 200 for a member of the owning group.' },
+      { path: 'R-23 · 10:06 UTC', purpose: 'Production reports that release P2 is deployed. Its access-event collector has been silent since 09:58.' },
+      { path: 'R-24 · 10:10 UTC', purpose: 'Production health check returns 200. It uses a public health endpoint with no authorization test.' }
+    ],
+    limits: 'Everything here is synthetic. Grade the evidence and the next decision. There are no live requests, deployment actions or real invoices.',
+    items: [
+      { id: 'canary', prompt: 'Canary decision', options: [['pending', 'No useful result'], ['paired', 'Both expected access outcomes observed'], ['closed', 'All production traffic is safe']], answer: 'paired', why: 'The owning group still works and the non-owning group is denied on the tested canary.' },
+      { id: 'production', prompt: 'Production decision', options: [['closed', 'Close based on the public health result'], ['pending', 'Keep closure pending until production evidence arrives'], ['rollback', 'Roll back solely because the collector is silent']], answer: 'pending', why: 'The health route never checks authorization. Verify telemetry coverage and record a production-scoped test before closure.' },
+      { id: 'next', prompt: 'Evidence needed to close', options: [['version', 'Record only the deployment version'], ['status', 'Record only the public health result'], ['retest', 'Record build, both access outcomes and observed collector events']], answer: 'retest', why: 'Bind evidence to the deployed revision and test both intended paths with working telemetry.' }
+    ],
+    secureInput: { canary: 'paired', production: 'pending', next: 'retest' },
+    vulnerableInput: { canary: 'closed', production: 'closed', next: 'version' }
+  },
+  {
+    id: 'telemetry-gap', title: 'Investigate a silent log source', minutes: 15,
+    summary: 'Compare the time of the last ingested event with source and collector evidence before you interpret an empty hunt.',
+    skillId: 'soc.triage.logs', mode: 'choices',
+    preparation: { href: '#/research/kashsec-silent-collector', title: 'Read the telemetry gap writeup' },
+    evidenceTitle: 'Synthetic log coverage',
+    evidence: [
+      { path: 'Collector health', purpose: 'Invoice connector stopped ingesting at 09:58 UTC. Sign-in connector remains healthy.' },
+      { path: 'Source check', purpose: 'Invoice service produced a synthetic control event at 10:04 UTC. It is missing from the collector.' },
+      { path: 'Hunt output', purpose: 'From 10:00 to 10:15, there are no invoice events and three sign-in events.' }
+    ],
+    limits: 'This exercise evaluates evidence and escalation decisions on a fictional system. It does not configure a real collector or execute a query.',
+    items: [
+      { id: 'status', prompt: 'Invoice result', options: [['quiet', 'No invoice activity occurred'], ['unknown', 'No invoice conclusion is supported for the missing window']], answer: 'unknown', why: 'The empty result overlaps the confirmed collector gap.' },
+      { id: 'scope', prompt: 'Scope of the evidence gap', options: [['all', 'Both connectors are broken'], ['invoice', 'Invoice events are missing; sign-in evidence stays usable within its own scope']], answer: 'invoice', why: 'The sign-in connector is independent. Its events cannot fill the invoice gap.' },
+      { id: 'recover', prompt: 'Confirm recovery', options: [['badge', 'Close when the connector badge becomes green'], ['control', 'Observe a fresh control event and reconcile the missing interval']], answer: 'control', why: 'The control event verifies the pipeline, and replay or a documented gap addresses historical coverage.' }
+    ],
+    secureInput: { status: 'unknown', scope: 'invoice', recover: 'control' },
+    vulnerableInput: { status: 'quiet', scope: 'all', recover: 'badge' }
+  },
+  {
     id: 'signin-hunt-query', title: 'Write a sign-in hunt query', minutes: 18,
     summary: 'Filter synthetic sign-in events using a small KQL syntax subset and return the evidence an analyst needs.',
     skillId: 'soc.triage.logs', mode: 'policy',
@@ -590,6 +631,14 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  'northbridge-closure': {
+    hint: 'Keep evidence separated by environment. Pair expected denial with continued legitimate access.',
+    debrief: 'The canary supports two claims about its policy. Production closure still depends on scoped results and verified logging.'
+  },
+  'telemetry-gap': {
+    hint: 'Compare the start of the empty result with the collector’s last known event and the control event.',
+    debrief: 'The empty hunt leaves the invoice result unknown. The recovered pipeline and historical interval need separate checks.'
+  },
   'signin-hunt-query': {
     hint: 'Build the pipeline in order. Start with the table, require both conditions in where, then choose which columns the analyst receives.',
     debrief: 'The query finds two leads. It does not establish compromise. Correlate time, authentication context and device history before closing the incident.'

@@ -389,6 +389,7 @@ function showToast(text){
 
 function showUpdateToast(reg){
   const host = pwaToastHost();
+  if(host.querySelector('.toast-action')) return;
   const el = document.createElement('div');
   el.className = 'toast toast-action';
   el.innerHTML = `<span class="toast-ico">⟳</span><div><div class="toast-t">Update available</div><div class="toast-d">A newer version of KashSec is ready.</div></div><button class="toast-btn" type="button">Refresh</button>`;
@@ -413,7 +414,8 @@ if(serviceWorker){
     window.location.reload();
   });
   window.addEventListener('load', ()=>{
-    serviceWorker.register('sw.js').then(reg=>{
+    serviceWorker.register('/sw.js').then(reg=>{
+      if (reg.waiting && serviceWorker.controller) showUpdateToast(reg);
       reg.addEventListener('updatefound', ()=>{
         const worker = reg.installing;
         if(!worker) return;
@@ -2895,12 +2897,8 @@ function route(){
   else if(hash === '#/certificate') renderCertificate();
   else if(hash === '#/search' || hash.startsWith('#/search?')){
     const qs = hash.indexOf('?');
-    let q = '';
-    if(qs > -1){
-      const params = new URLSearchParams(hash.slice(qs+1));
-      q = params.get('q') || '';
-    }
-    renderSearchPage(q);
+    const params = new URLSearchParams(qs < 0 ? '' : hash.slice(qs + 1));
+    renderSearchPage(params.get('q') || '', params.get('type') || '');
   }
   else if(hash === '#/tasks') renderTasksPage(null);
   else if(hash.startsWith('#/tasks/')) renderTasksPage(hash.slice(8));
@@ -5059,6 +5057,7 @@ function renderPathOverview(pathId){
           <p id="offlinePathStatus" class="tool-note" role="status" aria-live="polite"></p>
         </div>
         ${pathGuideHTML(p)}
+        <p><a href="#/skills/path/${p.id}">Skills and practice for this path</a></p>
         <h2 class="path-lessons-heading" id="pathLessonsHeading">All ${p.subs.length} lessons</h2>
         <div class="sublesson-grid" aria-labelledby="pathLessonsHeading">
           ${p.subs.map((s,i)=>`
@@ -17828,6 +17827,19 @@ PATHS.forEach(p=>{
   });
 });
 
+const SEARCH_FACETS = new Map([
+  ['path', 'Paths'], ['lesson', 'Lessons'], ['lab', 'Labs and exercises'], ['tool', 'Tools'],
+  ['cert', 'Credentials and prep'], ['research', 'Research'], ['skill', 'Skills']
+]);
+const DISCOVERY_SECTIONS = new Map([
+  ['labs', 'lab'], ['practice', 'lab'], ['expert-labs', 'lab'], ['cybercity', 'lab'],
+  ['tools', 'tool'], ['certs', 'cert'], ['certlab', 'cert'], ['research', 'research'], ['skills', 'skill']
+]);
+
+function searchFacet(item){
+  return DISCOVERY_SECTIONS.get(item.url?.split('/')[1]) || item.type;
+}
+
 let searchOverlay = null, searchActiveIndex = -1, searchCurrentResults = [];
 
 function buildSearchOverlay(){
@@ -17917,8 +17929,9 @@ function getCommands(){
    bookmarked, shared or reopened — and left the site with no search URL to
    put behind schema.org's SearchAction. This is the same matcher rendered
    as a page. */
-function renderSearchPage(rawQuery){
+function renderSearchPage(rawQuery, rawFacet){
   const q = (rawQuery || '').trim();
+  const facet = SEARCH_FACETS.has(rawFacet) ? rawFacet : '';
   document.title = q ? `${q} — search · KashSec Academy` : 'Search · KashSec Academy';
 
   app.innerHTML = `
@@ -17929,6 +17942,10 @@ function renderSearchPage(rawQuery){
         <input class="searchpage-input" id="searchPageInput" type="search" name="q"
           value="${escapeHtml(q)}" placeholder="Search ${totalSubLessons()} lessons, tools and labs…"
           autocomplete="off" spellcheck="false" aria-label="Search the course">
+        <label class="searchpage-filter">Activity type <select id="searchPageFacet" name="type">
+          <option value="">All activities</option>
+          ${[...SEARCH_FACETS].map(([id, label])=>`<option value="${id}"${facet===id?' selected':''}>${label}</option>`).join('')}
+        </select></label>
         <button class="btn-amber" type="submit">Search</button>
       </form>
       <div id="searchPageStatus" role="status" aria-live="polite"></div>
@@ -17936,37 +17953,55 @@ function renderSearchPage(rawQuery){
     </section>`;
   const status = document.getElementById('searchPageStatus');
   const hits = document.getElementById('searchPageResults');
+  const wantsLessonText = q.length >= 2 && (!facet || facet === 'lesson');
+  const wantsAcademy = Boolean((q.length >= 2 || facet) && (!facet || ['cert','lab','skill','research'].includes(facet)));
+  function requestSources(retry = false){
+    if(wantsLessonText) loadSearchBodies(retry);
+    else if(wantsAcademy) loadAcademyDiscovery(retry);
+  }
   function paint(){
     // Update only the result region owned by this route. Leave typed drafts,
     // selection, and focus in the form intact when a body tier arrives.
     if(!hits.isConnected) return;
-    const results = q ? searchAll(q).filter(r=>!r.run) : [];
-    status.innerHTML = !q ? '<p class="sec-sub">Search lessons, paths, tools and labs, or press Ctrl+K for quick actions.</p>' :
-      `<p class="sec-sub">${results.length ? `${results.length} result${results.length===1?'':'s'}` : 'No matches'}</p>` + searchStatus(q);
+    const results = q || facet ? searchAll(q, facet, true) : [];
+    status.innerHTML = !q && !facet ? '<p class="sec-sub">Choose an activity type to browse, or search the catalog.</p>' :
+      `<p class="sec-sub">${results.length ? `${results.length} result${results.length===1?'':'s'}` : 'No matches'}</p>` +
+      (wantsLessonText ? searchStatus(q) : wantsAcademy && academyDiscoveryFailed ?
+        '<p class="search-hint">Some activity results are unavailable. <button type="button" data-search-retry>Retry academy search</button></p>' :
+        wantsAcademy && academyDiscoveryPromise ? '<p class="search-hint">Loading activities…</p>' : '');
+
     hits.innerHTML = results.map(r=>`
       <a class="searchpage-hit" href="${r.url}">
         <div class="sr-path">${escapeHtml(r.context || r.ctx || '')}${r._body ? ' · in lesson text' : ''}</div>
         <div class="sr-title">${highlightMatch(r.title, q)}</div>
         <div class="sr-desc">${highlightMatch(r.desc || '', q)}</div>
-      </a>`).join('') || (q ? `<p class="search-empty">Nothing matched “${escapeHtml(q)}”. Try a shorter or more general term.</p>` : '');
+      </a>`).join('') || (q || facet ? `<p class="search-empty">${q ? `Nothing matched “${escapeHtml(q)}”.` : 'No matches in this view.'} Try another activity type or search term.</p>` :
+      '<div class="ks-filters"><a href="#/start">Find a starting point</a><a href="#/skills">Explore skills</a><a href="#/certlab">Open certification prep</a></div>');
   }
   document.getElementById('searchPageForm').addEventListener('submit', e=>{
     e.preventDefault();
-    const value = document.getElementById('searchPageInput').value.trim();
-    location.hash = value ? `#/search?q=${encodeURIComponent(value)}` : '#/search';
+    const data = new FormData(e.currentTarget);
+    const params = new URLSearchParams();
+    const term = String(data.get('q') || '').trim();
+    const type = data.get('type');
+    if(term) params.set('q',term);
+    if(SEARCH_FACETS.has(type)) params.set('type',type);
+    navigateTo(params.size ? '#/search?' + params.toString() : '#/search');
   });
-  status.addEventListener('click', e=>{if(e.target.closest('[data-search-retry]')){ document.getElementById('searchPageInput').focus(); loadSearchBodies(true); }});
+  status.addEventListener('click', e=>{if(e.target.closest('[data-search-retry]')){ document.getElementById('searchPageInput').focus(); requestSources(true); paint(); }});
   refreshSearchPage = paint;
+  requestSources();
   paint();
-  if(q.length >= 2) loadSearchBodies();
 }
 
 /* The matcher behind both the overlay and the page. Extracted so the two
    can never drift apart. */
-function searchAll(q){
+function searchAll(q, facet = '', pageOnly = false){
   const ql = q.trim().toLowerCase();
-  if(!ql) return [];
-  const titleHits = SEARCH_INDEX.concat(academyDiscovery)
+  if(!ql && !facet) return [];
+  const credentials = pageOnly ? CERTS.map(cert=>({type:'cert', title:cert.name, desc:cert.desc,
+    url:'#/certs/' + cert.id, context:cert.org})) : [];
+  const titleHits = SEARCH_INDEX.concat(academyDiscovery, credentials)
     .map(item=>{
       const t = item.title.toLowerCase(), d = item.desc.toLowerCase();
       let score = -1;
@@ -17979,7 +18014,7 @@ function searchAll(q){
   const matchedUrls = new Set(titleHits.map(r=>r.url));
   const bodyHits = [];
   const bodies = searchBodies();
-  if(bodies && ql.length >= 2){
+  if(bodies && ql.length >= 2 && (!facet || facet === 'lesson')){
     for(const c of bodies){
       const url = `#/lesson/${c.p}/${c.s}`;
       if(matchedUrls.has(url)) continue;
@@ -17994,7 +18029,14 @@ function searchAll(q){
     const title = c.title.toLowerCase();
     return {...c, score:title.startsWith(ql)||title.replace(/^(tool|lab): /,'').startsWith(ql)?95:c.keywords.includes(ql)?60:-1};
   }).filter(c=>c.score>=0);
-  return commands.concat(titleHits,bodyHits).sort((a,b)=>b.score-a.score).slice(0,60);
+  const sorted = commands.concat(titleHits,bodyHits).sort((a,b)=>b.score-a.score);
+  if(!pageOnly) return sorted.slice(0,60);
+  const seen = new Set();
+  return sorted.filter(item=>{
+    if(item.run || seen.has(item.url) || (facet && searchFacet(item) !== facet)) return false;
+    seen.add(item.url);
+    return true;
+  }).slice(0,60);
 }
 
 function runSearch(q, preserveSelection = false){

@@ -127,7 +127,7 @@ export const SKILLS = [
     prerequisites: ['web.authz.object-level'],
     lessons: [{ path: '22-devsecops-appsec', id: 'secure-code-review', title: 'Secure code review' }],
     labs: [],
-    practice: [{ id: 'evidence-handoff', title: 'Review an evidence handoff' }],
+    practice: [{ id: 'evidence-handoff', title: 'Review an evidence handoff' }, { id: 'northbridge-closure', title: 'Verify an invoice-policy rollout' }],
     tools: [{ id: 'stride', title: 'STRIDE worksheet' }],
     expertLabs: [{ id: 'tenant-boundary', title: 'Tenant isolation under pressure' }],
     research: ['owasp-asvs', 'kashsec-invoice-boundary', 'kashsec-evidence-handoff'],
@@ -143,7 +143,7 @@ export const SKILLS = [
     prerequisites: ['foundations.cia'],
     lessons: [{ path: '10-fundamentals', id: 'incident-response-basics', title: 'Incident response basics' }],
     labs: [{ id: 'loganalysis', title: 'Log analysis lab' }],
-    practice: [{ id: 'signin-hunt-query', title: 'Write a sign-in hunt query' }],
+    practice: [{ id: 'signin-hunt-query', title: 'Write a sign-in hunt query' }, { id: 'telemetry-gap', title: 'Investigate a silent log source' }],
     tools: [{ id: 'logparser', title: 'Log filter playground' }, { id: 'cvss', title: 'CVSS calculator' }],
     expertLabs: [],
     research: ['mitre-attack', 'cisa-advisories', 'kashsec-northbridge-soc', 'kashsec-signin-hunt-handoff'],
@@ -621,6 +621,7 @@ export const CERT_TRACKS = [
     versions: [
       {
         code: 'SC-200',
+        workspace: 'SC-200-2026-10-21',
         name: 'Microsoft Certified: Security Operations Analyst Associate',
         note: 'Microsoft’s English study guide lists skills measured as of 21 October 2026. The percentages below are from that guide. Use the official guide for the full objective list.'
       }
@@ -743,7 +744,19 @@ const certDepth = {
       depthQuestion('secplus.q7', 'secplus.continuity', 'The team can recover service in one hour but restores a backup six hours old. Which measurement describes the potential lost writes?',
         ['Recovery time', 'Mean time to detect', 'Maximum tolerable downtime', 'Recovery point gap'], 3, 'The recovery point concerns data rewind. The recovery time concerns how long the service takes to return.'),
       depthQuestion('secplus.q8', 'secplus.data', 'After changing a cache rule for a receipt, which pair of regression tests gives the strongest evidence?',
-        ['Only check the status code', 'Check that a receipt is never stored and a public help response still benefits from caching', 'Disable all caches and skip normal flows', 'Compare the two response sizes'], 1, 'Include a sensitive case and an intended normal case. The second check catches a change that disables the public workflow.')
+        ['Only check the status code', 'Check that a receipt is never stored and a public help response still benefits from caching', 'Disable all caches and skip normal flows', 'Compare the two response sizes'], 1, 'Include a sensitive case and an intended normal case. The second check catches a change that disables the public workflow.'),
+      depthQuestion('secplus.q9', 'secplus.continuity', 'A recovery run meets its time target but the restored records fail integrity checks. How should the team report the result?',
+        ['Passed because time is the only target', 'Recovery time met; data integrity remains unverified or failed', 'Skip recording the failure', 'Close every issue because backups exist'], 1,
+        'Availability and integrity are separate outcomes. Record each result and retest with validated data.'),
+      depthQuestion('secplus.q10', 'secplus.risk', 'An urgent patch is deployed to a canary while the production collector is missing events. What does a passed canary establish?',
+        ['Historical impact was zero', 'Every production instance loaded the patch', 'The tested canary met its acceptance criteria', 'The collector can be ignored'], 2,
+        'Bind the test result to the sampled build and environment. Verify production independently.'),
+      depthQuestion('secplus.q11', 'secplus.data', 'The same URL can return a private summary or public help. What evidence supports changing only the private caching rule?',
+        ['Inspect both response types and verify each keeps its intended cache behavior', 'Only ask how often the URL is used', 'Only test the warm cache', 'Only verify which user is signed in'], 0,
+        'The audience and cache disposition belong to each response class. Test normal behavior and confidentiality together.'),
+      depthQuestion('secplus.q12', 'secplus.continuity', 'Which evidence best shows a critical backup is usable?',
+        ['The backup job reports success', 'The stored file has the expected name', 'The team owns a backup product', 'A scoped restore works and integrity checks pass'], 3,
+        'A tested restore checks recovery and integrity. Backup existence alone does not verify that the application can use it.')
     ]
   },
   'oscp-plus': {
@@ -751,7 +764,7 @@ const certDepth = {
       depthObjective('oscp.handoff', 'Evidence and reporting', 'Hand off a finding another reviewer can verify', 35, 'appsec.review.trust-boundary',
         '22-devsecops-appsec', 'secure-code-review', '#/practice/evidence-handoff', 'Review a redacted evidence handoff'),
       depthObjective('oscp.retest', 'Evidence and reporting', 'Explain what a two-sided retest proves', 35, 'web.authz.object-level',
-        '21-api-security', 'bola-and-bfla', '#/research/kashsec-evidence-handoff', 'Draft a finding and retest plan')
+        '21-api-security', 'bola-and-bfla', '#/practice/northbridge-closure', 'Verify the Northbridge rollout')
     ]
   },
   'sc-200': {
@@ -759,7 +772,7 @@ const certDepth = {
       depthObjective('sc200.query', 'Threat hunting', 'Write a bounded KQL-style query', 30, 'soc.triage.logs',
         '16-advanced', 'threat-hunting-fundamentals', '#/practice/signin-hunt-query', 'Write the sign-in hunt query'),
       depthObjective('sc200.ingest', 'Security operations environment', 'Check whether a telemetry source is arriving', 25, 'soc.triage.logs',
-        '08-cloud-basics', 'cloud-logging-monitoring-basics', '#/lesson/08-cloud-basics/cloud-logging-monitoring-basics', 'Review log collection and monitoring'),
+        '08-cloud-basics', 'cloud-logging-monitoring-basics', '#/practice/telemetry-gap', 'Investigate a silent log source'),
       depthObjective('sc200.handoff', 'Incident response', 'Hand over the evidence and its limits', 30, 'appsec.review.trust-boundary',
         '10-fundamentals', 'incident-response-basics', '#/practice/evidence-handoff', 'Prepare an evidence handoff')
     ],
@@ -771,7 +784,19 @@ const certDepth = {
       depthQuestion('sc200.q7', 'sc200.handoff', 'How should you describe two successful sign-ins from new devices?',
         ['The account is safe', 'Two leads with row IDs and known gaps, pending further correlation', 'A confirmed compromise of both accounts', 'Two unrelated incidents with no evidence needed'], 1, 'A new device can be legitimate. Preserve the IDs and uncertainty while checking authentication history, device context and other signals.'),
       depthQuestion('sc200.q8', 'sc200.query', 'When looking for successful sign-ins from new devices, how should the two predicates be combined?',
-        ['Keep all new devices regardless of result', 'Keep every success or every new device', 'Keep all successes regardless of device', 'Require both success and a new device'], 3, 'Both conditions must hold. An or condition includes rows that meet only one requirement.')
+        ['Keep all new devices regardless of result', 'Keep every success or every new device', 'Keep all successes regardless of device', 'Require both success and a new device'], 3, 'Both conditions must hold. An or condition includes rows that meet only one requirement.'),
+      depthQuestion('sc200.q9', 'sc200.ingest', 'The source produced a known control event, but the event did not reach the destination. What is the best interpretation?',
+        ['The destination has complete coverage', 'A collection gap is possible; compare source, transport and destination', 'The control event proves an incident', 'The source is definitely misconfigured'], 1,
+        'The two observations locate a coverage gap between source and destination. More evidence is needed to identify the failed stage.'),
+      depthQuestion('sc200.q10', 'sc200.handoff', 'What should a handoff say when a production authorization health probe checks a public route?',
+        ['The probe supports availability only', 'The probe proves the protection worked', 'The probe closes historical impact', 'The probe replaces the paired access test'], 0,
+        'A public control checks availability. To assess the authorization change, retain a scoped known-allowed and known-denied result.'),
+      depthQuestion('sc200.q11', 'sc200.query', 'Why keep a stable event ID in the projection used for a hunt handoff?',
+        ['It guarantees a finding is true', 'It replaces timestamps', 'A reviewer can retrieve the same observation', 'It includes every raw field'], 2,
+        'An identifier helps reviewers reproduce the result without sharing every field. Keep the time window and filter with it.'),
+      depthQuestion('sc200.q12', 'sc200.ingest', 'A connector becomes healthy after a gap. Which verification completes the handoff?',
+        ['Assume the missing time has no events', 'Delete the older incident record', 'Check a status badge only', 'Confirm new arrivals and document or recover the missing interval'], 3,
+        'A new arrival tests present coverage. Historical coverage requires a replay or a clearly documented gap.')
     ],
     groups: [
       ['Manage a security operations environment', 'Configure Defender XDR and Sentinel automation', '', 'No product configuration exercise yet'],
@@ -787,14 +812,61 @@ const certDepth = {
   }
 };
 
+// Paraphrases of the nine skills groups in the 21 October 2026 Microsoft guide.
+// A linked study objective is conceptual coverage unless the lab runs that task.
+const sc200Tasks = [
+  ['Defender email notifications', 'Alert tuning and correlation', 'Endpoint advanced features', 'Endpoint rule settings', 'Endpoint custom collection', 'Endpoint security policy and ASR', 'Automated investigation and response', 'Automatic attack disruption', 'Device groups and automation levels', 'Sentinel automation rules', 'Sentinel playbooks'],
+  ['Sentinel access roles', 'Retention across XDR and Sentinel tiers', 'Sentinel workbooks', 'SOC platform optimization'],
+  [['Choose a connector for its source', 'sc200.ingest'], 'Windows Security Events via AMA and data collection rules', 'Windows Event Forwarding', 'Syslog and CEF via AMA', 'Azure activity log collection', 'Threat indicator ingestion', 'Custom workspace tables'],
+  ['Create Defender custom detections', 'Maintain Defender custom detections', 'Sentinel analytics rule types', ['Review coverage using ATT&CK', 'sc200.hunt'], 'Sentinel anomalies'],
+  [['Investigate Office 365 threats', 'sc200.respond'], 'Purview incidents and compromised entities', 'Defender for Cloud workload alerts', 'Defender for Cloud Apps risks', 'Entra compromised identities', 'Defender for Identity alerts', 'Sentinel incident investigation', 'Security Copilot for incident investigation', 'Multi-stage and multi-domain investigations', ['Case management and incident handoff', 'sc200.handoff']],
+  ['Device timeline investigation', 'Device actions and collection packages', ['Investigate evidence and entities', 'sc200.handoff'], 'Endpoint attack-disruption follow-up'],
+  ['Purview Audit investigations', 'Purview eDiscovery content search', 'Microsoft Graph activity logs'],
+  ['Select an Advanced Hunting table', ['Use KQL to identify leads', 'sc200.query'], ['Compose Advanced Hunting queries', 'sc200.query'], 'Defender threat analytics', 'Hunting and blast-radius graphs', 'Entity relationships in Sentinel Graph'],
+  [['Create and monitor hunting queries', 'sc200.query'], 'Data lake KQL jobs', 'Summary rule tables', 'Notebooks and the Sentinel MCP connection']
+];
+
 for (const track of CERT_TRACKS) {
   const depth = certDepth[track.id];
   track.objectives.push(...(depth?.objectives || []));
   track.questions.push(...(depth?.questions || []));
-  track.objectiveGroups = depth?.groups || [];
+  track.objectiveGroups = (depth?.groups || []).map((group, index) => [...group, sc200Tasks[index].map(task =>
+    typeof task === 'string' ? { title: task } : { title: task[0], objectiveId: task[1] })]);
 }
 
 export const RESEARCH = [
+  {
+    id: 'kashsec-northbridge-closure', title: 'Writeup: verifying a Northbridge rollout before closure',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/northbridge-closure', published: '2026-11-30', checked: '2026-11-30',
+    license: 'Original fictional case. The release, events and authorization policy are synthetic.',
+    topics: ['appsec', 'soc', 'reporting'], minutes: 15, difficulty: 'core',
+    skills: ['appsec.review.trust-boundary', 'soc.triage.logs'], objectives: ['oscp.retest', 'secplus.risk'],
+    summary: 'Follow the AppSec patch through canary and production. Decide what the evidence confirms and what still blocks closure.',
+    happened: 'The AppSec desk repaired the invoice policy and passed a pair of canary tests. At production rollout time the collector stopped ingesting invoice events. The release dashboard stayed healthy because its probe checks a public route.',
+    evidence: 'The two canary observations belong to revision P2 in one environment. One checks protected denial and one checks retained access. The health check supports service availability. A production deployment entry and a health response do not show how authorization behaved there.',
+    uncertainty: 'The sample leaves a gap from the last collector event. It does not say whether traffic changed in that interval, whether the expected policy loaded everywhere, or how much historical data can be recovered.',
+    defensive: 'Send the policy owner the canary references. Ask the SOC to reconcile the collector window and verify a benign control event. Keep production acceptance open until the team records the actual revision and two-sided test results under normal logging.',
+    check: 'Name one claim supported by the canary and one still unsupported for production.',
+    portfolio: 'Draft a release note with a decision, evidence for that decision, two follow-up owners and the exact condition that would permit closure.',
+    reference: { title: 'NIST SP 800-61 Rev. 3 incident response recommendations', url: 'https://csrc.nist.gov/pubs/sp/800/61/r3/final' }
+  },
+  {
+    id: 'kashsec-silent-collector', title: 'Writeup: what an empty hunt can prove',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/telemetry-gap', published: '2026-11-30', checked: '2026-11-30',
+    license: 'Original fictional case. It contains no real log records, deployments or account data.',
+    topics: ['soc', 'detection'], minutes: 14, difficulty: 'core',
+    skills: ['soc.triage.logs', 'detect.rule.precision'], objectives: ['sc200.ingest'],
+    summary: 'Use an independent control event to distinguish an empty query result from a missing telemetry window.',
+    happened: 'A Northbridge analyst filtered invoice logs between 10:00 and 10:15 UTC and got an empty result. The sign-in connector produced events throughout that interval, giving a false impression that monitoring was healthy for both systems.',
+    evidence: 'The last invoice event reached the collector at 09:58. A control event at 10:04 is visible in the invoice service but absent from the collector. Together these observations establish a source-specific coverage gap. They say nothing about whether the events the hunt sought occurred.',
+    uncertainty: 'The evidence does not locate the broken stage. The backlog, transform, routing configuration and collector all remain possibilities. A current healthy connector state also does not recover the past interval.',
+    defensive: 'Check the event at the source, transport and destination. Send a fresh control event after repair and confirm it arrives with its expected timestamp. Backfill the missing interval if possible and mark any unrecoverable span in the incident record.',
+    check: 'What can you say about sign-in evidence while invoice telemetry is missing?',
+    portfolio: 'Record the gap interval, the source-side control event, a validation step and the statement you would use when historical coverage cannot be recovered.',
+    reference: { title: 'Microsoft Learn SC-200 guide and telemetry skills', url: 'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200' }
+  },
   {
     id: 'kashsec-signin-hunt-handoff', title: 'Writeup: turn new-device sign-ins into a defensible hunt',
     kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
@@ -1564,8 +1636,56 @@ export function skillById(id) {
   return SKILLS.find(skill => skill.id === id) || null;
 }
 
+// Connections to transferable Studio skills. Course completion does not grade them.
+export const PATH_SKILL_LINKS = {
+  '00-fresher-basics': ['foundations.cia', 'privacy.footprint'],
+  '01-introduction': ['foundations.cia', 'grc.control.evidence'],
+  '02-networking': ['networking.dns.resolution', 'web.http.status'],
+  '03-linux': ['soc.triage.logs', 'cloud.iam.least-privilege'],
+  '04-python': ['detect.rule.precision', 'appsec.review.trust-boundary'],
+  '05-web-basics': ['web.http.status', 'web.cache.response-privacy'],
+  '06-crypto-fundamentals': ['foundations.cia', 'web.authn.jwt'],
+  '07-windows-security': ['soc.triage.logs', 'detect.rule.precision'],
+  '08-cloud-basics': ['cloud.shared.responsibility', 'cloud.iam.least-privilege'],
+  '09-digital-privacy': ['privacy.footprint', 'web.cache.response-privacy'],
+  '10-fundamentals': ['foundations.cia', 'soc.triage.logs', 'soc.phishing.signals'],
+  '11-web-security': ['web.cache.response-privacy', 'web.authz.object-level', 'web.authn.jwt'],
+  '12-network-security': ['networking.dns.resolution', 'detect.rule.precision'],
+  '13-mobile-security': ['mobile.storage.backup', 'mobile.api.authorization'],
+  '14-ethical-hacking': ['appsec.review.trust-boundary', 'grc.control.evidence'],
+  '15-bug-bounty': ['appsec.review.trust-boundary', 'appsec.risk.prioritize'],
+  '16-advanced': ['detect.rule.precision', 'cloud.iam.least-privilege'],
+  '17-malware-re': ['malware.triage.static', 'detect.rule.precision'],
+  '18-ai-security': ['ai.agent.tool-boundary', 'appsec.review.trust-boundary'],
+  '19-ctf-challenges': ['soc.triage.logs', 'appsec.review.trust-boundary'],
+  '20-career-prep': ['grc.control.evidence', 'appsec.review.trust-boundary'],
+  '21-api-security': ['web.authz.object-level', 'web.authn.jwt'],
+  '22-devsecops-appsec': ['appsec.review.trust-boundary', 'appsec.supply.workflow', 'appsec.supply.vex-evidence'],
+  '23-grc-compliance': ['grc.control.evidence', 'appsec.risk.prioritize'],
+  '24-zero-trust': ['cloud.iam.least-privilege', 'web.authz.object-level'],
+  '25-ot-ics-security': ['ot.boundary.safety', 'soc.triage.logs']
+};
+
+export function skillsForPath(pathId, marked = []) {
+  if (!Object.hasOwn(PATH_SKILL_LINKS, pathId)) return [];
+  const skills = PATH_SKILL_LINKS[pathId].map(skillById).filter(Boolean);
+  const rank = skill => marked.includes(skill.id) ? 2 : skill.prerequisites.every(id => marked.includes(id)) ? 0 : 1;
+  return skills.sort((a, b) => rank(a) - rank(b));
+}
+
 export function trackById(id) {
   return CERT_TRACKS.find(track => track.id === id) || null;
+}
+
+export function certWorkspace(track, requested = '') {
+  const edition = track.versions.find(version => (version.workspace || version.code) === requested);
+  if (!edition) return track;
+  const workspace = edition.workspace || edition.code;
+  return { ...track, baseId: track.id, id: `${track.id}:${workspace}`, edition };
+}
+
+export function certWorkspaceRoute(track) {
+  return `#/certlab/${track.baseId || track.id}${track.edition ? '/' + encodeURIComponent(track.edition.workspace || track.edition.code) : ''}`;
 }
 
 export function researchById(id) {
@@ -1802,6 +1922,11 @@ export function validateStudio() {
       errors.push(`skill ${skill.id} has no learning outcome or resource`);
     }
   }
+  for (const [path, ids] of Object.entries(PATH_SKILL_LINKS)) {
+    if (ids.length < 2 || new Set(ids).size !== ids.length || ids.some(id => !skillIds.has(id))) {
+      errors.push(`invalid path skill links for ${path}`);
+    }
+  }
   const visiting = new Set();
   const visited = new Set();
   function walk(id, stack) {
@@ -1851,10 +1976,13 @@ export function validateStudio() {
       }
     }
     const groupNames = new Set();
-    for (const [domain, name, objectiveId, coverage] of track.objectiveGroups) {
+    for (const [domain, name, objectiveId, coverage, tasks] of track.objectiveGroups) {
       if (!track.domains.some(item => item.name === domain) || !name || groupNames.has(name) || !coverage ||
           (objectiveId && !track.objectives.some(item => item.id === objectiveId))) {
         errors.push(`invalid objective group ${track.id}: ${name}`);
+      }
+      if (!tasks.length || tasks.some(task => !task.title || (task.objectiveId && !track.objectives.some(item => item.id === task.objectiveId)))) {
+        errors.push(`invalid task mapping ${track.id}: ${name}`);
       }
       groupNames.add(name);
     }
@@ -2051,6 +2179,15 @@ export function northbridgeReport(state = {}) {
     const grade = gradeTimeline(city.timeline || {});
     lines.push(grade.passed ? 'The note keeps the cross-tenant read as the finding, the login as context, and does not call the laptop clean or blame the failed reset.' : `${grade.passedCount} of ${grade.total} timeline lines matched.`);
   }
+  lines.push('', '## Rollout handoff');
+  for (const [id, title] of [['telemetry-gap', 'Telemetry coverage'], ['northbridge-closure', 'Rollout verification']]) {
+    const attempt = state.practice?.[id];
+    if (!attempt?.ran) lines.push(`${title}: Not checked.`);
+    else {
+      const grade = gradeLab(labById(id), attempt.input);
+      lines.push(`${title}: ${grade.passedCount} of ${grade.total} fixture checks passed.`);
+    }
+  }
   lines.push('', 'Residual risk: this browser fixture does not include a real session store, a cloud account, a model provider, or an endpoint agent.');
   return lines.join('\n');
 }
@@ -2151,6 +2288,8 @@ export function shiftQueue(state = {}) {
     fromPractice('ransom', 'Ransomware precursor', '#/practice/ransom'),
     fromDesk('cloud-iam', 'Cloud role too wide', '#/cybercity/cloud', !!city.iamRan, !!(city.iamRan && gradeIamPolicy(city.iam || VULNERABLE_IAM_POLICY).passed)),
     fromPractice('cicd', 'Workflow and dependency risk', '#/practice/cicd'),
+    fromPractice('telemetry-gap', 'Investigate the invoice telemetry gap', '#/practice/telemetry-gap'),
+    fromPractice('northbridge-closure', 'Verify the Northbridge rollout', '#/practice/northbridge-closure'),
     fromDesk('agent', 'Assistant privilege', '#/cybercity/agent', !!city.agentRan, !!(city.agentRan && gradeAgentPolicy(city.agent || VULNERABLE_AGENT_POLICY).passed))
   ];
 }
@@ -2236,6 +2375,7 @@ function formatISODate(date) {
   return date.toISOString().slice(0, 10);
 }
 
+export const STUDY_PRESETS = [15, 30, 60, 90];
 export const STUDY_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export function buildStudyPlan(track, options = {}) {
@@ -2250,6 +2390,15 @@ export function buildStudyPlan(track, options = {}) {
   if (!start) throw new RangeError('Enter a valid start date.');
   if (options.examDate && (!exam || exam < today)) throw new RangeError('Enter an exam date of today or later.');
   if (exam && exam < start) throw new RangeError('The exam date must be on or after the start date.');
+  const targetDays = options.targetDays || 0;
+  if (targetDays && !STUDY_PRESETS.includes(targetDays)) throw new RangeError('Choose a supported target window.');
+  const goal = new Date(start);
+  if (targetDays) goal.setUTCDate(goal.getUTCDate() + targetDays - 1);
+  if (goal.getUTCFullYear() > 9999) throw new RangeError('This target extends beyond the supported calendar.');
+  const skippedObjectives = options.passedAnswers === undefined ? undefined : track.objectives.filter(objective => {
+    const questions = track.questions.filter(question => question.objective === objective.id);
+    return questions.length && questions.every(question => options.passedAnswers?.[question.id] === question.answer);
+  }).map(objective => objective.id);
   const weekdays = options.weekdays ?? STUDY_WEEKDAYS.map((_, index) => index);
   if (!Array.isArray(weekdays) || !weekdays.length || weekdays.some(day => !Number.isInteger(day) || day < 0 || day > 6)) {
     throw new RangeError('Choose at least one valid study day.');
@@ -2264,6 +2413,7 @@ export function buildStudyPlan(track, options = {}) {
   const days = [];
   let day = null;
   for (const objective of track.objectives) {
+    if (skippedObjectives?.includes(objective.id)) continue;
     if (!Number.isInteger(objective.minutes) || objective.minutes < 1 || objective.minutes > 1440) {
       throw new RangeError('An objective has an invalid duration. Report this plan so it can be corrected.');
     }
@@ -2287,6 +2437,8 @@ export function buildStudyPlan(track, options = {}) {
   return {
     trackId: track.id, minutesPerDay, weekdays: [...allowedDays].sort(), start: formatISODate(start),
     examDate: exam ? formatISODate(exam) : '', days,
+    ...(targetDays ? { targetDays, goalDate: formatISODate(goal) } : {}),
+    ...(skippedObjectives ? { skippedObjectives } : {}),
     overflowsExam: Boolean(exam && last && last > formatISODate(exam)),
     totalMinutes: days.reduce((sum, item) => sum + item.minutes, 0)
   };
@@ -2396,7 +2548,7 @@ const CERT = startStep('Open the Security+ starter plan', '#/certlab/security-pl
 const GRC = startStep('Read what GRC is', '#/lesson/23-grc-compliance/what-is-grc', 'The existing GRC path. A policy name is not evidence the control works.', 15);
 const CAREERS = startStep('Look at the career map', '#/careers', 'The roadmap already on the site. It is not a job offer.', 15);
 const SHARED = startStep('Read who still patches the application', '#/lesson/08-cloud-basics/shared-responsibility-model', 'The existing shared-responsibility lesson.', 15);
-const SHIFT = startStep('Open the six-case shift', '#/shift', 'Synthetic cases only. Nothing pages a person.', 20);
+const SHIFT = startStep('Open the analyst shift', '#/shift', 'Synthetic cases only. Nothing pages a person.', 20);
 
 const START_ROUTES = {
   beginner: {
@@ -2545,9 +2697,9 @@ export function pageCopies() {
       file: 'shift/index.html',
       path: '/shift/',
       title: 'Analyst shift · KashSec Academy',
-      description: 'Six synthetic cases in one queue: an invoice API, phishing, ransomware, a cloud role, a workflow, and an assistant. Fixture status only.',
+      description: 'Work a synthetic analyst queue that covers invoice access, logging gaps, rollout verification, and other defensive decisions.',
       heading: 'Analyst shift',
-      body: `<p>This is one practice shift, not a SOC product. Each row is a fixture you already have elsewhere on the site. The status is not-started, attempted, or verified in this browser. Nothing is a live alert.</p><p>Cases: suspicious web API access, phishing mailbox, ransomware precursor, a cloud role that is too wide, workflow and dependency risk, and assistant privilege.</p><p><a href="/cybercity/">Northbridge</a> · <a href="/practice/">Practice labs</a> · <a href="/passport/">Skill record</a></p>`
+      body: `<p>This practice shift uses synthetic evidence. Each row is a fixture you already have elsewhere on the site. The status is not-started, attempted, or verified in this browser. Nothing is a live alert.</p><p>Practise invoice triage, reconnecting telemetry, and verifying a repaired rollout. The queue also includes mail, cloud roles, releases, and assistant permissions.</p><p><a href="/cybercity/">Northbridge</a> · <a href="/practice/">Practice labs</a> · <a href="/passport/">Skill record</a></p>`
     },
     {
       file: 'start/index.html',

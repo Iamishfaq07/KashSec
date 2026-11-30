@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /* Damaged browser state must not blank the site or silently erase recoverable data. */
 import { readFile } from 'node:fs/promises';
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8000';
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const browser = process.env.KASH_BROWSER === 'firefox'
+  ? await firefox.launch()
+  : await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const results = [];
 const makeContext = async raw => {
   const context = await browser.newContext({acceptDownloads:true, serviceWorkers:'block'});

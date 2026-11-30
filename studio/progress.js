@@ -1,7 +1,7 @@
 /* Browser-local Studio backup contract. Version 1 is also the original storage
    format, so valid plans and results stay in place without a migration write. */
 import {
-  STUDIO_VERSION, CERT_TRACKS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS,
+  STUDIO_VERSION, STUDY_PRESETS, CERT_TRACKS, certWorkspace, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS,
   HUNT_SOURCES, HUNT_TOKENS, TIMELINE_ITEMS, TRIAGE_LABELS,
   VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
   SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY
@@ -39,13 +39,18 @@ const date = value => {
 
 function savedPlan(plan, track) {
   const objectives = new Set(track.objectives.map(item => item.id));
-  const fields = ['trackId', 'minutesPerDay', 'weekdays', 'start', 'examDate', 'days', 'overflowsExam', 'totalMinutes', 'completedDates'];
+  const fields = ['trackId', 'minutesPerDay', 'weekdays', 'start', 'examDate', 'days', 'overflowsExam', 'totalMinutes', 'completedDates', 'targetDays', 'goalDate', 'skippedObjectives'];
   if (!record(plan) || Object.keys(plan).some(key => !fields.includes(key)) ||
       plan.trackId !== track.id || !Number.isFinite(plan.minutesPerDay) || plan.minutesPerDay < 15 || plan.minutesPerDay > 180 ||
       !date(plan.start) || !(plan.examDate === '' || date(plan.examDate)) || !bool(plan.overflowsExam) ||
       !integer(plan.totalMinutes, 0, 14400) || !Array.isArray(plan.days) || plan.days.length > 960 ||
       (Object.hasOwn(plan, 'weekdays') && (!Array.isArray(plan.weekdays) || !integer(plan.weekdays.length, 1, 7) ||
         !plan.weekdays.every(day => integer(day, 0, 6))))) return false;
+  if ((Object.hasOwn(plan, 'targetDays') || Object.hasOwn(plan, 'goalDate')) &&
+      (!STUDY_PRESETS.includes(plan.targetDays) || !date(plan.goalDate))) return false;
+  if (Object.hasOwn(plan, 'skippedObjectives') &&
+      (!Array.isArray(plan.skippedObjectives) || new Set(plan.skippedObjectives).size !== plan.skippedObjectives.length ||
+       !plan.skippedObjectives.every(id => objectives.has(id)))) return false;
   if (Object.hasOwn(plan, 'completedDates')) {
     if (!Array.isArray(plan.completedDates) || plan.completedDates.length > plan.days.length) return false;
     const scheduled = new Set(plan.days.map(day => day?.date));
@@ -113,11 +118,12 @@ export function decodeStudioProgress(raw) {
   list('mastered', new Set(SKILLS.map(skill => skill.id)));
   list('researchRead', new Set(RESEARCH.map(item => item.id)));
   field(state, input, 'studioMode', mode => ['guided', 'standard', 'expert'].includes(mode));
-  const trackIds = CERT_TRACKS.map(track => track.id);
+  const workspaces = CERT_TRACKS.flatMap(track => [track, ...track.versions.map(version => certWorkspace(track, version.workspace || version.code))]);
+  const trackIds = workspaces.map(track => track.id);
   for (const key of ['plans', 'answers', 'objectiveStatus']) {
     if (!Object.hasOwn(input, key)) continue;
     const source = object(input[key], trackIds);
-    for (const track of CERT_TRACKS) {
+    for (const track of workspaces) {
       if (!Object.hasOwn(source, track.id)) continue;
       const entry = source[track.id];
       if (key === 'plans') {

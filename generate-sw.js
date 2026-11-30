@@ -163,7 +163,7 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keep = new Set([SHELL_CACHE, CONTENT_CACHE, RUNTIME_CACHE]);
     const names = await caches.keys();
-    await Promise.all(names.filter(n => !keep.has(n)).map(n => caches.delete(n)));
+    await Promise.all(names.filter(n => n.startsWith('kashsec-') && !keep.has(n)).map(n => caches.delete(n)));
     await self.clients.claim();
   })());
 });

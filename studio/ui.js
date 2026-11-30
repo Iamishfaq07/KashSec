@@ -7,8 +7,8 @@ import { PORTFOLIO_ARTIFACT_KINDS, PORTFOLIO_BODY_LIMIT, portfolioSources, portf
 import {
   STUDIO_VERSION, CERT_TRACKS, HUNT_SOURCES, HUNT_TOKENS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS, STUDY_WEEKDAYS, TIMELINE_ITEMS, TRIAGE_LABELS,
   SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
-  buildStudyPlan, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
-  lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, rescheduleStudyPlan, reviewQueue, scoreTrack, shiftQueue, skillById, trackById, careerGaps
+  buildStudyPlan, STUDY_PRESETS, certWorkspace, certWorkspaceRoute, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
+  lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, rescheduleStudyPlan, reviewQueue, scoreTrack, shiftQueue, skillById, skillsForPath, trackById, careerGaps
 } from './model.js';
 import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradeLab, labById, labCoaching } from './practice.js';
 
@@ -269,7 +269,8 @@ function renderCertTrack(track, state) {
     </fieldset>`).join('');
   const versions = track.versions.map(version => `<li><strong>${esc(version.code)}</strong> — ${esc(version.note)}</li>`).join('');
   const editions = track.versions.filter(version => track.domains.some(domain => domain.version === version.code));
-  const domainViews = editions.map((version, index) => `<section data-edition="${esc(version.code)}"${index ? ' hidden' : ''}>
+  const visibleEdition = track.edition?.code || editions[0]?.code;
+  const domainViews = editions.map(version => `<section data-edition="${esc(version.code)}"${version.code !== visibleEdition ? ' hidden' : ''}>
     <h4>${esc(version.code)} exam domains</h4>
     <ul>${track.domains.filter(domain => domain.version === version.code).map(domain => {
       const objective = track.objectives.find(item => item.id === domain.starterObjective);
@@ -280,12 +281,16 @@ function renderCertTrack(track, state) {
   </section>`).join('');
   const groups = track.objectiveGroups.length ? `<section class="ks-card" aria-labelledby="ks-objective-groups">
     <h2 id="ks-objective-groups">Published objective groups</h2>
-    <p>Microsoft’s October 2026 groups with KashSec coverage. The study guide lists the detailed tasks under each group.</p>
+    <p>Open a group to see its published tasks, the related KashSec work, and gaps that still require the Microsoft study material.</p>
     <div class="ks-table-wrap"><table class="ks-compare"><thead><tr><th scope="col">Domain</th><th scope="col">Group</th><th scope="col">KashSec coverage</th></tr></thead>
-      <tbody>${track.objectiveGroups.map(([domain, name, id, note]) => {
+      <tbody>${track.objectiveGroups.map(([domain, name, id, note, tasks]) => {
         const objective = track.objectives.find(item => item.id === id);
         return `<tr><td>${esc(domain)}</td><th scope="row">${esc(name)}</th><td>${objective
-          ? `<a href="${esc(objective.practice.href)}">${esc(objective.practice.label)}</a> · ` : ''}${esc(note)}</td></tr>`;
+          ? `<a href="${esc(objective.practice.href)}">${esc(objective.practice.label)}</a> · ` : ''}${esc(note)}
+          <details><summary>${tasks.length} tasks</summary><ul>${tasks.map(task => {
+            const linked = track.objectives.find(item => item.id === task.objectiveId);
+            return `<li><strong>${esc(task.title)}</strong> · ${linked ? `<a href="${esc(linked.practice.href)}">Related concept practice</a>` : 'Provider material required'}</li>`;
+          }).join('')}</ul></details></td></tr>`;
       }).join('')}</tbody></table></div>
   </section>` : '';
   const links = track.official.map(link => `<li><a href="${esc(link.url)}" rel="noopener noreferrer">${esc(link.label)}</a></li>`).join('');
@@ -296,10 +301,15 @@ function renderCertTrack(track, state) {
       <section class="ks-card" aria-labelledby="ks-official">
         <h2 id="ks-official">What was checked</h2>
         <ul>${versions}</ul>
-        ${domainViews ? `<h3>Published exam domains</h3>
-          ${editions.length > 1 ? `<label>Exam edition <select id="ksCertEdition">${editions.map(version => `<option value="${esc(version.code)}">${esc(version.code)}</option>`).join('')}</select></label>
-            <p class="ks-note">Each link is a starting point for one topic. Use the provider’s objectives for the rest of the domain. The study plan and practice answers are shared across editions.</p>` : ''}
-          ${domainViews}` : ''}
+        <label>Exam edition <select id="ksCertEdition">
+          <option value="">Shared practice record</option>
+          ${track.versions.map(version => {
+            const key = version.workspace || version.code;
+            return `<option value="${esc(key)}"${version === track.edition ? ' selected' : ''}>${esc(version.workspace ? version.name + ' (' + key + ')' : key)}</option>`;
+          }).join('')}
+        </select></label>
+        <p class="ks-note">Each edition keeps its own study plan, answers and progress. Earlier work stays in Shared practice. These exercises cover selected concepts.</p>
+        ${domainViews ? `<h3>Published exam domains</h3>${domainViews}` : ''}
         <h3>Official pages</h3>
         <ul>${links}</ul>
         <p class="ks-note">${esc(track.notClaimed)}</p>
@@ -312,6 +322,13 @@ function renderCertTrack(track, state) {
         <label>Minutes per day <input name="minutes" type="number" min="15" max="180" step="1" value="${esc(plan.minutesPerDay)}" required></label>
         <label>Start <input name="start" type="date" value="${esc(plan.start || todayISO())}" required></label>
         <label>Exam date, optional <input name="exam" type="date" value="${esc(plan.examDate || '')}"></label>
+        <label>Target window <select name="target">
+          <option value="">No target window</option>
+          ${STUDY_PRESETS.map(days => `<option value="${days}"${plan.targetDays === days ? ' selected' : ''}>${days} calendar days</option>`).join('')}
+        </select></label>
+        <label class="ks-inline-check"><input name="skipPassed" type="checkbox"${plan.skippedObjectives ? ' checked' : ''}> Skip topics with all formative answers correct</label>
+        ${plan.goalDate ? `<p class="ks-note">Target date <time>${esc(plan.goalDate)}</time>. ${plan.days.at(-1)?.date > plan.goalDate ? 'This plan exceeds the target window.' : 'This plan fits the target window.'}</p>` : ''}
+        ${plan.skippedObjectives?.length ? `<p class="ks-note">${plan.skippedObjectives.length} topics omitted using the answers in this record. Rebuild to refresh the selection.</p>` : ''}
         <fieldset class="ks-study-days"><legend>Study days</legend>${weekdayChoices}</fieldset>
         <button class="btn-amber sm" type="submit">Rebuild plan</button>
         ${plan.completedDates?.length ? '<p class="ks-note">Rebuilding starts a fresh schedule and clears the finished day marks. Use catch-up to keep those marks.</p>' : ''}
@@ -505,6 +522,22 @@ function renderCareerGaps(mastered) {
   }).join('')}</ul>`;
 }
 
+function renderPathSkills(state, pathId) {
+  const path = findPath(pathId);
+  const skills = skillsForPath(pathId, state.mastered);
+  if (!path || !skills.length) return shell('Path skills unavailable', 'Choose a path or browse the skills graph.', '<a href="#/skills">Skills</a>', '');
+  const cards = skills.map(skill => {
+    const related = skill.practice?.length ? skill.practice : skill.labs.length ? skill.labs : skill.tools;
+    const path = skill.practice?.length ? 'practice' : skill.labs.length ? 'labs' : 'tools';
+    const activity = related.length ? `<ul>${related.slice(0, 2).map(item =>
+      `<li><a href="#/${path}/${esc(item.id)}">${esc(item.title)}</a></li>`).join('')}</ul>` : '';
+    return `<article class="ks-card"><h2><a href="#/skills/${esc(skill.id)}">${esc(skill.title)}</a></h2>
+      <p>${esc(skill.outcome)}</p><p>${state.mastered.includes(skill.id) ? 'Marked done' : 'Suggested practice'}</p>${activity}</article>`;
+  }).join('');
+  return shell(`Skills for ${esc(path.title)}`, 'These skills connect this path to other lessons and activities. Your marks are saved separately from course completion.',
+    `<a href="#/skills">Skills</a> · <a href="#/lesson/${esc(path.id)}">Back to the path</a>`, `<div class="ks-grid">${cards}</div>`);
+}
+
 function renderSkills(state, focusId) {
   const focus = focusId ? skillById(focusId) : null;
   const next = explainNext(state.mastered);
@@ -577,6 +610,7 @@ function renderCybercity(state) {
     ['Cloud', 'Shrink a wildcard billing role to one action and one tenant.', '#/cybercity/cloud', 'Open the role'],
     ['Assistant', 'Keep the billing assistant inside the trusted task.', '#/cybercity/agent', 'Open the assistant'],
     ['Incident note', 'Choose what belongs in the first note, and what does not.', '#/cybercity/timeline', 'Write the timeline'],
+    ['Rollout verification', 'Work with AppSec and SOC evidence before closure.', '#/practice/northbridge-closure', 'Verify the rollout'],
     ['Case note', 'Export what you actually checked. Unrun desks stay blank.', '#/cybercity/report', 'Write the note']
   ].map(([role, text, href, label]) => `<article class="ks-card"><p class="ks-kicker">${esc(role)}</p><p>${esc(text)}</p><a class="btn-amber sm" href="${href}">${esc(label)}</a></article>`).join('');
   const story = state.studioMode === 'expert' ? '<p class="ks-note">Expert hides the fixture story. Use the request and the logs. Switch to Guided if you want the narrative first.</p>' : `<section class="ks-card">
@@ -717,7 +751,8 @@ function renderReport(state) {
   return shell('Case note', 'The note includes a desk only after you run it. Unrun desks stay marked as not checked.', `<a href="#/cybercity">Northbridge</a> · <span>Case note</span>`, `
     <form class="ks-card" id="ksReport">
       <h2>Markdown</h2>
-      <label>Case note <textarea name="report" rows="16" readonly>${esc(text)}</textarea></label>
+      <label for="ksReportText">Case note</label>
+      <textarea id="ksReportText" name="report" rows="16" readonly>${esc(text)}</textarea>
       <button class="btn-amber sm" type="submit">Download Markdown</button>
       <p id="ksReportStatus" role="status">The file stays on this computer. KashSec does not upload it.</p>
       <p><a href="#/passport">See the same evidence on the skill record</a></p>
@@ -846,7 +881,9 @@ ${esc(input[field.name])}</textarea></label>`
   return shell(lab.title, lab.summary, `<a href="#/practice">Practice</a> · <span>${esc(lab.title)}</span>`, `
     ${modeSwitch(state.studioMode)}
     ${lab.evidence ? `<section class="ks-card"><h2>${esc(lab.evidenceTitle || 'Synthetic inventory')}</h2><ul>${lab.evidence.map(file => `<li><code>${esc(file.path)}</code> · ${esc(file.purpose)}</li>`).join('')}</ul><p>${esc(lab.limits)}</p><a href="${esc(lab.preparation.href)}">${esc(lab.preparation.title)}</a></section>` : ''}
-    ${hint}
+${hint}
+    ${lab.id === 'telemetry-gap' ? '<p><a href="#/practice/northbridge-closure">Continue to Northbridge rollout verification</a></p>' : ''}
+    ${lab.id === 'northbridge-closure' ? '<p><a href="#/practice/telemetry-gap">Review the missing telemetry</a> · <a href="#/cybercity/report">Open the combined case note</a></p>' : ''}
     <form class="ks-card" id="ksPractice" data-lab="${esc(lab.id)}">
       <h2>${lab.fields?.some(field => field.maxLength) ? 'Your query' : 'Your choices'}</h2>
       ${controls}
@@ -860,7 +897,7 @@ ${esc(input[field.name])}</textarea></label>`
 
 function renderShift(state) {
   const rows = shiftQueue(state).map(item => `<li><a href="${esc(item.href)}">${esc(item.title)}</a> — ${esc(item.level)}</li>`).join('');
-  return shell('Analyst shift', 'Six synthetic cases. Status is whatever this browser has already checked. There is no live queue.', '<span>Shift</span>', `
+  return shell('Analyst shift', 'Work synthetic cases and follow your locally saved checks.', '<span>Shift</span>', `
     ${modeSwitch(state.studioMode)}
     <section class="ks-card">
       <h2>Queue</h2>
@@ -897,14 +934,18 @@ export function renderStudio(root, hash) {
   const state = loadState();
   const parts = hash.replace(/^#\//, '').split('/');
   const section = parts[0];
-  const id = parts[1] ? decodeURIComponent(parts[1]) : '';
+  const decode = value => {
+    try { return decodeURIComponent(value || ''); } catch { return ''; }
+  };
+  const id = parts[1] ? decode(parts[1]) || 'invalid-route' : '';
   let title = 'KashSec studio';
   if (section === 'certlab' && !id) {
     root.innerHTML = renderCertHome();
     title = 'Certification prep · KashSec Academy';
   } else if (section === 'certlab') {
-    const track = trackById(id);
-    if (!track) root.innerHTML = shell('Plan not found', 'That certification plan is not in this starter set.', `<a href="#/certlab">Cert prep</a>`, '<p><a href="#/certlab">Back to the three plans</a></p>');
+    const base = trackById(id);
+    const track = base && certWorkspace(base, decode(parts[2]));
+    if (!track || (parts[2] && !track.edition) || parts.length > 3) root.innerHTML = shell('Plan not found', 'That certification plan is not in this starter set.', `<a href="#/certlab">Cert prep</a>`, '<p><a href="#/certlab">Back to the three plans</a></p>');
     else {
       root.innerHTML = renderCertTrack(track, state);
       title = `${track.name} prep · KashSec Academy`;
@@ -929,6 +970,9 @@ export function renderStudio(root, hash) {
         renderStudio(root, hash);
       });
     }
+  } else if (section === 'skills' && id === 'path') {
+    root.innerHTML = renderPathSkills(state, decode(parts[2]));
+    title = 'Skills for this path · KashSec Academy';
   } else if (section === 'skills') {
     if (id && !skillById(id)) root.innerHTML = shell('Skill not found', 'That skill is outside the starter graph.', `<a href="#/skills">Skills</a>`, '<p><a href="#/skills">Back to the graph</a></p>');
     else {
@@ -1066,7 +1110,7 @@ function wireCatchUp(root, track, savedPlan) {
       status.textContent = 'Could not save the catch-up plan. Your current plan is still in place.';
       return;
     }
-    renderStudio(root, `#/certlab/${track.id}`);
+    renderStudio(root, certWorkspaceRoute(track));
     const planStatus = root.querySelector('#ksPlanStatus');
     planStatus.textContent = `Catch-up plan saved. ${planStatus.textContent}`;
     root.querySelector('#ks-plan-title').focus();
@@ -1076,16 +1120,18 @@ function wireCatchUp(root, track, savedPlan) {
 function wireCert(root, track, savedPlan) {
   wireCatchUp(root, track, savedPlan);
   root.querySelector('#ksCertEdition')?.addEventListener('change', event => {
-    for (const panel of root.querySelectorAll('[data-edition]')) panel.hidden = panel.dataset.edition !== event.target.value;
+    const base = trackById(track.baseId || track.id);
+    navigateTo(certWorkspaceRoute(certWorkspace(base, event.target.value)));
   });
   root.querySelector('#ksDownloadCalendar')?.addEventListener('click', () => {
     const plan = loadState().plans[track.id] || buildStudyPlan(track, { today: todayISO(), minutesPerDay: 30 });
-    downloadText(`kashsec-${track.id}-study.ics`, studyPlanCalendar(track, plan), 'text/calendar;charset=utf-8');
+    downloadText(`kashsec-${track.id.replace(':', '-')}-study.ics`, studyPlanCalendar(track, plan), 'text/calendar;charset=utf-8');
   });
 
   root.querySelector('#ksPlan')?.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const next = loadState();
     let plan;
     try {
       plan = buildStudyPlan(track, {
@@ -1093,16 +1139,17 @@ function wireCert(root, track, savedPlan) {
         minutesPerDay: data.get('minutes'),
         start: String(data.get('start') || ''),
         examDate: String(data.get('exam') || ''),
-        weekdays: data.getAll('weekday').map(Number)
+        weekdays: data.getAll('weekday').map(Number),
+        targetDays: Number(data.get('target')),
+        passedAnswers: data.has('skipPassed') ? next.answers[track.id] || {} : undefined
       });
     } catch (error) {
       root.querySelector('#ksPlanStatus').textContent = error.message;
       return;
     }
-    const next = loadState();
     next.plans[track.id] = plan;
     saveState(next);
-    renderStudio(root, `#/certlab/${track.id}`);
+    renderStudio(root, certWorkspaceRoute(track));
   });
   root.querySelectorAll('[data-objective]').forEach(select => {
     select.addEventListener('change', () => {

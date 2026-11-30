@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { studyPlanCalendar } from '../studio/calendar.js';
 import { draftMarkdown, emptyWriteup, researchMatches, validWriteup, researchCaseOfWeek, RESEARCH_CASE_SLOTS } from '../studio/research.js';
-import { buildStudyPlan, rescheduleStudyPlan, CERT_TRACKS, RESEARCH } from '../studio/model.js';
+import { buildStudyPlan, certWorkspace, certWorkspaceRoute, rescheduleStudyPlan, CERT_TRACKS, RESEARCH } from '../studio/model.js';
 import { emptyStudioProgress, encodeStudioBackup, parseStudioBackup } from '../studio/progress.js';
 import { evaluateHuntQuery, gradeLab, labById } from '../studio/practice.js';
 
@@ -18,6 +18,26 @@ const unicode = studyPlanCalendar(unicodeTrack, { days: [plan.days[0]] }, new Da
 assert.ok(unicode.split('\r\n').every(line => Buffer.byteLength(line) <= 75));
 assert.ok(unicode.replace(/\r\n /g, '').includes('ünicode\\, separator\\; slash\\\\ and newline\\n'));
 assert.deepEqual(cal.match(/UID:[^\r]+/g), studyPlanCalendar(track, plan).match(/UID:[^\r]+/g));
+
+const edition = certWorkspace(track, 'SY0-701');
+assert.equal(certWorkspaceRoute(edition), '#/certlab/security-plus/SY0-701');
+const arch = edition.questions.find(item => item.id === 'secplus.q1');
+const editedPlan = buildStudyPlan(edition, {
+  today: '2028-02-28', targetDays: 15, weekdays: [1], passedAnswers: { [arch.id]: arch.answer }
+});
+assert.equal(editedPlan.goalDate, '2028-03-13');
+assert.deepEqual(editedPlan.skippedObjectives, [arch.objective]);
+assert.ok(editedPlan.days.every(day => !day.objectiveIds.includes(arch.objective)));
+assert.ok(editedPlan.days.at(-1).date > editedPlan.goalDate);
+assert.match(studyPlanCalendar(edition, editedPlan), /UID:security-plus-SY0-701-/);
+const versioned = emptyStudioProgress();
+versioned.plans[track.id] = plan;
+versioned.plans[edition.id] = editedPlan;
+versioned.answers[track.id] = { [arch.id]: (arch.answer + 1) % arch.choices.length };
+versioned.answers[edition.id] = { [arch.id]: arch.answer };
+assert.deepEqual(parseStudioBackup(encodeStudioBackup(versioned)), versioned);
+versioned.plans[edition.id] = plan;
+assert.throws(() => parseStudioBackup(encodeStudioBackup(versioned)), /unreadable Studio progress/i);
 
 const postponed = rescheduleStudyPlan({ ...plan, examDate: '2028-03-01' }, {
   today: '2028-03-01', start: '2028-03-03', completedDates: [plan.days[0].date]
