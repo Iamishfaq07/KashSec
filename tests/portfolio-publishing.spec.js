@@ -123,6 +123,14 @@ try {
   await guest.reload();
   await guest.getByText(/This snapshot is unavailable/).waitFor();
   assert.equal(await guest.getByRole('heading', { name: 'Test alias' }).count(), 0);
+  for (const bad of [{ handle: 'Bad <alias>', entries: [] }, { handle: null, repository: 5, entries: 'x' }]) {
+    published = bad;
+    await guest.reload();
+    await guest.getByText(/failed safety checks/).waitFor();
+    assert.equal(await guest.getByText(/Try again when online/).count(), 0, 'malformed data is not reported as a network error');
+    assert.equal(await guest.locator('[data-public-content] *').count(), 0);
+  }
+  published = null;
   assert.deepEqual(errors, []);
   console.log('PASS: publishing consent, snapshot isolation, account-change guard, anonymous viewing, reporting, and revocation in Chromium.');
 } finally { await browser.close(); }
