@@ -475,6 +475,7 @@ function defaultState(){
     playgroundCompleted:{}, // exerciseId: completion timestamp; demo inputs are never stored
     learningGuide:{experience:'new',focus:'basics',goal:'',minutes:15,updatedAt:0},
     daily:{}, // { "YYYY-MM-DD": { qi, chosen, correct } }
+    dailyAI:{}, // { "YYYY-MM-DD": { ids:[questionId x3], answers:[{id, chosen, correct}] } }
     leaderboardOptIn:false,
     leaderboardName:'',
     certTracker:{}, // { certId: 'not-started'|'studying'|'scheduled'|'passed' }
@@ -526,6 +527,7 @@ function normalizeState(input){
     labsCompleted:v=>Number.isFinite(v) && v > 0,
     playgroundCompleted:v=>Number.isFinite(v) && v > 0,
     weeklyChain:v=>isStateRecord(v) && Array.isArray(v.answers),
+    dailyAI:v=>isStateRecord(v) && Array.isArray(v.ids) && Array.isArray(v.answers),
     pomodoroSessions:v=>Number.isFinite(v) && v >= 0,
     lessonRatings:v=>v === 'up' || v === 'down',
     missedQuestions:isStateRecord,
@@ -2936,6 +2938,7 @@ function route(){
   else if(hash === '#/labs/sqli') renderLabSqli();
   else if(hash === '#/labs/phishing') renderLabPhishing();
   else if(hash === '#/daily') renderDaily();
+  else if(hash === '#/daily/ai') renderDailyAI();
   else if(hash === '#/progress') renderProgressHub();
   else if(hash === '#/planner') renderStudyPlanner();
   else if(hash === '#/investigations') renderInvestigationsRoute();
@@ -3092,7 +3095,7 @@ const ROUTE_TITLES = {
   '#/progress':'My progress', '#/glossary':'Cybersecurity glossary', '#/tracks':'Career tracks',
   '#/careers':'Career roadmap', '#/certs':'Certification guide', '#/resources':'Free cybersecurity resources', '#/career-quiz':'Career-fit quiz',
   '#/roadmap':'Career roadmap', '#/review':'Flashcard review', '#/changelog':"What's new",
-  '#/interview':'Mock interview practice', '#/daily':'Daily challenge', '#/certificate':'Your certificate',
+  '#/interview':'Mock interview practice', '#/daily':'Daily challenge', '#/daily/ai':'Daily AI practice', '#/certificate':'Your certificate',
   '#/capstone':'Capstone attack chain', '#/quiz/final':'Final exam', '#/quiz/shuffle':'Shuffle quiz',
   '#/quiz/missed':'Review missed questions', '#/about':'About', '#/contact':'Contact',
   '#/privacy':'Privacy policy', '#/terms':'Terms of use',
@@ -15952,6 +15955,7 @@ function renderDaily(){
           <div class="sec-eyebrow">Daily challenge · ${today}</div>
           <h1>One question a day</h1>
           <p class="sec-lead">A fresh question every day from across the whole course — a quick way to keep your streak alive. From ${escapeHtml(item.src)}.</p>
+          <p class="dai-cross"><a href="#/daily/ai">${cardIco('chat')}Learning AI? Try today's <strong>Daily AI practice</strong>: three questions from AI for Everyone →</a></p>
         </div>
         <div class="quiz-card" data-reveal style="--i:1">
           <div class="quiz-q">${escapeHtml(q.q)}</div>
@@ -15984,6 +15988,124 @@ function renderDaily(){
       });
     });
   }
+}
+
+/* ============================================================
+   Daily AI practice — three questions a day from AI for Everyone
+   (Path 26): its path quiz plus every lesson check. Everyone gets the
+   same three on a given local date, and the ids are saved with the
+   day's answers so a later change to the question bank cannot swap
+   questions under a learner. Finishing all three keeps an AI streak.
+   ============================================================ */
+const DAILY_AI_PATH = '26-ai-for-everyone';
+function dailyAIPool(){
+  const pool = [];
+  const quiz = typeof QUIZZES !== 'undefined' ? QUIZZES[DAILY_AI_PATH] : null;
+  (quiz?.questions || []).forEach((q, i) => pool.push({id:`quiz-${i}`, q:q.q, options:q.options, correct:q.correct,
+    explain:q.explain || '', href:`#/lesson/${DAILY_AI_PATH}`, src:'AI for Everyone quiz'}));
+  for(const [key, c] of Object.entries(LESSON_CHECKS)){
+    const [pid, sid] = key.split('/');
+    if(pid !== DAILY_AI_PATH) continue;
+    const ctx = findSubContext(pid, sid);
+    pool.push({id:`check-${sid}`, q:c.q, options:c.options, correct:c.correct, explain:c.explain || '',
+      href:`#/lesson/${pid}/${sid}`, src:ctx ? `${ctx.path.n}.${ctx.sub.n} · ${ctx.sub.title}` : sid});
+  }
+  return pool;
+}
+function dailyAIPicks(pool, day){
+  const picks = [];
+  let seed = dayHash('ai:' + day);
+  while(picks.length < Math.min(3, pool.length)){
+    const id = pool[seed % pool.length].id;
+    if(!picks.includes(id)) picks.push(id);
+    seed = (Math.imul(seed ^ (seed >>> 15), 2246822519) + 3266489917) >>> 0;
+  }
+  return picks;
+}
+function dailyAIDone(day){
+  const rec = STATE.dailyAI?.[day];
+  return !!rec && rec.ids.length > 0 && rec.answers.length >= rec.ids.length;
+}
+function dailyAIStreak(now = new Date()){
+  const d = new Date(now);
+  if(!dailyAIDone(studyDayKey(d))) d.setDate(d.getDate() - 1); // today not done yet keeps yesterday's streak
+  let streak = 0;
+  while(dailyAIDone(studyDayKey(d))){ streak++; d.setDate(d.getDate() - 1); }
+  return streak;
+}
+function renderDailyAI(){
+  const pool = dailyAIPool();
+  const today = studyDayKey(new Date());
+  if(!STATE.dailyAI) STATE.dailyAI = {};
+  const rec = STATE.dailyAI[today] || {ids:dailyAIPicks(pool, today), answers:[]};
+  const items = rec.ids.map(id => pool.find(item => item.id === id)).filter(Boolean);
+  if(!items.length){ app.innerHTML = `<section class="sec"><div class="sec-head"><h1>Daily AI practice</h1><p class="sec-lead">No questions available.</p></div></section>`; return; }
+  const answers = rec.answers;
+  const finished = answers.length >= items.length;
+  const score = answers.filter(a => a.correct).length;
+  const streak = dailyAIStreak();
+  const days = [];
+  for(let i = 13; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); days.push(studyDayKey(d)); }
+  const doneDays = days.filter(dailyAIDone).length;
+  const card = (item, i) => {
+    const a = answers[i];
+    const opts = item.options.map((opt, oi) => {
+      let cls = '';
+      if(a){ if(oi === item.correct) cls = 'correct'; else if(oi === a.chosen) cls = 'wrong'; }
+      return `<button class="quiz-opt ${cls}" data-qi="${i}" data-oi="${oi}" ${a ? 'disabled' : ''} type="button"><span class="opt-letter">${String.fromCharCode(65 + oi)}</span><span>${escapeHtml(opt)}</span></button>`;
+    }).join('');
+    return `<div class="quiz-card dai-card">
+      <h2 class="dai-qnum" id="daiQ${i}" tabindex="-1">Question ${i + 1} of ${items.length}</h2>
+      <div class="quiz-q">${escapeHtml(item.q)}</div>
+      <div class="quiz-options">${opts}</div>
+      ${a ? `<div class="quiz-explain"><strong>${a.correct ? 'Correct — ' : 'Not quite — '}</strong>${escapeHtml(item.explain)} <a href="${item.href}">Review: ${escapeHtml(item.src)} →</a></div>` : ''}
+    </div>`;
+  };
+  const shown = items.slice(0, Math.min(items.length, answers.length + 1));
+  app.innerHTML = `
+    <section class="sec">
+      <div class="quiz-wrap">
+        <div class="quiz-head" data-reveal>
+          <div class="sec-eyebrow">Daily AI practice · ${today}</div>
+          <h1>Three AI questions a day</h1>
+          <p class="sec-lead">A quick daily check on what you've learned in <a href="#/lesson/${DAILY_AI_PATH}">AI for Everyone</a>. Everyone gets the same three questions today; new ones arrive tomorrow.</p>
+        </div>
+        <div class="dai-stats" data-reveal style="--i:1">
+          <div class="dai-stat"><span class="dai-stat-n">${streak}</span><span class="dai-stat-l">day streak</span></div>
+          <div class="dai-stat"><span class="dai-stat-n">${doneDays}/14</span><span class="dai-stat-l">days in the last two weeks</span></div>
+          <ol class="dai-strip" aria-label="Last 14 days: ${doneDays} completed">
+            ${days.map(d => {
+              const r = STATE.dailyAI[d];
+              const state = dailyAIDone(d) ? 'done' : (r && r.answers.length ? 'partial' : 'none');
+              const label = state === 'done' ? 'completed' : state === 'partial' ? 'started' : 'not done';
+              return `<li class="dai-dot ${state}${d === today ? ' today' : ''}" title="${d}: ${label}"><span class="sr-only">${d}: ${label}</span></li>`;
+            }).join('')}
+          </ol>
+        </div>
+        ${shown.map(card).join('')}
+        ${finished ? `<div class="quiz-card dai-done">
+          <h2 id="daiDone" tabindex="-1">${score === items.length ? 'All three right. ' : ''}You scored ${score} of ${items.length} today</h2>
+          <p>Come back tomorrow to keep your ${streak}-day streak going.</p>
+          <div class="hero-btns"><a class="btn-amber sm" href="#/review?path=${DAILY_AI_PATH}&mode=due">Practise AI flashcards →</a> <a class="btn-ghost sm" href="#/track/ai-everyone">AI for Everyone Track →</a> <a class="btn-ghost sm" href="#/daily">Daily challenge →</a></div>
+        </div>` : ''}
+      </div>
+    </section>`;
+  setupReveal();
+  app.querySelectorAll('.dai-card .quiz-opt:not([disabled])').forEach(btn => btn.addEventListener('click', () => {
+    const i = Number(btn.dataset.qi), chosen = Number(btn.dataset.oi);
+    if(i !== answers.length) return;
+    const item = items[i];
+    rec.answers.push({id:item.id, chosen, correct:chosen === item.correct});
+    STATE.dailyAI[today] = rec;
+    STATE.visitDays[today] = true; // counts toward the site streak and heatmap
+    saveState();
+    checkAchievements();
+    if(rec.answers.length >= items.length && rec.answers.every(a => a.correct)) fireConfetti({count:60});
+    renderDailyAI();
+    afterRender();
+    const focusEl = document.getElementById(rec.answers.length >= items.length ? 'daiDone' : `daiQ${i}`);
+    focusEl?.focus({preventScroll:false});
+  }));
 }
 
 /* ============================================================

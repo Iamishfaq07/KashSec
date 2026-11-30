@@ -131,6 +131,7 @@ const SupabaseSync = (function(){
     unionFlat('labsCompleted');
     unionFlat('playgroundCompleted');
     unionFlat('weeklyChain');
+    unionFlat('dailyAI');
     unionFlat('pomodoroSessions');
     unionFlat('lessonRatings');
     unionFlat('missedQuestions');
