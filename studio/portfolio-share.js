@@ -6,10 +6,11 @@ const evidenceTypes = new Set(['Self-reported reading', 'Local practice attempte
   'Self-reported skill', 'Learner-authored case note', 'Learner-supplied artifact']);
 
 export function publicPortfolioSnapshot(packet, handle, repository) {
-  if (!handlePattern.test(handle)) throw Error('Choose a public alias of up to 32 letters, digits, spaces, hyphens or underscores.');
-  if (repository && (repository.length > 140 || !repoPattern.test(repository))) throw Error('Enter a GitHub or GitLab repository URL with no extra path or query.');
-  if (!packet?.entries.length || packet.entries.length > 6) throw Error('Choose one to six items for the public snapshot.');
-  const entries = packet.entries.map(({ title, evidence, text }) => {
+  if (typeof handle !== 'string' || !handlePattern.test(handle)) throw Error('Choose a public alias of up to 32 letters, digits, spaces, hyphens or underscores.');
+  if (repository && (typeof repository !== 'string' || repository.length > 140 || !repoPattern.test(repository))) throw Error('Enter a GitHub or GitLab repository URL with no extra path or query.');
+  if (!Array.isArray(packet?.entries) || !packet.entries.length || packet.entries.length > 6) throw Error('Choose one to six items for the public snapshot.');
+  const entries = packet.entries.map(entry => {
+    const { title, evidence, text } = entry || {};
     if (typeof title !== 'string' || !title.trim() || title.length > 180 ||
         typeof text !== 'string' || !text.trim() || text.length > 2500 || !evidenceTypes.has(evidence)) {
       throw Error('Each item needs a title and up to 2,500 characters of shareable text.');
@@ -192,7 +193,13 @@ async function wirePublicView(root) {
       status.textContent = 'This snapshot is unavailable. Its owner may have revoked the link.';
       return;
     }
-    const safe = publicPortfolioSnapshot({ entries: result.entries }, result.handle, result.repository);
+    let safe;
+    try {
+      safe = publicPortfolioSnapshot({ entries: result?.entries }, result?.handle, result?.repository);
+    } catch {
+      status.textContent = 'This snapshot could not be shown because its content failed safety checks.';
+      return;
+    }
     showSnapshot(root.querySelector('[data-public-content]'), safe);
     status.textContent = '';
     report.hidden = false;
