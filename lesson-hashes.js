@@ -517,5 +517,11 @@ const LESSON_HASHES = {
  "26-ai-for-everyone/tokens-and-context": "9824cd3810",
  "26-ai-for-everyone/why-ai-makes-mistakes": "3c465ac47d",
  "26-ai-for-everyone/using-ai-safely": "91f73263c0",
- "26-ai-for-everyone/your-first-ai-chat": "883806681c"
+ "26-ai-for-everyone/your-first-ai-chat": "883806681c",
+ "26-ai-for-everyone/prompt-recipe": "c44e2ed545",
+ "26-ai-for-everyone/examples-and-format": "a0c05ac359",
+ "26-ai-for-everyone/step-by-step-thinking": "b3dd30c0f7",
+ "26-ai-for-everyone/fixing-bad-answers": "381e2c2940",
+ "26-ai-for-everyone/ai-study-buddy": "7cc6d7911d",
+ "26-ai-for-everyone/prompt-templates": "701747468c"
 };

@@ -1827,7 +1827,7 @@ const PATHS = [
      {n:"14", id:"ot-ics-capstone-lab",                title:"Capstone: Secure a Realistic Industrial Network", desc:"A full assessment exercise applying everything in this path to one fictional facility."}
    ]},
   {n:"26", id:"26-ai-for-everyone", title:"AI for Everyone: Claude, ChatGPT & Agents", level:"Absolute beginner",
-   desc:"Start from zero: what AI is, how chatbots write, why they make mistakes and how to use them safely, with hands-on labs. Later modules teach prompting, Claude, ChatGPT and AI agents.",
+   desc:"Start from zero: what AI is, how chatbots write, why they make mistakes, how to use them safely, and how to write great prompts, with hands-on labs. Later modules cover Claude, ChatGPT and AI agents.",
    subs:[
      {n:"1", id:"what-is-ai",            title:"What is AI? A plain-English start", desc:"Rules vs. examples, the AI you already use, and what AI is not."},
      {n:"2", id:"how-machines-learn",    title:"How machines learn from examples", desc:"Training data, labels and features, then teach a tiny machine yourself."},
@@ -1836,7 +1836,13 @@ const PATHS = [
      {n:"5", id:"tokens-and-context",    title:"Tokens and the context window", desc:"The pieces AI reads, its short-term memory, and why long chats get forgetful."},
      {n:"6", id:"why-ai-makes-mistakes", title:"Why AI makes things up, and how to check it", desc:"Hallucinations, out-of-date facts and the CHECK routine."},
      {n:"7", id:"using-ai-safely",       title:"Using AI safely: privacy, honesty and good habits", desc:"What never to paste, using AI honestly, and spotting AI scams."},
-     {n:"8", id:"your-first-ai-chat",    title:"Your first AI chat: a guided tour", desc:"Sign up safely, learn every button, and complete six starter tasks."}
+     {n:"8", id:"your-first-ai-chat",    title:"Your first AI chat: a guided tour", desc:"Sign up safely, learn every button, and complete six starter tasks."},
+     {n:"9", id:"prompt-recipe",         title:"What a prompt is: the six-ingredient recipe", desc:"Role, task, context, format, examples and constraints, plus AI Fluency's 4Ds."},
+     {n:"10", id:"examples-and-format",  title:"Show, don't just tell: examples and output formats", desc:"Few-shot examples, tables, length, tone and reference text."},
+     {n:"11", id:"step-by-step-thinking", title:"Better reasoning: step by step, and one piece at a time", desc:"Time to think, prompt chaining, and letting the AI ask you questions."},
+     {n:"12", id:"fixing-bad-answers",   title:"Fixing bad answers: follow-ups, critique and refine", desc:"Diagnose weak answers, use self-critique, and avoid sycophancy traps."},
+     {n:"13", id:"ai-study-buddy",       title:"AI as your study buddy (without cheating yourself)", desc:"Socratic tutoring, quizzes, teach-back and spaced practice prompts."},
+     {n:"14", id:"prompt-templates",     title:"Your prompt toolkit: templates for everyday tasks", desc:"Copy-and-fill templates, custom instructions and your own prompt library."}
    ]}
 
 ];
@@ -2969,6 +2975,8 @@ function route(){
   else if(hash === '#/labs/ai-tokens') renderLabAiTokens();
   else if(hash === '#/labs/ai-factcheck') renderLabAiFactCheck();
   else if(hash === '#/labs/ai-safeshare') renderLabAiSafeShare();
+  else if(hash === '#/labs/ai-promptbuilder') renderLabAiPromptBuilder();
+  else if(hash === '#/labs/ai-promptfix') renderLabAiPromptFix();
   else if(hash === '#/capstone') renderCapstone();
   else if(hash === '#/weekly') renderWeeklyIndex();
   else if(hash === '#/career-quiz') renderCareerQuiz();
@@ -4967,7 +4975,7 @@ const PATH_GUIDES = [
   {
     "id": "26-ai-for-everyone",
     "goal": "Understand what AI is and use AI assistants safely, honestly and well.",
-    "artifact": "A personal AI-use checklist: what you will ask AI for, what you will check, and what you will never paste.",
+    "artifact": "A personal AI-use checklist and a prompt library of templates that work for you.",
     "stages": [
       {
         "title": "Meet AI",
@@ -4976,18 +4984,18 @@ const PATH_GUIDES = [
       },
       {
         "title": "See how chatbots work",
-        "through": "tokens-and-context",
-        "outcome": "Describe next-word prediction, tokens and the context window."
+        "through": "why-ai-makes-mistakes",
+        "outcome": "Describe next-word prediction, tokens and context, and check AI answers."
       },
       {
-        "title": "Use it carefully",
-        "through": "using-ai-safely",
-        "outcome": "Check AI answers and protect private information."
-      },
-      {
-        "title": "Start chatting",
+        "title": "Start using AI safely",
         "through": "your-first-ai-chat",
-        "outcome": "Hold a useful, safe first conversation with Claude or ChatGPT."
+        "outcome": "Protect private information and hold a useful first chat with Claude or ChatGPT."
+      },
+      {
+        "title": "Write great prompts",
+        "through": "prompt-templates",
+        "outcome": "Write clear prompts, fix weak answers and use AI as a study tutor."
       }
     ],
     "certs": [
@@ -5010,6 +5018,11 @@ const PATH_GUIDES = [
         "href": "/labs/ai-factcheck.html",
         "label": "Fact-Check the AI",
         "note": "Find the made-up claims hidden in confident AI answers."
+      },
+      {
+        "href": "/labs/ai-promptbuilder.html",
+        "label": "Prompt Builder",
+        "note": "Practise writing complete prompts for real student tasks."
       }
     ],
     "certNote": "No exam is needed to use AI well. Anthropic's free AI Fluency course is a good next step, and the exams are optional extras."
@@ -9119,7 +9132,9 @@ const LABS = [
   {id:'ai-nextword', ico:'type', title:'Next-Word Predictor', desc:'Build sentences with a tiny real language model. Watch the probability bars and see how temperature makes a chatbot predictable or creative.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-tokens', ico:'puzzle', title:'Token Counter & Context Window', desc:'See text split into tokens, then watch a conversation overflow a small context window until the AI forgets something important.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-factcheck', ico:'search', title:'Fact-Check the AI', desc:'Three confident AI answers mix true facts with hallucinations and a fake source. Flag every claim you should not trust.', related:'Path 26 — AI for Everyone', points:10},
-  {id:'ai-safeshare', ico:'lockKey', title:'Safe to Share?', desc:'Twelve things people paste into chatbots. Decide what is safe, what needs details removed, and what must never be shared.', related:'Path 26 — AI for Everyone', points:10}
+  {id:'ai-safeshare', ico:'lockKey', title:'Safe to Share?', desc:'Twelve things people paste into chatbots. Decide what is safe, what needs details removed, and what must never be shared.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-promptbuilder', ico:'pen', title:'Prompt Builder', desc:'Write prompts for real student tasks and watch a checklist light up as you add role, task, context, format, examples and constraints.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-promptfix', ico:'toolbox', title:'Prompt Doctor', desc:'Six prompts got disappointing answers. Diagnose what each was missing, then see the improved prompt that fixes it.', related:'Path 26 — AI for Everyone', points:10}
 ];
 /* ============================================================
    Capstone attack-chain — a narrative wrapper around four existing
@@ -11763,6 +11778,154 @@ function renderLabAiSafeShare(){
       res.innerHTML = '<div class="sqli-ok">🎉 <b>All 12 right.</b> Rule of thumb: if you would not pin it on a public noticeboard, don\'t paste it as is.</div>';
       if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-safeshare'); }
     } else res.innerHTML = `<div class="sqli-bad">${right} of ${ITEMS.length} right.${leaked ? ` ${leaked} secret(s) would have been leaked.` : ''}</div>`;
+  });
+}
+
+/* Prompt Builder: checks a learner's prompt for the six ingredients from
+   lesson 26.9 with simple keyword heuristics. It cannot judge quality, and
+   says so; it teaches what a complete brief contains. */
+const AI_PROMPT_CHECKS = [
+  {id:'role', name:'Role', tip:'Tell the AI who to be: "You are a patient tutor…" or "Act as…".',
+    test:t => /\b(you are|you're|act as|acting as|pretend (to be|you are)|as an? [a-z]+ (tutor|teacher|coach|expert|assistant|editor|marker|librarian|guide))\b/i.test(t)},
+  {id:'task', name:'Task', tip:'Start with a clear action verb: explain, summarise, quiz me, plan, write, compare…',
+    test:t => /\b(explain|summari[sz]e|quiz|plan|write|draft|compare|list|create|make|rewrite|improve|check|review|help me|teach|translate|suggest|give me|outline|turn)\b/i.test(t)},
+  {id:'context', name:'Context', tip:'Say who it is for and why: "I\'m 14…", "for my exam on Friday…", "I already know…".',
+    test:t => /\b(i am|i'm|i have|i've|my (teacher|exam|test|class|sister|brother|friend|manager|school|project)|for (my|a|an) |because|already (know|understand)|beginner|years? old|grade|year \d+)\b/i.test(t)},
+  {id:'format', name:'Format', tip:'Name the shape and length: bullet points, a table, 3 sentences, under 150 words…',
+    test:t => /\b(bullet|table|list|numbered|steps?|paragraphs?|sentences?|words|flashcards?|headings?|email|subject line|one page|columns?|json|outline|minutes?)\b/i.test(t)},
+  {id:'examples', name:'Examples', tip:'Show what good looks like: "For example…", "like this:", or paste a sample.',
+    test:t => /\b(for example|for instance|e\.g\.|example:|like this|such as|in this style|<example>|here is an example|sample)\b/i.test(t)},
+  {id:'constraints', name:'Constraints', tip:'Add rules: "under 100 words", "don\'t give me the answer", "only use my notes", "avoid jargon".',
+    test:t => /\b(under \d+|no more than|at most|maximum|only|don't|do not|avoid|without|must|never|keep it|limit)\b/i.test(t)}
+];
+function aiPromptScore(text){
+  return AI_PROMPT_CHECKS.map(c => ({...c, ok: c.test(text || '')}));
+}
+
+function renderLabAiPromptBuilder(){
+  const SCENARIOS = [
+    {id:'explain', title:'Understand a topic', brief:'You have a science test on Friday and don\'t understand why ice floats.',
+      model:'You are a patient chemistry tutor. Explain why ice floats on water. I\'m 14 and I understand atoms but not hydrogen bonds. Use 5 short bullet points, then one everyday example, for example something from the kitchen. Keep it under 150 words and don\'t use formulas.'},
+    {id:'email', title:'Write an email', brief:'You need to ask your teacher for a two-day extension on a project because you were ill.',
+      model:'Act as a polite writing assistant. Help me write an email to my history teacher asking for a 2-day extension on my project, because I was ill for three days this week. Keep it under 120 words, with a clear subject line, for example "Extension request: history project". Be respectful and don\'t make excuses beyond the illness.'},
+    {id:'flashcards', title:'Make flashcards', brief:'You want revision flashcards for 8 biology words in a consistent style.',
+      model:'You are a revision coach. Make flashcards for these words for my biology exam: cell, nucleus, enzyme, osmosis, diffusion, mitochondria, chloroplast, membrane. Use a table with three columns: word, simple meaning, memory hook. For example: osmosis | water moving through a membrane | "OSMO-sis: water goes for a swim". Only one line per column and avoid jargon.'},
+    {id:'study', title:'Plan revision', brief:'Your maths exam is in 10 days and you want a plan, plus to be quizzed rather than given answers.',
+      model:'Act as a study coach. Make a 10-day revision plan for my maths exam. I\'m in year 10, I can study 45 minutes a day, and I\'m weakest at algebra. Give me a numbered day-by-day plan in a table, like this: Day 1 | topic | practice task. Then quiz me one question at a time. Don\'t give me answers until I\'ve tried.'}
+  ];
+  let current = SCENARIOS[0].id, celebrated = false;
+  const best = {};
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Prompt Builder', '🧪 Prompt Builder', 'Pick a scenario and write a prompt for it. The checklist lights up as you add each of the six ingredients from lesson 9: role, task, context, format, examples and constraints. Get at least 5 of 6 in two different scenarios to complete the lab.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <fieldset class="ai-radios"><legend>Scenario</legend>
+          ${SCENARIOS.map((s, i) => `<label><input type="radio" name="pbScenario" value="${s.id}"${i ? '' : ' checked'}> ${escapeHtml(s.title)}</label>`).join('')}
+        </fieldset>
+        <p class="ai-q" id="pbBrief"></p>
+        <label class="tool-field" for="pbInput">Your prompt</label>
+        <textarea id="pbInput" class="tool-input" rows="6" placeholder="Write the prompt you would send to Claude or ChatGPT…"></textarea>
+        <div class="ai-window-meter" aria-hidden="true"><div id="pbFill" class="ai-window-fill"></div></div>
+        <p id="pbScore" class="tool-note" aria-live="polite"></p>
+        <ul id="pbChecks" class="ai-checks"></ul>
+        <div class="tool-controls">
+          <button class="btn-ghost sm" id="pbModel" type="button">Show a model prompt</button>
+          <button class="btn-ghost sm" id="pbCopy" type="button">Copy my prompt</button>
+        </div>
+        <div id="pbModelOut"></div>
+        <ul class="ai-tasks" id="pbProgress"></ul>
+        <div id="pbResult" role="status"></div>
+        <p class="tool-note">This checker looks for words that usually signal each ingredient. It can't judge whether your prompt is <i>good</i>; that part is up to you. Try your finished prompt in a real assistant and see the difference.</p>
+      </div>
+    </section>`;
+  const input = document.getElementById('pbInput');
+  const drafts = {};
+  const scenario = () => SCENARIOS.find(s => s.id === current);
+  const update = () => {
+    const res = aiPromptScore(input.value), n = res.filter(r => r.ok).length;
+    drafts[current] = input.value;
+    best[current] = Math.max(best[current] || 0, n);
+    document.getElementById('pbFill').style.width = (n / 6 * 100) + '%';
+    document.getElementById('pbScore').textContent = `${n} of 6 ingredients found.`;
+    document.getElementById('pbChecks').innerHTML = res.map(r => `<li class="${r.ok ? 'ai-done' : ''}"><b>${r.ok ? '✅' : '⬜'} ${r.name}</b>${r.ok ? '' : ` <span class="tool-note" style="display:inline">${escapeHtml(r.tip)}</span>`}</li>`).join('');
+    const strong = SCENARIOS.filter(s => (best[s.id] || 0) >= 5);
+    document.getElementById('pbProgress').innerHTML = SCENARIOS.map(s => `<li class="${(best[s.id] || 0) >= 5 ? 'ai-done' : ''}">${(best[s.id] || 0) >= 5 ? '✅' : '⬜'} ${escapeHtml(s.title)}: best ${best[s.id] || 0}/6</li>`).join('');
+    if(strong.length >= 2 && !celebrated){
+      celebrated = true; fireConfetti({count:60}); markLabComplete('ai-promptbuilder');
+      document.getElementById('pbResult').innerHTML = '<div class="sqli-ok">🎉 <b>Two strong prompts written.</b> You now know what a complete brief looks like. Keep the ones you like in your own prompt library (lesson 14).</div>';
+    }
+  };
+  const setScenario = id => {
+    current = id;
+    document.getElementById('pbBrief').innerHTML = `<b>Scenario:</b> ${escapeHtml(scenario().brief)}`;
+    document.getElementById('pbModelOut').innerHTML = '';
+    input.value = drafts[id] || '';
+    update();
+  };
+  app.querySelectorAll('input[name="pbScenario"]').forEach(r => r.addEventListener('change', () => setScenario(r.value)));
+  input.addEventListener('input', update);
+  document.getElementById('pbModel').addEventListener('click', () => {
+    const m = scenario().model, res = aiPromptScore(m);
+    document.getElementById('pbModelOut').innerHTML = `<div class="ai-answer"><p class="ai-q"><b>One model prompt</b> (${res.filter(r => r.ok).length}/6). Yours doesn't need to match it.</p><p>${escapeHtml(m)}</p></div>`;
+  });
+  document.getElementById('pbCopy').addEventListener('click', async ev => {
+    try { await navigator.clipboard.writeText(input.value); ev.target.textContent = 'Copied'; }
+    catch { ev.target.textContent = 'Copy not available'; }
+    setTimeout(() => { ev.target.textContent = 'Copy my prompt'; }, 1500);
+  });
+  setScenario(current);
+}
+
+function renderLabAiPromptFix(){
+  const CASES = [
+    {prompt:'tell me about volcanoes', got:'Four long paragraphs covering tectonic plates, magma chambers, the Ring of Fire and famous eruptions in history.',
+      wanted:'A quick explanation for a Year 6 homework sheet.', answer:'context',
+      fix:'I\'m 11 and doing a homework sheet. Explain how volcanoes erupt in 4 short bullet points using simple words.'},
+    {prompt:'Summarise this article.', got:'A 600-word summary that is almost as long as the article.',
+      wanted:'Something you can read in 20 seconds before class.', answer:'format',
+      fix:'Summarise the article below in 3 bullet points, one sentence each, under 60 words in total.'},
+    {prompt:'A shop sells pens at 3 for $2. How much do 12 pens cost? Just give the number.', got:'$6 (wrong: the answer is $8).',
+      wanted:'A correct answer to a multi-step maths question.', answer:'steps',
+      fix:'Work through this step by step, then give the final answer on its own line: a shop sells pens at 3 for $2. How much do 12 pens cost?'},
+    {prompt:'Make flashcards for my vocab words: abundant, reluctant, vivid.', got:'Three flashcards, each in a completely different layout and style.',
+      wanted:'Cards that all match the style your class uses.', answer:'examples',
+      fix:'Make flashcards in exactly this style. Example: "Word: brave | Meaning: showing courage | Sentence: The brave firefighter ran inside." Now do: abundant, reluctant, vivid.'},
+    {prompt:'Write my personal statement for university.', got:'A polished but generic statement that could be about anyone, full of clichés.',
+      wanted:'A statement that sounds like you and uses your real experiences.', answer:'questions',
+      fix:'Help me draft my personal statement. Before writing anything, ask me 6 questions about my experiences, interests and goals, one at a time.'},
+    {prompt:'Help me with this equation: 2x + 5 = 17', got:'The full solution, x = 6, with every step written out.',
+      wanted:'To learn how to solve it yourself for tomorrow\'s test.', answer:'constraints',
+      fix:'I\'m learning to solve equations. Don\'t give me the answer to 2x + 5 = 17. Ask me what the first step is and give hints only if I\'m stuck.'}
+  ];
+  const CAUSES = [['context','Missing context (who it is for, what level)'],['format','No format or length'],['steps','Not asked to think step by step'],['examples','No example of the style wanted'],['questions','Should have let the AI ask questions first'],['constraints','Missing a rule or constraint']];
+  let celebrated = false;
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Prompt Doctor', '🩺 Prompt Doctor', 'Six prompts got disappointing answers. For each one, read what the student typed, what they got, and what they actually wanted. Diagnose the main cause, then check your diagnoses to see the improved prompt.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        ${CASES.map((c, i) => `<div class="ai-answer">
+          <p class="ai-q"><b>Patient ${i + 1}.</b> Prompt: <code>${escapeHtml(c.prompt)}</code></p>
+          <p><b>Got:</b> ${escapeHtml(c.got)}<br><b>Wanted:</b> ${escapeHtml(c.wanted)}</p>
+          <label class="tool-field">Main cause<select class="tool-input" data-pf="${i}"><option value="">Choose…</option>${CAUSES.map(([v, l]) => `<option value="${v}">${escapeHtml(l)}</option>`).join('')}</select></label>
+          <div data-pf-out="${i}"></div>
+        </div>`).join('')}
+        <button class="btn-amber sm" id="pfCheck" type="button">Check my diagnoses</button>
+        <div id="pfResult" role="status"></div>
+      </div>
+    </section>`;
+  const LABEL = Object.fromEntries(CAUSES);
+  document.getElementById('pfCheck').addEventListener('click', () => {
+    const picks = CASES.map((_, i) => app.querySelector(`[data-pf="${i}"]`).value), res = document.getElementById('pfResult');
+    if(picks.some(p => !p)){ res.innerHTML = '<div class="sqli-bad">Diagnose all six patients first.</div>'; return; }
+    let right = 0;
+    CASES.forEach((c, i) => {
+      const ok = picks[i] === c.answer; if(ok) right++;
+      app.querySelector(`[data-pf-out="${i}"]`).innerHTML = `<div class="ag-ticket ${ok ? 'sqli-ok' : 'sqli-bad'}"><b>${ok ? '✅ Correct' : '❌ Best diagnosis: ' + escapeHtml(LABEL[c.answer])}.</b> Improved prompt: <i>${escapeHtml(c.fix)}</i></div>`;
+    });
+    if(right === CASES.length){
+      res.innerHTML = '<div class="sqli-ok">🎉 <b>All six diagnosed.</b> Most weak answers come from a missing ingredient, not a weak AI. Fix the prompt, not just the answer.</div>';
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-promptfix'); }
+    } else res.innerHTML = `<div class="sqli-bad">${right} of ${CASES.length} right. Read the improved prompts and try again.</div>`;
   });
 }
 
