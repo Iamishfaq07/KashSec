@@ -16,7 +16,7 @@ for (const page of studioPages()) {
 
 for (const [path, token] of [
   ['/', 'KashSec'], ['/lesson/03-linux/terminal-basics', '<article'],
-  ['/practice/', 'Practice'], ['/certlab/security-plus/', 'Security+'],
+  ['/practice/', 'Practice'], ['/passport/view/', 'noindex,nofollow,noarchive'], ['/certlab/security-plus/', 'Security+'],
   ['/research/', 'Research'], ['/course/03-linux/terminal-basics.md', '# '],
   ['/tasks.js', 'const TASKS'], ['/downloads/expert_security_lab.py', 'import '],
   ['/studio/model.js', 'STUDIO_VERSION'], ['/sw.js', 'CACHE'],
@@ -29,6 +29,9 @@ for (const [path, token] of [
 
 for (const path of [
   '/tasks-source.js', '/generate-tasks.js', '/package-lock.json', '/README.md',
+  '/supabase/migrations/20261128230000_portfolio.sql',
+  '/supabase/migrations/20261130104000_delete_own_account.sql',
+  '/scripts/review-research-sources.js',
   '/tests/tasks.spec.js', '/docs/product/BASELINE_AUDIT.md', '/preview/package.json',
   '/.wrangler/state/v3/cache/miniflare-CacheObject/metadata.sqlite'
 ]) {
@@ -55,7 +58,7 @@ try {
   await page.goto(new URL(labPath, base).href);
   const form = page.locator('#ksPractice');
   await form.waitFor();
-  const requiredAssets = [labPath, '/studio/ui.js', '/studio/model.js', '/studio/practice.js', '/studio/progress.js', '/studio/learner-backup.js'];
+  const requiredAssets = [labPath, '/studio/ui.js', '/studio/model.js', '/studio/practice.js', '/studio/progress.js', '/studio/learner-backup.js', '/studio/research.js', '/studio/calendar.js', '/studio/portfolio.js', '/studio/portfolio-share.js'];
   let cached = false;
   for (let attempt = 0; attempt < 30 && !cached; attempt++) {
     cached = await page.evaluate(async paths => {
@@ -65,6 +68,14 @@ try {
     if (!cached) await new Promise(resolve => setTimeout(resolve, 150));
   }
   assert.ok(cached, 'opened route and modules are cached');
+  const discovery = new URL('/studio/discovery.json', base).href;
+  await page.evaluate(url => fetch(url).then(response => response.json()), discovery);
+  let indexCached = false;
+  for (let attempt = 0; attempt < 30 && !indexCached; attempt++) {
+    indexCached = await page.evaluate(url => caches.match(url).then(Boolean), discovery);
+    if (!indexCached) await new Promise(resolve => setTimeout(resolve, 150));
+  }
+  assert.ok(indexCached, 'the opened discovery index is cached');
   await context.setOffline(true);
   await page.reload();
   await form.waitFor();
@@ -86,8 +97,16 @@ try {
   }
   await page.reload();
   await page.getByText(/All 7 checks passed/).waitFor();
+  await page.evaluate(() => { location.hash = '#/search?q=Cache%20privacy%20policy%20review'; });
+  await page.locator('#searchPageResults a[href="#/practice/cache-privacy"]').waitFor();
+  await page.evaluate(() => { location.hash = '#/passport'; });
+  const portfolio = page.locator('#ksPortfolio');
+  await portfolio.getByText(/Choose from \d+ saved items/).click();
+  await portfolio.getByRole('checkbox', { name: /Local fixture passed/ }).check();
+  await portfolio.getByRole('checkbox', { name: /I reviewed the preview/ }).check();
+  assert.equal(await portfolio.locator('[data-portfolio-export="json"]').isEnabled(), true);
   assert.deepEqual(errors, []);
-  console.log('PASS: opened lab reloads and grades offline via Wrangler, restores its result, focuses results, and fits 320–1440px.');
+  console.log('PASS: opened lab reloads and grades offline via Wrangler. The result restores, fits 320–1440px, and is available to the offline portfolio.');
 } finally {
   await browser.close();
 }

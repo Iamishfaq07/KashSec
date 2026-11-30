@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import { marked } from 'marked';
+import { parseStudioBackup } from '../studio/progress.js';
+
+const base = new URL(process.env.BASE || 'http://127.0.0.1:8000');
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 320, height: 850 }, reducedMotion: 'reduce' });
+await context.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort());
+await context.addInitScript(() => {
+  if (window === top && !localStorage.getItem('kashsec_state_v1')) localStorage.setItem('kashsec_state_v1', '{"tourSeen":true}');
+});
+const page = await context.newPage();
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+const go = (target, path) => target.goto(new URL(path, base).href);
+const slug = 'kashsec-cache-privacy-review';
+const article = '/research/' + slug + '/';
+const download = async (target, selector) => {
+  const started = target.waitForEvent('download');
+  await target.locator(selector).click();
+  const file = await started;
+  return { filename: file.suggestedFilename(), text: await readFile(await file.path(), 'utf8') };
+};
+
+try {
+  let discoveryRequests = 0;
+  const watch = request => { if (new URL(request.url()).pathname === '/studio/discovery.json') discoveryRequests++; };
+  page.on('request', watch);
+  await go(page, '/');
+  await page.locator('#searchBtn').click();
+  assert.equal(discoveryRequests, 0, 'opening the palette leaves the discovery index lazy');
+  await page.locator('#searchInput').fill('Cache privacy policy review');
+  await page.locator('#searchResults a[href="#/practice/cache-privacy"]').waitFor();
+  assert.equal(discoveryRequests, 1);
+  await page.keyboard.press('Escape');
+  await go(page, '/#/search?q=github%20october%202018');
+  await page.locator('#searchPageResults a[href="#/research/github-october-2018-recovery"]').waitFor();
+  page.off('request', watch);
+  await page.clock.setFixedTime(new Date('2026-11-28T12:00:00Z'));
+  await go(page, '/research/');
+  await page.locator('#ksWeeklyCase a[href="/research/kashsec-cache-privacy-review/"]').waitFor();
+  await page.getByRole('searchbox', { name: 'Search research' }).fill('Cloudflare 2022');
+  const cards = page.locator('#ksResearchGrid article:visible');
+  assert.equal(await cards.count(), 1);
+  assert.match(await cards.innerText(), /June 2022 network outage/);
+  await page.getByLabel('Source type').selectOption('original-kashsec');
+  await page.getByText('No matching sources. Try clearing a filter.').waitFor();
+  await page.getByRole('searchbox', { name: 'Search research' }).fill('account responses');
+  await page.locator('#ksResearchGrid').getByRole('link', { name: 'Case: keep account responses out of shared caches' }).click();
+  await page.locator('#ksWriteup').waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  const log = '<img src=x> café 🔐';
+  const edit = page.locator('#ksWriteup');
+  await edit.getByLabel('Template').selectOption('review');
+  await edit.getByLabel('Observed behavior').fill(log);
+  await page.getByText('Draft saved in this browser.').waitFor();
+  const preview = edit.locator('summary');
+  await preview.click();
+  assert.match(await page.locator('#ksWriteupPreview').innerText(), /<img src=x>/);
+  assert.equal(await edit.locator('img').count(), 0);
+  assert.ok((await download(page, '#ksWriteupMd')).text.includes(log));
+  assert.equal(JSON.parse((await download(page, '#ksWriteupJson')).text).draft.sections.evidence, log);
+  await page.evaluate(() => { window.print = () => { window.__printDraft = document.querySelector('.ks-print-draft').textContent; }; });
+  await edit.getByRole('button', { name: 'Print or save draft as PDF' }).click();
+  assert.ok((await page.evaluate(() => window.__printDraft)).includes(log));
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('#app').isVisible(), false);
+  assert.equal(await page.locator('.ks-print-draft').isVisible(), true);
+  const pdf = await page.pdf();
+  assert.equal(pdf.toString('ascii', 0, 4), '%PDF');
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({ media: 'screen' });
+  assert.equal(await page.locator('.ks-print-draft').count(), 0);
+  await edit.getByRole('textbox', { name: 'Next action' }).fill('Navigation flush');
+  await page.evaluate(() => { location.hash = '#/passport'; });
+  const saved = parseStudioBackup((await download(page, '#ksBackupDownload')).text);
+  assert.equal(saved.writeups[slug].sections.next, 'Navigation flush');
+  await go(page, article);
+  assert.equal(await page.getByLabel('Observed behavior').inputValue(), log);
+  const second = await context.newPage();
+  await go(second, article);
+  await second.getByLabel('Observed behavior').fill('newer note from second tab');
+  await second.getByText('Draft saved in this browser.').waitFor();
+  await page.getByLabel('Observed behavior').fill('old tab edits');
+  await page.getByText(/Another tab saved a newer draft/).waitFor();
+  assert.ok((await download(page, '#ksWriteupMd')).text.includes('old tab edits'));
+  await go(second, article);
+  assert.equal(await second.getByLabel('Observed behavior').inputValue(), 'newer note from second tab');
+  await page.getByRole('link', { name: 'Open the related exercise' }).click();
+  const check = page.getByRole('button', { name: 'Run checks' });
+  await check.click();
+  await page.getByText(/1 of 3 checks match/).waitFor();
+  await page.getByLabel('Account summary').selectOption('private');
+  await page.getByLabel('Payment receipt').selectOption('no-store');
+  await check.press('Enter');
+  await page.getByText(/All 3 checks passed/).waitFor();
+  await page.reload();
+  await page.getByText(/All 3 checks passed/).waitFor();
+  await page.getByRole('button', { name: 'Reset this lab' }).click();
+  await page.getByText(/Run the checks before/).waitFor();
+
+  await go(page, '/practice/risk-triage/');
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/0 of 4 checks match/).waitFor();
+  for (const [name, value] of Object.entries({ gateway: 'now', worker: 'investigate', batch: 'planned', verify: 'both' })) {
+    await page.locator(`#ksPractice select[name="${name}"]`).selectOption(value);
+  }
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/All 4 checks passed/).waitFor();
+  await page.reload();
+  await page.getByText(/All 4 checks passed/).waitFor();
+  await page.getByRole('button', { name: 'Reset this lab' }).click();
+  await page.getByText(/Run the checks before/).waitFor();
+
+  await go(page, '/practice/vex-evidence-review/');
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/1 of 4 checks match/).waitFor();
+  for (const [name, value] of Object.entries({ release: 'affected', staged: 'not_affected', legacy: 'under_investigation', retain: 'evidence' })) {
+    await page.locator(`#ksPractice select[name="${name}"]`).selectOption(value);
+  }
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/All 4 checks passed/).waitFor();
+  await page.reload();
+  await page.getByText(/All 4 checks passed/).waitFor();
+  await go(page, '/passport/');
+  const portfolio = page.locator('#ksPortfolio');
+  const packetButton = '[data-portfolio-export="json"]';
+  const previewPacket = portfolio.getByRole('region', { name: 'Portfolio export preview' });
+  const confirm = portfolio.getByRole('checkbox', { name: /I reviewed the preview/ });
+  assert.ok(await portfolio.locator(packetButton).isDisabled());
+  assert.doesNotMatch(await previewPacket.innerText(), /case:|VEX|newer note/i);
+  await portfolio.getByText(/Choose from \d+ saved items/).click();
+  await portfolio.getByRole('checkbox', { name: /shared caches.*Learner-authored case note/ }).check();
+  assert.match(await previewPacket.innerText(), /newer note from second tab/);
+  const share = portfolio.getByRole('textbox', { name: /Shareable copy of/ });
+  const edited = 'Confirmed filter\n~~~~\n<img src=x onerror=alert(1)>\n';
+  await share.fill(edited);
+  await portfolio.getByRole('checkbox', { name: /VEX.*Local fixture passed/ }).check();
+  await portfolio.getByText('Add your own artifact', { exact: true }).click();
+  await portfolio.getByLabel('Artifact type').selectOption('Threat model');
+  await portfolio.getByLabel('Artifact text').fill('Trust boundary: sign-in service');
+  await confirm.check();
+  assert.ok(await portfolio.locator(packetButton).isEnabled());
+  await portfolio.getByLabel('Artifact text').fill('Trust boundary: recovery service');
+  assert.ok(await portfolio.locator(packetButton).isDisabled());
+  await confirm.check();
+  const json = JSON.parse((await download(page, packetButton)).text);
+  assert.deepEqual(json.entries.map(entry => [entry.id, entry.evidence]), [
+    [`writeup.${slug}`, 'Learner-authored case note'],
+    ['practice.vex-evidence-review', 'Local fixture passed'],
+    ['artifact', 'Learner-supplied artifact']
+  ]);
+  assert.equal(json.entries[0].text, edited.trim());
+  assert.equal(json.entries[2].text, 'Trust boundary: recovery service');
+  assert.doesNotMatch(JSON.stringify(json), /newer note|Navigation flush|risk-triage/);
+  const previewText = await previewPacket.innerText();
+  const markdown = await marked((await download(page, '[data-portfolio-export="md"]')).text);
+  const html = (await download(page, '[data-portfolio-export="html"]')).text;
+  for (const exported of [markdown, html]) {
+    const parsed = await page.evaluate(content => {
+      const doc = new DOMParser().parseFromString(content, 'text/html');
+      return { text: doc.body.textContent, active: doc.querySelectorAll('img,script,iframe').length };
+    }, exported);
+    assert.ok(parsed.text.includes(edited.trim()));
+    assert.equal(parsed.active, 0);
+    assert.doesNotMatch(parsed.text, /newer note|Navigation flush|risk-triage/);
+  }
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.locator('[data-portfolio-export="print"]').click();
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('#app').isVisible(), false);
+  assert.equal(await page.locator('.ks-print-draft').innerText(), previewText);
+  assert.equal((await page.pdf()).toString('ascii', 0, 4), '%PDF');
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await page.emulateMedia({ media: 'screen' });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  const record = JSON.parse((await download(page, '#ksPassportJson')).text);
+  assert.equal(record.entries.find(entry => entry.id === 'practice.vex-evidence-review').level, 'auto-verified');
+  assert.match((await download(page, '#ksPassportDownload')).text, /auto-verified: Review a VEX statement/);
+  await page.reload();
+  assert.ok(await portfolio.locator(packetButton).isDisabled());
+  await go(page, article);
+  assert.equal(await page.getByLabel('Observed behavior').inputValue(), 'newer note from second tab');
+  await go(page, '/practice/vex-evidence-review/');
+  await page.getByRole('button', { name: 'Reset this lab' }).click();
+  await page.getByText(/Run the checks before/).waitFor();
+  await go(page, '/certlab/security-plus/');
+  assert.match(await page.locator('[data-edition="SY0-801"]').innerText(), /Attacks · 24%/);
+  await page.getByLabel('Exam edition').selectOption('SY0-701');
+  assert.equal(await page.locator('[data-edition="SY0-801"]').isVisible(), false);
+  assert.match(await page.locator('[data-edition="SY0-701"]').innerText(), /Mitigations · 22%/);
+  const calendar = await download(page, '#ksDownloadCalendar');
+  assert.match(calendar.filename, /\.ics$/);
+  assert.match(calendar.text, /DTSTART;VALUE=DATE:\d{8}/);
+  assert.equal(calendar.text.match(/BEGIN:VEVENT/g).length, await page.locator('#ksPlan .ks-days time').count());
+  await go(page, '/certlab/sc-200/');
+  const objectiveGroups = page.locator('section[aria-labelledby="ks-objective-groups"]');
+  await objectiveGroups.waitFor();
+  assert.equal(await objectiveGroups.locator('tbody tr').count(), 9);
+  await objectiveGroups.getByRole('link', { name: 'Write the sign-in hunt query' }).click();
+  const queryText = page.getByRole('textbox', { name: 'Query', exact: true });
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/1 of 3 checks match/).waitFor();
+  const query = 'SignIns | where Device == "New" and Result == "Success" | project Id, Device';
+  await queryText.fill(query);
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/All 3 checks passed/).waitFor();
+  assert.deepEqual(await page.getByRole('table', { name: 'Query results' }).locator('tbody tr td:first-child').allInnerTexts(), ['A03', 'A06']);
+  await page.reload();
+  assert.equal(await queryText.inputValue(), query);
+  await page.getByRole('link', { name: 'Read the hunt and handoff writeup' }).click();
+  await page.getByRole('heading', { name: 'Write a private case note' }).waitFor();
+  await go(page, '/practice/evidence-handoff/');
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/0 of 4 checks match/).waitFor();
+  for (const [name, value] of Object.entries({ observation: 'narrow', confidence: 'unknown', verification: 'paired', sharing: 'references' })) {
+    await page.locator(`#ksPractice select[name="${name}"]`).selectOption(value);
+  }
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/All 4 checks passed/).waitFor();
+  assert.deepEqual(errors, []);
+  console.log('PASS: Research Vault, draft handling, cache/triage/VEX labs, selective portfolio exports with redaction, skill record exports, edition views, calendar, and both new certification-linked labs.');
+} finally { await browser.close(); }

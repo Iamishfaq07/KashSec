@@ -145,7 +145,9 @@ try {
   await updatePage.goto(BASE + '/');
   await updatePage.evaluate(()=>navigator.serviceWorker.dispatchEvent(new Event('controllerchange')));
   check(updateDocuments === 1, 'background worker changes do not refresh active work');
+  await updatePage.locator('.toast-btn').waitFor();
   await updatePage.evaluate(()=>showUpdateToast(window.__updateReg));
+  check(await updatePage.locator('.toast-btn').count() === 1, 'a waiting worker on page load exposes exactly one prompt');
   const reloaded = updatePage.waitForEvent('load');
   await updatePage.locator('.toast-btn').click();
   await reloaded;

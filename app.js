@@ -276,13 +276,30 @@ function parseSearchIndex(source, expectedName){
     row.n.length<=40 && row.pt.length<=600 && row.t.length<=600 && row.b.length<=3000)) throw new Error('Invalid search rows');
   return rows;
 }
+function parseAcademyDiscovery(source){
+  if(typeof source !== 'string' || source.length > 256000) throw Error('Invalid academy discovery data');
+  const rows = JSON.parse(source);
+  const seen = new Set();
+  if(!Array.isArray(rows) || !rows.length || rows.length > 1000) throw Error('Invalid academy discovery rows');
+  for(const row of rows){
+    if(!row || Object.keys(row).length !== 4 ||
+       typeof row.title !== 'string' || !row.title.trim() || row.title.length > 300 ||
+       typeof row.desc !== 'string' || row.desc.length > 1500 ||
+       !['Certification prep','Research','Practice fixture','Skill','Case desk','Expert Lab'].includes(row.context) ||
+       typeof row.url !== 'string' || !/^#\/(certlab|research|practice|skills|cybercity|expert-labs)\/[a-z0-9.-]{1,100}$/.test(row.url) ||
+       seen.has(row.url)) throw Error('Invalid academy discovery row');
+    seen.add(row.url);
+  }
+  return rows;
+}
 async function fetchSearchIndex(src,name){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),12000);
   try{
     const response=await fetch(src,{signal:controller.signal});
     if(!response.ok || /text\/html/i.test(response.headers.get('content-type')||'')) throw new Error('Search index unavailable');
-    const rows=parseSearchIndex(await response.text(),name);
+    const text=await response.text();
+    const rows=name === 'ACADEMY_DISCOVERY' ? parseAcademyDiscovery(text) : parseSearchIndex(text,name);
     if(controller.signal.aborted) throw new Error('Search index timed out');
     return rows;
   }finally{clearTimeout(timer);}
@@ -372,6 +389,7 @@ function showToast(text){
 
 function showUpdateToast(reg){
   const host = pwaToastHost();
+  if(host.querySelector('.toast-action')) return;
   const el = document.createElement('div');
   el.className = 'toast toast-action';
   el.innerHTML = `<span class="toast-ico">⟳</span><div><div class="toast-t">Update available</div><div class="toast-d">A newer version of KashSec is ready.</div></div><button class="toast-btn" type="button">Refresh</button>`;
@@ -396,7 +414,8 @@ if(serviceWorker){
     window.location.reload();
   });
   window.addEventListener('load', ()=>{
-    serviceWorker.register('sw.js').then(reg=>{
+    serviceWorker.register('/sw.js').then(reg=>{
+      if (reg.waiting && serviceWorker.controller) showUpdateToast(reg);
       reg.addEventListener('updatefound', ()=>{
         const worker = reg.installing;
         if(!worker) return;
@@ -2758,12 +2777,13 @@ let currentPathPackAbort = null;
 const lessonFallbacks = new Map();
 let currentLabMessageController = null;
 let currentExpertCleanup = null;
+let currentStudioFlush = null;
 let currentCvssWorker = null;
 
 // Flush the debounce before navigation, backgrounding, or a page refresh.
-window.addEventListener('pagehide', ()=>{currentLessonNotesFlush?.();currentReaderFlush?.();currentInvestigationFlush?.();});
+window.addEventListener('pagehide', ()=>{currentLessonNotesFlush?.();currentReaderFlush?.();currentInvestigationFlush?.();currentStudioFlush?.();});
 document.addEventListener('visibilitychange', ()=>{
-  if(document.visibilityState === 'hidden'){currentLessonNotesFlush?.();currentReaderFlush?.();currentInvestigationFlush?.();}
+  if(document.visibilityState === 'hidden'){currentLessonNotesFlush?.();currentReaderFlush?.();currentInvestigationFlush?.();currentStudioFlush?.();}
 });
 
 function renderStudio(hash){
@@ -2772,7 +2792,8 @@ function renderStudio(hash){
   import('/studio/ui.js').then(mod=>{
     if(generation !== renderGeneration) return;
     mod.renderStudio(app, hash);
-    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js']){
+    currentStudioFlush = mod.flushStudioDraft;
+    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js','portfolio-share.js']){
       cacheOpenedAsset('studio/' + file);
     }
     const canonical = publicCanonicalUrl(activeRoute());
@@ -2787,6 +2808,8 @@ function renderStudio(hash){
 }
 
 function route(){
+  currentStudioFlush?.();
+  currentStudioFlush = null;
   currentExpertCleanup?.();
   currentExpertCleanup = null;
   currentPathPackAbort?.();
@@ -2874,12 +2897,8 @@ function route(){
   else if(hash === '#/certificate') renderCertificate();
   else if(hash === '#/search' || hash.startsWith('#/search?')){
     const qs = hash.indexOf('?');
-    let q = '';
-    if(qs > -1){
-      const params = new URLSearchParams(hash.slice(qs+1));
-      q = params.get('q') || '';
-    }
-    renderSearchPage(q);
+    const params = new URLSearchParams(qs < 0 ? '' : hash.slice(qs + 1));
+    renderSearchPage(params.get('q') || '', params.get('type') || '');
   }
   else if(hash === '#/tasks') renderTasksPage(null);
   else if(hash.startsWith('#/tasks/')) renderTasksPage(hash.slice(8));
@@ -5038,6 +5057,7 @@ function renderPathOverview(pathId){
           <p id="offlinePathStatus" class="tool-note" role="status" aria-live="polite"></p>
         </div>
         ${pathGuideHTML(p)}
+        <p><a href="#/skills/path/${p.id}">Skills and practice for this path</a></p>
         <h2 class="path-lessons-heading" id="pathLessonsHeading">All ${p.subs.length} lessons</h2>
         <div class="sublesson-grid" aria-labelledby="pathLessonsHeading">
           ${p.subs.map((s,i)=>`
@@ -7031,15 +7051,19 @@ const LEGAL = {
         'Nothing here is sold, and nothing is shared with anyone beyond the specific services named below.'
       ]},
       {h:'What is stored on your device', p:[
-        'Expert Labs stores self-check answers and report drafts in <code>kashsec_expert_labs_v1</code>. Studio stores certification plans, skill marks, practice and notes in <code>kashsec_studio_v1</code>. These two records stay on this device unless you download and move a copy. Account sync covers course progress only.',
+        'Expert Labs stores self-check answers and report drafts in <code>kashsec_expert_labs_v1</code>. Studio stores certification plans, skill marks, practice and notes in <code>kashsec_studio_v1</code>. These records stay on this device. You can export a copy or choose separate text for an unlisted portfolio. Account sync covers course progress.',
         'A full learner backup contains the active course record, saved Studio work and Expert Labs drafts. You can also download each separately. Backup files are unencrypted and may contain notes. KashSec reads them locally and restores the section you choose. If you use account sync, restored course progress can sync to your account.',
         'KashSec progress normally uses one browser-storage entry, <code>kashsec_state_v1</code>. It holds your lesson progress, quiz and exam results, practice-task answers, flashcard scheduling, notes you have written, lessons you have rated, your streak, study-plan settings, starting-route preferences, investigation decisions and analyst notes, playground completion, and display settings. Playground messages and experiment settings are not saved or synced. If this record becomes unreadable, KashSec tries to keep an untouched second local entry, <code>kashsec_state_recovery_v1</code>, so you can download the original data. Clearing this site\'s storage deletes both entries.',
         'This is stored by your browser, on your device. Without an account it is never transmitted anywhere, and it is not readable by this site\'s author or anyone else. Clearing this site’s storage erases its learning records and recovery copies. Export a copy first if you need one.'
       ]},
       {h:'If you create an account (optional)', p:[
-        'Accounts are optional and exist for one reason: using the site on more than one device. Sign-in is by a one-time link sent to your email address, or through Google. Authentication and storage are handled by Supabase, a third-party database service.',
+        'Accounts are optional. They enable progress sync and portfolio publishing where available. Sign-in is by a one-time link sent to your email address, or through Google. Authentication and storage are handled by Supabase, a third-party database service.',
         'With an account, the following is stored on Supabase\'s servers: your email address, held for authentication; the progress record described above; your lesson ratings, if you rate any lessons; and — only if you separately opt in to the public leaderboard — a display name of your choosing and a count of lessons completed. The leaderboard is off unless you turn it on, and turning it off removes your row.',
-        'You can export everything from the progress page at any time, and deleting your account deletes the stored record.'
+        'You can export your progress and delete your cloud account through the account menu where available. The contact page also accepts deletion requests. Deleting your account removes its saved progress and public portfolio snapshot.'
+      ]},
+      {h:'Optional portfolio publishing', p:[
+        'The Skill Record lets you preview a separate public alias, selected evidence text and an optional repository link. Publishing stores that snapshot in Supabase. Anyone with the unlisted link can see it. Course progress and private Studio drafts stay out of the snapshot unless you deliberately include selected text.',
+        'Revoke the link from the Skill Record to remove the online snapshot. Other people may keep copies. If you report a snapshot while signed in, Supabase stores the category and your account ID for moderation.'
       ]},
       {h:'Analytics', p:[
         'The site is served by Cloudflare. Cloudflare Web Analytics counts page views and measures how fast pages load, without cookies and without tracking you across other sites. It is used in aggregate to see which lessons people read and which pages are slow. It is not used to build a profile of you and is not tied to an account.',
@@ -7051,7 +7075,7 @@ const LEGAL = {
         'You can control this directly at Google\'s <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>, and opt out of personalised advertising there or at <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">aboutads.info</a>. In the EU and UK, a consent prompt is shown before any personalised advertising cookie is set.'
       ]},
       {h:'What this site does not do', p:[
-        'There is no tracking pixel, no session recording, no heatmap tool, no fingerprinting script, and no advertising network other than the one named above. Your notes, your answers and your search queries are never transmitted to the author. Nothing is sold or licensed to a data broker.',
+        'There is no tracking pixel, no session recording, no heatmap tool, no fingerprinting script, and no advertising network other than the one named above. Private course work follows the storage and sync options above. Search queries and tool input stay in your browser. Nothing is sold or licensed to a data broker.',
         'The security tools on this site process everything in your browser. Text you paste into an encoder, a hash identifier or a header analyser is not uploaded anywhere.'
       ]},
       {h:'Links to other sites', p:[
@@ -7061,7 +7085,7 @@ const LEGAL = {
         'This site is not directed at children under 13 and no account should be created by one. Nothing here is knowingly collected from a child.'
       ]},
       {h:'Your choices', p:[
-        'You can use the site without an account; your learning progress then stays in your browser, while page analytics and any advertising still operate as described above. Delete local progress by clearing site storage in your browser settings. Export or delete an account and its data from the progress page. Opt out of personalised advertising with the links above. The lessons and tools work if third-party analytics are blocked.'
+        'You can use the site without an account; your learning progress then stays in your browser, while page analytics and any advertising still operate as described above. Delete local progress by clearing site storage in your browser settings. Export progress from the progress page, revoke portfolio links from the Skill Record, or request account deletion from the contact page. Opt out of personalised advertising with the links above. The lessons and tools work if third-party analytics are blocked.'
       ]},
       {h:'Changes and contact', p:[
         'If what the site collects changes, this page changes in the same update, and the date at the top moves. Questions about any of it go through the <a href="#/contact">contact page</a>.'
@@ -8223,7 +8247,7 @@ const LESSON_CHECKS = {
     options:['Exposure, reachability, exploitation evidence, and business impact','Only the alphabetical order of the package names','Only which scanner reported the most findings','Whether the finding has a longer description'],
     correct:0,
     explain:'A severity score is one input. Actual exposure, reachable vulnerable behavior, active exploitation, and impact make prioritization more useful.',
-    review:'CVSS alone is genuinely insufficient for prioritization'
+    review:'Identify what each signal measures'
   },
   '22-devsecops-appsec/security-champions-programs': {
     q:'What makes a security champions program useful to a development team?',
@@ -17131,8 +17155,9 @@ function renderProgressHub(){
         <div class="hub-section" data-reveal style="--i:1">
           <div class="hub-section-head"><h2 class="hub-h">${hubIco('cloud')}Sync</h2></div>
           ${SupabaseSync.isSignedIn()
-            ? `<div class="hub-list-item" style="cursor:default"><div><div class="hli-t">Signed in as ${escapeHtml(SupabaseSync.userEmail()||'')}</div><div class="hli-d">Progress syncs automatically</div></div><button class="btn-ghost sm" id="hubSignOutBtn" type="button">Sign out</button></div>`
+            ? `<div class="hub-list-item" style="cursor:default"><div><div class="hli-t">Signed in as ${escapeHtml(SupabaseSync.userEmail()||'')}</div><div class="hli-d">${SupabaseSync.progressSyncBlocked?.() ? 'Sync is paused for this browser record. Use a separate browser profile for this account.' : 'Progress syncs automatically'}</div></div><button class="btn-ghost sm" id="hubSignOutBtn" type="button">Sign out</button></div>`
             : `<div class="hub-list-item" style="cursor:default"><div><div class="hli-t">Not signed in</div><div class="hli-d">Sign in to back up and sync across devices</div></div><button class="btn-amber sm" id="hubSignInBtn" type="button">Sign in →</button></div>`}
+          ${SupabaseSync.isSignedIn() ? '<p><button class="btn-ghost sm" id="hubManageAccountBtn" type="button">Manage cloud account</button></p>' : ''}
         </div>
       ` : ''}
 
@@ -17587,6 +17612,7 @@ function renderProgressHub(){
   });
 
   document.getElementById('hubSignInBtn')?.addEventListener('click', openAuth);
+  document.getElementById('hubManageAccountBtn')?.addEventListener('click', openAuth);
   document.getElementById('hubSignOutBtn')?.addEventListener('click', async ()=>{
     const genAtClick = renderGeneration;
     await SupabaseSync.signOut();
@@ -17803,6 +17829,19 @@ PATHS.forEach(p=>{
   });
 });
 
+const SEARCH_FACETS = new Map([
+  ['path', 'Paths'], ['lesson', 'Lessons'], ['lab', 'Labs and exercises'], ['tool', 'Tools'],
+  ['cert', 'Credentials and prep'], ['research', 'Research'], ['skill', 'Skills']
+]);
+const DISCOVERY_SECTIONS = new Map([
+  ['labs', 'lab'], ['practice', 'lab'], ['expert-labs', 'lab'], ['cybercity', 'lab'],
+  ['tools', 'tool'], ['certs', 'cert'], ['certlab', 'cert'], ['research', 'research'], ['skills', 'skill']
+]);
+
+function searchFacet(item){
+  return DISCOVERY_SECTIONS.get(item.url?.split('/')[1]) || item.type;
+}
+
 let searchOverlay = null, searchActiveIndex = -1, searchCurrentResults = [];
 
 function buildSearchOverlay(){
@@ -17892,8 +17931,9 @@ function getCommands(){
    bookmarked, shared or reopened — and left the site with no search URL to
    put behind schema.org's SearchAction. This is the same matcher rendered
    as a page. */
-function renderSearchPage(rawQuery){
+function renderSearchPage(rawQuery, rawFacet){
   const q = (rawQuery || '').trim();
+  const facet = SEARCH_FACETS.has(rawFacet) ? rawFacet : '';
   document.title = q ? `${q} — search · KashSec Academy` : 'Search · KashSec Academy';
 
   app.innerHTML = `
@@ -17904,6 +17944,10 @@ function renderSearchPage(rawQuery){
         <input class="searchpage-input" id="searchPageInput" type="search" name="q"
           value="${escapeHtml(q)}" placeholder="Search ${totalSubLessons()} lessons, tools and labs…"
           autocomplete="off" spellcheck="false" aria-label="Search the course">
+        <label class="searchpage-filter">Activity type <select id="searchPageFacet" name="type">
+          <option value="">All activities</option>
+          ${[...SEARCH_FACETS].map(([id, label])=>`<option value="${id}"${facet===id?' selected':''}>${label}</option>`).join('')}
+        </select></label>
         <button class="btn-amber" type="submit">Search</button>
       </form>
       <div id="searchPageStatus" role="status" aria-live="polite"></div>
@@ -17911,37 +17955,55 @@ function renderSearchPage(rawQuery){
     </section>`;
   const status = document.getElementById('searchPageStatus');
   const hits = document.getElementById('searchPageResults');
+  const wantsLessonText = q.length >= 2 && (!facet || facet === 'lesson');
+  const wantsAcademy = Boolean((q.length >= 2 || facet) && (!facet || ['cert','lab','skill','research'].includes(facet)));
+  function requestSources(retry = false){
+    if(wantsLessonText) loadSearchBodies(retry);
+    else if(wantsAcademy) loadAcademyDiscovery(retry);
+  }
   function paint(){
     // Update only the result region owned by this route. Leave typed drafts,
     // selection, and focus in the form intact when a body tier arrives.
     if(!hits.isConnected) return;
-    const results = q ? searchAll(q).filter(r=>!r.run) : [];
-    status.innerHTML = !q ? '<p class="sec-sub">Search lessons, paths, tools and labs, or press Ctrl+K for quick actions.</p>' :
-      `<p class="sec-sub">${results.length ? `${results.length} result${results.length===1?'':'s'}` : 'No matches'}</p>` + searchStatus(q);
+    const results = q || facet ? searchAll(q, facet, true) : [];
+    status.innerHTML = !q && !facet ? '<p class="sec-sub">Choose an activity type to browse, or search the catalog.</p>' :
+      `<p class="sec-sub">${results.length ? `${results.length} result${results.length===1?'':'s'}` : 'No matches'}</p>` +
+      (wantsLessonText ? searchStatus(q) : wantsAcademy && academyDiscoveryFailed ?
+        '<p class="search-hint">Some activity results are unavailable. <button type="button" data-search-retry>Retry academy search</button></p>' :
+        wantsAcademy && academyDiscoveryPromise ? '<p class="search-hint">Loading activities…</p>' : '');
+
     hits.innerHTML = results.map(r=>`
       <a class="searchpage-hit" href="${r.url}">
         <div class="sr-path">${escapeHtml(r.context || r.ctx || '')}${r._body ? ' · in lesson text' : ''}</div>
         <div class="sr-title">${highlightMatch(r.title, q)}</div>
         <div class="sr-desc">${highlightMatch(r.desc || '', q)}</div>
-      </a>`).join('') || (q ? `<p class="search-empty">Nothing matched “${escapeHtml(q)}”. Try a shorter or more general term.</p>` : '');
+      </a>`).join('') || (q || facet ? `<p class="search-empty">${q ? `Nothing matched “${escapeHtml(q)}”.` : 'No matches in this view.'} Try another activity type or search term.</p>` :
+      '<div class="ks-filters"><a href="#/start">Find a starting point</a><a href="#/skills">Explore skills</a><a href="#/certlab">Open certification prep</a></div>');
   }
   document.getElementById('searchPageForm').addEventListener('submit', e=>{
     e.preventDefault();
-    const value = document.getElementById('searchPageInput').value.trim();
-    location.hash = value ? `#/search?q=${encodeURIComponent(value)}` : '#/search';
+    const data = new FormData(e.currentTarget);
+    const params = new URLSearchParams();
+    const term = String(data.get('q') || '').trim();
+    const type = data.get('type');
+    if(term) params.set('q',term);
+    if(SEARCH_FACETS.has(type)) params.set('type',type);
+    navigateTo(params.size ? '#/search?' + params.toString() : '#/search');
   });
-  status.addEventListener('click', e=>{if(e.target.closest('[data-search-retry]')){ document.getElementById('searchPageInput').focus(); loadSearchBodies(true); }});
+  status.addEventListener('click', e=>{if(e.target.closest('[data-search-retry]')){ document.getElementById('searchPageInput').focus(); requestSources(true); paint(); }});
   refreshSearchPage = paint;
+  requestSources();
   paint();
-  if(q.length >= 2) loadSearchBodies();
 }
 
 /* The matcher behind both the overlay and the page. Extracted so the two
    can never drift apart. */
-function searchAll(q){
+function searchAll(q, facet = '', pageOnly = false){
   const ql = q.trim().toLowerCase();
-  if(!ql) return [];
-  const titleHits = SEARCH_INDEX
+  if(!ql && !facet) return [];
+  const credentials = pageOnly ? CERTS.map(cert=>({type:'cert', title:cert.name, desc:cert.desc,
+    url:'#/certs/' + cert.id, context:cert.org})) : [];
+  const titleHits = SEARCH_INDEX.concat(academyDiscovery, credentials)
     .map(item=>{
       const t = item.title.toLowerCase(), d = item.desc.toLowerCase();
       let score = -1;
@@ -17954,7 +18016,7 @@ function searchAll(q){
   const matchedUrls = new Set(titleHits.map(r=>r.url));
   const bodyHits = [];
   const bodies = searchBodies();
-  if(bodies && ql.length >= 2){
+  if(bodies && ql.length >= 2 && (!facet || facet === 'lesson')){
     for(const c of bodies){
       const url = `#/lesson/${c.p}/${c.s}`;
       if(matchedUrls.has(url)) continue;
@@ -17969,7 +18031,14 @@ function searchAll(q){
     const title = c.title.toLowerCase();
     return {...c, score:title.startsWith(ql)||title.replace(/^(tool|lab): /,'').startsWith(ql)?95:c.keywords.includes(ql)?60:-1};
   }).filter(c=>c.score>=0);
-  return commands.concat(titleHits,bodyHits).sort((a,b)=>b.score-a.score).slice(0,60);
+  const sorted = commands.concat(titleHits,bodyHits).sort((a,b)=>b.score-a.score);
+  if(!pageOnly) return sorted.slice(0,60);
+  const seen = new Set();
+  return sorted.filter(item=>{
+    if(item.run || seen.has(item.url) || (facet && searchFacet(item) !== facet)) return false;
+    seen.add(item.url);
+    return true;
+  }).slice(0,60);
 }
 
 function runSearch(q, preserveSelection = false){
@@ -18071,9 +18140,22 @@ function openSearch(){
    re-runs the query so results appear immediately, then pulls the full
    index in behind it and re-runs once more. */
 let searchLoadState = 'idle', searchLoadPromise = null, refreshSearchPage = null;
+let academyDiscovery = [], academyDiscoveryPromise = null, academyDiscoveryFailed = false;
+
+function loadAcademyDiscovery(retry){
+  if(academyDiscovery.length || academyDiscoveryPromise || (academyDiscoveryFailed && !retry)) return;
+  academyDiscoveryFailed = false;
+  academyDiscoveryPromise = fetchSearchIndex('/studio/discovery.json', 'ACADEMY_DISCOVERY')
+    .then(rows => { academyDiscovery = rows.map(row => ({...row, type:'academy'})); })
+    .catch(() => { academyDiscoveryFailed = true; })
+    .finally(() => { academyDiscoveryPromise = null; refreshSearchViews(); });
+}
+
 function searchStatus(q){
   if(q.length < 2) return q ? '<p class="search-hint">Type at least two characters to search inside lessons.</p>' : '';
-  if(searchLoadState === 'ready') return '';
+  if(searchLoadState === 'ready'){
+    return academyDiscoveryFailed ? '<p class="search-hint">Research, Studio and certification results are unavailable. <button type="button" data-search-retry>Retry academy search</button></p>' : '';
+  }
   if(searchLoadState === 'error' || searchLoadState === 'partial'){
     return `<p class="search-hint">${searchBodies() ? 'Showing titles and a preview of lesson text.' : 'Showing titles, tools and labs.'} Full lesson search is unavailable. <button type="button" data-search-retry>Retry lesson search</button></p>`;
   }
@@ -18084,6 +18166,7 @@ function refreshSearchViews(){
   if(searchOverlay?.classList.contains('open')) runSearch(document.getElementById('searchInput').value, true);
 }
 function loadSearchBodies(retry = false){
+  loadAcademyDiscovery(retry);
   if(searchLoadPromise || searchLoadState === 'ready' || (!retry && searchLoadState !== 'idle')) return;
   searchLoadState = 'loading';
   refreshSearchViews();
@@ -18239,17 +18322,55 @@ function paintAuthSignedOut(){
 }
 
 function paintAuthSignedIn(){
+  const accountId = SupabaseSync.currentUser?.id;
   const body = document.getElementById('authBody');
   body.innerHTML = `
     <div class="sec-eyebrow">Signed in</div>
     <h3 class="auth-title" style="word-break:break-all">${escapeHtml(SupabaseSync.userEmail()||'')}</h3>
-    <p class="auth-sub">Your progress syncs automatically in the background.</p>
+    <p class="auth-sub">${SupabaseSync.progressSyncBlocked?.() ? 'This browser record is linked to another account or storage is unavailable. Sync is paused. Use a separate browser profile for this account.' : 'Your progress syncs automatically in the background.'}</p>
     <button class="btn-ghost auth-google" id="signOutBtn" type="button">Sign out</button>
+    <details class="auth-delete">
+      <summary>Delete my cloud account</summary>
+      <p>This permanently removes this account’s synced progress, feedback and published portfolio. Drafts and progress saved on this device stay here. Sign in again if your session is more than 10 minutes old.</p>
+      <form id="accountDeleteForm">
+        <label>Type DELETE to confirm <input name="confirmation" autocomplete="off" required maxlength="6"></label>
+        <button class="btn-ghost sm" type="submit">Permanently delete cloud account</button>
+        <p id="accountDeleteStatus" role="status"></p>
+      </form>
+    </details>
   `;
   document.getElementById('signOutBtn').addEventListener('click', async ()=>{
     await SupabaseSync.signOut();
     closeAuth();
   });
+  document.getElementById('accountDeleteForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('button');
+    const status = form.querySelector('[role="status"]');
+    const confirmation = new FormData(form).get('confirmation');
+    if (confirmation !== 'DELETE') {
+      status.textContent = 'Type DELETE exactly to confirm.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Deleting your cloud account…';
+    try {
+      await SupabaseSync.deleteAccount(confirmation, accountId);
+      closeAuth();
+      if (activeRoute() === '#/progress') {
+        renderProgressHub();
+        afterRender();
+      }
+      showToast('Cloud account deleted. Your local progress is still on this device.');
+    } catch (error) {
+      button.disabled = false;
+      status.textContent = error.code === '42501' || error.code === 'signed-out'
+        ? 'Sign out and sign in again before confirming deletion.'
+        : 'Deletion could not be confirmed. Check your connection or contact KashSec.';
+    }
+  });
+
 }
 
 function openAuth(){
@@ -18282,12 +18403,18 @@ if(typeof SupabaseSync !== 'undefined' && SupabaseSync.CONFIGURED){
   // before it reports the session. A restored session on a canonical page
   // (which normally has no hash) must keep the reader's chosen destination.
   const authCallbackUrl = SupabaseSync.isAuthCallbackUrl() ? new URL(location.href) : null;
-  let handledInitialSignIn = false;
+  let handledAccount = null;
+  let activeAuthUpdate = 0;
   SupabaseSync.onAuthChange(async (user)=>{
     updateAccountNav(user);
-    if(user && !handledInitialSignIn){
-      handledInitialSignIn = true;
-      STATE = normalizeState(await SupabaseSync.pullAndMerge(STATE)).state;
+    const account = user?.id || null;
+    if (account === handledAccount) return;
+    handledAccount = account;
+    const attempt = ++activeAuthUpdate;
+    if(user){
+      const merged = await SupabaseSync.pullAndMerge(STATE);
+      if (attempt !== activeAuthUpdate) return;
+      STATE = normalizeState(merged).state;
       try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
       refreshProgressRing();
       if(authCallbackUrl && location.pathname === authCallbackUrl.pathname &&
@@ -18325,7 +18452,6 @@ if(typeof SupabaseSync !== 'undefined' && SupabaseSync.CONFIGURED){
       currentReviewRefresh?.();
       if(authOverlay && authOverlay.classList.contains('open')) closeAuth();
     }
-    if(!user) handledInitialSignIn = false;
   });
   SupabaseSync.init();
 } else {

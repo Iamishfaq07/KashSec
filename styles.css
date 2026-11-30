@@ -2844,7 +2844,24 @@ label.tool-note{display:block}
 .ks-study-days{border:0;padding:0;margin:.75rem 0;display:flex;flex-wrap:wrap;gap:.25rem .75rem}
 .ks-study-days label{display:flex;align-items:center;gap:.4rem;margin:0;min-height:44px}
 .ks-study-days input{width:auto}
+.ks-catch-up-days{margin-block:.75rem}
+#ksCatchUp summary{cursor:pointer;min-height:44px;padding-block:.65rem}
+#ksCatchUpSchedule[hidden]{display:none}
 #ksPractice button,#ksPlan button{min-height:44px}
+.ks-card .ks-inline-check{display:flex;align-items:center;gap:.5rem;min-height:44px}
+.ks-inline-check input{width:auto}
+.ks-portfolio-item{border-bottom:1px solid var(--line)}
+#ksPortfolio details{margin-block:.75rem}
+#ksPortfolio summary{cursor:pointer;min-height:44px;padding-block:.65rem}
+#ksPortfolioPreview{max-height:22rem;overflow:auto}
+#ksPortfolio button:disabled{opacity:.6;cursor:default}
+.ks-writeup{margin-top:1rem}
+.ks-writeup textarea{max-height:35rem}
+.ks-print-draft{display:none}
+@media print{
+  body.ks-printing-draft > *{display:none!important}
+  body.ks-printing-draft > .ks-print-draft{display:block!important;visibility:visible;white-space:pre-wrap;overflow-wrap:anywhere;color:#111;background:#fff;font:11pt/1.5 sans-serif}
+}
 .ks-card textarea{resize:vertical}
 .ks-gaps{list-style:none;padding:0;margin:0;display:grid;gap:.85rem}
 .ks-gaps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .75rem;align-items:baseline}
@@ -3118,3 +3135,11 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .cr-coding[data-coding="heavy"]{color:#B4472E}
 :root:not([data-theme="light"]) .cr-coding[data-coding="heavy"]{color:#F08A6E}
 .cg-plan-progress{margin:0 0 .8rem}
+
+.searchpage-filter{display:grid;gap:.2rem;align-self:end;font-size:.85rem;color:var(--muted)}
+.searchpage-filter select{font:inherit;min-height:44px;padding:.45rem .65rem;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:.55rem}
+
+.auth-delete{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.auth-delete summary{cursor:pointer}
+.auth-delete label{display:grid;gap:.35rem;margin:.65rem 0}
+.auth-delete input{padding:.55rem;font:inherit;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:.5rem}

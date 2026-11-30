@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 import { STUDIO_STORAGE_KEY, emptyStudioProgress } from '../studio/progress.js';
 
 const base = new URL(process.env.BASE || 'http://127.0.0.1:8000');
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const browser = process.env.KASH_BROWSER === 'firefox'
+  ? await firefox.launch()
+  : await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const courseKey = 'kashsec_state_v1';
 const expertKey = 'kashsec_expert_labs_v1';
 const course = { tourSeen: true, completed: { '03-linux/terminal-basics': 1700000000000 }, quizScores: {}, notes: { '03-linux/terminal-basics': 'Course note' } };

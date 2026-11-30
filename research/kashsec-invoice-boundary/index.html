@@ -125,11 +125,13 @@
 <p><b>Source:</b> KashSec · KashSec Academy · checked 2026-11-18</p><p><b>Level:</b> Core · about 15 minutes</p>
 <h2>What goes wrong</h2><p>Bob at Acme was logged in. A request asked for Birch invoice 42 and the service answered 200. Nothing in this case left KashSec. The company, invoices, and log lines are made up.</p>
 <h2>How to defend</h2><p>Read tenant and role from the server-side actor. Allow support only inside that tenant. Require the owner to match for everyone else.</p>
+<h2>Evidence</h2><p>The only evidence is the fixture in Fix &amp; Verify and the expert lab “Tenant isolation under pressure.” There is no external victim.</p>
+
 <h2>What to be careful about</h2><p>A real bug of this shape still needs the application’s session code, which this browser exercise does not include.</p>
 <h2>Check yourself</h2><p>Which two fields in the request are unsafe to trust for authorization?</p>
 <h2>Portfolio task</h2><p>Finish Fix &amp; Verify, save the note, and compare it with the downloadable expert-lab report.</p>
 <h2>Skills it supports</h2><ul><li><a href="/skills/web.authz.object-level/">Object-level authorization</a></li><li><a href="/skills/appsec.review.trust-boundary/">Review a trust boundary before patching</a></li></ul>
-<p>Original KashSec explanation. The incident is fictional.</p><p><a href="/cybercity/">Open the related exercise</a></p><p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p></article></div>
+<p>Original KashSec explanation. The incident is fictional.</p><p><a href="/#/fix-verify">Open the related exercise</a></p><p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

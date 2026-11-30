@@ -1,12 +1,13 @@
 /* Browser-local Studio backup contract. Version 1 is also the original storage
    format, so valid plans and results stay in place without a migration write. */
 import {
-  STUDIO_VERSION, CERT_TRACKS, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS,
+  STUDIO_VERSION, STUDY_PRESETS, CERT_TRACKS, certWorkspace, PENTEST_EXCHANGE, RESEARCH, SKILLS, SOC_EVENTS,
   HUNT_SOURCES, HUNT_TOKENS, TIMELINE_ITEMS, TRIAGE_LABELS,
   VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
   SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY
 } from './model.js';
 import { PRACTICE_LABS } from './practice.js';
+import { validWriteup, WRITEUP_COUNT_LIMIT } from './research.js';
 import { readBackupSection } from './learner-backup.js';
 
 export const STUDIO_STORAGE_KEY = 'kashsec_studio_v1';
@@ -22,7 +23,7 @@ export function emptyStudioProgress() {
       iam: { ...VULNERABLE_IAM_POLICY }, iamRan: false, agent: { ...VULNERABLE_AGENT_POLICY }, agentRan: false,
       timeline: {}, timelineRan: false
     },
-    practice: {}, studioMode: 'standard'
+    practice: {}, writeups: {}, studioMode: 'standard'
   };
 }
 
@@ -38,13 +39,24 @@ const date = value => {
 
 function savedPlan(plan, track) {
   const objectives = new Set(track.objectives.map(item => item.id));
-  const fields = ['trackId', 'minutesPerDay', 'weekdays', 'start', 'examDate', 'days', 'overflowsExam', 'totalMinutes'];
+  const fields = ['trackId', 'minutesPerDay', 'weekdays', 'start', 'examDate', 'days', 'overflowsExam', 'totalMinutes', 'completedDates', 'targetDays', 'goalDate', 'skippedObjectives'];
   if (!record(plan) || Object.keys(plan).some(key => !fields.includes(key)) ||
       plan.trackId !== track.id || !Number.isFinite(plan.minutesPerDay) || plan.minutesPerDay < 15 || plan.minutesPerDay > 180 ||
       !date(plan.start) || !(plan.examDate === '' || date(plan.examDate)) || !bool(plan.overflowsExam) ||
       !integer(plan.totalMinutes, 0, 14400) || !Array.isArray(plan.days) || plan.days.length > 960 ||
       (Object.hasOwn(plan, 'weekdays') && (!Array.isArray(plan.weekdays) || !integer(plan.weekdays.length, 1, 7) ||
         !plan.weekdays.every(day => integer(day, 0, 6))))) return false;
+  if ((Object.hasOwn(plan, 'targetDays') || Object.hasOwn(plan, 'goalDate')) &&
+      (!STUDY_PRESETS.includes(plan.targetDays) || !date(plan.goalDate))) return false;
+  if (Object.hasOwn(plan, 'skippedObjectives') &&
+      (!Array.isArray(plan.skippedObjectives) || new Set(plan.skippedObjectives).size !== plan.skippedObjectives.length ||
+       !plan.skippedObjectives.every(id => objectives.has(id)))) return false;
+  if (Object.hasOwn(plan, 'completedDates')) {
+    if (!Array.isArray(plan.completedDates) || plan.completedDates.length > plan.days.length) return false;
+    const scheduled = new Set(plan.days.map(day => day?.date));
+    if (new Set(plan.completedDates).size !== plan.completedDates.length ||
+        !plan.completedDates.every(day => date(day) && scheduled.has(day))) return false;
+  }
   return plan.days.every(day => record(day) &&
     Object.keys(day).every(key => ['date', 'minutes', 'objectiveIds', 'activities', 'overload'].includes(key)) &&
     date(day.date) && integer(day.minutes, 1, 1440) && Array.isArray(day.objectiveIds) &&
@@ -106,11 +118,12 @@ export function decodeStudioProgress(raw) {
   list('mastered', new Set(SKILLS.map(skill => skill.id)));
   list('researchRead', new Set(RESEARCH.map(item => item.id)));
   field(state, input, 'studioMode', mode => ['guided', 'standard', 'expert'].includes(mode));
-  const trackIds = CERT_TRACKS.map(track => track.id);
+  const workspaces = CERT_TRACKS.flatMap(track => [track, ...track.versions.map(version => certWorkspace(track, version.workspace || version.code))]);
+  const trackIds = workspaces.map(track => track.id);
   for (const key of ['plans', 'answers', 'objectiveStatus']) {
     if (!Object.hasOwn(input, key)) continue;
     const source = object(input[key], trackIds);
-    for (const track of CERT_TRACKS) {
+    for (const track of workspaces) {
       if (!Object.hasOwn(source, track.id)) continue;
       const entry = source[track.id];
       if (key === 'plans') {
@@ -153,10 +166,21 @@ export function decodeStudioProgress(raw) {
       const attempt = object(src[lab.id], ['ran', 'input']);
       const choices = new Map(lab.mode === 'choices'
         ? lab.items.map(item => [item.id, item.options.map(option => option[0])])
-        : lab.fields.map(item => [item.name, item.options.map(option => option[0])]));
-      const values = map(attempt.input, [...choices.keys()], (value, key) => choices.get(key).includes(value));
+        : lab.fields.map(item => [item.name, item.maxLength || item.options.map(option => option[0])]));
+      const values = map(attempt.input, [...choices.keys()], (value, key) => {
+        const rule = choices.get(key);
+        return typeof rule === 'number' ? typeof value === 'string' && value.length <= rule : rule.includes(value);
+      });
       if (Object.hasOwn(attempt, 'ran') && (!bool(attempt.ran) || (attempt.ran && Object.keys(values).length !== choices.size))) repaired = true;
       state.practice[lab.id] = { input: values, ran: attempt.ran === true && Object.keys(values).length === choices.size };
+    }
+  }
+  if (Object.hasOwn(input, 'writeups')) {
+    state.writeups = map(input.writeups, RESEARCH.map(item => item.id), validWriteup);
+    const entries = Object.entries(state.writeups);
+    if (entries.length > WRITEUP_COUNT_LIMIT) {
+      state.writeups = Object.fromEntries(entries.slice(0, WRITEUP_COUNT_LIMIT));
+      repaired = true;
     }
   }
   return { state, repaired, unsupported: false };
@@ -170,7 +194,7 @@ export function parseStudioBackup(text) {
   const data = readBackupSection(text, 'studio', STUDIO_BACKUP_LIMIT);
   if (!record(data) || data.format !== 'kashsec-studio-progress' || data.version !== 1 ||
       Object.keys(data).length !== 3 || !record(data.progress) ||
-      !Object.keys(emptyStudioProgress()).every(key => Object.hasOwn(data.progress, key))) throw Error('That file is not a supported Studio backup.');
+      !Object.keys(emptyStudioProgress()).every(key => key === 'writeups' || Object.hasOwn(data.progress, key))) throw Error('That file is not a supported Studio backup.');
   const result = decodeStudioProgress(JSON.stringify(data.progress));
   if (result.repaired || result.unsupported) throw Error('This backup contains unreadable Studio progress.');
   return result.state;

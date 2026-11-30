@@ -18,6 +18,7 @@ const SupabaseSync = (function(){
   const CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
   let client = null;
   let clientLoadPromise = null;
+  const COURSE_SYNC_OWNER = 'kashsec_course_sync_owner_v1';
   let currentUser = null;
   let pushTimer = null;
   const listeners = [];
@@ -42,8 +43,14 @@ const SupabaseSync = (function(){
           resolve(client);
         }catch(e){ reject(e); }
       };
-      s.onerror = ()=>reject(new Error('Failed to load the Supabase client library'));
+      s.onerror = ()=>{
+        s.remove();
+        reject(new Error('Failed to load the Supabase client library'));
+      };
       document.head.appendChild(s);
+    }).catch(error=>{
+      clientLoadPromise = null;
+      throw error;
     });
     return clientLoadPromise;
   }
@@ -63,6 +70,7 @@ const SupabaseSync = (function(){
       currentUser = session ? session.user : null;
       notify();
       sb.auth.onAuthStateChange((event, session)=>{
+        if (currentUser?.id !== session?.user?.id) clearTimeout(pushTimer);
         currentUser = session ? session.user : null;
         notify();
       });
@@ -96,6 +104,7 @@ const SupabaseSync = (function(){
 
   async function signOut(){
     if(!client) return;
+    clearTimeout(pushTimer);
     await client.auth.signOut();
     currentUser = null;
     notify();
@@ -192,43 +201,55 @@ const SupabaseSync = (function(){
     return merged;
   }
 
-  /* Called once right after sign-in: pulls whatever's stored for this
-     account, merges with local, pushes the merged result back up so
-     both sides converge, and returns the merged state for the app to
-     adopt locally. */
-  async function pullAndMerge(localState){
-    if(!CONFIGURED || !currentUser) return localState;
-    try{
+  function progressSyncBlocked() {
+    if (!currentUser) return false;
+    try {
+      const owner = localStorage.getItem(COURSE_SYNC_OWNER);
+      return Boolean(owner && owner !== currentUser.id);
+    } catch {
+      return true;
+    }
+  }
+
+  async function pullAndMerge(localState) {
+    const owner = currentUser?.id;
+    if (!CONFIGURED || !owner || progressSyncBlocked()) return localState;
+    try {
       const sb = await loadClientLib();
-      const { data, error } = await sb.from('user_state').select('state').eq('user_id', currentUser.id).maybeSingle();
-      if(error) throw error;
-      const remoteState = data ? data.state : null;
-      const merged = mergeState(localState, remoteState);
-      await pushNow(merged);
-      return merged;
-    }catch(e){
-      console.warn('[Sync] pull/merge failed', e);
+      if (currentUser?.id !== owner) return localState;
+      const { data, error } = await sb.from('user_state').select('state').eq('user_id', owner).maybeSingle();
+      if (error) throw error;
+      if (currentUser?.id !== owner || progressSyncBlocked()) return localState;
+      // Bind this browser record before any account-synced data can be saved
+      // into it. Clearing all site storage also clears the device association.
+      localStorage.setItem(COURSE_SYNC_OWNER, owner);
+      const merged = mergeState(localState, data?.state);
+      await pushNow(merged, owner);
+      return currentUser?.id === owner && localStorage.getItem(COURSE_SYNC_OWNER) === owner ? merged : localState;
+    } catch (error) {
+      console.warn('[Sync] pull/merge failed', error);
       return localState;
     }
   }
 
-  async function pushNow(stateObj){
-    if(!CONFIGURED || !currentUser) return;
-    try{
+  async function pushNow(stateObj, owner = currentUser?.id) {
+    if (!CONFIGURED || !owner || currentUser?.id !== owner) return;
+    try {
+      if (localStorage.getItem(COURSE_SYNC_OWNER) !== owner) return;
       const sb = await loadClientLib();
-      const { error } = await sb.from('user_state').upsert({ user_id: currentUser.id, state: stateObj }, { onConflict:'user_id' });
-      if(error) throw error;
-    }catch(e){
-      console.warn('[Sync] push failed', e);
+      if (currentUser?.id !== owner || localStorage.getItem(COURSE_SYNC_OWNER) !== owner) return;
+      const { error } = await sb.from('user_state').upsert({ user_id: owner, state: stateObj }, { onConflict:'user_id' });
+      if (error) throw error;
+    } catch (error) {
+      console.warn('[Sync] push failed', error);
     }
   }
 
-  /* Debounced background push — call this from saveState() on every
-     change; rapid edits (e.g. typing a note) coalesce into one write. */
-  function pushState(stateObj){
-    if(!CONFIGURED || !currentUser) return;
+  function pushState(stateObj) {
+    const owner = currentUser?.id;
+    if (!CONFIGURED || !owner) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(()=>pushNow(stateObj), 900);
+    pushTimer = setTimeout(() => pushNow(stateObj, owner), 900);
   }
 
   /* Optional public leaderboard — a user opts in explicitly (see the
@@ -316,12 +337,65 @@ const SupabaseSync = (function(){
     }
   }
 
+  async function requestRpc(name, args, expectedUser, anonymous = false) {
+    const headers = { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
+    let viewer;
+    if (anonymous && SUPABASE_ANON_KEY.startsWith('eyJ')) {
+      headers.Authorization = 'Bearer ' + SUPABASE_ANON_KEY;
+    }
+    if (!anonymous) {
+      let timer;
+      try {
+        const session = await Promise.race([
+          loadClientLib().then(async sb => (await sb.auth.getSession()).data.session),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(Error('Account service unavailable')), 10000); })
+        ]);
+        if (!session?.access_token || (expectedUser && expectedUser !== session.user.id)) {
+          throw Object.assign(Error('Check the current account'), { code: 'signed-out' });
+        }
+        viewer = session.user.id;
+        // Reuse the checked session token even if another tab switches accounts.
+        headers.Authorization = 'Bearer ' + session.access_token;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + name, {
+      method: 'POST', cache: 'no-store', credentials: 'omit',
+      headers, body: JSON.stringify(args), signal: AbortSignal.timeout(12000)
+    });
+    const data = await response.json();
+    if (!response.ok) throw Object.assign(Error('Account service unavailable'), { code: data?.code });
+    return { data, viewer };
+  }
+
+  async function portfolioRequest(action, args = {}, expectedUser) {
+    if (!['view', 'mine', 'publish', 'revoke', 'report'].includes(action)) throw Error('Unsupported portfolio action');
+    const { data, viewer } = await requestRpc('portfolio_' + action, args, expectedUser, action === 'view');
+    return action === 'mine' ? { share: data, viewer } : data;
+  }
+
+  async function deleteAccount(confirmation, expectedUser) {
+    if (confirmation !== 'DELETE' || !expectedUser) throw Error('Deletion confirmation required');
+    const { data } = await requestRpc('kashsec_delete_my_account', { p_confirmation: confirmation }, expectedUser);
+    if (data !== true) throw Error('Account deletion was not confirmed');
+    if (currentUser?.id === expectedUser) {
+      clearTimeout(pushTimer);
+      try { await client.auth.signOut({ scope: 'local' }); } catch {}
+      // Auth may already have notified listeners during the sign-out.
+      if (currentUser?.id === expectedUser) {
+        currentUser = null;
+        notify();
+      }
+    }
+  }
+
   return {
     CONFIGURED, init, onAuthChange, isAuthCallbackUrl,
     signInWithEmail, signInWithGoogle, signOut,
-    isSignedIn, userEmail, pullAndMerge, pushState, pushNow,
+    isSignedIn, userEmail, progressSyncBlocked, pullAndMerge, pushState, pushNow,
     pushLeaderboardEntry, removeLeaderboardEntry, fetchLeaderboard, fetchProfile,
-    pushLessonRating,
+    pushLessonRating, portfolioRequest, deleteAccount,
     get currentUser(){ return currentUser; }
   };
 })();

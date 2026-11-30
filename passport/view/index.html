@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Shared portfolio · KashSec Academy</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/sync.js"></script>
+<script type="module" src="/studio/portfolio-share.js"></script>
+</head>
+<body>
+<main class="sec ks-studio" data-public-portfolio>
+  <p><a href="/">KashSec Academy</a></p>
+  <h1>Shared portfolio</h1>
+  <p data-public-status role="status">Loading the shared snapshot…</p>
+  <section class="ks-card" data-public-content aria-label="Shared evidence"></section>
+  <form class="ks-card" hidden>
+    <h2>Report this snapshot</h2>
+    <label>Reason <select name="reason"><option value="privacy">Private information</option><option value="abuse">Abuse or impersonation</option><option value="other">Other policy concern</option></select></label>
+    <div class="ks-filters"><button type="submit">Send report</button><a href="/#/passport">Open KashSec to sign in</a></div>
+  </form>
+  <noscript>JavaScript is required to check whether this link is still active.</noscript>
+</main>
+</body>
+</html>

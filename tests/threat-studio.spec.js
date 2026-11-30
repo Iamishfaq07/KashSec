@@ -9,7 +9,7 @@ async function context(options={}){
   const c=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce',...options});
   await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(BASE).origin?r.continue():r.abort());
   await c.addInitScript(()=>{
-    if(!localStorage.getItem('kashsec_state_v1'))localStorage.setItem('kashsec_state_v1',JSON.stringify({tourSeen:true}));
+    if(window === top && !localStorage.getItem('kashsec_state_v1'))localStorage.setItem('kashsec_state_v1',JSON.stringify({tourSeen:true}));
   });return c;
 }
 async function open(p){await p.goto(BASE+'/index.html#/tools/stride');await p.locator('#tsSave').waitFor();}
@@ -44,7 +44,7 @@ try{
   await p.fill('#stSystem','Stale tab');await p.click('#tsSave');await p.waitForFunction(()=>/^(Saved in this browser|The saved worksheet changed)/.test(document.querySelector('#tsStatus').textContent));
   assert.match(await p.locator('#tsStatus').innerText(),/changed in another tab/);
   assert.equal(JSON.parse(await p.evaluate(k=>localStorage.getItem(k),KEY)).system,'Newer tab');
-  p.once('dialog',d=>d.accept());await p.click('#tsLoad');assert.equal(await p.inputValue('#stSystem'),'Newer tab');
+  p.once('dialog',d=>d.accept());await p.click('#tsLoad');await p.getByText('Saved worksheet loaded.').waitFor();assert.equal(await p.inputValue('#stSystem'),'Newer tab');
   await p.click('#tsBlank');assert.equal(await p.inputValue('#stSystem'),'');
   await p.selectOption('#tsExample','upload');p.once('dialog',d=>d.accept());await p.click('#tsUseExample');
   assert.match(await p.inputValue('#tsFlows'),/untrusted/);
@@ -58,7 +58,7 @@ try{
     await q.click('#tsSave');await q.waitForFunction(()=>document.querySelector('#tsStatus').textContent.startsWith('Saved in this browser'));assert.match(await q.locator('#tsStatus').innerText(),/Saved in this browser/);await mobile.close();
   }
   const denied=await context(),d=await denied.newPage();
-  await d.addInitScript(()=>{Storage.prototype.setItem=function(){throw new DOMException('Blocked','QuotaExceededError');};});
+  await d.addInitScript(()=>{Object.defineProperty(window,'indexedDB',{value:undefined});Storage.prototype.setItem=function(){throw new DOMException('Blocked','QuotaExceededError');};});
   await open(d);await d.fill('#stSystem','Keep me');await d.click('#tsSave');await d.waitForFunction(()=>document.querySelector('#tsStatus').textContent.startsWith('Could not save'));assert.match(await d.locator('#tsStatus').innerText(),/Could not save/);
   assert.equal(JSON.parse(await download(d,'#tsExport')).system,'Keep me');await denied.close();
   // Hold an origin lock so two tabs queue saves against the same baseline.
@@ -67,7 +67,9 @@ try{
   await a.evaluate(()=>{navigator.locks.request('kashsec_threat_studio_v1',()=>new Promise(resolve=>{window.__unlock=resolve;}));});
   await a.waitForFunction(()=>!!window.__unlock);
   await a.fill('#stSystem','First queued');await a.click('#tsSave');
+  await a.waitForFunction(async key=>(await navigator.locks.query()).pending.filter(lock=>lock.name===key).length===1,KEY);
   await b.fill('#stSystem','Second queued');await b.click('#tsSave');
+  await b.waitForFunction(async key=>(await navigator.locks.query()).pending.filter(lock=>lock.name===key).length===2,KEY);
   await a.fill('#stSystem','Edited while waiting');
   await a.evaluate(()=>window.__unlock());
   await a.waitForFunction(()=>document.querySelector('#tsStatus').textContent.startsWith('Earlier draft saved'));
@@ -80,8 +82,21 @@ try{
   await racing.close();
   const fallback=await context(),f=await fallback.newPage();
   await f.addInitScript(()=>Object.defineProperty(navigator,'locks',{value:undefined}));
-  await open(f);await f.fill('#stSystem','Fallback draft');await f.click('#tsSave');
+  await open(f);await f.fill('#stSystem','Fallback draft');await f.click('#tsSave');await f.getByText(/^Saved in this browser/).waitFor();
   assert.equal(JSON.parse(await f.evaluate(k=>localStorage.getItem(k),KEY)).system,'Fallback draft');await fallback.close();
+  const noMirror=await context(),m=await noMirror.newPage();
+  await m.addInitScript(k=>{
+    const store=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(key===k)throw new DOMException('Mirror blocked','QuotaExceededError');
+      return store.call(this,key,value);
+    };
+  },KEY);
+  await open(m);await m.fill('#stSystem','Saved without a mirror');await m.click('#tsSave');
+  await m.getByText(/^Saved in this browser/).waitFor();
+  assert.equal(await m.evaluate(k=>localStorage.getItem(k),KEY),null);
+  await m.reload();await m.waitForFunction(()=>document.querySelector('#stSystem')?.value==='Saved without a mirror');
+  await noMirror.close();
   // First visit caches the module; a saved worksheet must reopen offline.
   const offline=await browser.newContext({serviceWorkers:'allow',reducedMotion:'reduce'}),o=await offline.newPage();
   await offline.addInitScript(()=>{if(!localStorage.getItem('kashsec_state_v1'))localStorage.setItem('kashsec_state_v1',JSON.stringify({tourSeen:true}));});

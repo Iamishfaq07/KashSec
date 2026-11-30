@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { studioPages } from './studio/model.js';
+import { EXPERT_LABS } from './expert-labs.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const SITE = 'https://kashsec.com';
@@ -51,7 +52,17 @@ export function publishStudio() {
   if (!header || !footer || !scripts) throw new Error('index.html shell could not be read for studio pages');
   const lastmod = studioLastmod();
   const entries = [];
-  for (const page of studioPages()) {
+  const pages = studioPages();
+  const kinds = { certlab: 'Certification prep', research: 'Research', practice: 'Practice fixture', skills: 'Skill', cybercity: 'Case desk' };
+  const discovery = pages.flatMap(page => {
+    const [, section, id] = page.path.split('/');
+    return id && kinds[section]
+      ? [{ title: page.heading, desc: page.description, context: kinds[section], url: `#/${section}/${id}` }]
+      : [];
+  });
+  for (const lab of EXPERT_LABS) discovery.push({ title: lab.title, desc: lab.summary, context: 'Expert Lab', url: `#/expert-labs/${lab.id}` });
+  fs.writeFileSync(path.join(ROOT, 'studio/discovery.json'), JSON.stringify(discovery) + '\n');
+  for (const page of pages) {
     const canonical = `${SITE}${page.path}`;
     const crumbs = [
       { name: 'KashSec Academy', url: SITE + '/' },

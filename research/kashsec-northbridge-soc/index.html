@@ -125,11 +125,13 @@
 <p><b>Source:</b> KashSec · KashSec Academy · checked 2026-11-18</p><p><b>Level:</b> Core · about 25 minutes</p>
 <h2>What goes wrong</h2><p>Bob at Acme was signed in. A request asked billing.northbridge.test for Birch invoice 42 and the API returned 200. The log line is a fixture, not a capture from a real company.</p>
 <h2>How to defend</h2><p>Alert when the query tenant and the session tenant differ and the status is 200. Do not treat a missing endpoint log as proof the laptop is clean.</p>
+<h2>Evidence</h2><p>The request, the five log lines, and the policy cases are all in the Northbridge pages. They were written for this course.</p>
+
 <h2>What to be careful about</h2><p>A matching log line in a real tenant would still need the application’s session code and a change ticket. This fixture does not include either.</p>
 <h2>Check yourself</h2><p>Which single log line supports the cross-tenant read, and which lines are only context?</p>
 <h2>Portfolio task</h2><p>Write three short notes: what the tester showed, what the policy change denies, and what the analyst can and cannot claim.</p>
 <h2>Skills it supports</h2><ul><li><a href="/skills/soc.triage.logs/">Triage a log before escalating</a></li><li><a href="/skills/web.authz.object-level/">Object-level authorization</a></li></ul>
-<p>Original KashSec explanation. Northbridge, Acme, and Birch are fictional. The host uses the reserved .test domain.</p><p><a href="/cybercity/">Open the related exercise</a></p><p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p></article></div>
+<p>Original KashSec explanation. Northbridge, Acme, and Birch are fictional. The host uses the reserved .test domain.</p><p><a href="/#/cybercity">Open the related exercise</a></p><p><a href="/research/">All sources</a> · <a href="/contact.html">Request a correction</a></p></article></div>
   </div></div>
 </main>
 <footer class="footer">

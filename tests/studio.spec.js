@@ -5,15 +5,25 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { validatePractice, gradeLab, labById, practiceEvidence, foundationFor } from '../studio/practice.js';
 import {
-  CERT_TRACKS, PENTEST_EXCHANGE, RESEARCH, SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, SKILLS, SOC_EVENTS, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
-  buildStudyPlan, buildStartRoute, careerGaps, coachAnswer, coverage, esc, explainNext, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, reviewQueue, scoreTrack, shiftQueue, studioPages, summarizeCareerSkills, validateStudio
+  CERT_TRACKS, PATH_SKILL_LINKS, PENTEST_EXCHANGE, RESEARCH, SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, SKILLS, SOC_EVENTS, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
+  buildStudyPlan, buildStartRoute, careerGaps, coachAnswer, coverage, esc, explainNext, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, reviewQueue, scoreTrack, shiftQueue, securityPlusObjectiveHtml, studioPages, summarizeCareerSkills, validateStudio
 } from '../studio/model.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pathIds = fs.readdirSync(path.join(root, 'course')).filter(name => /^\d{2}-/.test(name)).sort();
+assert.deepEqual(Object.keys(PATH_SKILL_LINKS).sort(), pathIds, 'every course path has Studio skill links');
 const errors = validateStudio().concat(validatePractice());
 assert.deepEqual(errors, [], errors.join('\n'));
 assert.equal(esc('<script>"&"</script>'), '&lt;script&gt;&quot;&amp;&quot;&lt;/script&gt;');
 
+for (const [edition, count] of [['SY0-701', 28], ['SY0-801', 27]]) {
+  const outline = securityPlusObjectiveHtml(edition);
+  const objectives = [...outline.matchAll(/<strong>([1-5]\.[1-9]) · /g)].map(match => match[1]);
+  assert.equal(new Set(objectives).size, count);
+  for (const [, lesson] of outline.matchAll(/href="#\/lesson\/([a-z0-9/-]+)"/g)) {
+    assert.ok(fs.existsSync(path.join(root, 'course', lesson + '.md')), lesson);
+  }
+}
 for (const skill of SKILLS) {
   for (const lesson of skill.lessons) {
     assert.ok(fs.existsSync(path.join(root, 'course', lesson.path, `${lesson.id}.md`)), `${skill.id} lesson ${lesson.path}/${lesson.id}`);
@@ -143,7 +153,7 @@ for (const skill of SKILLS) {
 assert.equal(foundationFor('10-fundamentals', 'cia-triad').title, 'The CIA triad');
 assert.equal(foundationFor('10-fundamentals', 'missing'), null);
 const shift = shiftQueue({});
-assert.equal(shift.length, 6);
+assert.equal(shift.length, 8);
 assert.equal(shift.every(item => item.level === 'not-started'), true);
 const verifiedShift = shiftQueue({ practice: { phish: { ran: true, input: labById('phish').secureInput } }, cybercity: { triageRan: true, triage: Object.fromEntries(SOC_EVENTS.map(event => [event.id, event.verdict])) } });
 assert.equal(verifiedShift.find(item => item.id === 'phish').level, 'verified');

@@ -226,3 +226,59 @@ achievements from both sides are combined, and for quiz scores it keeps
 whichever attempt scored higher. After that, changes sync to the cloud
 automatically in the background (debounced ~1 second) every time
 progress changes.
+
+## 10. Optional portfolio publishing
+
+Run the [portfolio migration](supabase/migrations/20261128230000_portfolio.sql) in
+a staging project first. It enables five scoped API functions. Direct table
+access is denied to anonymous and signed-in site roles. Validate with two
+test accounts before applying the same migration to the production project.
+The Skill Record reports unavailable publishing when the migration is absent.
+Private exports continue to work.
+
+A signed-in learner can publish one reviewed snapshot under an alias. An
+anonymous visitor can read a snapshot only with its generated link. Learners
+can revoke their own link and publish a replacement. They can request account
+deletion through the contact page. Once an administrator deletes their
+Supabase account, foreign keys remove their published snapshot and reports.
+Local progress copies remain under the learner's control.
+
+Signed-in visitors can submit one report per snapshot. Review reports in the
+Supabase table editor with administrative access. To take down a snapshot
+while reviewing a report, set its `hidden` column to `true`. That immediately
+blocks new reads by link. The owner can still revoke it. Inspect or delete
+reports through administrative access. Revocation deletes reports tied to
+that snapshot. Saved copies outside KashSec are outside the reach of these
+controls.
+
+Run `npm run test:portfolio-db` to exercise the migration against a disposable
+PostgreSQL instance. `npm run test:studio-ui` exercises the browser workflow
+with local API fixtures.
+
+For an integration check without a hosted project, run `npm run test:portfolio-staging`
+with Docker available. The test starts disposable PostgreSQL 16, GoTrue
+and PostgREST services on an isolated local network. It uses randomly
+generated test credentials, creates two synthetic accounts, makes real
+portfolio RPC requests, and removes the temporary services afterward.
+Hosted staging still needs the production project's own gateway, SMTP
+and moderation configuration checks.
+
+## 11. Self-service deletion and browser ownership
+
+Apply the [account deletion migration](supabase/migrations/20261130104000_delete_own_account.sql)
+on staging after the portfolio migration. The account menu requires the word
+`DELETE` and a Supabase session created within the last 10 minutes. When the
+server confirms deletion, KashSec signs out that session. The migration is
+scoped to the caller and relies on the foreign keys in this guide to remove
+cloud progress, feedback, leaderboard entries, portfolio snapshots and
+reports. Verify any additional tables and Storage ownership in the staging
+project before enabling it in production.
+
+Browser-local progress stays on its device. Once cloud progress has synced,
+the browser record is associated with that account. Switching accounts
+pauses progress sync for that record. Use a separate browser profile for a
+different account. This association is separate from the portable backup
+so that a learner can still choose where to import a backup.
+
+The local integration test also checks rejection of stale sessions and
+verifies that deleting an account leaves a second account intact.

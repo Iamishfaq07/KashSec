@@ -32,9 +32,13 @@ Cache-Control: private, no-store
 A page containing one user's private account information, accidentally served with caching headers permitting a CDN or shared cache to store it, can result in a *different* user later receiving that cached, personalized response meant for someone else entirely — a genuine, documented real-world vulnerability category. Sensitive or personalized responses should always be marked `private` or `no-store`, never left to a permissive default.
 :::
 
-## Cache poisoning: manipulating what gets cached
+## Verify the intended storage boundary
 
-**Cache poisoning** is an attack where an attacker manipulates a request in a way that causes a *malicious* response to get cached and subsequently served to other, legitimate users — turning a caching layer meant to improve performance into a mechanism for distributing an attacker-controlled response at scale. This is a genuinely serious vulnerability class precisely because a single successful poisoning attempt can affect every user who subsequently receives the cached, malicious response, not just the original attacker's own request.
+Use the audience of the response as your starting point. A shared cache must not store a response marked `private` without arguments. A private cache may still store it, subject to the other HTTP rules. `no-store` instructs both kinds of HTTP caches to avoid storing the immediate request and response. It is not a guarantee that earlier stored copies were removed. An application that explicitly writes to the Cache API also needs its own rules.
+
+For a defensive review, compare an account summary, a sensitive receipt, and a generic help page. Agree on the intended behavior for each one, then check both access boundaries and normal public cache behavior. If only origin headers were checked, record that a shared cache and service worker still need verification.
+
+Try the [cache privacy policy review](#/practice/cache-privacy) with fictional responses. Read the [case and checklist](#/research/kashsec-cache-privacy-review) or see [RFC 9111 on storage directives](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.5).
 
 ## Why this matters for security assessment specifically
 
