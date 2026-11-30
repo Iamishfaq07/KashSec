@@ -627,6 +627,19 @@ check('llms.txt opens with a title and summary (llmstxt.org format)',
   check('every lesson callout closes at its own :::', runaway.length === 0, runaway.slice(0, 5).join('; '));
 }
 
+/* ---- landmarks ---- */
+// Everything these scripts render lands inside <main>, where an <aside>
+// becomes a complementary landmark nested in another landmark (axe
+// landmark-complementary-is-top-level). Only the lesson sidebar, which
+// sits beside the content, is meant to be one.
+{
+  const nested = [];
+  for (const f of ['app.js', 'learning-guide.js', 'investigations.js', 'threat-studio.js', 'expert-labs.js']) {
+    for (const m of read(f).matchAll(/<aside\b[^>]*>/g)) if (!/class="sidebar"/.test(m[0])) nested.push(`${f}: ${m[0].slice(0, 60)}`);
+  }
+  check('rendered pages use <aside> only for the lesson sidebar', nested.length === 0, nested.slice(0, 5).join('; '));
+}
+
 /* ---- key terms reach the glossary ---- */
 // generate-glossary.js skips lines it can't parse, so a new term format
 // silently drops a lesson's terms from the glossary and flashcards.

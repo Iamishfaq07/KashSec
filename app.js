@@ -6692,10 +6692,10 @@ function renderCertTracker(focusId){
       ${certLaddersHTML()}
 
       <div class="cg-layout">
-        <aside class="cg-plan" aria-labelledby="cgPlanTitle">
+        <section class="cg-plan" aria-labelledby="cgPlanTitle">
           <h2 id="cgPlanTitle">${cardIco('calculator')}Your plan</h2>
           <div id="cgPlan">${certPlanHTML()}</div>
-        </aside>
+        </section>
         <div class="cg-main">
           <h2 class="cr-sec-title cg-all-title">${cardIco('award')}All certifications</h2>
           <div class="cg-toolbar" role="search">
@@ -7520,7 +7520,7 @@ function practiceLessonContext(kind,rawId){
   return {id,lesson:ctx?{href:`#/lesson/${ctx.path.id}/${ctx.sub.id}`,title:ctx.sub.title,prompt:item.prompt}:null};
 }
 function practiceReturnHTML(lesson){
-  return lesson?`<aside class="practice-return"><span class="sec-eyebrow">From your lesson</span><a href="${lesson.href}">← Back to ${escapeHtml(lesson.title)}</a><p>After trying this, explain in your lesson notes: ${escapeHtml(lesson.prompt)}</p></aside>`:'';
+  return lesson?`<section class="practice-return"><span class="sec-eyebrow">From your lesson</span><a href="${lesson.href}">← Back to ${escapeHtml(lesson.title)}</a><p>After trying this, explain in your lesson notes: ${escapeHtml(lesson.prompt)}</p></section>`:'';
 }
 
 async function renderSubLesson(pathId, subId){
@@ -7854,10 +7854,14 @@ async function renderSubLesson(pathId, subId){
     let stage = 'content';
     try{
       timer = setTimeout(()=>controller.abort(new DOMException('Lesson request timed out', 'TimeoutError')), 15000);
+      // Load the renderer while the lesson text downloads, not after it: on a
+      // slow phone the two round trips in a row added about half a second.
+      const rendererReady = Promise.all([ensureMarked(), ensureSanitizer()]);
+      rendererReady.catch(()=>{}); // awaited below, after the text arrives
       const md = await readLessonMarkdown(pathId, subId, controller.signal, retrying);
       if(/^\s*(?:<!doctype\s+html|<html\b)/i.test(md) || !/^#\s+\S/m.test(md)) throw new Error('Invalid lesson response');
       stage = 'renderer';
-      await Promise.all([ensureMarked(), ensureSanitizer()]);
+      await rendererReady;
       if(!isCurrent()) return;
       // The first lesson request can precede service-worker takeover. Cache
       // that opened lesson once controlled so a practice trip can return offline.
@@ -7867,7 +7871,7 @@ async function renderSubLesson(pathId, subId){
         const { foundationFor } = await import('./studio/practice.js');
         const bridge = foundationFor(pathId, subId);
         if (bridge) {
-          contentEl.insertAdjacentHTML('afterbegin', `<aside class="ks-bridge" aria-label="Why this lesson is here"><p><strong>Why it matters.</strong> ${escapeHtml(bridge.why)}</p><ul>${bridge.outcomes.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul><p><a href="${escapeHtml(bridge.try)}">Practise this</a> · <a href="${escapeHtml(bridge.next)}">What to open next</a></p></aside>`);
+          contentEl.insertAdjacentHTML('afterbegin', `<section class="ks-bridge" aria-label="Why this lesson is here"><p><strong>Why it matters.</strong> ${escapeHtml(bridge.why)}</p><ul>${bridge.outcomes.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul><p><a href="${escapeHtml(bridge.try)}">Practise this</a> · <a href="${escapeHtml(bridge.next)}">What to open next</a></p></section>`);
         }
       } catch { /* the lesson text still stands if the bridge cannot load */ }
       // Keep a small reading fallback for return visits without retaining an
@@ -18306,11 +18310,11 @@ function renderTranscript(){
    progress, achievements, bookmarks, notes, and the certificate CTA.
    ============================================================ */
 function studyPlannerEntryHtml(){
-  return `<aside class="study-entry">
+  return `<section class="study-entry">
     <span class="study-entry-icon" aria-hidden="true">${cardIco('calendar')}</span>
     <div><h2>Make your next lesson a small, clear goal</h2><p>Pick a focus, set a daily target, and revisit what you have already studied.</p></div>
     <a class="btn-ghost sm" href="#/planner">Open study planner →</a>
-  </aside>`;
+  </section>`;
 }
 
 function studyDayKey(date){
@@ -18502,7 +18506,7 @@ function renderStudyPlanner(){
 }
 
 function investigationEntryHtml(){
-  return `<aside class="iw-entry"><div><div class="sec-eyebrow">New · Incident Workbench</div><h2>Follow the evidence. Make the call.</h2><p>Investigate a mailbox, an API, and a cloud key. Save your findings and build a case report.</p></div><a class="btn-amber" href="#/investigations">Open the workbench →</a></aside>`;
+  return `<section class="iw-entry"><div><div class="sec-eyebrow">New · Incident Workbench</div><h2>Follow the evidence. Make the call.</h2><p>Investigate a mailbox, an API, and a cloud key. Save your findings and build a case report.</p></div><a class="btn-amber" href="#/investigations">Open the workbench →</a></section>`;
 }
 
 let investigationsPromise = null;

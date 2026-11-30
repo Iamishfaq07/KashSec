@@ -337,7 +337,7 @@ const pathOgImage = id => fs.existsSync(path.join(ROOT, 'og', id + '.jpg')) ? `$
 const staticArticle = html => crawlableLinks(sanitizeHtml(html,CONTENT_SANITIZER))
   .replace(/<table\b[^>]*>[\s\S]*?<\/table>/g, table=>`<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table">${table}</div>`);
 
-const template = ({title, desc, canonical, spaPath, contentHtml, crumbs, jsonLd = [], ogType = 'article', ogImage = null, ogAlt = null, readerHtml = null}) => `<!doctype html>
+const template = ({title, desc, canonical, spaPath, contentHtml, crumbs, jsonLd = [], ogType = 'article', ogImage = null, ogAlt = null, readerHtml = null, preload = []}) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -374,7 +374,7 @@ const template = ({title, desc, canonical, spaPath, contentHtml, crumbs, jsonLd 
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
 <link rel="stylesheet" href="/styles.css">
-<script src="/ads.js" defer></script>
+${preload.map(([href, as]) => `<link rel="preload" href="${escapeAttr(href)}" as="${as}"${as === 'fetch' ? ' crossorigin' : ''}>\n`).join('')}<script src="/ads.js" defer></script>
 ${[breadcrumbLd(crumbs), ...jsonLd]
   .map(o => `<script type="application/ld+json">\n${JSON.stringify(o).replace(/</g, '\\u003c')}\n</script>`).join('\n')}
 </head>
@@ -487,7 +487,11 @@ for (const p of PATHS) {
     const outDir = path.join(ROOT, 'lesson', p.id);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, s.id + '.html'),
+      // The app renders this lesson from its Markdown with marked. Starting
+      // both downloads here, rather than after app.js, takes them off the
+      // critical path on slow connections.
       template({ title, desc, canonical, spaPath, contentHtml, crumbs, jsonLd: [lessonLd],
+        preload: [[`/course/${p.id}/${s.id}.md`, 'fetch'], ['/vendor/marked.min.js', 'script']],
         ogImage: pathOgImage(p.id), ogAlt: `KashSec Academy · Path ${p.n}: ${p.title}`,
         readerHtml: staticLessonReader(p, s, lastmod, Math.max(1, Math.round(md.split(/\s+/).length / 200))) }));
     sitemapUrls.push({ loc: canonical, lastmod, priority: '0.8' });
