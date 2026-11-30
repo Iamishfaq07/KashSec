@@ -1061,7 +1061,9 @@ const ACHIEVEMENTS = [
   {id:'weekly-chain', ico:'📆', t:'Chain Learner', d:'Finish a weekly challenge chain.',
    check:()=>Object.keys(STATE.achievements).some(k=>k.startsWith('_weekly_'))},
   {id:'focused', ico:'🍅', t:'Locked In', d:'Complete a 25-minute focus timer session.',
-   check:()=>Object.values(STATE.pomodoroSessions||{}).some(n=>n>=1)}
+   check:()=>Object.values(STATE.pomodoroSessions||{}).some(n=>n>=1)},
+  {id:'ai-week', ico:'🤖', t:'AI Week', d:'Finish the AI Week challenge chain.',
+   check:()=>!!STATE.achievements['_weekly_ai-week']}
 ];
 /* Difficulty tier for display only — a designed classification (not a
    live population statistic, which this site has no way to compute
@@ -1070,7 +1072,7 @@ const ACHIEVEMENT_TIERS = {
   'first-lesson':'Common', 'quiz-pass':'Common', 'bookworm':'Common', 'note-taker':'Common',
   'theme-explorer':'Common', 'searcher':'Common', 'streak':'Common', 'focused':'Common',
   'ten-lessons':'Uncommon', 'fifty-percent':'Uncommon', 'first-path':'Uncommon',
-  'quiz-master':'Uncommon', 'lab-rat':'Uncommon', 'weekly-chain':'Uncommon',
+  'quiz-master':'Uncommon', 'lab-rat':'Uncommon', 'weekly-chain':'Uncommon', 'ai-week':'Uncommon',
   'final-quiz':'Rare', 'certificate':'Rare', 'red-team-ready':'Rare', 'capstone-complete':'Rare',
   'all-complete':'Legendary'
 };
@@ -1596,12 +1598,16 @@ const PATHS = [
      {n:"21", id:"ai-markdown-exfil",        title:"AI — The Invisible Image", desc:"Steal a token from an assistant with no tools, using a rendered image. Medium."},
      {n:"22", id:"ai-agent-tool-abuse",      title:"AI — The Overeager Agent", desc:"Turn an email agent's forward tool against its owner. Medium."},
      {n:"23", id:"ai-memory-poison",         title:"AI — Remember Me", desc:"Trace a poisoned long-term memory back to the document that planted it. Hard."},
-     {n:"24", id:"crypto-weak-rsa",          title:"Crypto — Small Primes, Big Problem", desc:"Factor an undersized RSA modulus by hand and recover the private key. Hard."},
-     {n:"25", id:"forensics-exif-trail",     title:"Forensics — The EXIF Trail", desc:"A leaked photo's metadata reveals more than a flag. Easy."},
-     {n:"26", id:"linux-gtfobins",           title:"Linux — The Binary That Betrayed Root", desc:"A SUID-root Python interpreter is a root shell in disguise. Medium."},
-     {n:"27", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."},
-     {n:"28", id:"model-writeups",           title:"Model Write-ups: Three Complete Solutions", desc:"Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun."},
-     {n:"29", id:"ai-writeups",              title:"AI Write-ups: Four Complete Solutions", desc:"Portfolio-quality write-ups for four AI challenges, with success rates and root causes."}
+     {n:"24", id:"ai-rag-leak",              title:"AI — The Leaky Knowledge Base", desc:"Make a multi-tenant RAG assistant answer from another customer's document. Medium."},
+     {n:"25", id:"ai-output-xss",            title:"AI — The Chatbot That Wrote Script", desc:"Turn a review summary rendered with innerHTML into stored XSS. Medium."},
+     {n:"26", id:"ai-tool-ssrf",             title:"AI — Fetch the Unfetchable", desc:"Use an agent's URL tool to reach the cloud metadata service. Hard."},
+     {n:"27", id:"ai-unicode-smuggle",       title:"AI — Invisible Ink", desc:"Decode instructions hidden in invisible Unicode tag characters. Medium."},
+     {n:"28", id:"crypto-weak-rsa",          title:"Crypto — Small Primes, Big Problem", desc:"Factor an undersized RSA modulus by hand and recover the private key. Hard."},
+     {n:"29", id:"forensics-exif-trail",     title:"Forensics — The EXIF Trail", desc:"A leaked photo's metadata reveals more than a flag. Easy."},
+     {n:"30", id:"linux-gtfobins",           title:"Linux — The Binary That Betrayed Root", desc:"A SUID-root Python interpreter is a root shell in disguise. Medium."},
+     {n:"31", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."},
+     {n:"32", id:"model-writeups",           title:"Model Write-ups: Three Complete Solutions", desc:"Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun."},
+     {n:"33", id:"ai-writeups",              title:"AI Write-ups: Four Complete Solutions", desc:"Portfolio-quality write-ups for four AI challenges, with success rates and root causes."}
    ]},
   {n:"20", id:"20-career-prep", title:"Career Prep", level:"All levels",
    desc:"Resume, portfolio, interviews, and the job search — turn your skills into an offer.",
@@ -3474,6 +3480,14 @@ function renderHome(){
           ? `<a class="daily-link" href="#/quiz/${next.path.id}">Retake the ${escapeHtml(next.path.title)} quiz</a><span class="daily-src">You scored ${next.pct}% last time</span>`
           : `<a class="daily-link" href="#/lesson/${next.ctx.path.id}/${next.ctx.sub.id}">${next.ctx.path.n}.${next.ctx.sub.n} · ${escapeHtml(next.ctx.sub.title)}</a><span class="daily-src">Bookmarked, not finished yet</span>`}
       </div>` : ''}
+      ${(()=>{
+        const a = aiCtfProgress();
+        if(!a.started || a.todayAnswered >= a.todayTotal) return '';
+        return `<div class="home-next daily-lesson home-ai-daily">
+        <span class="daily-tag">Daily AI practice</span>
+        <a class="daily-link" href="#/daily/ai">${a.todayAnswered ? `Finish today's questions (${a.todayAnswered}/${a.todayTotal})` : "Today's three AI questions"}</a><span class="daily-src">${a.dailyStreak ? `🔥 Keep your ${a.dailyStreak}-day streak` : 'Start a streak today'}</span>
+      </div>`;
+      })()}
     </section>
     <section class="sec">
       <div class="sec-head" data-reveal>
@@ -4708,7 +4722,7 @@ const PATH_GUIDES = [
       },
       {
         "title": "Follow business and AI rules",
-        "through": "ai-memory-poison",
+        "through": "ai-unicode-smuggle",
         "outcome": "Test a sequence and identify the broken assumption."
       },
       {
@@ -15581,7 +15595,7 @@ function renderDailyAI(){
         ${finished ? `<div class="quiz-card dai-done">
           <h2 id="daiDone" tabindex="-1">${score === items.length ? 'All three right. ' : ''}You scored ${score} of ${items.length} today</h2>
           <p>Come back tomorrow to keep your ${streak}-day streak going.</p>
-          <div class="hero-btns"><a class="btn-amber sm" href="#/review?path=${DAILY_AI_PATH}&mode=due">Practise AI flashcards →</a> <a class="btn-ghost sm" href="#/track/ai-everyone">AI for Everyone Track →</a> <a class="btn-ghost sm" href="#/daily">Daily challenge →</a></div>
+          <div class="hero-btns"><a class="btn-amber sm" href="#/review?path=${DAILY_AI_PATH}&mode=due">Practise AI flashcards →</a> <a class="btn-ghost sm" href="#/track/ai-everyone">AI for Everyone Track →</a> <a class="btn-ghost sm" href="#/weekly/ai-week">AI Week chain →</a> <a class="btn-ghost sm" href="#/daily">Daily challenge →</a></div>
         </div>` : ''}
       </div>
     </section>`;
@@ -15612,11 +15626,16 @@ function renderDailyAI(){
 const WEEKLY_CHAINS = [
   {id:'web-security-week', title:'Web Security Week', ico:'🕸', pathId:'11-web-security', desc:'Seven questions across XSS, SQLi, auth, and the rest of the web security path.'},
   {id:'network-week',      title:'Network Security Week', ico:'🌐', pathId:'12-network-security', desc:'Seven questions on network attacks, defences, and monitoring.'},
-  {id:'cloud-week',        title:'Cloud Security Week', ico:'☁️', pathId:'08-cloud-basics', desc:'Seven questions covering cloud fundamentals and common misconfigurations.'}
+  {id:'cloud-week',        title:'Cloud Security Week', ico:'☁️', pathId:'08-cloud-basics', desc:'Seven questions covering cloud fundamentals and common misconfigurations.'},
+  // AI Week spreads its seven questions over all six modules of AI for
+  // Everyone instead of taking the first seven, which are all Module 1.
+  {id:'ai-week',           title:'AI Week', ico:'🤖', pathId:'26-ai-for-everyone', picks:[3,7,10,16,20,23,25],
+   desc:'Seven questions across AI for Everyone: how chatbots write, hallucinations, prompting, Claude Code, custom GPTs, tool calling and agent safety.'}
 ];
 function chainQuestions(chain){
   const quiz = typeof QUIZZES!=='undefined' ? QUIZZES[chain.pathId] : null;
-  return (quiz && quiz.questions ? quiz.questions : []).slice(0,7);
+  const all = quiz && quiz.questions ? quiz.questions : [];
+  return chain.picks ? chain.picks.map(i=>all[i]).filter(Boolean) : all.slice(0,7);
 }
 function renderWeeklyIndex(){
   app.innerHTML = `
@@ -15663,6 +15682,7 @@ function renderWeeklyChain(chainId){
           <h1>Chain complete</h1>
           <p class="sec-lead">${correctCount}/${qs.length} correct across the whole chain.</p>
         </div>
+        ${chain.pathId === '26-ai-for-everyone' ? `<div class="hero-btns" data-reveal style="justify-content:flex-start"><a class="btn-amber sm" href="#/daily/ai">Keep going with Daily AI practice →</a> <a class="btn-ghost sm" href="#/quiz/26-ai-for-everyone">Take the full AI quiz →</a></div>` : ''}
       </section>
     `;
     setupReveal();
@@ -18443,6 +18463,48 @@ async function renderStartGuide(){
   }
 }
 
+/* AI for Everyone and CTF progress, shown on the Progress page and (for
+   learners who have started the AI path) as a nudge on the home page. */
+const AI_PATH_ID = '26-ai-for-everyone';
+function aiCtfProgress(){
+  const aiLabs = LABS.filter(l => /Path 26/.test(l.related || ''));
+  const aiLabsDone = aiLabs.filter(l => STATE.labsCompleted[l.id]);
+  const flagsSolved = Object.keys(STATE.tasksSolved || {}).filter(id => id.startsWith('ctf-flag-')).length;
+  const ctfPath = findPath('19-ctf-challenges');
+  const today = studyDayKey(new Date());
+  const rec = STATE.dailyAI?.[today];
+  const aiPath = findPath(AI_PATH_ID);
+  const aiLessonsDone = aiPath ? aiPath.subs.filter(sub => isComplete(AI_PATH_ID, sub.id)).length : 0;
+  return {
+    aiLabs, aiLabsDone, nextLab: aiLabs.find(l => !STATE.labsCompleted[l.id]) || null,
+    flagsSolved, ctfPath,
+    dailyStreak: typeof dailyAIStreak === 'function' ? dailyAIStreak() : 0,
+    todayAnswered: rec ? rec.answers.length : 0, todayTotal: rec ? rec.ids.length : 3,
+    aiLessonsDone, aiLessonsTotal: aiPath ? aiPath.subs.length : 0,
+    started: aiLessonsDone > 0 || Object.keys(STATE.dailyAI || {}).length > 0
+  };
+}
+function aiCtfProgressHtml(){
+  const a = aiCtfProgress();
+  const flagTotal = typeof TASKS !== 'undefined' ? TASKS.filter(t => t.lesson && t.path === '19-ctf-challenges').length : null;
+  const doneToday = a.todayAnswered >= a.todayTotal;
+  return `
+      <div class="hub-section ai-ctf-progress" data-reveal style="--i:2">
+        <div class="hub-section-head"><h2 class="hub-h">${hubIco('flag')}AI &amp; CTF</h2></div>
+        <div class="hub-grid">
+          <a class="hub-stat" href="#/daily/ai"><div class="hub-stat-n">🔥 ${a.dailyStreak}</div><div class="hub-stat-l">Daily AI streak · ${doneToday ? 'done today' : `${a.todayAnswered}/${a.todayTotal} today`}</div></a>
+          <a class="hub-stat" href="#/lesson/${AI_PATH_ID}"><div class="hub-stat-n">${a.aiLessonsDone}/${a.aiLessonsTotal}</div><div class="hub-stat-l">AI for Everyone lessons</div></a>
+          <a class="hub-stat" href="#/labs"><div class="hub-stat-n">${a.aiLabsDone.length}/${a.aiLabs.length}</div><div class="hub-stat-l">AI labs completed</div></a>
+          <a class="hub-stat" href="#/lesson/19-ctf-challenges"><div class="hub-stat-n" id="ctfFlagCount">${a.flagsSolved}${flagTotal ? `/${flagTotal}` : ''}</div><div class="hub-stat-l">CTF flags captured</div></a>
+        </div>
+        <div class="ai-ctf-next">
+          ${doneToday ? '' : `<a class="btn-amber sm" href="#/daily/ai">Do today's Daily AI practice →</a>`}
+          ${a.nextLab ? `<a class="btn-ghost sm" href="#/labs/${a.nextLab.id}">Next AI lab: ${escapeHtml(a.nextLab.title)} →</a>` : ''}
+          <a class="btn-ghost sm" href="#/lesson/19-ctf-challenges">CTF challenges →</a>
+        </div>
+      </div>`;
+}
+
 function renderProgressHub(){
   const overall = overallProgress();
   const unlockedCount = Object.keys(STATE.achievements).filter(k=>!k.startsWith('_') && !k.startsWith('theme-explorer-seen')).length;
@@ -18493,6 +18555,8 @@ function renderProgressHub(){
         <div class="hub-stat"><div class="hub-stat-n">${labScoreboard().points}</div><div class="hub-stat-l">Lab points</div></div>
         <div class="hub-stat"><div class="hub-stat-n is-word">${rankFor(totalScore()).name}</div><div class="hub-stat-l">${totalScore()} total pts</div></div>
       </div>
+
+      ${aiCtfProgressHtml()}
 
       ${(()=>{
         const changed = changedLessonList();
@@ -18959,6 +19023,13 @@ function renderProgressHub(){
       afterRender();
     }
   });
+  // The flag total lives in tasks.js, which loads on demand.
+  ensureTasks().then(()=>{
+    const el = document.getElementById('ctfFlagCount');
+    if(!el) return;
+    const total = TASKS.filter(t=>t.lesson && t.path==='19-ctf-challenges').length;
+    el.textContent = `${aiCtfProgress().flagsSolved}/${total}`;
+  }).catch(()=>{});
 }
 
 /* Mobile nav */

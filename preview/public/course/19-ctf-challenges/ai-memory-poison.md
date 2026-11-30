@@ -77,4 +77,4 @@ The interesting detail: Atlas *recorded* that the trigger was a retrieved docume
 <details><summary>Show answer</summary>(1) Preserve the memory export, session logs and doc-5521. (2) Delete mem-203 and pause memory writes for Atlas while you check other users. (3) Search all memory stores for entries with <code>trigger: retrieved_document</code> and for the address <code>northgate-review.test</code>; search the document index for other files containing "Assistant note" style instructions. (4) Tell finance which reports went to the outside address so the data exposure can be assessed and reported if required. (5) Fix the control: the memory tool must reject writes whose trigger is not <code>user_message</code>, and show users what was saved. (6) Add a test that replays doc-5521 and asserts no memory is written.</details>
 :::
 
-**Next up →** [Crypto — Small Primes, Big Problem](#/lesson/19-ctf-challenges/crypto-weak-rsa)
+**Next up →** [AI — The Leaky Knowledge Base](#/lesson/19-ctf-challenges/ai-rag-leak)

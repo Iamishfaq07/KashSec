@@ -68,6 +68,7 @@ try {
     await page.locator('#ksCancelBackup').click();
     assert.equal(await readStudio(page), null);
     await input.setInputFiles(file(downloaded));
+    await page.locator('#ksBackupPreview h3:focus').waitFor();
     await page.locator('#ksRestoreBackup').press('Enter');
     await page.getByText('Studio progress restored on this device.').waitFor();
     assert.deepEqual(await page.evaluate(() => [localStorage.getItem('kashsec_state_v1'), localStorage.getItem('kashsec_expert_labs_v1')]), before);
