@@ -69,6 +69,8 @@ Write your own version, or use this one:
 ## Keep practising
 
 - Finish the **path quiz** for this path, and revisit any labs you skipped.
+- Review this path's key terms with the [AI for Everyone flashcards](#/review?path=26-ai-for-everyone&mode=all): short spaced-repetition sessions that fix the vocabulary in memory.
+- Follow the [AI for Everyone Track](#/track/ai-everyone) to see your progress across digital basics, this path and the first lessons of AI security in one list.
 - Add your **capstone report** to your Skill record.
 - Teach someone else one thing you learned. Explaining it is the best test of understanding (the Feynman technique, lesson 13).
 

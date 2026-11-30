@@ -291,9 +291,22 @@ const PATH = "26-ai-for-everyone";
   const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#cpDownload")]);
   assert(dl.suggestedFilename() === "capstone-plan.md", "the plan downloads as Markdown");
 
+  console.log("Track and flashcards");
+  await open("tracks");
+  assert(await p.locator('.track-card[href="#/track/ai-everyone"]').count() === 1, "tracks page lists the AI for Everyone track");
+  await open("track/ai-everyone");
+  const trackTotal = await p.evaluate(id => trackLessons(TRACKS.find(t => t.id === "ai-everyone")).filter(l => l.pathId === id).length, PATH);
+  assert(trackTotal === subs.length, "the track includes every lesson of the path");
+  assert(await p.locator(`.track-lesson[href="#/lesson/${PATH}/what-is-ai"]`).count() === 1, "the track links to the first AI lesson");
+  await p.goto(`${BASE}/index.html#/review?path=${PATH}&mode=all`);
+  await p.waitForSelector("#fcTerm");
+  assert(await p.locator("#fcPathFilter").inputValue() === PATH, "flashcards open on the AI for Everyone deck");
+  const termLessons = await p.evaluate(id => new Set(GLOSSARY.filter(e => e.pathId === id).map(e => e.subId)).size, PATH);
+  assert(termLessons === subs.length, `every lesson contributes key terms to the deck (${termLessons}/${subs.length})`);
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "track/ai-everyone", `review?path=${PATH}`, `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);

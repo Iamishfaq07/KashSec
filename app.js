@@ -1876,6 +1876,14 @@ const PATHS = [
    Path 00 (fresher basics) is included in every track since it's baseline. */
 const TRACKS = [
   {
+    id:'ai-everyone', ico:'chat', title:'AI for Everyone Track', desc:'Never used AI before? Start here: digital basics, then Claude, ChatGPT, prompting and agents, then a first look at keeping AI safe.',
+    steps:[
+      {pathId:'00-fresher-basics', subs:['what-is-a-computer','how-internet-works','staying-safe-online','passwords-accounts','how-to-learn-tech']},
+      {pathId:'26-ai-for-everyone'},
+      {pathId:'18-ai-security', subs:['why-ai-security','how-llms-work','prompt-injection','llm-top-10','agentic-ai-risks','llms-for-defenders','ai-career']}
+    ]
+  },
+  {
     id:'soc-analyst', ico:'radio', title:'SOC Analyst Track', desc:'Detect and respond to attacks in real time. The most common security entry-level role.',
     steps:[
       {pathId:'00-fresher-basics'},
