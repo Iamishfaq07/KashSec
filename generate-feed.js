@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Builds feed.xml (RSS 2.0) from the CHANGELOG array in app.js, so readers
+ * Builds feed.xml (RSS 2.0) from the CHANGELOG array in changelog.js, so readers
  * and aggregators can follow what's new.
  *   node generate-feed.js
  */
@@ -11,9 +11,9 @@ import { fileURLToPath } from 'url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://kashsec.com';
 
-const appJs = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
-const m = appJs.match(/const CHANGELOG = \[[\s\S]*?\n\];/);
-if (!m) throw new Error('Could not find CHANGELOG array in app.js');
+const changelogJs = fs.readFileSync(path.join(ROOT, 'changelog.js'), 'utf8');
+const m = changelogJs.match(/const CHANGELOG = \[[\s\S]*?\n\];/);
+if (!m) throw new Error('Could not find CHANGELOG array in changelog.js');
 const CHANGELOG = new Function(m[0] + '; return CHANGELOG;')();
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
