@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { CERT_TRACKS } from '../studio/model.js';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8000';
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -18,7 +19,9 @@ page.on('pageerror', error => errors.push(error.message));
 try {
   await page.goto(BASE + '/certlab/');
   await page.getByRole('heading', { name: 'Certification prep', level: 1 }).waitFor();
-  assert.equal(await page.getByRole('link', { name: 'Open plan' }).count(), 4);
+  // One "Open plan" link per certification plan; derived so adding a plan
+  // does not break this check.
+  assert.equal(await page.getByRole('link', { name: 'Open plan' }).count(), CERT_TRACKS.length);
   await page.getByRole('link', { name: 'CompTIA Security+' }).click();
   await page.getByRole('heading', { name: 'CompTIA Security+', level: 1 }).waitFor();
   await page.locator('#ksPlan input[name="minutes"]').fill('45');
