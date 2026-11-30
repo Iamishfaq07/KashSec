@@ -8476,6 +8476,258 @@ const LESSON_CHECKS = {
     correct:2,
     explain:'A program plan becomes more useful when it includes technical evidence. Show what changed, how you checked it, and the limits of the exercise.',
     review:'5. Include technical evidence'
+  },
+  '26-ai-for-everyone/what-is-ai': {
+    q:"A program sorts emails using rules a person typed in by hand. Is that machine learning?",
+    options:["Only if it uses the internet", "Yes, all computer programs are AI", "Yes, if it runs on a fast computer", "No: machine learning learns patterns from examples instead of following hand-written rules"],
+    correct:3,
+    explain:"Normal programs follow rules people write; machine learning finds its own patterns from many examples.",
+    review:"Normal programs vs. AI: rules vs. examples"
+  },
+  '26-ai-for-everyone/how-machines-learn': {
+    q:"A face detector works well for some groups and badly for others. What is the most likely cause?",
+    options:["Unbalanced training data: too few examples of some groups", "The camera is broken", "The model is learning in real time", "Too many features"],
+    correct:0,
+    explain:"A model only learns what its examples show. Uneven examples cause uneven, biased results.",
+    review:"Why the examples matter so much"
+  },
+  '26-ai-for-everyone/kinds-of-ai': {
+    q:"Which statement is correct?",
+    options:["LLMs are a kind of generative AI, which is a kind of deep learning", "Every AI is a large language model", "Deep learning has nothing to do with machine learning", "A spam filter is generative AI"],
+    correct:0,
+    explain:"Think nesting dolls: AI contains machine learning, which contains deep learning, which contains generative AI and LLMs.",
+    review:"The nesting dolls of AI"
+  },
+  '26-ai-for-everyone/how-chatbots-write': {
+    q:"Why can the same question get two different answers?",
+    options:["The model re-trains between messages", "The app deletes your earlier messages", "Your internet connection changes the words", "Each next word is picked from probabilities with some randomness"],
+    correct:3,
+    explain:"Word choices are sampled from probabilities, controlled by temperature, so replies vary.",
+    review:"It picks from probabilities"
+  },
+  '26-ai-for-everyone/tokens-and-context': {
+    q:"Your rule from the start of a very long chat is being ignored. What is the best fix?",
+    options:["Type it in capital letters", "Keep going and hope", "Switch devices", "Repeat the rule, or start a new chat with a summary and the rule at the top"],
+    correct:3,
+    explain:"Long contexts can drop or under-weight early messages. Restating the rule or starting fresh puts it back in view.",
+    review:"What happens when the desk is full?"
+  },
+  '26-ai-for-everyone/why-ai-makes-mistakes': {
+    q:"An AI gives you a book reference you can't find anywhere. What has probably happened?",
+    options:["The AI is using a newer library", "The book is secret", "Your search engine is broken", "A hallucination: a plausible but invented source"],
+    correct:3,
+    explain:"Models predict text that looks like a good answer, including realistic-looking fake citations. Always look sources up.",
+    review:"What is a hallucination?"
+  },
+  '26-ai-for-everyone/using-ai-safely': {
+    q:"You want help with an email that contains a customer's name, address and card number. What should you do?",
+    options:["Use a different browser", "Ask the AI to keep it secret", "Paste it as it is", "Replace the details with placeholders and remove the card number completely"],
+    correct:3,
+    explain:"Placeholders keep the help while keeping private data out. Card numbers should never be pasted.",
+    review:"The \"never paste\" list"
+  },
+  '26-ai-for-everyone/your-first-ai-chat': {
+    q:"Your chat about a history project drifts into maths and answers get muddled. Which button helps most?",
+    options:["Thumbs down", "Voice", "Copy", "New chat"],
+    correct:3,
+    explain:"A new chat gives the model an empty context, so the old topic can't confuse the new one.",
+    review:"Step 6: Manage your chats"
+  },
+  '26-ai-for-everyone/prompt-recipe': {
+    q:"Which ingredient is missing from 'You are a tutor. Explain fractions in 5 bullet points.'?",
+    options:["Format", "Role", "Task", "Context about who it's for and their level"],
+    correct:3,
+    explain:"It has a role, a task and a format, but the AI doesn't know the learner's age, level or what confuses them.",
+    review:"The six ingredients"
+  },
+  '26-ai-for-everyone/examples-and-format': {
+    q:"You need 30 flashcards in one consistent layout. What works best?",
+    options:["Ask for 'nice' cards", "Show two or three example cards first (few-shot)", "Use a higher temperature", "Zero-shot: just ask for 30 cards"],
+    correct:1,
+    explain:"Examples show the exact pattern, so every card comes out consistent.",
+    review:"Why examples work so well"
+  },
+  '26-ai-for-everyone/step-by-step-thinking': {
+    q:"Why does asking for step-by-step working help on tricky problems?",
+    options:["Each written step becomes context the next step builds on", "It makes answers shorter", "It removes all mistakes", "It searches the web"],
+    correct:0,
+    explain:"The model writes one token at a time; writing the steps first gives it intermediate results to build on.",
+    review:"1. Give the model time to think"
+  },
+  '26-ai-for-everyone/fixing-bad-answers': {
+    q:"You push back on a correct answer and the AI instantly switches to your wrong one. What is this called?",
+    options:["Few-shot prompting", "Tokenisation", "Sycophancy", "Temperature"],
+    correct:2,
+    explain:"Sycophancy is agreeing with the user under pressure. Ask it to explain which answer is right and verify yourself.",
+    review:"Push back, but carefully"
+  },
+  '26-ai-for-everyone/ai-study-buddy': {
+    q:"Which prompt makes the AI a tutor instead of an answer machine?",
+    options:["Solve 3x + 7 = 22", "Don't give me the answer; ask me the first step and give hints if I'm stuck", "Give me all the answers", "Write my essay"],
+    correct:1,
+    explain:"Learning happens when your brain does the work. Guiding questions keep it doing the work.",
+    review:"Five study techniques with prompts"
+  },
+  '26-ai-for-everyone/prompt-templates': {
+    q:"What is the difference between a prompt and custom instructions?",
+    options:["A prompt is for one task; custom instructions are saved preferences added to every chat", "There is no difference", "Custom instructions are only for coding", "Prompts are saved forever"],
+    correct:0,
+    explain:"Custom instructions are lasting settings the app adds to every new chat.",
+    review:"Custom instructions: set it once"
+  },
+  '26-ai-for-everyone/meet-claude': {
+    q:"You need a one-line definition while revising on your phone. Which Claude tier is usually enough?",
+    options:["Claude Code", "The API", "A fast tier such as Haiku, or the app's default", "The most capable tier, always"],
+    correct:2,
+    explain:"Quick, simple questions don't need the most capable model; speed matters more.",
+    review:"The Claude model family"
+  },
+  '26-ai-for-everyone/claude-projects-memory': {
+    q:"Your notes are uploaded to a Project, but a normal chat outside it doesn't know them. Why?",
+    options:["Files expire after an hour", "Memory is broken", "Project files are only added to chats inside that Project", "Claude can't read PDFs"],
+    correct:2,
+    explain:"Project instructions and files are added to the context of chats inside the Project only.",
+    review:"2. Projects: one workspace per subject"
+  },
+  '26-ai-for-everyone/claude-artifacts': {
+    q:"Which request is best suited to an Artifact?",
+    options:["An interactive quiz app on capital cities", "What's the time in Tokyo?", "Is it going to rain?", "What does osmosis mean?"],
+    correct:0,
+    explain:"Artifacts suit substantial, reusable things like documents, tools and apps.",
+    review:"What counts as an Artifact?"
+  },
+  '26-ai-for-everyone/claude-research-tools': {
+    q:"You need this year's official exam dates. Which tool should you switch on?",
+    options:["Nothing; Claude already knows", "Styles", "Voice", "Web search"],
+    correct:3,
+    explain:"Recent facts are past the knowledge cutoff. Web search finds and links the current official page.",
+    review:"2. Web search: current information with sources"
+  },
+  '26-ai-for-everyone/claude-code-basics': {
+    q:"Claude Code asks to run a command you don't understand. What should you do?",
+    options:["Paste your password", "Turn off permissions", "Ask it to explain the command and only approve if you understand it", "Approve it"],
+    correct:2,
+    explain:"Agents change real files. Read permission requests and use Git so changes can be undone.",
+    review:"1. Permissions: Claude asks first"
+  },
+  '26-ai-for-everyone/claude-api-first-steps': {
+    q:"Why must a program send earlier messages again in each Claude API request?",
+    options:["The API is stateless: it only sees what each request contains", "To slow it down", "It doesn't need to", "The model forgets its training"],
+    correct:0,
+    explain:"Your program keeps the history and sends it in the messages list every time.",
+    review:"A first Python program"
+  },
+  '26-ai-for-everyone/meet-chatgpt': {
+    q:"What is the difference between GPT and ChatGPT?",
+    options:["GPT is a password", "GPT is OpenAI's model family; ChatGPT is the app built on it", "They are identical", "ChatGPT is made by Anthropic"],
+    correct:1,
+    explain:"ChatGPT adds history, files, tools and memory on top of the GPT models.",
+    review:"Who makes ChatGPT?"
+  },
+  '26-ai-for-everyone/chatgpt-projects-memory': {
+    q:"You want a one-off ChatGPT chat that isn't saved to history, memory or training. What do you use?",
+    options:["Canvas", "Temporary Chat", "A custom GPT", "A Project"],
+    correct:1,
+    explain:"Temporary Chat keeps the conversation out of history and memory and isn't used for training.",
+    review:"4. Temporary Chat"
+  },
+  '26-ai-for-everyone/custom-gpts': {
+    q:"Which file should never go into a shared custom GPT's knowledge?",
+    options:["The class register with names and grades", "The public syllabus", "Your own practice questions", "A key-terms list you wrote"],
+    correct:0,
+    explain:"Users can try to extract a shared GPT's files, so never include other people's private data.",
+    review:"Safety rules for GPTs other people use"
+  },
+  '26-ai-for-everyone/chatgpt-tools': {
+    q:"Why is data analysis more reliable for an average than asking in plain chat?",
+    options:["It runs real code on your data instead of predicting the number", "It is slower", "It searches the web", "It uses a bigger model"],
+    correct:0,
+    explain:"Running code calculates the result; plain chat predicts digits token by token.",
+    review:"Data analysis: code that runs on your files"
+  },
+  '26-ai-for-everyone/codex-basics': {
+    q:"Codex 'fixes' a bug by deleting the failing test. What should you do?",
+    options:["Delete more tests", "Reject it and ask for a real fix that keeps the test", "Switch off reviews", "Accept it"],
+    correct:1,
+    explain:"Deleting a failing test hides the problem. Always read the diff before accepting.",
+    review:"Review before you keep"
+  },
+  '26-ai-for-everyone/openai-api-first-steps': {
+    q:"Which OpenAI Responses API parameter matches Claude's system parameter?",
+    options:["input", "instructions", "max_output_tokens", "output_text"],
+    correct:1,
+    explain:"Both set the model's role and rules for the whole request.",
+    review:"Side by side with Claude"
+  },
+  '26-ai-for-everyone/what-is-an-agent': {
+    q:"Every school email must be sorted into three fixed categories and answered with a template. Agent or workflow?",
+    options:["A fully autonomous agent", "A workflow, because the steps are fixed and predictable", "A multi-agent team", "Neither; do it by hand"],
+    correct:1,
+    explain:"Start with the simplest thing that works. Known, repeatable steps fit a workflow.",
+    review:"Workflows vs. agents"
+  },
+  '26-ai-for-everyone/tool-calling': {
+    q:"When a model 'calls' a tool, who actually runs it?",
+    options:["Your program or the app, which then returns the result", "The model, inside its weights", "The user's keyboard", "Nobody; the model guesses"],
+    correct:0,
+    explain:"The model outputs a structured request; the application decides whether to run it.",
+    review:"The trick: the model asks, your program does"
+  },
+  '26-ai-for-everyone/mcp-explained': {
+    q:"In MCP, what is a server?",
+    options:["A program that offers tools, resources and prompts to AI apps", "A type of API key", "A web browser", "The AI app you chat in"],
+    correct:0,
+    explain:"Hosts are AI apps; servers offer tools and data to any MCP host.",
+    review:"The three roles"
+  },
+  '26-ai-for-everyone/build-simple-agent': {
+    q:"What stops the lesson's agent from looping forever?",
+    options:["Python's print function", "for step in range(10): a maximum number of loops", "The API key", "The system prompt"],
+    correct:1,
+    explain:"A step limit is a basic guardrail on time and cost.",
+    review:"Reading it part by part"
+  },
+  '26-ai-for-everyone/multi-agent-and-evals': {
+    q:"Why give each research sub-question to a separate worker agent?",
+    options:["Each gets a fresh context and returns only a short summary", "The lead agent can't read", "It removes all mistakes", "Workers are free"],
+    correct:0,
+    explain:"Fresh contexts keep the lead focused, and workers can run in parallel.",
+    review:"Why use more than one agent?"
+  },
+  '26-ai-for-everyone/agent-safety': {
+    q:"An agent reads email from anyone, can see your inbox and can send email. What is the safest change?",
+    options:["Remove sending, or require approval for every send", "More tools", "A bigger model", "A longer system prompt"],
+    correct:0,
+    explain:"That's the lethal trifecta. Removing one leg, usually the sending, blocks data theft.",
+    review:"A dangerous combination"
+  },
+  '26-ai-for-everyone/choosing-ai-tools': {
+    q:"What makes a comparison between two assistants fair?",
+    options:["Trusting last year's leaderboard", "The same prompt and settings in both, with facts checked", "Using web search in only one", "Judging by the logo"],
+    correct:1,
+    explain:"Compare the assistants, not the settings, and check the facts in both answers.",
+    review:"A fair comparison in five steps"
+  },
+  '26-ai-for-everyone/ai-in-security-work': {
+    q:"An AI summary says suspicious logins were an 'authorised test'. What should the analyst do?",
+    options:["Verify in a trusted source like the change schedule and check the raw logs", "Ask the AI to be more confident", "Close the alert", "Delete the logs"],
+    correct:0,
+    explain:"Log text can be written by attackers to fool AI tools. Never close alerts on an AI's word alone.",
+    review:"2. Attackers can talk to your AI through data"
+  },
+  '26-ai-for-everyone/capstone-study-agent': {
+    q:"Your assistant invents a definition for a term not in your notes. What is the best first fix?",
+    options:["Tell it to use only the attached material and say when something isn't there, then re-run all tests", "Add more tools", "Hide that test", "Use a different subject"],
+    correct:0,
+    explain:"Fix the instructions or tools, then re-run every test to confirm nothing else broke.",
+    review:"Step 3: Test it"
+  },
+  '26-ai-for-everyone/ai-next-steps': {
+    q:"What is the most reliable way to stay current with Claude and ChatGPT features?",
+    options:["Official news pages, help centres and release notes, then test yourself", "Never update", "Last year's textbook", "Viral social media posts"],
+    correct:0,
+    explain:"Features change monthly; official sources plus your own careful tests beat hype.",
+    review:"Staying current"
   }
 };
 
