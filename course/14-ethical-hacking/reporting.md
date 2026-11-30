@@ -136,6 +136,16 @@ The engagement doesn't truly end at report delivery either — most contracts in
 
 The reporting discipline in this lesson applies just as directly to **bug bounty submissions** (Path 15) and **responsible disclosure** to vendors without a formal contract — the same four-part structure (description, reproduction, impact, remediation) is exactly what a well-written bug bounty report or CVE submission needs, just typically shorter and without the Executive Summary/Scope sections meant for a formal client relationship.
 
+:::ai Use AI safely here
+AI assistants can help turn rough notes into clear prose, adjust the executive summary for non-technical readers, and check grammar. Before you use one on a real report:
+
+- **Check the client's rules.** Findings, hostnames and credentials are confidential; many engagements forbid pasting them into public AI tools. Anonymise or use an approved tool.
+- **Every fact must come from your evidence.** AI can invent CVE numbers, CVSS scores or impact you never demonstrated. Verify each one.
+- **You sign the report.** You are responsible for every word, whoever drafted it.
+
+The [Prompt recipe](#/lesson/26-ai-for-everyone/prompt-recipe) lesson shows how to ask for an audience-specific rewrite.
+:::
+
 ## 🧪 Lab — Write a real finding from your own lab work
 
 Using any vulnerability you successfully exploited in your Metasploitable labs across Paths 14.4–09.6 (the vsftpd backdoor, an SMB misconfiguration, whatever you found), write a **complete finding** following the exact template in this lesson:

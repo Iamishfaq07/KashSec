@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>REST vs GraphQL — security differences that matter</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#rest-in-one-minute">REST in one minute</a></li><li><a href="#graphql-in-one-minute">GraphQL in one minute</a></li><li><a href="#security-comparison">Security comparison</a></li><li><a href="#classic-rest-problems">Classic REST problems</a></li><li><a href="#classic-graphql-problems">Classic GraphQL problems</a></li><li><a href="#a-worked-example-the-nested-query-attack">A worked example: the nested query attack</a></li><li><a href="#introspection-convenience-for-developers-gift-to-attackers">Introspection: convenience for developers, gift to attackers</a></li><li><a href="#what-you-should-do-in-practice">What you should do in practice</a></li><li><a href="#hands-on-lab-compare-the-two-styles-hands-on">🧪 Hands-on lab — compare the two styles hands-on</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Most APIs you'll meet fall into two camps: <strong>REST</strong> and <strong>GraphQL</strong>. They look different, and their security failure modes are different too — knowing which style you're facing changes exactly which questions you ask first.</p>
-<p>:::</p>
+<p>The one-line summary: REST spreads authorization across many endpoints, so you can miss a check on any one of them. GraphQL concentrates almost everything behind one endpoint, so a missing check at the field level is invisible unless you know to look for it.</p>
 <h2 id="rest-in-one-minute">REST in one minute</h2>
 <p>REST treats the API as a collection of <strong>resources</strong> identified by URLs:</p>
 <div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">code</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code>GET    /api/users/42          → get user 42
@@ -223,8 +223,7 @@ GET    /api/users/42/orders   → list orders for user 42
 <li><strong>Introspection left on in production</strong> — attackers get the full schema for free, including field names and types for parts of the API the UI never uses</li>
 <li><strong>Batching</strong> — many operations in one HTTP request bypass simple rate limits built around "one request per action"</li>
 </ul>
-<p>:::danger
-In GraphQL, "the endpoint is authorized" is not enough. Every sensitive field needs its own authorization check. A resolver for <code>user.orders</code> might correctly check that you're allowed to see this user's orders, while the resolver for <code>user.paymentMethods</code>, added later by a different developer, forgets to.</p>
+<p>In GraphQL, "the endpoint is authorized" is not enough. Every sensitive field needs its own authorization check. A resolver for <code>user.orders</code> might correctly check that you're allowed to see this user's orders, while the resolver for <code>user.paymentMethods</code>, added later by a different developer, forgets to.</p>
 <h2 id="a-worked-example-the-nested-query-attack">A worked example: the nested query attack</h2>
 <div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">graphql</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-graphql">query {
   users {

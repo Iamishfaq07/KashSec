@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Real-World ICS Attacks: What They Actually Teach Us</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#stuxnet-discovered-2010">Stuxnet (discovered 2010)</a></li><li><a href="#ukraine-power-grid-attacks-2015-and-2016">Ukraine power grid attacks (2015 and 2016)</a></li><li><a href="#oldsmar-water-treatment-incident-2021">Oldsmar water treatment incident (2021)</a></li><li><a href="#triton-trisis-discovered-2017">Triton/Trisis (discovered 2017)</a></li><li><a href="#the-pattern-across-all-four-incidents">The pattern across all four incidents</a></li><li><a href="#hands-on-lab-build-an-incident-to-lesson-map">🧪 Hands-on lab — build an incident-to-lesson map</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Every concept in this path so far has been explained through hypothetical examples. This lesson grounds all of it in real, publicly documented incidents — not for shock value, but because each one demonstrates a specific failure mode this path has already named, and seeing the theory play out in reality is what makes it stick.</p>
-<p>:::</p>
+<p>As you read each case study, actively map it back to an earlier lesson: which assumption failed? A protocol with no authentication? A DMZ bypass? An air gap that wasn't real? That mapping exercise is more valuable than memorizing the incidents themselves.</p>
 <h2 id="stuxnet-discovered-2010">Stuxnet (discovered 2010)</h2>
 <p>Stuxnet remains the most studied ICS attack in history — a highly sophisticated piece of malware that specifically targeted the PLCs controlling uranium enrichment centrifuges at an Iranian nuclear facility.</p>
 <p><strong>What made it remarkable</strong>: Stuxnet didn't just disrupt the process — it manipulated the PLC logic to spin centrifuges outside safe operating parameters, physically damaging them over time, <strong>while simultaneously feeding falsified "everything is normal" readings back to the HMI and operators</strong>. This is the exact HMI-manipulation danger flagged in the SCADA fundamentals lesson, demonstrated at nation-state sophistication: the attack didn't just compromise the physical process, it compromised operators' <em>awareness</em> that anything was wrong at all.</p>
@@ -195,15 +195,18 @@
 <p>Every single one of these traces back to a concept already named in this path: air-gap assumptions failing, IT-to-OT pivoting through credential theft, unauthenticated protocols accepting any well-formed command, and inadequately controlled remote access. None of them required a novel category of vulnerability nobody had theorized about — they're all real-world instances of exactly the failure modes the earlier lessons warned about, which is exactly why studying them matters.</p>
 <h2 id="hands-on-lab-build-an-incident-to-lesson-map">🧪 Hands-on lab — build an incident-to-lesson map</h2>
 <ol>
-<li>For each of the four incidents above, write one sentence identifying which specific earlier lesson's warning it demonstrates (air gaps, DMZ/segmentation, unauthenticated protocols, HMI trust).</li>
-<li>Pick the incident you find most concerning and explain, in a short paragraph, what a defender following this path's guidance (Purdue Model segmentation, protocol-level awareness, operator training) could realistically have done differently.</li>
-<li>The Oldsmar incident was caught by an alert human operator. Write one sentence on why "train and empower operators to notice and act on anomalies" is a legitimate security control, not just a technical afterthought.</li>
-</ol>
-<p>:::challenge Test yourself</p>
-<ol>
-<li>What specifically made Stuxnet more dangerous than "just" damaging the centrifuges, per the HMI-manipulation detail?</li>
-<li>Explain the difference between how the 2015 and 2016 Ukraine attacks gained the ability to issue control commands.</li>
-<li>Why do security professionals treat Triton/Trisis as an especially alarming case, beyond "it was ICS malware"?</li>
+<li><p>For each of the four incidents above, write one sentence identifying which specific earlier lesson's warning it demonstrates (air gaps, DMZ/segmentation, unauthenticated protocols, HMI trust).</p>
+</li>
+<li><p>Pick the incident you find most concerning and explain, in a short paragraph, what a defender following this path's guidance (Purdue Model segmentation, protocol-level awareness, operator training) could realistically have done differently.</p>
+</li>
+<li><p>The Oldsmar incident was caught by an alert human operator. Write one sentence on why "train and empower operators to notice and act on anomalies" is a legitimate security control, not just a technical afterthought.</p>
+</li>
+<li><p>What specifically made Stuxnet more dangerous than "just" damaging the centrifuges, per the HMI-manipulation detail?</p>
+</li>
+<li><p>Explain the difference between how the 2015 and 2016 Ukraine attacks gained the ability to issue control commands.</p>
+</li>
+<li><p>Why do security professionals treat Triton/Trisis as an especially alarming case, beyond "it was ICS malware"?</p>
+</li>
 </ol>
 <h2 id="key-terms">Key terms</h2>
 <ul>

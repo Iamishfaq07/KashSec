@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Building an AppSec Program from Scratch</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-job-of-an-appsec-program">The job of an AppSec program</a></li><li><a href="#a-practical-maturity-ladder">A practical maturity ladder</a></li><li><a href="#concrete-first-90-days">Concrete first 90 days</a></li><li><a href="#a-concrete-first-90-days-timeline">A concrete first-90-days timeline</a></li><li><a href="#governance-without-bureaucracy">Governance without bureaucracy</a></li><li><a href="#what-failure-looks-like-and-why">What failure looks like, and why</a></li><li><a href="#hands-on-lab-write-your-own-first-90-days-plan">🧪 Hands-on lab — write your own first-90-days plan</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You have the tools and the practices. Now you need the program — the people, process, and governance that make security sustainable across many teams and repositories, instead of depending entirely on one person's memory and goodwill.</p>
-<p>:::</p>
+<p>This lesson is written for the person who is asked to "own application security" for an organisation that previously had little or none. If that's not your job title yet, treat it as the interview-ready framework for what a good AppSec leader actually does — this comes up often in senior security interviews.</p>
 <h2 id="the-job-of-an-appsec-program">The job of an AppSec program</h2>
 <ol>
 <li>Reduce the number of serious vulnerabilities that reach production</li>
@@ -178,8 +178,7 @@
 <li>Regular purple-team / attack-simulation exercises</li>
 <li>Continuous improvement based on incident and pentest lessons</li>
 </ul>
-<p>:::warn
-Do not try to jump straight to Level 3. An organisation with no application inventory that buys a policy-as-code gate will just block builds mysteriously with no one able to explain why, and the whole program will get disabled within a month. Maturity is sequential for a reason — each level depends on the trust and infrastructure the previous one built.</p>
+<p>Do not try to jump straight to Level 3. An organisation with no application inventory that buys a policy-as-code gate will just block builds mysteriously with no one able to explain why, and the whole program will get disabled within a month. Maturity is sequential for a reason — each level depends on the trust and infrastructure the previous one built.</p>
 <h2 id="concrete-first-90-days">Concrete first 90 days</h2>
 <ol>
 <li><strong>Inventory</strong> — list services, owners, languages, data sensitivity. You cannot secure what you don't know exists, and in most organisations more services exist than anyone expects.</li>

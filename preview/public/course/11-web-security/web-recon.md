@@ -180,6 +180,16 @@ grep -oE '"/api/[a-zA-Z0-9/_-]+"' *.js | sort -u
 
 Tools like **LinkFinder** and **SecretFinder** automate exactly this — scanning JS for endpoint-shaped strings and accidentally-committed API keys/tokens respectively. This is the automated, at-scale version of the manual Sources-panel searching from Path 05's DevTools lab, and it consistently turns up endpoints the site's own visible navigation never links to.
 
+:::ai Use AI safely here
+AI assistants are useful for recon *analysis*: explaining an unfamiliar header, summarising a long JavaScript file, or suggesting what an endpoint might do. Keep three limits in mind:
+
+- **Scope still applies.** An AI suggestion to scan something does not make it in scope.
+- **Client and target data is confidential.** Only paste it into AI tools your engagement or programme allows, and remove tokens and personal data first.
+- **Verify every finding** in the raw responses. AI can misread code or invent endpoints.
+
+See [AI in security work](#/lesson/26-ai-for-everyone/ai-in-security-work) for the full set of habits.
+:::
+
 ## 🧪 Lab — Full recon pass on a legal target
 
 Run this full chain against `testphp.vulnweb.com` (a legal public target) or a target you're authorised to test:

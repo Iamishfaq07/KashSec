@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Why API Security Matters</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-is-an-api-really">What is an API, really?</a></li><li><a href="#why-apis-are-a-bigger-attack-surface">Why APIs are a bigger attack surface</a></li><li><a href="#the-mental-model-shift">The mental model shift</a></li><li><a href="#real-world-impact">Real-world impact</a></li><li><a href="#a-concrete-scenario">A concrete scenario</a></li><li><a href="#hands-on-lab-see-the-api-behind-an-app">🧪 Hands-on lab — see the API behind an app</a></li><li><a href="#what-you-will-learn-in-this-path">What you will learn in this path</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Modern applications are built on APIs. Mobile apps, single-page web apps, microservices, partner integrations, and AI agents all talk through APIs. When an API is broken, the impact is rarely limited to one page — it can expose entire databases, user data, or internal systems, often in a single automated request.</p>
-<p>:::</p>
+<p>If you only learn one advanced topic after web security, make it API security. Most real bug-bounty and AppSec work today is API work — the browser UI is often the least interesting part of a target.</p>
 <h2 id="what-is-an-api-really">What is an API, really?</h2>
 <p>An API (Application Programming Interface) is a contract: "send me this request in this shape, and I will return this data."
 Most modern APIs use HTTP and return JSON.</p>
@@ -212,8 +212,7 @@ Authorization: Bearer eyJhbGciOi...
 <li>GraphQL introspection + deep queries that exhaust resources or reveal the entire private schema</li>
 <li>Mass assignment letting users set <code>role=admin</code> on their own account, simply because the API accepted a field the client wasn't supposed to send</li>
 </ul>
-<p>:::danger
-Never assume "the mobile app will only call the API correctly."
+<p>Never assume "the mobile app will only call the API correctly."
 Anything the mobile app can do, an attacker with Burp or curl can also do — often better, because they aren't constrained by the app's UI at all. Decompile the app or intercept its traffic once, and every endpoint it calls is now available to script directly, in any order, with any parameters.</p>
 <h2 id="a-concrete-scenario">A concrete scenario</h2>
 <p>An e-commerce app's mobile client calls <code>PATCH /api/v1/orders/8841</code> to let a user cancel their own pending order. The mobile UI only ever sends <code>{"status": "cancelled"}</code>. But the API accepts any field in the order object, because the developer built the endpoint generically and never restricted what could be updated. An attacker intercepts one request, notices the endpoint also accepts a <code>total_price</code> field, and sends <code>{"total_price": 0.01}</code> on an order they haven't paid for yet. The UI never offered this option — but the API never checked, either. This single pattern (accepting more than the client is supposed to send) recurs constantly in API security and gets its own dedicated lesson later in this path.</p>

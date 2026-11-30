@@ -8063,7 +8063,10 @@ function wireProgress(pathId, subId){
 /* Transform markdown into rich HTML: callouts, Mermaid, references */
 function enrichMarkdown(md){
   // Convert custom callout syntax:  :::tip TITLE ... :::
-  md = md.replace(/^:::(\w+)(?:\s+(.+?))?\n([\s\S]*?)\n:::$/gm, (m, kind, title, body)=>{
+  // The title must sit on the opening line. Matching it with \s+ let an
+  // untitled ':::tip' take its first body line as the title and run on to
+  // a later callout's closing ':::', swallowing the sections in between.
+  md = md.replace(/^:::(\w+)(?:[ \t]+(.+?))?[ \t]*\n([\s\S]*?)\n:::$/gm, (m, kind, title, body)=>{
     const bodyHtml = marked.parse(body.trim());
     // ":::warning" was used in a handful of lessons but only ":::warn" was
     // styled, so those warnings rendered as plain unboxed text.
@@ -8982,7 +8985,7 @@ function pushAdSlots(container){
 }
 
 function defaultLabel(kind){
-  return ({tip:'TIP',warn:'WARNING',danger:'DANGER',lab:'LAB',challenge:'CHALLENGE',note:'NOTE'})[kind] || kind;
+  return ({tip:'TIP',warn:'WARNING',danger:'DANGER',lab:'LAB',challenge:'CHALLENGE',note:'NOTE',ai:'USING AI'})[kind] || kind;
 }
 /* One glyph per callout kind, drawn in the tag. The lab and challenge
    labels used emoji for this, which rendered differently on every OS and
@@ -8993,7 +8996,8 @@ const CALLOUT_ICON = {
   danger:'<polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/>',
   note:'<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12" y2="8"/>',
   lab:'<path d="M9 2.5h6"/><path d="M10 2.5v6.2L4.6 18.4A2 2 0 0 0 6.4 21.5h11.2a2 2 0 0 0 1.8-3.1L14 8.7V2.5"/><path d="M7.2 14h9.6"/>',
-  challenge:'<path d="M5 21V4"/><path d="M5 4h11l-2 3.5L16 11H5"/>'
+  challenge:'<path d="M5 21V4"/><path d="M5 4h11l-2 3.5L16 11H5"/>',
+  ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>'
 };
 
 /* ============================================================

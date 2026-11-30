@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Windows Backup &amp; Recovery</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-windows-specific-backup-and-recovery-tools">The Windows-specific backup and recovery tools</a></li><li><a href="#why-system-restore-is-not-a-substitute-for-a-real-backup">Why System Restore is not a substitute for a real backup</a></li><li><a href="#building-a-real-recovery-plan-not-just-enabling-backup-features">Building a real recovery plan, not just enabling backup features</a></li><li><a href="#hands-on-lab-set-up-and-test-real-recovery">🧪 Hands-on lab — set up and test real recovery</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Path 00's updates-and-backups lesson made the general case for backups. This lesson goes Windows-specific — the actual built-in tools, what each one protects against, and the recovery plan every hardened Windows machine should genuinely have ready before it's needed.</p>
-<p>:::</p>
+<p>The securing-a-windows-machine lesson's hardening checklist reduces the <em>chance</em> of a successful attack. This lesson covers the plan for when prevention fails anyway — because even a well-hardened machine can still be compromised, and a tested recovery plan is what turns that scenario from a disaster into an inconvenience.</p>
 <h2 id="the-windows-specific-backup-and-recovery-tools">The Windows-specific backup and recovery tools</h2>
 <ul>
 <li><strong>File History</strong> — automatically backs up copies of files in your libraries, desktop, and contacts to a separate drive over time, letting you restore a previous version of a specific file — useful for accidental deletion or corruption, though it doesn't capture a full system state</li>
@@ -150,8 +150,7 @@
 </ul>
 <h2 id="why-system-restore-is-not-a-substitute-for-a-real-backup">Why System Restore is not a substitute for a real backup</h2>
 <p>A genuinely common misunderstanding worth correcting directly: <strong>System Restore does not protect your personal files, and it is not a defense against ransomware.</strong> It only captures system configuration and installed software state — it does not back up your documents, photos, or other personal data, and modern ransomware frequently deletes or encrypts Windows's own restore points specifically <em>because</em> attackers know victims might otherwise rely on them to recover for free.</p>
-<p>:::danger
-Never treat System Restore as your only backup strategy. It solves a different problem (undoing a bad system change) than the one a real backup solves (recovering personal files after loss, corruption, or ransomware). You need both — they are not interchangeable.</p>
+<p>Never treat System Restore as your only backup strategy. It solves a different problem (undoing a bad system change) than the one a real backup solves (recovering personal files after loss, corruption, or ransomware). You need both — they are not interchangeable.</p>
 <h2 id="building-a-real-recovery-plan-not-just-enabling-backup-features">Building a real recovery plan, not just enabling backup features</h2>
 <ul>
 <li><strong>Follow the 3-2-1 rule</strong> (from Path 00): a local backup (File History or a System Image) plus a physically or logically separate copy (cloud backup, an external drive stored elsewhere)</li>

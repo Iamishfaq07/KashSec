@@ -609,6 +609,24 @@ check('llms.txt indexes every path, lesson, lab and tool',
 check('llms.txt opens with a title and summary (llmstxt.org format)',
   /^# \S/m.test(llms) && /^> \S/m.test(llms));
 
+/* ---- lesson callouts ---- */
+// Run the renderer's own callout regex over every lesson. A callout whose
+// body holds a section heading or another callout opener has run past its
+// own closing ':::' and is swallowing the lesson around it.
+{
+  const calloutRe = new RegExp(read('app.js').match(/md = md\.replace\(\/(\^:::[^\n]*?:::\$)\/gm/)[1], 'gm');
+  const runaway = [];
+  for (const p of PATHS) for (const sub of p.subs) {
+    const file = path.join(ROOT, 'course', p.id, sub.id + '.md');
+    if (!fs.existsSync(file)) continue;
+    const md = fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
+    for (const m of md.matchAll(calloutRe)) {
+      if (/\n#{1,3} |\n:::\w/.test(m[3].replace(/```[\s\S]*?```/g, ""))) runaway.push(`${p.id}/${sub.id}: ${m[0].split('\n')[0]}`);
+    }
+  }
+  check('every lesson callout closes at its own :::', runaway.length === 0, runaway.slice(0, 5).join('; '));
+}
+
 /* ---- report ---- */
 console.log(`\n  Data integrity — ${PATHS.length} paths, ${totalLessons} lessons, ` +
   `${Object.values(QUIZZES).reduce((s, q) => s + q.questions.length, 0)} quiz questions\n`);

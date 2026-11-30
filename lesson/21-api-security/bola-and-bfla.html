@@ -140,7 +140,7 @@
       <p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>
       <div class="md" id="content"><article><h1>BOLA &amp; BFLA — the two most common API authorization failures</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#bola-broken-object-level-authorization">BOLA — Broken Object Level Authorization</a></li><li><a href="#bfla-broken-function-level-authorization">BFLA — Broken Function Level Authorization</a></li><li><a href="#relationship-between-the-two">Relationship between the two</a></li><li><a href="#hands-on-lab-systematic-authorization-testing">🧪 Hands-on lab — systematic authorization testing</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>These two items sit at the top of the OWASP API Security Top 10 for a reason: together they account for the largest share of real-world API breaches, and both come from the same root mistake — checking <em>who</em> someone is without checking <em>what they're allowed to touch or do</em>.</p>
-<p>:::</p>
+<p>A fast mental test for both: authentication answers "who are you?" Authorization answers "are you allowed to do this specific thing, to this specific object?" BOLA and BFLA are both cases where a system stopped after the first question.</p>
 <h2 id="bola-broken-object-level-authorization">BOLA — Broken Object Level Authorization</h2>
 <p>Also known as <strong>IDOR</strong> (Insecure Direct Object Reference).</p>
 <p><strong>Definition:</strong> The API lets you access or modify an object just by knowing (or guessing) its identifier, without checking that you are allowed to touch <em>that particular object</em>.</p>
@@ -233,8 +233,7 @@ POST   /api/v1/admin/settings    → normal user can change global settings
 </ol>
 <h2 id="key-takeaway">Key takeaway</h2>
 <p>If you only test one class of vulnerability in APIs, test <strong>object-level authorization</strong>. It is responsible for a massive share of real-world API breaches.</p>
-<p>:::challenge
-Find a public or demo API (or a lab such as crAPI / vAPI). Create two users and systematically change object IDs. Document every place where authorization is missing.</p>
+<p>Find a public or demo API (or a lab such as crAPI / vAPI). Create two users and systematically change object IDs. Document every place where authorization is missing.</p>
 <ol>
 <li>In the nested-resource example (<code>/teams/77/invoices/501</code>), what specifically did the developer's authorization check miss?</li>
 <li>Explain why "the UI never shows a delete button for regular users" is not a fix for BFLA.</li>

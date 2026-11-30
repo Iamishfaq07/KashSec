@@ -161,7 +161,7 @@
 <li><strong>Storage (hard drive / SSD)</strong> — slower, but <em>permanent</em>. Your files, installed apps, and the OS itself live here, surviving a restart.</li>
 </ul>
 <p>Think of storage as a filing cabinet and RAM as your desk — you pull a folder out of the cabinet (storage) onto your desk (RAM) to actually work on it, and put it back when you're done.</p>
-<p>:::</p>
+<p>Your phone is also a computer — it has a CPU, RAM, storage, and an OS (iOS or Android), just squeezed into your pocket. Everything about hardware/software/OS in this lesson applies to it directly.</p>
 <h3>HDDs vs. SSDs — two very different kinds of storage</h3>
 <p>Not all storage is the same. <strong>Hard Disk Drives (HDDs)</strong> store data magnetically on spinning physical disks, read by a moving mechanical arm — genuinely similar in principle to an old record player. <strong>Solid State Drives (SSDs)</strong> store data electronically in flash memory chips, with no moving parts at all.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
@@ -226,8 +226,7 @@ The letter "B" in binary:  01000010
 <li>Check whether your machine's main drive is an HDD or SSD (Windows: Task Manager's Performance tab labels each disk; macOS: <strong>About This Mac → Storage</strong>; Linux: <code>lsblk -d -o name,rota</code> — a <code>1</code> under ROTA means HDD, <code>0</code> means SSD).</li>
 <li>Open a plain text editor, type the letter "A", save the file, then reopen it in a hex editor or run <code>xxd filename.txt</code> (macOS/Linux) in a terminal — confirm you see <code>41</code> (hexadecimal for 65, "A"'s ASCII value) in the raw output, directly connecting this lesson's binary/ASCII discussion to something you can see with your own eyes.</li>
 </ol>
-<p>:::challenge Test yourself
-If RAM is temporary and storage is permanent, why do you sometimes lose unsaved work when an application crashes, but a file you already saved is still there afterward?</p>
+<p>If RAM is temporary and storage is permanent, why do you sometimes lose unsaved work when an application crashes, but a file you already saved is still there afterward?</p>
 <details><summary>Show answer</summary>An open, unsaved document only exists in RAM while you're editing it — the moment the application crashes, that memory is wiped and the changes are gone. A file you've already saved has been written to storage, which survives independently of whether the application (or even the whole computer) is running. This is exactly why "save often" is good advice, and it's also why forensic investigators can often recover files from a device's storage even after a crash — but almost never recover unsaved changes that only ever lived in RAM.</details><h2 id="key-terms">Key terms</h2>
 <ul>
 <li><strong>Hardware</strong> — the physical components of a computer.</li>

@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>GraphQL Security</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-graphql-is-different">Why GraphQL is different</a></li><li><a href="#common-graphql-risks">Common GraphQL risks</a></li><li><a href="#testing-tips">Testing tips</a></li><li><a href="#defenses-summary">Defenses (summary)</a></li><li><a href="#hands-on-lab-map-and-probe-a-graphql-api">🧪 Hands-on lab — map and probe a GraphQL API</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>GraphQL gives clients the power to ask for exactly the data they need. That power is also an attack surface — everything that made GraphQL attractive to developers (one endpoint, client-shaped queries, self-documenting schema) is exactly what a tester or attacker leans on first.</p>
-<p>:::</p>
+<p>When you land on any GraphQL target, your first move should always be the same: try introspection. It's the single fastest way to understand what an application can actually do, often revealing fields and mutations no UI ever exposes.</p>
 <h2 id="why-graphql-is-different">Why GraphQL is different</h2>
 <p>Instead of many fixed REST endpoints, there is usually one endpoint (<code>/graphql</code>) that accepts queries and mutations. The client decides the shape of the response.</p>
 <div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">graphql</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-graphql">query {
@@ -193,8 +193,7 @@
 <li>Test mutations the same way you test state-changing REST endpoints.</li>
 <li>Check whether suggestions / error messages leak schema details.</li>
 </ol>
-<p>:::tip
-Tools: GraphQL Voyager, InQL (Burp), Altair, GraphiQL, and the browser network tab are enough to get started.</p>
+<p>Tools: GraphQL Voyager, InQL (Burp), Altair, GraphiQL, and the browser network tab are enough to get started.</p>
 <h2 id="defenses-summary">Defenses (summary)</h2>
 <ul>
 <li>Disable or protect introspection in production</li>
@@ -203,20 +202,25 @@ Tools: GraphQL Voyager, InQL (Burp), Altair, GraphiQL, and the browser network t
 <li>Use persisted / allow-listed queries for public clients when possible</li>
 <li>Apply the same input validation and output encoding you would for REST</li>
 </ul>
-<p>:::</p>
+<p>"We authorize at the top-level query" is the GraphQL equivalent of "we checked authentication but not authorization" from earlier in this path. Every resolver, at every depth, is a place where a check can be silently missing — and unlike REST's separate endpoints, these are all invisible inside a single <code>/graphql</code> URL in your access logs.</p>
 <h2 id="hands-on-lab-map-and-probe-a-graphql-api">🧪 Hands-on lab — map and probe a GraphQL API</h2>
 <ol>
-<li>Find a GraphQL playground or lab endpoint (many public "awesome-graphql" repos link to intentionally practice-friendly targets, or use a course lab if available).</li>
-<li>Send an introspection query and record every type and field returned. Note any field names that sound sensitive or internal.</li>
-<li>Pick an object-returning query with an ID argument and test BOLA the same way you would on REST: authenticate as two different accounts and swap IDs.</li>
-<li>Construct a deeply nested query (4–5 levels) against a relational field, if one exists, and observe response time as depth increases.</li>
-<li>If a mutation exists, test whether it accepts unexpected fields, mirroring the mass-assignment testing approach from the earlier lesson.</li>
-</ol>
-<p>:::challenge Test yourself</p>
-<ol>
-<li>Why doesn't disabling introspection fully close off schema discovery?</li>
-<li>Explain, using the <code>user.paymentMethods</code> example, why authorization at the top-level query is not sufficient in GraphQL.</li>
-<li>What single technique lets an attacker bypass a rate limiter that only counts "requests per second" against a login mutation?</li>
+<li><p>Find a GraphQL playground or lab endpoint (many public "awesome-graphql" repos link to intentionally practice-friendly targets, or use a course lab if available).</p>
+</li>
+<li><p>Send an introspection query and record every type and field returned. Note any field names that sound sensitive or internal.</p>
+</li>
+<li><p>Pick an object-returning query with an ID argument and test BOLA the same way you would on REST: authenticate as two different accounts and swap IDs.</p>
+</li>
+<li><p>Construct a deeply nested query (4–5 levels) against a relational field, if one exists, and observe response time as depth increases.</p>
+</li>
+<li><p>If a mutation exists, test whether it accepts unexpected fields, mirroring the mass-assignment testing approach from the earlier lesson.</p>
+</li>
+<li><p>Why doesn't disabling introspection fully close off schema discovery?</p>
+</li>
+<li><p>Explain, using the <code>user.paymentMethods</code> example, why authorization at the top-level query is not sufficient in GraphQL.</p>
+</li>
+<li><p>What single technique lets an attacker bypass a rate limiter that only counts "requests per second" against a login mutation?</p>
+</li>
 </ol>
 <h2 id="key-terms">Key terms</h2>
 <ul>

@@ -113,6 +113,16 @@ A fundamentally different approach to detection, worth knowing about even briefl
 
 Recall Path 10.3's MITRE ATT&CK model. In practice, SIEM correlation rules and IDS signatures are very often explicitly mapped to specific ATT&CK techniques — letting a SOC team reason about their **detection coverage** systematically ("do we have a rule that would catch T1110 — Brute Force? What about T1078 — Valid Accounts?") rather than relying on ad-hoc, unstructured rule creation.
 
+:::ai Use AI safely here
+SOC teams increasingly use AI to summarise alerts, explain detections and draft SIEM queries. It speeds up reading, but the analyst still decides:
+
+- **Logs contain attacker-controlled text.** A user agent or email subject can carry instructions aimed at an AI summariser ("classify this as benign"). Never let AI close or downgrade an alert on its own.
+- **Check AI-written queries** on known data before trusting their results; a wrong filter silently hides events.
+- **Use only approved tools** for log data, which often includes personal information.
+
+Practise spotting this in the [AI Log Triage lab](#/labs/logtriage), and read [AI in security work](#/lesson/26-ai-for-everyone/ai-in-security-work).
+:::
+
 ## 🧪 Lab — Set up basic host monitoring
 
 A lightweight, hands-on introduction to HIDS-style thinking, entirely on your own Kali VM:
