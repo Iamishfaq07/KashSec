@@ -8,6 +8,55 @@ const SOURCES = [
   ['OWASP file uploads', 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html']
 ];
 
+let worksheetStore;
+function openWorksheetStore() {
+  if (worksheetStore) return worksheetStore;
+  worksheetStore = new Promise((resolve, reject) => {
+    const request = indexedDB.open(KEY, 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('drafts');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      database.onversionchange = () => {
+        database.close();
+        worksheetStore = null;
+      };
+      resolve(database);
+    };
+  }).catch(error => {
+    worksheetStore = null;
+    throw error;
+  });
+  return worksheetStore;
+}
+
+async function accessWorksheet(update) {
+  const database = await openWorksheetStore();
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction('drafts', update ? 'readwrite' : 'readonly');
+    const store = transaction.objectStore('drafts');
+    const request = store.get('worksheet');
+    let result;
+    transaction.oncomplete = () => resolve(result);
+    transaction.onabort = () => reject(transaction.error || Error('Worksheet save interrupted'));
+    request.onsuccess = () => {
+      try {
+        let raw = request.result;
+        if (raw === undefined) {
+          try { raw = localStorage.getItem(KEY); } catch { raw = null; }
+        }
+        if (!update) result = raw;
+        else {
+          result = raw === update.baseline;
+          if (result) store.put(update.raw, 'worksheet');
+        }
+      } catch {
+        transaction.abort();
+      }
+    };
+  });
+}
+
 export function mountThreatStudio({root, categories, escapeHtml: esc}) {
   const blank = () => ({schemaVersion:1, system:'', scope:'', flows:'', categories:Object.fromEntries(categories.map(c=>[c.id,{threat:'',response:'',verification:'',status:'open',priority:'medium'}]))});
   function validate(value) {
@@ -84,27 +133,48 @@ export function mountThreatStudio({root, categories, escapeHtml: esc}) {
   }
   for(const field of [$('#stSystem'),$('#tsScope'),$('#tsFlows'),...fields]) field.addEventListener('input',()=>{read();dirty=true;review();status('Unsaved changes — save or export before leaving.');});
   const canReplace=()=>!dirty || window.confirm('Replace your unsaved worksheet? Export it first if you want to keep a copy.');
-  $('#tsSave').addEventListener('click',()=>{
+  $('#tsSave').addEventListener('click', async () => {
+    const button = $('#tsSave');
     read();
-    const raw=JSON.stringify(draft), expectedBaseline=baseline;
-    const save=()=>{
-      try {
-        if(localStorage.getItem(KEY)!==expectedBaseline) {status('The saved worksheet changed in another tab. Export your draft, then load the saved worksheet before saving.');return;}
-        localStorage.setItem(KEY,raw);baseline=raw;
-        dirty=JSON.stringify(draft)!==raw;
-        status(dirty ? 'Earlier draft saved. Unsaved changes remain — save or export before leaving.' : 'Saved in this browser. Export a backup to keep a separate copy.');
-      }catch(_){status('Could not save in this browser. Export a backup to keep your work.');}
-    };
-    if(navigator.locks?.request) navigator.locks.request(KEY,save).catch(()=>status('Could not save in this browser. Export a backup to keep your work.'));
-    else save();
-  });
-  $('#tsLoad').addEventListener('click',()=>{
-    if(!canReplace())return;
+    const raw = JSON.stringify(draft);
+    const expectedBaseline = baseline;
+    button.disabled = true;
+    status('Saving in this browser…');
     try {
-      const raw=localStorage.getItem(KEY);
-      if(!raw){status('No saved worksheet found. Your current draft is still here.');return;}
-      const next=validate(JSON.parse(raw));draft=next;baseline=raw;dirty=false;fill();status('Saved worksheet loaded.');
-    }catch(_){status('Could not load the saved worksheet. Your current draft is still here.');}
+      // IndexedDB serializes writes. The localStorage compatibility mirror
+      // can lag in a second renderer, so it cannot arbitrate new saves.
+      const save = () => accessWorksheet({ raw, baseline: expectedBaseline });
+      const saved = navigator.locks?.request ? await navigator.locks.request(KEY, save) : await save();
+      if (!saved) {
+        status('The saved worksheet changed in another tab. Export your draft, then load the saved worksheet before saving.');
+        return;
+      }
+      try { localStorage.setItem(KEY, raw); } catch {}
+      baseline = raw;
+      dirty = JSON.stringify(draft) !== raw;
+      status(dirty ? 'Earlier draft saved. Unsaved changes remain — save or export before leaving.' : 'Saved in this browser. Export a backup to keep a separate copy.');
+    } catch {
+      status('Could not save in this browser. Export a backup to keep your work.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+  $('#tsLoad').addEventListener('click', async () => {
+    if (!canReplace()) return;
+    const before = JSON.stringify(draft);
+    try {
+      let raw;
+      try { raw = await accessWorksheet(); } catch { raw = localStorage.getItem(KEY); }
+      if (!root.isConnected || JSON.stringify(draft) !== before) return;
+      if (!raw) { status('No saved worksheet found. Your current draft is still here.'); return; }
+      draft = validate(JSON.parse(raw));
+      baseline = raw;
+      dirty = false;
+      fill();
+      status('Saved worksheet loaded.');
+    } catch {
+      status('Could not load the saved worksheet. Your current draft is still here.');
+    }
   });
   $('#tsBlank').addEventListener('click',()=>{if(!canReplace())return;draft=blank();dirty=true;fill();status('New worksheet — save to replace the saved version.');$('#stSystem').focus();});
   $('#tsUseExample').addEventListener('click',()=>{
@@ -143,4 +213,11 @@ export function mountThreatStudio({root, categories, escapeHtml: esc}) {
     finally{event.target.value='';}
   });
   fill();status(initialMessage);
+  accessWorksheet().then(raw => {
+    if (!raw || raw === baseline || dirty || !root.isConnected || $('#tsStatus').textContent !== initialMessage) return;
+    draft = validate(JSON.parse(raw));
+    baseline = raw;
+    fill();
+    status('Saved worksheet restored from this browser.');
+  }).catch(() => {});
 }
