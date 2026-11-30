@@ -1507,4 +1507,19 @@ export const LAB_CONTENT = {
     ],
     related: ['ai-agentloop', 'ai-apirequest', 'ai-apicompare', 'agentpermissions'],
   },
+  'ai-capstoneplanner': {
+    intent: 'ai study assistant project plan for students capstone checklist',
+    intro: 'The final project of the AI for Everyone path is your own AI study assistant, built either without code as a Claude Project or custom GPT, or in Python as a small agent. This planner walks you through the decisions that make it useful and safe: who it is for, two or three jobs, never-rules, material you are allowed to use, the fewest tools it needs, code safety for the programming track and five test cases. It checks the plan against the path\'s rules and lets you download it as Markdown.',
+    steps: ['Choose the no-code or code track, the audience and the subject.', 'Pick the jobs, never-rules, material and tools, plus code safety settings if you chose the code track.', 'Write five test cases, check the plan against the rules and download it to keep.'],
+    notes: [
+      { h: 'Least privilege from the start', p: 'A study assistant needs to read your material and perhaps save flashcards. It does not need to send email or delete files, so leave those tools out.' },
+      { h: 'Safe material only', p: 'Use your own notes, a key-terms list or the public syllabus. Never other people\'s private data or copyrighted books you have no right to share.' },
+      { h: 'Tests prove it works', p: 'Five test cases with clear pass conditions, including a request to write homework and a question outside your material, turn a demo into evidence.' },
+    ],
+    faq: [
+      { q: 'Do I need to code?', a: 'No. Track A builds the assistant as a Claude Project or custom GPT. Track B extends the Python agent from lesson 26.30.' },
+      { q: 'Is my plan saved anywhere?', a: 'No. The plan stays in your browser until you download it as a Markdown file.' },
+    ],
+    related: ['ai-gptbuilder', 'ai-agentloop', 'ai-promptbuilder', 'ai-tooldesign'],
+  },
 };

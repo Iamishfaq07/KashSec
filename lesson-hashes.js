@@ -541,5 +541,9 @@ const LESSON_HASHES = {
  "26-ai-for-everyone/mcp-explained": "7e3ee8918e",
  "26-ai-for-everyone/build-simple-agent": "a5db4dcf72",
  "26-ai-for-everyone/multi-agent-and-evals": "521307efca",
- "26-ai-for-everyone/agent-safety": "11df63bef5"
+ "26-ai-for-everyone/agent-safety": "11df63bef5",
+ "26-ai-for-everyone/choosing-ai-tools": "b689f1ec14",
+ "26-ai-for-everyone/ai-in-security-work": "65519cfbd0",
+ "26-ai-for-everyone/capstone-study-agent": "412f315bba",
+ "26-ai-for-everyone/ai-next-steps": "a2d1788ebe"
 };
