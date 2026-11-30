@@ -1417,4 +1417,34 @@ export const LAB_CONTENT = {
     ],
     related: ['ai-promptbuilder', 'ai-factcheck', 'ai-tokens', 'ai-nextword'],
   },
+  'ai-claudepicker': {
+    intent: 'claude features explained for students projects artifacts research claude code',
+    intro: 'Claude is more than a chat box. Projects keep notes and instructions for one subject, Artifacts turn answers into documents and interactive tools, web search and Research bring in current sources, connectors reach your own apps, Claude Code edits real code and the API lets your own programs use Claude. This lab gives you twelve real student situations and asks you to choose the best feature for each.',
+    steps: ['Read each of the twelve situations.', 'Choose the Claude feature that fits best, from a plain chat to Claude Code or the API.', 'Check your choices and read why each feature is the best fit.'],
+    notes: [
+      { h: 'Start simple', p: 'A quick question needs a plain new chat. Reach for Projects, Research or agents only when the task really needs them.' },
+      { h: 'Current facts need search', p: 'Anything recent or after the model\'s knowledge cutoff, such as exam dates or news, needs web search, and you should open the sources.' },
+      { h: 'Agents and the API are different jobs', p: 'Claude Code works on code in your own project with your permission; the API is how your own app or website talks to Claude.' },
+    ],
+    faq: [
+      { q: 'Are these features free?', a: 'Many are on the free plan, while some, such as Research or Claude Code, may need a paid plan. Plans change, so check the Claude Help Center.' },
+      { q: 'Where can I learn these features officially?', a: 'Anthropic Academy offers free courses such as Claude 101 with a certificate on completion.' },
+    ],
+    related: ['ai-apirequest', 'ai-promptbuilder', 'ai-safeshare', 'ai-tokens'],
+  },
+  'ai-apirequest': {
+    intent: 'claude api request example json messages max_tokens beginner',
+    intro: 'Every app built on Claude sends the same kind of request to the Messages API: a model ID, a max_tokens limit, an optional system prompt and the conversation as user and assistant messages. This lab builds that request as real JSON while you fill in a form, sends it to a simulated Claude in your browser, and shows the response with its content, stop reason and token usage. Nothing is sent anywhere and no API key is needed.',
+    steps: ['Choose a model, set max_tokens and write a system prompt and user message.', 'Watch the JSON request body update, then send it to the simulated Claude and read the response or the error.', 'Diagnose four broken requests: a wrong first role, a missing max_tokens, an exposed API key and an invalid model ID.'],
+    notes: [
+      { h: 'The API is stateless', p: 'Each request contains the whole conversation your program wants Claude to see. Claude does not remember earlier requests on its own.' },
+      { h: 'Read the stop reason', p: 'end_turn means the reply finished; max_tokens means it was cut off. A real app should check this before using the text.' },
+      { h: 'Keys never go in code', p: 'An API key is a password that is billed to you. Load it from an environment variable and delete it in the Console if it ever leaks.' },
+    ],
+    faq: [
+      { q: 'Is this a real API call?', a: 'No. The request is real JSON in the Messages API shape, but the response is simulated in your browser so you can practise for free.' },
+      { q: 'How do I make a real call?', a: 'Create an account in Anthropic\'s developer Console, generate an API key, install the official SDK and follow lesson 26.20.' },
+    ],
+    related: ['ai-claudepicker', 'ai-tokens', 'ai-promptbuilder', 'ai-nextword'],
+  },
 };

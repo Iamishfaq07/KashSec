@@ -523,5 +523,11 @@ const LESSON_HASHES = {
  "26-ai-for-everyone/step-by-step-thinking": "b3dd30c0f7",
  "26-ai-for-everyone/fixing-bad-answers": "381e2c2940",
  "26-ai-for-everyone/ai-study-buddy": "7cc6d7911d",
- "26-ai-for-everyone/prompt-templates": "701747468c"
+ "26-ai-for-everyone/prompt-templates": "701747468c",
+ "26-ai-for-everyone/meet-claude": "6ff57701eb",
+ "26-ai-for-everyone/claude-projects-memory": "2bc46cb952",
+ "26-ai-for-everyone/claude-artifacts": "1787674f5a",
+ "26-ai-for-everyone/claude-research-tools": "82141734e8",
+ "26-ai-for-everyone/claude-code-basics": "c3bf2c120d",
+ "26-ai-for-everyone/claude-api-first-steps": "ba2acbda0f"
 };

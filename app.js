@@ -1827,7 +1827,7 @@ const PATHS = [
      {n:"14", id:"ot-ics-capstone-lab",                title:"Capstone: Secure a Realistic Industrial Network", desc:"A full assessment exercise applying everything in this path to one fictional facility."}
    ]},
   {n:"26", id:"26-ai-for-everyone", title:"AI for Everyone: Claude, ChatGPT & Agents", level:"Absolute beginner",
-   desc:"Start from zero: what AI is, how chatbots write, why they make mistakes, how to use them safely, and how to write great prompts, with hands-on labs. Later modules cover Claude, ChatGPT and AI agents.",
+   desc:"Start from zero: what AI is, how chatbots write, how to use them safely, how to write great prompts, and how to use Claude from chat to Claude Code and the API, with hands-on labs. ChatGPT and AI agents follow.",
    subs:[
      {n:"1", id:"what-is-ai",            title:"What is AI? A plain-English start", desc:"Rules vs. examples, the AI you already use, and what AI is not."},
      {n:"2", id:"how-machines-learn",    title:"How machines learn from examples", desc:"Training data, labels and features, then teach a tiny machine yourself."},
@@ -1842,7 +1842,13 @@ const PATHS = [
      {n:"11", id:"step-by-step-thinking", title:"Better reasoning: step by step, and one piece at a time", desc:"Time to think, prompt chaining, and letting the AI ask you questions."},
      {n:"12", id:"fixing-bad-answers",   title:"Fixing bad answers: follow-ups, critique and refine", desc:"Diagnose weak answers, use self-critique, and avoid sycophancy traps."},
      {n:"13", id:"ai-study-buddy",       title:"AI as your study buddy (without cheating yourself)", desc:"Socratic tutoring, quizzes, teach-back and spaced practice prompts."},
-     {n:"14", id:"prompt-templates",     title:"Your prompt toolkit: templates for everyday tasks", desc:"Copy-and-fill templates, custom instructions and your own prompt library."}
+     {n:"14", id:"prompt-templates",     title:"Your prompt toolkit: templates for everyday tasks", desc:"Copy-and-fill templates, custom instructions and your own prompt library."},
+     {n:"15", id:"meet-claude",           title:"Meet Claude: models, apps and how to choose", desc:"Anthropic, the Haiku-to-Fable model family, where Claude runs, plans and privacy."},
+     {n:"16", id:"claude-projects-memory", title:"Claude Projects, preferences and memory", desc:"Set up a revision Project, control what Claude remembers, and choose styles."},
+     {n:"17", id:"claude-artifacts",      title:"Claude Artifacts: building documents, tools and apps in chat", desc:"Make quizzes, timelines and study tools, then share them safely."},
+     {n:"18", id:"claude-research-tools", title:"Claude's tools: files, web search, Research, connectors and skills", desc:"When to switch on each tool, and the safety habits that go with them."},
+     {n:"19", id:"claude-code-basics",    title:"Claude Code: your first AI coding agent", desc:"The agentic loop, permissions, plan mode, CLAUDE.md and safe first steps."},
+     {n:"20", id:"claude-api-first-steps", title:"The Claude API: your first program that talks to Claude", desc:"Requests and responses, a first Python program, API keys and token pricing."}
    ]}
 
 ];
@@ -2977,6 +2983,8 @@ function route(){
   else if(hash === '#/labs/ai-safeshare') renderLabAiSafeShare();
   else if(hash === '#/labs/ai-promptbuilder') renderLabAiPromptBuilder();
   else if(hash === '#/labs/ai-promptfix') renderLabAiPromptFix();
+  else if(hash === '#/labs/ai-claudepicker') renderLabAiClaudePicker();
+  else if(hash === '#/labs/ai-apirequest') renderLabAiApiRequest();
   else if(hash === '#/capstone') renderCapstone();
   else if(hash === '#/weekly') renderWeeklyIndex();
   else if(hash === '#/career-quiz') renderCareerQuiz();
@@ -4993,9 +5001,9 @@ const PATH_GUIDES = [
         "outcome": "Protect private information and hold a useful first chat with Claude or ChatGPT."
       },
       {
-        "title": "Write great prompts",
-        "through": "prompt-templates",
-        "outcome": "Write clear prompts, fix weak answers and use AI as a study tutor."
+        "title": "Prompt well and master Claude",
+        "through": "claude-api-first-steps",
+        "outcome": "Write clear prompts, use Claude's Projects, Artifacts and tools, and make a first API call."
       }
     ],
     "certs": [
@@ -9134,7 +9142,9 @@ const LABS = [
   {id:'ai-factcheck', ico:'search', title:'Fact-Check the AI', desc:'Three confident AI answers mix true facts with hallucinations and a fake source. Flag every claim you should not trust.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-safeshare', ico:'lockKey', title:'Safe to Share?', desc:'Twelve things people paste into chatbots. Decide what is safe, what needs details removed, and what must never be shared.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-promptbuilder', ico:'pen', title:'Prompt Builder', desc:'Write prompts for real student tasks and watch a checklist light up as you add role, task, context, format, examples and constraints.', related:'Path 26 — AI for Everyone', points:10},
-  {id:'ai-promptfix', ico:'toolbox', title:'Prompt Doctor', desc:'Six prompts got disappointing answers. Diagnose what each was missing, then see the improved prompt that fixes it.', related:'Path 26 — AI for Everyone', points:10}
+  {id:'ai-promptfix', ico:'toolbox', title:'Prompt Doctor', desc:'Six prompts got disappointing answers. Diagnose what each was missing, then see the improved prompt that fixes it.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-claudepicker', ico:'compass', title:'Which Claude Feature?', desc:'Twelve real student situations. Match each to the right Claude tool: chat, Project, Artifact, web search, Research, connectors, Claude Code or the API.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'ai-apirequest', ico:'code', title:'API Request Builder', desc:'Build a real Claude Messages API request, send it to a simulated Claude, read the response, then fix four broken requests. No account or key needed.', related:'Path 26 — AI for Everyone', points:15}
 ];
 /* ============================================================
    Capstone attack-chain — a narrative wrapper around four existing
@@ -11927,6 +11937,137 @@ function renderLabAiPromptFix(){
       if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-promptfix'); }
     } else res.innerHTML = `<div class="sqli-bad">${right} of ${CASES.length} right. Read the improved prompts and try again.</div>`;
   });
+}
+
+function renderLabAiClaudePicker(){
+  const FEATURES = [['chat','A normal new chat'],['project','A Project'],['artifact','An Artifact'],['search','Web search'],['research','Research'],['upload','Upload a file or photo'],['connector','A connector'],['code','Claude Code'],['api','The Claude API'],['prefs','Profile preferences']];
+  const CASES = [
+    {t:'You want a quick definition of "osmosis" while revising.', a:'chat', why:'A short, one-off question: a plain new chat is fastest.'},
+    {t:'You want every biology chat to quiz you from your own notes, all term.', a:'project', why:'A Project keeps instructions and files for every chat on one subject.'},
+    {t:'You want a clickable flashcard app for 30 Spanish words.', a:'artifact', why:'A reusable, interactive tool belongs in an Artifact.'},
+    {t:'You need this year\'s official exam timetable.', a:'search', why:'It is recent information past the knowledge cutoff; web search finds and links the official page.'},
+    {t:'You want a cited report comparing five universities\' computer science courses.', a:'research', why:'Many sources and a cited write-up: that is what Research mode does.'},
+    {t:'You photographed a tricky maths worksheet and want a hint on question 3.', a:'upload', why:'Upload the photo so Claude can see the question.'},
+    {t:'You want Claude to find your group project brief in your Google Drive.', a:'connector', why:'A connector lets Claude search your connected Drive (read-only is enough).'},
+    {t:'You want help fixing a bug across several files in your Python project, with tests run.', a:'code', why:'Reading many files, editing and running tests is agent work for Claude Code.'},
+    {t:'You are building a website where visitors can ask a study bot questions.', a:'api', why:'Your own app talks to Claude through the API.'},
+    {t:'You want Claude to always know you are 15 and prefer British English, in every chat.', a:'prefs', why:'Profile preferences add this to every chat.'},
+    {t:'You want a printable one-page revision timetable you can edit later.', a:'artifact', why:'A substantial document you will reuse and change fits an Artifact.'},
+    {t:'You want to know what happened at yesterday\'s science fair award ceremony in your city.', a:'search', why:'Very recent, local news needs web search, and you should check the sources.'}
+  ];
+  const LABEL = Object.fromEntries(FEATURES);
+  let celebrated = false;
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('Which Claude Feature?', '🧭 Which Claude Feature?', 'Twelve real student situations. For each one, pick the Claude feature that fits best. Some features appear more than once; one situation can only have one best answer here.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <div class="table-wrap"><table class="ag-table">
+          <thead><tr><th scope="col">Situation</th><th scope="col">Best feature</th></tr></thead>
+          <tbody>${CASES.map((c, i) => `<tr><th scope="row" style="font-weight:400">${escapeHtml(c.t)}</th>
+            <td><select class="tool-input" data-cp="${i}" aria-label="Feature for situation ${i + 1}"><option value="">Choose…</option>${FEATURES.map(([v, l]) => `<option value="${v}">${escapeHtml(l)}</option>`).join('')}</select></td></tr>`).join('')}
+          </tbody></table></div>
+        <button class="btn-amber sm" id="cpCheck" type="button">Check my choices</button>
+        <div id="cpResult" role="status"></div>
+        <div id="cpFeedback"></div>
+      </div>
+    </section>`;
+  document.getElementById('cpCheck').addEventListener('click', () => {
+    const picks = CASES.map((_, i) => app.querySelector(`[data-cp="${i}"]`).value), res = document.getElementById('cpResult'), fb = document.getElementById('cpFeedback');
+    if(picks.some(p => !p)){ res.innerHTML = `<div class="sqli-bad">Choose a feature for all ${CASES.length} situations first.</div>`; fb.innerHTML = ''; return; }
+    let right = 0;
+    fb.innerHTML = CASES.map((c, i) => { const ok = picks[i] === c.a; if(ok) right++;
+      return `<div class="ag-ticket ${ok ? 'sqli-ok' : 'sqli-bad'}"><b>${ok ? '✅' : '❌'} ${i + 1}: ${escapeHtml(LABEL[picks[i]])}${ok ? '' : `; best is ${escapeHtml(LABEL[c.a])}`}.</b> <span class="tool-note" style="display:inline">${escapeHtml(c.why)}</span></div>`; }).join('');
+    if(right === CASES.length){
+      res.innerHTML = '<div class="sqli-ok">🎉 <b>All 12 right.</b> Picking the right tool is half of using Claude well.</div>';
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-claudepicker'); }
+    } else res.innerHTML = `<div class="sqli-bad">${right} of ${CASES.length} right. Read the notes and try again.</div>`;
+  });
+}
+
+/* API Request Builder: builds a Messages API request body from form fields,
+   validates it like the API would, and returns a simulated response. Nothing
+   is sent anywhere. */
+function renderLabAiApiRequest(){
+  const MODELS = ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'gpt-5', 'claude'];
+  const VALID = new Set(MODELS.slice(0, 3));
+  const BUGS = [
+    {code:'{\n  "model": "claude-sonnet-5-5",\n  "max_tokens": 500,\n  "messages": [\n    {"role": "assistant", "content": "Hello!"}\n  ]\n}', a:'role', why:'The conversation must start with a user message; here the only message is from the assistant.'},
+    {code:'{\n  "model": "claude-sonnet-5-5",\n  "messages": [\n    {"role": "user", "content": "Summarise this article…"}\n  ]\n}', a:'maxtokens', why:'max_tokens is required: the API needs to know the longest reply you allow.'},
+    {code:'client = anthropic.Anthropic(\n    api_key="sk-ant-api03-Xy9…"   # pasted into the code\n)', a:'key', why:'A key written into code gets shared and leaked. Load it from an environment variable instead.'},
+    {code:'{\n  "model": "claude-best",\n  "max_tokens": 500,\n  "messages": [\n    {"role": "user", "content": "Hi"}\n  ]\n}', a:'model', why:'"claude-best" is not a real model ID. Use an exact ID from the models page.'}
+  ];
+  const BUG_OPTS = [['role','The first message must come from the user'],['maxtokens','max_tokens is missing'],['key','The API key is exposed in the code'],['model','The model ID does not exist']];
+  let sentOk = false, bugsOk = false, celebrated = false;
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead('API Request Builder', '🔌 API Request Builder', 'See exactly what a program sends to the Claude API. Fill in the fields, watch the JSON request update, then send it to a <b>simulated</b> Claude (nothing leaves your browser, no key needed). Then diagnose four broken requests.')}
+      <div class="sqli-wrap ai-lab" data-reveal style="--i:1">
+        <h2 class="ai-h2">Part 1 · Build and send a request</h2>
+        <div class="tool-controls">
+          <label class="tool-field">Model<select class="tool-input" id="arModel">${MODELS.map(m => `<option>${m}</option>`).join('')}</select></label>
+          <label class="tool-field">max_tokens<input class="tool-input" id="arMax" type="number" value="300" min="0"></label>
+        </div>
+        <label class="tool-field" for="arSystem">System prompt (optional)</label>
+        <textarea id="arSystem" class="tool-input" rows="2">You are a friendly tutor for 14-year-olds.</textarea>
+        <label class="tool-field" for="arUser">User message</label>
+        <textarea id="arUser" class="tool-input" rows="2">Explain photosynthesis in 3 bullet points.</textarea>
+        <p class="tool-note">Request body (what your program sends):</p>
+        <pre class="ai-json" id="arJson"></pre>
+        <button class="btn-amber sm" id="arSend" type="button">Send to simulated Claude</button>
+        <div id="arResult" role="status"></div>
+        <pre class="ai-json" id="arResponse" hidden></pre>
+        <h2 class="ai-h2">Part 2 · Fix the broken requests</h2>
+        ${BUGS.map((b, i) => `<div class="ai-answer"><pre class="ai-json">${escapeHtml(b.code)}</pre>
+          <label class="tool-field">What is wrong?<select class="tool-input" data-ab="${i}"><option value="">Choose…</option>${BUG_OPTS.map(([v, l]) => `<option value="${v}">${escapeHtml(l)}</option>`).join('')}</select></label>
+          <div data-ab-out="${i}"></div></div>`).join('')}
+        <button class="btn-ghost sm" id="abCheck" type="button">Check my diagnoses</button>
+        <div id="abResult" role="status"></div>
+        <ul class="ai-tasks" id="arTasks"></ul>
+      </div>
+    </section>`;
+  const $ = id => document.getElementById(id);
+  const body = () => {
+    const b = {model: $('arModel').value};
+    const mt = $('arMax').value.trim();
+    if(mt !== '') b.max_tokens = Number(mt);
+    if($('arSystem').value.trim()) b.system = $('arSystem').value;
+    b.messages = [{role: 'user', content: $('arUser').value}];
+    return b;
+  };
+  const tasks = () => {
+    $('arTasks').innerHTML = [[sentOk, 'Send a valid request and read the response'], [bugsOk, 'Diagnose all four broken requests']]
+      .map(([d, t]) => `<li class="${d ? 'ai-done' : ''}">${d ? '✅' : '⬜'} ${t}</li>`).join('');
+    if(sentOk && bugsOk && !celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-apirequest'); }
+  };
+  const render = () => { $('arJson').textContent = JSON.stringify(body(), null, 2); };
+  ['arModel', 'arMax', 'arSystem', 'arUser'].forEach(id => $(id).addEventListener('input', render));
+  $('arSend').addEventListener('click', () => {
+    const b = body(), out = $('arResponse'), res = $('arResult');
+    const fail = msg => { out.hidden = false; out.textContent = JSON.stringify({type: 'error', error: {type: 'invalid_request_error', message: msg}}, null, 2); res.innerHTML = `<div class="sqli-bad"><b>400 error.</b> ${escapeHtml(msg)}</div>`; };
+    if(!VALID.has(b.model)) return fail(`model: "${b.model}" is not a valid Claude model ID.`);
+    if(!Number.isInteger(b.max_tokens) || b.max_tokens < 1) return fail('max_tokens: a whole number of at least 1 is required.');
+    if(!b.messages[0].content.trim()) return fail('messages: the user message cannot be empty.');
+    if(/sk-ant-[a-z0-9]/i.test(JSON.stringify(b))) return fail('Your request text contains something that looks like an API key. Never put keys in prompts.');
+    const reply = 'This is a simulated reply. A real call would return Claude\'s answer to: "' + b.messages[0].content.slice(0, 80) + '"';
+    const inTok = aiApproxTokens((b.system || '') + ' ' + b.messages[0].content).filter(t => t.trim()).length + 8;
+    const fullOut = aiApproxTokens(reply).filter(t => t.trim()).length;
+    const cut = b.max_tokens < fullOut;
+    const shown = cut ? aiApproxTokens(reply).filter(t => t.trim()).slice(0, b.max_tokens).join('') : reply;
+    out.hidden = false;
+    out.textContent = JSON.stringify({type: 'message', role: 'assistant', model: b.model, content: [{type: 'text', text: shown}], stop_reason: cut ? 'max_tokens' : 'end_turn', usage: {input_tokens: inTok, output_tokens: cut ? b.max_tokens : fullOut}}, null, 2);
+    res.innerHTML = cut
+      ? '<div class="sqli-bad"><b>200 OK, but stop_reason is "max_tokens".</b> The reply was cut off because max_tokens was too small. Raise it and send again.</div>'
+      : '<div class="sqli-ok"><b>200 OK.</b> Read the response: the text is inside <code>content</code>, <code>stop_reason</code> is "end_turn", and <code>usage</code> shows the tokens you would pay for.</div>';
+    if(!cut){ sentOk = true; tasks(); }
+  });
+  $('abCheck').addEventListener('click', () => {
+    let right = 0;
+    BUGS.forEach((b, i) => { const v = app.querySelector(`[data-ab="${i}"]`).value, ok = v === b.a; if(ok) right++;
+      app.querySelector(`[data-ab-out="${i}"]`).innerHTML = v ? `<div class="ag-ticket ${ok ? 'sqli-ok' : 'sqli-bad'}"><b>${ok ? '✅ Correct.' : '❌ Not quite.'}</b> ${escapeHtml(b.why)}</div>` : ''; });
+    $('abResult').innerHTML = right === BUGS.length ? '<div class="sqli-ok">All four diagnosed.</div>' : `<div class="sqli-bad">${right} of ${BUGS.length} right.</div>`;
+    if(right === BUGS.length){ bugsOk = true; tasks(); }
+  });
+  render(); tasks();
 }
 
 function renderLabAgentPermissions(){

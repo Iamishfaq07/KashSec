@@ -165,9 +165,44 @@ const PATH = "26-ai-for-everyone";
   await p.click("#pfCheck");
   assert(await done("ai-promptfix"), "all correct diagnoses complete it");
 
+  console.log("Which Claude Feature?");
+  await open("labs/ai-claudepicker");
+  const features = ["chat", "project", "artifact", "search", "research", "upload", "connector", "code", "api", "prefs", "artifact", "search"];
+  for (let i = 0; i < features.length; i++) await p.selectOption(`[data-cp="${i}"]`, i === 7 ? "chat" : features[i]);
+  await p.click("#cpCheck");
+  assert((await p.textContent("#cpResult")).includes("11 of 12"), "a wrong pick is counted");
+  assert(!(await done("ai-claudepicker")), "not complete with a wrong pick");
+  await p.selectOption('[data-cp="7"]', "code");
+  await p.click("#cpCheck");
+  assert(await done("ai-claudepicker"), "all correct completes it");
+
+  console.log("API Request Builder");
+  await open("labs/ai-apirequest");
+  assert(JSON.parse(await p.textContent("#arJson")).messages[0].role === "user", "the request body is valid JSON with a user message");
+  await p.selectOption("#arModel", "gpt-5");
+  await p.click("#arSend");
+  assert((await p.textContent("#arResult")).includes("400"), "an invalid model returns a 400");
+  await p.selectOption("#arModel", "claude-opus-5-5");
+  await p.fill("#arMax", "3");
+  await p.click("#arSend");
+  assert(JSON.parse(await p.textContent("#arResponse")).stop_reason === "max_tokens", "a tiny max_tokens cuts the reply off");
+  await p.fill("#arUser", "my key is sk-ant-api03-abc");
+  await p.fill("#arMax", "300");
+  await p.click("#arSend");
+  assert((await p.textContent("#arResult")).includes("API key"), "a key in the prompt is refused");
+  await p.fill("#arUser", "</pre><img src=x onerror=alert(1)>");
+  assert(await p.locator(".ai-lab img").count() === 0, "typed HTML stays text in the JSON preview");
+  await p.click("#arSend");
+  const resp = JSON.parse(await p.textContent("#arResponse"));
+  assert(resp.stop_reason === "end_turn" && resp.usage.output_tokens > 0, "a valid request returns end_turn and usage");
+  assert(!(await done("ai-apirequest")), "sending alone does not complete it");
+  for (const [i, v] of ["role", "maxtokens", "key", "model"].entries()) await p.selectOption(`[data-ab="${i}"]`, v);
+  await p.click("#abCheck");
+  assert(await done("ai-apirequest"), "sending and diagnosing all four completes it");
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);
