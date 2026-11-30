@@ -1522,4 +1522,49 @@ export const LAB_CONTENT = {
     ],
     related: ['ai-gptbuilder', 'ai-agentloop', 'ai-promptbuilder', 'ai-tooldesign'],
   },
+  'ai-scamspot': {
+    intent: 'ai voice clone deepfake scam examples how to spot them students',
+    intro: 'Generative AI has made scams far more convincing. A few seconds of audio can clone a family member\'s voice, deepfake videos show celebrities promoting fake investments, and AI writes phishing emails without the spelling mistakes people used to look for. In this lab you read eight realistic situations, from phone calls and video adverts to job offers and school emails, decide which are scams and which are not, and learn exactly what gave each one away and what to do next.',
+    steps: ['Read each situation: a call, an advert, an email, a notification or a message.', 'Choose Scam or Not a scam for every one.', 'Check your answers and read the red flags and the safe next step for each case.'],
+    notes: [
+      { h: 'Look for the pressure, not the polish', p: 'AI removes typos and makes voices and faces convincing, so judge the request instead: urgency, secrecy, unusual payment methods such as gift cards, and a channel you did not choose.' },
+      { h: 'Verify through a channel you already trust', p: 'Hang up and call back on a number you know, open the official app yourself, or type the website address. Families can agree a code word for emergencies.' },
+      { h: 'Not every AI image is a scam', p: 'Labelled, harmless AI art is fine. The danger is fakes used to deceive, pressure or harm someone, including deepfakes of real people.' },
+    ],
+    faq: [
+      { q: 'Can a voice really be cloned from a short clip?', a: 'Yes. Modern voice-cloning tools can imitate a voice from a short recording, such as a social media video, which is why a familiar voice alone is not proof of identity.' },
+      { q: 'What should I do if I was tricked?', a: 'Contact your bank immediately through its official number or app, change any passwords you shared, report the message to the platform, and tell a trusted adult or your organisation.' },
+    ],
+    related: ['phishing', 'ai-safeshare', 'ai-factcheck', 'ai-bias'],
+  },
+  'ai-grounding': {
+    intent: 'rag grounding ai answers from your notes citations prompt injection beginner lab',
+    intro: 'Retrieval-augmented generation, or RAG, is how chatbots answer from your own documents: first the relevant passages are found, then only those are given to the model with an instruction to cite them and admit when the answer is missing. In this lab you play the retrieval step. You choose which of six notes to send for a student\'s question, watch the exact prompt the AI receives, and see how the answer changes when you leave out a key note, add irrelevant ones, or include a note that hides an instruction aimed at AI assistants.',
+    steps: ['Read the student\'s question and the six notes.', 'Tick the notes the AI should see; the prompt preview updates as you go.', 'Ask the AI, read its simulated answer and the feedback, then adjust until the answer is fully grounded.'],
+    notes: [
+      { h: 'Grounded answers cite their sources', p: 'Asking the model to answer only from numbered sources and to cite them lets you check every fact, and to see when it says the information is missing instead of guessing.' },
+      { h: 'Less, but relevant, is better', p: 'Irrelevant passages fill the context window, cost tokens and can distract the model. Retrieval should pick the few passages that answer the question.' },
+      { h: 'Documents can carry injections', p: 'Text inside a document can be written to look like an instruction. Treat retrieved text as data, and keep untrusted or irrelevant text out of the model\'s context where you can.' },
+    ],
+    faq: [
+      { q: 'Is this how Claude Projects and custom GPTs use my files?', a: 'Broadly, yes. When you upload files, the assistant searches or reads them and uses the relevant parts to answer, which is why clear, well-organised files give better answers.' },
+      { q: 'Is a real AI used in this lab?', a: 'No. The answers are simulated in your browser so you can see each effect clearly, and nothing you choose leaves your device.' },
+    ],
+    related: ['ai-tokens', 'ai-promptbuilder', 'ai-factcheck', 'prompt-injection'],
+  },
+  'ai-bias': {
+    intent: 'ai bias hiring algorithm fairness example lab for beginners',
+    intro: 'AI systems learn from examples, and when past decisions were unfair, a model can learn to repeat that unfairness at scale. In this lab a fictional company uses an AI to shortlist job applicants. You filter its decisions for twenty people by group and qualification score, measure how often equally qualified people from each group are shortlisted, then decide what most likely caused the gap and which fixes actually help.',
+    steps: ['Use the group and score filters to compare like with like.', 'Answer three questions: the shortlist rates, the likely cause and the right first fixes.', 'Check your answers and read why each one is right or wrong.'],
+    notes: [
+      { h: 'Compare similar people', p: 'Bias shows up when people with the same qualifications get different outcomes depending on their group. Overall accuracy can look good while one group is treated unfairly.' },
+      { h: 'Bias usually comes from the data', p: 'A model trained on historical decisions copies the patterns in them, including discrimination. It is not being unfair on purpose; it learned what it was shown.' },
+      { h: 'Removing a column is not a fix', p: 'Other data, such as postcode or school, can stand in for a protected characteristic. Real fixes include auditing data and outcomes, human review and a way for people to appeal.' },
+    ],
+    faq: [
+      { q: 'Has this happened with real AI?', a: 'Yes. There are well-reported cases of recruitment and other automated systems that disadvantaged groups because they learned from biased historical data.' },
+      { q: 'Is the data real?', a: 'No. The twenty applicants are fictional and the groups are labelled A and B, but the pattern reflects how real hiring bias is found and measured.' },
+    ],
+    related: ['ai-teach', 'ai-factcheck', 'ai-capstoneplanner', 'ai-safeshare'],
+  },
 };

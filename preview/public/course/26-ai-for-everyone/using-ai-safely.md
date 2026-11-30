@@ -86,6 +86,10 @@ Your defences:
 Think before posting lots of clear voice recordings or face photos publicly. They are the raw material for clones and deepfakes. If someone creates a fake of you, report it to the platform, keep evidence, and tell a trusted adult or your organisation.
 :::
 
+:::lab Try it: Spot the AI Scam
+In the [Spot the AI Scam lab](#/labs/ai-scamspot), judge eight calls, videos, emails and messages: which are AI-powered scams, and what gives them away?
+:::
+
 ## Healthy habits
 
 - **You are the decision-maker.** AI suggests; you decide and you are responsible.

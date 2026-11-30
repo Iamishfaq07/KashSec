@@ -2,12 +2,13 @@
 
 **A completely free cybersecurity course, from absolute zero to job-ready.**
 
-27 learning paths · 543 sub-lessons · 114 typed-answer practice tasks · 64 interactive labs · 34 browser-based tools · timed mock exams · always free
+27 learning paths · 543 sub-lessons · 114 typed-answer practice tasks · 67 interactive labs · 34 browser-based tools · timed mock exams · always free
 
 [![Live Site](https://img.shields.io/badge/live-kashsec.com-EFA43A?style=for-the-badge)](https://kashsec.com/)
 
 ## What's new
 
+- **Three more AI labs** — [Spot the AI Scam](https://kashsec.com/labs/ai-scamspot.html) (voice clones, deepfakes and AI phishing), [Grounded Answer Builder](https://kashsec.com/labs/ai-grounding.html) (how RAG answers from your notes, and why injected notes are dangerous) and [Bias Detective](https://kashsec.com/labs/ai-bias.html) (measuring and fixing bias in a hiring AI). AI for Everyone now has 17 labs.
 - **Daily AI practice** — [three AI questions a day](https://kashsec.com/#/daily/ai) drawn from the AI for Everyone quiz and lesson checks, with its own streak and a 14-day calendar. Linked from the Practice menu, the daily challenge and the path's final lesson.
 - **More flashcards** — 16 lessons that had no key terms (Windows hardening, mobile testing, malware analysis and reverse engineering, YARA, API basics, vulnerability prioritisation, AI release gates and others) now end with one, and two AI security lessons whose terms were skipped are now parsed. The glossary and flashcards grow from 1,667 to 1,739 terms.
 - **Course content fixes** — six lesson diagrams that showed a syntax error or a literal `\n` now render correctly, and 16 AI security and CTF lessons whose reference list showed a raw `???refs` marker now get the styled reference list. New data-integrity checks keep both from coming back.

@@ -61,6 +61,10 @@ Because the machine learns *only* from its examples, the examples decide everyth
 AI systems have been used to screen job applications, approve loans and help police identify people. When the training data was unbalanced, some groups were treated worse. This is why responsible AI teams test their models on many different kinds of people before releasing them.
 :::
 
+:::lab Try it: Bias Detective
+In the [Bias Detective lab](#/labs/ai-bias), filter a hiring AI's decisions, measure the gap between groups and choose the fixes that actually help.
+:::
+
 ## Training vs. using: two different moments
 
 There are two separate stages in an AI model's life:
