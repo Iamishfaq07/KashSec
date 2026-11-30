@@ -148,6 +148,24 @@ const GLOSSARY = [
   "subTitle": "Why it matters to you"
  },
  {
+  "term": "ACL",
+  "def": "the access-control rules for a resource.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "rag-tenant-isolation",
+  "subTitle": "RAG Tenant Isolation"
+ },
+ {
+  "term": "Action-bound approval",
+  "def": "consent tied to one specific operation and its important arguments.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "mcp-tool-authorization",
+  "subTitle": "MCP & AI Tool Authorization"
+ },
+ {
   "term": "Actions",
   "def": "connections from a GPT to outside services through an API.",
   "pathId": "26-ai-for-everyone",
@@ -173,6 +191,15 @@ const GLOSSARY = [
   "pathTitle": "Advanced Cyber Topics",
   "subId": "active-directory",
   "subTitle": "Active Directory attacks"
+ },
+ {
+  "term": "Active recall",
+  "def": "testing yourself from memory instead of re-reading, which makes knowledge stick far better.",
+  "pathId": "01-introduction",
+  "pathN": "01",
+  "pathTitle": "Introduction to Cybersecurity",
+  "subId": "how-to-learn",
+  "subTitle": "How to actually learn this"
  },
  {
   "term": "Active recall / testing effect",
@@ -517,6 +544,15 @@ const GLOSSARY = [
   "subTitle": "Decisions with if/else"
  },
  {
+  "term": "AndroidManifest.xml",
+  "def": "the file that declares an app's permissions, components and which of them are exported.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "android-apk-analysis",
+  "subTitle": "Android APK Analysis"
+ },
+ {
   "term": "Annualized loss expectancy",
   "def": "the estimated financial loss a risk represents per year, directly comparable against a proposed control's cost.",
   "pathId": "23-grc-compliance",
@@ -544,6 +580,24 @@ const GLOSSARY = [
   "subTitle": "Meet Claude: models, apps and how to choose"
  },
  {
+  "term": "Anti-debugging",
+  "def": "code that detects a debugger and changes behaviour or exits.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "anti-analysis-techniques",
+  "subTitle": "Anti-Analysis Techniques"
+ },
+ {
+  "term": "Anti-sandbox",
+  "def": "tricks that evade automated analysis, such as waiting or checking for user activity.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "anti-analysis-techniques",
+  "subTitle": "Anti-Analysis Techniques"
+ },
+ {
   "term": "Anti-tampering check",
   "def": "a runtime verification that an app's code hasn't been modified since signing.",
   "pathId": "13-mobile-security",
@@ -551,6 +605,15 @@ const GLOSSARY = [
   "pathTitle": "Mobile App Security",
   "subId": "mobile-app-hardening",
   "subTitle": "Mobile App Hardening"
+ },
+ {
+  "term": "Anti-VM",
+  "def": "checks for signs of a virtual machine, such as known MAC address prefixes or registry artefacts.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "anti-analysis-techniques",
+  "subTitle": "Anti-Analysis Techniques"
  },
  {
   "term": "`any()`",
@@ -590,6 +653,15 @@ const GLOSSARY = [
  },
  {
   "term": "API",
+  "def": "an application programming interface: a defined way for programs to request data or actions from each other.",
+  "pathId": "21-api-security",
+  "pathN": "21",
+  "pathTitle": "API Security",
+  "subId": "what-are-apis",
+  "subTitle": "What are APIs and why do they matter for security?"
+ },
+ {
+  "term": "API",
   "def": "a way for programs to use an AI model directly, usually paid per token.",
   "pathId": "26-ai-for-everyone",
   "pathN": "26",
@@ -614,6 +686,24 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "api-gateway-security",
   "subTitle": "API Gateway Security"
+ },
+ {
+  "term": "API gateway",
+  "def": "a front door that handles authentication, rate limiting and routing for many APIs.",
+  "pathId": "21-api-security",
+  "pathN": "21",
+  "pathTitle": "API Security",
+  "subId": "api-roadmap",
+  "subTitle": "Your API Security Roadmap"
+ },
+ {
+  "term": "API hashing",
+  "def": "hiding which Windows functions are used by looking them up by hash instead of by name.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "unpacking-and-obfuscation",
+  "subTitle": "Unpacking & Obfuscation"
  },
  {
   "term": "API hooking",
@@ -652,6 +742,15 @@ const GLOSSARY = [
   "subTitle": "The Claude API: your first program that talks to Claude"
  },
  {
+  "term": "API security testing checklist",
+  "def": "your own repeatable list of checks to run against every API you test.",
+  "pathId": "21-api-security",
+  "pathN": "21",
+  "pathTitle": "API Security",
+  "subId": "api-roadmap",
+  "subTitle": "Your API Security Roadmap"
+ },
+ {
   "term": "API / UI",
   "def": "machine-callable / human-facing surfaces.",
   "pathId": "05-web-basics",
@@ -661,6 +760,15 @@ const GLOSSARY = [
   "subTitle": "Client vs server"
  },
  {
+  "term": "APK",
+  "def": "the Android package file: a ZIP archive holding the app code, resources and manifest.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "android-apk-analysis",
+  "subTitle": "Android APK Analysis"
+ },
+ {
   "term": "APK / IPA",
   "def": "the packaged app file formats for Android and iOS respectively.",
   "pathId": "13-mobile-security",
@@ -668,6 +776,15 @@ const GLOSSARY = [
   "pathTitle": "Mobile App Security",
   "subId": "mobile-security-fundamentals",
   "subTitle": "Mobile Security Fundamentals"
+ },
+ {
+  "term": "Application allowlisting",
+  "def": "only letting approved programs run, using tools such as AppLocker or WDAC.",
+  "pathId": "07-windows-security",
+  "pathN": "07",
+  "pathTitle": "Windows Security Basics",
+  "subId": "securing-a-windows-machine",
+  "subTitle": "Securing a Windows Machine"
  },
  {
   "term": "Application tracker",
@@ -695,6 +812,15 @@ const GLOSSARY = [
   "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
   "subId": "codex-basics",
   "subTitle": "Codex: OpenAI's coding agent"
+ },
+ {
+  "term": "App sandbox",
+  "def": "the operating system boundary that keeps each app's private files away from other apps.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "insecure-data-storage",
+  "subTitle": "Insecure Data Storage"
  },
  {
   "term": "AppSec",
@@ -959,6 +1085,15 @@ const GLOSSARY = [
  },
  {
   "term": "Attack surface",
+  "def": "every service, port, account and feature an attacker could try to use.",
+  "pathId": "07-windows-security",
+  "pathN": "07",
+  "pathTitle": "Windows Security Basics",
+  "subId": "securing-a-windows-machine",
+  "subTitle": "Securing a Windows Machine"
+ },
+ {
+  "term": "Attack surface",
   "def": "every possible point of interaction an attacker could use.",
   "pathId": "10-fundamentals",
   "pathN": "10",
@@ -983,6 +1118,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "transformer-architecture-deep-dive",
   "subTitle": "Transformer Architecture, Deep Dive"
+ },
+ {
+  "term": "Audience",
+  "def": "the service for which a token was issued.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "mcp-tool-authorization",
+  "subTitle": "MCP & AI Tool Authorization"
  },
  {
   "term": "Authenticated encryption",
@@ -1037,6 +1181,15 @@ const GLOSSARY = [
   "pathTitle": "Introduction to Cybersecurity",
   "subId": "the-golden-rule",
   "subTitle": "The golden rule: permission"
+ },
+ {
+  "term": "Authorization",
+  "def": "deciding what an authenticated caller is allowed to do; often the weakest part of an API.",
+  "pathId": "21-api-security",
+  "pathN": "21",
+  "pathTitle": "API Security",
+  "subId": "what-are-apis",
+  "subTitle": "What are APIs and why do they matter for security?"
  },
  {
   "term": "Authorization",
@@ -1163,6 +1316,15 @@ const GLOSSARY = [
   "pathTitle": "Computer Basics & Security Mindset",
   "subId": "understanding-updates-and-backups",
   "subTitle": "Updates & backups: the boring habits that save you"
+ },
+ {
+  "term": "Backup policy",
+  "def": "the app's rules for which data may leave the device in backups or device transfers.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "insecure-data-storage",
+  "subTitle": "Insecure Data Storage"
  },
  {
   "term": "Base image",
@@ -1841,6 +2003,15 @@ const GLOSSARY = [
  },
  {
   "term": "Certificate pinning",
+  "def": "an app accepting only specific server certificates or keys, which blocks ordinary interception.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "intercepting-mobile-traffic",
+  "subTitle": "Intercepting Mobile Traffic"
+ },
+ {
+  "term": "Certificate pinning",
   "def": "a mobile security control that blocks proxy-based traffic interception unless bypassed first.",
   "pathId": "15-bug-bounty",
   "pathN": "15",
@@ -1955,6 +2126,15 @@ const GLOSSARY = [
   "pathTitle": "Operating Systems & Linux",
   "subId": "users-permissions",
   "subTitle": "Users, permissions & sudo"
+ },
+ {
+  "term": "Chunk",
+  "def": "a searchable part of a source document that must retain its access metadata.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "rag-tenant-isolation",
+  "subTitle": "RAG Tenant Isolation"
  },
  {
   "term": "CIA Triad",
@@ -2434,6 +2614,15 @@ const GLOSSARY = [
   "subTitle": "Decisions with if/else"
  },
  {
+  "term": "Condition",
+  "def": "the logic deciding when a rule matches, for example \"2 of ($a*) and filesize < 1MB\".",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "yara-rules-and-detection",
+  "subTitle": "YARA Rules & Detection"
+ },
+ {
   "term": "Conditional Access",
   "def": "policy rules that adjust access decisions based on real-time context (device, location, risk)",
   "pathId": "24-zero-trust",
@@ -2630,6 +2819,15 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "api-testing",
   "subTitle": "How to actually test APIs"
+ },
+ {
+  "term": "Content Provider",
+  "def": "an Android component that shares data with other apps, and can be vulnerable to SQL injection.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "mobile-privesc-root-detection",
+  "subTitle": "Mobile Privilege Escalation & Root Detection"
  },
  {
   "term": "Content Security Policy (CSP)",
@@ -2983,6 +3181,15 @@ const GLOSSARY = [
   "subTitle": "Cross-Platform Mobile Security"
  },
  {
+  "term": "Cross-reference (xref)",
+  "def": "a link showing everywhere a function, string or address is used.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "disassembly-with-ghidra",
+  "subTitle": "Disassembly with Ghidra"
+ },
+ {
   "term": "Cross-Site WebSocket Hijacking (CSWSH)",
   "def": "establishing an unauthorized WebSocket connection as a victim via a missing Origin header check, the WebSocket analogue of CSRF.",
   "pathId": "21-api-security",
@@ -3125,6 +3332,15 @@ const GLOSSARY = [
   "pathTitle": "Cybersecurity Fundamentals",
   "subId": "threats-risk",
   "subTitle": "Threats, vulns & risk"
+ },
+ {
+  "term": "CVSS",
+  "def": "the Common Vulnerability Scoring System, which rates how severe a vulnerability is.",
+  "pathId": "22-devsecops-appsec",
+  "pathN": "22",
+  "pathTitle": "DevSecOps & AppSec Program",
+  "subId": "vulnerability-management-and-prioritization",
+  "subTitle": "Vulnerability Management & Prioritization"
  },
  {
   "term": "CVSS (Common Vulnerability Scoring System)",
@@ -3325,6 +3541,15 @@ const GLOSSARY = [
   "subTitle": "Reverse Engineering Fundamentals"
  },
  {
+  "term": "Decompiler",
+  "def": "a tool that reconstructs approximate C-like code from machine code.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "disassembly-with-ghidra",
+  "subTitle": "Disassembly with Ghidra"
+ },
+ {
   "term": "Deepfake",
   "def": "synthetic audio, image or video made with AI to convincingly show a real person saying or doing something they did not",
   "pathId": "18-ai-security",
@@ -3496,6 +3721,15 @@ const GLOSSARY = [
   "subTitle": "What a prompt is: the six-ingredient recipe"
  },
  {
+  "term": "Denominator",
+  "def": "the number of attempts a rate is based on, needed to judge how much a result means.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-security-release-gates",
+  "subTitle": "AI Security Release Gates"
+ },
+ {
   "term": "Deny by default",
   "def": "requiring explicit authorization rather than assuming access unless denied.",
   "pathId": "11-web-security",
@@ -3548,6 +3782,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "ai-red-teaming-tools",
   "subTitle": "AI Red Teaming Tools: garak, PyRIT & promptfoo"
+ },
+ {
+  "term": "Deterministic control test",
+  "def": "a test of ordinary code, such as authorization, that should give the same result every run.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-security-release-gates",
+  "subTitle": "AI Security Release Gates"
  },
  {
   "term": "Devcontainer",
@@ -3728,6 +3971,15 @@ const GLOSSARY = [
   "pathTitle": "Malware & Reverse Engineering",
   "subId": "re-fundamentals",
   "subTitle": "Reverse Engineering Fundamentals"
+ },
+ {
+  "term": "Disassembler",
+  "def": "a tool that turns machine code back into assembly instructions.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "disassembly-with-ghidra",
+  "subTitle": "Disassembly with Ghidra"
  },
  {
   "term": "Disaster Recovery (DR)",
@@ -4099,6 +4351,15 @@ const GLOSSARY = [
   "subTitle": "What is a bug bounty?"
  },
  {
+  "term": "Duplicate",
+  "def": "a report of an issue someone has already reported, usually not rewarded.",
+  "pathId": "15-bug-bounty",
+  "pathN": "15",
+  "pathTitle": "Bug Bounty",
+  "subId": "bounty-hunting-challenges",
+  "subTitle": "Bug Bounty Hunting Challenges"
+ },
+ {
   "term": "Duplicate closure",
   "def": "a report closed because another researcher already reported the same issue first.",
   "pathId": "15-bug-bounty",
@@ -4115,6 +4376,15 @@ const GLOSSARY = [
   "pathTitle": "Mobile App Security",
   "subId": "reverse-engineering-mobile-apps",
   "subTitle": "Reverse Engineering Mobile Apps"
+ },
+ {
+  "term": "Dynamic analysis",
+  "def": "running a sample in a controlled environment and watching what it does.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "dynamic-analysis-sandboxing",
+  "subTitle": "Dynamic Analysis & Sandboxing"
  },
  {
   "term": "Dynamic ARP Inspection (DAI)",
@@ -4252,6 +4522,15 @@ const GLOSSARY = [
   "subTitle": "Using your web browser safely"
  },
  {
+  "term": "Encryption at rest",
+  "def": "protecting stored data so it is unreadable without the key.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "insecure-data-storage",
+  "subTitle": "Insecure Data Storage"
+ },
+ {
   "term": "Encryption in transit",
   "def": "protecting data between your device and the provider's servers, while the provider itself can still decrypt it.",
   "pathId": "09-digital-privacy",
@@ -4268,6 +4547,15 @@ const GLOSSARY = [
   "pathTitle": "How the Web Works",
   "subId": "apis-json",
   "subTitle": "APIs & JSON"
+ },
+ {
+  "term": "Endpoint",
+  "def": "a specific URL and method an API accepts, such as GET /users/42.",
+  "pathId": "21-api-security",
+  "pathN": "21",
+  "pathTitle": "API Security",
+  "subId": "what-are-apis",
+  "subTitle": "What are APIs and why do they matter for security?"
  },
  {
   "term": "End-to-end encryption (E2EE)",
@@ -4358,6 +4646,15 @@ const GLOSSARY = [
   "pathTitle": "Ethical Hacking",
   "subId": "privilege-escalation-methodology",
   "subTitle": "Privilege Escalation Methodology"
+ },
+ {
+  "term": "EPSS",
+  "def": "the Exploit Prediction Scoring System, which estimates how likely a vulnerability is to be exploited soon.",
+  "pathId": "22-devsecops-appsec",
+  "pathN": "22",
+  "pathTitle": "DevSecOps & AppSec Program",
+  "subId": "vulnerability-management-and-prioritization",
+  "subTitle": "Vulnerability Management & Prioritization"
  },
  {
   "term": "Escalation path",
@@ -4585,6 +4882,15 @@ const GLOSSARY = [
   "subTitle": "Android Permissions Deep Dive"
  },
  {
+  "term": "Exported component",
+  "def": "an Android activity, service, receiver or provider that other apps are allowed to call.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "mobile-privesc-root-detection",
+  "subTitle": "Mobile Privilege Escalation & Root Detection"
+ },
+ {
   "term": "Exposure-based prioritization",
   "def": "ranking vulnerabilities by realistic reachability and impact in your specific environment, not raw CVSS score alone",
   "pathId": "25-ot-ics-security",
@@ -4655,6 +4961,15 @@ const GLOSSARY = [
   "pathTitle": "Web Security & Hacking",
   "subId": "web-application-firewalls",
   "subTitle": "Web Application Firewalls (WAFs)"
+ },
+ {
+  "term": "False positive",
+  "def": "a match on a file the rule was not meant to detect.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "yara-rules-and-detection",
+  "subTitle": "YARA Rules & Detection"
  },
  {
   "term": "False positive (scanning context)",
@@ -4991,6 +5306,15 @@ const GLOSSARY = [
  },
  {
   "term": "Frida",
+  "def": "a dynamic instrumentation toolkit that hooks app functions at run time, for example to bypass pinning in testing.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "intercepting-mobile-traffic",
+  "subTitle": "Intercepting Mobile Traffic"
+ },
+ {
+  "term": "Frida",
   "def": "a cross-platform dynamic instrumentation toolkit for injecting custom hooks into running processes.",
   "pathId": "17-malware-re",
   "pathN": "17",
@@ -5060,6 +5384,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "industrial-protocols",
   "subTitle": "Industrial Protocols: Modbus, DNP3, and Why Their Design Causes Security Problems"
+ },
+ {
+  "term": "Function Graph",
+  "def": "Ghidra's view of a function's control flow as connected blocks.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "disassembly-with-ghidra",
+  "subTitle": "Disassembly with Ghidra"
  },
  {
   "term": "Function Level Authorization",
@@ -5404,6 +5737,15 @@ const GLOSSARY = [
   "subTitle": "gRPC & Protobuf Security"
  },
  {
+  "term": "gRPC",
+  "def": "a high-performance API framework using HTTP/2 and Protocol Buffers instead of JSON.",
+  "pathId": "21-api-security",
+  "pathN": "21",
+  "pathTitle": "API Security",
+  "subId": "api-roadmap",
+  "subTitle": "Your API Security Roadmap"
+ },
+ {
   "term": "GTFOBins",
   "def": "reference of exploitable SUID/sudo binaries.",
   "pathId": "03-linux",
@@ -5494,6 +5836,15 @@ const GLOSSARY = [
   "subTitle": "Wireless Pentesting Basics"
  },
  {
+  "term": "Hardening",
+  "def": "reducing the attack surface by removing, disabling or locking down what is not needed.",
+  "pathId": "07-windows-security",
+  "pathN": "07",
+  "pathTitle": "Windows Security Basics",
+  "subId": "securing-a-windows-machine",
+  "subTitle": "Securing a Windows Machine"
+ },
+ {
   "term": "Hardware",
   "def": "the physical components of a computer.",
   "pathId": "00-fresher-basics",
@@ -5501,6 +5852,15 @@ const GLOSSARY = [
   "pathTitle": "Computer Basics & Security Mindset",
   "subId": "what-is-a-computer",
   "subTitle": "What is a computer really?"
+ },
+ {
+  "term": "Hardware breakpoint",
+  "def": "a breakpoint set in CPU debug registers, harder for malware to detect than a software breakpoint.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "anti-analysis-techniques",
+  "subTitle": "Anti-Analysis Techniques"
  },
  {
   "term": "Harvest now, decrypt later",
@@ -5681,6 +6041,15 @@ const GLOSSARY = [
   "pathTitle": "OT/ICS & Critical Infrastructure Security",
   "subId": "scada-ics-fundamentals",
   "subTitle": "SCADA & ICS Architecture Fundamentals"
+ },
+ {
+  "term": "Home lab",
+  "def": "your own safe, legal practice environment, usually virtual machines on your computer.",
+  "pathId": "01-introduction",
+  "pathN": "01",
+  "pathTitle": "Introduction to Cybersecurity",
+  "subId": "how-to-learn",
+  "subTitle": "How to actually learn this"
  },
  {
   "term": "Home lab",
@@ -6044,6 +6413,15 @@ const GLOSSARY = [
  },
  {
   "term": "IDOR",
+  "def": "insecure direct object reference: reaching another user's data by changing an ID.",
+  "pathId": "15-bug-bounty",
+  "pathN": "15",
+  "pathTitle": "Bug Bounty",
+  "subId": "bounty-hunting-challenges",
+  "subTitle": "Bug Bounty Hunting Challenges"
+ },
+ {
+  "term": "IDOR",
   "def": "Insecure Direct Object Reference, the older/broader term BOLA is the API-specific version of",
   "pathId": "21-api-security",
   "pathN": "21",
@@ -6149,6 +6527,15 @@ const GLOSSARY = [
   "pathTitle": "Malware & Reverse Engineering",
   "subId": "static-analysis-deep-dive",
   "subTitle": "Static Analysis Deep Dive"
+ },
+ {
+  "term": "Import Address Table (IAT)",
+  "def": "the table of external functions a program uses, often rebuilt after dumping.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "unpacking-and-obfuscation",
+  "subTitle": "Unpacking & Obfuscation"
  },
  {
   "term": "Impossible travel",
@@ -6428,6 +6815,15 @@ const GLOSSARY = [
   "pathTitle": "Web Security & Hacking",
   "subId": "burp-setup",
   "subTitle": "Burp Suite & PortSwigger"
+ },
+ {
+  "term": "Intercepting proxy",
+  "def": "a tool such as Burp Suite that sits between app and server so you can read and change traffic.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "intercepting-mobile-traffic",
+  "subTitle": "Intercepting Mobile Traffic"
  },
  {
   "term": "Internal audit",
@@ -6835,6 +7231,15 @@ const GLOSSARY = [
   "subTitle": "What is an operating system?"
  },
  {
+  "term": "KEV catalog",
+  "def": "CISA's list of vulnerabilities known to be exploited in the wild.",
+  "pathId": "22-devsecops-appsec",
+  "pathN": "22",
+  "pathTitle": "DevSecOps & AppSec Program",
+  "subId": "vulnerability-management-and-prioritization",
+  "subTitle": "Vulnerability Management & Prioritization"
+ },
+ {
   "term": "Key",
   "def": "the secret value controlling an encryption/decryption operation.",
   "pathId": "06-crypto-fundamentals",
@@ -7025,6 +7430,15 @@ const GLOSSARY = [
  },
  {
   "term": "Least privilege",
+  "def": "the smallest authority needed for the stated task.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "mcp-tool-authorization",
+  "subTitle": "MCP & AI Tool Authorization"
+ },
+ {
+  "term": "Least privilege",
   "def": "granting only the minimum access necessary for a given task",
   "pathId": "24-zero-trust",
   "pathN": "24",
@@ -7184,6 +7598,15 @@ const GLOSSARY = [
   "pathTitle": "AI & AI Security",
   "subId": "how-llms-work",
   "subTitle": "How LLMs actually work"
+ },
+ {
+  "term": "LLMNR",
+  "def": "a legacy Windows name-resolution protocol that attackers can spoof to capture password hashes.",
+  "pathId": "07-windows-security",
+  "pathN": "07",
+  "pathTitle": "Windows Security Basics",
+  "subId": "securing-a-windows-machine",
+  "subTitle": "Securing a Windows Machine"
  },
  {
   "term": "Load/store architecture",
@@ -7816,6 +8239,15 @@ const GLOSSARY = [
   "subTitle": "LLM Governance & Compliance"
  },
  {
+  "term": "Model evaluation",
+  "def": "repeated tests of model behaviour, reported as rates because results vary.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-security-release-gates",
+  "subTitle": "AI Security Release Gates"
+ },
+ {
   "term": "Model extraction",
   "def": "reconstructing a functionally similar copy of a model through systematic querying.",
   "pathId": "18-ai-security",
@@ -8122,6 +8554,15 @@ const GLOSSARY = [
   "subTitle": "Your network-security path"
  },
  {
+  "term": "Network isolation",
+  "def": "cutting the analysis machine off from real networks so malware cannot spread or call home.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "dynamic-analysis-sandboxing",
+  "subTitle": "Dynamic Analysis & Sandboxing"
+ },
+ {
   "term": "Network Level Authentication (NLA)",
   "def": "a security feature requiring authentication before a full RDP session is established.",
   "pathId": "07-windows-security",
@@ -8147,6 +8588,15 @@ const GLOSSARY = [
   "pathTitle": "Network Security",
   "subId": "why-netsec",
   "subTitle": "Why network security matters"
+ },
+ {
+  "term": "Network Security Config",
+  "def": "an Android XML file that sets which certificates an app trusts, without code changes.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "intercepting-mobile-traffic",
+  "subTitle": "Intercepting Mobile Traffic"
  },
  {
   "term": "Neural network",
@@ -8392,6 +8842,15 @@ const GLOSSARY = [
   "subTitle": "OAuth2 & OIDC, Deep Dive"
  },
  {
+  "term": "OAuth / OIDC",
+  "def": "standards for delegated authorization and sign-in that many APIs rely on.",
+  "pathId": "21-api-security",
+  "pathN": "21",
+  "pathTitle": "API Security",
+  "subId": "api-roadmap",
+  "subTitle": "Your API Security Roadmap"
+ },
+ {
   "term": "Obfuscation",
   "def": "transforming code to make it harder to read while preserving its behavior, raising the cost of static analysis.",
   "pathId": "13-mobile-security",
@@ -8527,6 +8986,15 @@ const GLOSSARY = [
   "subTitle": "Wireless networking basics"
  },
  {
+  "term": "Open redirect",
+  "def": "a link on a trusted site that forwards users to any address an attacker chooses.",
+  "pathId": "15-bug-bounty",
+  "pathN": "15",
+  "pathTitle": "Bug Bounty",
+  "subId": "bounty-hunting-challenges",
+  "subTitle": "Bug Bounty Hunting Challenges"
+ },
+ {
   "term": "Open source",
   "def": "software whose code anyone can view and modify.",
   "pathId": "03-linux",
@@ -8633,6 +9101,15 @@ const GLOSSARY = [
   "pathTitle": "How the Web Works",
   "subId": "same-origin-policy-and-cors",
   "subTitle": "Same-Origin Policy & CORS"
+ },
+ {
+  "term": "Original Entry Point (OEP)",
+  "def": "the address where the unpacked program's real code starts.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "unpacking-and-obfuscation",
+  "subTitle": "Unpacking & Obfuscation"
  },
  {
   "term": "OSCP",
@@ -8894,6 +9371,15 @@ const GLOSSARY = [
   "pathTitle": "Operating Systems & Linux",
   "subId": "linux-package-management",
   "subTitle": "Linux Package Management"
+ },
+ {
+  "term": "Packer",
+  "def": "a tool that compresses or encrypts a program and adds a stub that restores it at run time.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "unpacking-and-obfuscation",
+  "subTitle": "Unpacking & Obfuscation"
  },
  {
   "term": "Packet",
@@ -9850,6 +10336,15 @@ const GLOSSARY = [
   "subTitle": "Recognizing a Compromised Windows Machine"
  },
  {
+  "term": "Process injection",
+  "def": "malware writing its code into another process's memory to hide or gain privileges.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "dynamic-analysis-sandboxing",
+  "subTitle": "Dynamic Analysis & Sandboxing"
+ },
+ {
   "term": "Process transparency",
   "def": "honestly documenting dead ends and failed attempts, not just the final working solution.",
   "pathId": "20-career-prep",
@@ -10453,6 +10948,15 @@ const GLOSSARY = [
   "subTitle": "RDP & Remote Access Security"
  },
  {
+  "term": "Reachability",
+  "def": "whether vulnerable code or a service can actually be reached in your deployment.",
+  "pathId": "22-devsecops-appsec",
+  "pathN": "22",
+  "pathTitle": "DevSecOps & AppSec Program",
+  "subId": "vulnerability-management-and-prioritization",
+  "subTitle": "Vulnerability Management & Prioritization"
+ },
+ {
   "term": "React Native bridge",
   "def": "the communication layer between an app's JavaScript logic and native platform code, a distinct attack surface.",
   "pathId": "13-mobile-security",
@@ -10721,6 +11225,15 @@ const GLOSSARY = [
   "pathTitle": "Computer Basics & Security Mindset",
   "subId": "files-folders-you",
   "subTitle": "Files, folders & organizing yourself"
+ },
+ {
+  "term": "Release gate",
+  "def": "a pass/fail check a system must meet before it ships, with an owner and a clear action on failure.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "ai-security-release-gates",
+  "subTitle": "AI Security Release Gates"
  },
  {
   "term": "Release notes",
@@ -11002,6 +11515,15 @@ const GLOSSARY = [
   "subTitle": "Phase 3: Exploitation"
  },
  {
+  "term": "Revocation",
+  "def": "removal of a previously granted permission.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "rag-tenant-isolation",
+  "subTitle": "RAG Tenant Isolation"
+ },
+ {
   "term": "RFC",
   "def": "the formal specification document for a protocol.",
   "pathId": "02-networking",
@@ -11146,6 +11668,15 @@ const GLOSSARY = [
   "subTitle": "AI Write-ups: Four Complete Solutions"
  },
  {
+  "term": "Root detection",
+  "def": "checks an app runs to tell whether the device is rooted, such as looking for su binaries.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "mobile-privesc-root-detection",
+  "subTitle": "Mobile Privilege Escalation & Root Detection"
+ },
+ {
   "term": "Root directory (`/`)",
   "def": "the single top-level directory containing Linux's entire unified filesystem tree.",
   "pathId": "03-linux",
@@ -11153,6 +11684,15 @@ const GLOSSARY = [
   "pathTitle": "Operating Systems & Linux",
   "subId": "linux-filesystem-hierarchy",
   "subTitle": "The Linux Filesystem Hierarchy"
+ },
+ {
+  "term": "Root / jailbreak",
+  "def": "removing the operating system's restrictions so apps or users gain full control of the device.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "mobile-privesc-root-detection",
+  "subTitle": "Mobile Privilege Escalation & Root Detection"
  },
  {
   "term": "Rootkit",
@@ -11252,6 +11792,15 @@ const GLOSSARY = [
   "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
   "subId": "multi-agent-and-evals",
   "subTitle": "Teams of agents, and testing whether they work"
+ },
+ {
+  "term": "Rule maintenance",
+  "def": "versioning, testing and retiring rules as the malware they target changes.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "yara-rules-and-detection",
+  "subTitle": "YARA Rules & Detection"
  },
  {
   "term": "Rules file",
@@ -11399,6 +11948,15 @@ const GLOSSARY = [
  },
  {
   "term": "Sandbox",
+  "def": "an isolated, disposable environment for running untrusted code safely.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "dynamic-analysis-sandboxing",
+  "subTitle": "Dynamic Analysis & Sandboxing"
+ },
+ {
+  "term": "Sandbox",
   "def": "a restricted environment where an agent's commands run.",
   "pathId": "26-ai-for-everyone",
   "pathN": "26",
@@ -11479,6 +12037,15 @@ const GLOSSARY = [
   "subTitle": "The OWASP Top 10"
  },
  {
+  "term": "Schema",
+  "def": "the documented shape of an API's requests and responses.",
+  "pathId": "21-api-security",
+  "pathN": "21",
+  "pathTitle": "API Security",
+  "subId": "what-are-apis",
+  "subTitle": "What are APIs and why do they matter for security?"
+ },
+ {
   "term": "Scope",
   "def": "the exact list of assets a program allows you to test.",
   "pathId": "01-introduction",
@@ -11522,6 +12089,15 @@ const GLOSSARY = [
   "pathTitle": "Ethical Hacking",
   "subId": "the-5-phases",
   "subTitle": "The 5 phases"
+ },
+ {
+  "term": "Scope",
+  "def": "the assets and vulnerability types a program allows you to test.",
+  "pathId": "15-bug-bounty",
+  "pathN": "15",
+  "pathTitle": "Bug Bounty",
+  "subId": "bounty-hunting-challenges",
+  "subTitle": "Bug Bounty Hunting Challenges"
  },
  {
   "term": "Scope",
@@ -11873,6 +12449,15 @@ const GLOSSARY = [
   "pathTitle": "AI for Everyone: Claude, ChatGPT & Agents",
   "subId": "fixing-bad-answers",
   "subTitle": "Fixing bad answers: follow-ups, critique and refine"
+ },
+ {
+  "term": "Sensitive data inventory",
+  "def": "a list of what an app stores, where, and who may read it.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "insecure-data-storage",
+  "subTitle": "Insecure Data Storage"
  },
  {
   "term": "Separation of duties",
@@ -12352,6 +12937,15 @@ const GLOSSARY = [
   "subTitle": "AI Coding Assistants & Slopsquatting"
  },
  {
+  "term": "Smali",
+  "def": "a human-readable form of Android Dalvik bytecode, used when Java decompilation fails.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "android-apk-analysis",
+  "subTitle": "Android APK Analysis"
+ },
+ {
   "term": "Smishing / vishing",
   "def": "phishing via text message / phone call.",
   "pathId": "00-fresher-basics",
@@ -12566,6 +13160,15 @@ const GLOSSARY = [
   "pathTitle": "Computer Basics & Security Mindset",
   "subId": "how-to-learn-tech",
   "subTitle": "How to learn tech effectively"
+ },
+ {
+  "term": "Spaced repetition",
+  "def": "reviewing material at growing intervals, just before you would forget it.",
+  "pathId": "01-introduction",
+  "pathN": "01",
+  "pathTitle": "Introduction to Cybersecurity",
+  "subId": "how-to-learn",
+  "subTitle": "How to actually learn this"
  },
  {
   "term": "SPDX / CycloneDX",
@@ -12827,6 +13430,15 @@ const GLOSSARY = [
   "pathTitle": "API Security",
   "subId": "oauth2-and-oidc-deep-dive",
   "subTitle": "OAuth2 & OIDC, Deep Dive"
+ },
+ {
+  "term": "Static analysis",
+  "def": "examining an app's files and code without running it.",
+  "pathId": "13-mobile-security",
+  "pathN": "13",
+  "pathTitle": "Mobile App Security",
+  "subId": "android-apk-analysis",
+  "subTitle": "Android APK Analysis"
  },
  {
   "term": "Static analysis",
@@ -13486,6 +14098,15 @@ const GLOSSARY = [
   "subTitle": "ChatGPT personalisation, memory and Projects"
  },
  {
+  "term": "Tenant isolation",
+  "def": "keeping one customer's data and authority separate from another's.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "rag-tenant-isolation",
+  "subTitle": "RAG Tenant Isolation"
+ },
+ {
   "term": "Terminal / shell",
   "def": "the text interface for typing commands.",
   "pathId": "03-linux",
@@ -13747,6 +14368,15 @@ const GLOSSARY = [
   "subTitle": "Tool calling: how AI uses tools"
  },
  {
+  "term": "Tool gateway",
+  "def": "trusted code that validates and authorizes proposed tool calls.",
+  "pathId": "18-ai-security",
+  "pathN": "18",
+  "pathTitle": "AI & AI Security",
+  "subId": "mcp-tool-authorization",
+  "subTitle": "MCP & AI Tool Authorization"
+ },
+ {
   "term": "Tool result",
   "def": "the output your program sends back after running the tool.",
   "pathId": "26-ai-for-everyone",
@@ -13997,6 +14627,15 @@ const GLOSSARY = [
   "pathTitle": "Bug Bounty",
   "subId": "race-conditions-deep-dive",
   "subTitle": "Race conditions, deep dive"
+ },
+ {
+  "term": "Tutorial hell",
+  "def": "following guide after guide without ever building or solving anything on your own.",
+  "pathId": "01-introduction",
+  "pathN": "01",
+  "pathTitle": "Introduction to Cybersecurity",
+  "subId": "how-to-learn",
+  "subTitle": "How to actually learn this"
  },
  {
   "term": "Two-account testing",
@@ -14924,6 +15563,15 @@ const GLOSSARY = [
   "pathTitle": "Career Prep",
   "subId": "building-resume",
   "subTitle": "Building your security resume"
+ },
+ {
+  "term": "YARA rule",
+  "def": "a pattern-matching rule with meta, strings and condition sections that identifies files.",
+  "pathId": "17-malware-re",
+  "pathN": "17",
+  "pathTitle": "Malware & Reverse Engineering",
+  "subId": "yara-rules-and-detection",
+  "subTitle": "YARA Rules & Detection"
  },
  {
   "term": "Zeek",

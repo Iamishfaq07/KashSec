@@ -67,6 +67,13 @@ That single habit will find more real vulnerabilities than most automated scanne
 
 You now have the foundation. Go break (authorized) things safely and build the muscle memory.
 
+## Key terms
+
+- **API security testing checklist**: your own repeatable list of checks to run against every API you test.
+- **OAuth / OIDC**: standards for delegated authorization and sign-in that many APIs rely on.
+- **API gateway**: a front door that handles authentication, rate limiting and routing for many APIs.
+- **gRPC**: a high-performance API framework using HTTP/2 and Protocol Buffers instead of JSON.
+
 ???refs
 - [OWASP API Security Top 10](https://owasp.org/API-Security/)
 - [PortSwigger Web Security Academy — API testing](https://portswigger.net/web-security/api-testing)

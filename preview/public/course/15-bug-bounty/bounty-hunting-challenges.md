@@ -35,4 +35,11 @@ Pick one program on **HackerOne** or **Intigriti** (both host large numbers of l
 
 The beginner-friendly vulnerability classes covered here — IDOR, open redirects, stored XSS — remain consistently among the most commonly *found and paid* bug bounty categories precisely because they require careful, methodical testing rather than exotic technique, which is exactly the skill this lab (and this entire course) has been building toward.
 
+## Key terms
+
+- **Scope**: the assets and vulnerability types a program allows you to test.
+- **IDOR**: insecure direct object reference: reaching another user's data by changing an ID.
+- **Open redirect**: a link on a trusted site that forwards users to any address an attacker chooses.
+- **Duplicate**: a report of an issue someone has already reported, usually not rewarded.
+
 **Next up →** [Logic Bug Hunting Lab](#/lesson/15-bug-bounty/logic-bug-hunting-lab)

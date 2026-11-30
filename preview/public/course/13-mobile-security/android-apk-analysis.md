@@ -92,4 +92,11 @@ Download any free, legitimate app's APK (via a tool like `apk-mirror` alternativ
 
 Compiled doesn't mean unreadable — with free, widely available tools, an APK's structure, permissions, and a substantial portion of its actual logic are all directly inspectable, which is exactly why hardcoded secrets and exported components remain such consistently common real-world Android findings.
 
+## Key terms
+
+- **APK**: the Android package file: a ZIP archive holding the app code, resources and manifest.
+- **AndroidManifest.xml**: the file that declares an app's permissions, components and which of them are exported.
+- **Smali**: a human-readable form of Android Dalvik bytecode, used when Java decompilation fails.
+- **Static analysis**: examining an app's files and code without running it.
+
 **Next up →** [Reverse Engineering Mobile Apps](#/lesson/13-mobile-security/reverse-engineering-mobile-apps)

@@ -80,4 +80,11 @@ On a test VM (never a machine you depend on, in case something needs undoing), w
 
 Windows security hardening is fundamentally a checklist discipline, not a single silver-bullet setting — updates, account hygiene, Defender/Firewall configuration, encryption, logging, and reduced attack surface each close off a different category of risk, and real security comes from consistently applying all of them together, not from any single control alone.
 
+## Key terms
+
+- **Attack surface**: every service, port, account and feature an attacker could try to use.
+- **Hardening**: reducing the attack surface by removing, disabling or locking down what is not needed.
+- **LLMNR**: a legacy Windows name-resolution protocol that attackers can spoof to capture password hashes.
+- **Application allowlisting**: only letting approved programs run, using tools such as AppLocker or WDAC.
+
 **Next up →** [Windows Backup & Recovery](#/lesson/07-windows-security/windows-backup-and-recovery)

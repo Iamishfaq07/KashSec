@@ -40,6 +40,13 @@ The attachment is absent from both modeled restore paths. The display preference
 
 </details>
 
+## Key terms
+
+- **App sandbox**: the operating system boundary that keeps each app's private files away from other apps.
+- **Backup policy**: the app's rules for which data may leave the device in backups or device transfers.
+- **Encryption at rest**: protecting stored data so it is unreadable without the key.
+- **Sensitive data inventory**: a list of what an app stores, where, and who may read it.
+
 ## References
 
 - [Android Developers: Back up user data with Auto Backup](https://developer.android.com/identity/data/autobackup)

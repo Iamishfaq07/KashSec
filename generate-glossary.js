@@ -15,7 +15,8 @@ const m = appJs.match(/const PATHS = \[[\s\S]*?\n\];/);
 if (!m) throw new Error('Could not find PATHS array in app.js');
 const PATHS = new Function(m[0] + '; return PATHS;')();
 
-const TERM_RE = /^- \*\*(.+?)\*\*(?: — |: )(.+)$/;
+// Accepts "**Term** — def", "**Term**: def" and "**Term:** def".
+const TERM_RE = /^- \*\*(.+?)(?::\*\*\s+|\*\*(?: — |: ))(.+)$/;
 
 const entries = [];
 for (const p of PATHS) {
