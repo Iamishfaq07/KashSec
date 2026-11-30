@@ -3220,3 +3220,37 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .ai-badge-bad{background:rgba(224,85,72,.18);color:var(--text)}
 .ai-param{align-items:flex-end;border-top:1px solid var(--border);padding-top:.5rem}
 .ai-inline{display:inline-flex;gap:.35rem;align-items:center;white-space:nowrap}
+
+/* Spot the AI Scam, Grounded Answer Builder and Bias Detective labs */
+.ss-case legend,.bd-q legend{float:left;width:100%;padding:0;margin:0 0 .5rem}
+.ss-case legend+*,.bd-q legend+*{clear:both}
+.ai-lab h2.gn-h{font-size:1rem;margin:1.2rem 0 .4rem}
+.ss-choices{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.ss-choices .ag-ticket{display:inline-flex;gap:.45rem;align-items:center;margin:0;cursor:pointer}
+.ss-fb:empty{display:none}
+#gnPrompt{white-space:pre-wrap;overflow-wrap:anywhere}
+.bd-filters{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;margin:0 0 .8rem}
+.bd-filters label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:600}
+.bd-rate{margin:.4rem 0 .8rem}
+.bd-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:0 0 1.2rem}
+.bd-table th,.bd-table td{padding:.4rem .6rem;border-bottom:1px solid var(--border);text-align:left}
+.bd-yes{color:var(--teal-ink,var(--teal));font-weight:600}
+.bd-no{color:var(--muted)}
+.bd-q .ag-ticket{display:flex;gap:.5rem;align-items:flex-start;cursor:pointer}
+
+/* Daily AI practice */
+.dai-cross{margin-top:.8rem}
+.dai-cross a{display:inline-flex;align-items:center;gap:.45rem;font-weight:600}
+.dai-cross svg{width:18px;height:18px;flex:none}
+.dai-stats{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin:0 0 1.4rem;padding:1rem 1.15rem;border:1px solid var(--border);border-radius:var(--r);background:var(--surface2)}
+.dai-stat{display:flex;flex-direction:column;min-width:6.5rem}
+.dai-stat-n{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--amber-ink,var(--amber))}
+.dai-stat-l{font-size:.8rem;color:var(--muted)}
+.dai-strip{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:0;padding:0}
+.dai-dot{width:16px;height:16px;border-radius:4px;border:1px solid var(--border);background:transparent}
+.dai-dot.partial{background:rgba(239,164,58,.35);border-color:var(--amber)}
+.dai-dot.done{background:var(--teal);border-color:var(--teal)}
+.dai-dot.today{outline:2px solid var(--text);outline-offset:1px}
+.dai-card{margin-bottom:1.1rem}
+.dai-qnum{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+.dai-done h2{margin-top:0}
