@@ -437,7 +437,7 @@ check('prerendered pages carry the AdSense verification meta tag',
 
 /* ---- About / Contact / Privacy / Terms ---- */
 const LEGAL = new Function(
-  appJs.match(/const LEGAL = \{[\s\S]*?\n\};/)[0] + '; return LEGAL;')();
+  read('legal.js').match(/const LEGAL = \{[\s\S]*?\n\};/)[0] + '; return LEGAL;')();
 
 const LEGAL_FILES = { about:'about.html', contact:'contact.html',
   privacy:'privacy.html', terms:'terms.html' };
