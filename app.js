@@ -1596,12 +1596,16 @@ const PATHS = [
      {n:"21", id:"ai-markdown-exfil",        title:"AI — The Invisible Image", desc:"Steal a token from an assistant with no tools, using a rendered image. Medium."},
      {n:"22", id:"ai-agent-tool-abuse",      title:"AI — The Overeager Agent", desc:"Turn an email agent's forward tool against its owner. Medium."},
      {n:"23", id:"ai-memory-poison",         title:"AI — Remember Me", desc:"Trace a poisoned long-term memory back to the document that planted it. Hard."},
-     {n:"24", id:"crypto-weak-rsa",          title:"Crypto — Small Primes, Big Problem", desc:"Factor an undersized RSA modulus by hand and recover the private key. Hard."},
-     {n:"25", id:"forensics-exif-trail",     title:"Forensics — The EXIF Trail", desc:"A leaked photo's metadata reveals more than a flag. Easy."},
-     {n:"26", id:"linux-gtfobins",           title:"Linux — The Binary That Betrayed Root", desc:"A SUID-root Python interpreter is a root shell in disguise. Medium."},
-     {n:"27", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."},
-     {n:"28", id:"model-writeups",           title:"Model Write-ups: Three Complete Solutions", desc:"Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun."},
-     {n:"29", id:"ai-writeups",              title:"AI Write-ups: Four Complete Solutions", desc:"Portfolio-quality write-ups for four AI challenges, with success rates and root causes."}
+     {n:"24", id:"ai-rag-leak",              title:"AI — The Leaky Knowledge Base", desc:"Make a multi-tenant RAG assistant answer from another customer's document. Medium."},
+     {n:"25", id:"ai-output-xss",            title:"AI — The Chatbot That Wrote Script", desc:"Turn a review summary rendered with innerHTML into stored XSS. Medium."},
+     {n:"26", id:"ai-tool-ssrf",             title:"AI — Fetch the Unfetchable", desc:"Use an agent's URL tool to reach the cloud metadata service. Hard."},
+     {n:"27", id:"ai-unicode-smuggle",       title:"AI — Invisible Ink", desc:"Decode instructions hidden in invisible Unicode tag characters. Medium."},
+     {n:"28", id:"crypto-weak-rsa",          title:"Crypto — Small Primes, Big Problem", desc:"Factor an undersized RSA modulus by hand and recover the private key. Hard."},
+     {n:"29", id:"forensics-exif-trail",     title:"Forensics — The EXIF Trail", desc:"A leaked photo's metadata reveals more than a flag. Easy."},
+     {n:"30", id:"linux-gtfobins",           title:"Linux — The Binary That Betrayed Root", desc:"A SUID-root Python interpreter is a root shell in disguise. Medium."},
+     {n:"31", id:"ctf-writeup-template",     title:"Solution Write-ups: The Template Every Good CTF Player Uses", desc:"The six-part structure that turns a solve into a portfolio piece."},
+     {n:"32", id:"model-writeups",           title:"Model Write-ups: Three Complete Solutions", desc:"Portfolio-quality write-ups for a JWT, an RSA and a log-forensics challenge, with commands you can rerun."},
+     {n:"33", id:"ai-writeups",              title:"AI Write-ups: Four Complete Solutions", desc:"Portfolio-quality write-ups for four AI challenges, with success rates and root causes."}
    ]},
   {n:"20", id:"20-career-prep", title:"Career Prep", level:"All levels",
    desc:"Resume, portfolio, interviews, and the job search — turn your skills into an offer.",
@@ -4708,7 +4712,7 @@ const PATH_GUIDES = [
       },
       {
         "title": "Follow business and AI rules",
-        "through": "ai-memory-poison",
+        "through": "ai-unicode-smuggle",
         "outcome": "Test a sequence and identify the broken assumption."
       },
       {
