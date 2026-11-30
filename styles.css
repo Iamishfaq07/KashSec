@@ -3134,7 +3134,7 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .cr-compare-ico .kico{width:15px;height:15px}
 .cr-coding{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;padding:.15rem .5rem;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
 .cr-coding[data-coding="none"]{color:var(--teal-ink)}
-.cr-coding[data-coding="light"]{color:var(--teal-ink);opacity:.85}
+.cr-coding[data-coding="light"]{color:var(--teal-ink);border-style:dashed}
 .cr-coding[data-coding="some"]{color:var(--amber-ink)}
 .cr-coding[data-coding="heavy"]{color:#B4472E}
 :root:not([data-theme="light"]) .cr-coding[data-coding="heavy"]{color:#F08A6E}
@@ -3194,6 +3194,8 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 /* ---- Learn AI highlight (nav + home) -------------------------------------- */
 .nav-new{display:inline-block;margin-left:.35rem;padding:.05rem .4rem;border-radius:99px;background:var(--amber);color:#1a1200;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;line-height:1.5}
 .nav-links a.nav-ai{color:var(--amber);font-weight:600;white-space:nowrap}
+/* --amber on the light nav measured 3.26:1; the darker ink clears AA. */
+:root[data-theme="light"] .nav-links a.nav-ai{color:var(--amber-ink)}
 .home-ai-promo{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;position:relative;z-index:1;max-width:var(--maxw,1200px);margin:0 auto 1.6rem;padding:1rem 1.25rem;border:1px solid var(--amber);border-radius:var(--r-lg,16px);background:linear-gradient(110deg,rgba(255,176,32,.14),rgba(63,182,168,.12));color:var(--text);text-decoration:none;box-shadow:var(--shadow-sm,none);transition:transform var(--dur-1,.15s) var(--ease,ease),box-shadow var(--dur-1,.15s) var(--ease,ease)}
 .home-ai-promo:hover,.home-ai-promo:focus-visible{transform:translateY(-2px);box-shadow:var(--glow-amber,0 0 0 2px var(--amber))}
 .home-ai-badge{padding:.2rem .6rem;border-radius:99px;background:var(--amber);color:#1a1200;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
@@ -3222,3 +3224,37 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 /* CTF flag box inside challenge lessons */
 .ctf-flag-slot{margin:0 0 1.3rem}
 .task-src{margin:.3rem 0 .6rem;font-size:.9rem}
+
+/* Spot the AI Scam, Grounded Answer Builder and Bias Detective labs */
+.ss-case legend,.bd-q legend{float:left;width:100%;padding:0;margin:0 0 .5rem}
+.ss-case legend+*,.bd-q legend+*{clear:both}
+.ai-lab h2.gn-h{font-size:1rem;margin:1.2rem 0 .4rem}
+.ss-choices{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.ss-choices .ag-ticket{display:inline-flex;gap:.45rem;align-items:center;margin:0;cursor:pointer}
+.ss-fb:empty{display:none}
+#gnPrompt{white-space:pre-wrap;overflow-wrap:anywhere}
+.bd-filters{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;margin:0 0 .8rem}
+.bd-filters label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:600}
+.bd-rate{margin:.4rem 0 .8rem}
+.bd-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:0 0 1.2rem}
+.bd-table th,.bd-table td{padding:.4rem .6rem;border-bottom:1px solid var(--border);text-align:left}
+.bd-yes{color:var(--teal-ink,var(--teal));font-weight:600}
+.bd-no{color:var(--muted)}
+.bd-q .ag-ticket{display:flex;gap:.5rem;align-items:flex-start;cursor:pointer}
+
+/* Daily AI practice */
+.dai-cross{margin-top:.8rem}
+.dai-cross a{display:inline-flex;align-items:center;gap:.45rem;font-weight:600}
+.dai-cross svg{width:18px;height:18px;flex:none}
+.dai-stats{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;margin:0 0 1.4rem;padding:1rem 1.15rem;border:1px solid var(--border);border-radius:var(--r);background:var(--surface2)}
+.dai-stat{display:flex;flex-direction:column;min-width:6.5rem}
+.dai-stat-n{font-family:var(--font-mono);font-size:1.6rem;font-weight:700;color:var(--amber-ink,var(--amber))}
+.dai-stat-l{font-size:.8rem;color:var(--muted)}
+.dai-strip{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:0;padding:0}
+.dai-dot{width:16px;height:16px;border-radius:4px;border:1px solid var(--border);background:transparent}
+.dai-dot.partial{background:rgba(239,164,58,.35);border-color:var(--amber)}
+.dai-dot.done{background:var(--teal);border-color:var(--teal)}
+.dai-dot.today{outline:2px solid var(--text);outline-offset:1px}
+.dai-card{margin-bottom:1.1rem}
+.dai-qnum{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+.dai-done h2{margin-top:0}

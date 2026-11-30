@@ -96,11 +96,11 @@ export function mountThreatStudio({root, categories, escapeHtml: esc}) {
           <label class="tool-field">Verification plan and results<textarea class="tool-textarea" data-category="${c.id}" data-field="verification" maxlength="6000" rows="3" placeholder="Which allowed and denied cases will you test? Record actual results when available."></textarea></label>
         </div></details>`).join('')}</div>
       </section>
-    </div><aside class="ts-review" aria-labelledby="tsReviewHeading"><span class="sec-eyebrow">03 / Review the model</span><h2 id="tsReviewHeading">Ready for a discussion?</h2><p id="tsCoverage"></p><div class="ts-meter" aria-hidden="true"><span id="tsMeter"></span></div><p class="tool-note">This tracks worksheet coverage, not system security. “Tested” is your recorded assessment.</p><details><summary>Review prompts</summary><ul id="tsGaps"></ul></details>
+    </div><section class="ts-review" aria-labelledby="tsReviewHeading"><span class="sec-eyebrow">03 / Review the model</span><h2 id="tsReviewHeading">Ready for a discussion?</h2><p id="tsCoverage"></p><div class="ts-meter" aria-hidden="true"><span id="tsMeter"></span></div><p class="tool-note">This tracks worksheet coverage, not system security. “Tested” is your recorded assessment.</p><details><summary>Review prompts</summary><ul id="tsGaps"></ul></details>
       <button class="btn-amber" id="tsSave" type="button">Save in this browser</button><p id="tsStatus" role="status" aria-live="polite"></p><button class="btn-ghost" id="tsLoad" type="button">Load saved worksheet</button>
       <div class="ts-exports"><button class="btn-ghost" id="stDownload" type="button">Download as Markdown</button><button class="btn-ghost" id="tsExport" type="button">Export backup (JSON)</button><label class="tool-field">Import worksheet backup<input id="tsImport" type="file" accept=".json,application/json"></label></div>
       <details><summary>Research and references</summary><p class="tool-note">Prompts follow OWASP’s system, threat, response and validation approach. Example controls draw on its authorization and file upload guidance.</p><ul>${SOURCES.map(([name,url])=>`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a></li>`).join('')}</ul></details>
-    </aside></div>`;
+    </section></div>`;
   root.closest('.tool-page')?.classList.add('ts-page');
   const $ = selector => root.querySelector(selector);
   const status = message => { $('#tsStatus').textContent = message; };
