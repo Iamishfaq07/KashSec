@@ -37,11 +37,17 @@ You're allowed to run exactly one binary as root, with no password required: `/u
 This tells <code>find</code> to "search" starting at <code>/etc/hostname</code> (a file guaranteed to exist on virtually any Linux system, used here purely as a valid starting argument) and, for the match it finds, <code>-exec</code> a shell (<code>/bin/sh</code>) instead of doing anything file-related — <code>-quit</code> stops after the first result so it doesn't loop. Because the entire <code>find</code> process (including everything it spawns via <code>-exec</code>) is running as <code>root</code> thanks to the passwordless sudo rule, the spawned shell is <em>also</em> root. From that root shell, <code>cat /root/flag.txt</code> now succeeds.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{f1nd_3xec_1s_a_r00t_sh3ll}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

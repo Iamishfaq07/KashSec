@@ -40,11 +40,17 @@ A JWT has three dot-separated parts: **header**.**payload**.**signature**. Decod
 eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJ1c2VyIjoiZ3Vlc3QiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE5OTk5OTk5OTl9.
 ```
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{alg_none_1s_never_f1ne}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

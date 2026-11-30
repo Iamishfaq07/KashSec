@@ -30,11 +30,17 @@ Nothing here is encrypted or hidden through any clever technique — the flag is
 <details><summary>Show full answer</summary>The flag, <code>KASHSEC{3x1f_g30_l0c4t10n_l34ks}</code>, sits directly in the (deliberately mislabeled, for this exercise) <code>Software</code> field. But the more important finding is everything <em>around</em> it: the <code>GPSLatitude</code>/<code>GPSLongitude</code> fields pin where the photo was taken to about ten meters (four decimal places of a degree; phones often record even more precision), the <code>DateTimeOriginal</code> field gives the precise moment, and <code>Artist</code> names the specific person (<code>d.whitfield</code>) associated with the device. Combined, this reveals a named individual's precise physical location at a precise time — information the person almost certainly never intended to publish, and information that's trivially extractable by anyone who downloads the original image file, regardless of what privacy settings the *website* hosting it might have.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{3x1f_g30_l0c4t10n_l34ks}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

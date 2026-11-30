@@ -40,11 +40,17 @@ intern@kashsec-box:~$ ls -la /usr/bin/python3.9
 <details><summary>Show full answer</summary>Because <code>/usr/bin/python3.9</code> is SUID-root, running <code>/usr/bin/python3.9 -c 'import os; os.setuid(0); os.system("/bin/sh")'</code> spawns a shell that inherits root's effective privileges — the SUID bit means the Python interpreter itself started with root's permissions, and explicitly calling <code>os.setuid(0)</code> makes that privilege permanent for the shell it then launches, rather than just temporary/effective. From that root shell, <code>cat /root/flag.txt</code> returns: <code>KASHSEC{su1d_1nterpret3rs_4re_r00t_sh3lls}</code>. This is a textbook entry from GTFOBins, a well-known public reference cataloging exactly which common Unix binaries can be abused this way when SUID, sudo-permitted, or otherwise misconfigured — Python, along with dozens of other everyday tools (find, vim, less, awk, and more), appears on that list precisely because these general-purpose tools almost always offer some built-in way to execute arbitrary commands.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{su1d_1nterpret3rs_4re_r00t_sh3lls}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 

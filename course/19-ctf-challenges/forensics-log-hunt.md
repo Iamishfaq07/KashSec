@@ -33,13 +33,17 @@ Determine: (1) which IP address successfully broke in, and (2) what type of atta
 <details><summary>Show full answer</summary>The log shows a classic <strong>brute-force attack</strong> from <code>203.0.113.77</code> — rapid, repeated password attempts against multiple usernames (<code>admin</code>, <code>root</code>) from the same source, which eventually succeeds (<code>Accepted password for admin from 203.0.113.77</code> at 02:31:22). The <code>198.51.100.14</code> entries are a red herring by design: a legitimate deploy user occasionally mistyping their password, who later logs in successfully using SSH key-based (<code>publickey</code>) authentication — a completely normal pattern, not an attack. The distinguishing signals for the real attack are: (1) many failed attempts in tight succession, (2) multiple different usernames tried from one source (username enumeration/spraying behavior a legitimate user would never exhibit), and (3) an eventual password-based success immediately following a burst of failures from that same IP.</details>
 :::
 
-## The flag
+## Submit the flag
 
-The flag encodes the attacker's IP address with dots replaced by dashes:
+The flag encodes the attacker's IP address with dots replaced by dashes, inside `KASHSEC{...}`. Type it into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{203-0-113-77}
 ```
+
+</details>
 
 ## Bonus round — what happened after the login?
 

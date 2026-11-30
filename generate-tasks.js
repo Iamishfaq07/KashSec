@@ -102,6 +102,7 @@ const out = TASK_SOURCE.map(t => {
 
   return {
     id: t.id, path: t.path, q: t.q, match,
+    ...(t.lesson ? { lesson: t.lesson } : {}),
     points: t.points || 3,
     hint: t.hint || '',
     h: norms.map(hashFor),

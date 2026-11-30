@@ -32,11 +32,17 @@ Find the flag hidden across these headers.
 <details><summary>Show full answer</summary>The two nonstandard <code>X-Debug-Trace</code> headers each hold one half of a Base64-encoded string, split across two headers specifically to make it slightly less obvious at a glance than a single long value would be. Concatenating <code>X-Debug-Trace-A</code> directly followed by <code>X-Debug-Trace-B</code> gives the full Base64 string <code>S0FTSFNFQ3toMzRkZXJzX2M0bl9oMWRlX3NlY3JldHN9</code>, which decodes directly to the flag.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{h34ders_c4n_h1de_secrets}
 ```
+
+</details>
 
 ## Bonus round — a second data point, from a different response
 

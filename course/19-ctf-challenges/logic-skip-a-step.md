@@ -26,11 +26,17 @@ The `/checkout/confirm` endpoint's job is to finalize an order — but does it a
 <details><summary>Show full answer</summary>Calling <code>POST /api/checkout/confirm</code> with a fresh <code>session_id</code> that never went through <code>/checkout/payment</code> at all still succeeds: <code>{"order_id": 4472, "status": "shipped", "payment_verified": false, "flag": "KASHSEC{sk1pp3d_p4ym3nt_st1ll_g0t_sh1pp3d}"}</code>. The <code>/checkout/confirm</code> endpoint never independently verifies that a valid, completed payment actually exists for this session — it assumes, incorrectly, that reaching this endpoint at all implies the earlier steps happened in order. Because each step is a fully independent API call rather than a single server-enforced state machine, nothing stops a client from calling the endpoints in whatever order — or subset — they like.</details>
 :::
 
-## The flag
+## Submit the flag
+
+Solved it? Type the flag you recovered into the box below to record the solve. It counts towards your points, your rank and this path's progress, and marks this lesson complete.
+
+<details><summary>Stuck for good? Show the flag (spoiler)</summary>
 
 ```
 KASHSEC{sk1pp3d_p4ym3nt_st1ll_g0t_sh1pp3d}
 ```
+
+</details>
 
 ## Why this matters beyond the CTF
 
