@@ -385,6 +385,31 @@ const PATH = "26-ai-for-everyone";
   assert((await p.textContent("main")).includes("7/7 correct"), "finishing the chain shows the score");
   assert(await p.evaluate(() => !!STATE.achievements["ai-week"] && !!STATE.achievements["weekly-chain"]), "finishing AI Week unlocks the AI Week and Chain Learner badges");
 
+  console.log("Progress and home");
+  await p.evaluate(() => {
+    const today = studyDayKey(new Date());
+    STATE.dailyAI = {}; STATE.tasksSolved = { "ctf-flag-web-idor-hunt": { ts: Date.now(), tries: 1 } };
+    STATE.dailyAI[today] = { ids: ["a", "b", "c"], answers: [{ id: "a", chosen: 0, correct: true }] };
+    saveState();
+  });
+  const go = async h => { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(900); };
+  await go("#/");
+  assert(await p.locator(".home-ai-daily").count() === 1 && (await p.textContent(".home-ai-daily")).includes("1/3"), "home nudges an unfinished Daily AI practice");
+  await go("#/progress");
+  const sec = p.locator(".ai-ctf-progress");
+  await sec.waitFor();
+  const aiLabCount = await p.evaluate(() => LABS.filter(l => /Path 26/.test(l.related)).length);
+  const aiLabsDone = await p.evaluate(() => LABS.filter(l => /Path 26/.test(l.related) && STATE.labsCompleted[l.id]).length);
+  assert((await sec.textContent()).includes(`${aiLabsDone}/${aiLabCount}`), `progress shows AI labs completed (${aiLabsDone}/${aiLabCount})`);
+  assert((await sec.textContent()).includes("1/3 today"), "progress shows today's Daily AI answers");
+  await p.waitForFunction(() => /\/\d+/.test(document.getElementById("ctfFlagCount")?.textContent || ""));
+  const flagTotal = fs.readFileSync(new URL("../tasks-source.js", import.meta.url), "utf8").match(/id:\s*['"]ctf-flag-/g).length;
+  assert((await p.textContent("#ctfFlagCount")).trim() === `1/${flagTotal}`, `progress shows CTF flags captured out of ${flagTotal}`);
+  assert(await sec.locator('a[href="#/daily/ai"]').count() >= 1 && await sec.locator('a[href^="#/labs/"]').count() <= 1, "progress links to Daily AI and the next unfinished AI lab");
+  await p.evaluate(() => { const today = studyDayKey(new Date()); STATE.dailyAI[today].answers.push({ id: "b", chosen: 0, correct: true }, { id: "c", chosen: 0, correct: true }); saveState(); });
+  await go("#/");
+  assert(await p.locator(".home-ai-daily").count() === 0, "the home nudge disappears once today's practice is done");
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
   for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "certlab/aws-ai-practitioner", "daily/ai", "track/ai-everyone", `review?path=${PATH}`, "lesson/14-ethical-hacking/reporting", `lesson/${PATH}/tokens-and-context`]) {
