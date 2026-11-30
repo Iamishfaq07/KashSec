@@ -32,6 +32,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { EXPERT_LABS } from './expert-labs.js';
+import { TASK_SOURCE } from './tasks-source.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://kashsec.com';
@@ -45,6 +46,7 @@ const arrayFromApp = name => {
 
 const PATHS = arrayFromApp('PATHS');
 const LABS = arrayFromApp('LABS');
+const TASK_COUNT = TASK_SOURCE.length;
 const TOOLS = arrayFromApp('TOOLS');
 
 const lessonCount = PATHS.reduce((s, p) => s + p.subs.length, 0);
@@ -62,7 +64,7 @@ out.push('# KashSec Academy');
 out.push('');
 out.push(`> A completely free cybersecurity course for absolute beginners — ${PATHS.length} learning`);
 out.push(`> paths and ${lessonCount} lessons running from "what is a computer?" to malware reverse`);
-out.push(`> engineering, plus ${LABS.length} interactive browser labs, ${TOOLS.length} security tools, 104 typed-answer`);
+out.push(`> engineering, plus ${LABS.length} interactive browser labs, ${TOOLS.length} security tools, ${TASK_COUNT} typed-answer`);
 out.push('> practice tasks and timed mock exams. No account, no paywall, no trial. Every');
 out.push('> page works offline once visited.');
 out.push('');
@@ -129,7 +131,7 @@ out.push('');
 out.push('## Practice and assessment');
 out.push('');
 out.push(link('Practice tasks', `${SITE}/practice`,
-  '104 typed-answer tasks across every path — compute a subnet, write a find command, read a phishing URL. Answers are hashed and explanations encrypted, so the questions are listed but the answers are not.'));
+  `${TASK_COUNT} typed-answer tasks across every path — compute a subnet, write a find command, read a phishing URL. Answers are hashed and explanations encrypted, so the questions are listed but the answers are not.`));
 out.push(link('Timed mock exams', `${SITE}/exam`,
   'Three papers (90/40/20 questions) under a clock, scored with a per-path breakdown.'));
 out.push('');
