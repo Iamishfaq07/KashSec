@@ -70,4 +70,11 @@ Using DIVA or InsecureBankv2 on your rooted emulator, use `dumpsys package` to f
 
 Root/jailbreak detection is a genuine but ultimately bypassable speed bump, not a real security control — real security must come from proper server-side authorization and data protection, not from hoping the client environment stays untampered. Separately, exported components represent a mobile-specific access control risk with no web equivalent, and checking for them is a standard, high-value step in any Android security review.
 
+## Key terms
+
+- **Root / jailbreak**: removing the operating system's restrictions so apps or users gain full control of the device.
+- **Root detection**: checks an app runs to tell whether the device is rooted, such as looking for su binaries.
+- **Exported component**: an Android activity, service, receiver or provider that other apps are allowed to call.
+- **Content Provider**: an Android component that shares data with other apps, and can be vulnerable to SQL injection.
+
 **Next up →** [Mobile App Hardening](#/lesson/13-mobile-security/mobile-app-hardening)

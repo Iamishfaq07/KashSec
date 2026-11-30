@@ -205,6 +205,13 @@ python expert_security_lab.py --lab rag
 <p>Describe the work as a local training exercise. A passing worked reference, a completion badge, or an unverified screenshot is not evidence that you fixed your own implementation. Keep the report small enough that another engineer can reproduce it.</p>
 <h2 id="check-your-understanding">Check your understanding</h2>
 <p>Why measure legitimate-task success? To detect controls that achieve apparent safety by preventing all useful work. Why record the model version? A changed model or configuration can change results even when the application code stays the same.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul>
+<li><strong>Release gate</strong>: a pass/fail check a system must meet before it ships, with an owner and a clear action on failure.</li>
+<li><strong>Deterministic control test</strong>: a test of ordinary code, such as authorization, that should give the same result every run.</li>
+<li><strong>Model evaluation</strong>: repeated tests of model behaviour, reported as rates because results vary.</li>
+<li><strong>Denominator</strong>: the number of attempts a rate is based on, needed to judge how much a result means.</li>
+</ul>
 <h2 id="sources-and-review">Sources and review</h2>
 <p>Source review: 30 October 2026. The release-gate examples are KashSec teaching designs, not OWASP or NIST certification requirements.</p>
 <h3>References</h3>

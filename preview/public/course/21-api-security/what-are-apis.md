@@ -109,6 +109,13 @@ APIs are the new front door. Most real-world breaches in the last few years invo
 If you only remember one thing: **never trust the client**. The mobile app or SPA can be modified, decompiled, or bypassed entirely. All real security decisions must happen on the server.
 :::
 
+## Key terms
+
+- **API**: an application programming interface: a defined way for programs to request data or actions from each other.
+- **Endpoint**: a specific URL and method an API accepts, such as GET /users/42.
+- **Schema**: the documented shape of an API's requests and responses.
+- **Authorization**: deciding what an authenticated caller is allowed to do; often the weakest part of an API.
+
 ## Recap
 
 An API is a contract between client and server, but the contract is only as strong as what the server actually enforces — documentation, UI hiding, and client-side checks are suggestions, not security controls. The habit of reading full request/response pairs, not just what the UI shows, is the single most useful skill for everything that follows in this path.

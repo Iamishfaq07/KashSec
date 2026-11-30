@@ -78,4 +78,11 @@ Using your rooted emulator and Frida (or Objection), attempt to bypass certifica
 
 Certificate pinning raises the bar for traffic interception but doesn't make it impossible — runtime instrumentation tools like Frida can patch an app's own trust decision at the exact moment it's made, which is exactly why defense-in-depth (proper server-side authorization, not relying on pinning alone) matters as much on mobile as everywhere else in this course.
 
+## Key terms
+
+- **Intercepting proxy**: a tool such as Burp Suite that sits between app and server so you can read and change traffic.
+- **Certificate pinning**: an app accepting only specific server certificates or keys, which blocks ordinary interception.
+- **Frida**: a dynamic instrumentation toolkit that hooks app functions at run time, for example to bypass pinning in testing.
+- **Network Security Config**: an Android XML file that sets which certificates an app trusts, without code changes.
+
 **Next up →** [Mobile API Security](#/lesson/13-mobile-security/mobile-api-security)

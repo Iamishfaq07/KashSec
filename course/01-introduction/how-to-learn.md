@@ -140,6 +140,13 @@ Take 10 minutes now:
    - Which career interests you *right now* (it's fine if that changes).
 4. From now on, add a short note after every sub-lesson. **This habit alone will put you ahead of most learners.**
 
+## Key terms
+
+- **Active recall**: testing yourself from memory instead of re-reading, which makes knowledge stick far better.
+- **Spaced repetition**: reviewing material at growing intervals, just before you would forget it.
+- **Tutorial hell**: following guide after guide without ever building or solving anything on your own.
+- **Home lab**: your own safe, legal practice environment, usually virtual machines on your computer.
+
 ## Recap
 
 - Build foundations (networking → Linux → Python → web) before jumping to hacking.

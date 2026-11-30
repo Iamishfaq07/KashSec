@@ -627,6 +627,20 @@ check('llms.txt opens with a title and summary (llmstxt.org format)',
   check('every lesson callout closes at its own :::', runaway.length === 0, runaway.slice(0, 5).join('; '));
 }
 
+/* ---- key terms reach the glossary ---- */
+// generate-glossary.js skips lines it can't parse, so a new term format
+// silently drops a lesson's terms from the glossary and flashcards.
+{
+  const glossarySrc = read('glossary.js');
+  const missing = [];
+  for (const p of PATHS) for (const sub of p.subs) {
+    const file = path.join(ROOT, 'course', p.id, sub.id + '.md');
+    if (!fs.existsSync(file) || !fs.readFileSync(file, 'utf8').includes('\n## Key terms')) continue;
+    if (!glossarySrc.includes(`"subId": "${sub.id}"`)) missing.push(`${p.id}/${sub.id}`);
+  }
+  check('every Key terms section reaches the glossary', missing.length === 0, missing.slice(0, 5).join(', '));
+}
+
 /* ---- reference blocks ---- */
 // An unclosed '???refs' prints the marker as text and loses the styled list.
 {

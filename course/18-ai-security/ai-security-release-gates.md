@@ -63,6 +63,13 @@ Describe the work as a local training exercise. A passing worked reference, a co
 
 Why measure legitimate-task success? To detect controls that achieve apparent safety by preventing all useful work. Why record the model version? A changed model or configuration can change results even when the application code stays the same.
 
+## Key terms
+
+- **Release gate**: a pass/fail check a system must meet before it ships, with an owner and a clear action on failure.
+- **Deterministic control test**: a test of ordinary code, such as authorization, that should give the same result every run.
+- **Model evaluation**: repeated tests of model behaviour, reported as rates because results vary.
+- **Denominator**: the number of attempts a rate is based on, needed to judge how much a result means.
+
 ## Sources and review
 
 Source review: 30 October 2026. The release-gate examples are KashSec teaching designs, not OWASP or NIST certification requirements.
