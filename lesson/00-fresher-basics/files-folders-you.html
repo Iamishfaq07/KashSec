@@ -159,11 +159,10 @@
 <li>Attackers sometimes hide malicious files by naming them like normal hidden system files, hoping you won't look closely.</li>
 <li>Sensitive configuration — like saved passwords for tools, API keys, or SSH credentials — often lives in these hidden files, which is exactly why they're a common target once an attacker gains access to a machine.</li>
 </ul>
-<p>:::</p>
+<p>On Windows, show hidden files via File Explorer → View → check "Hidden items." On macOS, press <code>Cmd + Shift + .</code> inside Finder. On Linux, run <code>ls -a</code> in a terminal. You'll be surprised how much lives in those "hidden" folders.</p>
 <h2 id="file-extensions-can-lie">File extensions can lie</h2>
 <p>An extension is just a <em>hint</em>, not a guarantee, about what a file actually is — the operating system mostly trusts it, and so does the human looking at it. Attackers exploit this constantly:</p>
-<p>:::danger Double extensions and disguised malware
-A file named <code>invoice.pdf.exe</code> might display with just a PDF icon on a system configured to hide "known" extensions — tricking a victim into thinking they're opening a harmless PDF when they're actually launching an executable program. Always be suspicious of unexpected attachments, and configure your OS to always show full file extensions (Windows: File Explorer → View → check "File name extensions").</p>
+<p>A file named <code>invoice.pdf.exe</code> might display with just a PDF icon on a system configured to hide "known" extensions — tricking a victim into thinking they're opening a harmless PDF when they're actually launching an executable program. Always be suspicious of unexpected attachments, and configure your OS to always show full file extensions (Windows: File Explorer → View → check "File name extensions").</p>
 <h2 id="file-permissions-a-brief-preview">File permissions — a brief preview</h2>
 <p>Every file also has <strong>permissions</strong> attached to it — rules about who can read, write, or execute it. On a shared or multi-user computer, this is what stops one user from reading another's private documents by default. Path 03 covers Linux's permission model (<code>rwx</code>, <code>chmod</code>) in full depth once you're comfortable in a terminal, but the underlying idea is simple even now: a file isn't just data, it's data <em>plus a set of rules about who's allowed to touch it</em>, and those rules are exactly what an attacker is trying to bypass whenever you hear about a "privilege escalation" or "unauthorized access" vulnerability later in this course.</p>
 <h2 id="metadata-the-hidden-data-inside-your-files">Metadata — the hidden data inside your files</h2>

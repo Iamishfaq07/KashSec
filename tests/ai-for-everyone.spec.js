@@ -304,9 +304,27 @@ const PATH = "26-ai-for-everyone";
   const termLessons = await p.evaluate(id => new Set(GLOSSARY.filter(e => e.pathId === id).map(e => e.subId)).size, PATH);
   assert(termLessons === subs.length, `every lesson contributes key terms to the deck (${termLessons}/${subs.length})`);
 
+  console.log("AI tips in other paths");
+  const tipLessons = ["03-linux/terminal-basics", "03-linux/bash-scripting", "04-python/first-program", "04-python/writing-secure-python-code", "11-web-security/secure-coding-for-web-devs", "11-web-security/web-recon", "12-network-security/ids-ips-siem", "14-ethical-hacking/reporting", "16-advanced/malware-analysis", "20-career-prep/building-resume"];
+  for (const rel of tipLessons) {
+    await open(`lesson/${rel}`);
+    const tip = p.locator("#content .callout.ai");
+    await tip.first().waitFor({ state: "attached" });
+    assert(await tip.count() === 1 && (await tip.locator(".ct-tag").innerText()).includes("USE AI SAFELY HERE"), `${rel} has one Using AI tip`);
+    const links = await tip.locator('a[href^="#/lesson/"], a[href^="#/labs/"]').evaluateAll(as => as.map(a => a.getAttribute("href")));
+    assert(links.some(h => h.startsWith(`#/lesson/${PATH}`)), `${rel} links back to AI for Everyone`);
+    const bad = await p.evaluate(hrefs => hrefs.filter(h => {
+      const [, kind, a, b] = h.split("/");
+      if (kind === "labs") return !LABS.some(l => l.id === a);
+      const path = PATHS.find(x => x.id === a);
+      return !path || (b && !path.subs.some(s => s.id === b));
+    }), links);
+    assert(bad.length === 0, `${rel} tip links all resolve ${bad.join(", ")}`);
+  }
+
   console.log("Phone layout");
   await p.setViewportSize({ width: 360, height: 780 });
-  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "track/ai-everyone", `review?path=${PATH}`, `lesson/${PATH}/tokens-and-context`]) {
+  for (const r of ["labs/ai-teach", "labs/ai-nextword", "labs/ai-tokens", "labs/ai-factcheck", "labs/ai-safeshare", "labs/ai-promptbuilder", "labs/ai-promptfix", "labs/ai-claudepicker", "labs/ai-apirequest", "labs/ai-gptbuilder", "labs/ai-apicompare", "labs/ai-agentloop", "labs/ai-tooldesign", "labs/ai-capstoneplanner", "track/ai-everyone", `review?path=${PATH}`, "lesson/14-ethical-hacking/reporting", `lesson/${PATH}/tokens-and-context`]) {
     await open(r); await p.waitForTimeout(300);
     const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert(sw <= cw + 1, `${r} fits a 360px screen (${sw}/${cw})`);

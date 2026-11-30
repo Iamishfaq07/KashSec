@@ -217,6 +217,12 @@ You just used a real security library. Path 10 explains why MD5 and SHA-1 are un
 - Comparing with `=` instead of `==`.
 - Forgetting `.encode()` when you pass a string to a hash function (they take *bytes*).
 
+:::ai Use AI safely here
+When an error message confuses you, an AI assistant can explain it in plain words. Ask for a **hint, not the fix**: *"Here's my code and the error. Explain what the error means and give me one hint. Don't rewrite my code."* You learn far more by making the fix yourself.
+
+Check its claims by running the code: AI sometimes invents functions or library features that don't exist. The [AI study buddy](#/lesson/26-ai-for-everyone/ai-study-buddy) lesson has more prompts that help you learn rather than copy.
+:::
+
 ## 🧪 Lab — Small challenges
 
 Work through these one by one. Answers hidden — try first.

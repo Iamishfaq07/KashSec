@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>SOC 2 and Audits</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-soc-2-actually-is">What SOC 2 actually is</a></li><li><a href="#type-i-vs-type-ii">Type I vs Type II</a></li><li><a href="#what-an-auditor-actually-does">What an auditor actually does</a></li><li><a href="#a-worked-example-a-type-ii-sample-walkthrough">A worked example: a Type II sample walkthrough</a></li><li><a href="#common-findings-exceptions">Common findings (&quot;exceptions&quot;)</a></li><li><a href="#grc-s-day-to-day-role-around-audits">GRC's day-to-day role around audits</a></li><li><a href="#hands-on-lab-design-an-evidence-collection-plan">🧪 Hands-on lab — design an evidence collection plan</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>If ISO 27001 is the international standard, <strong>SOC 2</strong> is the one you'll hear about constantly if you work at (or sell software to) a US-based SaaS company.</p>
-<p>:::</p>
+<p>"We're SOC 2 compliant" is a common phrase, but technically imprecise — you don't "pass" or "fail" SOC 2 the way you certify against ISO 27001. You receive a <em>report</em>, and its content (not a pass/fail stamp) is what customers actually read.</p>
 <h2 id="what-soc-2-actually-is">What SOC 2 actually is</h2>
 <p>SOC 2 (System and Organization Controls 2) is an audit report — not a certification — issued under AICPA standards by a licensed CPA firm. It proves an organisation's controls meet the <strong>Trust Services Criteria</strong>:</p>
 <ul>
@@ -205,8 +205,7 @@
 <li>Missing evidence for a specific control (nobody kept the ticket).</li>
 </ul>
 <p>An exception doesn't automatically fail the report — auditors document it, and the company responds with a remediation plan. What kills deals is a <em>pattern</em> of exceptions suggesting the control isn't real.</p>
-<p>:::warn
-A single exception in a Type II report is normal — audits exist precisely because organisations aren't perfect, and a report with zero exceptions across an entire year sometimes makes sophisticated customers <em>more</em> suspicious, not less, because it can suggest a sample too small or too friendly to catch real gaps. What matters is the pattern and the quality of the remediation response, not a fantasy of zero findings.</p>
+<p>A single exception in a Type II report is normal — audits exist precisely because organisations aren't perfect, and a report with zero exceptions across an entire year sometimes makes sophisticated customers <em>more</em> suspicious, not less, because it can suggest a sample too small or too friendly to catch real gaps. What matters is the pattern and the quality of the remediation response, not a fantasy of zero findings.</p>
 <h2 id="grc-s-day-to-day-role-around-audits">GRC's day-to-day role around audits</h2>
 <p>In practice, a GRC analyst spends a lot of time on <strong>evidence collection</strong> — gathering screenshots, exports, and tickets that prove controls operated, often using a compliance automation platform (Vanta, Drata, Secureframe) that continuously pulls evidence from AWS, GitHub, Okta, etc. Knowing these tools exist — and roughly what they automate — is genuinely useful for interviews in this field.</p>
 <h2 id="hands-on-lab-design-an-evidence-collection-plan">🧪 Hands-on lab — design an evidence collection plan</h2>

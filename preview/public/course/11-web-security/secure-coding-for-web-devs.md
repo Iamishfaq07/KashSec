@@ -26,6 +26,16 @@ If you trace back through IDOR, XSS, SQL injection, CSRF, XXE, deserialization, 
 
 A concept worth naming directly, since it reframes everything else in this lesson: **shifting security left** means addressing vulnerabilities during development — through secure coding practices, code review, and automated scanning — rather than discovering them later through a penetration test or, worse, an actual breach. Path 22's entire DevSecOps path builds directly on this principle, but the foundation is exactly the coding discipline this lesson has consolidated: a vulnerability that's never written in the first place is categorically cheaper and safer than one caught and fixed later.
 
+:::ai Use AI safely here
+Much web code is now written with AI help, and studies keep finding that AI-suggested code can contain injection, XSS and missing authorisation checks. Use the checklist above as a **review gate** for AI code just as for human code:
+
+- Ask the assistant to explain how its code handles untrusted input, then check the answer against the code.
+- Run the same tests and scanners you would on any pull request.
+- If your app *calls* an AI model, the model's output is untrusted input too: escape it before rendering ([LLM output handling](#/lesson/18-ai-security/llm-output-handling)).
+
+Start with [How tool calling works](#/lesson/26-ai-for-everyone/tool-calling) if AI features are new to you.
+:::
+
 :::challenge Test yourself
 What's the single unifying root cause connecting IDOR, XSS, SQL injection, and CSRF, despite these being very different-looking vulnerabilities on the surface?
 <details><summary>Show answer</summary>Every one of these vulnerabilities ultimately traces back to trusting something — data, a request, an identity claim — without independently verifying it's actually legitimate. IDOR trusts that a client-supplied object ID belongs to the requesting user without checking; XSS trusts that user-supplied content is safe to render as raw HTML without escaping it; SQL injection trusts that user input can be safely concatenated directly into a query without parameterization; CSRF trusts that a request carrying a valid session cookie genuinely reflects the user's deliberate intent, without verifying its actual origin. Recognizing this shared thread is genuinely more useful than memorizing each vulnerability in isolation, because it gives you a single question to ask about <em>any</em> new code you write or review, regardless of which specific vulnerability class it might turn out to resemble: "what am I trusting here, and have I actually verified it?"</details>

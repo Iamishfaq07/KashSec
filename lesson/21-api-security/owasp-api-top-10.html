@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>OWASP API Top 10 (2023)</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-list-at-a-glance">The list at a glance</a></li><li><a href="#api1-broken-object-level-authorization-bola">API1 — Broken Object Level Authorization (BOLA)</a></li><li><a href="#api2-broken-authentication">API2 — Broken Authentication</a></li><li><a href="#api3-broken-object-property-level-authorization">API3 — Broken Object Property Level Authorization</a></li><li><a href="#api4-unrestricted-resource-consumption">API4 — Unrestricted Resource Consumption</a></li><li><a href="#api5-broken-function-level-authorization">API5 — Broken Function Level Authorization</a></li><li><a href="#api6-unrestricted-access-to-sensitive-business-flows">API6 — Unrestricted Access to Sensitive Business Flows</a></li><li><a href="#api7-server-side-request-forgery-ssrf">API7 — Server Side Request Forgery (SSRF)</a></li><li><a href="#api8-security-misconfiguration">API8 — Security Misconfiguration</a></li><li><a href="#api9-improper-inventory-management">API9 — Improper Inventory Management</a></li><li><a href="#api10-unsafe-consumption-of-apis">API10 — Unsafe Consumption of APIs</a></li><li><a href="#hands-on-lab-build-your-own-checklist">🧪 Hands-on lab — build your own checklist</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>The OWASP API Security Top 10 is the shared checklist the industry uses for API risk. Learn these ten categories and you can systematically assess almost any modern API — this list is the backbone the rest of this path is built on.</p>
-<p>:::</p>
+<p>This is the 2023 edition. It is different from the classic OWASP Web Top 10 — APIs have their own failure modes, and several of these categories (BOLA, broken function-level auth, unsafe consumption) barely have an equivalent in the classic web list.</p>
 <h2 id="the-list-at-a-glance">The list at a glance</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -201,8 +201,7 @@
 <td>Trusting data from third-party APIs blindly</td>
 </tr>
 </tbody></table></div>
-<p>:::tip
-Notice the order isn't arbitrary — it's ranked by real-world prevalence and impact. API1 (BOLA) tops the list for a reason: it's the single most commonly found, most damaging, and easiest-to-exploit category across real bug bounty and pentest data.</p>
+<p>Notice the order isn't arbitrary — it's ranked by real-world prevalence and impact. API1 (BOLA) tops the list for a reason: it's the single most commonly found, most damaging, and easiest-to-exploit category across real bug bounty and pentest data.</p>
 <h2 id="api1-broken-object-level-authorization-bola">API1 — Broken Object Level Authorization (BOLA)</h2>
 <p>The classic IDOR, but for APIs, and the most common finding in this entire list.</p>
 <div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">http</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-http">GET /api/v1/orders/1042
@@ -246,20 +245,25 @@ Authorization: Bearer &lt;alice-token&gt;
 <p><strong>Example</strong>: <code>/api/v1/users</code> was deprecated two years ago in favor of <code>/api/v2/users</code>, which added proper authorization checks. Nobody decommissioned <code>/api/v1/</code>. It still works, still has the old (missing) authorization logic, and nobody on the current team even remembers it exists — a textbook <strong>shadow API</strong>.</p>
 <h2 id="api10-unsafe-consumption-of-apis">API10 — Unsafe Consumption of APIs</h2>
 <p>Your service calls a third-party API and trusts the response completely — no validation, no size limits, no schema checks. A compromised or malicious upstream can poison your system. This is the "supply chain" risk from the DevSecOps path, applied specifically to API responses rather than package dependencies.</p>
-<p>:::</p>
+<p>Take any public or lab API you have access to and map each endpoint against this list. Even a simple mental checklist already surfaces the highest-risk places.</p>
 <h2 id="hands-on-lab-build-your-own-checklist">🧪 Hands-on lab — build your own checklist</h2>
 <ol>
-<li>Pick a REST API you're authorized to test (a lab API like OWASP crAPI or a vulnerable-by-design app is ideal).</li>
-<li>For every distinct endpoint you find, write its method and path in a table.</li>
-<li>Add a column for each of the ten categories above, and mark a quick guess (yes/no/unsure) for whether that endpoint might be vulnerable to it — you're not exploiting yet, just triaging.</li>
-<li>Pick the three endpoints with the most "yes/unsure" marks and describe, in one sentence each, what you'd test first and why.</li>
-<li>Compare your list against the ranking order (API1 highest impact/prevalence) — did you prioritize the same way OWASP does, or differently? Why?</li>
-</ol>
-<p>:::challenge Test yourself</p>
-<ol>
-<li>Explain the difference between API1 (BOLA) and API5 (broken function-level authorization) in your own words.</li>
-<li>A staging API endpoint that was deprecated but never removed is still reachable and has weaker authorization than its replacement. Which category does this fall under, and why does "we don't use that anymore" not make it safe?</li>
-<li>Why did the 2023 revision merge "excessive data exposure" and "mass assignment" into a single "object property level authorization" category?</li>
+<li><p>Pick a REST API you're authorized to test (a lab API like OWASP crAPI or a vulnerable-by-design app is ideal).</p>
+</li>
+<li><p>For every distinct endpoint you find, write its method and path in a table.</p>
+</li>
+<li><p>Add a column for each of the ten categories above, and mark a quick guess (yes/no/unsure) for whether that endpoint might be vulnerable to it — you're not exploiting yet, just triaging.</p>
+</li>
+<li><p>Pick the three endpoints with the most "yes/unsure" marks and describe, in one sentence each, what you'd test first and why.</p>
+</li>
+<li><p>Compare your list against the ranking order (API1 highest impact/prevalence) — did you prioritize the same way OWASP does, or differently? Why?</p>
+</li>
+<li><p>Explain the difference between API1 (BOLA) and API5 (broken function-level authorization) in your own words.</p>
+</li>
+<li><p>A staging API endpoint that was deprecated but never removed is still reachable and has weaker authorization than its replacement. Which category does this fall under, and why does "we don't use that anymore" not make it safe?</p>
+</li>
+<li><p>Why did the 2023 revision merge "excessive data exposure" and "mass assignment" into a single "object property level authorization" category?</p>
+</li>
 </ol>
 <h2 id="key-terms">Key terms</h2>
 <ul>

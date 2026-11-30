@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Building your first home lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-a-home-lab-actually-is">What a home lab actually is</a></li><li><a href="#virtual-machines-the-core-building-block">Virtual machines: the core building block</a></li><li><a href="#what-to-actually-install-as-a-beginner">What to actually install, as a beginner</a></li><li><a href="#isolating-your-lab-network-the-step-beginners-skip">Isolating your lab network — the step beginners skip</a></li><li><a href="#hands-on-lab-set-up-your-first-environment">🧪 Hands-on lab — set up your first environment</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Reading about security only gets you so far — real skill comes from actually doing things, safely, on systems you're allowed to break. This lesson covers how to set up your own practice environment before you dive into the more technical paths ahead.</p>
-<p>:::</p>
+<p>Everything in this lesson is about practicing on systems <em>you own and control</em>, in an isolated environment. The golden-rule lesson's permission principle applies here too — a home lab is specifically how you get unlimited "permission," legally and safely, to practice attack and defense techniques.</p>
 <h2 id="what-a-home-lab-actually-is">What a home lab actually is</h2>
 <p>A <strong>home lab</strong> is a small, isolated practice environment — usually one or more virtual machines running on your own computer — where you can install vulnerable software, practice attacks, break things, and reset everything back to a clean state whenever you want, all without any risk to a real system or network.</p>
 <h2 id="virtual-machines-the-core-building-block">Virtual machines: the core building block</h2>
@@ -157,8 +157,7 @@
 </ul>
 <h2 id="isolating-your-lab-network-the-step-beginners-skip">Isolating your lab network — the step beginners skip</h2>
 <p>The single most important lab configuration detail: set your VMs to use an <strong>isolated (or "host-only") network</strong> rather than bridging them directly to your home network. This ensures that anything you're deliberately running — a vulnerable web app, malware samples in later paths — can't accidentally reach your real home devices or the wider internet.</p>
-<p>:::tip
-Getting this right now means you won't have to relearn it later — Path 03's Linux fundamentals, Path 11's web security labs, and nearly every hands-on exercise in this course from here forward assume you have a working, isolated lab environment ready to go.</p>
+<p>Getting this right now means you won't have to relearn it later — Path 03's Linux fundamentals, Path 11's web security labs, and nearly every hands-on exercise in this course from here forward assume you have a working, isolated lab environment ready to go.</p>
 <h2 id="hands-on-lab-set-up-your-first-environment">🧪 Hands-on lab — set up your first environment</h2>
 <ol>
 <li><p>Download and install VirtualBox (or VMware Workstation Player) — both are free for personal use.</p>

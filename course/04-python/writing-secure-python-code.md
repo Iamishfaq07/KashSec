@@ -54,6 +54,16 @@ Python's `pickle` module can serialize and deserialize almost any Python object 
 Every single pitfall here shares the same root cause: **treating untrusted input as if it were trusted code or trusted data.** This is the exact same lesson Path 03 taught for shell scripts and Path 11 will teach for web applications — the specific mechanism differs by language and context, but the underlying principle (never let untrusted input control what your program actually executes) is genuinely universal across this entire course.
 :::
 
+:::ai Use AI safely here
+AI coding assistants often reproduce exactly the mistakes in this lesson: `eval()` on input, `shell=True`, hard-coded keys and `pickle` on untrusted data. Treat AI-written code like code from a stranger:
+
+- **Review it** for every pattern above before using it, or ask the AI to review its own code against this list, then verify.
+- **Check every package name.** AI sometimes suggests packages that don't exist, and attackers register those names with malicious code ("slopsquatting"). Confirm a package on [PyPI](https://pypi.org/) and its project page before `pip install`.
+- **Never paste real secrets** into a prompt to "fix" config code.
+
+More on this in [Claude Code basics](#/lesson/26-ai-for-everyone/claude-code-basics) and [Agent safety](#/lesson/26-ai-for-everyone/agent-safety).
+:::
+
 :::challenge Test yourself
 Why is `subprocess.run(["cat", filename])` meaningfully safer than `subprocess.run(f"cat {filename}", shell=True)`, even though both ultimately run the same `cat` command?
 <details><summary>Show answer</summary>With <code>shell=True</code> and a formatted string, the entire string gets handed to the system shell for interpretation — meaning shell special characters embedded in <code>filename</code> (like a semicolon starting a second, separate command) get interpreted and executed by the shell, exactly the command-injection risk covered in Path 03. Passing arguments as a list (<code>["cat", filename]</code>) bypasses shell interpretation entirely — Python passes <code>filename</code>'s exact literal value directly to the <code>cat</code> program as a single argument, with no shell ever getting a chance to reinterpret special characters within it. This is precisely why the list form is the recommended default whenever you're building a command from a variable, especially one that might contain data you don't fully control.</details>

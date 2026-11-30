@@ -58,6 +58,16 @@ Many people entering security are changing careers or have gaps in formal employ
 - Export as **PDF**, not `.docx`, unless the application specifically requests otherwise, to preserve formatting across systems.
 - Name the file professionally: `FirstName-LastName-Security-Resume.pdf`, not `resume_final_v3_USE_THIS.pdf`.
 
+:::ai Use AI safely here
+AI assistants are useful for tightening bullet points, matching keywords to a job description and spotting weak phrasing. Use them honestly:
+
+- **Never let AI add skills, certifications or results you don't have.** Interviewers will ask about every line.
+- **Make it sound like you.** Generic AI wording is easy to spot; edit the output into your own voice.
+- **Remove personal details** such as phone number and address before pasting your resume into a public tool.
+
+Try: *"Here's a job description and my resume. List which requirements my resume doesn't show evidence for. Don't invent anything."* Learn the basics in [AI for Everyone](#/lesson/26-ai-for-everyone).
+:::
+
 ## 🧪 Hands-on lab — build (or rebuild) your resume
 
 1. List every project, lab, CTF, and piece of relevant experience you have — even small ones — in a single brain-dump document, without worrying about formatting yet.

@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Broken Authentication &amp; JWT Attacks</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#common-authentication-failures">Common authentication failures</a></li><li><a href="#jwt-crash-course">JWT crash course</a></li><li><a href="#high-impact-jwt-attacks">High-impact JWT attacks</a></li><li><a href="#a-worked-example-end-to-end">A worked example, end to end</a></li><li><a href="#practical-checklist">Practical checklist</a></li><li><a href="#defenses">Defenses</a></li><li><a href="#hands-on-lab-attack-a-jwt">🧪 Hands-on lab — attack a JWT</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Authentication in APIs usually means tokens — most commonly JWTs. When token handling is weak, an attacker can become any user, including an admin, without ever guessing a password.</p>
-<p>:::</p>
+<p>JWTs are signed, not encrypted. Anyone can Base64-decode the payload and read it — the signature only stops <em>tampering</em>, not <em>reading</em>. Never put a password, secret, or anything sensitive inside a JWT payload, even a token you fully control.</p>
 <h2 id="common-authentication-failures">Common authentication failures</h2>
 <ul>
 <li>No rate limiting on login or password-reset endpoints</li>
@@ -225,8 +225,7 @@ Attacker forges:</p>
 <li>If RS256, test algorithm confusion.</li>
 <li>Look for sensitive data in the payload (it is only Base64, not encrypted).</li>
 </ol>
-<p>:::lab
-Use the JWT tool in KashSec (<code>#/tools/jwt</code>) to decode tokens you capture in labs. Then try the PortSwigger JWT labs.</p>
+<p>Use the JWT tool in KashSec (<code>#/tools/jwt</code>) to decode tokens you capture in labs. Then try the PortSwigger JWT labs.</p>
 <h2 id="defenses">Defenses</h2>
 <ul>
 <li>Always verify the signature with a strict allow-list of algorithms — reject anything not on that list, including <code>none</code>, explicitly.</li>
@@ -235,19 +234,23 @@ Use the JWT tool in KashSec (<code>#/tools/jwt</code>) to decode tokens you capt
 <li>Never put secrets or passwords in the payload.</li>
 <li>Invalidate tokens on logout / password change when possible — a short-lived access token plus a server-side check on the refresh token is the common practical answer to "how do I revoke a JWT."</li>
 </ul>
-<p>:::</p>
+<p>"We use JWTs so we don't need session state" is a common but dangerous oversimplification. True stateless JWTs cannot be revoked before they expire — which is exactly why most production systems keep the access-token lifetime very short (minutes) and put revocation logic on the longer-lived refresh token instead.</p>
 <h2 id="hands-on-lab-attack-a-jwt">🧪 Hands-on lab — attack a JWT</h2>
 <ol>
-<li>Use the KashSec JWT tool (<code>#/tools/jwt</code>) or jwt.io to decode a sample JWT and identify its algorithm and claims.</li>
-<li>Try constructing an <code>alg:none</code> version of the token by hand: same header (with <code>alg</code> changed to <code>none</code>) and payload, base64url-encoded, with an empty signature section.</li>
-<li>If you have access to a lab environment with a known weak secret, use a tool like <code>hashcat</code> or <code>jwt_tool</code> to attempt to crack it, then forge a token with elevated claims.</li>
-<li>Complete at least two of the PortSwigger JWT attack labs linked below, which walk through algorithm confusion and <code>kid</code> injection in a safe, legal environment.</li>
-</ol>
-<p>:::challenge Test yourself</p>
-<ol>
-<li>Why is "the payload is Base64-encoded" not a security control, and what should never go inside a JWT payload as a result?</li>
-<li>Explain algorithm confusion (RS256 → HS256) in your own words — why does the public key being public matter here?</li>
-<li>A team says "we don't need to check token expiry server-side, the client won't send an expired token." What's wrong with trusting that?</li>
+<li><p>Use the KashSec JWT tool (<code>#/tools/jwt</code>) or jwt.io to decode a sample JWT and identify its algorithm and claims.</p>
+</li>
+<li><p>Try constructing an <code>alg:none</code> version of the token by hand: same header (with <code>alg</code> changed to <code>none</code>) and payload, base64url-encoded, with an empty signature section.</p>
+</li>
+<li><p>If you have access to a lab environment with a known weak secret, use a tool like <code>hashcat</code> or <code>jwt_tool</code> to attempt to crack it, then forge a token with elevated claims.</p>
+</li>
+<li><p>Complete at least two of the PortSwigger JWT attack labs linked below, which walk through algorithm confusion and <code>kid</code> injection in a safe, legal environment.</p>
+</li>
+<li><p>Why is "the payload is Base64-encoded" not a security control, and what should never go inside a JWT payload as a result?</p>
+</li>
+<li><p>Explain algorithm confusion (RS256 → HS256) in your own words — why does the public key being public matter here?</p>
+</li>
+<li><p>A team says "we don't need to check token expiry server-side, the client won't send an expired token." What's wrong with trusting that?</p>
+</li>
 </ol>
 <h2 id="key-terms">Key terms</h2>
 <ul>

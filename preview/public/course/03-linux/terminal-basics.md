@@ -156,6 +156,15 @@ You'll redirect these in the next lesson to build pipelines. For now, know they 
 
 Memorise these five: **Ctrl+C, Ctrl+L, Ctrl+A, Ctrl+E, Ctrl+R**. They're used constantly.
 
+:::ai Use AI safely here
+An AI assistant is a good tutor for the terminal: paste a command you found online and ask *"Explain each part of this command and what could go wrong. Don't suggest running it."* Two rules keep you safe:
+
+- **Never paste-and-run.** AI can invent flags or mix up `rm` options. Check the explanation against `man` or `--help` before you press Enter, especially for anything with `sudo`, `rm`, `chmod` or `curl … | bash`.
+- **Don't share secrets.** Strip passwords, keys and private hostnames out of terminal output before you paste it.
+
+New to AI? Start with [Why AI makes mistakes](#/lesson/26-ai-for-everyone/why-ai-makes-mistakes) and [Using AI safely](#/lesson/26-ai-for-everyone/using-ai-safely).
+:::
+
 ## 🧪 Lab — Warm up in the terminal
 
 Open a terminal in Kali and run each of these. Read what happens.

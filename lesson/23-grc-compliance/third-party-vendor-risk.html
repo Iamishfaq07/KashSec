@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Third-Party &amp; Vendor Risk</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#why-vendors-are-the-weak-link">Why vendors are the weak link</a></li><li><a href="#the-vendor-risk-lifecycle">The vendor risk lifecycle</a></li><li><a href="#tiering-vendors-by-risk">Tiering vendors by risk</a></li><li><a href="#what-a-vendor-security-questionnaire-actually-asks">What a vendor security questionnaire actually asks</a></li><li><a href="#the-fourth-party-problem">The fourth-party problem</a></li><li><a href="#where-this-connects-back-to-the-technical-paths">Where this connects back to the technical paths</a></li><li><a href="#hands-on-lab-tier-and-assess-a-vendor">🧪 Hands-on lab — tier and assess a vendor</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Some of the most damaging breaches in history didn't start inside the victim company at all — they started with a vendor. Target (2013), SolarWinds (2020), and countless smaller incidents all trace back to third-party risk.</p>
-<p>:::</p>
+<p>Vendor risk isn't just about vendors who touch your data directly. A vendor whose <em>software</em> you install (like SolarWinds' Orion) can compromise you even with zero data access, just by shipping malicious updates.</p>
 <h2 id="why-vendors-are-the-weak-link">Why vendors are the weak link</h2>
 <p>Your organisation might have a mature security program — but if you give a vendor access to your data, your network, or your customers' data, your security posture is now only as strong as <em>theirs</em>. Attackers know this and specifically target smaller, less-secured vendors as a way into larger, better-defended targets.</p>
 <h3>The Target breach, briefly</h3>
@@ -153,8 +153,7 @@
 <li><strong>Ongoing monitoring</strong> — periodic reassessment; don't just check once and forget. Security ratings services (BitSight, SecurityScorecard) give an outside-in continuous view.</li>
 <li><strong>Offboarding</strong> — revoke access promptly when the relationship ends. Forgotten vendor access is a classic audit finding.</li>
 </ol>
-<p>:::warn
-Stage 4 (ongoing monitoring) is the one organisations skip most often, because it's the least urgent-feeling step. A vendor assessed as low-risk at onboarding two years ago may have since suffered a breach, changed ownership, or quietly outsourced their infrastructure to a provider you've never vetted. "We checked them once" is not the same as "we know their current risk."</p>
+<p>Stage 4 (ongoing monitoring) is the one organisations skip most often, because it's the least urgent-feeling step. A vendor assessed as low-risk at onboarding two years ago may have since suffered a breach, changed ownership, or quietly outsourced their infrastructure to a provider you've never vetted. "We checked them once" is not the same as "we know their current risk."</p>
 <h2 id="tiering-vendors-by-risk">Tiering vendors by risk</h2>
 <p>Not every vendor deserves the same scrutiny — the office snack delivery service doesn't need the same review as your cloud hosting provider. A simple tiering model:</p>
 <ul>

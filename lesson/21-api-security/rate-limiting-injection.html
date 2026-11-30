@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Rate Limiting, Injection &amp; Resource Abuse</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#rate-limiting-resource-consumption">Rate limiting &amp; resource consumption</a></li><li><a href="#injection-in-apis">Injection in APIs</a></li><li><a href="#a-worked-example-an-unrated-pdf-export-endpoint">A worked example: an unrated PDF export endpoint</a></li><li><a href="#business-logic-flow-abuse">Business logic &amp; flow abuse</a></li><li><a href="#testing-checklist">Testing checklist</a></li><li><a href="#hands-on-lab-probe-limits-and-flows">🧪 Hands-on lab — probe limits and flows</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Even a correctly authorized API can be abused if it has no limits or if it trusts input too much. Authorization answers "should this specific request succeed," but says nothing about "what happens if this exact same, individually-valid request arrives ten thousand times a second."</p>
-<p>:::</p>
+<p>A useful habit: for every endpoint, ask "what's the most expensive legitimate use of this, and what stops someone from triggering that expensive path over and over?" If the answer is "nothing," you've found a resource-consumption risk before you've even looked for a bug.</p>
 <h2 id="rate-limiting-resource-consumption">Rate limiting &amp; resource consumption</h2>
 <p>Without rate limits, an attacker can:</p>
 <ul>
@@ -224,8 +224,7 @@
 <li>Redis, databases, or other services on the internal network</li>
 </ul>
 <p><strong>Defenses:</strong> allow-list of domains/schemes, block private IP ranges, use a separate network for outbound fetches, never return the full response body of the fetched resource to the client.</p>
-<p>:::danger
-A common SSRF bypass is DNS rebinding or redirect chains: the URL passes an initial allow-list check (it resolves to a public IP at validation time), but by the time the server actually fetches it, DNS has been changed to point at an internal address, or the target server issues a redirect to an internal URL. Validate at fetch time, not just at input time, and don't blindly follow redirects.</p>
+<p>A common SSRF bypass is DNS rebinding or redirect chains: the URL passes an initial allow-list check (it resolves to a public IP at validation time), but by the time the server actually fetches it, DNS has been changed to point at an internal address, or the target server issues a redirect to an internal URL. Validate at fetch time, not just at input time, and don't blindly follow redirects.</p>
 <h2 id="a-worked-example-an-unrated-pdf-export-endpoint">A worked example: an unrated PDF export endpoint</h2>
 <p>An internal reporting tool exposes <code>POST /api/v1/reports/export</code>, which accepts a date range and renders a PDF server-side — a CPU- and memory-heavy operation involving a headless browser. There's no rate limit, because "who would call this a thousand times?" A script sends 50 concurrent requests for the largest possible date range. Each one spins up a headless browser instance server-side. Within seconds, the service runs out of memory and every other endpoint on the same host — including the login page — becomes unresponsive. No vulnerability was exploited in the traditional sense; the feature worked exactly as designed, just without any budget on how often it could be triggered.</p>
 <h2 id="business-logic-flow-abuse">Business logic &amp; flow abuse</h2>

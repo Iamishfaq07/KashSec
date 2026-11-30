@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Metrics That Matter</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#bad-metrics-common-traps">Bad metrics (common traps)</a></li><li><a href="#a-concrete-example-of-a-metric-backfiring">A concrete example of a metric backfiring</a></li><li><a href="#better-metrics">Better metrics</a></li><li><a href="#how-to-use-metrics">How to use metrics</a></li><li><a href="#hands-on-lab-design-a-5-metric-dashboard">🧪 Hands-on lab — design a 5-metric dashboard</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>If you cannot measure it, you cannot improve it — and you cannot defend your budget. The metrics you choose don't just report on your program, they <em>shape</em> it: whatever you measure is what your team will optimize for, even when that's not what you meant.</p>
-<p>:::</p>
+<p>Before picking a single metric, ask: "if a team wanted to make this number look good without actually getting more secure, could they?" If yes, you've found a bad metric.</p>
 <h2 id="bad-metrics-common-traps">Bad metrics (common traps)</h2>
 <ul>
 <li><strong>Raw vulnerability counts</strong> — incentivizes hiding or gaming. A team that stops scanning entirely has zero open vulnerabilities. That is not the outcome you want, but it's exactly what this metric rewards.</li>
@@ -187,8 +187,7 @@
 <li>Mean (or median) time to remediate critical findings</li>
 <li>Arrival rate vs closure rate of high-severity issues — if arrivals consistently outpace closures, the backlog is growing no matter how busy everyone looks</li>
 </ul>
-<p>:::warn
-Watch median, not just mean, for remediation time. One 400-day-old finding that nobody owns will drag a mean upward and hide the fact that most findings actually get fixed quickly. Report both, or report median alone if you can only pick one.</p>
+<p>Watch median, not just mean, for remediation time. One 400-day-old finding that nobody owns will drag a mean upward and hide the fact that most findings actually get fixed quickly. Report both, or report median alone if you can only pick one.</p>
 <h3>Outcomes</h3>
 <ul>
 <li>Serious vulnerabilities found in production / by external researchers (<strong>escape rate</strong>) — this is the metric that most honestly answers "is our program working," because it measures what actually got past every earlier control</li>
@@ -208,21 +207,26 @@ Watch median, not just mean, for remediation time. One 400-day-old finding that 
 <li><strong>Pair every metric with an action</strong> — "this number is high, therefore we will…". A metric with no attached decision is trivia, not management.</li>
 <li><strong>Avoid weaponising metrics against teams</strong> — use them to prioritise support and investment, not to rank-and-shame. Teams that feel punished by a metric will learn to hide from it rather than improve against it.</li>
 </ol>
-<p>:::</p>
+<p>A simple executive slide: "Critical vulnerabilities older than 30 days: 12 → 3 in the last quarter. Coverage of SCA: 40% → 95%." That story gets budget. Nobody in an executive review wants to see a table of 200 raw finding IDs.</p>
 <h2 id="hands-on-lab-design-a-5-metric-dashboard">🧪 Hands-on lab — design a 5-metric dashboard</h2>
 <p>Pick a real or hypothetical organization (your workplace, a personal project portfolio, or a scenario you invent).</p>
 <ol>
-<li>List every security metric you could plausibly collect for it — aim for at least 10.</li>
-<li>For each one, apply the Goodhart's Law test from above: could a team game it without getting more secure? Cross off any that fail.</li>
-<li>From what's left, pick exactly 5 that together cover coverage, backlog health, and outcomes — don't pick 5 that are all backlog metrics.</li>
-<li>For each of your 5, write the one sentence of "therefore we will..." that a bad number would trigger.</li>
-<li>Sketch (in words or a rough table) what the trend line for each metric would look like after a <em>good</em> quarter versus a <em>bad</em> quarter.</li>
-</ol>
-<p>:::challenge Test yourself</p>
-<ol>
-<li>Your CISO wants a single number that summarizes "how secure are we." Why is this a dangerous request, and what would you offer instead?</li>
-<li>A team's "time to remediate" metric improved dramatically overnight. List two explanations that mean real progress and two that mean the metric is being gamed.</li>
-<li>Explain escape rate in one sentence, and explain why it's harder to game than most other AppSec metrics.</li>
+<li><p>List every security metric you could plausibly collect for it — aim for at least 10.</p>
+</li>
+<li><p>For each one, apply the Goodhart's Law test from above: could a team game it without getting more secure? Cross off any that fail.</p>
+</li>
+<li><p>From what's left, pick exactly 5 that together cover coverage, backlog health, and outcomes — don't pick 5 that are all backlog metrics.</p>
+</li>
+<li><p>For each of your 5, write the one sentence of "therefore we will..." that a bad number would trigger.</p>
+</li>
+<li><p>Sketch (in words or a rough table) what the trend line for each metric would look like after a <em>good</em> quarter versus a <em>bad</em> quarter.</p>
+</li>
+<li><p>Your CISO wants a single number that summarizes "how secure are we." Why is this a dangerous request, and what would you offer instead?</p>
+</li>
+<li><p>A team's "time to remediate" metric improved dramatically overnight. List two explanations that mean real progress and two that mean the metric is being gamed.</p>
+</li>
+<li><p>Explain escape rate in one sentence, and explain why it's harder to game than most other AppSec metrics.</p>
+</li>
 </ol>
 <h2 id="key-terms">Key terms</h2>
 <ul>

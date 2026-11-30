@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>How to actually test APIs</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#1-discover-the-attack-surface">1. Discover the attack surface</a></li><li><a href="#2-map-authentication">2. Map authentication</a></li><li><a href="#3-core-test-cases-do-these-on-every-interesting-endpoint">3. Core test cases (do these on every interesting endpoint)</a></li><li><a href="#4-tooling-that-actually-helps">4. Tooling that actually helps</a></li><li><a href="#5-a-practical-workflow-for-a-new-target">5. A practical workflow for a new target</a></li><li><a href="#a-worked-example-applying-the-workflow">A worked example: applying the workflow</a></li><li><a href="#6-reporting-tips">6. Reporting tips</a></li><li><a href="#hands-on-lab-full-workflow-on-a-vulnerable-api">🧪 Hands-on lab — full workflow on a vulnerable API</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Theory is useless without a practical testing workflow. Here's a battle-tested approach you can use on real targets (bug bounty, pentests, or your own apps) — it pulls together every vulnerability class covered earlier in this path into one repeatable process.</p>
-<p>:::</p>
+<p>The best API testers don't memorize a hundred payloads — they run the same small set of questions (who's allowed, what fields, what limits, what happens on error) against every single endpoint, methodically. Consistency beats cleverness here.</p>
 <h2 id="1-discover-the-attack-surface">1. Discover the attack surface</h2>
 <ul>
 <li><strong>Official documentation</strong> — OpenAPI/Swagger, Postman collections, GraphQL introspection</li>
@@ -241,8 +241,7 @@
 <li>For every finding, write a mini-report following the four bullet points in the reporting tips section.</li>
 <li>Compare your finding count and categories against the OWASP API Top 10 list from earlier — how many categories did you personally trigger?</li>
 </ol>
-<p>:::lab
-Pick a deliberately vulnerable API lab (crAPI, vAPI, Damn Vulnerable GraphQL Application, or PortSwigger's API labs). Work through the core test cases above and write a short report for at least one BOLA finding.</p>
+<p>Pick a deliberately vulnerable API lab (crAPI, vAPI, Damn Vulnerable GraphQL Application, or PortSwigger's API labs). Work through the core test cases above and write a short report for at least one BOLA finding.</p>
 <ol>
 <li>Why does creating two accounts before you start testing matter more for APIs than for a typical single-user web app test?</li>
 <li>In the worked example above, which finding would you report first, and why — rank by likely impact.</li>

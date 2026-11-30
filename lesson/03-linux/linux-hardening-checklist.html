@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>A Practical Linux Hardening Checklist</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-checklist">The checklist</a></li><li><a href="#automating-the-checklist-don-t-rely-on-memory-alone">Automating the checklist: don't rely on memory alone</a></li><li><a href="#why-order-matters-here">Why order matters here</a></li><li><a href="#hands-on-lab-run-the-checklist-on-your-own-vm">🧪 Hands-on lab — run the checklist on your own VM</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>You've now covered users and permissions, package management, SSH, cron, logging, and firewalls. This lesson pulls all of it together into a single, practical checklist — the Linux-side counterpart to Path 07's "Securing a Windows Machine" lesson.</p>
-<p>:::</p>
+<p>Nothing in this checklist is new information — every single item traces back to a specific lesson earlier in this path. The value here is having it all in one place, in a sensible order, the way you'd actually work through it on a real system.</p>
 <h2 id="the-checklist">The checklist</h2>
 <ol>
 <li><strong>Keep packages updated</strong> — <code>apt update &amp;&amp; apt upgrade</code> (or your distro's equivalent) on a regular schedule, from the package-management lesson</li>
@@ -160,8 +160,7 @@
 </code></pre></div>
 <h2 id="why-order-matters-here">Why order matters here</h2>
 <p>Notice the checklist's sequence isn't arbitrary: updates and account hygiene come first (foundational, low-risk to change), SSH and firewall hardening come next (higher-impact, needs care not to lock yourself out), and auditing/review steps come last (checking your own work). Working through hardening in a sensible order — rather than randomly — reduces the chance of a mistake locking you out or breaking something mid-process.</p>
-<p>:::challenge Test yourself
-Why does this lesson recommend confirming SSH key-based authentication actually works <em>before</em> disabling password authentication entirely, rather than doing both steps simultaneously?</p>
+<p>Why does this lesson recommend confirming SSH key-based authentication actually works <em>before</em> disabling password authentication entirely, rather than doing both steps simultaneously?</p>
 <details><summary>Show answer</summary>If key-based authentication isn't actually configured correctly — a public key not properly installed, incorrect file permissions on the <code>.ssh</code> directory — and password authentication gets disabled at the same time, you can end up completely locked out of the machine with no working authentication method left at all, especially painful on a remote server with no console access. The safe sequence is: set up and thoroughly test key-based login first, confirm it genuinely works from a fresh connection, and only then disable password authentication as a separate, deliberate follow-up step — directly applying the same "verify before you cut off your own access" caution the firewall-basics lesson gave for enabling default-deny remotely.</details><h2 id="hands-on-lab-run-the-checklist-on-your-own-vm">🧪 Hands-on lab — run the checklist on your own VM</h2>
 <p>Using the Kali or Ubuntu VM from earlier in this path, work through this lesson's ten-item checklist one item at a time, noting what you find at each step. If Lynis is available in your distro's repositories, install it and compare its automated findings against your own manual review.</p>
 <h2 id="key-terms">Key terms</h2>

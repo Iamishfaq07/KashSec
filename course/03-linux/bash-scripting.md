@@ -203,6 +203,16 @@ Following even half of these makes your scripts vastly more robust — and ident
 
 Bash is perfect for glue and quick automation. When your script grows past ~100 lines, has complex data structures, or needs proper testing — switch to **Python** (that's Path 04). The rule of thumb: *if it needs a data structure more complex than "list of strings," reach for Python.*
 
+:::ai Use AI safely here
+AI assistants write Bash quickly, which makes it easy to run a script you don't understand. Use them to **explain and review**, not to replace learning:
+
+- Ask *"Review this script for bugs and unsafe patterns: unquoted variables, missing `set -euo pipefail`, unsafe `rm` paths."* Then fix it yourself.
+- Before running any AI-written script, read every line, test it in a snapshot or throwaway VM, and run [ShellCheck](https://www.shellcheck.net/) on it.
+- Port sweeps and recon scripts are only legal on systems you own or are authorised to test, whoever wrote the code.
+
+See [Fixing bad answers](#/lesson/26-ai-for-everyone/fixing-bad-answers) for how to push back when the AI's code is wrong.
+:::
+
 ## 🧪 Lab — A recon skeleton
 
 Build this script — you'll extend it in Paths 14 and 10:

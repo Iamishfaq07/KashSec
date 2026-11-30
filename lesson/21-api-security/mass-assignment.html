@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Mass Assignment &amp; Excessive Data Exposure</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#mass-assignment">Mass Assignment</a></li><li><a href="#excessive-data-exposure">Excessive Data Exposure</a></li><li><a href="#quick-testing-tips">Quick testing tips</a></li><li><a href="#hands-on-lab-hunt-both-bugs-in-one-flow">🧪 Hands-on lab — hunt both bugs in one flow</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Two related (and extremely common) problems that appear when APIs accept or return more than they should. Together they make up OWASP's API3 category — "broken object property level authorization" — because both are, at heart, a missing check on which <em>fields</em> a caller is allowed to touch, rather than which <em>object</em>.</p>
-<p>:::</p>
+<p>Think of it as two directions of the same mistake: mass assignment is "the server accepted more than it should have," excessive data exposure is "the server returned more than it should have." Same missing discipline, opposite direction of data flow.</p>
 <h2 id="mass-assignment">Mass Assignment</h2>
 <p><strong>Definition:</strong> The API automatically binds client-supplied fields to internal objects without an allow-list, letting an attacker set properties they should never control.</p>
 <h3>Classic example</h3>
@@ -198,8 +198,7 @@
 <li>Never return password hashes, tokens, internal flags, or PII that isn't required</li>
 <li>Review every new field added to a response</li>
 </ul>
-<p>:::warn
-"We'll filter it on the client" is the single most common excuse behind excessive data exposure, and it fails every time someone bypasses the client entirely — which any attacker with Burp or curl does as a matter of routine. If a field shouldn't be visible, it shouldn't be sent.</p>
+<p>"We'll filter it on the client" is the single most common excuse behind excessive data exposure, and it fails every time someone bypasses the client entirely — which any attacker with Burp or curl does as a matter of routine. If a field shouldn't be visible, it shouldn't be sent.</p>
 <h2 id="quick-testing-tips">Quick testing tips</h2>
 <p><strong>Mass assignment:</strong></p>
 <ul>

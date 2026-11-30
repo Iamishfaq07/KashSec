@@ -140,9 +140,8 @@
       
       <div class="md" id="content"><article><h1>API Security Capstone Lab</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#recommended-targets-legal-free">Recommended targets (legal &amp; free)</a></li><li><a href="#suggested-methodology">Suggested methodology</a></li><li><a href="#a-worked-example-against-crapi">A worked example against crAPI</a></li><li><a href="#deliverable">Deliverable</a></li><li><a href="#extended-hands-on-lab-full-capstone-run">🧪 Extended hands-on lab — full capstone run</a></li><li><a href="#stretch-goals">Stretch goals</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>This lab pulls together everything from the path. You will systematically test an API using the techniques you have learned — BOLA, BFLA, JWT attacks, mass assignment, excessive data exposure, GraphQL risks, rate limiting, and business logic abuse — against a real, deliberately vulnerable target.</p>
-<p>:::</p>
-<p>:::tip
-Resist the urge to jump straight to the "interesting" endpoints. Run the full methodology below against <em>every</em> endpoint you find, even boring ones — some of the best findings in real assessments come from the endpoint everyone assumed was too minor to matter.</p>
+<p><strong>Goal</strong>: Find and document at least three distinct API issues (BOLA, auth weakness, excess data, mass assignment, missing rate limit, etc.).</p>
+<p>Resist the urge to jump straight to the "interesting" endpoints. Run the full methodology below against <em>every</em> endpoint you find, even boring ones — some of the best findings in real assessments come from the endpoint everyone assumed was too minor to matter.</p>
 <h2 id="recommended-targets-legal-free">Recommended targets (legal &amp; free)</h2>
 <ul>
 <li><a href="https://github.com/OWASP/crAPI">crAPI</a> — intentionally vulnerable API from OWASP</li>

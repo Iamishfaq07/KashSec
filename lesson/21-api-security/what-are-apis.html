@@ -141,7 +141,7 @@
       <div class="md" id="content"><article><h1>What are APIs and why do they matter for security?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-simple-picture">The simple picture</a></li><li><a href="#why-apis-are-different-and-often-more-dangerous">Why APIs are different (and often more dangerous)</a></li><li><a href="#core-terms-you-ll-see-everywhere">Core terms you'll see everywhere</a></li><li><a href="#the-security-mindset-for-apis">The security mindset for APIs</a></li><li><a href="#worked-example-reading-a-request-response-pair">Worked example: reading a request/response pair</a></li><li><a href="#hands-on-lab-map-an-api-from-its-traffic">🧪 Hands-on lab — map an API from its traffic</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>APIs (Application Programming Interfaces) are how modern software talks to other software. When your phone app shows your bank balance, when a website loads comments, when one microservice asks another for user data — an API is doing the work.</p>
 <p>In 2026, <strong>most of the attack surface of a modern application is its APIs</strong>, not the classic HTML forms of the 2000s.</p>
-<p>:::</p>
+<p>Every API call you'll ever analyze answers the same three questions: who is asking, what are they asking for, and should they be allowed to have it? Almost every API vulnerability in this path is a broken answer to one of those three.</p>
 <h2 id="the-simple-picture">The simple picture</h2>
 <p>Think of a restaurant:</p>
 <ul>
@@ -183,8 +183,7 @@
 <li><strong>Authorization is frequently incomplete</strong> (the classic BOLA/IDOR problem, covered fully two lessons from now).</li>
 <li><strong>They are everywhere</strong> — mobile apps, SPAs, microservices, third-party integrations, IoT devices. Every one of these is a separate client hitting the same API, and the API has to defend itself against all of them equally, including the ones its developers never anticipated.</li>
 </ol>
-<p>:::warn
-Response over-exposure is one of the easiest API bugs to miss during development, because the developer testing the feature only ever looks at what the <em>UI displays</em> — not at the raw JSON the server actually sent. Always inspect the full response body, not just what renders on screen.</p>
+<p>Response over-exposure is one of the easiest API bugs to miss during development, because the developer testing the feature only ever looks at what the <em>UI displays</em> — not at the raw JSON the server actually sent. Always inspect the full response body, not just what renders on screen.</p>
 <h2 id="core-terms-you-ll-see-everywhere">Core terms you'll see everywhere</h2>
 <ul>
 <li><strong>Endpoint</strong> — a specific URL + method combination (e.g. <code>GET /api/v1/users/42</code>)</li>

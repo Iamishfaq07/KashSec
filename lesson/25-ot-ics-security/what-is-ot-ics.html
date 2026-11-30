@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>What is OT/ICS Security?</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#it-vs-ot-not-the-same-problem-wearing-a-different-hat">IT vs. OT: not the same problem wearing a different hat</a></li><li><a href="#why-ot-security-lagged-behind-it-security">Why OT security lagged behind IT security</a></li><li><a href="#the-vocabulary-you-ll-need">The vocabulary you'll need</a></li><li><a href="#a-concrete-example-of-the-stakes">A concrete example of the stakes</a></li><li><a href="#where-this-path-is-going">Where this path is going</a></li><li><a href="#hands-on-lab-reframe-an-it-incident-as-an-ot-incident">🧪 Hands-on lab — reframe an IT incident as an OT incident</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Everything else in this course has, implicitly, been about IT — information technology, the systems that process and move data. <strong>OT (Operational Technology)</strong> is a different world entirely: the systems that directly control physical processes — a power grid's circuit breakers, a water treatment plant's chemical dosing pumps, a factory's robotic arms, a pipeline's pressure valves. When OT security fails, the consequence isn't a data breach. It's a blackout, a contaminated water supply, or a physical explosion.</p>
-<p>:::</p>
+<p>The single sentence that reframes everything in this path: <strong>in IT, the worst case is usually data loss or downtime. In OT, the worst case is a person getting hurt, or a city losing power.</strong> Every security trade-off in this field gets weighed against that difference.</p>
 <h2 id="it-vs-ot-not-the-same-problem-wearing-a-different-hat">IT vs. OT: not the same problem wearing a different hat</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
 <thead>
@@ -190,8 +190,7 @@
 <li><strong>"It's air-gapped" was a comforting assumption that stopped being true years ago.</strong> Modern OT environments increasingly connect to IT networks for monitoring, remote support, and business reporting — the gap most organizations believe still exists usually has more bridges across it than anyone realizes.</li>
 <li><strong>The people who understand the physical process (control engineers) and the people who understand security (IT/security teams) have historically been different teams, with different vocabularies, reporting up different chains.</strong></li>
 </ul>
-<p>:::warn
-"Our OT network is air-gapped, so we don't need to worry about this" is one of the most common and most dangerous assumptions in this field. Real-world incidents have repeatedly traced back to a "temporary" remote-access connection, a contractor's laptop plugged in for maintenance, or a USB drive — any of which quietly bridges a gap everyone assumed was absolute.</p>
+<p>"Our OT network is air-gapped, so we don't need to worry about this" is one of the most common and most dangerous assumptions in this field. Real-world incidents have repeatedly traced back to a "temporary" remote-access connection, a contractor's laptop plugged in for maintenance, or a USB drive — any of which quietly bridges a gap everyone assumed was absolute.</p>
 <h2 id="the-vocabulary-you-ll-need">The vocabulary you'll need</h2>
 <ul>
 <li><strong>ICS (Industrial Control Systems)</strong> — the umbrella term for systems that monitor and control physical processes</li>

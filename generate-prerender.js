@@ -437,7 +437,7 @@ for (const p of PATHS) {
     // Strip our custom :::callouts / ???refs / ~~~svg so marked doesn't
     // mangle them; they're stylistic only, prerender content is for bots.
     let clean = md
-      .replace(/^:::\w+(?:\s+.+?)?\n([\s\S]*?)\n:::$/gm, (_, body) => body)
+      .replace(/^:::\w+(?:[ \t]+.+?)?[ \t]*\n([\s\S]*?)\n:::$/gm, (_, body) => body)
       .replace(/^\?{3}\s*refs\s*\n([\s\S]*?)\n\?{3}$/gm, (_, body) => '\n### References\n' + body)
       .replace(/^~{3}svg(?:\s+(.+?))?\n[\s\S]*?\n~{3}$/gm, (_, cap) => cap ? `\n*[${cap}]*\n` : '')
       .replace(/^```mermaid\n[\s\S]*?\n```$/gm, '');

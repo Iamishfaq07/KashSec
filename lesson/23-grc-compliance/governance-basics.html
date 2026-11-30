@@ -140,7 +140,7 @@
       
       <div class="md" id="content"><article><h1>Security Governance Basics</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#what-governance-actually-covers">What governance actually covers</a></li><li><a href="#the-governance-hierarchy">The governance hierarchy</a></li><li><a href="#who-s-actually-in-the-room">Who's actually in the room</a></li><li><a href="#a-governance-red-flag-worth-knowing">A governance red flag worth knowing</a></li><li><a href="#why-this-matters-even-if-you-re-not-in-grc">Why this matters even if you're not &quot;in GRC&quot;</a></li><li><a href="#hands-on-lab-build-a-policy-hierarchy">🧪 Hands-on lab — build a policy hierarchy</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
 <p>Governance is the "who decides, and how" layer of security. Without it, even good technical controls drift — nobody owns keeping them alive, and the moment the person who built a control leaves, so does the institutional knowledge of why it exists.</p>
-<p>:::</p>
+<p>A useful test for whether governance is real: pick any security control at random and ask "who would notice if this silently broke, and how long would it take them to find out?" If the honest answer is "nobody, probably never," governance has a gap.</p>
 <h2 id="what-governance-actually-covers">What governance actually covers</h2>
 <ul>
 <li><strong>Ownership</strong> — who is accountable for security outcomes? (Often a CISO, but in smaller companies it might be a single engineering lead wearing many hats.)</li>
@@ -148,8 +148,7 @@
 <li><strong>Structure</strong> — committees, review boards, and reporting lines that make sure security decisions get made and don't just live in one person's head.</li>
 <li><strong>Oversight</strong> — how leadership (and sometimes the board) gets visibility into security posture and risk.</li>
 </ul>
-<p>:::warn
-A policy that exists only as a PDF nobody reads isn't governance — it's paperwork. Real governance means the policy is followed, reviewed, and enforced. Auditors are increasingly good at spotting the difference: ask for the last three access-review tickets, not just the access-review policy document.</p>
+<p>A policy that exists only as a PDF nobody reads isn't governance — it's paperwork. Real governance means the policy is followed, reviewed, and enforced. Auditors are increasingly good at spotting the difference: ask for the last three access-review tickets, not just the access-review policy document.</p>
 <h2 id="the-governance-hierarchy">The governance hierarchy</h2>
 <p>Most mature security programs have a layered structure:</p>
 <ol>
