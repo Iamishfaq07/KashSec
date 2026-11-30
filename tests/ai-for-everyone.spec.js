@@ -35,6 +35,16 @@ const PATH = "26-ai-for-everyone";
   const done = id => p.evaluate(id => !!STATE.labsCompleted[id], id);
   const open = async route => { await p.goto(`${BASE}/index.html#/${route}`); await p.waitForSelector("h1"); };
 
+  console.log("Promotion");
+  await open("");
+  assert(await p.locator('#navLinks > a.nav-ai[href="/lesson/26-ai-for-everyone/"]').count() === 1, "Learn AI sits in the top bar");
+  assert(await p.locator('.home-ai-promo[href="#/lesson/26-ai-for-everyone"]').count() === 1, "home page promotes the path");
+  await p.click(".home-ai-promo");
+  await p.waitForFunction(() => activeRoute() === "#/lesson/26-ai-for-everyone");
+  assert(await p.locator("#navLinks a.nav-ai.active").count() === 1, "Learn AI is marked active on the path");
+  await open("resources");
+  assert(await p.locator("#res-learnai .rh-card").count() >= 10, "resources hub lists official AI courses");
+
   console.log("Path and lessons");
   await open(`lesson/${PATH}`);
   const subs = await p.evaluate(id => PATHS.find(x => x.id === id).subs.map(s => s.id), PATH);

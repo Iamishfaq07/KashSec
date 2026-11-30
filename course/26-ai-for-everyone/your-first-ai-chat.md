@@ -116,6 +116,20 @@ Do this in Claude or ChatGPT, then tick each item off:
 - **Delete** chats with anything personal you shared by mistake.
 - **Use temporary chats** for one-off questions you don't want saved.
 
+## Learn from the makers: free official courses
+
+The companies that build these assistants publish free courses, and they are the best place to go after this path. This course is designed to work alongside them: we teach the ideas from zero with labs, and their courses show the newest features straight from the source.
+
+| Course | From | Best for | Certificate |
+|---|---|---|---|
+| **AI Fluency: Framework & Foundations** | Anthropic Academy | Everyone: using AI effectively, ethically and safely | Yes, after the final assessment |
+| **AI Fluency for Students** | Anthropic Academy | Students using AI for learning (after the foundations course) | Yes |
+| **Claude 101** and other Claude courses | Anthropic Academy | Getting the most out of Claude; later, Claude Code and the API | Yes, on completion |
+| **OpenAI Academy** courses | OpenAI | Using ChatGPT for study and work | Badges on some courses (not formal certifications) |
+| **Elements of AI** | University of Helsinki | A deeper non-technical look at what AI is | Yes |
+
+All of these are free at the time of writing. Course lists change often, so check the catalogues linked at the bottom of this lesson. Modules on Claude and ChatGPT later in this path point you to the matching official course for each topic.
+
 ## Common beginner mistakes
 
 | Mistake | Better habit |
@@ -148,3 +162,9 @@ The AI misunderstood because your question was unclear. What is the quickest fix
 - **Attachment**: a file or image you upload into the chat.
 - **Follow-up**: a message that steers the previous answer.
 - **Temporary chat**: a chat that isn't saved to your history.
+
+???refs
+- [Anthropic Academy](https://anthropic.skilljar.com/) — Anthropic's free course catalogue: start with Claude 101 and AI Fluency; Claude Code and API courses come later in this path.
+- [OpenAI Academy](https://academy.openai.com/) — OpenAI's free courses and guides on using ChatGPT for study and work (sign in with a ChatGPT account to track progress).
+- [Claude Help Center](https://support.claude.com/) and [ChatGPT Help Center](https://help.openai.com/) — official, current answers on features, plans and settings.
+???

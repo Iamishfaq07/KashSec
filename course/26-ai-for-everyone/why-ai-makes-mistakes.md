@@ -105,3 +105,9 @@ You ask: "Summarise the main findings of the 2019 study proving that goldfish ha
 - **Sycophancy**: an AI's tendency to agree with the user even when the user is wrong.
 - **Verification**: checking a claim against a reliable, independent source.
 - **High-stakes question**: one where a wrong answer could cause real harm or cost.
+
+???refs
+- [Anthropic Academy: AI Fluency, Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) — Anthropic's free course on using AI effectively, ethically and safely, with a certificate after the final assessment.
+- [OpenAI Academy](https://academy.openai.com/) — OpenAI's free courses and guides on using ChatGPT for study and work (sign in with a ChatGPT account to track progress).
+- [AI Fluency for Students (Anthropic Academy)](https://anthropic.skilljar.com/ai-fluency-for-students) — applies AI Fluency to studying, including checking and owning your work. Take the foundations course first.
+???

@@ -510,12 +510,12 @@ const LESSON_HASHES = {
  "25-ot-ics-security/iiot-cloud-convergence": "fb6c3af8c3",
  "25-ot-ics-security/ot-ics-careers-and-certifications": "365e509eb3",
  "25-ot-ics-security/ot-ics-capstone-lab": "e735696b5f",
- "26-ai-for-everyone/what-is-ai": "dba52b17ed",
- "26-ai-for-everyone/how-machines-learn": "ab5ff291c0",
- "26-ai-for-everyone/kinds-of-ai": "960d3b92b2",
- "26-ai-for-everyone/how-chatbots-write": "1648b68ea5",
- "26-ai-for-everyone/tokens-and-context": "4a2dae8f3b",
- "26-ai-for-everyone/why-ai-makes-mistakes": "d3216315e4",
- "26-ai-for-everyone/using-ai-safely": "a055fefcc5",
- "26-ai-for-everyone/your-first-ai-chat": "ea51da282d"
+ "26-ai-for-everyone/what-is-ai": "2305978ed3",
+ "26-ai-for-everyone/how-machines-learn": "370674d9ac",
+ "26-ai-for-everyone/kinds-of-ai": "34c7a7d068",
+ "26-ai-for-everyone/how-chatbots-write": "2d47af2df5",
+ "26-ai-for-everyone/tokens-and-context": "9824cd3810",
+ "26-ai-for-everyone/why-ai-makes-mistakes": "3c465ac47d",
+ "26-ai-for-everyone/using-ai-safely": "91f73263c0",
+ "26-ai-for-everyone/your-first-ai-chat": "883806681c"
 };

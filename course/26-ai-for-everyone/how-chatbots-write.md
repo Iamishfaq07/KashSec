@@ -101,3 +101,9 @@ In one or two sentences, explain to a younger student how a chatbot writes its a
 - **Pre-training**: the first, huge training stage on general text.
 - **Fine-tuning**: extra training on examples of the behaviour you want.
 - **Reasoning / thinking mode**: a model working through steps before answering a hard question.
+
+???refs
+- [Hugging Face LLM Course](https://huggingface.co/learn/llm-course) — a free, more technical course on how language models and tokenizers work, for when you are ready to go deeper.
+- [Claude's Constitution (Anthropic)](https://www.anthropic.com/news/claudes-constitution) — how Anthropic uses a written set of principles to shape Claude's behaviour during training.
+- [Generative AI for Beginners (Microsoft)](https://github.com/microsoft/generative-ai-for-beginners) — a free, open lesson series on generative AI and building with it.
+???

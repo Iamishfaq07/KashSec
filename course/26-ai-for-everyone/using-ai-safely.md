@@ -113,3 +113,9 @@ You get a voice message that sounds exactly like your cousin, saying they lost t
 - **Academic integrity**: using sources and tools honestly and within the rules.
 - **Deepfake**: AI-generated fake video, image or audio of a real person.
 - **Voice cloning**: using AI to imitate a specific person's voice.
+
+???refs
+- [AI Fluency for Students (Anthropic Academy)](https://anthropic.skilljar.com/ai-fluency-for-students) — using AI for learning honestly and responsibly. Take the foundations course first.
+- [Anthropic Privacy Center](https://privacy.anthropic.com/) — how Anthropic handles data from Claude chats, and your choices.
+- [OpenAI Data Controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq) — how to turn off model training on your ChatGPT chats, use temporary chats and export or delete data.
+???

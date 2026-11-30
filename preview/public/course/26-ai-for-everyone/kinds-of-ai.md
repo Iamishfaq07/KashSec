@@ -124,3 +124,9 @@ Is every AI a large language model? Explain using the nesting dolls.
 - **Large language model (LLM)**: a generative AI model trained on huge amounts of text.
 - **Multimodal**: able to work with more than one type of input or output, such as text, images and audio.
 - **AI agent**: an AI that can take actions with tools in a plan-act-check loop.
+
+???refs
+- [AI for Everyone (DeepLearning.AI)](https://www.coursera.org/learn/ai-for-everyone) — Andrew Ng's beginner course on what AI can and cannot do; free to audit on Coursera.
+- [Generative AI for Beginners (Microsoft)](https://github.com/microsoft/generative-ai-for-beginners) — a free, open lesson series on generative AI and building with it.
+- [Elements of AI](https://www.elementsofai.com/) — a free, non-technical introduction to AI from the University of Helsinki and MinnaLearn.
+???

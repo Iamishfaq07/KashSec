@@ -3223,7 +3223,7 @@ function updateActiveNav(){
     const raw = a.getAttribute('href') || '';
     const href = raw.startsWith('#') ? raw : raw.startsWith('/') ? hashRouteForPath(new URL(raw,location.origin).pathname) : null;
     if(!href) return;
-    const active = href === hash || (href === '#/course' && hash.startsWith('#/lesson')) || (href === '#/labs' && (hash.startsWith('#/labs/') || hash.startsWith('#/expert-labs'))) || (href === '#/roadmap' && (hash.startsWith('#/roadmap') || hash.startsWith('#/careers')));
+    const active = href === hash || (href === '#/course' && hash.startsWith('#/lesson')) || (href === '#/labs' && (hash.startsWith('#/labs/') || hash.startsWith('#/expert-labs'))) || (href === '#/roadmap' && (hash.startsWith('#/roadmap') || hash.startsWith('#/careers'))) || (href.startsWith('#/lesson/') && hash.startsWith(href + '/'));
     a.classList.toggle('active', active);
     if(active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
@@ -3371,6 +3371,12 @@ function renderHome(){
   app.innerHTML = `
     <section class="hero home-hero">
       ${heroArtSVG()}
+      <a class="home-ai-promo" href="#/lesson/26-ai-for-everyone" data-reveal>
+        <span class="home-ai-badge">New</span>
+        <span class="home-ai-text"><strong>Learn AI from zero: Claude, ChatGPT &amp; agents</strong>
+          <span>For students who have never used AI. ${(PATHS.find(p=>p.id==='26-ai-for-everyone')||{subs:[]}).subs.length} beginner lessons and ${LABS.filter(l=>l.id.startsWith('ai-')).length} hands-on labs, all free.</span></span>
+        <span class="home-ai-cta">Start learning AI <span aria-hidden="true">→</span></span>
+      </a>
       <div class="home-hero-layout">
         <div class="home-hero-copy">
           <div class="eyebrow" data-reveal>${continueCtx ? 'Welcome back to KashSec' : 'Free cybersecurity education'}</div>
@@ -6793,6 +6799,21 @@ const RESOURCE_HUB = [
     ['CloudGoat','https://github.com/RhinoSecurityLabs/cloudgoat','Vulnerable-by-design AWS scenarios you deploy into your own account.','free'],
     ['Game of Active Directory (GOAD)','https://github.com/Orange-Cyberdefense/GOAD','A free vulnerable Active Directory lab to build at home for AD attack practice.','free'],
     ['crackmes.one','https://crackmes.one/','Community reverse-engineering challenges sorted by difficulty.','free']
+  ]},
+  {id:'learnai', title:'Learn AI: free official courses', ico:'chat', blurb:'Courses from the companies that build Claude and ChatGPT, plus trusted beginner courses. Pair them with Path 26.', items:[
+    ['Anthropic Academy','https://anthropic.skilljar.com/','Anthropic\'s free course catalogue: Claude 101, AI Fluency, Claude Code and building with the Claude API, with certificates.','free'],
+    ['AI Fluency: Framework & Foundations','https://anthropic.skilljar.com/ai-fluency-framework-foundations','Anthropic\'s course on using AI effectively, ethically and safely; certificate after the final assessment.','free'],
+    ['AI Fluency for Students','https://anthropic.skilljar.com/ai-fluency-for-students','Applies AI Fluency to studying and learning honestly with AI. Take the foundations course first.','free'],
+    ['OpenAI Academy','https://academy.openai.com/','OpenAI\'s free courses on using ChatGPT for study and work; some award badges.','free'],
+    ['Elements of AI','https://www.elementsofai.com/','A free, non-technical introduction to AI from the University of Helsinki, with a certificate.','free'],
+    ['AI for Everyone (DeepLearning.AI)','https://www.coursera.org/learn/ai-for-everyone','Andrew Ng\'s beginner course on what AI can and cannot do; free to audit.','freemium'],
+    ['DeepLearning.AI short courses','https://www.deeplearning.ai/short-courses/','One-to-two-hour courses on prompting, agents and building with LLMs, many made with AI companies.','free'],
+    ['Generative AI for Beginners (Microsoft)','https://github.com/microsoft/generative-ai-for-beginners','A free, open lesson series on generative AI concepts and building simple apps.','free'],
+    ['Google Machine Learning Crash Course','https://developers.google.com/machine-learning/crash-course','Google\'s free machine learning introduction with interactive visualisations.','free'],
+    ['Anthropic prompt engineering tutorial','https://github.com/anthropics/prompt-eng-interactive-tutorial','Anthropic\'s interactive, chapter-by-chapter prompting course with exercises.','free'],
+    ['Hugging Face LLM Course','https://huggingface.co/learn/llm-course','A free technical course on how language models and tokenizers work, for later.','free'],
+    ['OpenAI Cookbook','https://cookbook.openai.com/','Worked examples for building with OpenAI models, from prompts to agents.','free'],
+    ['Google AI Essentials','https://grow.google/ai-essentials/','Google\'s short course on practical AI use at work; paid after a free trial.','paid']
   ]},
   {id:'ai', title:'AI security', ico:'robot', blurb:'References, tools and practice for securing and testing AI systems.', items:[
     ['OWASP GenAI Security Project','https://genai.owasp.org/','The LLM Top 10, the Agentic Top 10 and practical guidance employers expect you to know.','free'],

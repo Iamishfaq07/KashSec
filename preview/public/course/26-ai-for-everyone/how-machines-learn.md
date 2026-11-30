@@ -114,3 +114,9 @@ A cat-photo detector was trained only on photos of orange cats. It fails on blac
 - **Bias**: unfair or uneven results caused by unbalanced training data.
 - **Inference**: using a trained model to answer a new question.
 - **Knowledge cutoff**: the date the model's training data ends.
+
+???refs
+- [Elements of AI](https://www.elementsofai.com/) — a free, non-technical introduction to AI from the University of Helsinki and MinnaLearn.
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) — Google's free introduction to machine learning with interactive visualisations.
+- [AI for Everyone (DeepLearning.AI)](https://www.coursera.org/learn/ai-for-everyone) — Andrew Ng's beginner course on what AI can and cannot do; free to audit on Coursera.
+???

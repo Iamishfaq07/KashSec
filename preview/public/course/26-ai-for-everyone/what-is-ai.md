@@ -103,3 +103,9 @@ Which of these use AI: (a) a calculator adding 2 + 2, (b) your email's spam fold
 - **Model**: the learned pattern-finder that machine learning produces.
 - **Generative AI**: AI that creates new content such as text, images, audio or code.
 - **Chatbot / AI assistant**: a generative AI you talk to by typing or speaking, such as Claude or ChatGPT.
+
+???refs
+- [Elements of AI](https://www.elementsofai.com/) — a free, non-technical introduction to AI from the University of Helsinki and MinnaLearn.
+- [Anthropic Academy: AI Fluency, Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) — Anthropic's free course on using AI effectively, ethically and safely, with a certificate after the final assessment.
+- [OpenAI Academy](https://academy.openai.com/) — OpenAI's free courses and guides on using ChatGPT for study and work (sign in with a ChatGPT account to track progress).
+???

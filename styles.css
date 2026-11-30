@@ -3186,3 +3186,16 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .ai-radios label{display:inline-flex;flex-direction:row;font-family:var(--font-sans);font-size:.95rem;align-items:center;gap:.4rem;padding:.45rem .8rem;border:1px solid var(--border);border-radius:99px;background:var(--surface);cursor:pointer}
 .ai-radios label:has(input:checked){border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
 .ai-lab input[type=range]{accent-color:var(--amber);width:100%}
+
+/* ---- Learn AI highlight (nav + home) -------------------------------------- */
+.nav-new{display:inline-block;margin-left:.35rem;padding:.05rem .4rem;border-radius:99px;background:var(--amber);color:#1a1200;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;line-height:1.5}
+.nav-links a.nav-ai{color:var(--amber);font-weight:600;white-space:nowrap}
+.home-ai-promo{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;position:relative;z-index:1;max-width:var(--maxw,1200px);margin:0 auto 1.6rem;padding:1rem 1.25rem;border:1px solid var(--amber);border-radius:var(--r-lg,16px);background:linear-gradient(110deg,rgba(255,176,32,.14),rgba(63,182,168,.12));color:var(--text);text-decoration:none;box-shadow:var(--shadow-sm,none);transition:transform var(--dur-1,.15s) var(--ease,ease),box-shadow var(--dur-1,.15s) var(--ease,ease)}
+.home-ai-promo:hover,.home-ai-promo:focus-visible{transform:translateY(-2px);box-shadow:var(--glow-amber,0 0 0 2px var(--amber))}
+.home-ai-badge{padding:.2rem .6rem;border-radius:99px;background:var(--amber);color:#1a1200;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.home-ai-text{display:flex;flex-direction:column;gap:.15rem;flex:1 1 16rem;min-width:0}
+.home-ai-text strong{font-family:var(--font-display);font-size:1.1rem}
+.home-ai-text span{color:var(--muted);font-size:.92rem}
+.home-ai-cta{font-weight:600;color:var(--amber);white-space:nowrap}
+.home-ai-static{padding:.8rem 1rem;border:1px solid var(--amber);border-radius:var(--r)}
+@media (prefers-reduced-motion:reduce){.home-ai-promo{transition:none}.home-ai-promo:hover{transform:none}}

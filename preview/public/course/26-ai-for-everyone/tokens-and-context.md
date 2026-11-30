@@ -114,3 +114,9 @@ You have been chatting with an AI for two hours about a school project. At the s
 - **Context window**: the maximum amount of context, measured in tokens.
 - **API**: a way for programs to use an AI model directly, usually paid per token.
 - **Memory**: an app feature that saves notes about you and adds them to new chats.
+
+???refs
+- [OpenAI Tokenizer](https://platform.openai.com/tokenizer) — paste text and see how OpenAI's models split it into tokens, then compare with the lab.
+- [Hugging Face LLM Course](https://huggingface.co/learn/llm-course) — a free, more technical course on how language models and tokenizers work, for when you are ready to go deeper.
+- [OpenAI Academy](https://academy.openai.com/) — OpenAI's free courses and guides on using ChatGPT for study and work (sign in with a ChatGPT account to track progress).
+???
