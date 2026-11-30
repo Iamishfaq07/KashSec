@@ -1477,4 +1477,34 @@ export const LAB_CONTENT = {
     ],
     related: ['ai-apirequest', 'ai-gptbuilder', 'ai-claudepicker', 'ai-tokens'],
   },
+  'ai-agentloop': {
+    intent: 'how ai agents work think act observe loop prompt injection approval simulator',
+    intro: 'An AI agent works in a loop: it thinks about the next step, asks to use a tool, observes the result and repeats until the goal is done. This simulator steps through an agent planning a student\'s study week, one cycle at a time. Each time the agent wants to use a tool you approve or block it, including one call that a web page tried to trigger with a hidden instruction.',
+    steps: ['Read the goal and the tools the agent has.', 'Step through each think, tool call and result, approving or blocking every tool call.', 'Finish the task safely, then choose the one change that would have made the injected instruction harmless.'],
+    notes: [
+      { h: 'The model asks, the program acts', p: 'An agent never touches the world directly. It requests tool calls, and the application decides whether to run them, which is where human approval belongs.' },
+      { h: 'Untrusted content can carry instructions', p: 'A web page, email or document can contain text aimed at the AI. If the agent also has private data and a way to send it out, injection can leak data.' },
+      { h: 'Least privilege beats clever prompts', p: 'A study-planning agent does not need an email tool. Missing tools cannot be misused, while prompt rules can be overridden.' },
+    ],
+    faq: [
+      { q: 'Is this a real AI agent?', a: 'No. It is a scripted run so you can see each step and practise decisions safely. Lesson 26.30 shows a real agent in Python.' },
+      { q: 'Where can I learn more about agent security?', a: 'Lesson 26.32 covers the essentials, and Path 18 covers agentic AI risks, prompt injection and tool authorization in depth.' },
+    ],
+    related: ['ai-tooldesign', 'agentpermissions', 'indirect-injection', 'agentic-risk'],
+  },
+  'ai-tooldesign': {
+    intent: 'how to write a tool definition for an ai agent json schema function calling example',
+    intro: 'AI models use tools through definitions: a name, a description that says what the tool does and when to use it, and an input schema describing its parameters. This lab asks you to design a weather tool for a school-trip planner. As you fill in the fields, the JSON tool definition builds itself, and a checker tests it against seven rules for tools a model can call reliably.',
+    steps: ['Choose a clear snake_case name for the tool.', 'Write a description that says what it does, when to use it and what it returns, including errors.', 'Add the inputs with types, descriptions and which are required, then check the design.'],
+    notes: [
+      { h: 'The description does most of the work', p: 'Models decide when to call a tool mostly from its description, so write it like a good prompt, with an example of when to use it.' },
+      { h: 'Say what happens on failure', p: 'A tool that returns a clear error such as city not found lets the model recover, instead of guessing.' },
+      { h: 'Same definition everywhere', p: 'The same name, description and schema shape is used in API tool definitions and in MCP servers.' },
+    ],
+    faq: [
+      { q: 'What is JSON Schema?', a: 'A standard way to describe the shape of data: which fields exist, their types and which are required. AI tool inputs are described with it.' },
+      { q: 'Does this work with ChatGPT too?', a: 'Yes. OpenAI function definitions use the same idea with slightly different field names, such as parameters instead of input_schema.' },
+    ],
+    related: ['ai-agentloop', 'ai-apirequest', 'ai-apicompare', 'agentpermissions'],
+  },
 };

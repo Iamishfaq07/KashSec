@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>MCP: the universal plug for AI tools — Path 26 · KashSec Academy</title>
+<meta name="description" content="Imagine if every phone needed a different charger for every brand of socket. That's what connecting AI apps to tools used to be like: every app needed…">
+<link rel="canonical" href="https://kashsec.com/lesson/26-ai-for-everyone/mcp-explained">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<meta property="og:title" content="MCP: the universal plug for AI tools — Path 26 · KashSec Academy">
+<meta property="og:description" content="Imagine if every phone needed a different charger for every brand of socket. That's what connecting AI apps to tools used to be like: every app needed…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kashsec.com/lesson/26-ai-for-everyone/mcp-explained">
+<meta property="og:site_name" content="KashSec Academy">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://kashsec.com/og/26-ai-for-everyone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KashSec Academy · Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP: the universal plug for AI tools — Path 26 · KashSec Academy">
+<meta name="twitter:description" content="Imagine if every phone needed a different charger for every brand of socket. That's what connecting AI apps to tools used to be like: every app needed…">
+<meta name="twitter:image" content="https://kashsec.com/og/26-ai-for-everyone.jpg">
+<meta name="twitter:image:alt" content="KashSec Academy · Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents">
+<meta name="theme-color" content="#0A0E13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7FA" media="(prefers-color-scheme: light)">
+<meta name="google-adsense-account" content="ca-pub-7042949574293510">
+<link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="KashSec Academy — What's new" href="/feed.xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Webfonts load without blocking first paint. display=optional: a font that is not ready almost at once is skipped for that page view rather than swapped in mid-read, which moved text (CLS). Cached fonts are used on later pages. -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=optional"></noscript>
+<link rel="stylesheet" href="/styles.css">
+<script src="/ads.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KashSec Academy","item":"https://kashsec.com/"},{"@type":"ListItem","position":2,"name":"Learning paths","item":"https://kashsec.com/lesson/"},{"@type":"ListItem","position":3,"name":"Path 26 — AI for Everyone: Claude, ChatGPT & Agents","item":"https://kashsec.com/lesson/26-ai-for-everyone/"},{"@type":"ListItem","position":4,"name":"MCP: the universal plug for AI tools","item":"https://kashsec.com/lesson/26-ai-for-everyone/mcp-explained"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"MCP: the universal plug for AI tools","headline":"MCP: the universal plug for AI tools","description":"Imagine if every phone needed a different charger for every brand of socket. That's what connecting AI apps to tools used to be like: every app needed custom code for every service. The Model Context Protocol (MCP) fixes this with one standard plug. Anthropic created MCP and released it as an open…","url":"https://kashsec.com/lesson/26-ai-for-everyone/mcp-explained","inLanguage":"en","dateModified":"2026-11-30","learningResourceType":"Lesson","author":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]},"image":"https://kashsec.com/og/26-ai-for-everyone.jpg","educationalLevel":"Absolute beginner","timeRequired":"PT5M","isAccessibleForFree":true,"isFamilyFriendly":true,"teaches":"Hosts, clients and servers, a tiny Python MCP server, and installing servers safely.","isPartOf":{"@type":"Course","name":"Path 26: AI for Everyone: Claude, ChatGPT & Agents","url":"https://kashsec.com/lesson/26-ai-for-everyone/"},"provider":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"publisher":{"@type":"EducationalOrganization","name":"KashSec Academy","url":"https://kashsec.com/","logo":"https://kashsec.com/icons/icon-512.png","description":"Free cybersecurity education for complete beginners.","founder":{"@type":"Person","name":"Ishfaq","url":"https://www.linkedin.com/in/iamishfaq07/","sameAs":["https://www.linkedin.com/in/iamishfaq07/"]}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kashsec.com/lesson/26-ai-for-everyone/mcp-explained"}}
+</script>
+</head>
+<body>
+<a class="skip" href="/lesson/26-ai-for-everyone/mcp-explained#app">Skip to content</a>
+<header class="nav" id="siteNav">
+  <a class="brand" href="/" aria-label="KashSec Academy — home">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+    </span>
+    <span class="brand-txt">KashSec<span class="amber">.</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="/">Home</a>
+    <a href="/lesson/26-ai-for-everyone/" class="nav-ai">Learn AI <span class="nav-new">New</span></a>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuLearn">Learn<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuLearn" role="group" aria-label="Learn">
+        <a href="/start/"><span class="nav-item-label">Start here</span><span class="nav-item-desc">New to security? Your first steps</span></a>
+        <a href="/lesson/26-ai-for-everyone/"><span class="nav-item-label">Learn AI <span class="nav-new">New</span></span><span class="nav-item-desc">AI from zero: Claude, ChatGPT &amp; agents</span></a>
+        <a href="/lesson/"><span class="nav-item-label">Course</span><span class="nav-item-desc">All 27 paths, from zero to advanced</span></a>
+        <a href="#/tracks"><span class="nav-item-label">Tracks</span><span class="nav-item-desc">Guided routes for one goal</span></a>
+        <a href="/foundations/"><span class="nav-item-label">Foundation bridges</span><span class="nav-item-desc">Fill gaps before harder topics</span></a>
+        <a href="#/review"><span class="nav-item-label">Flashcards</span><span class="nav-item-desc">Spaced review of what you learned</span></a>
+        <a href="#/glossary"><span class="nav-item-label">Glossary</span><span class="nav-item-desc">Plain-English security terms</span></a>
+        <a href="/faq.html"><span class="nav-item-label">FAQ</span><span class="nav-item-desc">Common questions about learning here</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuPractice">Practice<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuPractice" role="group" aria-label="Practice">
+        <a href="/labs/"><span class="nav-item-label">Labs</span><span class="nav-item-desc">Hands-on attack and defence labs</span></a>
+        <a href="/tools/"><span class="nav-item-label">Tools</span><span class="nav-item-desc">Browser security tools, no install</span></a>
+        <a href="/practice.html"><span class="nav-item-label">Practice tasks</span><span class="nav-item-desc">Short questions with instant answers</span></a>
+        <a href="#/daily"><span class="nav-item-label">Daily challenge</span><span class="nav-item-desc">One new puzzle every day</span></a>
+        <a href="/shift/"><span class="nav-item-label">Analyst shift</span><span class="nav-item-desc">Work a SOC queue of alerts</span></a>
+        <a href="/cybercity/"><span class="nav-item-label">Northbridge case</span><span class="nav-item-desc">One incident, start to finish</span></a>
+        <a href="/exam.html"><span class="nav-item-label">Mock exam</span><span class="nav-item-desc">Timed test across every path</span></a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navMenuCareer">Career<svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navMenuCareer" role="group" aria-label="Career">
+        <a href="#/roadmap"><span class="nav-item-label">Career Roadmap</span><span class="nav-item-desc">Pick a role and see the route</span></a>
+        <a href="#/certs"><span class="nav-item-label">Certifications</span><span class="nav-item-desc">Which cert, when, and what it costs</span></a>
+        <a href="#/resources"><span class="nav-item-label">Free resources</span><span class="nav-item-desc">Courses, labs, books and communities</span></a>
+        <a href="/certlab/"><span class="nav-item-label">Certification prep</span><span class="nav-item-desc">Exam-style practice by objective</span></a>
+        <a href="#/interview"><span class="nav-item-label">Interview bank</span><span class="nav-item-desc">Security questions with model answers</span></a>
+        <a href="/passport/"><span class="nav-item-label">Skill record</span><span class="nav-item-desc">Evidence of what you can do</span></a>
+        <a href="https://orbitanswer.com/roles/cybersecurity-analyst?utm_source=kashsec&amp;utm_medium=referral&amp;utm_campaign=nav" target="_blank" rel="noopener" class="nav-item-ext"><span class="nav-item-label">Interview practice on Orbit<svg class="nav-ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="nav-item-desc">Free, out loud, no account<span class="sr-only"> (opens Orbit in a new tab)</span></span></a>
+      </div>
+    </div>
+    <a href="#/progress">My Progress</a>
+    <button class="mobile-random" id="randomMobileBtn" type="button">Random lesson</button>
+    <a href="#" id="accountNavLink" class="account-nav-link" style="display:none">Sign in</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="icon-btn" id="searchBtn" aria-label="Search lessons (Ctrl+K)" type="button" title="Search (Ctrl+K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" aria-pressed="false" type="button">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn" id="randomLessonBtn" aria-label="Jump to a random lesson" type="button" title="Random lesson (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></svg>
+    </button>
+    <span class="streak-badge" id="streakBadge" title="Learning streak — visit on consecutive days to grow it" hidden>🔥<b id="streakN">0</b></span>
+    <a class="icon-btn progress-ring-btn" id="progressRingBtn" href="#/progress" aria-label="Your progress">
+      <svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="15.5"/><circle class="ring-fill" id="ringFill" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg>
+    </a>
+    <button class="icon-btn" id="installBtn" aria-label="Install KashSec app for offline use" type="button" title="Install app" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+    </button>
+    <a class="btn-amber sm" id="startBtn" href="/lesson/01-introduction/">Start</a>
+    <button class="hamb" id="hamb" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="app" tabindex="-1">
+  <div class="reader-wrap static-lesson">
+    <aside class="sidebar" aria-label="Lessons in this path">
+      <div class="sb-head"><span>Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents</span></div>
+      <ol class="static-sb-list"><li><a href="/lesson/26-ai-for-everyone/what-is-ai.html">26.1 What is AI? A plain-English start</a></li><li><a href="/lesson/26-ai-for-everyone/how-machines-learn.html">26.2 How machines learn from examples</a></li><li><a href="/lesson/26-ai-for-everyone/kinds-of-ai.html">26.3 The kinds of AI, from spam filters to chatbots</a></li><li><a href="/lesson/26-ai-for-everyone/how-chatbots-write.html">26.4 How a chatbot writes: one word at a time</a></li><li><a href="/lesson/26-ai-for-everyone/tokens-and-context.html">26.5 Tokens and the context window</a></li><li><a href="/lesson/26-ai-for-everyone/why-ai-makes-mistakes.html">26.6 Why AI makes things up, and how to check it</a></li><li><a href="/lesson/26-ai-for-everyone/using-ai-safely.html">26.7 Using AI safely: privacy, honesty and good habits</a></li><li><a href="/lesson/26-ai-for-everyone/your-first-ai-chat.html">26.8 Your first AI chat: a guided tour</a></li><li><a href="/lesson/26-ai-for-everyone/prompt-recipe.html">26.9 What a prompt is: the six-ingredient recipe</a></li><li><a href="/lesson/26-ai-for-everyone/examples-and-format.html">26.10 Show, don't just tell: examples and output formats</a></li><li><a href="/lesson/26-ai-for-everyone/step-by-step-thinking.html">26.11 Better reasoning: step by step, and one piece at a time</a></li><li><a href="/lesson/26-ai-for-everyone/fixing-bad-answers.html">26.12 Fixing bad answers: follow-ups, critique and refine</a></li><li><a href="/lesson/26-ai-for-everyone/ai-study-buddy.html">26.13 AI as your study buddy (without cheating yourself)</a></li><li><a href="/lesson/26-ai-for-everyone/prompt-templates.html">26.14 Your prompt toolkit: templates for everyday tasks</a></li><li><a href="/lesson/26-ai-for-everyone/meet-claude.html">26.15 Meet Claude: models, apps and how to choose</a></li><li><a href="/lesson/26-ai-for-everyone/claude-projects-memory.html">26.16 Claude Projects, preferences and memory</a></li><li><a href="/lesson/26-ai-for-everyone/claude-artifacts.html">26.17 Claude Artifacts: building documents, tools and apps in chat</a></li><li><a href="/lesson/26-ai-for-everyone/claude-research-tools.html">26.18 Claude's tools: files, web search, Research, connectors and skills</a></li><li><a href="/lesson/26-ai-for-everyone/claude-code-basics.html">26.19 Claude Code: your first AI coding agent</a></li><li><a href="/lesson/26-ai-for-everyone/claude-api-first-steps.html">26.20 The Claude API: your first program that talks to Claude</a></li><li><a href="/lesson/26-ai-for-everyone/meet-chatgpt.html">26.21 Meet ChatGPT: OpenAI, GPT models and the app</a></li><li><a href="/lesson/26-ai-for-everyone/chatgpt-projects-memory.html">26.22 ChatGPT personalisation, memory and Projects</a></li><li><a href="/lesson/26-ai-for-everyone/custom-gpts.html">26.23 Custom GPTs: build your own study assistant</a></li><li><a href="/lesson/26-ai-for-everyone/chatgpt-tools.html">26.24 ChatGPT's tools: search, deep research, Canvas, data analysis, images and agents</a></li><li><a href="/lesson/26-ai-for-everyone/codex-basics.html">26.25 Codex: OpenAI's coding agent</a></li><li><a href="/lesson/26-ai-for-everyone/openai-api-first-steps.html">26.26 The OpenAI API: your first GPT program, and how it compares</a></li><li><a href="/lesson/26-ai-for-everyone/what-is-an-agent.html">26.27 What is an AI agent?</a></li><li><a href="/lesson/26-ai-for-everyone/tool-calling.html">26.28 Tool calling: how AI uses tools</a></li><li><a href="/lesson/26-ai-for-everyone/mcp-explained.html" aria-current="page">26.29 MCP: the universal plug for AI tools</a></li><li><a href="/lesson/26-ai-for-everyone/build-simple-agent.html">26.30 Build a simple agent in Python</a></li><li><a href="/lesson/26-ai-for-everyone/multi-agent-and-evals.html">26.31 Teams of agents, and testing whether they work</a></li><li><a href="/lesson/26-ai-for-everyone/agent-safety.html">26.32 Keeping agents safe: permissions, injection and human control</a></li></ol>
+      <p class="static-sb-all"><a href="/lesson/">All paths</a></p>
+    </aside>
+    <div class="reader">
+      <div class="reader-nav-top">
+        <div class="reader-crumb"><a href="/lesson/26-ai-for-everyone/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path 26: AI for Everyone: Claude, ChatGPT &amp; Agents</a> &nbsp;·&nbsp; Sub-lesson 26.29 &nbsp;·&nbsp; <time datetime="2026-11-30">Updated Nov 30, 2026</time> &nbsp;·&nbsp; <span class="read-time">⏱ ~5 min read</span></div>
+        <div class="reader-actions" data-static-placeholder aria-hidden="true"><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="complete-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg><span>Mark complete</span></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="icon-btn" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24"></svg></button><button class="btn-ghost sm mobile-only" type="button" tabindex="-1" disabled><svg viewBox="0 0 24 24" width="15" height="15"></svg> Lessons</button></div>
+      </div>
+      <div class="lesson-track" aria-hidden="true">
+        <div class="lt-label"><span>Lesson 29 of 32</span><span class="lt-done">0 done</span></div>
+        <div class="lt-bar"><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg is-current"></span><span class="lt-seg"></span><span class="lt-seg"></span><span class="lt-seg"></span></div>
+      </div>
+      
+      <div class="md" id="content"><article><h1>MCP: the universal plug for AI tools</h1><nav class="toc" aria-label="On this page"><details><summary class="toc-title">On this page<span aria-hidden="true">⌄</span></summary><ul><li><a href="#the-problem-mcp-solves">The problem MCP solves</a></li><li><a href="#the-three-roles">The three roles</a></li><li><a href="#what-a-server-can-offer">What a server can offer</a></li><li><a href="#a-tiny-mcp-server">A tiny MCP server</a></li><li><a href="#using-mcp-servers-safely">Using MCP servers safely</a></li><li><a href="#mcp-and-skills">MCP and skills</a></li></ul></details></nav><script>if(matchMedia("(min-width:901px)").matches)document.currentScript.previousElementSibling.firstElementChild.open=true</script>
+<p>Imagine if every phone needed a different charger for every brand of socket. That's what connecting AI apps to tools used to be like: every app needed custom code for every service. The <strong>Model Context Protocol (MCP)</strong> fixes this with one standard plug. Anthropic created MCP and released it as an open standard in 2024, and it's now supported widely across AI apps, including Claude, ChatGPT and many coding tools. You already met it behind Claude's connectors (lesson 18).</p>
+<h2 id="the-problem-mcp-solves">The problem MCP solves</h2>
+<p>Without a standard, every app builds its own connection to every service. With MCP, a service builds <strong>one MCP server</strong>, and any app that speaks MCP can use it, a bit like USB for AI tools.</p>
+<h2 id="the-three-roles">The three roles</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Host</strong></td>
+<td>The AI app you use</td>
+<td>Claude desktop app, ChatGPT, Claude Code, an IDE</td>
+</tr>
+<tr>
+<td><strong>Client</strong></td>
+<td>The part of the host that talks to one server</td>
+<td>Created automatically by the host</td>
+</tr>
+<tr>
+<td><strong>Server</strong></td>
+<td>A small program that offers tools and data to AI apps</td>
+<td>A GitHub server, a calendar server, your own study server</td>
+</tr>
+</tbody></table></div>
+<p>Servers can run <strong>locally</strong> on your computer (for example reading files in a folder) or <strong>remotely</strong> over the internet (for example a company's official server for its service).</p>
+<h2 id="what-a-server-can-offer">What a server can offer</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tools</strong></td>
+<td>Actions the model can call (lesson 28)</td>
+<td><code>create_issue</code>, <code>search_files</code>, <code>add_event</code></td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>Data the app can read into context</td>
+<td>A file, a database record, a document</td>
+</tr>
+<tr>
+<td><strong>Prompts</strong></td>
+<td>Ready-made prompt templates</td>
+<td>"Summarise this pull request"</td>
+</tr>
+</tbody></table></div>
+<h2 id="a-tiny-mcp-server">A tiny MCP server</h2>
+<p>Here's a complete, tiny server written with the official MCP Python SDK. It gives any MCP app a study tool:</p>
+<div class="code-win"><div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">python</span><button class="code-copy" type="button" tabindex="-1" aria-hidden="true">Copy</button></div><pre><code class="language-python">from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("study-helper")
+
+GLOSSARY = {
+    "osmosis": "Movement of water across a membrane from dilute to concentrated solution.",
+    "enzyme": "A protein that speeds up chemical reactions in living things.",
+}
+
+@mcp.tool()
+def lookup_definition(term: str) -&gt; str:
+    """Look up a science term in the student's glossary. Returns the definition or 'not found'."""
+    return GLOSSARY.get(term.lower(), "not found")
+
+if __name__ == "__main__":
+    mcp.run()
+</code></pre></div>
+<p>Notice how little there is:</p>
+<ul>
+<li><code>FastMCP("study-helper")</code> creates the server.</li>
+<li><code>@mcp.tool()</code> turns an ordinary Python function into a tool. The function's name, type hints and docstring become the tool's name, input schema and description automatically.</li>
+<li><code>mcp.run()</code> starts it so an MCP host can connect.</li>
+</ul>
+<p>You'd then add the server in a host's settings (for example Claude Desktop's or Claude Code's MCP configuration), and the AI can call <code>lookup_definition</code> like any other tool. The official MCP site has step-by-step guides for connecting servers.</p>
+<p>The tool in this server is the same kind of definition you build in the <a href="/labs/ai-tooldesign.html">Tool Designer lab</a>: a name, a clear description and typed inputs. MCP is just a standard way to offer it to every app.</p>
+<h2 id="using-mcp-servers-safely">Using MCP servers safely</h2>
+<p>MCP servers are powerful because they give AI real access to your files, accounts and apps. Treat installing one like installing software:</p>
+<ul>
+<li><strong>Only install servers from sources you trust</strong>: the official server from the company that runs the service, or well-known open-source projects.</li>
+<li><strong>Give the least access needed</strong>: a read-only server, or one limited to a single folder, rather than your whole drive.</li>
+<li><strong>Check what each tool does</strong> before allowing it, and keep approval prompts on for actions that change things.</li>
+<li><strong>Watch for prompt injection</strong>: content a server returns (an email, a web page, an issue comment) can contain instructions aimed at the AI (Path 18).</li>
+<li><strong>Keep secrets out of prompts.</strong> If a server needs an API key, configure it in the server's settings as documented, not in a chat message.</li>
+</ul>
+<h2 id="mcp-and-skills">MCP and skills</h2>
+<p>You met <strong>skills</strong> in lesson 18. They work well together: MCP connects the AI to <strong>tools and data</strong>; a skill teaches it <strong>how to do a task your way</strong>, often using those tools. For example, an MCP server for your school's learning platform plus a "weekly revision plan" skill.</p>
+<p>In MCP, what's the difference between a host and a server?</p>
+<details><summary>Show answer</summary>The <strong>host</strong> is the AI app you use (such as Claude Desktop or ChatGPT). A <strong>server</strong> is a separate program that offers tools, resources and prompts to any MCP host, such as a GitHub or calendar server.</details><p>A random website offers an MCP server that "supercharges your AI with full access to your computer". What do you do?</p>
+<details><summary>Show answer</summary>Don't install it. Use servers only from trusted sources, and never grant full computer access for convenience. Prefer official servers with the narrowest access the task needs.</details><h2 id="key-terms">Key terms</h2>
+<ul>
+<li><strong>MCP (Model Context Protocol)</strong>: an open standard for connecting AI apps to tools and data.</li>
+<li><strong>MCP host</strong>: the AI application that connects to servers.</li>
+<li><strong>MCP server</strong>: a program that offers tools, resources and prompts to AI apps.</li>
+<li><strong>Resource</strong>: data an MCP server lets the AI read.</li>
+<li><strong>Local vs. remote server</strong>: running on your computer vs. over the internet.</li>
+</ul>
+<h3>References</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a> — the official site with specifications, guides and a list of servers.</li>
+<li><a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python SDK</a> — the official Python library used in this lesson's example.</li>
+<li><a href="/lesson/18-ai-security/mcp-tool-authorization.html">Path 18: MCP &amp; AI Tool Authorization</a> — the security side of MCP in depth.</li>
+</ul>
+<nav class="pager"><a href="/lesson/26-ai-for-everyone/tool-calling.html">← Tool calling: how AI uses tools</a><a href="/lesson/26-ai-for-everyone/build-simple-agent.html">Build a simple agent in Python →</a></nav></article></div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        </span>
+        <span class="brand-txt">KashSec<span class="amber">.</span></span>
+      </div>
+      <p>Free cybersecurity education for complete beginners. Start from zero, learn by doing, and reach a real career.</p>
+      <div class="foot-social">
+        <a class="icon-btn" href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me" aria-label="KashSec's author on LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5"/><line x1="7.5" y1="10.5" x2="7.5" y2="16.5"/><line x1="7.5" y1="7.4" x2="7.5" y2="7.4"/><path d="M11.5 16.5v-6"/><path d="M11.5 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></svg>
+        </a>
+        <a class="icon-btn" href="/feed.xml" aria-label="RSS feed — what's new" title="RSS feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h2>Learn</h2>
+        <a href="/lesson/">All paths</a>
+        <a href="#/tracks">Tracks</a>
+        <a href="/labs/">Labs</a>
+        <a href="#/glossary">Glossary</a>
+        <a href="#/search">Search</a>
+      </div>
+      <div><h2>Practice</h2>
+        <a href="#/review">Flashcards</a>
+        <a href="#/daily">Daily challenge</a>
+        <a href="#/weekly">Weekly challenges</a>
+        <a href="#/quiz/shuffle">Shuffle quiz</a>
+        <a href="/practice.html">Practice tasks</a>
+        <a href="/exam.html">Timed mock exam</a>
+      </div>
+      <div><h2>Explore</h2>
+        <a href="/tools/">Tools</a>
+        <a href="#/roadmap">Career roadmap</a>
+        <a href="#/interview">Interview bank</a>
+        <a href="#/certs">Certification guide</a>
+        <a href="#/resources">Free resources</a>
+        <a href="/certlab/">Certification prep</a>
+        <a href="/cybercity/">Northbridge case</a>
+        <a href="/passport/">Skill record</a>
+        <a href="/coach/">Offline coach</a>
+        <a href="/practice/">Practice labs</a>
+        <a href="/shift/">Analyst shift</a>
+        <a href="/start/">Start here</a>
+        <a href="/foundations/">Foundation bridges</a>
+        <a href="/faq.html">FAQ</a>
+      </div>
+      <div><h2>About</h2>
+        <a href="/about.html">About KashSec</a>
+        <a href="/contact.html">Contact</a>
+        <a href="https://www.linkedin.com/in/iamishfaq07/" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+        <a href="#/changelog">What's new</a>
+        <a href="/feed.xml">RSS feed</a>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="/terms.html">Terms of use</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© <span id="year"></span> KashSec Academy · Free forever</span>
+    <span class="made">Learn · Practise · Get hired</span>
+  </div>
+</footer>
+<script src="quizzes.js" defer></script>
+<script src="lesson-hashes.js" defer></script>
+<script src="lesson-updated.js" defer></script>
+<script src="vendor/purify.min.js" defer></script>
+<script src="sync.js" defer></script>
+<script src="app.js" defer></script>
+<script src="analytics.js" defer></script>
+<script type="module" src="speed-insights.js"></script>
+<script type="module" src="web-analytics.js"></script>
+
+</body>
+</html>
