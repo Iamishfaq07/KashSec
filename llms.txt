@@ -1,8 +1,8 @@
 # KashSec Academy
 
-> A completely free cybersecurity course for absolute beginners — 26 learning
-> paths and 507 lessons running from "what is a computer?" to malware reverse
-> engineering, plus 50 interactive browser labs, 34 security tools, 104 typed-answer
+> A completely free cybersecurity course for absolute beginners — 27 learning
+> paths and 515 lessons running from "what is a computer?" to malware reverse
+> engineering, plus 55 interactive browser labs, 34 security tools, 104 typed-answer
 > practice tasks and timed mock exams. No account, no paywall, no trial. Every
 > page works offline once visited.
 
@@ -22,7 +22,7 @@ and is not worth fetching — the fragment is not sent to the server.
 
 ## Learning paths
 
-The 26 paths in teaching order. Each links to an overview listing its lessons.
+The 27 paths in teaching order. Each links to an overview listing its lessons.
 
 - [Path 00 — Computer Basics & Security Mindset (Absolute fresher)](https://kashsec.com/lesson/00-fresher-basics/): For complete beginners — what a computer is, how the internet works, and staying safe online before anything else.
 - [Path 01 — Introduction to Cybersecurity (Absolute beginner)](https://kashsec.com/lesson/01-introduction/): What security is, why it matters, hacker types, the law, how to learn well.
@@ -50,10 +50,11 @@ The 26 paths in teaching order. Each links to an overview listing its lessons.
 - [Path 23 — GRC & Compliance (All levels)](https://kashsec.com/lesson/23-grc-compliance/): Governance, Risk, and Compliance — the non-coding path into security. ISO 27001, NIST CSF, SOC 2, vendor risk, and how to actually break into a GRC career.
 - [Path 24 — Zero Trust Architecture (Advanced)](https://kashsec.com/lesson/24-zero-trust/): Never trust, always verify — identity, device trust, micro-segmentation, ZTNA, continuous verification, and how to actually roll this out.
 - [Path 25 — OT/ICS & Critical Infrastructure Security (Advanced)](https://kashsec.com/lesson/25-ot-ics-security/): A different world from IT: SCADA, industrial protocols, the Purdue Model, real-world ICS attacks (Stuxnet, Ukraine grid), and practical controls that respect physical safety constraints.
+- [Path 26 — AI for Everyone: Claude, ChatGPT & Agents (Absolute beginner)](https://kashsec.com/lesson/26-ai-for-everyone/): Start from zero: what AI is, how chatbots write, why they make mistakes and how to use them safely, with hands-on labs. Later modules teach prompting, Claude, ChatGPT and AI agents.
 
 ## Lessons
 
-All 507 lessons, grouped by path. This is the section to search when
+All 515 lessons, grouped by path. This is the section to search when
 looking for a specific topic rather than a place to start.
 
 ### Path 00 — Computer Basics & Security Mindset
@@ -641,6 +642,17 @@ looking for a specific topic rather than a place to start.
 - [OT/ICS Careers & Certifications](https://kashsec.com/lesson/25-ot-ics-security/ot-ics-careers-and-certifications): GICSP, realistic entry paths, and how to build demonstrable experience without plant access.
 - [Capstone: Secure a Realistic Industrial Network](https://kashsec.com/lesson/25-ot-ics-security/ot-ics-capstone-lab): A full assessment exercise applying everything in this path to one fictional facility.
 
+### Path 26 — AI for Everyone: Claude, ChatGPT & Agents
+
+- [What is AI? A plain-English start](https://kashsec.com/lesson/26-ai-for-everyone/what-is-ai): Rules vs. examples, the AI you already use, and what AI is not.
+- [How machines learn from examples](https://kashsec.com/lesson/26-ai-for-everyone/how-machines-learn): Training data, labels and features, then teach a tiny machine yourself.
+- [The kinds of AI, from spam filters to chatbots](https://kashsec.com/lesson/26-ai-for-everyone/kinds-of-ai): Machine learning, deep learning, generative AI and LLMs, as nesting dolls.
+- [How a chatbot writes: one word at a time](https://kashsec.com/lesson/26-ai-for-everyone/how-chatbots-write): Next-word prediction, probabilities and temperature, in a lab you can play with.
+- [Tokens and the context window](https://kashsec.com/lesson/26-ai-for-everyone/tokens-and-context): The pieces AI reads, its short-term memory, and why long chats get forgetful.
+- [Why AI makes things up, and how to check it](https://kashsec.com/lesson/26-ai-for-everyone/why-ai-makes-mistakes): Hallucinations, out-of-date facts and the CHECK routine.
+- [Using AI safely: privacy, honesty and good habits](https://kashsec.com/lesson/26-ai-for-everyone/using-ai-safely): What never to paste, using AI honestly, and spotting AI scams.
+- [Your first AI chat: a guided tour](https://kashsec.com/lesson/26-ai-for-everyone/your-first-ai-chat): Sign up safely, learn every button, and complete six starter tasks.
+
 ## Interactive labs
 
 ### Expert Labs
@@ -652,7 +664,7 @@ looking for a specific topic rather than a place to start.
 - [AI tools inside the task boundary](https://kashsec.com/expert-labs/agent-tool-boundary): Repair a tool gateway where retrieved instructions try to turn an authorized invoice read into a different action.
 - [RAG documents before model context](https://kashsec.com/expert-labs/rag-document-scope): Repair retrieval eligibility so another tenant, a revoked document, or a caller-supplied tenant cannot enter model context.
 
-50 hands-on exercises that run in the browser — simulated terminals,
+55 hands-on exercises that run in the browser — simulated terminals,
 deliberately vulnerable apps, packet captures, attack chains. Each lab page
 describes what it teaches and how to work through it.
 
@@ -706,6 +718,11 @@ describes what it teaches and how to work through it.
 - [AI Output Exfiltration Lab](https://kashsec.com/labs/outputexfil): An assistant with no tools still leaks data through the images and links it writes. Set the renderer policy so real replies work and nothing private leaves.
 - [Memory Write Gate Lab](https://kashsec.com/labs/memorygate): Nine things an AI assistant wants to remember forever. Allow, ask or reject each one so poisoned instructions never reach long-term memory.
 - [AI Log Triage Lab](https://kashsec.com/labs/logtriage): An AI summariser called a brute-force-and-export attack benign because a log line told it to. Find the injection and make the right call.
+- [Teach the Machine](https://kashsec.com/labs/ai-teach): Place apples and bananas on a chart and watch a nearest-neighbour model learn from your examples. See how too few or wrong labels break it.
+- [Next-Word Predictor](https://kashsec.com/labs/ai-nextword): Build sentences with a tiny real language model. Watch the probability bars and see how temperature makes a chatbot predictable or creative.
+- [Token Counter & Context Window](https://kashsec.com/labs/ai-tokens): See text split into tokens, then watch a conversation overflow a small context window until the AI forgets something important.
+- [Fact-Check the AI](https://kashsec.com/labs/ai-factcheck): Three confident AI answers mix true facts with hallucinations and a fake source. Flag every claim you should not trust.
+- [Safe to Share?](https://kashsec.com/labs/ai-safeshare): Twelve things people paste into chatbots. Decide what is safe, what needs details removed, and what must never be shared.
 
 ## Security tools
 

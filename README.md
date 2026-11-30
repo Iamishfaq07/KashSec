@@ -2,12 +2,13 @@
 
 **A completely free cybersecurity course, from absolute zero to job-ready.**
 
-26 learning paths · 507 sub-lessons · 104 typed-answer practice tasks · 50 interactive labs · 34 browser-based tools · timed mock exams · always free
+27 learning paths · 515 sub-lessons · 104 typed-answer practice tasks · 55 interactive labs · 34 browser-based tools · timed mock exams · always free
 
 [![Live Site](https://img.shields.io/badge/live-kashsec.com-EFA43A?style=for-the-badge)](https://kashsec.com/)
 
 ## What's new
 
+- **New Path 26: AI for Everyone** — a from-zero introduction to AI for students who have never used it: what AI is, how machines learn, how chatbots write, tokens and context windows, hallucinations and the CHECK routine, safe and honest use, and a guided first chat with Claude or ChatGPT. Five new hands-on labs (Teach the Machine, Next-Word Predictor, Token Counter & Context Window, Fact-Check the AI, Safe to Share?) and a 10-question quiz. Modules on prompting, Claude, ChatGPT and AI agents follow.
 - **Career hub** — a rebuilt [certification guide](https://kashsec.com/#/certs) with 58 credentials (search, field, level, cost and path filters, ladders for each field, and a budget planner for the certs you are studying for), a new [free resources hub](https://kashsec.com/#/resources) with 101 courses, labs, AI security tools, references, channels, books, podcasts and communities, and three new career roadmaps (Threat Hunter, Vulnerability Researcher, Security Awareness & Human Risk) with a comparison table across all 24 fields.
 
 - **Certification prep, research vault, skills graph, Northbridge, practice labs, and a local skill record** — open `/certlab/` for Security+, OSCP+, and SC-200 starter plans, `/research/` for attributed source cards, `/skills/` for the connected skills, `/practice/` for graded fixtures, `/foundations/` for ten lesson bridges, `/cybercity/` for one fictional invoice, `/passport/` for a private evidence note, and `/coach/` for offline questions and a glossary. Nothing here is a vendor exam, a public profile, or a live model.
@@ -76,9 +77,9 @@ KashSec/
     └── ...22-devsecops-appsec/
 ```
 
-## 🗺️ The 26 paths
+## 🗺️ The 27 paths
 
-`00` Computer Basics & Security Mindset · `01` Introduction · `02` Networking · `03` Linux & Operating Systems · `04` Programming & Python · `05` How the Web Works · `06` Cryptography Fundamentals · `07` Windows Security Basics · `08` Cloud Computing Basics · `09` Digital Privacy & Personal Security · `10` Cybersecurity Fundamentals · `11` Web Security & Hacking · `12` Network Security · `13` Mobile App Security · `14` Ethical Hacking · `15` Bug Bounty · `16` Advanced Topics · `17` Malware & Reverse Engineering · `18` AI & AI Security · `19` CTF Challenges · `20` Career Prep · `21` API Security · `22` DevSecOps & AppSec Program · `23` GRC & Compliance · `24` Zero Trust Architecture · `25` OT/ICS & Critical Infrastructure Security
+`00` Computer Basics & Security Mindset · `01` Introduction · `02` Networking · `03` Linux & Operating Systems · `04` Programming & Python · `05` How the Web Works · `06` Cryptography Fundamentals · `07` Windows Security Basics · `08` Cloud Computing Basics · `09` Digital Privacy & Personal Security · `10` Cybersecurity Fundamentals · `11` Web Security & Hacking · `12` Network Security · `13` Mobile App Security · `14` Ethical Hacking · `15` Bug Bounty · `16` Advanced Topics · `17` Malware & Reverse Engineering · `18` AI & AI Security · `19` CTF Challenges · `20` Career Prep · `21` API Security · `22` DevSecOps & AppSec Program · `23` GRC & Compliance · `24` Zero Trust Architecture · `25` OT/ICS & Critical Infrastructure Security · `26` AI for Everyone: Claude, ChatGPT & Agents
 
 ## ✍️ Writing a lesson
 
