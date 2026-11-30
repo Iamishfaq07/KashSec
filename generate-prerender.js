@@ -896,7 +896,7 @@ const labsWritten = writeStubSet(
 
 /* About / Contact / Privacy / Terms.
  *
- * Generated from the LEGAL object in app.js rather than written out again
+ * Generated from the LEGAL object in legal.js rather than written out again
  * here, because two copies of a privacy policy is one copy too many: the
  * crawlable version is the one an ad network and a regulator will read, and
  * it drifting from what the site actually tells its own users is the whole
@@ -907,7 +907,7 @@ const labsWritten = writeStubSet(
  * the exact signal a bare course site lacks. */
 {
   const LEGAL = new Function(
-    appJs.match(/const LEGAL = \{[\s\S]*?\n\};/)[0] + '; return LEGAL;')();
+    fs.readFileSync(path.join(ROOT, 'legal.js'), 'utf8').match(/const LEGAL = \{[\s\S]*?\n\};/)[0] + '; return LEGAL;')();
 
   const LEGAL_META = {
     about:   { file: 'about.html',   type: 'AboutPage',   priority: '0.6' },

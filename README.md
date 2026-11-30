@@ -8,6 +8,7 @@
 
 ## What's new
 
+- **Lighter first load** — the changelog and the About, Contact, Privacy and Terms text moved out of `app.js` into `changelog.js` and `legal.js`, which load only on those pages. Every other page downloads about 20 KB less (compressed) and parses 80 KB less JavaScript.
 - **AI Week challenge chain** — a [weekly challenge chain](https://kashsec.com/#/weekly/ai-week) of seven questions spread across all six AI for Everyone modules and its own "AI Week" badge, linked from Daily AI practice and the path's final lesson.
 - **Four new AI security CTF challenges** — The Leaky Knowledge Base (cross-tenant RAG leak), The Chatbot That Wrote Script (XSS through model output), Fetch the Unfetchable (SSRF through an agent's URL tool) and Invisible Ink (instructions hidden in invisible Unicode tag characters), each with a flag box. Path 19 now has 29 challenges and 10 AI challenges.
 - **AI & CTF progress** — the Progress page now shows your Daily AI streak, AI for Everyone lessons, AI labs completed and CTF flags captured, with links to what to do next. Learners who have started AI for Everyone get a Daily AI reminder on the home page until today's questions are done.
