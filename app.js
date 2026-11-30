@@ -60,7 +60,9 @@ document.body.classList.add('reveal-ready');
   btn.className = 'to-top';
   btn.setAttribute('aria-label', 'Back to top');
   btn.title = 'Back to top';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+  // The ring around the arrow fills as the reader scrolls, so the button
+  // doubles as a "how far through this page" indicator.
+  btn.innerHTML = '<svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
   btn.addEventListener('click', ()=>{
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
@@ -71,7 +73,12 @@ document.body.classList.add('reveal-ready');
   window.addEventListener('scroll', ()=>{
     if(ticking) return;
     ticking = true;
-    requestAnimationFrame(()=>{ ticking = false; btn.classList.toggle('show', window.scrollY > window.innerHeight * 1.5); });
+    requestAnimationFrame(()=>{
+      ticking = false;
+      btn.classList.toggle('show', window.scrollY > window.innerHeight * 1.5);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      btn.style.setProperty('--scrolled', max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0);
+    });
   }, {passive:true});
 })();
 
@@ -3317,7 +3324,7 @@ function setupReveal(){
 
 function wireSpotlight(){
   if(window.matchMedia('(pointer: coarse)').matches) return; // touch: skip
-  app.querySelectorAll('[data-spotlight]').forEach(card=>{
+  app.querySelectorAll('[data-spotlight], .lab-card').forEach(card=>{
     card.addEventListener('pointermove',e=>{
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -9104,17 +9111,34 @@ async function renderPublicProfile(userId){
   setupReveal();
 }
 
+/* 404 illustration: a radar sweeping for the missing page, with a lost
+   "packet" blinking off-grid. Decorative only; static under reduced motion. */
+function notFoundArtSVG(){
+  return `<svg class="nf-art" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="nfSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor" stop-opacity=".45"/></linearGradient></defs>
+    <g class="nf-rings">${[100,74,48,22].map(r=>`<circle cx="120" cy="120" r="${r}"/>`).join('')}
+      <line x1="20" y1="120" x2="220" y2="120"/><line x1="120" y1="20" x2="120" y2="220"/></g>
+    <path class="nf-sweep" d="M120 120 L120 20 A100 100 0 0 1 206.6 70 Z" fill="url(#nfSweep)"/>
+    <g class="nf-blips"><circle cx="78" cy="88" r="3.5"/><circle cx="160" cy="150" r="3.5"/><circle cx="96" cy="170" r="3.5"/></g>
+    <g class="nf-lost"><circle cx="206" cy="40" r="7"/><text x="206" y="44" text-anchor="middle">?</text></g>
+  </svg>`;
+}
 function renderNotFound(){
   app.innerHTML = `
-    <section class="sec">
-      <div class="sec-head" data-reveal>
-        <div class="sec-eyebrow">404</div>
-        <h1 data-page-title="Page not found">This page wandered off</h1>
-        <p class="sec-lead">The link may be old or mistyped. Let's get you back on track.</p>
-      </div>
-      <div class="hero-btns" data-reveal style="--i:1">
-        <a class="btn-amber" href="#/">Back to home</a>
-        <a class="btn-ghost" href="#/course">Browse the course</a>
+    <section class="sec nf-sec">
+      <div class="nf-layout">
+        <div>
+          <div class="sec-head" data-reveal>
+            <div class="sec-eyebrow">404</div>
+            <h1 data-page-title="Page not found">This page wandered off</h1>
+            <p class="sec-lead">The link may be old or mistyped. Let's get you back on track.</p>
+          </div>
+          <div class="hero-btns nf-btns" data-reveal style="--i:1">
+            <a class="btn-amber" href="#/">Back to home</a>
+            <a class="btn-ghost" href="#/course">Browse the course</a>
+          </div>
+        </div>
+        <div class="nf-art-wrap" data-reveal style="--i:2">${notFoundArtSVG()}</div>
       </div>
     </section>
   `;
