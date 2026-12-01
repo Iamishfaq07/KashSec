@@ -275,11 +275,11 @@ a{color:inherit}
 :root[data-theme="light"] .theme-toggle .ico-moon{display:none}
 
 /* Progress ring button (nav-cta) */
-.progress-ring-btn{padding:0}
+.progress-ring-btn{padding:0;position:relative}
 .progress-ring-btn svg{width:34px;height:34px;transform:rotate(-90deg)}
 .progress-ring-btn .ring-track{fill:none;stroke:var(--border);stroke-width:3}
 .progress-ring-btn .ring-fill{fill:none;stroke:var(--amber);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .5s var(--ease)}
-.progress-ring-btn .ring-txt{position:absolute;font-family:var(--font-mono);font-size:.56rem;font-weight:700;color:var(--text)}
+.progress-ring-btn .ring-txt{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-mono);font-size:.56rem;font-weight:700;letter-spacing:-.02em;color:var(--text);pointer-events:none}
 
 /* ---------- Sections ---------- */
 .sec{max-width:var(--maxw);margin:0 auto;padding:clamp(2.75rem,5vw,4.5rem) clamp(1rem,4vw,3rem);position:relative}
@@ -371,7 +371,11 @@ a{color:inherit}
 
 /* Homepage learning space */
 .home-hero{overflow:clip;padding:clamp(3rem,6vw,5.75rem) clamp(1rem,4vw,3rem) clamp(3rem,5vw,4.5rem)}
-.home-hero .hero-art{opacity:.35}
+.home-hero .hero-art{opacity:.35;
+  /* The home copy is left-aligned, so only the right-hand constellation
+     (beside the learning-space card) is shown; the left one sat under the headline. */
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 62%,#000 86%,#000 100%);
+          mask-image:linear-gradient(90deg,transparent 0,transparent 62%,#000 86%,#000 100%)}
 .home-hero-layout{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);align-items:center;gap:clamp(3rem,7vw,7rem)}
 .home-hero-copy{max-width:670px}
 .home-hero h1{font-size:clamp(2.8rem,5.3vw,5.25rem);line-height:1.03;letter-spacing:-.05em;margin-bottom:1.5rem}
@@ -2104,7 +2108,7 @@ label.tool-note{display:block}
   border:1px solid var(--border-strong);border-radius:var(--r-lg)}
 .study-entry-icon{flex:none;color:var(--teal-ink);width:2.6rem;height:2.6rem;display:grid;place-items:center}
 .study-entry-icon svg{width:1.8rem;height:1.8rem}
-.study-entry>div{flex:1;min-width:0}
+.study-entry>div{flex:1 1 16rem;min-width:0}
 .study-entry h2{font-size:1.05rem;line-height:1.4;margin:0 0 .25rem}
 .study-entry p{color:var(--muted);font-size:.9rem;margin:0}
 .study-entry .btn-ghost{flex:none;min-height:44px}
@@ -2432,6 +2436,8 @@ label.tool-note{display:block}
 .reader-resume>div{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:480px){.reader-resume .btn-amber,.reader-resume .btn-ghost{min-height:44px}}
 
+/* Lesson bodies style every <details> as a callout; the TOC already has its own card. */
+.md .toc details{background:none;border:0;border-radius:0;padding:0;margin:0}
 .toc summary.toc-title{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;margin-bottom:0}
 .toc summary::-webkit-details-marker{display:none}
 .toc summary>span{font-size:1.2rem;transform:rotate(-90deg)}

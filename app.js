@@ -1120,6 +1120,8 @@ function refreshProgressRing(){
   ring.setAttribute('stroke-dashoffset', (C - (C*pct/100)).toFixed(1));
   const btn = document.getElementById('progressRingBtn');
   if(btn) btn.setAttribute('aria-label', `Your progress: ${pct}% complete`);
+  const txt = document.getElementById('ringTxt');
+  if(txt) txt.textContent = `${pct}%`;
 }
 
 /* --- Course structure — each path has sub-lessons --- */
