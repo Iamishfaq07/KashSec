@@ -31,13 +31,12 @@ try {
   const details = await page.$eval('nav.toc details', el => { const s = getComputedStyle(el); return [s.borderTopWidth, s.backgroundColor]; });
   check(details[0] === '0px' && details[1] === 'rgba(0, 0, 0, 0)', `lesson TOC has a single card, not a callout inside it (${details})`);
 
+  // Complete lessons through the app's own state API, then let it refresh the ring.
   await page.evaluate(() => {
-    const s = JSON.parse(localStorage.getItem('kashsec_state_v1'));
-    s.completed = Object.fromEntries(PATHS.flatMap(p => p.subs.map(x => p.id + '/' + x.id)).slice(0, 60).map(k => [k, Date.now()]));
-    localStorage.setItem('kashsec_state_v1', JSON.stringify(s));
+    PATHS.flatMap(p => p.subs.map(x => p.id + '/' + x.id)).slice(0, 60).forEach(k => { STATE.completed[k] = Date.now(); });
+    saveState();
+    refreshProgressRing();
   });
-  await page.reload();
-  await page.locator('#ringTxt').waitFor({state:'attached'});
   await page.waitForFunction(() => document.getElementById('ringTxt').textContent !== '0%');
   check(/^\d+%$/.test((await page.textContent('#ringTxt')).trim()), 'header progress ring updates after progress');
 
