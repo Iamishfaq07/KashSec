@@ -60,7 +60,9 @@ document.body.classList.add('reveal-ready');
   btn.className = 'to-top';
   btn.setAttribute('aria-label', 'Back to top');
   btn.title = 'Back to top';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+  // The ring around the arrow fills as the reader scrolls, so the button
+  // doubles as a "how far through this page" indicator.
+  btn.innerHTML = '<svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
   btn.addEventListener('click', ()=>{
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
@@ -71,7 +73,12 @@ document.body.classList.add('reveal-ready');
   window.addEventListener('scroll', ()=>{
     if(ticking) return;
     ticking = true;
-    requestAnimationFrame(()=>{ ticking = false; btn.classList.toggle('show', window.scrollY > window.innerHeight * 1.5); });
+    requestAnimationFrame(()=>{
+      ticking = false;
+      btn.classList.toggle('show', window.scrollY > window.innerHeight * 1.5);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      btn.style.setProperty('--scrolled', max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0);
+    });
   }, {passive:true});
 })();
 
@@ -3323,7 +3330,7 @@ function setupReveal(){
 
 function wireSpotlight(){
   if(window.matchMedia('(pointer: coarse)').matches) return; // touch: skip
-  app.querySelectorAll('[data-spotlight]').forEach(card=>{
+  app.querySelectorAll('[data-spotlight], .lab-card').forEach(card=>{
     card.addEventListener('pointermove',e=>{
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -5204,7 +5211,7 @@ function renderPathOverview(pathId){
           </div>
           <div class="hero-btns" style="justify-content:flex-start;margin-bottom:0">
             <a class="btn-amber" href="#/lesson/${p.id}/${firstUnfinished.id}">${startLabel} →</a>
-            ${quiz ? `<a class="btn-ghost" href="#/quiz/${p.id}">${quizResult ? (quizResult.passed?'✅ Retake quiz':'Retake quiz') : '📝 Take the path quiz'}</a>` : ''}
+            ${quiz ? `<a class="btn-ghost" href="#/quiz/${p.id}">${quizResult ? (quizResult.passed?cardIco('check')+'Retake quiz':'Retake quiz') : cardIco('clipboard')+'Take the path quiz'}</a>` : ''}
             <button class="btn-ghost" id="savePathOfflineBtn" type="button">Save path for offline use</button>
             <button class="btn-ghost" id="downloadPackBtn" type="button">${cardIco('download')}Download offline pack (.zip)</button>
             <button class="btn-ghost" id="cancelPackBtn" type="button" hidden>Cancel download</button>
@@ -8991,17 +8998,34 @@ async function renderPublicProfile(userId){
   setupReveal();
 }
 
+/* 404 illustration: a radar sweeping for the missing page, with a lost
+   "packet" blinking off-grid. Decorative only; static under reduced motion. */
+function notFoundArtSVG(){
+  return `<svg class="nf-art" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="nfSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor" stop-opacity=".45"/></linearGradient></defs>
+    <g class="nf-rings">${[100,74,48,22].map(r=>`<circle cx="120" cy="120" r="${r}"/>`).join('')}
+      <line x1="20" y1="120" x2="220" y2="120"/><line x1="120" y1="20" x2="120" y2="220"/></g>
+    <path class="nf-sweep" d="M120 120 L120 20 A100 100 0 0 1 206.6 70 Z" fill="url(#nfSweep)"/>
+    <g class="nf-blips"><circle cx="78" cy="88" r="3.5"/><circle cx="160" cy="150" r="3.5"/><circle cx="96" cy="170" r="3.5"/></g>
+    <g class="nf-lost"><circle cx="206" cy="40" r="7"/><text x="206" y="44" text-anchor="middle">?</text></g>
+  </svg>`;
+}
 function renderNotFound(){
   app.innerHTML = `
-    <section class="sec">
-      <div class="sec-head" data-reveal>
-        <div class="sec-eyebrow">404</div>
-        <h1 data-page-title="Page not found">This page wandered off</h1>
-        <p class="sec-lead">The link may be old or mistyped. Let's get you back on track.</p>
-      </div>
-      <div class="hero-btns" data-reveal style="--i:1">
-        <a class="btn-amber" href="#/">Back to home</a>
-        <a class="btn-ghost" href="#/course">Browse the course</a>
+    <section class="sec nf-sec">
+      <div class="nf-layout">
+        <div>
+          <div class="sec-head" data-reveal>
+            <div class="sec-eyebrow">404</div>
+            <h1 data-page-title="Page not found">This page wandered off</h1>
+            <p class="sec-lead">The link may be old or mistyped. Let's get you back on track.</p>
+          </div>
+          <div class="hero-btns nf-btns" data-reveal style="--i:1">
+            <a class="btn-amber" href="#/">Back to home</a>
+            <a class="btn-ghost" href="#/course">Browse the course</a>
+          </div>
+        </div>
+        <div class="nf-art-wrap" data-reveal style="--i:2">${notFoundArtSVG()}</div>
       </div>
     </section>
   `;
@@ -15626,12 +15650,12 @@ function renderDailyAI(){
    every question in a chain earns a bonus badge.
    ============================================================ */
 const WEEKLY_CHAINS = [
-  {id:'web-security-week', title:'Web Security Week', ico:'🕸', pathId:'11-web-security', desc:'Seven questions across XSS, SQLi, auth, and the rest of the web security path.'},
-  {id:'network-week',      title:'Network Security Week', ico:'🌐', pathId:'12-network-security', desc:'Seven questions on network attacks, defences, and monitoring.'},
-  {id:'cloud-week',        title:'Cloud Security Week', ico:'☁️', pathId:'08-cloud-basics', desc:'Seven questions covering cloud fundamentals and common misconfigurations.'},
+  {id:'web-security-week', title:'Web Security Week', ico:'webPage', pathId:'11-web-security', desc:'Seven questions across XSS, SQLi, auth, and the rest of the web security path.'},
+  {id:'network-week',      title:'Network Security Week', ico:'network', pathId:'12-network-security', desc:'Seven questions on network attacks, defences, and monitoring.'},
+  {id:'cloud-week',        title:'Cloud Security Week', ico:'cloud', pathId:'08-cloud-basics', desc:'Seven questions covering cloud fundamentals and common misconfigurations.'},
   // AI Week spreads its seven questions over all six modules of AI for
   // Everyone instead of taking the first seven, which are all Module 1.
-  {id:'ai-week',           title:'AI Week', ico:'🤖', pathId:'26-ai-for-everyone', picks:[3,7,10,16,20,23,25],
+  {id:'ai-week',           title:'AI Week', ico:'robot', pathId:'26-ai-for-everyone', picks:[3,7,10,16,20,23,25],
    desc:'Seven questions across AI for Everyone: how chatbots write, hallucinations, prompting, Claude Code, custom GPTs, tool calling and agent safety.'}
 ];
 function chainQuestions(chain){
@@ -15653,10 +15677,11 @@ function renderWeeklyIndex(){
           const saved = STATE.weeklyChain?.[c.id]?.answers || [];
           const done = saved.length >= qs.length && qs.length>0;
           return `
-          <a class="lab-card ${done?'is-complete':''}" href="#/weekly/${c.id}">
+          <a class="lab-card weekly-card ${done?'is-complete':''}" href="#/weekly/${c.id}">
             <div class="lab-ico">${cardIco(c.ico)}</div>
-            <h3>${c.title} ${done?'<span class="lab-done-badge">✅</span>':''}</h3>
+            <h2>${c.title} ${done?'<span class="lab-done-badge">✅</span>':''}</h2>
             <p>${escapeHtml(c.desc)}</p>
+            <div class="weekly-meter" aria-hidden="true"><span style="--w:${qs.length ? Math.round(saved.length/qs.length*100) : 0}%"></span></div>
             <div class="lab-related">${saved.length}/${qs.length} answered</div>
           </a>
         `;}).join('')}
@@ -15697,7 +15722,7 @@ function renderWeeklyChain(chainId){
       <a href="#/weekly" class="back-link" data-reveal>← All chains</a>
       <div class="quiz-wrap">
         <div class="quiz-head" data-reveal>
-          <div class="sec-eyebrow">${chain.ico} ${chain.title} · Question ${qi+1} of ${qs.length}</div>
+          <div class="sec-eyebrow"><span class="weekly-eyebrow-ico">${cardIco(chain.ico)}</span>${chain.title} · Question ${qi+1} of ${qs.length}</div>
           <h1>${escapeHtml(q.q)}</h1>
         </div>
         <div class="quiz-card" data-reveal style="--i:1">
