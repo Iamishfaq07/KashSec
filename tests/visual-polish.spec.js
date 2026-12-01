@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Guards small layout regressions that screenshots caught: decorative hero
 // art under the headline, a box drawn inside the lesson TOC card, an empty
-// header progress ring, and a squeezed study-planner prompt on phones.
+// header progress ring, a squeezed study-planner prompt on phones; plus the
+// visual refresh: weekly chain icons and meters, the 404 art and scroll ring.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
@@ -47,6 +48,23 @@ try {
   const [textBox, button] = await Promise.all([entry.locator(':scope > div').boundingBox(), entry.locator('a.btn-ghost').boundingBox()]);
   check(button.y >= textBox.y + textBox.height - 1, 'study planner button sits below its prompt on a phone');
   check(textBox.width > 250, `study planner prompt uses the card width on a phone (${Math.round(textBox.width)}px)`);
+
+  await page.setViewportSize({width:1366, height:900});
+  await page.evaluate(() => { location.hash = '#/weekly'; });
+  await page.locator('.weekly-card').first().waitFor();
+  check(await page.locator('.weekly-card .lab-ico svg.kico').count() === await page.locator('.weekly-card').count(), 'every weekly chain card has an SVG icon, not an emoji');
+  check(await page.locator('.weekly-card h2').count() === await page.locator('.weekly-card').count() && await page.locator('.weekly-card h3').count() === 0, 'weekly cards use h2 under the page h1');
+  check(await page.locator('.weekly-card .weekly-meter').count() === await page.locator('.weekly-card').count(), 'each weekly chain shows a progress meter');
+
+  await page.evaluate(() => { location.hash = '#/no-such-page'; });
+  await page.locator('.nf-art').waitFor();
+  check(await page.locator('.nf-art').getAttribute('aria-hidden') === 'true', 'the 404 illustration is decorative');
+
+  await page.evaluate(() => { location.hash = '#/lesson/26-ai-for-everyone/what-is-ai'; });
+  await page.locator('nav.toc').waitFor();
+  await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2));
+  await page.waitForFunction(() => Number(document.querySelector('.to-top').style.getPropertyValue('--scrolled')) > 30);
+  check(await page.locator('.to-top.show .to-top-ring').count() === 1, 'back-to-top shows a scroll ring halfway down a lesson');
 
   check(errors.length === 0, 'no page errors: ' + errors.join('; '));
   console.log(`Visual polish: ${checks} checks passed`);
