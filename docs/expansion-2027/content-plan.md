@@ -31,3 +31,9 @@ Local candidate adds one Studio lab, improves one existing lesson and adds two r
 
 - Security+ adds three shared objectives and four original questions on cache privacy, evidence-based triage and recovery. SC-200 adds three objectives, four original questions and nine source-mapped groups with explicit coverage gaps. OSCP+ adds an evidence handoff and a two-sided retest objective using synthetic records.
 - The sign-in hunt and evidence handoff labs each have a source-linked original writeup. Learners can read the case, run the checks, and save a private note using the existing templates.
+
+### Network+ foundations
+
+- Added an N10-009 starter to the existing Network+ registry entry. It covers five introductory objectives with 15 original questions and reuses edition-aware plans and learner progress.
+- Added the `route-change-review` fixture, `kashsec-route-change-review` writeup, and two new skill cards. Updated the existing routing lesson while retaining its slug.
+- The Network+ objective-by-objective map, larger question bank and advanced networking activities remain open.

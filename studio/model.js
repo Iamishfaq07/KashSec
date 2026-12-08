@@ -14,6 +14,28 @@ export function esc(value) {
 
 export const SKILLS = [
   {
+    id: 'networking.routing.prefix', title: 'Verify a routing change',
+    outcome: 'Identify the longest matching prefix and compare affected and unaffected destinations.',
+    minutes: 25, difficulty: 'foundation', prerequisites: [],
+    lessons: [{ path: '02-networking', id: 'routing-basics', title: 'Routing basics' }],
+    labs: [], tools: [], expertLabs: [],
+    practice: [{ id: 'route-change-review', title: 'Verify a routing change' }],
+    research: ['kashsec-route-change-review'], objectives: ['netplus.concepts', 'netplus.troubleshooting'],
+    careers: [{ id: 'netsec', title: 'Network Security Engineer' }]
+  },
+  {
+    id: 'networking.segmentation.check', title: 'Check a network boundary',
+    outcome: 'Explain what a VLAN separates and test that required traffic works while prohibited traffic stays blocked.',
+    minutes: 25, difficulty: 'core', prerequisites: ['networking.routing.prefix'],
+    lessons: [
+      { path: '02-networking', id: 'switches-and-vlans', title: 'Switches and VLANs' },
+      { path: '12-network-security', id: 'network-segmentation-in-practice', title: 'Network segmentation in practice' }
+    ],
+    labs: [], tools: [], expertLabs: [], practice: [], research: [],
+    objectives: ['netplus.implementation', 'netplus.security'],
+    careers: [{ id: 'netsec', title: 'Network Security Engineer' }]
+  },
+  {
     id: 'appsec.supply.vex-evidence', title: 'Verify the evidence behind a VEX status',
     outcome: 'Bind a vulnerability status to a product build and explain the next check for unknown inventory.',
     minutes: 20, difficulty: 'core', prerequisites: ['appsec.supply.workflow'],
@@ -985,6 +1007,71 @@ CERT_TRACKS.push({
   ]
 });
 
+const networkPlusDomains = [
+  ['Networking concepts', '23%', 'netplus.concepts'],
+  ['Network implementation', '20%', 'netplus.implementation'],
+  ['Network operations', '19%', 'netplus.operations'],
+  ['Network security', '14%', 'netplus.security'],
+  ['Network troubleshooting', '24%', 'netplus.troubleshooting']
+];
+CERT_TRACKS.push({
+  id: 'network-plus', certId: 'network-plus', name: 'CompTIA Network+', vendor: 'CompTIA', level: 'Entry',
+  purpose: 'Build working knowledge of addressing, forwarding, segmentation, monitoring and troubleshooting.',
+  status: 'Starter practice for N10-009. Use the official objectives to check which topics still need more study.',
+  verifiedOn: '2026-12-08',
+  official: [
+    { label: 'CompTIA Network+ exam information and domain summary', url: 'https://www.comptia.org/en-us/certifications/network/' },
+    { label: 'IPv4 router requirements and longest match', url: 'https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3' }
+  ],
+  versions: [{ code: 'N10-009', name: 'Network+ N10-009', note: 'CompTIA lists this exam series and the five domain weights shown below.' }],
+  domains: networkPlusDomains.map(([name, weight, starterObjective]) => ({ version: 'N10-009', name, weight, starterObjective })),
+  notClaimed: 'Each domain has one starter objective and three original questions. Consult CompTIA for the full exam scope.',
+  objectives: [
+    depthObjective('netplus.concepts', networkPlusDomains[0][0], 'Read a prefix and explain its forwarding decision', 30, 'networking.routing.prefix',
+      '02-networking', 'subnetting-and-cidr', '#/practice/route-change-review', 'Review a synthetic route change'),
+    depthObjective('netplus.implementation', networkPlusDomains[1][0], 'Separate networks while keeping intended traffic working', 30, 'networking.segmentation.check',
+      '02-networking', 'switches-and-vlans', '#/lesson/12-network-security/network-segmentation-in-practice', 'Review segmentation in practice'),
+    depthObjective('netplus.operations', networkPlusDomains[2][0], 'Document a change with observations and a rollback condition', 25, 'soc.triage.logs',
+      '12-network-security', 'network-security-monitoring-tools', '#/practice/telemetry-gap', 'Review a monitoring gap'),
+    depthObjective('netplus.security', networkPlusDomains[3][0], 'Keep an approved service available within a defined boundary', 30, 'networking.segmentation.check',
+      '12-network-security', 'network-access-control', '#/lesson/12-network-security/network-segmentation-in-practice', 'Review network boundaries'),
+    depthObjective('netplus.troubleshooting', networkPlusDomains[4][0], 'Compare evidence before changing network settings', 30, 'networking.routing.prefix',
+      '02-networking', 'network-troubleshooting-tools', '#/practice/route-change-review', 'Compare before and after route evidence')
+  ],
+  questions: [
+    depthQuestion('netplus.q1', 'netplus.concepts', 'Two routes match a destination. One is /16 and one is /24. Which is more specific?',
+      ['The /16 route', 'The /24 route', 'Both match equally', 'The default route'], 1, 'The longer prefix matches a smaller address range and is preferred among matching prefixes.'),
+    depthQuestion('netplus.q2', 'netplus.concepts', 'A name resolves to the expected address, but the application cannot connect. What did the successful lookup establish?',
+      ['The server is listening', 'The firewall permits the connection', 'The route works end to end', 'Name resolution returned the tested address'], 3, 'The lookup establishes the address returned. The route and application need separate checks.'),
+    depthQuestion('netplus.q11', 'netplus.concepts', 'An IPv4 destination matches no specific route, but the forwarding table has a default route. Which entry applies?',
+      ['The default route', 'The route with the highest prefix length anywhere in the table', 'The first route shown', 'The route to the source address'], 0, 'The IPv4 default route has a /0 prefix. It matches every destination and supplies a next hop when no more specific route matches.'),
+    depthQuestion('netplus.q3', 'netplus.implementation', 'What does a switch VLAN primarily separate?',
+      ['Layer 2 broadcast domains', 'DNS record types', 'IPv6 address lengths', 'Application session cookies'], 0, 'VLANs segment a switching network. Inter-VLAN routing and filtering require separate controls.'),
+    depthQuestion('netplus.q4', 'netplus.implementation', 'After separating a training network, which paired result supports the change?',
+      ['Both required and prohibited flows are blocked', 'Both required and prohibited flows work', 'A required flow works and a prohibited one is blocked', 'Both endpoints can open the switch dashboard'], 2, 'The paired result shows that the change protects the boundary and retains the intended operation.'),
+    depthQuestion('netplus.q12', 'netplus.implementation', 'A switch port serves a single office workstation that sends untagged Ethernet frames. What should the switch associate those frames with?',
+      ['Every VLAN', 'The configured access VLAN', 'The wireless network name', 'The DNS search domain'], 1, 'The access port assigns the untagged traffic to its configured VLAN.'),
+    depthQuestion('netplus.q5', 'netplus.operations', 'Which record best supports reversing a routing change?',
+      ['Only the change author’s name', 'The prior configuration, expected tests and a rollback trigger', 'A speed measurement from a different office', 'The list of users who can open the change dashboard'], 1, 'A saved baseline and a clear trigger make rollback predictable and testable.'),
+    depthQuestion('netplus.q6', 'netplus.operations', 'A dashboard is quiet during a change, but one monitor stopped collecting. What should the change record say?',
+      ['The network had no errors', 'Every observation is invalid', 'The monitoring gap limits the available evidence', 'The change was automatically reverted'], 2, 'Record the affected interval and the observations you still have. Check coverage before making a broader claim.'),
+    depthQuestion('netplus.q13', 'netplus.operations', 'Two teams need to correlate a router event with a monitoring alert. What property should both records share?',
+      ['The same event severity', 'The same screen layout', 'The same storage format', 'Synchronized timestamps with a clear time zone'], 3, 'A common time reference helps establish event order and exposes clock differences.'),
+    depthQuestion('netplus.q7', 'netplus.security', 'An isolated backup system needs one approved transfer from a utility network. What rule best fits the requirement?',
+      ['Allow the intended endpoints and service only', 'Allow every utility host to reach the backup network', 'Block the approved transfer and close the ticket', 'Allow every service on the backup host from the entire network'], 0, 'A rule scoped to the approved endpoints and service protects the boundary while allowing the required transfer.'),
+    depthQuestion('netplus.q8', 'netplus.security', 'What should accompany a new network access rule?',
+      ['A change to the service name', 'A screenshot of an empty dashboard', 'A list of user interface improvements', 'An owner, an expected effect and an allowed and denied test'], 3, 'A recorded owner and paired tests connect policy to observed behavior.'),
+    depthQuestion('netplus.q14', 'netplus.security', 'A guest network should provide internet access while keeping staff printers private. Which test pair checks both requirements?',
+      ['Browse a public site and confirm a staff printer is unreachable from the guest network', 'Confirm the staff printer is visible from the guest network', 'Confirm the staff network can browse a public site', 'Confirm all connections from the guest network fail'], 0, 'Both outcomes matter. The guest network should permit its intended traffic and preserve the staff boundary.'),
+    depthQuestion('netplus.q9', 'netplus.troubleshooting', 'One destination fails after a specific route is added. Neighboring destinations still work. Which check narrows the cause first?',
+      ['Replace every DNS server', 'Compare the selected route and next hop for the affected and unaffected addresses', 'Reset all workstations', 'Remove the default route'], 1, 'The comparison tests the affected destination against an unaffected one without changing multiple settings.'),
+    depthQuestion('netplus.q10', 'netplus.troubleshooting', 'Why record the affected time and destination before reversing an intermittent route change?',
+      ['To make the ticket longer', 'To force the next hop to change', 'To repeat the same check after rollback and compare its result', 'To skip checking unaffected traffic'], 2, 'A repeatable check and timestamp help another reviewer compare conditions before and after the reversal.'),
+    depthQuestion('netplus.q15', 'netplus.troubleshooting', 'A direct connection to an expected IP address works. Connecting to its hostname fails. What evidence should you check next?',
+      ['The size of the default subnet', 'The current DNS answer and resolver settings', 'The switch power supply', 'The available space on the router'], 1, 'The working connection narrows the issue. Checking resolution for the affected hostname tests a plausible cause before replacing settings.'),
+  ]
+});
+
 const certDepth = {
   'security-plus': {
     objectives: [
@@ -1126,6 +1213,21 @@ for (const track of CERT_TRACKS) {
 }
 
 export const RESEARCH = [
+  {
+    id: 'kashsec-route-change-review', title: 'Writeup: verify a narrow routing change',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy', url: '#/practice/route-change-review',
+    published: '2026-12-08', checked: '2026-12-08', license: 'Original fictional analysis.',
+    topics: ['networking', 'operations'], minutes: 12, difficulty: 'foundation',
+    skills: ['networking.routing.prefix'], objectives: ['netplus.concepts', 'netplus.troubleshooting'],
+    summary: 'Review a change record that checks the affected subnet, a neighboring subnet and the default route.',
+    happened: 'A team added a route for one training subnet. The device reported healthy, so the team compared forwarding decisions to see where the change took effect.',
+    evidence: 'The new /24 fits inside the existing /16. An address inside the /24 matches both. A neighboring address matches the /16 only. A destination outside both uses the default route.',
+    uncertainty: 'A forwarding table identifies the selected next hop. Confirm reachability, the return path and application behavior separately.',
+    defensive: 'Save the previous table and the approved scope. Record the expected result for each affected and unaffected sample. Write down who can reverse the change and the condition that calls for it.',
+    check: 'What observation would cause you to roll back if the affected destination takes the expected route but its neighbor does not?',
+    portfolio: 'Write a short review note with the prior route, affected prefix, sample observations and rollback trigger.',
+    reference: { title: 'RFC 1812 IPv4 next hop selection', url: 'https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3' }
+  },
   {
     id: "kashsec-threat-to-test",
     title: "Writeup: trace an access risk to its regression tests",
@@ -1994,7 +2096,7 @@ export function skillById(id) {
 export const PATH_SKILL_LINKS = {
   '00-fresher-basics': ['foundations.cia', 'privacy.footprint'],
   '01-introduction': ['foundations.cia', 'grc.control.evidence'],
-  '02-networking': ['networking.dns.resolution', 'web.http.status'],
+  '02-networking': ['networking.dns.resolution', 'networking.routing.prefix', 'networking.segmentation.check', 'web.http.status'],
   '03-linux': ['soc.triage.logs', 'cloud.iam.least-privilege'],
   '04-python': ['detect.rule.precision', 'appsec.review.trust-boundary'],
   '05-web-basics': ['web.http.status', 'web.cache.response-privacy'],
@@ -2004,7 +2106,7 @@ export const PATH_SKILL_LINKS = {
   '09-digital-privacy': ['privacy.footprint', 'web.cache.response-privacy'],
   '10-fundamentals': ['foundations.cia', 'soc.triage.logs', 'soc.phishing.signals'],
   '11-web-security': ['web.cache.response-privacy', 'web.authz.object-level', 'web.authn.jwt'],
-  '12-network-security': ['networking.dns.resolution', 'detect.rule.precision'],
+  '12-network-security': ['networking.routing.prefix', 'networking.segmentation.check', 'networking.dns.resolution', 'detect.rule.precision'],
   '13-mobile-security': ['mobile.storage.backup', 'mobile.api.authorization'],
   '14-ethical-hacking': ['appsec.review.trust-boundary', 'grc.control.evidence'],
   '15-bug-bounty': ['appsec.review.trust-boundary', 'appsec.risk.prioritize'],
@@ -2858,7 +2960,7 @@ export const CAREER_GAPS = [
   { id: 'bugbounty', title: 'Bug Bounty Hunter', href: '#/careers/bugbounty', skills: ['web.http.status', 'web.injection.sql', 'web.authz.object-level', 'web.xss.context', 'web.authn.jwt'] },
   { id: 'cloud', title: 'Cloud Security Engineer', href: '#/careers/cloud', skills: ['cloud.shared.responsibility', 'cloud.iam.least-privilege', 'appsec.supply.workflow'] },
   { id: 'dfir', title: 'Digital Forensics and IR', href: '#/careers/dfir', skills: ['soc.triage.logs', 'soc.phishing.signals', 'malware.triage.static'] },
-  { id: 'netsec', title: 'Network Security Engineer', href: '#/careers/netsec', skills: ['networking.dns.resolution', 'web.http.status'] },
+  { id: 'netsec', title: 'Network Security Engineer', href: '#/careers/netsec', skills: ['networking.routing.prefix', 'networking.segmentation.check', 'networking.dns.resolution', 'web.http.status'] },
   { id: 'threatintel', title: 'Threat Intelligence Analyst', href: '#/careers/threatintel', skills: ['soc.phishing.signals', 'soc.triage.logs'] },
   { id: 'malware', title: 'Malware Analyst', href: '#/careers/malware', skills: ['malware.triage.static'] },
   { id: 'ai', title: 'AI Red Teamer', href: '#/careers/ai', skills: ['ai.agent.tool-boundary'] },
@@ -2980,9 +3082,9 @@ export function pageCopies() {
       file: 'certlab/index.html',
       path: '/certlab/',
       title: 'Certification prep hub · KashSec Academy',
-      description: 'Free preparation for Security+, OSCP+, SC-200 and ISC2 CC, with original checks, official outlines and separate edition records.',
+      description: 'Free Network+, Security+, OSCP+, SC-200, ISC2 CC and AI certification study plans with original questions and official exam outlines.',
       heading: 'Certification prep',
-      body: `<p>Prepare for CompTIA Security+, OffSec OSCP+, Microsoft SC-200, or ISC2 CC. Each plan links to lessons, local cases, provider resources and original formative practice.</p><p>${esc(certText)}</p><p><a href="/skills/">See the skills behind the plans</a> · <a href="/cybercity/">Open the Northbridge case</a> · <a href="/fix-verify/">Fix an authorization bug</a> · <a href="/research/">Read the source notes</a></p>`
+      body: `<p>Choose a networking, security or AI certification. Each plan links to lessons, practice and official provider resources.</p><p>${esc(certText)}</p><p><a href="/skills/">See the skills behind the plans</a> · <a href="/cybercity/">Open the Northbridge case</a> · <a href="/fix-verify/">Fix an authorization bug</a> · <a href="/research/">Read the source notes</a></p>`
     },
     {
       file: 'research/index.html',
