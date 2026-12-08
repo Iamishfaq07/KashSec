@@ -1,6 +1,8 @@
 /* KashSec studio model: skills graph, CertLab, Research Vault, Fix & Verify.
    Pure data and functions. No DOM. Safe to import from Node tests and the browser. */
 
+import { EXTERNAL_PRACTICE_PATH, EXTERNAL_PRACTICE_REVIEWED, externalPracticeCards } from './external-practice.js';
+
 import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, gradeLab, labById, practiceEvidence } from './practice.js';
 
 export const STUDIO_VERSION = 1;
@@ -3087,6 +3089,14 @@ export function pageCopies() {
       body: `<p>Choose a networking, security or AI certification. Each plan links to lessons, practice and official provider resources.</p><p>${esc(certText)}</p><p><a href="/skills/">See the skills behind the plans</a> · <a href="/cybercity/">Open the Northbridge case</a> · <a href="/fix-verify/">Fix an authorization bug</a> · <a href="/research/">Read the source notes</a></p>`
     },
     {
+      file: 'practice/external/index.html',
+      path: EXTERNAL_PRACTICE_PATH,
+      title: 'External cybersecurity practice · KashSec Academy',
+      description: 'Find external cybersecurity exercises by topic, from networking and AppSec to cloud IAM, incident analysis and AI security.',
+      heading: 'External practice',
+      body: `<p>Choose a resource by topic. Each entry explains the setup and has a related KashSec activity. Provider links checked <time datetime="${EXTERNAL_PRACTICE_REVIEWED}">${EXTERNAL_PRACTICE_REVIEWED}</time>.</p><p><a href="/labs/">All labs</a> · <a href="/expert-labs/">Expert Labs</a></p>${externalPracticeCards(esc)}`
+    },
+    {
       file: 'research/index.html',
       path: '/research/',
       title: 'Research vault · KashSec Academy',
@@ -3140,7 +3150,7 @@ export function pageCopies() {
       title: 'Practice labs · KashSec Academy',
       description: 'Graded browser labs for HTTP, OAuth, Kubernetes, CI, phishing, a ransomware timeline, a detection filter, retrieval, and assistant memory. Fixtures only.',
       heading: 'Practice labs',
-      body: `<p>${PRACTICE_LABS.length} graded fixtures run in this browser. The full practice roadmap also links to earlier exercises. The mobile fixture reviews a synthetic file inventory and does not access a phone.</p><p>${esc(PRACTICE_LABS.map(lab => `${lab.title}. ${lab.summary}`).join(' '))}</p><p>${esc(LAB_ROADMAP.map(item => `${item.n}. ${item.title} (${item.status}).`).join(' '))}</p><p><a href="/cybercity/">Northbridge case</a> · <a href="/foundations/">Ten foundation bridges</a> · <a href="/labs/">Original browser labs</a></p>`
+      body: `<p>${PRACTICE_LABS.length} graded fixtures run in this browser. The full practice roadmap also links to earlier exercises. The mobile fixture reviews a synthetic file inventory and does not access a phone.</p><p>${esc(PRACTICE_LABS.map(lab => `${lab.title}. ${lab.summary}`).join(' '))}</p><p>${esc(LAB_ROADMAP.map(item => `${item.n}. ${item.title} (${item.status}).`).join(' '))}</p><p><a href="/cybercity/">Northbridge case</a> · <a href="/foundations/">Ten foundation bridges</a> · <a href="/labs/">Original browser labs</a> · <a href="/practice/external/">External practice by topic</a></p>`
     },
     {
       file: 'foundations/index.html',

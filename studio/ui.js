@@ -1,3 +1,4 @@
+import { EXTERNAL_PRACTICE_REVIEWED, EXTERNAL_PRACTICE_TOPICS, externalPracticeCards, externalPracticeTopic } from './external-practice.js';
 import { publishingControls, wirePublishing } from './portfolio-share.js';
 import { CASE_RUBRICS, WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches, researchCaseOfWeek } from './research.js';
 import { studyPlanCalendar } from './calendar.js';
@@ -936,10 +937,51 @@ function renderCoach(state, kind, termId) {
     <section class="ks-card"><h2>Glossary</h2><div class="ks-filters" role="group" aria-label="Glossary">${terms}</div></section>`);
 }
 
+function renderExternalPractice(root) {
+  root.innerHTML = `<section class="sec ks-studio">
+    <nav class="lab-collection-tabs" aria-label="Lab collections">
+      <a href="/labs/">All labs</a>
+      <a href="/expert-labs/">Expert Labs</a>
+      <a href="/practice/external/" aria-current="page">External practice</a>
+    </nav>
+    <h1 class="sec-title">External practice</h1>
+    <p class="sec-sub">Explore exercises and guided reviews by topic. Each resource lists its setup requirements. Providers keep their own progress records.</p>
+    <div class="ks-card">
+      <label for="ksExternalTopic">Practice topic</label>
+      <select id="ksExternalTopic">
+        <option value="">All topics</option>
+        ${EXTERNAL_PRACTICE_TOPICS.map(topic => `<option value="${esc(topic.id)}">${esc(topic.label)}</option>`).join('')}
+      </select>
+    </div>
+    <p id="ksExternalCount" role="status"></p>
+    <p class="ks-meta">Provider links checked <time datetime="${EXTERNAL_PRACTICE_REVIEWED}">${EXTERNAL_PRACTICE_REVIEWED}</time>.</p>
+    <div class="ks-grid">${externalPracticeCards(esc)}</div>
+  </section>`;
+  const filter = root.querySelector('#ksExternalTopic');
+  const status = root.querySelector('#ksExternalCount');
+  const cards = root.querySelectorAll('[data-external-topic]');
+  const apply = () => {
+    for (const card of cards) card.hidden = !!filter.value && card.dataset.externalTopic !== filter.value;
+    const count = filter.value ? 1 : cards.length;
+    status.textContent = count === 1 ? '1 topic shown.' : `${count} topics shown.`;
+  };
+  filter.value = externalPracticeTopic(location.search);
+  apply();
+  filter.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.delete('path');
+    if (filter.value) url.searchParams.set('topic', filter.value);
+    else url.searchParams.delete('topic');
+    history.replaceState(history.state, '', url);
+    apply();
+  });
+}
+
 function renderPracticeHome() {
   const labs = PRACTICE_LABS.map(lab => `<article class="ks-card"><h2><a href="#/practice/${lab.id}">${esc(lab.title)}</a></h2><p>${esc(lab.summary)}</p><p class="ks-meta">${lab.minutes} min</p></article>`).join('');
   const roadmap = LAB_ROADMAP.map(item => `<li><a href="${esc(item.href)}">${esc(item.title)}</a> — ${esc(item.status)}. ${esc(item.note)}</li>`).join('');
   return shell('Practice labs', 'Graded fixtures in the browser. A pass is not a production test and not a certificate.', '<span>Practice</span>', `
+    <p><a href="/practice/external/">Find external practice by topic</a></p>
     <div class="ks-grid">${labs}</div>
     <section class="ks-card"><h2>The 18-lab set</h2><ol>${roadmap}</ol>
       <p class="ks-note">Shipped means this page grades it. Existing means an older KashSec lab already does the job. Specified means it is not interactive here.</p>
@@ -1175,6 +1217,9 @@ export function renderStudio(root, hash) {
   } else if (section === 'practice' && !id) {
     root.innerHTML = renderPracticeHome();
     title = 'Practice labs · KashSec Academy';
+  } else if (section === 'practice' && id === 'external') {
+    renderExternalPractice(root);
+    title = 'External practice · KashSec Academy';
   } else if (section === 'practice') {
     const lab = labById(id);
     if (!lab) root.innerHTML = shell('Lab not found', 'That practice lab is not in this set.', `<a href="#/practice">Practice</a>`, '<p><a href="#/practice">Back to practice</a></p>');
