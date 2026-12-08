@@ -100,3 +100,12 @@ A full regression run reproduced a STRIDE worksheet overwrite between two tabs. 
 - The generated HTML contains a valid lesson lab link on all 547 pages. Automated checks validate every path mapping and exact lesson override, every new lab’s expected and incorrect inputs, and the absence of a passing result with no answers.
 - The Chromium and Firefox workflow checks grading, restores the result after reload and returns to the lesson with existing notes and reading completion preserved. Invalid lesson origins show the general practice entry. The new script runs inside `npm run test:studio-ui`.
 - The preview retry and lesson navigation suite passed its free-lab link assertion and rendered all 547 lessons. The existing reader practice suite passed 46 checks. Data integrity, Studio and offline checks passed, and SEO checked 836 sitemap URLs.
+
+## Free external resources from lessons
+
+- Reviewed all 35 provider URLs on 8 December 2026. All returned a successful response. The NIST incident-response landing page returned a transient 503 during the batch check and succeeded on retry. Its official PDF also loaded.
+- Chromium verified the no-sign-in filter, its shareable URL, switching topics, clearing the filter, and the link from a Linux lesson. All 547 generated lesson pages link to their path’s filtered directory. The directory remains readable as HTML before its filters load.
+- The preview reader opens the same path-filtered destination. Preview typechecking and lesson tests passed, and local SEO verified all 836 sitemap routes.
+
+- PR #105 merged as `31b6af59` after the hosted test job, CodeQL and Cloudflare preview passed. The existing OAuth fixture now grades a fixed registration match instead of evaluating callback URLs with an incomplete prefix comparison. The stored policy choice keys remain compatible. [PR #105](https://github.com/Iamishfaq07/KashSec/pull/105)
+- The expanded resource branch passed all eight Studio browser scripts and reproduced its generated files from a clean worktree.

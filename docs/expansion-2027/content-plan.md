@@ -42,3 +42,8 @@ Local candidate adds one Studio lab, improves one existing lesson and adds two r
 
 - Added 16 original four-minute scenarios to the existing Studio lab catalog. Cases cover sharing, file access, Python records, routing and cloud basics, assessment scope, static triage, evidence, AI verification and OT handoffs.
 - All 547 lessons link to a suggested lab from one of the 27 learning paths. Exact lesson matches take precedence when mapped. Suggested labs are reusable across lessons and browser scoring uses the existing Studio save.
+
+### Expanded free external practice
+
+- Added 15 external resources, bringing the directory to 35. The 24 activities labeled free in browser can be started without installing software or signing in. Every path maps to a topic with at least one such activity.
+- Lesson readers link to their prefiltered external resources next to the local lab. The topic and browser selection are shareable as URL parameters.

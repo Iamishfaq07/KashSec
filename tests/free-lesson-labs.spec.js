@@ -16,6 +16,7 @@ for (const path of paths) {
     const key = `${path.id}/${lesson.id}`;
     const html = await readFile(new URL(`../lesson/${key}.html`, import.meta.url), 'utf8');
     assert.ok(html.includes(`href="/practice/lesson-lab/?from=${encodeURIComponent(key)}"`), `No starter link for ${key}`);
+    assert.ok(html.includes(`href="/practice/external/?path=${path.n}&amp;access=browser"`), `No free resource link for ${key}`);
   }
 }
 for (const lab of LESSON_STARTER_LABS) {

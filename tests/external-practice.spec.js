@@ -16,7 +16,7 @@ for (const track of new Set(EXPERT_LABS.map(lab => lab.track))) {
   assert.notEqual(externalPracticeHref(track), EXTERNAL_PRACTICE_PATH);
 }
 for (const { local, resources } of EXTERNAL_PRACTICE_TOPICS) {
-  assert.ok(resources.length);
+  assert.ok(resources.some(resource => resource.browserReady));
   const file = local[0].endsWith('/') ? `${local[0]}index.html` : local[0];
   await readFile(new URL(`..${file}`, import.meta.url));
   for (const { url, task, format } of resources) {
@@ -60,6 +60,24 @@ try {
   assert.equal(await filter.inputValue(), 'ai-security');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   assert.equal(await page.evaluate(() => localStorage.getItem('kashsec_state_v1')), saved);
+
+  await go('/lesson/03-linux/terminal-basics.html');
+  await page.getByRole('link', { name: 'Free external resources' }).click();
+  await page.getByText('1 free browser resource shown.').waitFor();
+  assert.equal(await filter.inputValue(), 'linux');
+  const onlyBrowser = page.getByRole('checkbox', { name: 'Free in browser, no sign-in' });
+  assert.equal(await onlyBrowser.isChecked(), true);
+  assert.equal(await cards.getByRole('link', { name: /ShellCheck/ }).count(), 1);
+  assert.equal(await cards.getByRole('link', { name: /LabEx/ }).count(), 0);
+  await filter.selectOption('');
+  await page.waitForURL('**/practice/external/?access=browser');
+  assert.equal(await cards.count(), topicIds.length);
+  await page.reload();
+  assert.equal(await onlyBrowser.isChecked(), true);
+  await onlyBrowser.uncheck();
+  await page.waitForURL('**/practice/external/');
+  assert.equal(await cards.getByRole('link', { name: /LabEx/ }).count(), 1);
+
 
   await go('/lesson/00-fresher-basics/');
   await page.getByRole('link', { name: 'External practice for this path' }).click();

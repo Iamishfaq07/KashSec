@@ -27,6 +27,7 @@ try {
   await freeLab.waitFor();
   assert.equal(await freeLab.getAttribute('href'), 'https://kashsec.com/practice/lesson-lab/?from=02-networking%2Frouting-basics');
   assert.equal(await freeLab.getAttribute('target'), '_blank');
+  assert.equal(await page.getByRole('link', { name: /Free external resources/ }).getAttribute('href'), 'https://kashsec.com/practice/external/?path=02&access=browser');
   const practice = page.getByRole('link', { name: 'Review a fictional route change' });
   await practice.waitFor();
   assert.equal(await practice.getAttribute('href'), 'https://kashsec.com/practice/route-change-review/');
