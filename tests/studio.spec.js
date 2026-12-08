@@ -133,6 +133,7 @@ assert.match(coachAnswer('invoice', {}).body, /have not run/);
 assert.equal(SKILLS.length > 7, true);
 const oauth = labById('oauth');
 assert.equal(gradeLab(oauth, oauth.secureInput).passed, true);
+assert.deepEqual(gradeLab(oauth, { ...oauth.secureInput, redirect: 'prefix' }).results.filter(result => !result.pass).map(result => result.id), ['redirect']);
 assert.equal(practiceEvidence({ oauth: { ran: true, input: oauth.vulnerableInput } })[0].level, 'practiced');
 assert.equal(practiceEvidence({ oauth: { ran: true, input: oauth.secureInput } })[0].level, 'auto-verified');
 const downloaded = JSON.parse(passportJson({ mastered: ['foundations.cia'] }));

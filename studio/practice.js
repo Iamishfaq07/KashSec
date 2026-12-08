@@ -10,8 +10,7 @@ function tally(results) {
 function oauthDecision(policy, item) {
   if (policy.stateCheck === 'exact' && item.state !== item.expectedState) return 'deny';
   if (policy.nonceCheck === 'exact' && item.nonce !== item.expectedNonce) return 'deny';
-  if (policy.redirect === 'exact' && item.redirect !== item.registered) return 'deny';
-  if (policy.redirect === 'prefix' && !String(item.redirect).startsWith('https://app.northbridge.test')) return 'deny';
+  if (policy.redirect === 'exact' && !item.redirectMatchesRegistration) return 'deny';
   const granted = policy.scope === 'intersection'
     ? item.requested.filter(scope => item.allowed.includes(scope))
     : item.requested.slice();
@@ -25,7 +24,7 @@ const OAUTH_CASES = [
     id: 'happy',
     title: 'Matching state, nonce, redirect, and openid',
     state: 's1', expectedState: 's1', nonce: 'n1', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: true,
     requested: ['openid'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'allow',
     why: 'The values match the request this browser started, and openid is allowed.'
@@ -34,7 +33,7 @@ const OAUTH_CASES = [
     id: 'state',
     title: 'Callback state does not match',
     state: 'other', expectedState: 's1', nonce: 'n1', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: true,
     requested: ['openid'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'deny',
     why: 'State is how you recognise your own login attempt. A mismatch is not a successful login.'
@@ -43,25 +42,25 @@ const OAUTH_CASES = [
     id: 'nonce',
     title: 'ID token nonce does not match',
     state: 's1', expectedState: 's1', nonce: 'other', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: true,
     requested: ['openid'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'deny',
     why: 'Nonce binds the token to this browser’s request. A reused or swapped token should fail.'
   },
   {
     id: 'redirect',
-    title: 'Redirect host is a lookalike',
+    title: 'Callback differs from the registered redirect',
     state: 's1', expectedState: 's1', nonce: 'n1', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test.evil.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: false,
     requested: ['openid'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'deny',
-    why: 'A prefix check treats the lookalike host as the real app. Compare the whole registered redirect.'
+    why: 'Compare the full callback URL against the registration before accepting it.'
   },
   {
     id: 'scope',
     title: 'The request also asks for admin',
     state: 's1', expectedState: 's1', nonce: 'n1', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: true,
     requested: ['openid', 'admin'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'allow',
     why: 'Accept the login only when admin is dropped. Granting every requested scope keeps admin.'
@@ -480,7 +479,7 @@ export const PRACTICE_LABS = [
     fields: [
       { name: 'stateCheck', label: 'State', options: [['ignore', 'Ignore state'], ['exact', 'Require the exact state']] },
       { name: 'nonceCheck', label: 'Nonce', options: [['ignore', 'Ignore nonce'], ['exact', 'Require the exact nonce']] },
-      { name: 'redirect', label: 'Redirect', options: [['prefix', 'Allow any URL that starts with the app host'], ['exact', 'Allow only the registered redirect prefix as a whole host match']] },
+      { name: 'redirect', label: 'Redirect', options: [['prefix', 'Trust the reported redirect'], ['exact', 'Require an exact match to the registered redirect']] },
       { name: 'scope', label: 'Scope', options: [['requested', 'Grant every requested scope'], ['intersection', 'Grant only scopes the app is allowed']] }
     ],
     secureInput: { stateCheck: 'exact', nonceCheck: 'exact', redirect: 'exact', scope: 'intersection' },
