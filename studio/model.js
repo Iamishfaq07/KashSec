@@ -3089,6 +3089,14 @@ export function pageCopies() {
       body: `<p>Choose a networking, security or AI certification. Each plan links to lessons, practice and official provider resources.</p><p>${esc(certText)}</p><p><a href="/skills/">See the skills behind the plans</a> · <a href="/cybercity/">Open the Northbridge case</a> · <a href="/fix-verify/">Fix an authorization bug</a> · <a href="/research/">Read the source notes</a></p>`
     },
     {
+      file: 'practice/lesson-lab/index.html',
+      path: '/practice/lesson-lab/',
+      title: 'Free browser labs for lessons · KashSec Academy',
+      description: 'Start a free lesson lab with training scenarios, a hint and explanations. Everything runs in your browser without an account.',
+      heading: 'Free browser labs',
+      body: '<p>Every course lesson has a suggested lab. Open its Free browser lab section to start, or browse the practice catalog to choose another activity.</p><p><a href="/lesson/">Choose a lesson</a> · <a href="/practice/">Browse free practice labs</a></p>'
+    },
+    {
       file: 'practice/external/index.html',
       path: EXTERNAL_PRACTICE_PATH,
       title: 'External cybersecurity practice · KashSec Academy',

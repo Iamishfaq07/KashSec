@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium, firefox } from 'playwright';
+import { LESSON_STARTER_LABS, LESSON_LAB_PATHS, LESSON_LAB_EXACT, lessonLabId } from '../studio/lesson-labs.js';
+import { gradeLab, labById } from '../studio/practice.js';
+
+const { paths } = JSON.parse(await readFile(new URL('../preview/src/data/catalog.json', import.meta.url)));
+assert.deepEqual(Object.keys(LESSON_LAB_PATHS).sort(), paths.map(path => path.id).sort());
+const keys = new Set(paths.flatMap(path => path.lessons.map(lesson => `${path.id}/${lesson.id}`)));
+for (const [key, id] of Object.entries(LESSON_LAB_EXACT)) {
+  assert.ok(keys.has(key) && labById(id), `Unknown lesson or lab in ${key}`);
+}
+for (const path of paths) {
+  for (const lesson of path.lessons) {
+    assert.ok(labById(lessonLabId(path.id, lesson.id)));
+    const key = `${path.id}/${lesson.id}`;
+    const html = await readFile(new URL(`../lesson/${key}.html`, import.meta.url), 'utf8');
+    assert.ok(html.includes(`href="/practice/lesson-lab/?from=${encodeURIComponent(key)}"`), `No starter link for ${key}`);
+  }
+}
+for (const lab of LESSON_STARTER_LABS) {
+  assert.equal(lab.items.length, 2);
+  assert.equal(gradeLab(lab, {}).passed, false);
+  assert.equal(gradeLab(lab, lab.vulnerableInput).passedCount, 0);
+  assert.equal(gradeLab(lab, lab.secureInput).passedCount, 2);
+}
+assert.equal(lessonLabId('__proto__', 'unknown'), '');
+
+const base = new URL(process.env.BASE || 'http://127.0.0.1:8000');
+const browser = process.env.KASH_BROWSER === 'firefox' ? await firefox.launch()
+  : await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+try {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: 'block' });
+  await ctx.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort());
+  await ctx.addInitScript(() => {
+    if (!localStorage.getItem('kashsec_state_v1')) localStorage.setItem('kashsec_state_v1', JSON.stringify({ tourSeen: true, tourDone: true }));
+  });
+  const page = await ctx.newPage();
+  const go = path => page.goto(new URL(path, base).href);
+  await go('/lesson/03-linux/terminal-basics.html');
+  await page.locator('#content[aria-busy="false"]').waitFor();
+  await page.locator('.notes-panel summary').click();
+  await page.locator('#lessonNotes').fill('Keep this Linux note.');
+  await page.getByRole('link', { name: 'Start free lab' }).click();
+
+  const form = page.locator('#ksPractice');
+  await page.getByRole('heading', { level: 1, name: 'Check Linux file access' }).waitFor();
+  const submit = form.getByRole('button', { name: 'Run checks' });
+  await submit.click();
+  await form.getByText('0 of 2 checks match.').waitFor();
+  const lab = labById('starter-linux-access');
+  for (const [name, answer] of Object.entries(lab.secureInput)) {
+    await form.locator(`select[name="${name}"]`).selectOption(answer);
+  }
+  await submit.click();
+  await form.getByText(/All 2 checks passed/).waitFor();
+  await page.reload();
+  await form.getByText(/All 2 checks passed/).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await page.getByRole('link', { name: 'Return to lesson', exact: true }).click();
+  await page.locator('#lessonNotes').waitFor({ state: 'attached' });
+  assert.equal(await page.locator('#lessonNotes').inputValue(), 'Keep this Linux note.');
+  assert.equal(await page.evaluate(() => isComplete('03-linux', 'terminal-basics')), false);
+
+  await go('/lesson/02-networking/routing-basics.html');
+  await page.getByRole('link', { name: 'Start free lab' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Verify a routing change' }).waitFor();
+  assert.equal(await form.getAttribute('data-lab'), 'route-change-review');
+
+  for (const source of ['https://example.net/', '03-linux/not-a-lesson']) {
+    await go(`/practice/lesson-lab/?from=${encodeURIComponent(source)}`);
+    await page.getByRole('heading', { level: 1, name: 'Free browser labs' }).waitFor();
+    assert.equal(await page.locator('.practice-return').count(), 0);
+    assert.equal(await form.count(), 0);
+  }
+  console.log(`PASS: ${keys.size} free lab links, ${paths.length} path mappings, ${LESSON_STARTER_LABS.length} new labs, grading, reload, and return with preserved notes.`);
+} finally {
+  await browser.close();
+}

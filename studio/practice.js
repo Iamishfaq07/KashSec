@@ -1,3 +1,5 @@
+import { LESSON_STARTER_LABS } from './lesson-labs.js';
+
 /* Graded browser labs and the 18-lab catalog.
    No DOM. Secure and vulnerable fixtures are checked by validatePractice(). */
 
@@ -224,6 +226,7 @@ function checkEvidenceHandoff(input) {
 }
 
 export const PRACTICE_LABS = [
+  ...LESSON_STARTER_LABS,
   {
     id: 'route-change-review', title: 'Verify a routing change', minutes: 15,
     summary: 'Read a fictional forwarding table and check that the change leaves neighboring destinations on their original path.',
@@ -776,7 +779,7 @@ export const LAB_COACHING = {
 };
 
 export function labCoaching(id) {
-  return LAB_COACHING[id] || { hint: '', debrief: '' };
+  return LAB_COACHING[id] || labById(id)?.coaching || { hint: '', debrief: '' };
 }
 
 export function glossaryById(id) {
@@ -806,7 +809,8 @@ export function validatePractice() {
     if (!gradeLab(lab, lab.secureInput).passed) errors.push(`practice lab ${lab.id} secure input does not pass`);
     if (gradeLab(lab, lab.vulnerableInput).passed) errors.push(`practice lab ${lab.id} vulnerable input unexpectedly passes`);
     if (gradeLab(lab, {}).passed) errors.push(`practice lab ${lab.id} passes with no answers`);
-    if (!LAB_COACHING[lab.id]?.hint || !LAB_COACHING[lab.id]?.debrief) errors.push(`practice lab ${lab.id} is missing a hint or debrief`);
+    const { hint, debrief } = labCoaching(lab.id);
+    if (!hint || !debrief) errors.push(`practice lab ${lab.id} is missing a hint or debrief`);
   }
   const roadmapIds = new Set(LAB_ROADMAP.map(item => item.n));
   if (roadmapIds.size !== 18) errors.push('lab roadmap is not 18 items');

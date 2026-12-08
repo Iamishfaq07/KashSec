@@ -319,6 +319,18 @@ function LessonPage() {
             />
           ) : null}
           {status === "ready" ? <LessonCheck key={key} lessonKey={key} /> : null}
+          <section className="mt-8 rounded-card border border-line bg-surface p-4" aria-labelledby="free-lesson-lab">
+            <h2 id="free-lesson-lab" className="font-display text-xl">Free browser lab</h2>
+            <p className="mt-1 text-sm text-muted">Try a short activity from this learning path. No account or installation needed.</p>
+            <a
+              className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-amber"
+              href={`https://kashsec.com/practice/lesson-lab/?from=${encodeURIComponent(key)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Start free lab <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </section>
           <div className="mt-8 flex flex-wrap gap-3">
             {status === "ready" && next ? (
               <Button

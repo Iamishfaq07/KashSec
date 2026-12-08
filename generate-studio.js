@@ -29,7 +29,7 @@ const metaDesc = page => clampText(page.description, 158);
 const metaTitle = page => page.title.length <= 65 ? page.title : page.title.replace(/ · KashSec Academy$/, ' · KashSec');
 function studioLastmod() {
   const today = new Date().toISOString().slice(0, 10);
-  const sources = ['studio/model.js', 'studio/external-practice.js', 'generate-studio.js', 'app.js'];
+  const sources = ['studio/model.js', 'studio/external-practice.js', 'studio/lesson-labs.js', 'generate-studio.js', 'app.js'];
   try {
     const dirty = new Set();
     for (const args of [['diff', '--name-only'], ['ls-files', '--others', '--exclude-standard']]) {
@@ -56,7 +56,7 @@ export function publishStudio() {
   const kinds = { certlab: 'Certification prep', research: 'Research', practice: 'Practice fixture', skills: 'Skill', cybercity: 'Case desk' };
   const discovery = pages.flatMap(page => {
     const [, section, id] = page.path.split('/');
-    return id && kinds[section]
+    return id && kinds[section] && page.path !== '/practice/lesson-lab/'
       ? [{ title: page.heading, desc: page.description, context: kinds[section], url: `#/${section}/${id}` }]
       : [];
   });

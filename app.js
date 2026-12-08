@@ -2857,9 +2857,12 @@ function renderStudio(hash){
   app.innerHTML = `<div class="loading" role="status">Opening the studio…</div>`;
   import('/studio/ui.js').then(mod=>{
     if(generation !== renderGeneration) return;
-    mod.renderStudio(app, hash);
+    const lessonKey = hash === '#/practice/lesson-lab' ? new URLSearchParams(location.search).get('from') : '';
+    const parts = lessonKey?.split('/') || [];
+    const originLesson = parts.length === 2 ? findSubContext(parts[0], parts[1]) : null;
+    mod.renderStudio(app, hash, originLesson);
     currentStudioFlush = mod.flushStudioDraft;
-    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js','portfolio-share.js','external-practice.js']){
+    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js','portfolio-share.js','external-practice.js','lesson-labs.js']){
       cacheOpenedAsset('studio/' + file);
     }
     const canonical = publicCanonicalUrl(activeRoute());
@@ -7520,6 +7523,11 @@ async function renderSubLesson(pathId, subId){
         </div>` : ''}
         <div class="md" id="content" data-lesson="${pathId}/${subId}" aria-busy="true">${fallbackHtml ? `<article>${fallbackHtml}</article>` : '<div class="loading" role="status">Loading lesson…</div>'}</div>
         <div id="microCheck"></div>
+        <section class="lesson-free-lab" aria-labelledby="freeLessonLabHeading">
+          <h2 id="freeLessonLabHeading">Free browser lab</h2>
+          <p>Try a short activity from this learning path. No account or installation needed.</p>
+          <a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${pathId}/${subId}`)}">Start free lab</a>
+        </section>
         ${lessonPracticeHTML(ctx)}
         ${STATE.studyPlan.updatedAt ? '<p class="study-return"><a class="btn-ghost sm" href="#/planner">Back to my study plan</a></p>' : ''}
         ${STATE.learningGuide.updatedAt ? '<p class="study-return"><a class="btn-ghost sm" href="#/start">Back to my starting route</a></p>' : ''}
