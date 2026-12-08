@@ -19,6 +19,7 @@ function LabsPage() {
       <nav className="mb-6 flex flex-wrap gap-3" aria-label="Lab collections">
         <Link to="/labs" aria-current="page" className="rounded-xl border border-amber px-4 py-3">All labs</Link>
         <Link to="/expert-labs" className="rounded-xl border border-line px-4 py-3 text-amber">Expert Labs · New</Link>
+        <a href="https://kashsec.com/practice/external/" className="rounded-xl border border-line px-4 py-3 text-amber">External practice</a>
       </nav>
       <p className="text-sm uppercase tracking-[0.18em] text-teal">Practice</p>
       <h1 className="mt-2 font-display text-5xl">Labs</h1>

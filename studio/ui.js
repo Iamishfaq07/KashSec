@@ -1,3 +1,5 @@
+import { LESSON_STARTER_LABS, lessonLabId } from './lesson-labs.js';
+import { EXTERNAL_PRACTICE_REVIEWED, EXTERNAL_PRACTICE_TOPICS, externalPracticeCards, externalPracticeTopic } from './external-practice.js';
 import { publishingControls, wirePublishing } from './portfolio-share.js';
 import { CASE_RUBRICS, WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches, researchCaseOfWeek } from './research.js';
 import { studyPlanCalendar } from './calendar.js';
@@ -91,7 +93,7 @@ function modeSwitch(mode) {
   return `<div class="ks-filters" role="group" aria-label="Help level">${['guided', 'standard', 'expert'].map(value => `<button type="button" data-mode="${value}" aria-pressed="${mode === value ? 'true' : 'false'}">${labels[value]}</button>`).join('')}</div>`;
 }
 
-function wireMode(root, hash) {
+function wireMode(root, hash, originLesson) {
   root.querySelectorAll('[data-mode]').forEach(button => {
     button.addEventListener('click', () => {
       const next = loadState();
@@ -106,18 +108,18 @@ function wireMode(root, hash) {
       }
       next.studioMode = button.dataset.mode;
       saveState(next);
-      renderStudio(root, hash);
+      renderStudio(root, hash, originLesson);
     });
   });
 }
 
-function shell(title, lede, crumbs, body) {
+function shell(title, lede, crumbs, body, showSections = true) {
   return `<section class="sec ks-studio">
     <nav class="ks-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> · ${crumbs}</nav>
     <p class="sec-eyebrow">KashSec studio</p>
     <h1 class="sec-title">${title}</h1>
     <p class="sec-sub">${lede}</p>
-    <div class="ks-jumps" role="navigation" aria-label="Studio sections">
+    ${showSections ? `<div class="ks-jumps" role="navigation" aria-label="Studio sections">
       <a href="#/start">Start</a>
       <a href="#/certlab">Cert prep</a>
       <a href="#/research">Research</a>
@@ -129,7 +131,7 @@ function shell(title, lede, crumbs, body) {
       <a href="#/foundations">Foundations</a>
       <a href="#/passport">Skill record</a>
       <a href="#/coach">Coach</a>
-    </div>
+    </div>` : ''}
     ${body}
     ${recovery !== null ? `<p class="ks-note" role="status">${unsupportedVersion ? 'A newer Studio save is protected. Changes in this tab cannot replace it.' : 'Some Studio data needed recovery. The original is available in your Skill record.'} <a href="#/passport">Open Skill record</a></p>` : ''}
     ${persistFailed ? `<p class="ks-note" role="status">${storageConflict ? 'Another tab changed Studio progress. Its save was kept.' : 'Studio could not save to this browser.'} Your current work is in this tab. <a href="#/passport">Download a Studio backup</a> before reloading.</p>` : ''}
@@ -936,10 +938,53 @@ function renderCoach(state, kind, termId) {
     <section class="ks-card"><h2>Glossary</h2><div class="ks-filters" role="group" aria-label="Glossary">${terms}</div></section>`);
 }
 
+function renderExternalPractice(root) {
+  root.innerHTML = `<section class="sec ks-studio">
+    <nav class="lab-collection-tabs" aria-label="Lab collections">
+      <a href="/labs/">All labs</a>
+      <a href="/expert-labs/">Expert Labs</a>
+      <a href="/practice/external/" aria-current="page">External practice</a>
+    </nav>
+    <h1 class="sec-title">External practice</h1>
+    <p class="sec-sub">Explore exercises and guided reviews by topic. Each resource lists its setup requirements. Providers keep their own progress records.</p>
+    <div class="ks-card">
+      <label for="ksExternalTopic">Practice topic</label>
+      <select id="ksExternalTopic">
+        <option value="">All topics</option>
+        ${EXTERNAL_PRACTICE_TOPICS.map(topic => `<option value="${esc(topic.id)}">${esc(topic.label)}</option>`).join('')}
+      </select>
+    </div>
+    <p id="ksExternalCount" role="status"></p>
+    <p class="ks-meta">Provider links checked <time datetime="${EXTERNAL_PRACTICE_REVIEWED}">${EXTERNAL_PRACTICE_REVIEWED}</time>.</p>
+    <div class="ks-grid">${externalPracticeCards(esc)}</div>
+  </section>`;
+  const filter = root.querySelector('#ksExternalTopic');
+  const status = root.querySelector('#ksExternalCount');
+  const cards = root.querySelectorAll('[data-external-topic]');
+  const apply = () => {
+    for (const card of cards) card.hidden = !!filter.value && card.dataset.externalTopic !== filter.value;
+    const count = filter.value ? 1 : cards.length;
+    status.textContent = count === 1 ? '1 topic shown.' : `${count} topics shown.`;
+  };
+  filter.value = externalPracticeTopic(location.search);
+  apply();
+  filter.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.delete('path');
+    if (filter.value) url.searchParams.set('topic', filter.value);
+    else url.searchParams.delete('topic');
+    history.replaceState(history.state, '', url);
+    apply();
+  });
+}
+
 function renderPracticeHome() {
-  const labs = PRACTICE_LABS.map(lab => `<article class="ks-card"><h2><a href="#/practice/${lab.id}">${esc(lab.title)}</a></h2><p>${esc(lab.summary)}</p><p class="ks-meta">${lab.minutes} min</p></article>`).join('');
+  const labCard = lab => `<article class="ks-card"><h2><a href="#/practice/${lab.id}">${esc(lab.title)}</a></h2><p>${esc(lab.summary)}</p><p class="ks-meta">${lab.minutes} min</p></article>`;
+  const labs = PRACTICE_LABS.filter(lab => !lab.coaching).map(labCard).join('');
   const roadmap = LAB_ROADMAP.map(item => `<li><a href="${esc(item.href)}">${esc(item.title)}</a> — ${esc(item.status)}. ${esc(item.note)}</li>`).join('');
   return shell('Practice labs', 'Graded fixtures in the browser. A pass is not a production test and not a certificate.', '<span>Practice</span>', `
+    <p><a href="/practice/external/">Find external practice by topic</a></p>
+    <details class="ks-card"><summary>Four-minute starter labs</summary><div class="ks-grid">${LESSON_STARTER_LABS.map(labCard).join('')}</div></details>
     <div class="ks-grid">${labs}</div>
     <section class="ks-card"><h2>The 18-lab set</h2><ol>${roadmap}</ol>
       <p class="ks-note">Shipped means this page grades it. Existing means an older KashSec lab already does the job. Specified means it is not interactive here.</p>
@@ -1003,7 +1048,7 @@ function wireEvidenceDigest(root) {
   });
 }
 
-function renderPracticeLab(state, lab) {
+function renderPracticeLab(state, lab, originLesson) {
   const saved = state.practice[lab.id] || {};
   const input = saved.input || (lab.mode === 'policy' ? { ...lab.vulnerableInput } : {});
   const controls = lab.mode === 'choices'
@@ -1018,7 +1063,9 @@ ${esc(input[field.name])}</textarea></label>`
   const hint = showHint ? `<details class="ks-card"${state.studioMode === 'guided' ? ' open' : ''}><summary>Hint</summary><p>${esc(coaching.hint)}</p></details>` : '<p class="ks-note">Expert hides the hint until a check fails.</p>';
   const debrief = grade?.passed ? `<p>${esc(coaching.debrief)}</p>` : '';
   const results = grade ? `<p role="status">${grade.passed ? `All ${grade.total} checks passed. This fixture still is not a production system.` : `${grade.passedCount} of ${grade.total} checks match.`}</p>${debrief}<ul>${grade.results.filter(item => !item.pass).map(item => `<li>${esc(item.title)}. ${esc(item.why)}</li>`).join('')}</ul>` : '<p>Run the checks before the expected answers are shown.</p>';
+  const returnHref = originLesson ? lessonHref({ path: originLesson.path.id, id: originLesson.sub.id }) : '';
   return shell(lab.title, lab.summary, `<a href="#/practice">Practice</a> · <span>${esc(lab.title)}</span>`, `
+    ${returnHref ? `<p class="practice-return"><a href="${returnHref}">Back to ${esc(originLesson.sub.title)}</a></p>` : ''}
     ${modeSwitch(state.studioMode)}
     ${lab.evidence ? `<section class="ks-card"><h2>${esc(lab.evidenceTitle || 'Synthetic inventory')}</h2><ul>${lab.evidence.map(file => `<li><code>${esc(file.path)}</code> · ${esc(file.purpose)}</li>`).join('')}</ul><p>${esc(lab.limits)}</p><a href="${esc(lab.preparation.href)}">${esc(lab.preparation.title)}</a></section>` : ''}
     ${hint}
@@ -1033,7 +1080,8 @@ ${esc(input[field.name])}</textarea></label>`
       <div id="ksPracticeResult" tabindex="-1">${results}
         ${grade?.output ? `<div class="ks-table-wrap"><table class="ks-compare"><caption>Query results</caption><thead><tr>${grade.output.columns.map(col => `<th scope="col">${esc(col)}</th>`).join('')}</tr></thead><tbody>${grade.output.rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
       </div>
-    </form>`);
+    </form>
+    ${returnHref && grade?.passed ? `<p><a class="btn-amber sm" href="${returnHref}">Return to lesson</a></p>` : ''}`, !originLesson);
 }
 
 function renderShift(state) {
@@ -1069,7 +1117,7 @@ function downloadText(filename, text, type = 'text/markdown;charset=utf-8') {
   URL.revokeObjectURL(url);
 }
 
-export function renderStudio(root, hash) {
+export function renderStudio(root, hash, originLesson = null) {
   flushStudioDraft();
   pendingWriteup = null;
   const state = loadState();
@@ -1175,14 +1223,22 @@ export function renderStudio(root, hash) {
   } else if (section === 'practice' && !id) {
     root.innerHTML = renderPracticeHome();
     title = 'Practice labs · KashSec Academy';
+  } else if (section === 'practice' && id === 'external') {
+    renderExternalPractice(root);
+    title = 'External practice · KashSec Academy';
   } else if (section === 'practice') {
-    const lab = labById(id);
-    if (!lab) root.innerHTML = shell('Lab not found', 'That practice lab is not in this set.', `<a href="#/practice">Practice</a>`, '<p><a href="#/practice">Back to practice</a></p>');
+    const fromLesson = id === 'lesson-lab';
+    const related = fromLesson && originLesson ? lessonLabId(originLesson.path.id, originLesson.sub.id) : '';
+    const lab = labById(fromLesson ? related : id);
+    if (!lab && fromLesson) {
+      title = 'Free browser labs · KashSec Academy';
+      root.innerHTML = shell('Free browser labs', 'Open a lesson to start its suggested activity, or browse the lab collection below.', '<a href="#/practice">Practice</a>', '<p><a href="/lesson/">Choose a lesson</a> · <a href="/practice/">Browse free practice labs</a></p>', false);
+    } else if (!lab) root.innerHTML = shell('Lab not found', 'That practice lab is not in this set.', `<a href="#/practice">Practice</a>`, '<p><a href="#/practice">Back to practice</a></p>');
     else {
-      root.innerHTML = renderPracticeLab(state, lab);
+      root.innerHTML = renderPracticeLab(state, lab, originLesson);
       title = `${lab.title} · KashSec Academy`;
-      wirePractice(root, lab, hash);
-      wireMode(root, hash);
+      wirePractice(root, lab, hash, originLesson);
+      wireMode(root, hash, originLesson);
     }
   } else if (section === 'shift') {
     root.innerHTML = renderShift(state);
@@ -1567,7 +1623,7 @@ function wirePassport(root) {
   });
 }
 
-function wirePractice(root, lab, hash) {
+function wirePractice(root, lab, hash, originLesson) {
   wireEvidenceDigest(root);
   root.querySelector('#ksPractice')?.addEventListener('submit', event => {
     event.preventDefault();
@@ -1582,7 +1638,7 @@ function wirePractice(root, lab, hash) {
     const next = loadState();
     next.practice[lab.id] = { ran: true, input };
     saveState(next);
-    renderStudio(root, hash);
+    renderStudio(root, hash, originLesson);
     root.querySelector('#ksPracticeResult')?.focus();
   });
   root.querySelector('#ksPracticeReset')?.addEventListener('click', () => {
@@ -1590,7 +1646,7 @@ function wirePractice(root, lab, hash) {
     // Reset the attempt while preserving separately recorded skill history.
     delete next.practice[lab.id];
     saveState(next);
-    renderStudio(root, hash);
+    renderStudio(root, hash, originLesson);
     root.querySelector('#ksPractice select, #ksPractice textarea')?.focus();
   });
 }

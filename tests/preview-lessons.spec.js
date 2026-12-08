@@ -23,6 +23,10 @@ try {
   await page.waitForURL('**/linux-filesystem-hierarchy');
   await page.locator('.prose-lesson').waitFor();
   await page.goto(BASE + '/lesson/02-networking/routing-basics');
+  const freeLab = page.getByRole('link', { name: /Start free lab/ });
+  await freeLab.waitFor();
+  assert.equal(await freeLab.getAttribute('href'), 'https://kashsec.com/practice/lesson-lab/?from=02-networking%2Frouting-basics');
+  assert.equal(await freeLab.getAttribute('target'), '_blank');
   const practice = page.getByRole('link', { name: 'Review a fictional route change' });
   await practice.waitFor();
   assert.equal(await practice.getAttribute('href'), 'https://kashsec.com/practice/route-change-review/');

@@ -28,6 +28,7 @@ import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { TOOL_CONTENT, LAB_CONTENT } from './prerender-content.js';
 import { EXPERT_LABS } from './expert-labs.js';
+import { externalPracticeHref } from './studio/external-practice.js';
 import sanitizeHtml from 'sanitize-html';
 import { publishStudio } from './generate-studio.js';
 
@@ -145,6 +146,7 @@ function staticLessonReader(p, s, lastmod, minutes) {
       </div>
       ${practice ? '<p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>' : ''}
       <div class="md" id="content"><article>${enhanceStaticLesson(article)}</article></div>
+      <section class="lesson-free-lab" aria-labelledby="freeLessonLabHeading"><h2 id="freeLessonLabHeading">Free browser lab</h2><p>Try a short activity from this learning path. No account or installation needed.</p><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${p.id}/${s.id}`)}">Start free lab</a></section>
     </div>
   </div>`;
 }
@@ -515,7 +517,7 @@ function staticPathGuide(p){
   });
   if(start!==p.subs.length) throw new Error(`Roadmap does not cover ${p.id}`);
   return `<div class="path-guide"><section aria-label="Path learning roadmap"><p class="sec-eyebrow">Your learning route</p><h2>${escapeAttr(guide.goal)}</h2><p>Follow these stages, or open any lesson below. Nothing is locked.</p><ol class="path-map" aria-label="Learning stages">${stages.join('')}</ol></section>`+
-    `<section class="path-proof"><div><h2>Build evidence</h2><p>${escapeAttr(guide.artifact)}</p></div>${guide.practice.length?`<div><h3>Practice alongside the lessons</h3><ul>${guide.practice.map(item=>`<li><a href="${escapeAttr(item.href)}">${escapeAttr(item.label)}</a> — ${escapeAttr(item.note)}</li>`).join('')}</ul></div>`:''}</section>`+
+    `<section class="path-proof"><div><h2>Build evidence</h2><p>${escapeAttr(guide.artifact)}</p><p><a href="/practice/external/?path=${p.n}">External practice for this path</a></p></div>${guide.practice.length?`<div><h3>Practice alongside the lessons</h3><ul>${guide.practice.map(item=>`<li><a href="${escapeAttr(item.href)}">${escapeAttr(item.label)}</a> — ${escapeAttr(item.note)}</li>`).join('')}</ul></div>`:''}</section>`+
     `<section aria-label="Certification options"><h2>Certification options for this path</h2><p>Optional goals for different roles. These lessons cover selected foundations, not a complete exam syllabus.</p>${guide.certNote?`<p>${escapeAttr(guide.certNote)}</p>`:''}<div class="path-cert-grid">${guide.certs.map(rec=>{
       const cert = CERTS.find(c=>c.id===rec.id);
       if(!cert?.url || !cert.readiness) throw new Error(`Missing credential guidance for ${p.id}/${rec.id}`);
@@ -709,7 +711,7 @@ function writeStubSet(items, urlPrefix, dirName, kindLabel, indexTitle, indexDes
   }
   // Index stub for the section itself.
   const contentHtml = `<h1>${escapeAttr(indexTitle)}</h1><p>${escapeAttr(indexDesc)}</p><ul>` +
-    items.map(o => `<li><a href="/${dirName}/${o.id}.html">${escapeAttr(o.title)}</a> — ${escapeAttr(o.desc || '')}</li>`).join('') + '</ul>' + (dirName==='labs'?'<h2>Expert Labs</h2><p><a href="/expert-labs/">Open the Expert Labs tab</a> for evidence-led AppSec and cloud cases with downloadable coding exercises.</p>':'');
+    items.map(o => `<li><a href="/${dirName}/${o.id}.html">${escapeAttr(o.title)}</a> — ${escapeAttr(o.desc || '')}</li>`).join('') + '</ul>' + (dirName==='labs'?'<h2>Expert Labs</h2><p><a href="/expert-labs/">Open the Expert Labs tab</a> for evidence-led AppSec and cloud cases with downloadable coding exercises.</p><p><a href="/practice/external/">External practice by topic</a></p>':'');
   fs.writeFileSync(path.join(outDir, 'index.html'), template({
     title: indexTitle + ' · KashSec Academy', desc: indexDesc,
     canonical: sectionUrl, spaPath: `/#/${dirName}`, contentHtml, ogType: 'website',
@@ -757,7 +759,7 @@ const labsWritten = writeStubSet(
     const canonical=SITE+(lab?`/expert-labs/${lab.id}`:'/expert-labs/');
     const title=lab?`${lab.title} · KashSec`:'Expert Labs · KashSec Academy';
     const desc=lab?.summary||'Advanced AppSec, cloud and AI security cases: inspect evidence, fix a local implementation, verify tests, and write a reproducible report.';
-    const body=lab?`<h1>${escapeAttr(lab.title)}</h1><p>${escapeAttr(lab.mission)}</p><p>${lab.track} · about ${lab.minutes} minutes. Fictional evidence; Python 3.10+ for local coding.</p><h2>Prerequisites</h2><ul>${lab.prerequisites.map(p=>`<li><a href="/lesson/${p.key}.html">${escapeAttr(p.label)}</a></li>`).join('')}</ul><h2>Evidence</h2>${lab.evidence.map(file=>`<h3>${escapeAttr(file.name)}</h3><pre><code>${escapeAttr(file.body)}</code></pre>`).join('')}<h2>Tasks and expected evidence</h2><ol>${lab.tasks.map(task=>`<li>${escapeAttr(task)}</li>`).join('')}</ol><h2>Run the coding exercise</h2><p><a href="/downloads/expert_security_lab.py" download>Download the Python exercise</a>. It uses only the standard library and no network.</p><pre><code>python expert_security_lab.py --lab ${lab.suite}\npython expert_security_lab.py --lab ${lab.suite} --reference</code></pre><p>Starter mode initially fails. Edit the matching function and rerun without --reference. Reference mode tests supplied code, not your own fix.</p><h2>Limits</h2><p>${escapeAttr(lab.limits)}</p><p><a href="/expert-labs/">All expert cases</a></p>`:`<h1>Expert Labs</h1><p>${desc}</p><p>${EXPERT_LABS.length} fictional cases with browser review and local Python exercises. Each report should include allowed and denied behavior, test results from your own implementation, and remaining risks.</p><ul>${EXPERT_LABS.map(item=>`<li><a href="/expert-labs/${item.id}.html">${escapeAttr(item.title)}</a> — ${escapeAttr(item.summary)}</li>`).join('')}</ul><p><a href="/labs/">All browser labs</a></p>`;
+    const body=lab?`<h1>${escapeAttr(lab.title)}</h1><p>${escapeAttr(lab.mission)}</p><p>${lab.track} · about ${lab.minutes} minutes. Fictional evidence; Python 3.10+ for local coding.</p><h2>Prerequisites</h2><ul>${lab.prerequisites.map(p=>`<li><a href="/lesson/${p.key}.html">${escapeAttr(p.label)}</a></li>`).join('')}</ul><h2>Evidence</h2>${lab.evidence.map(file=>`<h3>${escapeAttr(file.name)}</h3><pre><code>${escapeAttr(file.body)}</code></pre>`).join('')}<h2>Tasks and expected evidence</h2><ol>${lab.tasks.map(task=>`<li>${escapeAttr(task)}</li>`).join('')}</ol><h2>Run the coding exercise</h2><p><a href="/downloads/expert_security_lab.py" download>Download the Python exercise</a>. It uses only the standard library and no network.</p><pre><code>python expert_security_lab.py --lab ${lab.suite}\npython expert_security_lab.py --lab ${lab.suite} --reference</code></pre><p>Starter mode initially fails. Edit the matching function and rerun without --reference. Reference mode tests supplied code, not your own fix.</p><h2>Limits</h2><p>${escapeAttr(lab.limits)}</p><p><a href="/expert-labs/">All expert cases</a> · <a href="${externalPracticeHref(lab.track)}">External practice for ${escapeAttr(lab.track)}</a></p>`:`<h1>Expert Labs</h1><p>${desc}</p><p>${EXPERT_LABS.length} fictional cases with browser review and local Python exercises. Each report should include allowed and denied behavior, test results from your own implementation, and remaining risks.</p><ul>${EXPERT_LABS.map(item=>`<li><a href="/expert-labs/${item.id}.html">${escapeAttr(item.title)}</a> — ${escapeAttr(item.summary)}</li>`).join('')}</ul><p><a href="/labs/">All browser labs</a> · <a href="/practice/external/">External practice by topic</a></p>`;
     fs.writeFileSync(path.join(ROOT,relative),template({title,desc,canonical,spaPath:lab?`/#/expert-labs/${lab.id}`:'/#/expert-labs',contentHtml:`<section data-expert-static>${body}</section>`,ogType:'website',crumbs:[{name:'KashSec Academy',url:SITE+'/'},{name:'Expert Labs',url:SITE+'/expert-labs/'},...(lab?[{name:lab.title,url:canonical}]:[])],jsonLd:[{'@context':'https://schema.org','@type':lab?'LearningResource':'CollectionPage',name:lab?.title||'Expert Labs',description:desc,url:canonical,isAccessibleForFree:true}]}));
     sitemapUrls.push({loc:canonical,lastmod:lastmodFor('expert-labs.js','downloads/expert_security_lab.py'),priority:'0.8'});
   }

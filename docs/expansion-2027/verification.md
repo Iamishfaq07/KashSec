@@ -87,3 +87,16 @@ A full regression run reproduced a STRIDE worksheet overwrite between two tabs. 
 - Preview typechecking passed. Preview unit tests passed 255 with four skipped. `npm run test:preview-lessons` tested retry, finish and continue, and the Studio links alongside the render check for all 547 lessons. All ten cross-site Practice and Research links resolve to generated Academy pages.
 - Firefox passed the Network+ and routing checks on both runs. The first run timed out opening the existing OSCP+ draft rubric. The unchanged test and a rerun of the expanded test both passed. The timeout did not reproduce.
 - All six scripts in `npm run test:studio-ui` passed in Chromium. A rebuild from the committed tree reproduced the generated files with no diff.
+
+## External practice directory
+
+- PR #104 passed the hosted browser test, Firefox workflow, CodeQL and Cloudflare preview build before merging as `7168c024`. [PR #104](https://github.com/Iamishfaq07/KashSec/pull/104)
+- The directory test verified 15 topics, 20 distinct HTTPS links, all 27 course paths, and links from the expert case and its filter. Chromium verified the selected topic survives reload, non-JavaScript readers can reach the provider links, and existing learner notes survive navigation.
+- Preview typechecking and all five Expert Labs scripts passed. Browser checks also verified that preview links from Labs, the AI path guide and the Expert Labs filter point to the canonical Academy directory with the expected topic.
+- Local build, data integrity, Studio, SEO and offline checks passed. The SEO suite verified 819 sitemap URLs.
+
+## Free lab entry points across the lesson catalog
+
+- The generated HTML contains a valid lesson lab link on all 547 pages. Automated checks validate every path mapping and exact lesson override, every new lab’s expected and incorrect inputs, and the absence of a passing result with no answers.
+- The Chromium and Firefox workflow checks grading, restores the result after reload and returns to the lesson with existing notes and reading completion preserved. Invalid lesson origins show the general practice entry. The new script runs inside `npm run test:studio-ui`.
+- The preview retry and lesson navigation suite passed its free-lab link assertion and rendered all 547 lessons. The existing reader practice suite passed 46 checks. Data integrity, Studio and offline checks passed, and SEO checked 836 sitemap URLs.

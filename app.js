@@ -2857,9 +2857,12 @@ function renderStudio(hash){
   app.innerHTML = `<div class="loading" role="status">Opening the studio…</div>`;
   import('/studio/ui.js').then(mod=>{
     if(generation !== renderGeneration) return;
-    mod.renderStudio(app, hash);
+    const lessonKey = hash === '#/practice/lesson-lab' ? new URLSearchParams(location.search).get('from') : '';
+    const parts = lessonKey?.split('/') || [];
+    const originLesson = parts.length === 2 ? findSubContext(parts[0], parts[1]) : null;
+    mod.renderStudio(app, hash, originLesson);
     currentStudioFlush = mod.flushStudioDraft;
-    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js','portfolio-share.js']){
+    for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js','portfolio-share.js','external-practice.js','lesson-labs.js']){
       cacheOpenedAsset('studio/' + file);
     }
     const canonical = publicCanonicalUrl(activeRoute());
@@ -5220,7 +5223,7 @@ function renderPathOverview(pathId){
           <p id="offlinePathStatus" class="tool-note" role="status" aria-live="polite"></p>
         </div>
         ${pathGuideHTML(p)}
-        <p><a href="#/skills/path/${p.id}">Skills and practice for this path</a></p>
+        <p><a href="#/skills/path/${p.id}">Skills and practice for this path</a> · <a href="/practice/external/?path=${p.n}">External practice for this path</a></p>
         <h2 class="path-lessons-heading" id="pathLessonsHeading">All ${p.subs.length} lessons</h2>
         <div class="sublesson-grid" aria-labelledby="pathLessonsHeading">
           ${p.subs.map((s,i)=>`
@@ -7520,6 +7523,11 @@ async function renderSubLesson(pathId, subId){
         </div>` : ''}
         <div class="md" id="content" data-lesson="${pathId}/${subId}" aria-busy="true">${fallbackHtml ? `<article>${fallbackHtml}</article>` : '<div class="loading" role="status">Loading lesson…</div>'}</div>
         <div id="microCheck"></div>
+        <section class="lesson-free-lab" aria-labelledby="freeLessonLabHeading">
+          <h2 id="freeLessonLabHeading">Free browser lab</h2>
+          <p>Try a short activity from this learning path. No account or installation needed.</p>
+          <a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${pathId}/${subId}`)}">Start free lab</a>
+        </section>
         ${lessonPracticeHTML(ctx)}
         ${STATE.studyPlan.updatedAt ? '<p class="study-return"><a class="btn-ghost sm" href="#/planner">Back to my study plan</a></p>' : ''}
         ${STATE.learningGuide.updatedAt ? '<p class="study-return"><a class="btn-ghost sm" href="#/start">Back to my starting route</a></p>' : ''}
@@ -9493,7 +9501,7 @@ function renderLabsIndex(){
   const sb = labScoreboard();
   app.innerHTML = `
     <section class="sec">
-      <nav class="lab-collection-tabs" aria-label="Lab collections"><a href="#/labs" aria-current="page">All labs</a><a href="#/expert-labs">Expert Labs <span>New</span></a></nav>
+      <nav class="lab-collection-tabs" aria-label="Lab collections"><a href="#/labs" aria-current="page">All labs</a><a href="#/expert-labs">Expert Labs <span>New</span></a><a href="/practice/external/">External practice</a></nav>
       <div class="sec-head" data-reveal>
         <div class="sec-eyebrow">Interactive labs</div>
         <h1>Practise inside the browser</h1>
@@ -18434,7 +18442,7 @@ async function renderExpertLabsRoute(id=null){
     })(),12000,'Opening Expert Labs');
     if(generation!==renderGeneration)return;
     currentExpertCleanup = expertLabsModule.mountExpertLabs({root:app,id,navigate:lab=>navigateTo(lab?'#/expert-labs/'+lab:'#/expert-labs')});
-    cacheOpenedAsset('expert-labs.js');cacheOpenedAsset('expert-labs.css');cacheOpenedAsset('studio/learner-backup.js');
+    cacheOpenedAsset('expert-labs.js');cacheOpenedAsset('expert-labs.css');cacheOpenedAsset('studio/learner-backup.js');cacheOpenedAsset('studio/external-practice.js');
     afterRender();
   }catch(_){
     if(generation!==renderGeneration)return;

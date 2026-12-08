@@ -39,6 +39,7 @@ export function PathGuide({ path, done, hydrated }: { path: PathInfo; done: Reco
         <h2 id="path-evidence-heading" className="font-display text-xl">Build evidence</h2>
         <p className="mt-2 text-muted">{guide.artifact}</p>
         <p className="mt-2 text-sm text-faint">Keep the scope, your decisions, the result, and what you would check next.</p>
+        <a href={`https://kashsec.com/practice/external/?path=${path.n}`} className="inline-flex min-h-11 items-center text-sm text-amber">External practice for this path</a>
         {guide.practice.length > 0 && <><h3 className="mt-5 font-medium">Practice alongside the lessons</h3><ul className="mt-2 space-y-2">{guide.practice.map((item) => {
           const lesson = item.href.match(/^\/lesson\/([^/]+)\/([^/]+)\.html$/);
           const expert = item.href.match(/^\/expert-labs\/(?:([a-z0-9-]+)\.html)?$/);

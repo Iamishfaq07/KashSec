@@ -37,3 +37,8 @@ Local candidate adds one Studio lab, improves one existing lesson and adds two r
 - Added an N10-009 starter to the existing Network+ registry entry. It covers five introductory objectives with 15 original questions and reuses edition-aware plans and learner progress.
 - Added the `route-change-review` fixture, `kashsec-route-change-review` writeup, and two new skill cards. Updated the existing routing lesson while retaining its slug.
 - The Network+ objective-by-objective map, larger question bank and advanced networking activities remain open.
+
+### Free practice from every lesson
+
+- Added 16 original four-minute scenarios to the existing Studio lab catalog. Cases cover sharing, file access, Python records, routing and cloud basics, assessment scope, static triage, evidence, AI verification and OT handoffs.
+- All 547 lessons link to a suggested lab from one of the 27 learning paths. Exact lesson matches take precedence when mapped. Suggested labs are reusable across lessons and browser scoring uses the existing Studio save.

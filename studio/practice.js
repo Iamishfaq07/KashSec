@@ -1,3 +1,5 @@
+import { LESSON_STARTER_LABS } from './lesson-labs.js';
+
 /* Graded browser labs and the 18-lab catalog.
    No DOM. Secure and vulnerable fixtures are checked by validatePractice(). */
 
@@ -8,8 +10,7 @@ function tally(results) {
 function oauthDecision(policy, item) {
   if (policy.stateCheck === 'exact' && item.state !== item.expectedState) return 'deny';
   if (policy.nonceCheck === 'exact' && item.nonce !== item.expectedNonce) return 'deny';
-  if (policy.redirect === 'exact' && item.redirect !== item.registered) return 'deny';
-  if (policy.redirect === 'prefix' && !String(item.redirect).startsWith('https://app.northbridge.test')) return 'deny';
+  if (policy.redirect === 'exact' && !item.redirectMatchesRegistration) return 'deny';
   const granted = policy.scope === 'intersection'
     ? item.requested.filter(scope => item.allowed.includes(scope))
     : item.requested.slice();
@@ -23,7 +24,7 @@ const OAUTH_CASES = [
     id: 'happy',
     title: 'Matching state, nonce, redirect, and openid',
     state: 's1', expectedState: 's1', nonce: 'n1', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: true,
     requested: ['openid'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'allow',
     why: 'The values match the request this browser started, and openid is allowed.'
@@ -32,7 +33,7 @@ const OAUTH_CASES = [
     id: 'state',
     title: 'Callback state does not match',
     state: 'other', expectedState: 's1', nonce: 'n1', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: true,
     requested: ['openid'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'deny',
     why: 'State is how you recognise your own login attempt. A mismatch is not a successful login.'
@@ -41,25 +42,25 @@ const OAUTH_CASES = [
     id: 'nonce',
     title: 'ID token nonce does not match',
     state: 's1', expectedState: 's1', nonce: 'other', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: true,
     requested: ['openid'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'deny',
     why: 'Nonce binds the token to this browser’s request. A reused or swapped token should fail.'
   },
   {
     id: 'redirect',
-    title: 'Redirect host is a lookalike',
+    title: 'Callback differs from the registered redirect',
     state: 's1', expectedState: 's1', nonce: 'n1', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test.evil.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: false,
     requested: ['openid'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'deny',
-    why: 'A prefix check treats the lookalike host as the real app. Compare the whole registered redirect.'
+    why: 'Compare the full callback URL against the registration before accepting it.'
   },
   {
     id: 'scope',
     title: 'The request also asks for admin',
     state: 's1', expectedState: 's1', nonce: 'n1', expectedNonce: 'n1',
-    redirect: 'https://app.northbridge.test/callback', registered: 'https://app.northbridge.test/callback',
+    redirectMatchesRegistration: true,
     requested: ['openid', 'admin'], allowed: ['openid', 'profile'], need: 'openid',
     expect: 'allow',
     why: 'Accept the login only when admin is dropped. Granting every requested scope keeps admin.'
@@ -224,6 +225,7 @@ function checkEvidenceHandoff(input) {
 }
 
 export const PRACTICE_LABS = [
+  ...LESSON_STARTER_LABS,
   {
     id: 'route-change-review', title: 'Verify a routing change', minutes: 15,
     summary: 'Read a fictional forwarding table and check that the change leaves neighboring destinations on their original path.',
@@ -477,7 +479,7 @@ export const PRACTICE_LABS = [
     fields: [
       { name: 'stateCheck', label: 'State', options: [['ignore', 'Ignore state'], ['exact', 'Require the exact state']] },
       { name: 'nonceCheck', label: 'Nonce', options: [['ignore', 'Ignore nonce'], ['exact', 'Require the exact nonce']] },
-      { name: 'redirect', label: 'Redirect', options: [['prefix', 'Allow any URL that starts with the app host'], ['exact', 'Allow only the registered redirect prefix as a whole host match']] },
+      { name: 'redirect', label: 'Redirect', options: [['prefix', 'Trust the reported redirect'], ['exact', 'Require an exact match to the registered redirect']] },
       { name: 'scope', label: 'Scope', options: [['requested', 'Grant every requested scope'], ['intersection', 'Grant only scopes the app is allowed']] }
     ],
     secureInput: { stateCheck: 'exact', nonceCheck: 'exact', redirect: 'exact', scope: 'intersection' },
@@ -776,7 +778,7 @@ export const LAB_COACHING = {
 };
 
 export function labCoaching(id) {
-  return LAB_COACHING[id] || { hint: '', debrief: '' };
+  return LAB_COACHING[id] || labById(id)?.coaching || { hint: '', debrief: '' };
 }
 
 export function glossaryById(id) {
@@ -806,7 +808,8 @@ export function validatePractice() {
     if (!gradeLab(lab, lab.secureInput).passed) errors.push(`practice lab ${lab.id} secure input does not pass`);
     if (gradeLab(lab, lab.vulnerableInput).passed) errors.push(`practice lab ${lab.id} vulnerable input unexpectedly passes`);
     if (gradeLab(lab, {}).passed) errors.push(`practice lab ${lab.id} passes with no answers`);
-    if (!LAB_COACHING[lab.id]?.hint || !LAB_COACHING[lab.id]?.debrief) errors.push(`practice lab ${lab.id} is missing a hint or debrief`);
+    const { hint, debrief } = labCoaching(lab.id);
+    if (!hint || !debrief) errors.push(`practice lab ${lab.id} is missing a hint or debrief`);
   }
   const roadmapIds = new Set(LAB_ROADMAP.map(item => item.n));
   if (roadmapIds.size !== 18) errors.push('lab roadmap is not 18 items');

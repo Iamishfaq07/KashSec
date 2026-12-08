@@ -11,6 +11,7 @@ type ExpertModule = {
     href: (lab: string | null) => string;
     lessonHref: (key: string) => string;
     navigate: (lab: string | null) => void;
+    externalBase: string;
   }) => () => void;
 };
 declare global { interface Window { KashExpertLabs?: ExpertModule } }
@@ -46,6 +47,7 @@ export function ExpertLabs({ id }: { id?: string }) {
         id,
         href: (lab: string | null) => lab ? `/expert-labs/${lab}` : "/expert-labs",
         lessonHref: (key: string) => `/lesson/${key}`,
+        externalBase: "https://kashsec.com",
         navigate: (lab: string | null) => {
           if (lab) void navigate({ to: "/expert-labs/$caseId", params: { caseId: lab } });
           else void navigate({ to: "/expert-labs" });
