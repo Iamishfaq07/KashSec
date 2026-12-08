@@ -7526,7 +7526,7 @@ async function renderSubLesson(pathId, subId){
         <section class="lesson-free-lab" aria-labelledby="freeLessonLabHeading">
           <h2 id="freeLessonLabHeading">Free browser lab</h2>
           <p>Try a short activity from this learning path. No account or installation needed.</p>
-          <a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${pathId}/${subId}`)}">Start free lab</a>
+          <div class="lesson-lab-links"><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${pathId}/${subId}`)}">Start free lab</a><a class="btn-ghost sm" href="/practice/external/?path=${ctx.path.n}&amp;access=browser">Free external resources</a></div>
         </section>
         ${lessonPracticeHTML(ctx)}
         ${STATE.studyPlan.updatedAt ? '<p class="study-return"><a class="btn-ghost sm" href="#/planner">Back to my study plan</a></p>' : ''}

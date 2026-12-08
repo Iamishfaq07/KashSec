@@ -146,7 +146,7 @@ function staticLessonReader(p, s, lastmod, minutes) {
       </div>
       ${practice ? '<p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>' : ''}
       <div class="md" id="content"><article>${enhanceStaticLesson(article)}</article></div>
-      <section class="lesson-free-lab" aria-labelledby="freeLessonLabHeading"><h2 id="freeLessonLabHeading">Free browser lab</h2><p>Try a short activity from this learning path. No account or installation needed.</p><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${p.id}/${s.id}`)}">Start free lab</a></section>
+      <section class="lesson-free-lab" aria-labelledby="freeLessonLabHeading"><h2 id="freeLessonLabHeading">Free browser lab</h2><p>Try a short activity from this learning path. No account or installation needed.</p><div class="lesson-lab-links"><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${p.id}/${s.id}`)}">Start free lab</a><a class="btn-ghost sm" href="/practice/external/?path=${p.n}&amp;access=browser">Free external resources</a></div></section>
     </div>
   </div>`;
 }
