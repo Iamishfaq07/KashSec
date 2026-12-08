@@ -109,3 +109,8 @@ A full regression run reproduced a STRIDE worksheet overwrite between two tabs. 
 
 - PR #105 merged as `31b6af59` after the hosted test job, CodeQL and Cloudflare preview passed. The existing OAuth fixture now grades a fixed registration match instead of evaluating callback URLs with an incomplete prefix comparison. The stored policy choice keys remain compatible. [PR #105](https://github.com/Iamishfaq07/KashSec/pull/105)
 - The expanded resource branch passed all eight Studio browser scripts and reproduced its generated files from a clean worktree.
+
+## External lab directory redesign
+
+- Chromium and Firefox checked combined search and filters, shareable URLs, empty results, keyboard focus after clearing, lesson entry links and static access. The light and dark layouts fit 320, 390, 768 and 1440 pixels and resource buttons meet the 44-pixel touch target.
+- Data, Studio, preview typechecking and SEO checks passed. The three added browser resources returned successful responses. [RegexOne](https://regexone.com/) · [Chrome DevTools Network](https://developer.chrome.com/docs/devtools/network/) · [NIST Privacy Framework](https://www.nist.gov/privacy-framework)

@@ -116,10 +116,10 @@ ${jsonLd.map(item => `<script type="application/ld+json">\n${JSON.stringify(item
 <a class="skip" href="${page.path}#app">Skip to content</a>
 ${header}
 <main id="app" tabindex="-1">
-  <div class="reader-wrap static-reader"><div class="reader-main">
+${page.fullWidth ? page.body : `  <div class="reader-wrap static-reader"><div class="reader-main">
     <nav class="reader-crumb" aria-label="Breadcrumb"><a href="${SITE}/">KashSec Academy</a> · ${escapeAttr(page.heading)}</nav>
     <div class="md" id="content"><article><h1>${escapeAttr(page.heading)}</h1>${page.body}</article></div>
-  </div></div>
+  </div></div>`}
 </main>
 ${footer}
 ${scripts}

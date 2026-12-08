@@ -18,6 +18,13 @@ export const EXTERNAL_PRACTICE_TOPICS = [
         format: 'Guided checklist',
         browserReady: true,
         task: 'Choose a recommendation for a fictional small team and describe how you would verify that it is in place.'
+      },
+      {
+        title: 'NIST · Privacy Framework',
+        url: 'https://www.nist.gov/privacy-framework',
+        format: 'Framework and worked profiles',
+        browserReady: true,
+        task: 'Choose one data flow in a fictional service. Record why it collects each field and which fields it can leave out.'
       }
     ]
   },
@@ -101,6 +108,13 @@ export const EXTERNAL_PRACTICE_TOPICS = [
         format: 'Incident response guide',
         browserReady: true,
         task: 'Use the response and recovery guidance to write three handoff questions for the fictional outage in the related KashSec exercise.'
+      },
+      {
+        title: 'RegexOne · Interactive Regular Expressions',
+        url: 'https://regexone.com/',
+        format: 'Interactive pattern exercises',
+        browserReady: true,
+        task: 'Complete the lessons on digits and character classes, then explain why a pattern should match an event ID without matching unrelated text.'
       }
     ]
   },
@@ -127,6 +141,13 @@ export const EXTERNAL_PRACTICE_TOPICS = [
         format: 'Header reference with examples',
         browserReady: true,
         task: 'Compare the directives for a public image and a private account page. Write the expected behavior for a shared cache.'
+      },
+      {
+        title: 'Chrome for Developers · Inspect Network Activity',
+        url: 'https://developer.chrome.com/docs/devtools/network/',
+        format: 'Guided browser walkthrough · Chrome',
+        browserReady: true,
+        task: 'Use the tutorial page to inspect a response and compare its status, headers and timing information.'
       }
     ]
   },
@@ -342,16 +363,58 @@ export function externalPracticeTopic(query) {
     (!id && topic.paths.includes(number)))?.id || '';
 }
 
-export function externalPracticeCards(escape) {
+function externalPracticeCards(escape) {
   return EXTERNAL_PRACTICE_TOPICS.map(({ id, label, local, resources }) => `
-    <section class="ks-card" data-external-topic="${escape(id)}">
-      <h2>${escape(label)}</h2>
-      <ul>${resources.map(resource => `
-        <li data-external-resource${resource.browserReady ? ' data-browser-ready' : ''}>
-          <h3><a href="${escape(resource.url)}" target="_blank" rel="noopener noreferrer">${escape(resource.title)} <span class="sr-only">(opens in a new tab)</span></a></h3>
-          <p class="ks-meta">${escape(resource.format)}${resource.browserReady ? ' · Free, no sign-in for this activity' : ''}</p>
-          <p>${escape(resource.task)}</p>
+    <section class="external-topic" data-external-topic="${escape(id)}" aria-labelledby="external-topic-${escape(id)}">
+      <div class="external-topic-head">
+        <h2 id="external-topic-${escape(id)}">${escape(label)}</h2>
+        <a class="external-related" href="${escape(local[0])}">KashSec practice <span class="sr-only">for ${escape(label)}: ${escape(local[1])}</span><span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="external-resources">${resources.map(resource => `
+        <li class="external-resource" data-external-resource${resource.browserReady ? ' data-browser-ready' : ''}>
+          <p class="external-resource-meta">${resource.browserReady ? '<span class="external-access">Free · no sign-in</span>' : ''}<span>${escape(resource.format)}</span></p>
+          <h3>${escape(resource.title)}</h3>
+          <p class="external-task">${escape(resource.task)}</p>
+          <a class="external-open" href="${escape(resource.url)}" target="_blank" rel="noopener noreferrer">Open resource <span class="sr-only">: ${escape(resource.title)} (opens in a new tab)</span><span class="external-arrow" aria-hidden="true"></span></a>
         </li>`).join('')}</ul>
-      <p>Practise here first · <a href="${escape(local[0])}">${escape(local[1])}</a></p>
     </section>`).join('');
+}
+
+export function externalPracticePage(escape, interactive = false) {
+  const resources = EXTERNAL_PRACTICE_TOPICS.flatMap(topic => topic.resources);
+  const freeResources = resources.filter(resource => resource.browserReady).length;
+  return `
+    <section class="sec external-library">
+      <nav class="lab-collection-tabs" aria-label="Lab collections">
+        <a href="/labs/">All labs</a>
+        <a href="/expert-labs/">Expert Labs</a>
+        <a href="/practice/external/" aria-current="page">External practice</a>
+      </nav>
+      <div class="external-hero">
+        <div class="external-intro">
+          <h1>External practice</h1>
+          <p>Find exercises, tools and guides by topic. Each resource shows what to try and how to get started.</p>
+        </div>
+        <dl class="external-summary" aria-label="Library totals">
+          <div><dt>Resources</dt><dd>${resources.length}</dd></div>
+          <div><dt>Free in browser</dt><dd>${freeResources}</dd></div>
+        </dl>
+      </div>
+${interactive ? `        <form class="external-controls" role="search" aria-label="Filter external practice">
+          <label for="ksExternalSearch">Search resources<input id="ksExternalSearch" type="search" maxlength="100" placeholder="Try DNS, Python or Android"></label>
+          <label for="ksExternalTopic">Practice topic<select id="ksExternalTopic">
+            <option value="">All topics</option>
+            ${EXTERNAL_PRACTICE_TOPICS.map(topic => `<option value="${escape(topic.id)}">${escape(topic.label)}</option>`).join('')}
+          </select></label>
+          <label class="external-free"><input type="checkbox" id="ksExternalBrowser"> Free in browser, no sign-in</label>
+        </form>
+        <div class="external-results">
+          <p id="ksExternalCount" role="status"></p>
+          <button id="ksExternalReset" class="external-reset" type="button" hidden>Clear filters</button>
+        </div>
+        <p id="ksExternalEmpty" class="external-empty" hidden>No resources match. Try a shorter search or clear the filters.</p>
+      ` : ''}
+      <div class="external-topics">${externalPracticeCards(escape)}</div>
+      <p class="external-note">Provider links checked <time datetime="${EXTERNAL_PRACTICE_REVIEWED}">${EXTERNAL_PRACTICE_REVIEWED}</time>.</p>
+    </section>`;
 }

@@ -1,7 +1,7 @@
 /* KashSec studio model: skills graph, CertLab, Research Vault, Fix & Verify.
    Pure data and functions. No DOM. Safe to import from Node tests and the browser. */
 
-import { EXTERNAL_PRACTICE_PATH, EXTERNAL_PRACTICE_REVIEWED, externalPracticeCards } from './external-practice.js';
+import { EXTERNAL_PRACTICE_PATH, externalPracticePage } from './external-practice.js';
 
 import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, gradeLab, labById, practiceEvidence } from './practice.js';
 
@@ -3102,7 +3102,8 @@ export function pageCopies() {
       title: 'External cybersecurity practice · KashSec Academy',
       description: 'Find external cybersecurity exercises by topic, from networking and AppSec to cloud IAM, incident analysis and AI security.',
       heading: 'External practice',
-      body: `<p>Choose a resource by topic. Each entry explains the setup and has a related KashSec activity. Provider links checked <time datetime="${EXTERNAL_PRACTICE_REVIEWED}">${EXTERNAL_PRACTICE_REVIEWED}</time>.</p><p><a href="/labs/">All labs</a> · <a href="/expert-labs/">Expert Labs</a></p>${externalPracticeCards(esc)}`
+      fullWidth: true,
+      body: externalPracticePage(esc)
     },
     {
       file: 'research/index.html',

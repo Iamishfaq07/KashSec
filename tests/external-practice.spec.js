@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { chromium } from 'playwright';
+import { chromium, firefox } from 'playwright';
 import { EXPERT_LABS } from '../expert-labs.js';
 import { EXTERNAL_PRACTICE_PATH, EXTERNAL_PRACTICE_TOPICS, externalPracticeHref, externalPracticeTopic } from '../studio/external-practice.js';
 
@@ -28,7 +28,8 @@ for (const { local, resources } of EXTERNAL_PRACTICE_TOPICS) {
 assert.equal(externalPracticeTopic('?topic=invalid&path=18'), '');
 assert.equal(externalPracticeTopic('?path=00'), 'foundations');
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const browser = process.env.KASH_BROWSER === 'firefox' ? await firefox.launch()
+  : await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
   await context.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort());
@@ -77,6 +78,25 @@ try {
   await onlyBrowser.uncheck();
   await page.waitForURL('**/practice/external/');
   assert.equal(await cards.getByRole('link', { name: /LabEx/ }).count(), 1);
+
+  const search = page.getByRole('searchbox', { name: 'Search resources' });
+  await search.fill('DNSimple');
+  await page.getByText('1 resource shown.').waitFor();
+  assert.equal(await cards.getByRole('link', { name: /DNSimple/ }).count(), 1);
+  await page.waitForURL('**/practice/external/?q=DNSimple');
+  await page.reload();
+  assert.equal(await search.inputValue(), 'DNSimple');
+  await onlyBrowser.check();
+  await page.getByText('1 free browser resource shown.').waitFor();
+  await filter.selectOption('linux');
+  await page.getByText('No resources match.', { exact: false }).waitFor();
+  assert.equal(await cards.count(), 0);
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.waitForURL('**/practice/external/');
+  assert.equal(await search.inputValue(), '');
+  assert.ok(await search.evaluate(input => input === document.activeElement));
+  assert.equal(await cards.count(), topicIds.length);
+
 
 
   await go('/lesson/00-fresher-basics/');
