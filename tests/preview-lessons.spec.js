@@ -22,6 +22,15 @@ try {
   await page.getByRole('button', {name:'Finish & continue'}).click();
   await page.waitForURL('**/linux-filesystem-hierarchy');
   await page.locator('.prose-lesson').waitFor();
+  await page.goto(BASE + '/lesson/02-networking/routing-basics');
+  const practice = page.getByRole('link', { name: 'Review a fictional route change' });
+  await practice.waitFor();
+  assert.equal(await practice.getAttribute('href'), 'https://kashsec.com/practice/route-change-review/');
+  await page.goto(BASE + '/lesson/05-web-basics/web-caching-basics');
+  const writeup = page.getByRole('link', { name: 'case and checklist' });
+  await writeup.waitFor();
+  assert.equal(await writeup.getAttribute('href'), 'https://kashsec.com/research/kashsec-cache-privacy-review/');
+
   const catalog = JSON.parse(fs.readFileSync(new URL('../preview/src/data/catalog.json', import.meta.url)));
   const lessons = catalog.paths.flatMap(path => path.lessons.map(lesson => ({key:`${path.id}/${lesson.id}`,markdown:fs.readFileSync(new URL(`../preview/public/course/${path.id}/${lesson.id}.md`, import.meta.url),'utf8')})));
   const result = await page.evaluate(async lessons => {
@@ -42,5 +51,5 @@ try {
   assert.match(result.html, /<strong>Repeat<\/strong>/);
   assert.doesNotMatch(result.html, /onerror|javascript:/i);
   assert.deepEqual(errors, []);
-  console.log(`Preview: retry and finish/continue passed; ${lessons.length} lessons rendered safely; formatted and duplicate headings passed.`);
+  console.log(`Preview: retry, finish/continue and Studio links passed; ${lessons.length} lessons rendered safely; formatted and duplicate headings passed.`);
 } finally { await browser.close(); }

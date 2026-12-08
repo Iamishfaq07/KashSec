@@ -49,6 +49,7 @@ function rewriteLinks(markdown: string) {
     .replace(/\]\(\/expert-labs\/\)/g, "](/expert-labs)")
     .replace(/\]\(#\/lesson\/([a-z0-9-]+)\/([a-z0-9-]+)\)/g, "](/lesson/$1/$2)")
     .replace(/\]\(#\/lesson\/([a-z0-9-]+)\)/g, "](/paths/$1)")
+    .replace(/\]\(#\/(practice|research)\/([a-z0-9-]+)\)/g, "](https://kashsec.com/$1/$2/)")
     .replace(/\]\(#\/careers[^)]*\)/g, "](/paths/20-career-prep)")
     .replace(/\]\(#\/progress[^)]*\)/g, "](/progress)")
     .replace(/\]\(#\/(?:course|roadmap|tracks)[^)]*\)/g, "](/paths)");

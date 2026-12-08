@@ -77,3 +77,13 @@ The first-wave extension passed the Studio unit checks and the Research workflow
 - The clean build and sitemap regression cover 752 pages. The source checker refreshed six official links. Remaining connection or publisher restrictions are recorded for manual review. Runtime cache files were removed from Git while leaving the local files available.
 
 A full regression run reproduced a STRIDE worksheet overwrite between two tabs. Chromium could release the Web Lock before the other tab saw the latest localStorage snapshot. The worksheet now compares and writes its baseline in one IndexedDB transaction. Older localStorage worksheets still open, and the mirror is retained for compatibility. The targeted test passed with two real tabs, a blocked compatibility mirror, both storage mechanisms blocked, and an offline reload.
+
+## Network+ and preview navigation on 8 December 2026
+
+- Confirmed PR #77 is merged as `da3d5c3e` and the ISC2 CC page serves its expected heading in production. The new work starts from GitHub `main` at `2278d576` and retains the AI plans and lesson changes added after that merge.
+- `npm run build`, `npm run test:data` and `npm run test:studio` passed. Data integrity passed 70 checks. The Studio suite verified seven preparation tracks, 20 practice labs, 41 research cards, learner-state compatibility and disposable portfolio database access.
+- The Chromium workflow opens Network+ from the credential registry, selects N10-009, scores and restores an answer, checks an incorrect routing decision, corrects it and opens the related writeup. At 1440 and 390 pixels, the new pages rendered without horizontal overflow.
+- `npm run test:cdn`, `npm run test:path-guides` and `npm run test:seo` passed. They covered 15 lesson resilience cases, nine path-guide browser checks, 818 sitemap URLs and nine input-escaping cases.
+- Preview typechecking passed. Preview unit tests passed 255 with four skipped. `npm run test:preview-lessons` tested retry, finish and continue, and the Studio links alongside the render check for all 547 lessons. All ten cross-site Practice and Research links resolve to generated Academy pages.
+- Firefox passed the Network+ and routing checks on both runs. The first run timed out opening the existing OSCP+ draft rubric. The unchanged test and a rerun of the expanded test both passed. The timeout did not reproduce.
+- All six scripts in `npm run test:studio-ui` passed in Chromium. A rebuild from the committed tree reproduced the generated files with no diff.

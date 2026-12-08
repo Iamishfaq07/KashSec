@@ -55,6 +55,33 @@ try {
   await page.getByLabel('Question focus').selectOption('Security Governance');
   assert.equal(await page.locator('[data-question-domain]:visible').count(), 2);
 
+  await go('/#/certs/network-plus');
+  await page.locator('[data-cert-id="network-plus"]').getByRole('link', { name: 'Open starter plan' }).click();
+  await page.getByRole('heading', { level: 1, name: 'CompTIA Network+' }).waitFor();
+  await page.locator('[data-edition="N10-009"]').getByText('Network troubleshooting · 24%').waitFor();
+  await page.getByLabel('Exam edition').selectOption('N10-009');
+  await page.waitForURL('**/#/certlab/network-plus/N10-009');
+  const prefixAnswer = page.getByRole('radio', { name: 'The /24 route', exact: true });
+  await prefixAnswer.check();
+  await page.getByRole('button', { name: 'Check answers' }).click();
+  await page.locator('#ksQuizResult').getByText('1 of 15 correct.').waitFor();
+  await page.reload();
+  assert.equal(await prefixAnswer.isChecked(), true);
+
+  await page.getByRole('link', { name: 'Review a synthetic route change' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Verify a routing change' }).waitFor();
+  const runRouteChecks = page.getByRole('button', { name: 'Run checks' });
+  for (const [field, value] of Object.entries({ target: 'core', neighbor: 'core', outside: 'uplink', rollback: 'neighbor' })) {
+    await page.locator(`#ksPractice select[name="${field}"]`).selectOption(value);
+  }
+  await runRouteChecks.click();
+  await page.getByText(/3 of 4 checks match/).waitFor();
+  await page.locator('#ksPractice select[name="target"]').selectOption('inspect');
+  await runRouteChecks.click();
+  await page.getByText(/All 4 checks passed/).waitFor();
+  await page.getByRole('link', { name: 'Read the route verification writeup' }).click();
+  await page.getByRole('heading', { level: 1, name: /verify a narrow routing change/ }).waitFor();
+
   await go('/certlab/oscp-plus/');
   await page.getByRole('link', { name: 'Write and review an authorized-scope report' }).click();
   const rubric = page.getByRole('button', { name: 'Open self-review and example' });
@@ -121,5 +148,5 @@ try {
   await page.locator('#hubSignInBtn').waitFor();
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kashsec_state_v1')).notes['03-linux/terminal-basics']), 'Local note');
   assert.deepEqual(errors, []);
-  console.log('PASS: edition maps, ISC2 focused practice, private rubric and career export, digest checks, and confirmed cloud deletion preserving local notes.');
+  console.log('PASS: edition maps, ISC2 and Network+ practice, routing checks, private rubric and career export, digest checks, and confirmed cloud deletion preserving local notes.');
 } finally { await browser.close(); }

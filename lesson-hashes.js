@@ -28,7 +28,7 @@ const LESSON_HASHES = {
  "01-introduction/joining-the-community": "d740379e86",
  "01-introduction/security-mindset-lab": "48cf2fcdc3",
  "02-networking/what-is-a-network": "a3c8f5ce21",
- "02-networking/routing-basics": "3e054238aa",
+ "02-networking/routing-basics": "7b5ad86c01",
  "02-networking/ip-addresses": "7d14aee704",
  "02-networking/subnetting-and-cidr": "f2e523bfe4",
  "02-networking/nat-and-port-forwarding": "a228d59b62",

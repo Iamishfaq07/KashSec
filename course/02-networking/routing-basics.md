@@ -20,12 +20,20 @@ flowchart LR
 Your device has a setting called the **default gateway** — the address of the router your device sends traffic to whenever it doesn't already know how to reach a destination directly. For almost every home device, the default gateway is your home router, and virtually all outbound traffic passes through it on its way anywhere else.
 
 :::note Finding your own default gateway
-On Windows, `ipconfig` shows a line labeled "Default Gateway." On Mac/Linux, `ip route` (or the older `netstat -nr`) shows the same thing. It's almost always something like `192.168.1.1` — the same private-range address style covered in the upcoming IP-addresses lesson.
+On Windows, `ipconfig` shows a line labeled "Default Gateway." On Linux, run `ip route show default`. On macOS, run `route -n get default` and look for `gateway`. It's almost always something like `192.168.1.1` — the same private-range address style covered in the upcoming IP-addresses lesson.
 :::
 
 ## Hop by hop: how a packet actually crosses the internet
 
 A packet rarely reaches its destination in one jump. It travels **hop by hop** — router to router — with each router only needing to know "which direction gets this packet closer," not the entire path from start to finish. This is genuinely similar to asking for directions in an unfamiliar city: each person you ask doesn't need to know the whole route, just the next useful step.
+
+## Verify a small routing change
+
+An IPv4 address can match more than one entry in a forwarding table. The router chooses the longest matching prefix. If both an existing /16 and a new /24 match the address, the /24 is more specific. The default route has a /0 prefix and applies when no more specific entry matches.
+
+Check one address inside the changed subnet and one nearby address outside it. Record both results and save the old configuration so the team can reverse a change that affects the wrong addresses.
+
+[Review a fictional route change](#/practice/route-change-review).
 
 ## Why this matters for security
 

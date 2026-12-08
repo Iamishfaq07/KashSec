@@ -225,6 +225,28 @@ function checkEvidenceHandoff(input) {
 
 export const PRACTICE_LABS = [
   {
+    id: 'route-change-review', title: 'Verify a routing change', minutes: 15,
+    summary: 'Read a fictional forwarding table and check that the change leaves neighboring destinations on their original path.',
+    skillId: 'networking.routing.prefix', mode: 'choices',
+    preparation: { href: '#/research/kashsec-route-change-review', title: 'Read the route verification writeup' },
+    evidenceTitle: 'Training forwarding table',
+    evidence: [
+      { path: '0.0.0.0/0', purpose: 'Default next hop named Uplink.' },
+      { path: '10.42.0.0/16', purpose: 'Existing internal next hop named Core.' },
+      { path: '10.42.7.0/24', purpose: 'New route through the Inspection segment.' },
+      { path: 'Change scope', purpose: 'Only traffic to 10.42.7.0/24 should move to Inspection.' }
+    ],
+    limits: 'This exercise uses a fixed fictional table. Your selections are checked in your browser.',
+    items: [
+      { id: 'target', prompt: 'Expected next hop for 10.42.7.8', options: [['core', 'Core'], ['inspect', 'Inspection'], ['uplink', 'Uplink']], answer: 'inspect', why: 'Both internal routes match. The /24 has the longer prefix.' },
+      { id: 'neighbor', prompt: 'Expected next hop for 10.42.8.8', options: [['inspect', 'Inspection'], ['uplink', 'Uplink'], ['core', 'Core']], answer: 'core', why: 'This address is outside 10.42.7.0/24 and still matches the /16.' },
+      { id: 'outside', prompt: 'Expected next hop for 192.0.2.8', options: [['inspect', 'Inspection'], ['uplink', 'Uplink'], ['core', 'Core']], answer: 'uplink', why: 'Neither internal prefix matches. The default route still applies.' },
+      { id: 'rollback', prompt: 'Which result calls for rolling back the change?', options: [['healthy', 'The router still reports healthy'], ['neighbor', 'The neighboring subnet now goes to Inspection'], ['unrelated', 'The outside address still goes to Uplink']], answer: 'neighbor', why: 'A change outside the approved prefix is a reason to restore the previous route and review what changed.' }
+    ],
+    secureInput: { target: 'inspect', neighbor: 'core', outside: 'uplink', rollback: 'neighbor' },
+    vulnerableInput: { target: 'core', neighbor: 'inspect', outside: 'core', rollback: 'healthy' }
+  },
+  {
     id: "control-verification",
     title: "Turn a threat model into regression tests",
     summary: "Map a cross-tenant read risk to acceptance checks that cover blocked and legitimate paths.",
@@ -677,6 +699,10 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  'route-change-review': {
+    hint: 'Find all matching prefixes for each address. Choose the longest one.',
+    debrief: 'These checks show which next hop the table selects. A real change record also needs reachability and return-path checks.'
+  },
   "control-verification": { hint: "Link the risk to one preventive control and paired tests. Store actual outcome and build for each test. Retest when the authorization input or download path changes.", debrief: "A sampled test only assesses its revision, identities and action. Other storage paths and service accounts remain separate cases." },
   "evidence-custody": { hint: "Keep a verified working copy and protect the original. Record the known collection and transfer references, flag the unknown interval, and ask for independent transfer evidence.", debrief: "Matching bytes do not establish who held, created or inspected the artifact. This exercise does not model legal admissibility." },
   'northbridge-closure': {
