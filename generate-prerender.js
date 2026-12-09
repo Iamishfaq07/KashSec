@@ -29,6 +29,7 @@ import { fileURLToPath } from 'url';
 import { TOOL_CONTENT, LAB_CONTENT } from './prerender-content.js';
 import { EXPERT_LABS } from './expert-labs.js';
 import { externalPracticeHref } from './studio/external-practice.js';
+import { pickLessonPractice, externalLabsForPath, quickLabForLesson } from './studio/lesson-practice.js';
 import sanitizeHtml from 'sanitize-html';
 import { publishStudio } from './generate-studio.js';
 
@@ -146,7 +147,7 @@ function staticLessonReader(p, s, lastmod, minutes) {
       </div>
       ${practice ? '<p class="lp-shortcut" aria-hidden="true"><button class="btn-ghost sm" type="button" tabindex="-1">Try this idea in an activity ↓</button></p>' : ''}
       <div class="md" id="content"><article>${enhanceStaticLesson(article)}</article></div>
-      <section class="lesson-free-lab" aria-labelledby="freeLessonLabHeading"><h2 id="freeLessonLabHeading">Free browser lab</h2><p>Try a short activity from this learning path. No account or installation needed.</p><div class="lesson-lab-links"><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${p.id}/${s.id}`)}">Start free lab</a><a class="btn-ghost sm" href="/practice/external/?path=${p.n}&amp;access=browser">Free external resources</a></div></section>
+      ${staticLessonLabs(p, s)}
     </div>
   </div>`;
 }
@@ -193,6 +194,19 @@ if (!marked) {
   marked = { parse: (md) => md.split('\n\n').map(p => p.startsWith('#') ? `<h2>${p.replace(/^#+\s*/,'')}</h2>` : `<p>${p.replace(/\n/g,' ')}</p>`).join('\n') };
 }
 
+/* The same "Labs for this lesson" section the app builds, as plain links,
+   so the labs are part of every lesson page without JavaScript. */
+function staticLessonLabs(p, s){
+  const key = `${p.id}/${s.id}`;
+  const quick = quickLabForLesson(p.id, s.id);
+  const picks = pickLessonPractice({ path: p, sub: s, labs: LABS, tools: TOOLS });
+  const ext = externalLabsForPath(p.n);
+  return `<section class="lesson-labs" id="lessonLabs" aria-labelledby="lessonLabsHeading"><div class="ll-head"><span class="sec-eyebrow">Hands-on</span><h2 id="lessonLabsHeading">Labs for this lesson</h2><p>Practise what you just read. Everything here is free and runs in your browser.</p></div><div id="lessonLabsBody">`
+    + (quick ? `<article class="ll-quick"><span class="ll-tag">Quick lab · about 2 min</span><h3>${escapeAttr(quick.title)}</h3><p class="ll-summary">${escapeAttr(quick.summary)}</p><div class="lesson-lab-links ll-actions"><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(key)}">Start free lab</a></div></article>` : '')
+    + (picks.length ? `<h3 class="ll-sub">Try it in a KashSec lab</h3><div class="ll-grid">${picks.map(item => `<a class="ll-card" href="/${item.kind === 'lab' ? 'labs' : 'tools'}/${item.id}.html"><span class="ll-kind">${item.kind === 'lab' ? 'Browser lab' : 'Browser tool'}</span><strong>${escapeAttr(item.title)}</strong><span class="ll-desc">${escapeAttr(item.desc)}</span></a>`).join('')}</div>` : '')
+    + (ext ? `<h3 class="ll-sub">Free external labs</h3><ul class="ll-ext">${ext.resources.map(r => `<li><div><strong>${escapeAttr(r.title)}</strong><span class="ll-meta">${r.browserReady ? '<span class="ll-free">Free · no sign-in</span>' : ''}<span>${escapeAttr(r.format)}</span></span><p>${escapeAttr(r.task)}</p></div><a class="ll-open btn-ghost sm" href="${escapeAttr(r.url)}" target="_blank" rel="noopener noreferrer">Open<span class="sr-only"> ${escapeAttr(r.title)} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>` : '')
+    + `<p class="ll-more"><a href="/practice/external/?path=${p.n}&amp;access=browser">More free external labs →</a></p></div></section>`;
+}
 function escapeAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 /* ---- last-modified dates, straight from git ----

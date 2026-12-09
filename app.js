@@ -7495,6 +7495,76 @@ function practiceReturnHTML(lesson){
   return lesson?`<section class="practice-return"><span class="sec-eyebrow">From your lesson</span><a href="${lesson.href}">← Back to ${escapeHtml(lesson.title)}</a><p>After trying this, explain in your lesson notes: ${escapeHtml(lesson.prompt)}</p></section>`:'';
 }
 
+/* "Labs for this lesson": a quick lab answered right on the page, the most
+   relevant KashSec browser labs and tools, and free external labs for the
+   path. The links above stay as the fallback if the module cannot load. */
+async function fillLessonLabs(ctx){
+  const key = `${ctx.path.id}/${ctx.sub.id}`;
+  let mod;
+  try { mod = await import('/studio/lesson-practice.js'); } catch { return; }
+  const body = document.getElementById('lessonLabsBody');
+  if(!body || document.getElementById('content')?.dataset.lesson !== key) return;
+  ['lesson-practice.js','practice.js','lesson-labs.js','external-practice.js'].forEach(file=>cacheOpenedAsset('studio/' + file));
+  const quick = mod.quickLabForLesson(ctx.path.id, ctx.sub.id);
+  const picks = mod.pickLessonPractice({path:ctx.path, sub:ctx.sub, labs:LABS, tools:TOOLS});
+  const ext = mod.externalLabsForPath(ctx.path.n);
+  const labHref = `/practice/lesson-lab/?from=${encodeURIComponent(key)}`;
+  const quickHtml = !quick ? '' : `<article class="ll-quick">
+      <span class="ll-tag">Quick lab · about 2 min</span>
+      <h3>${escapeHtml(quick.title)}</h3>
+      <p class="ll-summary">${escapeHtml(quick.summary)}</p>
+      ${quick.inline ? `<form class="ll-form" id="llQuickForm" novalidate>
+        ${quick.inline.items.map((item, i)=>`<fieldset class="ll-q" data-q="${escapeHtml(item.id)}">
+          <legend>${i + 1}. ${escapeHtml(item.prompt)}</legend>
+          ${item.options.filter(([value])=>value).map(([value, label])=>`<label class="ll-opt"><input type="radio" name="${escapeHtml(item.id)}" value="${escapeHtml(value)}"><span>${escapeHtml(label)}</span></label>`).join('')}
+          <p class="ll-why" hidden></p>
+        </fieldset>`).join('')}
+        <div class="ll-actions"><button class="btn-amber sm" type="submit">Check my answers</button><a class="btn-ghost sm" href="${labHref}">Start free lab</a></div>
+        <p class="ll-result" role="status" aria-live="polite"></p>
+      </form>` : `<div class="ll-actions"><a class="btn-amber sm" href="${labHref}">Start free lab</a></div>`}
+    </article>`;
+  const picksHtml = !picks.length ? '' : `<h3 class="ll-sub">Try it in a KashSec lab</h3>
+    <div class="ll-grid">${picks.map(item=>`<a class="ll-card" href="#/${item.kind === 'lab' ? 'labs' : 'tools'}/${item.id}">
+      <span class="ll-ico" aria-hidden="true">${cardIco(item.ico)}</span>
+      <span class="ll-kind">${item.kind === 'lab' ? 'Browser lab' : 'Browser tool'}${item.kind === 'lab' && STATE.labsCompleted?.[item.id] ? ' · ✓ Done' : ''}</span>
+      <strong>${escapeHtml(item.title)}</strong>
+      <span class="ll-desc">${escapeHtml(item.desc)}</span>
+    </a>`).join('')}</div>`;
+  const extHtml = !ext ? '' : `<h3 class="ll-sub">Free external labs</h3>
+    <ul class="ll-ext">${ext.resources.map(r=>`<li>
+      <div><strong>${escapeHtml(r.title)}</strong>
+        <span class="ll-meta">${r.browserReady ? '<span class="ll-free">Free · no sign-in</span>' : ''}<span>${escapeHtml(r.format)}</span></span>
+        <p>${escapeHtml(r.task)}</p></div>
+      <a class="ll-open btn-ghost sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">Open<span class="sr-only"> ${escapeHtml(r.title)} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+    </li>`).join('')}</ul>
+    <p class="ll-more"><a href="/practice/external/?path=${ctx.path.n}&amp;access=browser">More free ${escapeHtml(ext.label)} labs →</a></p>`;
+  body.innerHTML = quickHtml + picksHtml + extHtml;
+  const form = body.querySelector('#llQuickForm');
+  if(!form) return;
+  form.addEventListener('submit', event=>{
+    event.preventDefault();
+    let right = 0;
+    quick.inline.items.forEach(item=>{
+      const set = form.querySelector(`[data-q="${CSS.escape(item.id)}"]`);
+      const chosen = form.querySelector(`input[name="${CSS.escape(item.id)}"]:checked`)?.value || '';
+      const ok = chosen === item.answer;
+      if(ok) right++;
+      set.classList.toggle('is-right', ok);
+      set.classList.toggle('is-wrong', !!chosen && !ok);
+      const why = set.querySelector('.ll-why');
+      why.hidden = !chosen;
+      why.textContent = chosen ? `${ok ? 'Correct.' : 'Not quite.'} ${item.why}` : '';
+    });
+    const total = quick.inline.items.length;
+    const result = form.querySelector('.ll-result');
+    result.textContent = right === total
+      ? `All ${total} correct. ${quick.inline.coaching?.debrief || ''}`
+      : `${right} of ${total} correct. ${quick.inline.coaching?.hint ? 'Hint: ' + quick.inline.coaching.hint : 'Try again.'}`;
+    result.classList.toggle('is-pass', right === total);
+    if(right === total && !prefersReduced()) fireConfetti?.({count:60});
+  });
+}
+
 async function renderSubLesson(pathId, subId){
   const ctx = findSubContext(pathId, subId);
   if(!ctx) return renderNotFound();
@@ -7582,10 +7652,10 @@ async function renderSubLesson(pathId, subId){
         </div>` : ''}
         <div class="md" id="content" data-lesson="${pathId}/${subId}" aria-busy="true">${fallbackHtml ? `<article>${fallbackHtml}</article>` : '<div class="loading" role="status">Loading lesson…</div>'}</div>
         <div id="microCheck"></div>
-        <section class="lesson-free-lab" aria-labelledby="freeLessonLabHeading">
-          <h2 id="freeLessonLabHeading">Free browser lab</h2>
-          <p>Try a short activity from this learning path. No account or installation needed.</p>
-          <div class="lesson-lab-links"><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${pathId}/${subId}`)}">Start free lab</a><a class="btn-ghost sm" href="/practice/external/?path=${ctx.path.n}&amp;access=browser">Free external resources</a></div>
+        <section class="lesson-labs" id="lessonLabs" aria-labelledby="lessonLabsHeading">
+          <div class="ll-head"><span class="sec-eyebrow">Hands-on</span><h2 id="lessonLabsHeading">Labs for this lesson</h2>
+          <p>Practise what you just read. Everything here is free and runs in your browser.</p></div>
+          <div id="lessonLabsBody"><div class="lesson-lab-links"><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${pathId}/${subId}`)}">Start free lab</a><a class="btn-ghost sm" href="/practice/external/?path=${ctx.path.n}&amp;access=browser">Free external labs</a></div></div>
         </section>
         ${lessonPracticeHTML(ctx)}
         ${STATE.studyPlan.updatedAt ? '<p class="study-return"><a class="btn-ghost sm" href="#/planner">Back to my study plan</a></p>' : ''}
@@ -7634,6 +7704,7 @@ async function renderSubLesson(pathId, subId){
 
   renderSidebar(pathId, subId);
   refreshLessonPractice();
+  fillLessonLabs(ctx);
   document.getElementById('jumpLessonPractice')?.addEventListener('click',()=>{
     document.getElementById('lessonPracticeHeading').focus({preventScroll:true});
     document.querySelector('.lesson-practice').scrollIntoView({block:'start',behavior:'instant'});

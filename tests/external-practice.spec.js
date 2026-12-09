@@ -63,7 +63,7 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem('kashsec_state_v1')), saved);
 
   await go('/lesson/03-linux/terminal-basics.html');
-  await page.getByRole('link', { name: 'Free external resources' }).click();
+  await page.getByRole('link', { name: /^More free .* labs/ }).click();
   await page.getByText('1 free browser resource shown.').waitFor();
   assert.equal(await filter.inputValue(), 'linux');
   const onlyBrowser = page.getByRole('checkbox', { name: 'Free in browser, no sign-in' });
