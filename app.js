@@ -7941,6 +7941,7 @@ async function renderSubLesson(pathId, subId){
       buildLessonToc(contentEl);
       enhanceCodeBlocks(contentEl);
       enhanceKeyTerms(contentEl,ctx);
+      linkKeyTermsInText(contentEl);
       enhanceCtfFlag(contentEl,ctx);
       markScrollableTables(contentEl);
       renderMicroCheck(ctx);
@@ -8962,6 +8963,120 @@ function enhanceKeyTerms(contentEl,ctx){
   const reviewHref=ctx?`#/review?path=${ctx.path.id}&amp;lesson=${ctx.sub.id}&amp;mode=all`:'#/review';
   ul.insertAdjacentHTML('afterend', `<p class="kt-cta"><a href="${reviewHref}">Practise these as flashcards →</a></p>`);
 }
+
+/* Tap-to-define: the first time the lesson text uses one of its own key
+   terms, the word becomes a button that shows the definition from the
+   lesson's Key terms list. No extra download; a beginner can check a word
+   without scrolling to the bottom or leaving the page. */
+const TERM_TIP_SKIP = 'a, code, pre, h1, h2, h3, h4, h5, h6, button, .ks-bridge, .key-terms, .term-tip, .ctf-flag, svg, .mermaid, figure, summary, .toc';
+function termAliases(term){
+  const out = new Set();
+  const add = t => { t = t.trim(); if(t.length >= 2 && t.length <= 40) out.add(t); };
+  const paren = term.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if(paren){ add(paren[1]); add(paren[2]); } else add(term);
+  // "A / B" pairs: keep only parts that stand on their own (a phrase or an acronym).
+  if(!paren && term.includes(' / ')) term.split(' / ').filter(part => /\s/.test(part.trim()) || /^[A-Z0-9]{2,6}$/.test(part.trim())).forEach(add);
+  return [...out];
+}
+function linkKeyTermsInText(contentEl){
+  const list = contentEl.querySelector('ul.key-terms');
+  if(!list) return;
+  const heading = list.previousElementSibling;
+  const terms = [...list.querySelectorAll(':scope > li')].map(li => ({
+    term: li.querySelector('.kt-term')?.textContent.trim() || '',
+    def: li.querySelector('.kt-def')?.textContent.trim() || ''
+  })).filter(t => t.term && t.def);
+  if(!terms.length) return;
+  // Longer names first, so "SQL injection" wins over "SQL".
+  const patterns = terms.flatMap(t => termAliases(t.term).map(alias => ({ ...t, alias })))
+    .sort((a, b) => b.alias.length - a.alias.length)
+    .map(t => {
+      const acronym = /^[A-Z0-9]{2,6}s?$/.test(t.alias);
+      const body = t.alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+      return { ...t, re: new RegExp(`(^|[^\\w-])(${body})(?![\\w-])`, acronym ? '' : 'i') };
+    });
+  const used = new Set();
+  const walker = document.createTreeWalker(contentEl, NodeFilter.SHOW_TEXT, {
+    acceptNode(node){
+      if(!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const el = node.parentElement;
+      if(!el || el.closest(TERM_TIP_SKIP)) return NodeFilter.FILTER_REJECT;
+      // Only the lesson text before the Key terms list itself.
+      if(heading && (heading.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  let made = 0;
+  for(const node of nodes){
+    if(made >= 15 || used.size === terms.length) break;
+    let text = node;
+    for(const pattern of patterns){
+      if(used.has(pattern.term)) continue;
+      const m = pattern.re.exec(text.nodeValue);
+      if(!m) continue;
+      const start = m.index + m[1].length;
+      const word = text.splitText(start);
+      const rest = word.splitText(m[2].length);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'term-tip';
+      btn.textContent = word.nodeValue;
+      btn.dataset.term = pattern.term;
+      btn.dataset.def = pattern.def;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', `${word.nodeValue}: show definition`);
+      word.replaceWith(btn);
+      used.add(pattern.term);
+      made++;
+      text = rest;
+    }
+  }
+}
+let termPop = null, termPopFor = null;
+function closeTermPop(returnFocus){
+  if(!termPop || termPop.hidden) return;
+  termPop.hidden = true;
+  termPopFor?.setAttribute('aria-expanded', 'false');
+  if(returnFocus) termPopFor?.focus();
+  termPopFor = null;
+}
+function openTermPop(btn){
+  if(!termPop){
+    termPop = document.createElement('div');
+    termPop.className = 'term-pop';
+    termPop.id = 'termPop';
+    termPop.setAttribute('role', 'dialog');
+    termPop.setAttribute('aria-label', 'Definition');
+    termPop.hidden = true;
+    document.body.appendChild(termPop);
+  }
+  if(termPopFor === btn && !termPop.hidden){ closeTermPop(true); return; }
+  closeTermPop(false);
+  termPop.innerHTML = `<strong>${escapeHtml(btn.dataset.term)}</strong><p>${escapeHtml(btn.dataset.def)}</p><span class="term-pop-foot">Key term from this lesson</span><button type="button" class="term-pop-close" aria-label="Close definition">×</button>`;
+  termPop.hidden = false;
+  termPopFor = btn;
+  btn.setAttribute('aria-expanded', 'true');
+  btn.setAttribute('aria-controls', 'termPop');
+  const r = btn.getBoundingClientRect();
+  const width = Math.min(320, document.documentElement.clientWidth - 24);
+  termPop.style.width = width + 'px';
+  const left = Math.max(12, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - width - 12));
+  termPop.style.left = left + 'px';
+  const below = r.bottom + scrollY + 8;
+  termPop.style.top = below + 'px';
+  const popH = termPop.offsetHeight;
+  if(r.bottom + popH + 8 > innerHeight - 70 && r.top - popH - 8 > 70) termPop.style.top = (r.top + scrollY - popH - 8) + 'px';
+  termPop.querySelector('.term-pop-close').addEventListener('click', ()=>closeTermPop(true));
+}
+document.addEventListener('click', e=>{
+  const btn = e.target.closest?.('.term-tip');
+  if(btn){ openTermPop(btn); return; }
+  if(termPop && !termPop.hidden && !e.target.closest('.term-pop')) closeTermPop(false);
+});
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && termPop && !termPop.hidden) closeTermPop(true); });
+window.addEventListener('hashchange', ()=>closeTermPop(false));
 
 /* Code blocks render as small windows: a title bar with the language (or
    "terminal" for shell sessions) and the copy button, which used to be
