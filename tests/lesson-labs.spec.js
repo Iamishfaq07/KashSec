@@ -72,6 +72,13 @@ try {
   await page.locator('#lessonLabs .ll-grid').waitFor();
   check(await page.locator('#llQuickForm').count() === 0 && await page.locator('#lessonLabs a', { hasText: 'Start free lab' }).count() === 1,
     'a lesson whose lab needs the Studio links to it instead');
+  await page.evaluate(() => { location.hash = '#/lesson/11-web-security/idor'; });
+  await page.locator('#lessonLabsMore .ll-grid').waitFor();
+  check(await page.locator('#lessonLabs .lesson-practice .lp-card').count() === 2 && await page.locator('.lesson-practice').count() === 1,
+    'guided experiments sit inside the lesson labs, not in a second section');
+  const order = await page.locator('#lessonLabs').evaluate(el => ['.ll-quick', '.lesson-practice', '.ll-grid', '.ll-ext']
+    .map(sel => el.querySelector(sel)).map(node => node ? [...el.querySelectorAll('*')].indexOf(node) : -1));
+  check(order.every((n, i) => n >= 0 && (i === 0 || n > order[i - 1])), `the labs read quick lab, guided activities, KashSec labs, external labs (${order})`);
   check(errors.length === 0, 'no page errors: ' + errors.join('; '));
 } finally { await browser.close(); }
 console.log(`Lesson labs: ${checks} checks passed`);
