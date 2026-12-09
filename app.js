@@ -3718,6 +3718,15 @@ function fitPathsFiller(){
   }, {passive:true});
 }
 
+/* The course page reads as a route rather than a wall of 27 cards: each
+   level becomes a numbered stage, in the order a beginner should take them. */
+const COURSE_STAGES = [
+  {tier:'start', step:'1', title:'Start here', desc:'No experience needed. How computers and the internet work, what security is, and AI from zero.'},
+  {tier:'beginner', step:'2', title:'Build the foundations', desc:'Networking, Linux, Python, the web, cryptography, Windows, cloud and privacy.'},
+  {tier:'intermediate', step:'3', title:'Core security skills', desc:'Web and network security, mobile, ethical hacking and bug bounty.'},
+  {tier:'advanced', step:'4', title:'Specialise', desc:'Pick a direction: AI security, APIs, malware, DevSecOps, Zero Trust or OT/ICS.'},
+  {tier:'any', step:'+', title:'Any time', desc:'Practice and careers you can dip into at any stage: CTFs, career prep and GRC.'}
+];
 function renderCourseIndex(){
   app.innerHTML = `
     <section class="sec">
@@ -3743,10 +3752,19 @@ function renderCourseIndex(){
           `<button type="button" class="tier-chip" data-tier="${t}" aria-pressed="${t==='all'}">${label}<span>${count(t)}</span></button>`).join('')}</div>`;
       })()}
       <p id="pathSearchStatus" class="path-guide-note" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div class="paths" id="coursePaths">
-        ${PATHS.map((p,i)=>`
-${pathCardHTML(p,i)}
-        `).join('')}
+      <div class="course-journey" id="coursePaths">
+        ${COURSE_STAGES.map((stage, si)=>{
+          const paths = PATHS.filter(p => levelTier(p.level) === stage.tier);
+          if(!paths.length) return '';
+          return `<section class="path-group" data-group="${stage.tier}" aria-labelledby="pathGroup-${stage.tier}">
+            <header class="path-group-head" data-reveal>
+              <span class="path-group-step" aria-hidden="true">${stage.step}</span>
+              <div><h2 id="pathGroup-${stage.tier}">${stage.title}</h2><p>${stage.desc}</p></div>
+              <span class="path-group-count">${paths.length} path${paths.length === 1 ? '' : 's'}</span>
+            </header>
+            <div class="paths">${paths.map((p,i)=>pathCardHTML(p,i)).join('')}</div>
+          </section>`;
+        }).join('')}
       </div>
       <p class="tier-empty sec-lead" id="tierEmpty" hidden>No paths match these filters. Try a broader topic or reset the filters.</p>
     </section>
@@ -3776,6 +3794,10 @@ ${pathCardHTML(p,i)}
       reason.textContent = lesson ? `Includes: ${lesson.title}` : cert ? `Related certification: ${cert.name}` : '';
       reason.hidden = !reason.textContent;
       if(match) shown++;
+    });
+    // A stage whose paths are all filtered out disappears with them.
+    app.querySelectorAll('#coursePaths .path-group').forEach(group=>{
+      group.hidden = !group.querySelector('.path-card:not(.is-filtered)');
     });
     document.getElementById('tierEmpty').hidden = shown > 0;
     document.getElementById('pathSearchStatus').textContent = `${shown} of ${PATHS.length} paths shown.`;
@@ -9742,10 +9764,25 @@ function wireCardFilter(){
       c.classList.toggle('is-filtered', !match);
       if(match) shown++;
     });
+    app.querySelectorAll('.lab-group').forEach(group=>{
+      group.hidden = !group.querySelector('.lab-card:not(.is-filtered)');
+    });
     count.textContent = terms.length ? `${shown} of ${cards.length} ${kind}` : `${cards.length} ${kind}`;
   });
 }
 
+/* Labs are grouped by the level of the path they pair with, so a beginner
+   sees the labs they can actually do first. */
+const LAB_STAGES = [
+  {id:'first', tiers:['start','beginner'], step:'1', title:'First labs', desc:'No experience needed. The Linux terminal, password cracking, and your first AI labs: prompts, agents and spotting AI scams.'},
+  {id:'core', tiers:['intermediate'], step:'2', title:'Core skills', desc:'Hands-on web attacks, phishing, packet captures, logs and OSINT.'},
+  {id:'advanced', tiers:['advanced','any'], step:'3', title:'Advanced', desc:'AI security, APIs, malware, DevSecOps, CTF-style challenges and more.'}
+];
+function labStage(lab){
+  const n = String(lab.related || '').match(/Path (\d+)/);
+  const path = n && PATHS.find(p => Number(p.n) === Number(n[1]));
+  return path ? levelTier(path.level) : 'any';
+}
 function renderLabsIndex(){
   const labs = LABS;
   const sb = labScoreboard();
@@ -9766,9 +9803,19 @@ function renderLabsIndex(){
       </div>
       ${investigationEntryHtml()}
       ${cardFilterHTML('labs', labs.length)}
-      <h2 class="sr-only">All labs</h2>
-      <div class="labs-grid" data-reveal style="--i:1">
-        ${labs.map(l=>{
+      <div class="course-journey lab-journey">
+      ${LAB_STAGES.map(stage=>{
+        const group = labs.filter(l => stage.tiers.includes(labStage(l)));
+        if(!group.length) return '';
+        const solved = group.filter(l => STATE.labsCompleted[l.id]).length;
+        return `<section class="path-group lab-group" data-group="${stage.id}" aria-labelledby="labGroup-${stage.id}">
+        <header class="path-group-head" data-reveal>
+          <span class="path-group-step" aria-hidden="true">${stage.step}</span>
+          <div><h2 id="labGroup-${stage.id}">${stage.title}</h2><p>${stage.desc}</p></div>
+          <span class="path-group-count">${solved}/${group.length} solved</span>
+        </header>
+      <div class="labs-grid">
+        ${group.map(l=>{
           const done = !!STATE.labsCompleted[l.id];
           return `
           <a class="lab-card ${done?'is-complete':''}" href="#/labs/${l.id}">
@@ -9778,6 +9825,8 @@ function renderLabsIndex(){
             <div class="lab-related">Pairs with: <b>${l.related}</b> · ${l.points||10} pts</div>
           </a>
         `;}).join('')}
+      </div>
+      </section>`;}).join('')}
       </div>
     </section>
   `;
