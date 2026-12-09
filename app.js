@@ -82,6 +82,32 @@ document.body.classList.add('reveal-ready');
   }, {passive:true});
 })();
 
+/* Phone tab bar: the four places a learner goes most, plus search, always
+   one thumb-tap away, the way learning apps lay out their phones. Built here
+   rather than in the header because the header's blur would trap a fixed
+   child. Hidden above 760px by CSS; updateActiveNav() marks the current tab. */
+const TAB_ICONS = {
+  home:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/>',
+  learn:'<path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14v-4"/>',
+  practice:'<path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7 15h10"/>',
+  progress:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+};
+(()=>{
+  const bar = document.createElement('nav');
+  bar.className = 'tabbar';
+  bar.id = 'tabBar';
+  bar.setAttribute('aria-label', 'Quick navigation');
+  const ico = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${TAB_ICONS[name]}</svg>`;
+  bar.innerHTML = [
+    ['home','/','Home'], ['learn','/lesson/','Learn'], ['practice','/labs/','Practice'], ['progress','#/progress','Progress']
+  ].map(([id,href,label])=>`<a href="${href}" data-tab="${id}">${ico(id)}<span>${label}</span></a>`).join('')
+    + `<button type="button" data-tab="search">${ico('search')}<span>Search</span></button>`;
+  bar.querySelector('[data-tab="search"]').addEventListener('click', ()=>openSearch());
+  document.body.appendChild(bar);
+  document.body.classList.add('has-tabbar');
+})();
+
 /* Lesson rendering splits into one required library and two optional ones.
    marked is vendored locally (vendor/marked.min.js, precached by the service
    worker) so lesson text renders even when a CDN is blocked, down, or the
@@ -3299,6 +3325,39 @@ function updateActiveNav(){
   document.querySelectorAll('#navLinks .nav-group').forEach(g=>{
     g.querySelector('.nav-group-btn')?.classList.toggle('active', !!g.querySelector('a.active'));
   });
+  const route = hash.split('?')[0];
+  const under = (...prefixes) => prefixes.some(p => route === p || route.startsWith(p + '/'));
+  const tab = route === '#/' || route === '#' ? 'home'
+    : under('#/progress', '#/transcript', '#/certificate', '#/planner') ? 'progress'
+    : under('#/labs', '#/expert-labs', '#/tools', '#/tasks', '#/practice', '#/daily', '#/weekly', '#/exam', '#/quiz', '#/playground', '#/investigations', '#/shift', '#/cybercity', '#/capstone') ? 'practice'
+    : under('#/lesson', '#/course', '#/start', '#/tracks', '#/track', '#/foundations', '#/review', '#/glossary', '#/roadmap', '#/skilltree') ? 'learn'
+    : '';
+  document.querySelectorAll('#tabBar a[data-tab]').forEach(a=>{
+    const on = a.dataset.tab === tab;
+    a.classList.toggle('active', on);
+    if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  refreshStartButton();
+}
+
+/* Header call to action: new visitors get "Start learning" (the guided
+   starting point); anyone with a lesson in progress gets "Continue", which
+   reopens it. */
+function refreshStartButton(){
+  const btn = document.getElementById('startBtn');
+  if(!btn) return;
+  const ctx = STATE.lastVisited ? findSubContext(STATE.lastVisited.pathId, STATE.lastVisited.subId) : null;
+  if(ctx){
+    btn.textContent = 'Continue';
+    btn.setAttribute('href', `#/lesson/${ctx.path.id}/${ctx.sub.id}`);
+    btn.setAttribute('aria-label', `Continue learning: ${ctx.sub.title}`);
+    btn.title = `Continue: ${ctx.sub.title}`;
+  } else {
+    btn.textContent = 'Start learning';
+    btn.setAttribute('href', '/start/');
+    btn.removeAttribute('aria-label');
+    btn.removeAttribute('title');
+  }
 }
 
 let revealObserver;

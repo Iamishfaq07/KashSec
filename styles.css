@@ -3414,3 +3414,33 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .weekly-eyebrow-ico .kico{width:15px;height:15px;vertical-align:-3px}
 @keyframes meterIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.weekly-meter span{animation:none}}
+
+/* ---------- Phone tab bar ----------
+   Home · Learn · Practice · Progress · Search, fixed to the bottom on phones
+   and small tablets like a learning app. Everything else that sits at the
+   bottom of the screen moves up above it. */
+.tabbar{display:none}
+@media(max-width:760px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:85;
+    background:var(--nav-bg-mobile);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;
+    min-height:58px;padding:.35rem .2rem;font:inherit;font-size:.7rem;font-weight:500;letter-spacing:.01em;
+    color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer;position:relative;
+    -webkit-tap-highlight-color:transparent;transition:color .18s var(--ease)}
+  .tabbar svg{width:22px;height:22px;transition:transform .25s var(--ease-spring)}
+  .tabbar a:hover,.tabbar button:hover{color:var(--text)}
+  .tabbar a.active{color:var(--amber-ink);font-weight:600}
+  .tabbar a.active svg{transform:translateY(-1px) scale(1.08)}
+  .tabbar a.active::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--grad-brand)}
+  .tabbar a:focus-visible,.tabbar button:focus-visible{outline:2px solid var(--amber-ink);outline-offset:-4px;border-radius:10px}
+  body.has-tabbar{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  body.has-tabbar .to-top,body.has-tabbar .pomodoro-widget{bottom:calc(58px + 1rem + env(safe-area-inset-bottom,0px))}
+  body.has-tabbar:has(.pomodoro-widget:not([hidden])) .to-top{bottom:calc(58px + 5.6rem + env(safe-area-inset-bottom,0px))}
+  body.has-tabbar .offline-badge{bottom:calc(58px + .8rem + env(safe-area-inset-bottom,0px))}
+  /* Drawers that already fill the screen own the bottom edge while open. */
+  body:has(#navLinks.open) .tabbar,body:has(.sidebar.open) .tabbar{display:none}
+}
+@media(max-width:560px){body.has-tabbar .toast-host{bottom:calc(58px + 1rem + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.tabbar svg{transition:none}.tabbar a.active svg{transform:none}}
+@media print{.tabbar{display:none!important}body.has-tabbar{padding-bottom:0}}
