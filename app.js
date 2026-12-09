@@ -19676,6 +19676,75 @@ function renderSearchPage(rawQuery, rawFacet){
 
 /* The matcher behind both the overlay and the page. Extracted so the two
    can never drift apart. */
+/* Beginners type questions, not keywords: "what is hacking", "wifi
+   hacking", "ethical hacker job". When the exact phrase finds little, fall
+   back to matching the meaningful words, with word endings, spelling
+   variants and a few plain-English synonyms. */
+const SEARCH_STOPWORDS = new Set(('a an and are as at be by can do does for from get how i in into is it learn learning ' +
+  'me my of on or should the to want what when where which who why will with you your about become becoming').split(' '));
+const SEARCH_SYNONYMS = {
+  wifi:['wifi','wi-fi','wireless'], wireless:['wireless','wifi','wi-fi'],
+  job:['job','career','salary','interview','hired','role'], career:['career','job','salary','interview','role'],
+  salary:['salary','pay','career'], interview:['interview','career','job'],
+  beginner:['beginner','fresher','absolute','zero','first'], start:['start','beginner','fresher','first step','begin'], begin:['begin','beginner','fresher','start'], basic:['basic','beginner','fundamental','fresher'],
+  virus:['virus','malware','ransomware','trojan','worm'], malware:['malware','virus','ransomware','trojan'],
+  ai:['ai','artificial intelligence','chatgpt','claude','llm'], chatbot:['chatbot','chatgpt','claude','llm'],
+  hack:['hack','hacking','hacker','exploit','penetration','pentest'], pentest:['pentest','penetration','hack'],
+  password:['password','passphrase','credential'], cert:['cert','certification','certificate','exam'],
+  certification:['certification','cert','exam'], scam:['scam','phishing','fraud'], phone:['phone','mobile','android','ios'],
+  website:['website','web','site'], money:['money','salary','pay']
+};
+function searchStem(word){
+  if(word === 'wi-fi') return 'wifi';
+  if(word.length > 5 && /ing$/.test(word)) return word.slice(0, -3);
+  if(word.length > 5 && /ers$/.test(word)) return word.slice(0, -3);
+  if(word.length > 4 && /er$/.test(word)) return word.slice(0, -2);
+  if(word.length > 4 && /ies$/.test(word)) return word.slice(0, -3) + 'y';
+  if(word.length > 3 && /s$/.test(word) && !/ss$/.test(word)) return word.slice(0, -1);
+  return word;
+}
+function searchTerms(q){
+  return [...new Set(q.toLowerCase().replace(/wi-fi/g, 'wifi').split(/[^a-z0-9+#.-]+/)
+    .map(w => w.replace(/^[.-]+|[.-]+$/g, '')).filter(w => w && !SEARCH_STOPWORDS.has(w)).map(searchStem))]
+    .map(stem => {
+      const alts = new Set([stem, ...(SEARCH_SYNONYMS[stem] || [])]);
+      // Short words match whole words only, so "ai" doesn't hit "maintain".
+      return [...alts].map(alt => alt.length <= 3
+        ? new RegExp(`(^|[^a-z0-9])${alt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`)
+        : alt);
+    });
+}
+function termIn(text, alts){ return alts.some(alt => typeof alt === 'string' ? text.includes(alt) : alt.test(text)); }
+function smartSearchHits(q, items, bodies, exclude){
+  const terms = searchTerms(q);
+  if(!terms.length) return [];
+  const hits = [];
+  for(const item of items){
+    if(exclude.has(item.url)) continue;
+    const t = item.title.toLowerCase().replace(/wi-fi/g,'wifi'), d = (item.desc || '').toLowerCase().replace(/wi-fi/g,'wifi');
+    let matched = 0, score = 0;
+    for(const alts of terms){
+      if(termIn(t, alts)){ matched++; score += 12; } else if(termIn(d, alts)){ matched++; score += 5; }
+    }
+    if(matched) hits.push({...item, score: score / terms.length + (matched === terms.length ? 20 : 0), _all: matched === terms.length});
+  }
+  for(const c of bodies || []){
+    const url = `#/lesson/${c.p}/${c.s}`;
+    if(exclude.has(url) || hits.some(h => h.url === url)) continue;
+    const body = c.b.toLowerCase().replace(/wi-fi/g,'wifi');
+    let matched = 0;
+    for(const alts of terms) if(termIn(body, alts)) matched++;
+    if(matched === terms.length) hits.push({type:'lesson', title:c.t, desc:c.b.slice(0, 140) + '…', url, context:`${c.n} · ${c.pt}`, score: 8, _body:true, _all:true});
+  }
+  // On a tie, beginner paths come first: these are questions from newcomers.
+  for(const h of hits){
+    const n = Number((h.url.match(/#\/lesson\/(\d\d)-/) || [])[1]);
+    if(n === 0 || n === 1 || n === 26) h.score += 2.5; else if(n >= 2 && n <= 10) h.score += 1;
+  }
+  // Pages that match every meaningful word first; partial matches only fill gaps.
+  const all = hits.filter(h => h._all);
+  return (all.length >= 3 ? all : hits).sort((a, b) => b.score - a.score);
+}
 function searchAll(q, facet = '', pageOnly = false){
   const ql = q.trim().toLowerCase();
   if(!ql && !facet) return [];
@@ -19709,7 +19778,13 @@ function searchAll(q, facet = '', pageOnly = false){
     const title = c.title.toLowerCase();
     return {...c, score:title.startsWith(ql)||title.replace(/^(tool|lab): /,'').startsWith(ql)?95:c.keywords.includes(ql)?60:-1};
   }).filter(c=>c.score>=0);
-  const sorted = commands.concat(titleHits,bodyHits).sort((a,b)=>b.score-a.score);
+  let sorted = commands.concat(titleHits,bodyHits).sort((a,b)=>b.score-a.score);
+  if(sorted.length < 5 && ql.length >= 3){
+    const have = new Set(sorted.map(r=>r.url));
+    const extra = smartSearchHits(q, SEARCH_INDEX.concat(academyDiscovery, credentials), (!facet || facet === 'lesson') ? bodies : null, have)
+      .map(r=>({...r, score: Math.min(r.score, 14)}));
+    sorted = sorted.concat(extra);
+  }
   if(!pageOnly) return sorted.slice(0,60);
   const seen = new Set();
   return sorted.filter(item=>{
