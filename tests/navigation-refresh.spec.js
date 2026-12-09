@@ -87,7 +87,8 @@ try {
   const popupEvent = context.waitForEvent('page');
   await labsLink.click({modifiers:['Control']});
   const popup = await popupEvent;
-  await popup.waitForLoadState();
+  await popup.waitForURL(BASE + '/labs/', { waitUntil: 'commit' });
+  await popup.getByRole('heading', { level: 1, name: 'Practise inside the browser' }).waitFor();
   check(page.url() === BASE + '/#/glossary' && await page.evaluate(()=>window.__documentToken) === token,
     'Ctrl-click opens a separate tab without rerouting this one');
   await popup.close();

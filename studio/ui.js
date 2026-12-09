@@ -1,5 +1,5 @@
 import { LESSON_STARTER_LABS, lessonLabId } from './lesson-labs.js';
-import { EXTERNAL_PRACTICE_REVIEWED, EXTERNAL_PRACTICE_TOPICS, externalPracticeCards, externalPracticeTopic } from './external-practice.js';
+import { externalPracticePage, externalPracticeTopic } from './external-practice.js';
 import { publishingControls, wirePublishing } from './portfolio-share.js';
 import { CASE_RUBRICS, WRITEUP_TEMPLATES, WRITEUP_FIELDS, WRITEUP_FIELD_LIMIT, WRITEUP_COUNT_LIMIT, emptyWriteup, draftMarkdown, researchMatches, researchCaseOfWeek } from './research.js';
 import { studyPlanCalendar } from './calendar.js';
@@ -939,68 +939,77 @@ function renderCoach(state, kind, termId) {
 }
 
 function renderExternalPractice(root) {
-  root.innerHTML = `<section class="sec ks-studio">
-    <nav class="lab-collection-tabs" aria-label="Lab collections">
-      <a href="/labs/">All labs</a>
-      <a href="/expert-labs/">Expert Labs</a>
-      <a href="/practice/external/" aria-current="page">External practice</a>
-    </nav>
-    <h1 class="sec-title">External practice</h1>
-    <p class="sec-sub">Explore exercises and guided reviews by topic. Each resource lists its setup requirements. Providers keep their own progress records.</p>
-    <div class="ks-card">
-      <label for="ksExternalTopic">Practice topic</label>
-      <select id="ksExternalTopic">
-        <option value="">All topics</option>
-        ${EXTERNAL_PRACTICE_TOPICS.map(topic => `<option value="${esc(topic.id)}">${esc(topic.label)}</option>`).join('')}
-      </select>
-      <label class="ks-inline-check"><input type="checkbox" id="ksExternalBrowser"> Free in browser, no sign-in</label>
-    </div>
-    <p id="ksExternalCount" role="status"></p>
-    <p class="ks-meta">Provider links checked <time datetime="${EXTERNAL_PRACTICE_REVIEWED}">${EXTERNAL_PRACTICE_REVIEWED}</time>.</p>
-    <div class="ks-grid">${externalPracticeCards(esc)}</div>
-  </section>`;
-  const filter = root.querySelector('#ksExternalTopic');
+  root.innerHTML = externalPracticePage(esc, true);
+  const form = root.querySelector('.external-controls');
+  const search = root.querySelector('#ksExternalSearch');
+  const topic = root.querySelector('#ksExternalTopic');
   const browserOnly = root.querySelector('#ksExternalBrowser');
   const status = root.querySelector('#ksExternalCount');
-  const cards = root.querySelectorAll('[data-external-topic]');
+  const empty = root.querySelector('#ksExternalEmpty');
+  const reset = root.querySelector('#ksExternalReset');
+  const sections = [...root.querySelectorAll('[data-external-topic]')].map(section => {
+    const label = section.querySelector('h2').textContent;
+    const entries = [...section.querySelectorAll('[data-external-resource]')].map(row => ({
+      row,
+      browserReady: row.hasAttribute('data-browser-ready'),
+      text: `${label} ${row.querySelector('h3').textContent} ${row.querySelector('.external-resource-meta').textContent} ${row.querySelector('.external-task').textContent}`.toLowerCase()
+    }));
+    return { section, entries };
+  });
   const apply = () => {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let topics = 0;
     let resources = 0;
-    for (const card of cards) {
-      const matchesTopic = !filter.value || card.dataset.externalTopic === filter.value;
-      const rows = card.querySelectorAll('[data-external-resource]');
-      let visible = 0;
-      for (const row of rows) {
-        row.hidden = browserOnly.checked && !row.hasAttribute('data-browser-ready');
-        if (!row.hidden) visible++;
+    for (const { section, entries } of sections) {
+      const matchesTopic = !topic.value || section.dataset.externalTopic === topic.value;
+      let count = 0;
+      for (const { row, browserReady, text } of entries) {
+        row.hidden = !matchesTopic || (browserOnly.checked && !browserReady) || !terms.every(term => text.includes(term));
+        if (!row.hidden) count++;
       }
-      card.hidden = !matchesTopic || visible === 0;
-      if (!card.hidden) {
-        topics++;
-        resources += visible;
-      }
+      section.hidden = count === 0;
+      if (count) topics++;
+      resources += count;
     }
-    status.textContent = browserOnly.checked
-      ? `${resources} free browser resource${resources === 1 ? '' : 's'} shown.`
+    const resourceLabel = browserOnly.checked ? 'free browser resource' : 'resource';
+    status.textContent = browserOnly.checked || terms.length
+      ? `${resources} ${resourceLabel}${resources === 1 ? '' : 's'} shown.`
       : `${topics} topic${topics === 1 ? '' : 's'} shown.`;
+    empty.hidden = resources > 0;
+    reset.hidden = !topic.value && !browserOnly.checked && terms.length === 0;
   };
-  filter.value = externalPracticeTopic(location.search);
-  browserOnly.checked = new URLSearchParams(location.search).get('access') === 'browser';
+  const params = new URLSearchParams(location.search);
+  topic.value = externalPracticeTopic(location.search);
+  browserOnly.checked = params.get('access') === 'browser';
+  search.value = (params.get('q') || '').slice(0, search.maxLength);
   apply();
-  const update = event => {
+
+  const update = (clearPath = false) => {
     const url = new URL(location.href);
-    if (event.currentTarget === filter) {
+    if (clearPath) {
       url.searchParams.delete('path');
-      if (filter.value) url.searchParams.set('topic', filter.value);
+      if (topic.value) url.searchParams.set('topic', topic.value);
       else url.searchParams.delete('topic');
     }
     if (browserOnly.checked) url.searchParams.set('access', 'browser');
     else url.searchParams.delete('access');
+    const query = search.value.trim();
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
     history.replaceState(history.state, '', url);
     apply();
   };
-  filter.addEventListener('change', update);
-  browserOnly.addEventListener('change', update);
+  form.addEventListener('submit', event => event.preventDefault());
+  search.addEventListener('input', () => update());
+  topic.addEventListener('change', () => update(true));
+  browserOnly.addEventListener('change', () => update());
+  reset.addEventListener('click', () => {
+    search.value = '';
+    topic.value = '';
+    browserOnly.checked = false;
+    update(true);
+    search.focus();
+  });
 }
 
 function renderPracticeHome() {
