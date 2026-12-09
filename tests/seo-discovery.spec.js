@@ -66,10 +66,10 @@ try{
   await q.locator('#content[aria-busy="false"]').waitFor();
   assert.ok(q.url().endsWith('/lesson/18-ai-security/mcp-tool-authorization.html'));
   assert.equal(await q.evaluate(()=>window.__seoNavigationToken),'same document');
-  assert.equal(await q.locator('#navLinks a[aria-current="page"] .nav-item-label').innerText(),'Course');
+  assert.equal(await q.locator('#navLinks a[aria-current="page"] .nav-item-label').innerText(),'All courses');
   assert.ok(await q.locator('#navLinks .nav-group-btn.active[aria-controls="navMenuLearn"]').count(),'Learn menu marked active on a lesson');
   await q.locator('#navLinks a[href="/labs/"]').evaluate(el=>el.click());
-  await q.waitForFunction(()=>document.querySelector('#navLinks a[aria-current="page"] .nav-item-label')?.textContent==='Labs'&&document.querySelector('#navLinks .nav-group-btn.active')?.getAttribute('aria-controls')==='navMenuPractice');
+  await q.waitForFunction(()=>document.querySelector('#navLinks a[aria-current="page"] .nav-item-label')?.textContent==='Hands-on labs'&&document.querySelector('#navLinks .nav-group-btn.active')?.getAttribute('aria-controls')==='navMenuPractice');
   assert.equal(await q.evaluate(()=>window.__seoNavigationToken),'same document');
   assert.deepEqual(errors,[]);await live.close();
   console.log('PASS: new homepage practice links, canonical lesson navigation and active shared navigation preserve the running document.');
