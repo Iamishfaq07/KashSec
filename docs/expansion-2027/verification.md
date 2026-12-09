@@ -114,3 +114,4 @@ A full regression run reproduced a STRIDE worksheet overwrite between two tabs. 
 
 - Chromium and Firefox checked combined search and filters, shareable URLs, empty results, keyboard focus after clearing, lesson entry links and static access. The light and dark layouts fit 320, 390, 768 and 1440 pixels and resource buttons meet the 44-pixel touch target.
 - Data, Studio, preview typechecking and SEO checks passed. The three added browser resources returned successful responses. [RegexOne](https://regexone.com/) · [Chrome DevTools Network](https://developer.chrome.com/docs/devtools/network/) · [NIST Privacy Framework](https://www.nist.gov/privacy-framework)
+- One hosted run timed out while waiting for every resource in a new Labs tab to load. The navigation regression now waits for the Labs URL and heading, then still checks that the original tab stays on its existing page. The updated test passed locally.
