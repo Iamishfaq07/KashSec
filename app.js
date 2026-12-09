@@ -3718,6 +3718,15 @@ function fitPathsFiller(){
   }, {passive:true});
 }
 
+/* The course page reads as a route rather than a wall of 27 cards: each
+   level becomes a numbered stage, in the order a beginner should take them. */
+const COURSE_STAGES = [
+  {tier:'start', step:'1', title:'Start here', desc:'No experience needed. How computers and the internet work, what security is, and AI from zero.'},
+  {tier:'beginner', step:'2', title:'Build the foundations', desc:'Networking, Linux, Python, the web, cryptography, Windows, cloud and privacy.'},
+  {tier:'intermediate', step:'3', title:'Core security skills', desc:'Web and network security, mobile, ethical hacking and bug bounty.'},
+  {tier:'advanced', step:'4', title:'Specialise', desc:'Pick a direction: AI security, APIs, malware, DevSecOps, Zero Trust or OT/ICS.'},
+  {tier:'any', step:'+', title:'Any time', desc:'Practice and careers you can dip into at any stage: CTFs, career prep and GRC.'}
+];
 function renderCourseIndex(){
   app.innerHTML = `
     <section class="sec">
@@ -3743,10 +3752,19 @@ function renderCourseIndex(){
           `<button type="button" class="tier-chip" data-tier="${t}" aria-pressed="${t==='all'}">${label}<span>${count(t)}</span></button>`).join('')}</div>`;
       })()}
       <p id="pathSearchStatus" class="path-guide-note" role="status" aria-live="polite" aria-atomic="true"></p>
-      <div class="paths" id="coursePaths">
-        ${PATHS.map((p,i)=>`
-${pathCardHTML(p,i)}
-        `).join('')}
+      <div class="course-journey" id="coursePaths">
+        ${COURSE_STAGES.map((stage, si)=>{
+          const paths = PATHS.filter(p => levelTier(p.level) === stage.tier);
+          if(!paths.length) return '';
+          return `<section class="path-group" data-group="${stage.tier}" aria-labelledby="pathGroup-${stage.tier}">
+            <header class="path-group-head" data-reveal>
+              <span class="path-group-step" aria-hidden="true">${stage.step}</span>
+              <div><h2 id="pathGroup-${stage.tier}">${stage.title}</h2><p>${stage.desc}</p></div>
+              <span class="path-group-count">${paths.length} path${paths.length === 1 ? '' : 's'}</span>
+            </header>
+            <div class="paths">${paths.map((p,i)=>pathCardHTML(p,i)).join('')}</div>
+          </section>`;
+        }).join('')}
       </div>
       <p class="tier-empty sec-lead" id="tierEmpty" hidden>No paths match these filters. Try a broader topic or reset the filters.</p>
     </section>
@@ -3776,6 +3794,10 @@ ${pathCardHTML(p,i)}
       reason.textContent = lesson ? `Includes: ${lesson.title}` : cert ? `Related certification: ${cert.name}` : '';
       reason.hidden = !reason.textContent;
       if(match) shown++;
+    });
+    // A stage whose paths are all filtered out disappears with them.
+    app.querySelectorAll('#coursePaths .path-group').forEach(group=>{
+      group.hidden = !group.querySelector('.path-card:not(.is-filtered)');
     });
     document.getElementById('tierEmpty').hidden = shown > 0;
     document.getElementById('pathSearchStatus').textContent = `${shown} of ${PATHS.length} paths shown.`;

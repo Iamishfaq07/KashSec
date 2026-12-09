@@ -3516,3 +3516,20 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .term-pop-close:hover{background:var(--overlay-2);color:var(--text)}
 @media(prefers-reduced-motion:reduce){.term-pop{animation:none}}
 @media print{.term-tip{text-decoration:none}.term-pop{display:none!important}}
+
+/* Course page: paths grouped into numbered journey stages */
+.course-journey{display:flex;flex-direction:column;gap:40px;position:relative}
+.path-group[hidden]{display:none}
+.path-group-head{display:flex;align-items:center;gap:16px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line, rgba(127,127,127,.2))}
+.path-group-step{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grad-brand, linear-gradient(135deg,#14b8a6,#0ea5e9));color:#fff;font-weight:800;font-size:1.15rem;box-shadow:0 6px 18px -6px rgba(20,184,166,.6)}
+.path-group-head > div{flex:1;min-width:0}
+.path-group-head h2{margin:0;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.25}
+.path-group-head p{margin:4px 0 0;color:var(--muted, inherit);opacity:.85;font-size:.95rem;line-height:1.45}
+.path-group-count{flex:none;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line, rgba(127,127,127,.25));color:var(--teal-2, inherit);white-space:nowrap}
+.path-group[data-group="start"] .path-group-head{border-bottom-color:var(--teal-2, #14b8a6)}
+@media (max-width:600px){
+  .course-journey{gap:28px}
+  .path-group-head{gap:12px;align-items:flex-start}
+  .path-group-step{width:36px;height:36px;font-size:1rem}
+  .path-group-count{display:none}
+}
