@@ -9764,10 +9764,25 @@ function wireCardFilter(){
       c.classList.toggle('is-filtered', !match);
       if(match) shown++;
     });
+    app.querySelectorAll('.lab-group').forEach(group=>{
+      group.hidden = !group.querySelector('.lab-card:not(.is-filtered)');
+    });
     count.textContent = terms.length ? `${shown} of ${cards.length} ${kind}` : `${cards.length} ${kind}`;
   });
 }
 
+/* Labs are grouped by the level of the path they pair with, so a beginner
+   sees the labs they can actually do first. */
+const LAB_STAGES = [
+  {id:'first', tiers:['start','beginner'], step:'1', title:'First labs', desc:'No experience needed. The Linux terminal, password cracking, and your first AI labs: prompts, agents and spotting AI scams.'},
+  {id:'core', tiers:['intermediate'], step:'2', title:'Core skills', desc:'Hands-on web attacks, phishing, packet captures, logs and OSINT.'},
+  {id:'advanced', tiers:['advanced','any'], step:'3', title:'Advanced', desc:'AI security, APIs, malware, DevSecOps, CTF-style challenges and more.'}
+];
+function labStage(lab){
+  const n = String(lab.related || '').match(/Path (\d+)/);
+  const path = n && PATHS.find(p => Number(p.n) === Number(n[1]));
+  return path ? levelTier(path.level) : 'any';
+}
 function renderLabsIndex(){
   const labs = LABS;
   const sb = labScoreboard();
@@ -9788,9 +9803,19 @@ function renderLabsIndex(){
       </div>
       ${investigationEntryHtml()}
       ${cardFilterHTML('labs', labs.length)}
-      <h2 class="sr-only">All labs</h2>
-      <div class="labs-grid" data-reveal style="--i:1">
-        ${labs.map(l=>{
+      <div class="course-journey lab-journey">
+      ${LAB_STAGES.map(stage=>{
+        const group = labs.filter(l => stage.tiers.includes(labStage(l)));
+        if(!group.length) return '';
+        const solved = group.filter(l => STATE.labsCompleted[l.id]).length;
+        return `<section class="path-group lab-group" data-group="${stage.id}" aria-labelledby="labGroup-${stage.id}">
+        <header class="path-group-head" data-reveal>
+          <span class="path-group-step" aria-hidden="true">${stage.step}</span>
+          <div><h2 id="labGroup-${stage.id}">${stage.title}</h2><p>${stage.desc}</p></div>
+          <span class="path-group-count">${solved}/${group.length} solved</span>
+        </header>
+      <div class="labs-grid">
+        ${group.map(l=>{
           const done = !!STATE.labsCompleted[l.id];
           return `
           <a class="lab-card ${done?'is-complete':''}" href="#/labs/${l.id}">
@@ -9800,6 +9825,8 @@ function renderLabsIndex(){
             <div class="lab-related">Pairs with: <b>${l.related}</b> · ${l.points||10} pts</div>
           </a>
         `;}).join('')}
+      </div>
+      </section>`;}).join('')}
       </div>
     </section>
   `;

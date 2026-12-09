@@ -45,6 +45,20 @@ try {
     await page.fill('#pathSearch', 'zzqqxx');
     await page.waitForFunction(() => !document.getElementById('tierEmpty').hidden);
     check(await page.locator('#coursePaths .path-group:not([hidden])').count() === 0, `${label}: a search with no results hides every stage`);
+
+    // The labs page uses the same stages, keyed off the path each lab pairs with.
+    await page.evaluate(() => { location.hash = '#/labs'; });
+    await page.locator('.lab-group').first().waitFor();
+    const labGroups = await page.locator('.lab-group').evaluateAll(els => els.map(g => ({
+      id: g.dataset.group, title: g.querySelector('h2').textContent.trim(), cards: g.querySelectorAll('.lab-card').length
+    })));
+    check(labGroups.map(g => g.id).join() === 'first,core,advanced', `${label}: labs run first, core, advanced (${labGroups.map(g => g.id)})`);
+    check(labGroups.every(g => g.cards > 0), `${label}: every lab stage has labs`);
+    check(labGroups.reduce((n, g) => n + g.cards, 0) === await page.locator('.lab-card').count(), `${label}: every lab sits in one stage`);
+    check(await page.locator('.lab-group[data-group="first"] a[href="#/labs/terminal"]').count() === 1, `${label}: the terminal lab is a first lab`);
+    await page.fill('#cardFilter', 'sql injection');
+    const shownLabs = await page.locator('.lab-group:not([hidden])').evaluateAll(els => els.map(g => g.dataset.group));
+    check(shownLabs.join() === 'core', `${label}: filtering hides lab stages with no matches (${shownLabs})`);
     check(errors.length === 0, `${label}: no page errors (${errors})`);
     await ctx.close();
   }
