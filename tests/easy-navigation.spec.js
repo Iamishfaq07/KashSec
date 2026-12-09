@@ -36,6 +36,8 @@ try {
     check(!labels.some(l => l.trim() === jargon), `menus use plain words, not "${jargon}"`);
   check(new Set(labels.map(l => l.trim())).size === labels.length, 'no menu item is listed twice');
   check(await page.locator('#tabBar').isHidden(), 'the phone tab bar stays hidden on desktop');
+  check(await page.locator('.home-hero-copy .btn-amber').getAttribute('href') === '#/lesson/00-fresher-basics/what-is-a-computer',
+    'the home page starts a new visitor at the very first beginner lesson (Path 00)');
 
   const start = page.locator('#startBtn');
   check((await start.innerText()).trim() === 'Start learning' && await start.getAttribute('href') === '/start/',

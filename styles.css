@@ -2406,7 +2406,7 @@ label.tool-note{display:block}
 .lp-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:1.2rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--r)}
 .lp-icon{display:block;color:var(--teal-ink);margin-bottom:.8rem}
 .lp-icon svg{width:25px;height:25px}
-.lp-card h3{font-size:1.05rem;line-height:1.5;margin:.6rem 0}
+.lp-card h3,.lp-card h4{font-family:var(--font-display);font-size:1.05rem;line-height:1.5;margin:.6rem 0}
 .lp-card>p,.lp-card details{font-size:.85rem;line-height:1.8;color:var(--muted);margin:0 0 1rem}
 .lp-card details{width:100%;border-top:1px solid var(--border);padding-top:.5rem}
 .lp-card summary{cursor:pointer;color:var(--text);min-height:44px;display:list-item;align-content:center;list-style-position:inside}
@@ -3495,3 +3495,8 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 @media(max-width:560px){.ll-ext li{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.ll-card{transition:none}.ll-card:hover{transform:none}.ll-q.is-wrong .ll-opt:has(input:checked){animation:none}}
 @media print{.lesson-labs{display:none!important}}
+/* The guided experiment now sits inside "Labs for this lesson" as one of its
+   parts, so it drops its own card frame. */
+.lesson-labs .lesson-practice{margin:1.6rem 0 0;padding:0;border:0;border-radius:0;background:none}
+.lesson-labs .lp-heading .ll-sub{margin-top:0}
+.lesson-labs .lp-heading>p{margin:0 0 .7rem}

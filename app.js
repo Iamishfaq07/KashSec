@@ -3517,7 +3517,7 @@ function renderHome(){
           <div class="hero-btns" data-reveal style="--i:3">
             ${continueCtx
               ? `<a class="btn-amber" href="#/lesson/${continueCtx.path.id}/${continueCtx.sub.id}">Continue learning <span aria-hidden="true">→</span></a>`
-              : `<a class="btn-amber" href="#/lesson/01-introduction/what-is-cybersecurity">Begin lesson 1 <span aria-hidden="true">→</span></a>`}
+              : `<a class="btn-amber" href="#/lesson/00-fresher-basics/what-is-a-computer">Start lesson 1 <span aria-hidden="true">→</span></a>`}
             <a class="btn-ghost" href="#/start">Find my starting point <span aria-hidden="true">→</span></a>
           </div>
           <p class="pg-home-link">Prefer to try things first? <a href="#/playground">Try an experiment</a></p>
@@ -7472,7 +7472,7 @@ function lessonPracticeHTML(ctx){
   const items=lessonPracticeItems(ctx);
   if(!items.length)return '';
   const from=encodeURIComponent(`${ctx.path.id}/${ctx.sub.id}`);
-  return `<section class="lesson-practice" aria-labelledby="lessonPracticeHeading"><div class="lp-heading"><span class="sec-eyebrow">Read → try → explain</span><h2 id="lessonPracticeHeading" tabindex="-1">Put this lesson into practice</h2><p>Make a prediction, try the activity, then explain what changed. Your reading progress stays separate.</p></div><div class="lp-grid">${items.map(item=>`<article class="lp-card"><span class="lp-icon" aria-hidden="true">${cardIco(item.icon)}</span><span class="sec-eyebrow">${item.kind==='playground'?'Experiment':'Investigation'} · About ${item.minutes} min</span><h3>${item.title}</h3><p>${item.why}</p><details><summary>Think before you try</summary><p>${item.prompt}</p></details><span class="lp-status" data-practice-status="${item.kind}/${item.id}"></span><a class="btn-ghost sm" href="#/${item.kind}/${item.id}?from=${from}">Open ${item.kind==='playground'?'experiment':'investigation'} →</a></article>`).join('')}</div><p class="lp-foot">No timer or penalty for retrying. Activity progress is saved with your usual progress. Return here afterward and use your lesson notes to explain what you learned.</p></section>`;
+  return `<section class="lesson-practice" aria-labelledby="lessonPracticeHeading"><div class="lp-heading"><h3 class="ll-sub" id="lessonPracticeHeading" tabindex="-1">Guided activities</h3><p>Make a prediction, try the activity, then explain what changed.</p></div><div class="lp-grid">${items.map(item=>`<article class="lp-card"><span class="lp-icon" aria-hidden="true">${cardIco(item.icon)}</span><span class="sec-eyebrow">${item.kind==='playground'?'Experiment':'Investigation'} · About ${item.minutes} min</span><h4>${item.title}</h4><p>${item.why}</p><details><summary>Think before you try</summary><p>${item.prompt}</p></details><span class="lp-status" data-practice-status="${item.kind}/${item.id}"></span><a class="btn-ghost sm" href="#/${item.kind}/${item.id}?from=${from}">Open ${item.kind==='playground'?'experiment':'investigation'} →</a></article>`).join('')}</div><p class="lp-foot">No timer or penalty for retrying. Activity progress is saved with your usual progress. Return here afterward and use your lesson notes to explain what you learned.</p></section>`;
 }
 function refreshLessonPractice(){
   app.querySelectorAll('[data-practice-status]').forEach(label=>{
@@ -7538,7 +7538,11 @@ async function fillLessonLabs(ctx){
       <a class="ll-open btn-ghost sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">Open<span class="sr-only"> ${escapeHtml(r.title)} (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
     </li>`).join('')}</ul>
     <p class="ll-more"><a href="/practice/external/?path=${ctx.path.n}&amp;access=browser">More free ${escapeHtml(ext.label)} labs →</a></p>`;
-  body.innerHTML = quickHtml + picksHtml + extHtml;
+  // The quick lab leads; the guided experiment (rendered with the lesson)
+  // sits next; KashSec and external labs follow.
+  body.innerHTML = quickHtml;
+  const more = document.getElementById('lessonLabsMore');
+  if(more) more.innerHTML = picksHtml + extHtml; else body.insertAdjacentHTML('beforeend', picksHtml + extHtml);
   const form = body.querySelector('#llQuickForm');
   if(!form) return;
   form.addEventListener('submit', event=>{
@@ -7656,8 +7660,9 @@ async function renderSubLesson(pathId, subId){
           <div class="ll-head"><span class="sec-eyebrow">Hands-on</span><h2 id="lessonLabsHeading">Labs for this lesson</h2>
           <p>Practise what you just read. Everything here is free and runs in your browser.</p></div>
           <div id="lessonLabsBody"><div class="lesson-lab-links"><a class="btn-amber sm" href="/practice/lesson-lab/?from=${encodeURIComponent(`${pathId}/${subId}`)}">Start free lab</a><a class="btn-ghost sm" href="/practice/external/?path=${ctx.path.n}&amp;access=browser">Free external labs</a></div></div>
+          ${lessonPracticeHTML(ctx)}
+          <div id="lessonLabsMore"></div>
         </section>
-        ${lessonPracticeHTML(ctx)}
         ${STATE.studyPlan.updatedAt ? '<p class="study-return"><a class="btn-ghost sm" href="#/planner">Back to my study plan</a></p>' : ''}
         ${STATE.learningGuide.updatedAt ? '<p class="study-return"><a class="btn-ghost sm" href="#/start">Back to my starting route</a></p>' : ''}
         <details class="notes-panel">
