@@ -54,6 +54,8 @@ try {
   check(await page.locator('.sg-day[data-day="1"]').evaluate(d => d.classList.contains('is-done') && d.textContent.includes('Day 1')), 'a finished day is marked and still named');
   check(await page.locator('.sg-day.is-today').getAttribute('data-day') === '2', 'day 2 is up next');
   check(await page.locator('#sgWeekContinue').getAttribute('href') === '#/labs/terminal', 'continue skips the finished half of the day');
+  const weekLabs = await page.evaluate(() => KashLearningGuide.FIRST_WEEK.map(d => d.activity.id));
+  check(['fakelogin', 'linkcheck', 'twofactor'].every(id => weekLabs.includes(id)), `the week uses the beginner security labs (${weekLabs})`);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(overflow <= 1, `no sideways scroll on a phone (${overflow}px)`);
   check(errors.length === 0, `no page errors (${errors})`);

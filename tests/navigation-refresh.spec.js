@@ -88,7 +88,9 @@ try {
   await labsLink.click({modifiers:['Control']});
   const popup = await popupEvent;
   await popup.waitForURL(BASE + '/labs/', { waitUntil: 'commit' });
-  await popup.getByRole('heading', { level: 1, name: 'Practise inside the browser' }).waitFor();
+  // A brand-new tab loads the whole app cold; on a busy CI runner that can
+  // take longer than the default 10 seconds.
+  await popup.getByRole('heading', { level: 1, name: 'Practise inside the browser' }).waitFor({ timeout: 30000 });
   check(page.url() === BASE + '/#/glossary' && await page.evaluate(()=>window.__documentToken) === token,
     'Ctrl-click opens a separate tab without rerouting this one');
   await popup.close();

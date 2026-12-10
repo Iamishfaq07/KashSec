@@ -42,11 +42,11 @@ window.KashLearningGuide = (()=>{
   const FIRST_WEEK=[
     {focus:'How a computer works',lesson:lesson('00-fresher-basics','what-is-a-computer'),activity:experiment('network','Follow a web request')},
     {focus:'How the internet works',lesson:lesson('00-fresher-basics','how-internet-works'),activity:lab('terminal')},
-    {focus:'Browsing safely',lesson:lesson('00-fresher-basics','how-to-use-a-browser-safely'),activity:experiment('encoding','Turn text into bytes')},
+    {focus:'Browsing safely',lesson:lesson('00-fresher-basics','how-to-use-a-browser-safely'),activity:lab('fakelogin')},
     {focus:'Passwords',lesson:lesson('00-fresher-basics','passwords-accounts'),activity:lab('passwordcrack')},
     {focus:'Email and phishing',lesson:lesson('00-fresher-basics','email-basics-and-safety'),activity:lab('phishing')},
-    {focus:'Scams',lesson:lesson('00-fresher-basics','common-tech-scams-for-beginners'),activity:lab('ai-scamspot')},
-    {focus:'What security is',lesson:lesson('01-introduction','what-is-cybersecurity'),activity:lab('ai-safeshare')}
+    {focus:'Scams and links',lesson:lesson('00-fresher-basics','common-tech-scams-for-beginners'),activity:lab('linkcheck')},
+    {focus:'Lock down your accounts',lesson:lesson('00-fresher-basics','staying-safe-online'),activity:lab('twofactor')}
   ];
   function weekItem(step){
     if(step.kind==='lesson'){
