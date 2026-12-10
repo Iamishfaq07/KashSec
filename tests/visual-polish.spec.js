@@ -28,6 +28,8 @@ try {
   check((await page.textContent('#ringTxt')).trim() === '0%', 'header progress ring shows 0% for a new learner');
   const feature = await page.locator('.feature-card').first().evaluate(el => [getComputedStyle(el).borderTopWidth, el.hasAttribute('data-spotlight')]);
   check(feature[0] === '0px' && feature[1] === false, `home reasons are a plain list, not hover cards (${feature})`);
+  const footCols = await page.locator('.foot-cols > div').evaluateAll(cols => cols.map(c => c.querySelectorAll('a').length));
+  check(footCols.length === 4 && Math.max(...footCols) - Math.min(...footCols) <= 3, `footer link columns are balanced (${footCols})`);
 
   await page.evaluate(() => { location.hash = '#/lesson/26-ai-for-everyone/what-is-ai'; });
   await page.locator('nav.toc details').waitFor();
