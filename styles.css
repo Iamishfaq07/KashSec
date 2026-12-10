@@ -529,6 +529,17 @@ a{color:inherit}
 .feature-ico svg{width:22px;height:22px}
 .feature-card h3{font-family:var(--font-display);font-size:1.08rem;margin-bottom:.5rem}
 .feature-card p{color:var(--muted);font-size:.92rem;margin:0;line-height:1.6}
+/* The six reasons are statements, not links: a quiet two-column list instead of
+   hover-lifting cards, which also keeps the phone page much shorter. */
+.features{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.7rem 2.6rem;margin-top:2.2rem}
+.feature-card{display:grid;grid-template-columns:40px 1fr;column-gap:1rem;align-items:start;padding:0;overflow:visible;background:none;border:0;border-radius:0}
+.feature-card::before{content:none}
+.feature-card:hover{transform:none;border-color:transparent;box-shadow:none}
+.feature-card .feature-ico{grid-row:1 / span 2;width:40px;height:40px;border-radius:10px;margin:0}
+.feature-card .feature-ico svg{width:20px;height:20px}
+.feature-card h3{margin:.1rem 0 .3rem}
+.feature-card p{max-width:46ch}
+@media (max-width:600px){.features{gap:1.3rem;margin-top:1.6rem}.feature-card{grid-template-columns:36px 1fr;column-gap:.85rem}.feature-card .feature-ico{width:36px;height:36px}}
 
 /* Careers */
 .career-card{padding:1.5rem}
