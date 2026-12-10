@@ -2574,6 +2574,8 @@ const svgIco = (name)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
    These inherit currentColor and match the 2px stroke weight already used
    in the nav, so they theme with the rest of the site for free. */
 const KICON = {
+  loginForm:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><rect x="7" y="11" width="10" height="2.4" rx="1"/><rect x="7" y="15" width="6" height="2.4" rx="1"/>',
+  linkCheck:'<path d="M9.5 14.5 14.5 9.5"/><path d="M11 6.5 12.6 5a3.5 3.5 0 0 1 5 5L16 11.5"/><path d="M8 12.5 6.5 14a3.5 3.5 0 0 0 5 5l.5-.5"/><path d="m15 19 2 2 4-4"/>',
   swap:'<polyline points="16 3 21 8 16 13"/><path d="M21 8H8a4 4 0 0 0-4 4"/><polyline points="8 21 3 16 8 11"/><path d="M3 16h13a4 4 0 0 0 4-4"/>',
   fingerprint:'<path d="M12 2a10 10 0 0 0-10 10"/><path d="M12 6a6 6 0 0 0-6 6v3"/><path d="M12 10a2 2 0 0 0-2 2v6"/><path d="M14 12v8"/><path d="M18 12a6 6 0 0 0-3-5.2"/><path d="M22 12A10 10 0 0 0 17 3.3"/>',
   ticket:'<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><line x1="12" y1="8" x2="12" y2="16" stroke-dasharray="2 3"/>',
@@ -3062,6 +3064,9 @@ function route(){
   else if(hash === '#/labs/ai-tooldesign') renderLabAiToolDesign();
   else if(hash === '#/labs/ai-capstoneplanner') renderLabAiCapstonePlanner();
   else if(hash === '#/labs/ai-scamspot') renderLabAiScamSpot();
+  else if(hash === '#/labs/fakelogin') renderLabFakeLogin();
+  else if(hash === '#/labs/linkcheck') renderLabLinkCheck();
+  else if(hash === '#/labs/twofactor') renderLabTwoFactor();
   else if(hash === '#/labs/ai-grounding') renderLabAiGrounding();
   else if(hash === '#/labs/ai-bias') renderLabAiBias();
   else if(hash === '#/capstone') renderCapstone();
@@ -9688,6 +9693,9 @@ const LABS = [
   {id:'ai-scamspot', ico:'shield', title:'Spot the AI Scam', desc:'Voice clones, deepfake videos and flawless phishing emails mixed with real messages. Decide which are scams and learn what gives them away.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-grounding', ico:'book', title:'Grounded Answer Builder', desc:'Choose which of your notes an AI should answer from, see the prompt it receives, and keep a hidden prompt injection out of its context.', related:'Path 26 — AI for Everyone', points:10},
   {id:'ai-bias', ico:'scale', title:'Bias Detective', desc:'An AI shortlists job applicants. Filter its decisions, measure the difference between groups, and choose the fixes that actually help.', related:'Path 26 — AI for Everyone', points:10},
+  {id:'fakelogin', ico:'loginForm', title:'Spot the Fake Login Page', desc:'Eight sign-in pages, each with its address bar. Read the real domain and decide which ones are fakes built to steal your password.', related:'Path 00 — Absolute Basics', points:10},
+  {id:'linkcheck', ico:'linkCheck', title:'Check the Link Before You Click', desc:'Six links from messages and emails. Work out where each one really goes, including the tricks scammers use to hide the destination.', related:'Path 00 — Absolute Basics', points:10},
+  {id:'twofactor', ico:'phone', title:'Set Up 2FA Safely', desc:'Turn on two-step sign-in, then handle what comes next: backup codes, a caller asking for your code, a sign-in you did not start, and a lost phone.', related:'Path 00 — Absolute Basics', points:10},
 ];
 /* ============================================================
    Capstone attack-chain — a narrative wrapper around four existing
@@ -13072,6 +13080,123 @@ function renderLabAiScamSpot(){
       res.innerHTML = `<div class="sqli-ok">🎉 <b>All ${CASES.length} right.</b> The pattern to remember: urgency, secrecy, unusual payment and a channel you didn't choose. When in doubt, verify through a number or app you already trust.</div>`;
       if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete('ai-scamspot'); }
     } else res.innerHTML = `<div class="sqli-bad">${right} of ${CASES.length} right. Read the notes under each situation, change your answers, and check again.</div>`;
+  });
+}
+
+/* A small engine for beginner judgement labs: read each case, pick an
+   answer, check them all at once, and finish when every answer is right.
+   Each case: {kind, t, url?, options, answer, why, act?}. */
+function renderChoiceLab(cfg){
+  let celebrated = false;
+  const urlBar = url => {
+    const secure = url.startsWith('https://');
+    return `<div class="cl-url" aria-label="Address bar"><span class="cl-url-lock" aria-hidden="true">${secure ? '🔒' : '⚠'}</span><code>${escapeHtml(url)}</code></div>`;
+  };
+  app.innerHTML = `
+    <section class="sec">
+      ${aiLabHead(cfg.eyebrow, cfg.title, cfg.lead)}
+      <div class="sqli-wrap ai-lab choice-lab" data-reveal style="--i:1">
+        ${cfg.cases.map((c, i) => `<fieldset class="ai-answer ss-case" data-case="${i}">
+          <legend class="ai-q"><b>${i + 1}. ${escapeHtml(c.kind)}</b></legend>
+          ${c.url ? urlBar(c.url) : ''}
+          <p>${escapeHtml(c.t)}</p>
+          <div class="ss-choices">
+            ${c.options.map((opt, oi) => `<label class="ag-ticket"><input type="radio" name="cl${i}" value="${oi}"> ${escapeHtml(opt)}</label>`).join('')}
+          </div>
+          <div class="ss-fb" id="clFb${i}"></div>
+        </fieldset>`).join('')}
+        <button class="btn-amber sm" id="clCheck" type="button">Check my answers</button>
+        <div id="clResult" role="status"></div>
+      </div>
+    </section>`;
+  document.getElementById('clCheck').addEventListener('click', () => {
+    let right = 0, blank = 0;
+    cfg.cases.forEach((c, i) => {
+      const pick = app.querySelector(`input[name="cl${i}"]:checked`)?.value;
+      const fb = document.getElementById(`clFb${i}`);
+      if(pick === undefined){ blank++; fb.innerHTML = ''; return; }
+      const ok = Number(pick) === c.answer;
+      if(ok) right++;
+      fb.innerHTML = `<div class="${ok ? 'sqli-ok' : 'sqli-bad'}"><b>${ok ? '✅' : '❌'} ${escapeHtml(c.options[c.answer])}.</b> ${escapeHtml(c.why)}${c.act ? ` <br><b>What to do:</b> ${escapeHtml(c.act)}` : ''}</div>`;
+    });
+    const res = document.getElementById('clResult');
+    if(blank){ res.innerHTML = `<div class="sqli-bad">Answer all ${cfg.cases.length} first (${blank} left).</div>`; return; }
+    if(right === cfg.cases.length){
+      res.innerHTML = `<div class="sqli-ok">🎉 <b>All ${cfg.cases.length} right.</b> ${cfg.done}</div>`;
+      if(!celebrated){ celebrated = true; fireConfetti({count:60}); markLabComplete(cfg.id); }
+    } else res.innerHTML = `<div class="sqli-bad">${right} of ${cfg.cases.length} right. Read the notes under each one, change your answers, and check again.</div>`;
+  });
+}
+
+function renderLabFakeLogin(){
+  const REAL = 'Real sign-in page', FAKE = 'Fake page';
+  const o = [REAL, FAKE];
+  renderChoiceLab({
+    id:'fakelogin', eyebrow:'Spot the Fake Login Page', title:'🔐 Spot the Fake Login Page',
+    lead:'A fake login page can copy every logo and colour. The one thing it cannot copy is the <b>address</b>. Find the real domain: the part just before the first single <code>/</code>, read from the right. Then decide: real or fake?',
+    done:'The rule that caught them all: read the domain from the right, and do not trust the padlock or the logo. Safest habit of all: open sign-in pages from your own bookmark or by typing the address.',
+    cases:[
+      {kind:'Google sign-in', url:'https://accounts.google.com/signin', t:'The usual Google sign-in page asks for your email address.', options:o, answer:0,
+       why:'Reading from the right, the domain ends in google.com. "accounts." in front is just a part of Google\'s own site.'},
+      {kind:'Google sign-in from an email link', url:'https://accounts.google.com.sign-in-check.net/login', t:'An email says your storage is full and links here. The page looks exactly like Google.', options:o, answer:1,
+       why:'Read from the right: the real domain is sign-in-check.net. "accounts.google.com" at the start is just a label the scammer chose.', act:'Close the page. Check your storage by opening Google yourself.'},
+      {kind:'PayPal sign-in', url:'https://www.paypa1.com/signin', t:'A message about a refund links here. The PayPal logo and colours are perfect.', options:o, answer:1,
+       why:'Look closely: paypa1 uses the number 1 instead of the letter l. Lookalike spellings are a cheap, common trick.', act:'Do not sign in. Open the PayPal app or type the address yourself.'},
+      {kind:'Microsoft sign-in', url:'https://login.microsoftonline.com/', t:'You open Outlook from your bookmark and get sent here to sign in.', options:o, answer:0,
+       why:'It looks odd, but microsoftonline.com is Microsoft\'s real sign-in domain. You also arrived from your own bookmark, not from a message. Unfamiliar is not the same as fake.'},
+      {kind:'Instagram with a padlock', url:'https://secure-login-instagram.com/', t:'The page has a padlock and the word "secure" in the address. It asks you to confirm your password to avoid suspension.', options:o, answer:1,
+       why:'The padlock only means the connection is encrypted. Anyone can get one for any domain, including scammers. The domain is secure-login-instagram.com, not instagram.com.', act:'Ignore threats of suspension that arrive by message. Check inside the real app.'},
+      {kind:'GitHub sign-in', url:'https://github.com/login', t:'You type github.com yourself and click Sign in.', options:o, answer:0,
+       why:'The domain is github.com and you typed it yourself, the safest way to reach any sign-in page.'},
+      {kind:'Bank text message', url:'http://192.168.4.20/bank/login.php', t:'A text says "Your account is locked, sign in to unlock" and links here.', options:o, answer:1,
+       why:'A bank will never send you to a bare number address over plain http. It is a fake page, and the text message is the hook.', act:'Call the number on the back of your card instead.'},
+      {kind:'Amazon UK sign-in', url:'https://www.amazon.co.uk/ap/signin', t:'You click Sign in on the Amazon UK site you were already browsing.', options:o, answer:0,
+       why:'amazon.co.uk is Amazon\'s real UK domain. Country endings like .co.uk, .de or .in are normal for big companies.'}
+    ]
+  });
+}
+
+function renderLabLinkCheck(){
+  renderChoiceLab({
+    id:'linkcheck', eyebrow:'Check the Link Before You Click', title:'🔗 Check the Link Before You Click',
+    lead:'Before you click, ask one question: <b>where does this really go?</b> On a computer, hover over a link to see its real address. On a phone, press and hold it. Then find the real domain, read from the right.',
+    done:'Hover or long-press first, read the domain from the right, and when a link creates pressure, skip it and go to the site yourself.',
+    cases:[
+      {kind:'Parcel text message', t:'"Your parcel is waiting. Pay the £1.45 redelivery fee: https://royalmail.com.parcel-redelivery.info/track"', options:['royalmail.com','parcel-redelivery.info','track'], answer:1,
+       why:'Read from the right: the domain is parcel-redelivery.info. Everything before it, including "royalmail.com", is decoration.', act:'Delivery companies do not ask for small fees by text. Track parcels on the official site or app.'},
+      {kind:'Email button', t:'An email button says "www.netflix.com/account". When you hover over it, the bottom of your browser shows https://netflix-billing-update.com/account.', options:['netflix.com','netflix-billing-update.com','You cannot tell'], answer:1,
+       why:'The words on a link can say anything. The address you see when you hover is where it really goes: netflix-billing-update.com.', act:'Always hover before clicking a link in an email.'},
+      {kind:'Short link', t:'A stranger in a group chat posts "you have to see this: https://bit.ly/3xQz7Lm".', options:['bit.ly, which hides the real destination','A video site','Your own account'], answer:0,
+       why:'Link shorteners hide where you will end up. They are fine from people you trust, but a short link from a stranger tells you nothing.', act:'Skip it, or use a link preview service to see the destination first.'},
+      {kind:'Help article', t:'A support article link: https://support.apple.com/en-gb/HT201222', options:['apple.com','support.com','en-gb'], answer:0,
+       why:'Reading from the right, the domain is apple.com. "support." is part of Apple\'s site, and everything after the first single / is just the page.'},
+      {kind:'The @ trick', t:'A link in a message: https://login.examplebank.com@verify-now.top/secure', options:['examplebank.com','verify-now.top','login'], answer:1,
+       why:'Browsers ignore everything before an @ in this position. The link really goes to verify-now.top. The bank name is there to fool your eyes.', act:'Treat any link with an @ in the address as a red flag.'},
+      {kind:'Lookalike letters', t:'A link that reads https://аpple.com/id but your browser shows it as https://xn--pple-43d.com/id when you hover.', options:['apple.com','A different site that only looks like apple.com','It is the same thing'], answer:1,
+       why:'The first letter is a Cyrillic "а", not a Latin "a". Browsers show the strange xn-- form to warn you that the name uses lookalike letters.', act:'If the hover address looks odd, do not click. Type the site you want yourself.'}
+    ]
+  });
+}
+
+function renderLabTwoFactor(){
+  renderChoiceLab({
+    id:'twofactor', eyebrow:'Set Up 2FA Safely', title:'📱 Set Up 2FA Safely',
+    lead:'Two-factor sign-in (2FA) asks for a second proof after your password, so a stolen password alone is not enough. Setting it up takes minutes. Using it safely means a few good decisions, which you make here.',
+    done:'You picked strong 2FA, kept your backup codes safe, and never shared a code. That alone stops most account takeovers.',
+    cases:[
+      {kind:'Where to start', t:'You have time to turn on 2FA for one account today. Which one?', options:['Your main email account','A games account','A shopping site you rarely use'], answer:0,
+       why:'Your email can reset the password of almost everything else. Protect it first, then your bank and social accounts.'},
+      {kind:'Choose your second step', t:'Your email offers three options for the second step. Which is strongest?', options:['An authenticator app or a passkey','A code sent by text message','A security question'], answer:0,
+       why:'Authenticator apps and passkeys stay on your device and cannot be redirected to a scammer. Text codes are much better than nothing but can be intercepted with a SIM swap. Security questions are often guessable.'},
+      {kind:'Backup codes', t:'The site shows ten one-time backup codes. Where do you keep them?', options:['In a password manager, or printed and kept somewhere safe','As a screenshot in your phone\'s photos','In an email to yourself'], answer:0,
+       why:'Backup codes get you in if you lose your phone, so they need to be safe and not on that same phone. An email to yourself sits inside the account you are trying to protect.'},
+      {kind:'A helpful caller', t:'Someone calls saying they are from your bank\'s fraud team. To "stop a payment" they ask you to read out the 6-digit code you just received.', options:['Hang up and call the number on your card','Read the code, they already know your name','Read only the first three digits'], answer:0,
+       why:'That code is the second key to your account. No real bank or company will ever ask you to read it out. The caller is the one trying to sign in.'},
+      {kind:'A 2 a.m. approval', t:'Your phone shows "Approve sign-in?" at 2 a.m. You are not signing in anywhere.', options:['Deny it, then change your password','Approve it so the alerts stop','Ignore it'], answer:0,
+       why:'Someone has your password and is hoping you tap Approve by mistake or to make the alerts stop. Deny it, then change the password, because it has leaked.'},
+      {kind:'Lost phone', t:'You lose the phone with your authenticator app on it.', options:['Sign in with a backup code, then move 2FA to your new phone','Make a brand new account','Turn 2FA off everywhere'], answer:0,
+       why:'This is exactly what backup codes are for. Once you are in, remove the old phone from the account and set 2FA up again on the new one.'}
+    ]
   });
 }
 

@@ -2,7 +2,7 @@
 
 **A free cybersecurity course, from absolute zero to job-ready.**
 
-27 learning paths · 547 sub-lessons · 67 interactive labs · 34 browser tools · always free
+27 learning paths · 547 sub-lessons · 70 interactive labs · 34 browser tools · always free
 
 [![Live Site](https://img.shields.io/badge/live-kashsec.com-EFA43A?style=for-the-badge)](https://kashsec.com/)
 
