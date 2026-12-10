@@ -3619,3 +3619,42 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .home-stage-action{margin-top:12px}
 @media (max-width:600px){.home-stage{padding:14px;gap:12px}.home-stage .path-group-step{width:34px;height:34px;font-size:.95rem}.home-stage-pct{margin-left:0;width:100%}.home-stage-action .btn-amber{width:100%;justify-content:center;text-align:center;white-space:normal}}
 @media (max-width:600px){.home-stage:not(.is-current) .home-stage-paths{display:none}.home-stage:not(.is-current) .home-stage-bar{margin-bottom:0}}
+
+/* ---- Home hero: live "is this sign-in page real?" check ----
+   A small browser window is the one bold element in the hero. It uses the
+   site's own ink, amber and teal; the verdict colours the address bar and
+   lights up the real domain, which is the whole lesson. */
+.home-hero-layout{align-items:start}
+.home-proof{display:block;margin:1.4rem 0 0;max-width:34rem;font-size:.92rem;line-height:1.6;color:var(--muted)}
+.hero-check{margin-top:2.2rem;max-width:560px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.hc-chrome{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.hc-chrome span{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.hc-address{display:flex;align-items:center;gap:10px;margin:14px 16px 0;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg2);transition:border-color .25s}
+.hc-lock{flex:none;display:grid;color:var(--muted)}
+.hc-lock svg{width:15px;height:15px}
+.hc-address code{flex:1;min-width:0;min-height:1.45em;font-family:var(--font-mono);font-size:.92rem;line-height:1.45;color:var(--text);background:none;padding:0;overflow-wrap:anywhere}
+.hc-address mark{background:none;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.hero-check[data-verdict="fake"] .hc-address{border-color:var(--crim)}
+.hero-check[data-verdict="fake"] .hc-address mark,.hero-check[data-verdict="fake"] .hc-lock{color:var(--crim)}
+.hero-check[data-verdict="real"] .hc-address{border-color:var(--teal)}
+.hero-check[data-verdict="real"] .hc-address mark,.hero-check[data-verdict="real"] .hc-lock{color:var(--teal-ink)}
+.hc-page{padding:16px 18px 18px}
+.hc-site{margin:0;font-size:.9rem;color:var(--muted)}
+.hero-check h2{margin:.25rem 0 .9rem;font-family:var(--font-display);font-size:1.3rem;line-height:1.25;letter-spacing:-.01em}
+.hc-answers{display:flex;gap:10px}
+.hc-btn{flex:1;padding:.7rem 1rem;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font:600 1rem var(--font-sans);cursor:pointer;transition:border-color .2s,background .2s}
+.hc-btn:hover:not(:disabled){border-color:var(--amber)}
+.hc-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hc-btn:disabled{cursor:default;opacity:.55}
+.hc-btn[aria-pressed="true"]{opacity:1;border-color:var(--text);background:var(--overlay-2)}
+.hc-why{margin:.9rem 0 0;font-size:.92rem;line-height:1.55;color:var(--muted)}
+.hc-why:empty{display:none}
+.hc-why strong{color:var(--text)}
+.hc-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:.9rem;font-size:.85rem;color:var(--muted)}
+.hc-foot a{color:var(--teal-ink);font-weight:600}
+.hc-next{border:0;background:none;padding:.3rem 0;color:var(--teal-ink);font:600 .9rem var(--font-sans);cursor:pointer}
+.hc-next:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion: reduce){.hc-address,.hc-btn{transition:none}}
+@media (max-width:600px){.hero-check{margin-top:1.6rem}.hc-address code{font-size:.84rem}.hc-page{padding:14px}}
+/* Sized so the headline breaks into two even lines in the hero column. */
+.home-hero h1.home-h1{font-size:clamp(2.5rem,4.3vw,4.1rem);line-height:1.04;text-wrap:balance}
