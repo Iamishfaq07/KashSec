@@ -3544,7 +3544,7 @@ function renderHome(){
           <p class="home-proof">${total} short lessons across ${PATHS.length} paths, and ${LABS.length} labs that run in your browser. Free, with no account needed.</p>
         </div>
         <section class="home-session" data-reveal style="--i:2" aria-labelledby="homeSessionTitle">
-          <div class="home-session-top"><span class="home-session-label">YOUR LEARNING SPACE</span><span class="home-session-dot" aria-hidden="true"></span></div>
+          <div class="home-session-top"><span class="home-session-label">Your learning space</span><span class="home-session-dot" aria-hidden="true"></span></div>
           <h2 id="homeSessionTitle">What will you work on today?</h2>
           <p>Choose a way to learn and jump straight in.</p>
           <div class="home-session-choices" role="group" aria-label="Choose a learning activity">
@@ -3685,9 +3685,9 @@ function renderHome(){
     </section>
   `;
   const sessionChoices = {
-    learn: {label:'LESSON OF THE DAY', title:`${daily.pathN}.${daily.subN} · ${daily.subTitle}`, description:`Explore ${daily.pathTitle} with a focused lesson.`, href:`#/lesson/${daily.pathId}/${daily.subId}`, action:'Read the lesson'},
-    practice: {label:'HANDS-ON PRACTICE', title:'Spot the signs of phishing', description:'Examine realistic messages and learn to recognize the red flags.', href:'#/labs/phishing', action:'Try the lab'},
-    review: {label:'REINFORCE YOUR KNOWLEDGE', title:'Review with flashcards', description:'Revisit key terms and check what you remember.', href:'#/review', action:'Open flashcards'}
+    learn: {label:'Lesson of the day', title:`${daily.pathN}.${daily.subN} · ${daily.subTitle}`, description:`Explore ${daily.pathTitle} with a focused lesson.`, href:`#/lesson/${daily.pathId}/${daily.subId}`, action:'Read the lesson'},
+    practice: {label:'Hands-on practice', title:'Spot the signs of phishing', description:'Examine realistic messages and learn to recognize the red flags.', href:'#/labs/phishing', action:'Try the lab'},
+    review: {label:'Review what you know', title:'Review with flashcards', description:'Revisit key terms and check what you remember.', href:'#/review', action:'Open flashcards'}
   };
   const pick = document.getElementById('homeSessionPick');
   const showSession = key=>{
