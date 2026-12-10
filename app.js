@@ -3606,10 +3606,10 @@ function renderHome(){
       </div>
     </section>
     <section class="sec" aria-labelledby="homeThreatStudio">
-      <div class="ts-intro"><div><span class="sec-eyebrow">New / Design practice</span><h2 id="homeThreatStudio">Think through the risk. Plan the proof.</h2><p>Build a threat model with guided examples, save your decisions, and connect each control to a verification plan. Export the worksheet for a portfolio or a design discussion.</p></div><a class="btn-amber" href="#/tools/stride">Open the threat workspace →</a></div>
+      <div class="ts-intro"><div><span class="sec-eyebrow">New: Design practice</span><h2 id="homeThreatStudio">Think through the risk. Plan the proof.</h2><p>Build a threat model with guided examples, save your decisions, and connect each control to a verification plan. Export the worksheet for a portfolio or a design discussion.</p></div><a class="btn-amber" href="#/tools/stride">Open the threat workspace →</a></div>
     </section>
     <section class="sec" aria-labelledby="homeAIPractice">
-      <div class="sec-head" data-reveal><div class="sec-eyebrow">New AI security practice</div><h2 id="homeAIPractice">Prove what your AI controls allow and deny</h2><p class="sec-lead">Three new lessons connect MCP authorization, RAG data isolation and release tests. Two expert labs use fictional evidence and local Python. No model subscription or API key is needed.</p></div>
+      <div class="sec-head" data-reveal><div class="sec-eyebrow">New: AI security practice</div><h2 id="homeAIPractice">Prove what your AI controls allow and deny</h2><p class="sec-lead">Three new lessons connect MCP authorization, RAG data isolation and release tests. Two expert labs use fictional evidence and local Python. No model subscription or API key is needed.</p></div>
       <div class="labs-grid" data-reveal>
         <a class="lab-card" href="/expert-labs/agent-tool-boundary.html"><h3>AI tool authorization</h3><p>Keep an invoice assistant inside its trusted task. Reject another tenant, object or tool while preserving legitimate access.</p><span class="lab-related">Expert lab · about 60 min</span></a>
         <a class="lab-card" href="/expert-labs/rag-document-scope.html"><h3>RAG document isolation</h3><p>Decide which documents may reach model context. Test unauthorized, revoked and missing-metadata cases.</p><span class="lab-related">Expert lab · about 60 min</span></a>
@@ -19071,7 +19071,7 @@ function renderStudyPlanner(){
 }
 
 function investigationEntryHtml(){
-  return `<section class="iw-entry"><div><div class="sec-eyebrow">New · Incident Workbench</div><h2>Follow the evidence. Make the call.</h2><p>Investigate a mailbox, an API, and a cloud key. Save your findings and build a case report.</p></div><a class="btn-amber" href="#/investigations">Open the workbench →</a></section>`;
+  return `<section class="iw-entry"><div><div class="sec-eyebrow">New: Incident Workbench</div><h2>Follow the evidence. Make the call.</h2><p>Investigate a mailbox, an API, and a cloud key. Save your findings and build a case report.</p></div><a class="btn-amber" href="#/investigations">Open the workbench →</a></section>`;
 }
 
 let investigationsPromise = null;
