@@ -174,6 +174,12 @@ const SupabaseSync = (function(){
       const r = merged.quizScores[pathId];
       if(!r || score.pct > r.pct) merged.quizScores[pathId] = score;
     });
+    // Stage checks keep the best attempt per stage, like path quizzes.
+    merged.stageChecks = Object.assign({}, remote.stageChecks||{});
+    Object.entries(local.stageChecks||{}).forEach(([tier, score])=>{
+      const r = merged.stageChecks[tier];
+      if(!r || score.pct > r.pct) merged.stageChecks[tier] = score;
+    });
 
     if(remote.finalQuiz && local.finalQuiz){
       if(local.finalQuiz.passed && !remote.finalQuiz.passed) merged.finalQuiz = local.finalQuiz;
