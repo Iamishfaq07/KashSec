@@ -9,7 +9,7 @@ import { labById } from './practice.js';
 // Paths without labs or tools of their own borrow the closest ones, so no
 // lesson ends without something to try.
 export const RELATED_PRACTICE = {
-  '00-fresher-basics': ['passwordcrack', 'phishing', 'passpolicy', 'password'],
+  '00-fresher-basics': ['fakelogin', 'linkcheck', 'twofactor', 'passwordcrack', 'phishing', 'passpolicy', 'password'],
   '01-introduction': ['phishing', 'passwordcrack', 'cvss', 'password'],
   '02-networking': ['pcap', 'dnsrecon', 'firewall'],
   '03-linux': ['linuxprivesc', 'loganalysis'],
@@ -18,7 +18,7 @@ export const RELATED_PRACTICE = {
   '06-crypto-fundamentals': ['passwordcrack', 'jwt', 'cipher'],
   '07-windows-security': ['winprivesc', 'loganalysis', 'passpolicy', 'logparser'],
   '08-cloud-basics': ['iammisconfig', 'clouddockersecrets', 'dockerescape'],
-  '09-digital-privacy': ['phishing', 'osint', 'password', 'passwordcrack'],
+  '09-digital-privacy': ['twofactor', 'linkcheck', 'phishing', 'osint', 'password', 'passwordcrack'],
   '10-fundamentals': ['loganalysis', 'irtabletop', 'riskregister'],
   '12-network-security': ['dnsrecon', 'subnet', 'logparser'],
   '13-mobile-security': ['idor', 'jwt', 'pcap', 'headers'],
