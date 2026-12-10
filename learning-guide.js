@@ -36,6 +36,44 @@ window.KashLearningGuide = (()=>{
       practice:{path:'16-advanced',reason:'Use two evidence sets to practise scoping an incident without overclaiming what happened.',steps:[cloud(),lesson('16-advanced','iam-deep-dive','Review the permissions behind a cloud identity.'),mailbox()]}
     }
   };
+  /* A fixed first week for complete beginners: one short lesson and one
+     hands-on activity a day. Ticks come from progress already saved. */
+  const lab=id=>({kind:'lab',id,href:`#/labs/${id}`});
+  const FIRST_WEEK=[
+    {focus:'How a computer works',lesson:lesson('00-fresher-basics','what-is-a-computer'),activity:experiment('network','Follow a web request')},
+    {focus:'How the internet works',lesson:lesson('00-fresher-basics','how-internet-works'),activity:lab('terminal')},
+    {focus:'Browsing safely',lesson:lesson('00-fresher-basics','how-to-use-a-browser-safely'),activity:experiment('encoding','Turn text into bytes')},
+    {focus:'Passwords',lesson:lesson('00-fresher-basics','passwords-accounts'),activity:lab('passwordcrack')},
+    {focus:'Email and phishing',lesson:lesson('00-fresher-basics','email-basics-and-safety'),activity:lab('phishing')},
+    {focus:'Scams',lesson:lesson('00-fresher-basics','common-tech-scams-for-beginners'),activity:lab('ai-scamspot')},
+    {focus:'What security is',lesson:lesson('01-introduction','what-is-cybersecurity'),activity:lab('ai-safeshare')}
+  ];
+  function weekItem(step){
+    if(step.kind==='lesson'){
+      const ctx=findSubContext(step.path,step.id);
+      return {...step,title:ctx?ctx.sub.title:step.id,label:'Read',done:isComplete(step.path,step.id)};
+    }
+    if(step.kind==='lab'){
+      const found=LABS.find(item=>item.id===step.id);
+      return {...step,title:found?found.title:step.id,label:'Lab',done:!!STATE.labsCompleted[step.id]};
+    }
+    return {...step,label:'Try',done:!!STATE.playgroundCompleted[step.id]};
+  }
+  function firstWeekHtml(){
+    const days=FIRST_WEEK.map((day,i)=>{const items=[weekItem(day.lesson),weekItem(day.activity)];return {...day,n:i+1,items,done:items.every(item=>item.done)};});
+    const doneDays=days.filter(day=>day.done).length;
+    const today=days.find(day=>!day.done);
+    return `<section class="sg-week" id="firstWeek" aria-labelledby="sgWeekHeading">
+      <div class="sg-week-head"><div><div class="sec-eyebrow">New to all of this?</div><h2 id="sgWeekHeading">Your first week</h2><p>Seven short days. Each one is a lesson and a hands-on activity, about 20 minutes in total. Days tick off on their own as you finish them.</p></div>
+      <div class="sg-week-count" role="status"><strong>${doneDays}/7</strong><span>days done</span></div></div>
+      <ol class="sg-week-days">${days.map(day=>`<li class="sg-day${day.done?' is-done':''}${today&&day.n===today.n?' is-today':''}" data-day="${day.n}">
+        <div class="sg-day-top"><span class="sg-day-n">${day.done?'✓ ':''}Day ${day.n}</span>${today&&day.n===today.n?'<span class="sg-day-flag">Up next</span>':''}</div>
+        <h3>${escapeHtml(day.focus)}</h3>
+        <ul>${day.items.map(item=>`<li class="${item.done?'is-done':''}"><a href="${item.href}"><span class="sg-day-kind">${item.done?'✓ ':''}${item.label}</span>${escapeHtml(item.title)}</a></li>`).join('')}</ul>
+      </li>`).join('')}</ol>
+      ${today?`<p><a class="btn-amber" href="${today.items.find(item=>!item.done).href}" id="sgWeekContinue">Continue day ${today.n} →</a></p>`:`<p class="sg-week-done"><strong>You finished your first week.</strong> Keep going with <a href="#/course">Stage 1 on the course page</a> and take its stage check.</p>`}
+    </section>`;
+  }
   const kindLabel=kind=>({lesson:'Lesson',experiment:'Experiment',case:'Investigation'})[kind];
   function stepInfo(step){
     if(step.kind==='lesson'){
@@ -46,13 +84,14 @@ window.KashLearningGuide = (()=>{
     return {...step,done:(STATE.investigations[step.id]?.attempts || 0)>0,status:'Case reviewed'};
   }
   function render(){
-    app.innerHTML=`<section class="sec sg-page"><div class="sec-head"><div class="sec-eyebrow">Start here</div><h1>Find a clear next step.</h1><p class="sec-lead">Tell us where you are and what interests you. Get a short route that brings experiments, lessons, and investigations together.</p></div>
+    app.innerHTML=`<section class="sec sg-page"><div class="sec-head"><div class="sec-eyebrow">Start here</div><h1>Find a clear next step.</h1><p class="sec-lead">Tell us where you are and what interests you. Get a short route that brings experiments, lessons, and investigations together.</p><p class="sg-week-jump"><button type="button" class="btn-ghost sm" id="sgWeekJump">Brand new? See your first-week plan ↓</button></p></div>
       <div class="sg-layout"><section class="sg-choices" aria-labelledby="sgChoicesHeading"><h2 id="sgChoicesHeading">Choose your starting point</h2><p class="pg-hint">Your choices shape the suggested order. You can open any step and change direction whenever you like.</p><form id="sgForm">
         <fieldset><legend><span>1</span> What feels closest to you?</legend>${EXPERIENCES.map(item=>`<label class="sg-option"><input type="radio" name="experience" value="${item.id}" required><span><strong>${item.title}</strong><span>${item.desc}</span></span></label>`).join('')}</fieldset>
         <fieldset><legend><span>2</span> What would you like to explore?</legend>${FOCUSES.map(item=>`<label class="sg-option"><input type="radio" name="focus" value="${item.id}" required><span><strong>${item.title}</strong><span>${item.desc}</span></span></label>`).join('')}</fieldset>
         <fieldset><legend><span>3</span> Optional: a goal and a time</legend><p class="pg-hint">Leave this blank to keep only the route above. A beginner goal starts with an existing lesson, not an expert lab.</p>${[['','No additional goal'],['unsure','Not sure yet'],['pentest','Pentest'],['soc','SOC'],['appsec','AppSec'],['cloud','Cloud'],['ai','AI security'],['cert','A certification'],['grc','GRC']].map(([value,label])=>`<label class="sg-option"><input type="radio" name="goal" value="${value}"${value===''?' checked':''}><span><strong>${label}</strong></span></label>`).join('')}${[15,30,60].map(value=>`<label class="sg-option"><input type="radio" name="minutes" value="${value}"><span><strong>${value===60?'60 minutes or more':value+' minutes'}</strong></span></label>`).join('')}</fieldset>
         <div class="sg-form-actions"><button type="submit" class="btn-amber" id="sgSave">Save my route</button><button type="button" class="btn-ghost" id="sgJump">See my route ↓</button></div><p id="sgStatus" class="pg-hint" role="status"></p></form><p class="pg-hint">Saved choices are included in progress backups and optional account sync.</p></section>
         <section class="sg-result" aria-labelledby="sgRouteHeading" id="sgResult"></section></div>
+      <div id="sgWeekWrap">${firstWeekHtml()}</div>
       <p class="sg-footer"><a class="pg-link" href="#/course">Browse every course path →</a><a class="pg-link" href="#/career-quiz">Explore career interests →</a></p><p class="pg-hint">This guide works offline after your first visit. Open or save the linked activities in advance to use those offline too.</p></section>`;
     const form=document.getElementById('sgForm');
     const status=document.getElementById('sgStatus');
@@ -99,6 +138,10 @@ window.KashLearningGuide = (()=>{
     readSaved();paint();
     status.textContent=STATE.learningGuide.updatedAt?'Your saved route is ready.':'Preview your choices, then save this route to return to it.';
     form.addEventListener('change',()=>{dirty=true;paint();status.textContent='Preview updated. Save this route to keep these choices.';});
+    document.getElementById('sgWeekJump').addEventListener('click',()=>{
+      const week=document.getElementById('firstWeek');week.scrollIntoView({block:'start',behavior:'instant'});
+      const heading=document.getElementById('sgWeekHeading');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});
+    });
     document.getElementById('sgJump').addEventListener('click',()=>{
       result.scrollIntoView({block:'start',behavior:'instant'});document.getElementById('sgRouteHeading').focus({preventScroll:true});
     });
@@ -117,7 +160,8 @@ window.KashLearningGuide = (()=>{
     currentStartGuideRefresh=()=>{
       if(!dirty){readSaved();status.textContent=STATE.learningGuide.updatedAt?'Your saved route is up to date.':'Preview your choices, then save this route to return to it.';}
       paint();
+      const week=document.getElementById('sgWeekWrap');if(week)week.innerHTML=firstWeekHtml();
     };
   }
-  return {EXPERIENCES,FOCUSES,ROUTES,stepInfo,render};
+  return {EXPERIENCES,FOCUSES,ROUTES,FIRST_WEEK,stepInfo,render};
 })();
