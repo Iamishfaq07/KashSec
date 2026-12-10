@@ -2926,6 +2926,9 @@ function route(){
   currentStartGuideRefresh = null;
   currentReviewRefresh = null;
   currentPlannerRefresh = null;
+  // In-app navigation uses pushState, not hashchange, so close any open
+  // definition popover here or it floats over the next page.
+  if(typeof termPop !== 'undefined' && termPop && !termPop.hidden) closeTermPop(false);
   currentLessonNotesFlush?.();
   currentLessonNotesFlush = null;
   renderGeneration++;
@@ -2972,7 +2975,7 @@ function route(){
   else if(hash === '#/privacy') renderLegal('privacy');
   else if(hash === '#/terms') renderLegal('terms');
   else if(hash === '#/roadmap' || hash.startsWith('#/roadmap/')) renderCareerRoadmap();
-  else if(hash === '#/glossary') renderGlossary();
+  else if(hash === '#/glossary' || hash.startsWith('#/glossary?')) renderGlossary();
   else if(hash === '#/review' || hash.startsWith('#/review?')) renderReview();
   else if(hash === '#/tracks') renderTracks();
   else if(hash === '#/tools') renderToolsIndex();
@@ -3165,7 +3168,7 @@ function syncDocTitle(){
   const lessonTitle = path && (lesson[2] ? path.subs.find(s=>s.id === lesson[2])?.title : path.title);
   const roadmapRole = (r.match(/^#\/(?:roadmap|careers)\/([a-z]+)/) || [])[1];
   const roleName = roadmapRole ? CAREER_ROADMAPS.find(x => x.id === roadmapRole)?.role : null;
-  const name = (roleName && `${roleName} career roadmap`) || ROUTE_TITLES[r] || lessonTitle || h1?.dataset.pageTitle || (h1?.textContent || '').replace(/\s+/g, ' ').trim();
+  const name = (roleName && `${roleName} career roadmap`) || ROUTE_TITLES[r] || (r.startsWith('#/glossary?') && ROUTE_TITLES['#/glossary']) || lessonTitle || h1?.dataset.pageTitle || (h1?.textContent || '').replace(/\s+/g, ' ').trim();
   if(!name) return;
   const full = `${name} · KashSec Academy`;
   document.title = full.length <= 65 ? full : `${name} · KashSec`;
@@ -3336,7 +3339,7 @@ function updateActiveNav(){
     g.querySelector('.nav-group-btn')?.classList.toggle('active', !!g.querySelector('a.active'));
   });
   const route = hash.split('?')[0];
-  const under = (...prefixes) => prefixes.some(p => route === p || route.startsWith(p + '/'));
+  const under = (...prefixes) => prefixes.some(p => route === p || route.startsWith(p + '/') || route.startsWith(p + '?'));
   const tab = route === '#/' || route === '#' ? 'home'
     : under('#/progress', '#/transcript', '#/certificate', '#/planner') ? 'progress'
     : under('#/labs', '#/expert-labs', '#/tools', '#/tasks', '#/practice', '#/daily', '#/weekly', '#/exam', '#/quiz', '#/playground', '#/investigations', '#/shift', '#/cybercity', '#/capstone') ? 'practice'
@@ -9126,7 +9129,7 @@ function openTermPop(btn){
   }
   if(termPopFor === btn && !termPop.hidden){ closeTermPop(true); return; }
   closeTermPop(false);
-  termPop.innerHTML = `<strong>${escapeHtml(btn.dataset.term)}</strong><p>${escapeHtml(btn.dataset.def)}</p><span class="term-pop-foot">Key term from this lesson</span><button type="button" class="term-pop-close" aria-label="Close definition">×</button>`;
+  termPop.innerHTML = `<strong>${escapeHtml(btn.dataset.term)}</strong><p>${escapeHtml(btn.dataset.def)}</p><span class="term-pop-foot">Key term from this lesson · <a href="#/glossary?q=${encodeURIComponent(btn.dataset.term)}">Glossary →</a></span><button type="button" class="term-pop-close" aria-label="Close definition">×</button>`;
   termPop.hidden = false;
   termPopFor = btn;
   btn.setAttribute('aria-expanded', 'true');
@@ -9436,7 +9439,12 @@ async function renderGlossary(){
     e.preventDefault();
     document.getElementById('gl-' + a.dataset.gl)?.scrollIntoView({behavior: prefersReduced() ? 'auto' : 'smooth', block:'start'});
   });
-  paint('');
+  // #/glossary?q=term opens the list already filtered (used by the
+  // definition popovers in lessons).
+  const startQuery = new URLSearchParams((location.hash.split('?')[1]) || '').get('q') || '';
+  const searchEl = document.getElementById('glossarySearch');
+  searchEl.value = startQuery.slice(0, 80);
+  paint(searchEl.value);
   setupReveal(); // content arrived after route()'s afterRender — reveal it now
   let t = null;
   document.getElementById('glossarySearch').addEventListener('input', e=>{

@@ -49,6 +49,22 @@ try {
   await page.evaluate(() => { location.hash = '#/labs'; });
   await page.waitForFunction(() => document.getElementById('termPop').hidden);
   check(true, 'leaving the lesson closes it');
+
+  // Each definition links to the glossary, already filtered to that term.
+  await page.goto(BASE + '/lesson/11-web-security/idor.html');
+  await page.locator('#content .term-tip[data-term="IDOR"]').waitFor();
+  await page.locator('#content .term-tip[data-term="IDOR"]').click();
+  const more = page.locator('#termPop a[href^="#/glossary?q="]');
+  check(await more.getAttribute('href') === '#/glossary?q=IDOR', 'the definition links to the glossary for that term');
+  await more.click();
+  await page.locator('#glossaryList .glossary-item').first().waitFor();
+  check(await page.inputValue('#glossarySearch') === 'IDOR', 'the glossary opens filtered to the term');
+  check(await page.locator('#glossaryList .glossary-item').count() >= 1 && await page.locator('#glossaryList .glossary-item').evaluateAll(items => items.every(i => i.textContent.toLowerCase().includes('idor'))), 'only matching terms are listed');
+  check(await page.evaluate(() => document.title.startsWith('Cybersecurity glossary')), 'the filtered glossary keeps its page title');
+  check(await page.locator('#termPop').isHidden(), 'the popover closes when you go to the glossary');
+  await page.evaluate(() => { location.hash = '#/glossary?q=' + encodeURIComponent('<img src=x onerror=alert(1)>'); });
+  await page.waitForTimeout(400);
+  check(await page.locator('#glossaryList img').count() === 0, 'a query in the address is treated as text');
   check(errors.length === 0, 'no page errors: ' + errors.join('; '));
 } finally { await browser.close(); }
 console.log(`Term tips: ${checks} checks passed`);

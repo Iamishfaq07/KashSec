@@ -600,14 +600,36 @@ for (const p of PATHS) {
    reachable only from the sitemap, which is a weak signal on its own. */
 {
   const canonical = `${SITE}/lesson/`;
-  const title = 'All learning paths — Free cybersecurity course · KashSec Academy';
+  // Beginners search for where to start, so the hub leads with that and
+  // lists paths in the same numbered stages as the course page in the app.
+  const title = 'Free cybersecurity course for beginners · KashSec Academy';
   const totalLessons = PATHS.reduce((n, p) => n + p.subs.length, 0);
-  const desc = `Every path in the free KashSec cybersecurity course — ${PATHS.length} paths and ${totalLessons} lessons, from complete beginner to advanced offensive and defensive security.`;
-  const contentHtml = `<h1>All learning paths</h1><p>${escapeAttr(desc)}</p>` +
-    PATHS.map(p => `<h2><a href="/lesson/${p.id}/">Path ${p.n}: ${escapeAttr(p.title)}</a></h2>` +
-      `<p>${escapeAttr(p.desc || '')} <em>(${escapeAttr(p.level || 'Beginner')} · ${p.subs.length} lessons)</em></p><ul>` +
-      p.subs.map(s => `<li><a href="/lesson/${p.id}/${s.id}.html">${escapeAttr(s.title)}</a></li>`).join('') +
-      '</ul>').join('');
+  const desc = `Learn cybersecurity from zero in clear stages, from computer basics to specialist skills. ${PATHS.length} free paths and ${totalLessons} lessons, with hands-on labs. No account needed.`;
+  const tierOf = level => {
+    const l = (level || '').toLowerCase();
+    if (l.includes('fresher') || l === 'absolute beginner') return 'start';
+    if (l.startsWith('advanced')) return 'advanced';
+    if (l.includes('advanced') || l.includes('intermediate')) return 'intermediate';
+    if (l.includes('beginner')) return 'beginner';
+    return 'any';
+  };
+  const stages = [
+    ['start', 'Stage 1: Start here', 'No experience needed.'],
+    ['beginner', 'Stage 2: Build the foundations', 'Networking, Linux, Python, the web, cryptography, Windows, cloud and privacy.'],
+    ['intermediate', 'Stage 3: Core security skills', 'Web and network security, mobile, ethical hacking and bug bounty.'],
+    ['advanced', 'Stage 4: Specialise', 'Pick a direction: AI security, APIs, malware, DevSecOps, Zero Trust or OT/ICS.'],
+    ['any', 'Any time', 'Practice and careers you can dip into at any stage.'],
+  ];
+  const pathHtml = p => `<h3><a href="/lesson/${p.id}/">Path ${p.n}: ${escapeAttr(p.title)}</a></h3>` +
+    `<p>${escapeAttr(p.desc || '')} <em>(${escapeAttr(p.level || 'Beginner')} · ${p.subs.length} lessons)</em></p><ul>` +
+    p.subs.map(s => `<li><a href="/lesson/${p.id}/${s.id}.html">${escapeAttr(s.title)}</a></li>`).join('') +
+    '</ul>';
+  const contentHtml = `<h1>Free cybersecurity course for beginners</h1><p>${escapeAttr(desc)}</p>` +
+    `<p>New to all of this? <a href="/start/">Find your starting point</a>, or begin with <a href="/lesson/00-fresher-basics/what-is-a-computer.html">lesson 1: What is a computer really?</a></p>` +
+    stages.map(([tier, heading, blurb]) => {
+      const inStage = PATHS.filter(p => tierOf(p.level) === tier);
+      return inStage.length ? `<h2>${heading}</h2><p>${blurb}</p>` + inStage.map(pathHtml).join('') : '';
+    }).join('');
   const crumbs = [
     { name: 'KashSec Academy', url: SITE + '/' },
     { name: 'Learning paths', url: canonical },
@@ -757,7 +779,7 @@ const toolsWritten = writeStubSet(
 const labsWritten = writeStubSet(
   LABS, 'labs', 'labs', 'security lab',
   'Free interactive security labs',
-  'Practise SQL injection, XSS, IDOR, JWT forgery, SSRF, XXE, path traversal, log analysis and more — safe, simulated, and entirely in your browser.',
+  'From your first lab to advanced: spot phishing, crack weak passwords, then practise SQL injection, XSS, IDOR, SSRF and more. Safe, simulated, in your browser.',
   LAB_CONTENT,
   // Labs compete for learner intent ("practise X safely"), which is a
   // query a hands-on simulation genuinely answers better than an article.
