@@ -30,6 +30,8 @@ try {
   check(feature[0] === '0px' && feature[1] === false, `home reasons are a plain list, not hover cards (${feature})`);
   const route = page.locator('.career-card .career-route').first();
   check(await route.locator('li a').count() >= 2 && !/^\d+$/.test((await route.locator('li a').first().innerText()).trim()), 'home career cards name the paths in their route, not bare numbers');
+  const eyebrow = await page.locator('.sec-eyebrow').first().evaluate(el => getComputedStyle(el).textTransform);
+  check(eyebrow === 'none', `section labels are sentence case, not all caps (${eyebrow})`);
   const footCols = await page.locator('.foot-cols > div').evaluateAll(cols => cols.map(c => c.querySelectorAll('a').length));
   check(footCols.length === 4 && Math.max(...footCols) - Math.min(...footCols) <= 3, `footer link columns are balanced (${footCols})`);
 

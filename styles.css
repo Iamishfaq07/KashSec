@@ -295,7 +295,8 @@ a{color:inherit}
    instead. Pinned here to the size it has always rendered at. */
 .sec-title{font-size:clamp(1.7rem,3.6vw,2.55rem);font-weight:700}
 .quiz-head h1{font-size:clamp(1.7rem,3.6vw,2.55rem);font-weight:700}
-.sec-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:1rem}
+/* Section labels read as plain sentence-case text rather than tracked-out caps. */
+.sec-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-sans);font-size:.88rem;font-weight:600;letter-spacing:0;color:var(--amber-ink);margin-bottom:.8rem}
 .sec-eyebrow::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--amber),transparent)}
 .sec-lead{color:var(--muted);font-size:1.05rem;margin-top:.9rem;line-height:1.7}
 
@@ -2297,7 +2298,7 @@ label.tool-note{display:block}
 .pg-welcome .pg-total{flex:none;color:var(--teal-ink);font-family:var(--font-mono);font-size:.8rem}
 .pg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin:2rem 0}
 .pg-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:1.7rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
-.pg-card .sec-eyebrow{font-size:.65rem;line-height:1.7}
+.pg-card .sec-eyebrow{font-size:.8rem;line-height:1.5}
 .pg-card-icon{color:var(--teal-ink);margin:1.5rem 0 1rem}
 .pg-card-icon svg{width:2rem;height:2rem}
 .pg-card h2{font-family:var(--font-display);font-size:1.4rem;line-height:1.3;letter-spacing:-.02em;margin:0 0 1rem}
