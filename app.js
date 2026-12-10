@@ -3520,12 +3520,12 @@ function renderHome(){
       </a>
       <div class="home-hero-layout">
         <div class="home-hero-copy">
-          <div class="eyebrow" data-reveal>${continueCtx ? 'Welcome back to KashSec' : 'Free cybersecurity education'}</div>
-          <h1 data-reveal style="--i:1">${continueCtx ? `Keep building your <span class="amber">security skills</span>.` : `Learn security.<br><span class="amber">Build confidence.</span>`}</h1>
+          ${continueCtx ? `<div class="eyebrow" data-reveal>Welcome back to KashSec</div>` : ''}
+          <h1 class="home-h1" data-reveal style="--i:1">${continueCtx ? `Keep building your security skills.` : `Learn cybersecurity from zero.`}</h1>
           <p class="hero-sub" data-reveal style="--i:2">
             ${continueCtx
               ? `Pick up with <strong>${escapeHtml(continueCtx.sub.title)}</strong> in ${escapeHtml(continueCtx.path.title)}, or find something new to explore.`
-              : `Go from curious beginner to confident practitioner with clear lessons, hands-on labs, and a roadmap you can follow at your own pace.`}
+              : `Short lessons, safe labs that run in your browser, and a clear route from your first lesson to a specialism.`}
           </p>
           <div class="hero-btns" data-reveal style="--i:3">
             ${continueCtx
@@ -3533,13 +3533,8 @@ function renderHome(){
               : `<a class="btn-amber" href="#/lesson/00-fresher-basics/what-is-a-computer">Start lesson 1 <span aria-hidden="true">→</span></a>`}
             <a class="btn-ghost" href="#/start">Find my starting point <span aria-hidden="true">→</span></a>
           </div>
-          <p class="pg-home-link">Prefer to try things first? <a href="#/playground">Try an experiment</a></p>
-          <div class="home-proof" data-reveal style="--i:4">
-            <span><strong>${PATHS.length}</strong> learning paths</span>
-            <span><strong>${total}</strong> lessons</span>
-            <span><strong>${LABS.length}</strong> browser labs</span>
-          </div>
-          <p class="home-free-note">Free to learn. No account required.</p>
+          ${continueCtx ? `<p class="pg-home-link">Prefer to try things first? <a href="#/playground">Try an experiment</a></p>` : heroCheckHTML()}
+          <p class="home-proof">${total} short lessons across ${PATHS.length} paths, and ${LABS.length} labs that run in your browser. Free, with no account needed.</p>
         </div>
         <section class="home-session" data-reveal style="--i:2" aria-labelledby="homeSessionTitle">
           <div class="home-session-top"><span class="home-session-label">YOUR LEARNING SPACE</span><span class="home-session-dot" aria-hidden="true"></span></div>
@@ -3703,6 +3698,87 @@ function renderHome(){
   };
   showSession('learn');
   wireFAQ();
+  wireHeroCheck();
+}
+
+/* First thing a new visitor sees: a small browser window asking the most
+   basic security question there is, "is this sign-in page real?". Three
+   addresses, an answer that lights up the real domain, then the full lab. */
+const HERO_CHECK = [
+  {site:'PayPal', url:'https://www.paypa1.com/signin', real:false, domain:'paypa1.com',
+   why:'Look again: paypa1 ends in the number 1, not the letter l. The logo would be perfect. The address is the giveaway.'},
+  {site:'Google', url:'https://accounts.google.com/signin', real:true, domain:'google.com',
+   why:'Read the domain from the right: it ends in google.com. "accounts." in front is just part of Google\'s own site.'},
+  {site:'Google', url:'https://accounts.google.com.sign-in-check.net/login', real:false, domain:'sign-in-check.net',
+   why:'Read from the right: the real domain is sign-in-check.net. "accounts.google.com" at the start is only a label the scammer chose.'}
+];
+function heroCheckHTML(){
+  return `<section class="hero-check" id="heroCheck" aria-labelledby="heroCheckTitle" data-reveal style="--i:4">
+    <div class="hc-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hc-address"><span class="hc-lock" aria-hidden="true">${cardIco('lockKey')}</span><code id="hcUrl" aria-label="Address"></code></div>
+    <div class="hc-page">
+      <p class="hc-site" id="hcSite"></p>
+      <h2 id="heroCheckTitle">Is this sign-in page real?</h2>
+      <div class="hc-answers" role="group" aria-label="Your answer">
+        <button type="button" class="hc-btn" data-answer="real">Real</button>
+        <button type="button" class="hc-btn" data-answer="fake">Fake</button>
+      </div>
+      <p class="hc-why" id="hcWhy" role="status" aria-live="polite"></p>
+      <div class="hc-foot"><span id="hcCount"></span><button type="button" class="hc-next" id="hcNext" hidden>Next address</button></div>
+    </div>
+  </section>`;
+}
+function wireHeroCheck(){
+  const box = document.getElementById('heroCheck');
+  if(!box) return;
+  const urlEl = box.querySelector('#hcUrl'), siteEl = box.querySelector('#hcSite'), whyEl = box.querySelector('#hcWhy');
+  const countEl = box.querySelector('#hcCount'), nextBtn = box.querySelector('#hcNext');
+  const buttons = [...box.querySelectorAll('.hc-btn')];
+  let i = 0, right = 0, typing = null;
+  const markDomain = c => {
+    const at = c.url.lastIndexOf(c.domain);
+    return escapeHtml(c.url.slice(0, at)) + `<mark>${escapeHtml(c.domain)}</mark>` + escapeHtml(c.url.slice(at + c.domain.length));
+  };
+  function show(){
+    const c = HERO_CHECK[i];
+    box.dataset.state = 'ask';
+    delete box.dataset.verdict;
+    siteEl.textContent = `Sign in to ${c.site}`;
+    whyEl.textContent = '';
+    countEl.textContent = `${i + 1} of ${HERO_CHECK.length}`;
+    nextBtn.hidden = true;
+    buttons.forEach(b => { b.disabled = false; b.removeAttribute('aria-pressed'); });
+    clearInterval(typing);
+    // The one moving moment on the page: the address types itself in.
+    if(prefersReduced()){ urlEl.textContent = c.url; return; }
+    let n = 0;
+    urlEl.textContent = '';
+    typing = setInterval(()=>{
+      if(!urlEl.isConnected){ clearInterval(typing); return; }
+      n = Math.min(c.url.length, n + 2);
+      urlEl.textContent = c.url.slice(0, n);
+      if(n >= c.url.length) clearInterval(typing);
+    }, 28);
+  }
+  buttons.forEach(btn => btn.addEventListener('click', ()=>{
+    const c = HERO_CHECK[i];
+    clearInterval(typing);
+    const saidReal = btn.dataset.answer === 'real';
+    const ok = saidReal === c.real;
+    if(ok) right++;
+    urlEl.innerHTML = markDomain(c);
+    box.dataset.state = 'answered';
+    box.dataset.verdict = c.real ? 'real' : 'fake';
+    buttons.forEach(b => { b.disabled = true; });
+    btn.setAttribute('aria-pressed', 'true');
+    whyEl.innerHTML = `<strong>${ok ? 'Right' : 'Not quite'}. ${c.real ? 'It\'s real.' : 'It\'s fake.'}</strong> ${escapeHtml(c.why)}`;
+    if(i < HERO_CHECK.length - 1){ nextBtn.hidden = false; nextBtn.textContent = 'Next address'; }
+    else {
+      countEl.innerHTML = `${right} of ${HERO_CHECK.length} right. <a href="#/labs/fakelogin">Try all eight in the lab</a>`;
+    }
+  }));
+  nextBtn.addEventListener('click', ()=>{ i++; show(); buttons[0].focus(); });
+  show();
 }
 
 /* The home roadmap shows the five course stages as compact rows instead of
