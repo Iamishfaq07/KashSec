@@ -3581,3 +3581,17 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .sg-day-kind{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 @media (max-width:600px){.sg-week{padding:18px}.sg-week-count{width:64px;height:64px}.sg-week-count strong{font-size:1.15rem}}
 .sg-week-jump{margin:.9rem 0 0}
+/* Tools page groups reuse the stage headers with an icon instead of a number */
+.tool-group-ico svg{width:20px;height:20px}
+
+/* My Progress before anything is finished */
+.hub-welcome{margin:0 0 1.6rem;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.hub-welcome h2{margin:0 0 .35rem;font-size:1.25rem}
+.hub-welcome > p{margin:0 0 1rem;color:var(--muted)}
+.hub-welcome-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.hub-welcome-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;transition:border-color .2s, transform .2s}
+.hub-welcome-card:hover{border-color:var(--teal-2);transform:translateY(-2px)}
+.hub-welcome-card small{color:var(--muted)}
+.hub-welcome-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;margin-bottom:6px;background:color-mix(in srgb, var(--teal-2) 14%, transparent);color:var(--teal-2)}
+.hub-welcome-ico svg{width:19px;height:19px}
+@media (prefers-reduced-motion: reduce){.hub-welcome-card{transition:none}.hub-welcome-card:hover{transform:none}}

@@ -14393,6 +14393,27 @@ const TOOLS = [
   {id:'pkgcheck', ico:'package', title:'Package Lookalike Checker', desc:'Check package names from an AI assistant or a README for typosquats and hallucination-style names before you install them.', related:'Path 18 — AI & AI Security'}
 ];
 
+/* Tools grouped by the job you are doing, so the page reads as a toolbox
+   with drawers rather than 34 cards in a row. Anything not listed falls
+   into the last group, so a new tool is never hidden. */
+const TOOL_GROUPS = [
+  {id:'crypto', ico:'key', title:'Encode, hash and crypto', desc:'Turn data into other forms, check passwords, and see how keys and hashes work.',
+   ids:['encoder','base32','hash','hashid','cipher','jwt','entropy','password','passpolicy','dhvisualizer','timingviz']},
+  {id:'network', ico:'network', title:'Networks', desc:'Plan and check IP ranges and subnets.', ids:['subnet','vlsm','cidroverlap']},
+  {id:'web', ico:'browser', title:'Web and API testing', desc:'Build requests, read headers, and spot risky code and patterns.', ids:['httpbuilder','headers','useragent','regex','codereview']},
+  {id:'investigate', ico:'microscope', title:'Investigate and defend', desc:'Read logs and email headers, write detections, and check what you install.',
+   ids:['logparser','emailheaders','yaratester','attckmap','hiddentext','pkgcheck','sbomcheck','slacalc']},
+  {id:'risk', ico:'scale', title:'Risk, reports and compliance', desc:'Score vulnerabilities, model threats, and write findings up.', ids:['cvss','stride','riskregister','controlmapper','vulnreport']},
+  {id:'career', ico:'idcard', title:'Career', desc:'Shape your resume and portfolio around real security work.', ids:['resumehelper','portfoliogen']}
+];
+function toolGroups(){
+  const placed = new Set(TOOL_GROUPS.flatMap(g => g.ids));
+  return TOOL_GROUPS.map((g, i) => ({
+    ...g,
+    tools: [...g.ids.map(id => TOOLS.find(t => t.id === id)).filter(Boolean),
+      ...(i === TOOL_GROUPS.length - 1 ? TOOLS.filter(t => !placed.has(t.id)) : [])]
+  })).filter(g => g.tools.length);
+}
 function renderToolsIndex(){
   app.innerHTML = `
     <section class="sec">
@@ -14402,9 +14423,15 @@ function renderToolsIndex(){
         <p class="sec-lead">Everyday tools you'll reach for while learning and working — encoders, hashing, JWT, CVSS, subnetting, and more. Everything runs entirely in your browser; nothing you type is ever sent anywhere.</p>
       </div>
       ${cardFilterHTML('tools', TOOLS.length)}
-      <h2 class="sr-only">All tools</h2>
-      <div class="labs-grid" data-reveal style="--i:1">
-        ${TOOLS.map(t=>`
+      <div class="course-journey tool-groups">
+      ${toolGroups().map(group=>`<section class="path-group lab-group" data-group="${group.id}" aria-labelledby="toolGroup-${group.id}">
+        <header class="path-group-head">
+          <span class="path-group-step tool-group-ico" aria-hidden="true">${cardIco(group.ico)}</span>
+          <div><h2 id="toolGroup-${group.id}">${group.title}</h2><p>${group.desc}</p></div>
+          <span class="path-group-count">${group.tools.length} tool${group.tools.length === 1 ? '' : 's'}</span>
+        </header>
+        <div class="labs-grid">
+        ${group.tools.map(t=>`
           <a class="lab-card" href="#/tools/${t.id}">
             <div class="lab-ico">${cardIco(t.ico)}</div>
             <h3>${t.title}</h3>
@@ -14412,6 +14439,8 @@ function renderToolsIndex(){
             <div class="lab-related">Pairs with: <b>${t.related}</b></div>
           </a>
         `).join('')}
+        </div>
+      </section>`).join('')}
       </div>
     </section>
   `;
@@ -18987,6 +19016,9 @@ function renderProgressHub(){
     .filter(Boolean);
 
   const continueCtx = STATE.lastVisited ? findSubContext(STATE.lastVisited.pathId, STATE.lastVisited.subId) : null;
+  // Nothing finished yet: lead with how to start instead of a page of zeros.
+  const isFresh = !overall.done && !Object.keys(STATE.labsCompleted || {}).length
+    && !Object.keys(STATE.quizScores || {}).length && !Object.keys(STATE.playgroundCompleted || {}).length;
 
   app.innerHTML = `
     <section class="sec">
@@ -18995,6 +19027,16 @@ function renderProgressHub(){
         <h1>Track everything in one place</h1>
         <p class="sec-lead">Progress, bookmarks, notes, achievements, and your certificate — all saved locally in this browser.</p>
       </div>
+      ${isFresh ? `
+      <div class="hub-welcome" id="hubWelcome" data-reveal>
+        <h2>Nothing here yet, and that's fine</h2>
+        <p>Finish one thing and this page starts filling up: your streak, lessons, labs and badges. Pick any of these to begin.</p>
+        <div class="hub-welcome-grid">
+          <a class="hub-welcome-card" href="#/lesson/00-fresher-basics/what-is-a-computer"><span class="hub-welcome-ico" aria-hidden="true">${cardIco('doc')}</span><b>Read lesson 1</b><small>What is a computer, really? About 7 minutes.</small></a>
+          <a class="hub-welcome-card" href="#/start"><span class="hub-welcome-ico" aria-hidden="true">${cardIco('calendar')}</span><b>Follow the first-week plan</b><small>Seven short days, a lesson and an activity each.</small></a>
+          <a class="hub-welcome-card" href="#/labs/terminal"><span class="hub-welcome-ico" aria-hidden="true">${cardIco('monitor')}</span><b>Try a lab</b><small>A safe Linux terminal right in your browser.</small></a>
+        </div>
+      </div>` : ''}
       ${studyPlannerEntryHtml()}
       ${investigationEntryHtml()}
       <p class="pg-course-link"><a href="#/start">${STATE.learningGuide.updatedAt?'Return to my saved starting route':'Find a starting point that fits me'} →</a></p>
@@ -19060,10 +19102,10 @@ function renderProgressHub(){
       </div>`;
       })()}
 
-      <div class="hub-section" data-reveal style="--i:2">
+      ${isFresh ? '' : `<div class="hub-section" data-reveal style="--i:2">
         <div class="hub-section-head"><h2 class="hub-h">${hubIco('calendar')}Activity</h2></div>
         ${heatmapHtml()}
-      </div>
+      </div>`}
 
       <div class="hub-section" data-reveal style="--i:2">
         <div class="hub-section-head"><h2 class="hub-h">${hubIco('compass')}Learning Playground</h2></div>
@@ -19076,7 +19118,7 @@ function renderProgressHub(){
         ${t}
       </div>` : ''; })()}
 
-      <div class="hub-section" data-reveal style="--i:2">
+      ${isFresh ? '' : `<div class="hub-section" data-reveal style="--i:2">
         <div class="hub-section-head" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
           <h2 class="hub-h">${hubIco('send')}Share your progress</h2>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
@@ -19085,7 +19127,7 @@ function renderProgressHub(){
           </div>
         </div>
         <div class="share-card-wrap"><canvas id="shareCard" width="1000" height="525" aria-label="Your progress card"></canvas></div>
-      </div>
+      </div>`}
 
       <div class="hub-section" data-reveal style="--i:3">
         <div class="hub-section-head"><h2 class="hub-h">${hubIco('flag')}Stage checks</h2></div>
