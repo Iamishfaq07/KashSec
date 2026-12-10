@@ -3659,9 +3659,10 @@ function renderHome(){
       </div>
       <div class="careers">
         ${CAREERS.slice(0,6).map((c,i)=>`
-          <div class="career-card" data-spotlight data-reveal style="--i:${i%3}">
+          <div class="career-card" data-reveal style="--i:${i%3}">
             <h3>${c.role}</h3><p>${c.desc}</p>
-            <div class="career-follow"><span>Follow:</span> ${careerFollowHTML(c.follow)}</div>
+            <p class="career-route-label" id="careerRoute${i}">Paths to take, in order</p>
+            ${careerRouteHTML(c.follow, `careerRoute${i}`)}
           </div>
         `).join('')}
       </div>
@@ -7521,6 +7522,15 @@ function pagerCardHTML(t, dir, curPathId){
 
 /* "02 → 10 → 12" on a career card named paths without linking to them.
    Each number becomes a small chip with the path's icon that opens it. */
+/* Home career cards name each path in the route, since beginners don't know
+   the path numbers yet. */
+function careerRouteHTML(follow, labelId){
+  const items = String(follow).split(/\s*→\s*/).map(n => {
+    const p = PATHS.find(x => x.n === n.trim());
+    return p ? `<li><a href="#/lesson/${p.id}">${escapeHtml(p.title)}</a></li>` : `<li>${escapeHtml(n)}</li>`;
+  }).join('');
+  return `<ol class="career-route" aria-labelledby="${labelId}">${items}</ol>`;
+}
 function careerFollowHTML(follow){
   return String(follow).split(/\s*→\s*/).map(n => {
     const p = PATHS.find(x => x.n === n.trim());
