@@ -3639,13 +3639,11 @@ function renderHome(){
       <div class="sec-head" data-reveal>
         <div class="sec-eyebrow">The roadmap</div>
         <h2>Everything, in the right order</h2>
-        <p class="sec-lead">Start at Path 01 and work down. Each path builds on the last, and every path is split into short sub-lessons.</p>
+        <p class="sec-lead">Five stages, from no experience to a specialism. Each builds on the last, and every path is split into short lessons.</p>
       </div>
+      ${homeStagesHTML()}
       <div class="paths" id="homePaths">
-        ${PATHS.map((p,i)=>`
-${pathCardHTML(p,i)}
-        `).join('')}
-        <div class="paths-cta" data-reveal>
+        <div class="paths-cta is-wide" data-reveal style="grid-column:1 / -1">
           <div class="paths-cta-ico">${cardIco('compass')}</div>
           <div class="paths-cta-body">
             <h3>Not sure where to start?</h3>
@@ -3705,30 +3703,44 @@ ${pathCardHTML(p,i)}
   };
   showSession('learn');
   wireFAQ();
-  fitPathsFiller();
 }
 
-/* 26 paths never divide evenly into the grid's columns, which left a hole at
-   the end of the homepage roadmap. The closing card fills whatever is left
-   of the last row, and becomes a full-width banner when the row is full.
-   The grid is auto-fill, so the column count is read, not assumed. */
-function fitPathsFiller(){
-  const grid = document.getElementById('homePaths');
-  const filler = grid?.querySelector('.paths-cta');
-  if(!filler) return;
-  const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
-  const rem = (grid.children.length - 1) % cols;
-  const span = rem ? cols - rem : cols;
-  filler.style.gridColumn = span >= cols ? '1 / -1' : `span ${span}`;
-  filler.classList.toggle('is-wide', span >= 2);
-}
-{
-  let queued = false;
-  window.addEventListener('resize', ()=>{
-    if(queued) return;
-    queued = true;
-    requestAnimationFrame(()=>{ queued = false; fitPathsFiller(); });
-  }, {passive:true});
+/* The home roadmap shows the five course stages as compact rows instead of
+   27 path cards: progress per stage, the paths inside it, and one next step
+   for the stage you are in. */
+function homeStagesHTML(){
+  let currentFound = false;
+  const rows = COURSE_STAGES.map(stage => {
+    const paths = PATHS.filter(p => levelTier(p.level) === stage.tier);
+    if(!paths.length) return '';
+    const total = paths.reduce((n, p) => n + p.subs.length, 0);
+    const done = paths.reduce((n, p) => n + pathProgress(p.id).done, 0);
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const check = STATE.stageChecks?.[stage.tier];
+    const cleared = !!(check && check.passed);
+    // "Any time" never blocks the route, so it is never the current stage.
+    const isCurrent = !currentFound && stage.tier !== 'any' && !(pct >= 100 && cleared);
+    if(isCurrent) currentFound = true;
+    let action = '';
+    if(isCurrent){
+      const nextPath = paths.find(p => pathProgress(p.id).pct < 100);
+      const nextSub = nextPath && nextPath.subs.find(sb => !isComplete(nextPath.id, sb.id));
+      action = nextSub
+        ? `<a class="btn-amber sm" href="#/lesson/${nextPath.id}/${nextSub.id}">${done ? 'Continue' : 'Start'}: ${escapeHtml(nextSub.title)} →</a>`
+        : `<a class="btn-amber sm" href="#/quiz/stage-${stage.tier}">Take the stage check →</a>`;
+    }
+    return `<li class="home-stage${isCurrent ? ' is-current' : ''}${cleared ? ' is-cleared' : ''}" data-stage="${stage.tier}">
+      <span class="path-group-step" aria-hidden="true">${cleared ? '✓' : stage.step}</span>
+      <div class="home-stage-body">
+        <div class="home-stage-top"><h3>${stage.title}</h3>${isCurrent ? '<span class="home-stage-flag">You are here</span>' : ''}<span class="home-stage-pct">${done}/${total} lessons</span></div>
+        <div class="home-stage-bar" role="progressbar" aria-label="${stage.title} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+        <div class="home-stage-paths">${paths.map(p => { const pr = pathProgress(p.id);
+          return `<a href="#/lesson/${p.id}" class="${pr.pct >= 100 ? 'is-done' : ''}">${pr.pct >= 100 ? '✓ ' : ''}${escapeHtml(p.title)}</a>`; }).join('')}</div>
+        ${action ? `<div class="home-stage-action">${action}</div>` : ''}
+      </div>
+    </li>`;
+  }).join('');
+  return `<ol class="home-stages" id="homeStages" data-reveal>${rows}</ol>`;
 }
 
 /* The course page reads as a route rather than a wall of 27 cards: each

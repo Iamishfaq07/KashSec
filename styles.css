@@ -3599,3 +3599,23 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .cl-url{display:flex;align-items:center;gap:8px;margin:.4rem 0 .6rem;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2, var(--surface));font-size:.88rem;overflow-wrap:anywhere}
 .cl-url code{background:none;padding:0;font-size:inherit;word-break:break-all}
 .cl-url-lock{flex:none}
+
+/* Home roadmap: the five stages as compact rows */
+.home-stages{list-style:none;margin:0 0 1.4rem;padding:0;display:flex;flex-direction:column;gap:12px}
+.home-stage{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.home-stage.is-current{border-color:var(--amber);box-shadow:0 0 0 3px color-mix(in srgb, var(--amber) 16%, transparent)}
+.home-stage.is-cleared .path-group-step{background:var(--teal-2)}
+.home-stage-body{flex:1;min-width:0}
+.home-stage-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.home-stage-top h3{margin:0;font-size:1.08rem}
+.home-stage-flag{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb, var(--amber) 18%, transparent);color:var(--amber-ink, inherit)}
+.home-stage-pct{margin-left:auto;font-size:.82rem;color:var(--muted);font-family:var(--mono, monospace)}
+.home-stage-bar{height:6px;border-radius:999px;background:var(--line);margin:10px 0 12px;overflow:hidden}
+.home-stage-bar span{display:block;height:100%;border-radius:inherit;background:var(--grad-brand)}
+.home-stage-paths{display:flex;flex-wrap:wrap;gap:6px}
+.home-stage-paths a{font-size:.82rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;line-height:1.35}
+.home-stage-paths a:hover{border-color:var(--teal-2);color:var(--teal-2)}
+.home-stage-paths a.is-done{border-color:color-mix(in srgb, var(--teal-2) 45%, transparent);color:var(--teal-2)}
+.home-stage-action{margin-top:12px}
+@media (max-width:600px){.home-stage{padding:14px;gap:12px}.home-stage .path-group-step{width:34px;height:34px;font-size:.95rem}.home-stage-pct{margin-left:0;width:100%}.home-stage-action .btn-amber{width:100%;justify-content:center;text-align:center;white-space:normal}}
+@media (max-width:600px){.home-stage:not(.is-current) .home-stage-paths{display:none}.home-stage:not(.is-current) .home-stage-bar{margin-bottom:0}}
