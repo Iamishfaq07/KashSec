@@ -3747,7 +3747,7 @@ function wireHeroCheck(){
     whyEl.textContent = '';
     countEl.textContent = `${i + 1} of ${HERO_CHECK.length}`;
     nextBtn.hidden = true;
-    buttons.forEach(b => { b.disabled = false; b.removeAttribute('aria-pressed'); });
+    buttons.forEach(b => { b.disabled = false; b.removeAttribute('aria-pressed'); delete b.dataset.correct; });
     clearInterval(typing);
     // The one moving moment on the page: the address types itself in.
     if(prefersReduced()){ urlEl.textContent = c.url; return; }
@@ -3769,7 +3769,7 @@ function wireHeroCheck(){
     urlEl.innerHTML = markDomain(c);
     box.dataset.state = 'answered';
     box.dataset.verdict = c.real ? 'real' : 'fake';
-    buttons.forEach(b => { b.disabled = true; });
+    buttons.forEach(b => { b.disabled = true; if((b.dataset.answer === 'real') === c.real) b.dataset.correct = ''; });
     btn.setAttribute('aria-pressed', 'true');
     whyEl.innerHTML = `<strong>${ok ? 'Right' : 'Not quite'}. ${c.real ? 'It\'s real.' : 'It\'s fake.'}</strong> ${escapeHtml(c.why)}`;
     if(i < HERO_CHECK.length - 1){ nextBtn.hidden = false; nextBtn.textContent = 'Next address'; }

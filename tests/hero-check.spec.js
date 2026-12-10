@@ -26,10 +26,13 @@ try {
   check(await page.locator('#hcUrl mark').innerText() === 'paypa1.com', 'the real domain is marked in the address');
   check(await page.locator('#heroCheck').getAttribute('data-verdict') === 'fake', 'the window shows the verdict');
   check(await page.locator('.hc-btn:disabled').count() === 2, 'answers lock after choosing');
+  check(await page.locator('.hc-btn[data-correct]').getAttribute('data-answer') === 'fake', 'a wrong guess still shows which answer was right');
+  check(await page.locator('.home-ai-promo .home-ai-text span').isHidden(), 'on phones the AI banner is one slim row');
 
   await page.locator('#hcNext').click();
   check(await page.evaluate(() => document.activeElement?.dataset.answer === 'real'), 'next moves focus to the new answer buttons');
   check(await page.locator('#hcWhy').innerText() === '' && await page.locator('#heroCheck').getAttribute('data-verdict') === null, 'the next address starts fresh');
+  check(await page.locator('.hc-btn[data-correct]').count() === 0, 'the right-answer mark clears for the next address');
   await page.locator('.hc-btn[data-answer="real"]').click();
   check((await page.locator('#hcWhy').innerText()).startsWith('Right. It\'s real.'), 'a right answer is confirmed');
   await page.locator('#hcNext').click();
