@@ -1162,6 +1162,51 @@ export const LAB_CONTENT = {
     ],
     related: ['loganalysis', 'slacalc-tool', 'vendortiering', 'riskregister-tool'],
   },
+  fakelogin: {
+    intent: 'how to spot a fake login page phishing website',
+    intro: 'Eight sign-in pages, each shown with its address bar. A fake page can copy every logo and colour, but it cannot use the real domain. Read each address and decide which pages are real and which are built to steal a password.',
+    steps: ['Find the real domain in each address bar, reading from the right.', 'Decide whether each page is real or fake.', 'Check your answers and read why each one is safe or not.'],
+    notes: [
+      { h: 'Read the domain from the right', p: 'The real domain is the part just before the first single slash, read from the right. accounts.google.com.sign-in-check.net belongs to sign-in-check.net, whatever comes first.' },
+      { h: 'The padlock is not a safety badge', p: 'A padlock only means the connection is encrypted. Scammers get padlocks for their own domains for free, so a fake page usually has one too.' },
+      { h: 'Arrive the safe way', p: 'Open sign-in pages from your own bookmark, the official app, or by typing the address. A sign-in link that arrives in a message is where most stolen passwords start.' },
+    ],
+    faq: [
+      { q: 'Can a fake login page look exactly like the real one?', a: 'Yes. Copying a page takes minutes. That is why the address, not the look of the page, is what you check.' },
+      { q: 'What if I already typed my password into a fake page?', a: 'Change that password straight away on the real site, and anywhere else you used it. Turn on two-factor sign-in, and check the account for changes you did not make.' },
+    ],
+    related: ['linkcheck', 'phishing', 'twofactor', 'password-tool'],
+  },
+  linkcheck: {
+    intent: 'how to check if a link is safe before clicking',
+    intro: 'Six links from texts, emails and chats. For each one, work out where it really goes, including the tricks used to hide the destination: lookalike names, link text that differs from the address, short links, the @ trick and lookalike letters.',
+    steps: ['Read each link, or the address shown when you hover over it.', 'Pick where it really goes.', 'Check your answers and learn the trick behind each one.'],
+    notes: [
+      { h: 'Hover or long-press first', p: 'On a computer, hovering over a link shows its real address at the bottom of the browser. On a phone, press and hold. The words on a button can say anything.' },
+      { h: 'Short links hide the destination', p: 'A shortened link tells you nothing about where it goes. That is fine from someone you trust, and a reason to skip it from a stranger.' },
+      { h: 'Watch for @ and xn--', p: 'Browsers ignore everything before an @ in an address, and show xn-- when a name uses lookalike letters from other alphabets. Both are red flags in a link someone sent you.' },
+    ],
+    faq: [
+      { q: 'Is it safe to just open a link to look?', a: 'Usually opening a page is not the dangerous part; typing a password or downloading a file is. But the safest habit is not to open links that create pressure, and to visit the site yourself instead.' },
+      { q: 'How do I check a link on my phone?', a: 'Press and hold the link until a preview or menu appears. It shows the full address without opening it.' },
+    ],
+    related: ['fakelogin', 'phishing', 'openredirect', 'ai-scamspot'],
+  },
+  twofactor: {
+    intent: 'how to set up two factor authentication safely',
+    intro: 'Two-factor sign-in means a stolen password alone is not enough to get into your account. This lab walks through turning it on and the decisions that follow: which method to use, where to keep backup codes, and what to do when someone asks for your code.',
+    steps: ['Choose which account to protect first and which second step to use.', 'Decide where your backup codes belong.', 'Handle a caller asking for your code, an approval you did not start, and a lost phone.'],
+    notes: [
+      { h: 'Email first', p: 'Your email can reset the password of nearly every other account, so it is the one to protect first. Then your bank and your social accounts.' },
+      { h: 'Apps and passkeys beat text messages', p: 'Authenticator apps and passkeys stay on your device. Text message codes are far better than nothing, but they can be stolen by moving your number to another SIM.' },
+      { h: 'Never share a code', p: 'A sign-in code is the second key to your account. No bank, shop or support team will ever ask you to read one out, whoever they say they are.' },
+    ],
+    faq: [
+      { q: 'What happens if I lose my phone?', a: 'Sign in with one of your backup codes, remove the old phone from the account, and set two-factor sign-in up again on your new phone.' },
+      { q: 'Is two-factor sign-in worth it if I have a strong password?', a: 'Yes. Strong passwords still leak in data breaches and get typed into fake pages. The second step stops a leaked password from being enough.' },
+    ],
+    related: ['fakelogin', 'passwordcrack', 'passpolicy-tool', 'password-tool'],
+  },
   passwordcrack: {
     intent: 'dictionary attack which passwords crack',
     intro: 'Four hashed passwords and one wordlist. Watch which fall immediately and which survive — and understand precisely why, because the reason is the whole of password security in one demonstration.',
