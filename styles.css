@@ -3286,6 +3286,9 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .home-ai-text strong{font-family:var(--font-display);font-size:1.1rem}
 .home-ai-text span{color:var(--muted);font-size:.92rem}
 .home-ai-cta{font-weight:600;color:var(--amber);white-space:nowrap}
+:root[data-theme="light"] .home-ai-cta{color:var(--amber-ink)}
+/* On phones the banner is one slim row, so the headline and the live check sit higher. */
+@media (max-width:600px){.home-ai-promo{flex-wrap:nowrap;gap:.7rem;padding:.7rem .9rem;margin-bottom:1.2rem}.home-ai-text strong{font-size:.95rem;line-height:1.3}.home-ai-text span{display:none}.home-ai-cta{display:none}.home-ai-badge{font-size:.68rem}}
 .home-ai-static{padding:.8rem 1rem;border:1px solid var(--amber);border-radius:var(--r)}
 @media (prefers-reduced-motion:reduce){.home-ai-promo{transition:none}.home-ai-promo:hover{transform:none}}
 .ai-checks{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.3rem}
@@ -3647,6 +3650,9 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
 .hc-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .hc-btn:disabled{cursor:default;opacity:.55}
 .hc-btn[aria-pressed="true"]{opacity:1;border-color:var(--text);background:var(--overlay-2)}
+/* After an answer, the right button takes the verdict colour so a wrong guess still shows the answer. */
+.hero-check[data-verdict="fake"] .hc-btn[data-correct]{opacity:1;border-color:var(--crim);color:var(--crim)}
+.hero-check[data-verdict="real"] .hc-btn[data-correct]{opacity:1;border-color:var(--teal);color:var(--teal-ink)}
 .hc-why{margin:.9rem 0 0;font-size:.92rem;line-height:1.55;color:var(--muted)}
 .hc-why:empty{display:none}
 .hc-why strong{color:var(--text)}
