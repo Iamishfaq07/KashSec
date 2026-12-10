@@ -34,6 +34,10 @@ try {
   check(eyebrow === 'none', `section labels are sentence case, not all caps (${eyebrow})`);
   const labMeta = await page.evaluate(() => ['terminal', 'sqli', 'phishing'].map(id => document.querySelector(`.labs-grid a.lab-card[href="#/labs/${id}"]`)?.textContent || ''));
   check(labMeta.every(t => /Goes with \S/.test(t) && !/\d+ pts/.test(t)), `home lab cards name the path they go with instead of points (${labMeta.length})`);
+  const caps = await page.evaluate(() => ['.home-session-label', '.home-ai-badge', '.nav-new', '.foot-bottom'].map(sel => { const el = document.querySelector(sel); return el ? getComputedStyle(el).textTransform + '/' + /mono/i.test(getComputedStyle(el).fontFamily) : 'missing'; }));
+  check(caps.every(v => v === 'none/false'), `home labels and badges are sentence case in the body font (${caps})`);
+  check((await page.locator('.home-session-label').innerText()) === 'Your learning space', 'the learning space label is written in sentence case');
+  check(await page.locator('.paths-cta').evaluate(el => getComputedStyle(el).borderTopStyle) === 'solid', 'the roadmap closing card has a solid border, not a placeholder dash');
   const footCols = await page.locator('.foot-cols > div').evaluateAll(cols => cols.map(c => c.querySelectorAll('a').length));
   check(footCols.length === 4 && Math.max(...footCols) - Math.min(...footCols) <= 3, `footer link columns are balanced (${footCols})`);
 
