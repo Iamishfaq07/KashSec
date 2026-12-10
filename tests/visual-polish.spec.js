@@ -32,6 +32,8 @@ try {
   check(await route.locator('li a').count() >= 2 && !/^\d+$/.test((await route.locator('li a').first().innerText()).trim()), 'home career cards name the paths in their route, not bare numbers');
   const eyebrow = await page.locator('.sec-eyebrow').first().evaluate(el => getComputedStyle(el).textTransform);
   check(eyebrow === 'none', `section labels are sentence case, not all caps (${eyebrow})`);
+  const labMeta = await page.evaluate(() => ['terminal', 'sqli', 'phishing'].map(id => document.querySelector(`.labs-grid a.lab-card[href="#/labs/${id}"]`)?.textContent || ''));
+  check(labMeta.every(t => /Goes with \S/.test(t) && !/\d+ pts/.test(t)), `home lab cards name the path they go with instead of points (${labMeta.length})`);
   const footCols = await page.locator('.foot-cols > div').evaluateAll(cols => cols.map(c => c.querySelectorAll('a').length));
   check(footCols.length === 4 && Math.max(...footCols) - Math.min(...footCols) <= 3, `footer link columns are balanced (${footCols})`);
 

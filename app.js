@@ -3501,6 +3501,13 @@ function heroArtSVG(){
 
 // A spread across beginner, web, AI and Active Directory, so the homepage
 // shows the range of the labs rather than six variations on one topic.
+/* Home lab cards say which path a lab goes with, which helps a beginner more
+   than its point value. */
+function labPairsHTML(lab){
+  const n = (String(lab.related || '').match(/Path\s+(\d+)/) || [])[1];
+  const path = n && PATHS.find(p => p.n === n);
+  return path ? `<p class="lab-pairs">Goes with ${escapeHtml(path.title)}</p>` : '';
+}
 const HOME_FEATURED_LABS = ['terminal', 'sqli', 'phishing', 'jwt', 'prompt-injection', 'ad-attack'];
 
 function renderHome(){
@@ -3597,7 +3604,7 @@ function renderHome(){
             <div class="lab-ico">${cardIco(l.ico)}</div>
             <h3>${l.title}</h3>
             <p>${escapeHtml(l.desc)}</p>
-            <div class="lab-related">Lab · ${l.points||10} pts</div>
+            ${labPairsHTML(l)}
           </a>`).join('')}
       </div>
       <div class="sec-cta" data-reveal>
