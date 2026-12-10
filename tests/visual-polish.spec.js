@@ -26,6 +26,8 @@ try {
   const mask = await page.$eval('.home-hero .hero-art', el => getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage);
   check(/^linear-gradient\(90deg, rgba\(0, 0, 0, 0\) 0(px|%), rgba\(0, 0, 0, 0\) 62%/.test(mask), `home hero art is masked away from the left-aligned copy (${mask})`);
   check((await page.textContent('#ringTxt')).trim() === '0%', 'header progress ring shows 0% for a new learner');
+  const feature = await page.locator('.feature-card').first().evaluate(el => [getComputedStyle(el).borderTopWidth, el.hasAttribute('data-spotlight')]);
+  check(feature[0] === '0px' && feature[1] === false, `home reasons are a plain list, not hover cards (${feature})`);
 
   await page.evaluate(() => { location.hash = '#/lesson/26-ai-for-everyone/what-is-ai'; });
   await page.locator('nav.toc details').waitFor();

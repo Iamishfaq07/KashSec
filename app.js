@@ -3577,7 +3577,7 @@ function renderHome(){
       ${investigationEntryHtml()}
       <div class="features">
         ${FEATURES().map((f,i)=>`
-          <div class="feature-card" data-spotlight data-reveal style="--i:${i}">
+          <div class="feature-card" data-reveal style="--i:${i}">
             <div class="feature-ico">${svgIco(f.ico)}</div>
             <h3>${f.t}</h3>
             <p>${f.d}</p>
