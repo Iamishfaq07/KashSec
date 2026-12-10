@@ -493,6 +493,7 @@ function defaultState(){
     bookmarks:{},      // { "pathId/subId": timestamp }
     notes:{},          // { "pathId/subId": "text" }
     quizScores:{},      // { pathId: {score,total,pct,passed,ts} }
+    stageChecks:{},     // { stage tier: {score,total,pct,passed,ts,answers} }
     finalQuiz:null,      // {score,total,pct,passed,ts}
     lastVisited:null,    // {pathId,subId,ts}
     theme:null,          // 'dark' | 'light' | null(=auto)
@@ -553,6 +554,7 @@ function normalizeState(input){
     bookmarks:v=>Number.isFinite(v) && v > 0,
     notes:v=>typeof v === 'string',
     quizScores:isStateRecord,
+    stageChecks:isStateRecord,
     achievements:v=>typeof v === 'boolean' || (Number.isFinite(v) && v > 0),
     visitDays:v=>v === true,
     daily:isStateRecord,
@@ -1069,6 +1071,8 @@ const ACHIEVEMENTS = [
    check:()=>PATHS.some(p=>pathProgress(p.id).pct >= 100)},
   {id:'quiz-pass', ico:'✅', t:'Quiz Taker', d:'Pass your first path quiz.',
    check:()=>quizPassCount() >= 1},
+  {id:'stage-cleared', ico:'🚩', t:'Stage Cleared', d:'Pass your first stage check on the course page.',
+   check:()=>Object.values(STATE.stageChecks || {}).some(r=>r && r.passed)},
   {id:'quiz-master', ico:'🧠', t:'Quiz Master', d:'Pass 5 path quizzes.',
    check:()=>quizPassCount() >= 5},
   {id:'final-quiz', ico:'🎓', t:'Exam Ready', d:'Pass the Final Exam.',
@@ -2993,6 +2997,7 @@ function route(){
   else if(hash.startsWith('#/playground/')) renderPlaygroundRoute(hash.slice(13));
   else if(hash === '#/start') renderStartGuide();
   else if(hash === '#/certificate') renderCertificate();
+  else if(hash.startsWith('#/certificate/')) renderCertificate(decodeURIComponent(hash.slice(14)));
   else if(hash === '#/search' || hash.startsWith('#/search?')){
     const qs = hash.indexOf('?');
     const params = new URLSearchParams(qs < 0 ? '' : hash.slice(qs + 1));
@@ -3732,6 +3737,44 @@ const COURSE_STAGES = [
   {tier:'advanced', step:'4', title:'Specialise', desc:'Pick a direction: AI security, APIs, malware, DevSecOps, Zero Trust or OT/ICS.'},
   {tier:'any', step:'+', title:'Any time', desc:'Practice and careers you can dip into at any stage: CTFs, career prep and GRC.'}
 ];
+/* A stage check is ten questions drawn evenly from the path quizzes in one
+   stage, so passing it means the whole stage stuck, not just one path. */
+const STAGE_CHECK_SIZE = 10;
+function stageCheckQuiz(tier){
+  const stage = COURSE_STAGES.find(st => st.tier === tier);
+  if(!stage || typeof QUIZZES === 'undefined') return null;
+  const banks = PATHS.filter(p => levelTier(p.level) === tier)
+    .map(p => (QUIZZES[p.id] && QUIZZES[p.id].questions) || []).filter(b => b.length);
+  if(!banks.length) return null;
+  const questions = [];
+  // Round-robin across paths, stepping through each bank so one path's
+  // opening questions are not the only ones asked.
+  for(let round = 0; questions.length < STAGE_CHECK_SIZE && round < 50; round++){
+    for(const bank of banks){
+      if(questions.length >= STAGE_CHECK_SIZE) break;
+      const idx = (round * 3 + 1) % bank.length;
+      const q = bank[idx];
+      if(round < bank.length && !questions.includes(q)) questions.push(q);
+    }
+  }
+  return {title:`Stage ${stage.step === '+' ? '' : stage.step + ' '}check: ${stage.title}`, passPct:70, questions, stage};
+}
+
+function stageCheckRowHTML(stage){
+  const quiz = stageCheckQuiz(stage.tier);
+  if(!quiz || quiz.questions.length < 5) return '';
+  const result = STATE.stageChecks[stage.tier];
+  const passed = !!(result && result.passed);
+  const status = passed ? `Passed with ${result.pct}%`
+    : result ? `Last try ${result.pct}%. You need ${quiz.passPct}% to pass.`
+    : `${quiz.questions.length} questions from the paths above. Pass with ${quiz.passPct}%.`;
+  return `<div class="stage-check${passed ? ' is-passed' : ''}" data-stage-check="${stage.tier}">
+    <span class="stage-check-ico" aria-hidden="true">${passed ? cardIco('check') : cardIco('flag')}</span>
+    <div class="stage-check-text"><b>${passed ? 'Stage cleared' : 'Finished this stage? Check yourself'}</b><small>${status}</small></div>
+    <a class="${passed ? 'btn-ghost' : 'btn-amber'} sm" href="#/quiz/stage-${stage.tier}">${passed ? 'Retake' : 'Take the stage check'} →</a>
+  </div>`;
+}
+
 function renderCourseIndex(){
   app.innerHTML = `
     <section class="sec">
@@ -3768,6 +3811,7 @@ function renderCourseIndex(){
               <span class="path-group-count">${paths.length} path${paths.length === 1 ? '' : 's'}</span>
             </header>
             <div class="paths">${paths.map((p,i)=>pathCardHTML(p,i)).join('')}</div>
+            ${stageCheckRowHTML(stage)}
           </section>`;
         }).join('')}
       </div>
@@ -5301,6 +5345,7 @@ function renderPathOverview(pathId){
           <div class="hero-btns" style="justify-content:flex-start;margin-bottom:0">
             <a class="btn-amber" href="#/lesson/${p.id}/${firstUnfinished.id}">${startLabel} →</a>
             ${quiz ? `<a class="btn-ghost" href="#/quiz/${p.id}">${quizResult ? (quizResult.passed?cardIco('check')+'Retake quiz':'Retake quiz') : cardIco('clipboard')+'Take the path quiz'}</a>` : ''}
+            <a class="btn-ghost${pathCertReady(p.id) ? ' is-ready' : ''}" href="#/certificate/${p.id}">${cardIco('award')}${pathCertReady(p.id) ? 'Get your path certificate' : 'Path certificate'}</a>
             <button class="btn-ghost" id="savePathOfflineBtn" type="button">Save path for offline use</button>
             <button class="btn-ghost" id="downloadPackBtn" type="button">${cardIco('download')}Download offline pack (.zip)</button>
             <button class="btn-ghost" id="cancelPackBtn" type="button" hidden>Cancel download</button>
@@ -14473,6 +14518,27 @@ const TOOLS = [
   {id:'pkgcheck', ico:'package', title:'Package Lookalike Checker', desc:'Check package names from an AI assistant or a README for typosquats and hallucination-style names before you install them.', related:'Path 18 — AI & AI Security'}
 ];
 
+/* Tools grouped by the job you are doing, so the page reads as a toolbox
+   with drawers rather than 34 cards in a row. Anything not listed falls
+   into the last group, so a new tool is never hidden. */
+const TOOL_GROUPS = [
+  {id:'crypto', ico:'key', title:'Encode, hash and crypto', desc:'Turn data into other forms, check passwords, and see how keys and hashes work.',
+   ids:['encoder','base32','hash','hashid','cipher','jwt','entropy','password','passpolicy','dhvisualizer','timingviz']},
+  {id:'network', ico:'network', title:'Networks', desc:'Plan and check IP ranges and subnets.', ids:['subnet','vlsm','cidroverlap']},
+  {id:'web', ico:'browser', title:'Web and API testing', desc:'Build requests, read headers, and spot risky code and patterns.', ids:['httpbuilder','headers','useragent','regex','codereview']},
+  {id:'investigate', ico:'microscope', title:'Investigate and defend', desc:'Read logs and email headers, write detections, and check what you install.',
+   ids:['logparser','emailheaders','yaratester','attckmap','hiddentext','pkgcheck','sbomcheck','slacalc']},
+  {id:'risk', ico:'scale', title:'Risk, reports and compliance', desc:'Score vulnerabilities, model threats, and write findings up.', ids:['cvss','stride','riskregister','controlmapper','vulnreport']},
+  {id:'career', ico:'idcard', title:'Career', desc:'Shape your resume and portfolio around real security work.', ids:['resumehelper','portfoliogen']}
+];
+function toolGroups(){
+  const placed = new Set(TOOL_GROUPS.flatMap(g => g.ids));
+  return TOOL_GROUPS.map((g, i) => ({
+    ...g,
+    tools: [...g.ids.map(id => TOOLS.find(t => t.id === id)).filter(Boolean),
+      ...(i === TOOL_GROUPS.length - 1 ? TOOLS.filter(t => !placed.has(t.id)) : [])]
+  })).filter(g => g.tools.length);
+}
 function renderToolsIndex(){
   app.innerHTML = `
     <section class="sec">
@@ -14482,9 +14548,15 @@ function renderToolsIndex(){
         <p class="sec-lead">Everyday tools you'll reach for while learning and working — encoders, hashing, JWT, CVSS, subnetting, and more. Everything runs entirely in your browser; nothing you type is ever sent anywhere.</p>
       </div>
       ${cardFilterHTML('tools', TOOLS.length)}
-      <h2 class="sr-only">All tools</h2>
-      <div class="labs-grid" data-reveal style="--i:1">
-        ${TOOLS.map(t=>`
+      <div class="course-journey tool-groups">
+      ${toolGroups().map(group=>`<section class="path-group lab-group" data-group="${group.id}" aria-labelledby="toolGroup-${group.id}">
+        <header class="path-group-head">
+          <span class="path-group-step tool-group-ico" aria-hidden="true">${cardIco(group.ico)}</span>
+          <div><h2 id="toolGroup-${group.id}">${group.title}</h2><p>${group.desc}</p></div>
+          <span class="path-group-count">${group.tools.length} tool${group.tools.length === 1 ? '' : 's'}</span>
+        </header>
+        <div class="labs-grid">
+        ${group.tools.map(t=>`
           <a class="lab-card" href="#/tools/${t.id}">
             <div class="lab-ico">${cardIco(t.ico)}</div>
             <h3>${t.title}</h3>
@@ -14492,6 +14564,8 @@ function renderToolsIndex(){
             <div class="lab-related">Pairs with: <b>${t.related}</b></div>
           </a>
         `).join('')}
+        </div>
+      </section>`).join('')}
       </div>
     </section>
   `;
@@ -17151,15 +17225,21 @@ function paintExamResult(a){
 
 function renderQuiz(id){
   const isFinal = id === 'final';
-  const quiz = isFinal ? FINAL_QUIZ : (Object.hasOwn(QUIZZES, id) ? QUIZZES[id] : null);
-  const path = isFinal ? null : findPath(id);
-  if(!quiz || (!isFinal && !path)) return renderNotFound();
-  if(!isFinal) id = path.id;
+  const stageTier = /^stage-[a-z]+$/.test(id) ? id.slice(6) : null;
+  const isStage = !!stageTier;
+  const isPath = !isFinal && !isStage;
+  const quiz = isFinal ? FINAL_QUIZ : isStage ? stageCheckQuiz(stageTier) : (Object.hasOwn(QUIZZES, id) ? QUIZZES[id] : null);
+  const path = isPath ? findPath(id) : null;
+  if(!quiz || (isPath && !path)) return renderNotFound();
+  if(isPath) id = path.id;
+  const quizLabel = isFinal ? `<span class="track-eyebrow-ico">${cardIco('award')}</span>Final Exam`
+    : isStage ? `<span class="track-eyebrow-ico">${cardIco('flag')}</span>Stage check`
+    : `<span class="track-eyebrow-ico">${pathIco(path.id)}</span>Path ${path.n} Quiz`;
 
   let qi = 0;
   let answers = new Array(quiz.questions.length).fill(null);
   let finished = false;
-  const saved = isFinal ? STATE.finalQuiz : STATE.quizScores[id];
+  const saved = isFinal ? STATE.finalQuiz : isStage ? STATE.stageChecks[stageTier] : STATE.quizScores[id];
   const canReviewSaved = !!(saved && Array.isArray(saved.answers) && saved.answers.length === quiz.questions.length);
 
   function scoreNow(){
@@ -17175,7 +17255,7 @@ function renderQuiz(id){
       <section class="sec">
         <div class="quiz-wrap">
           <div class="quiz-head" data-reveal>
-            <div class="sec-eyebrow">${isFinal ? `<span class="track-eyebrow-ico">${cardIco('award')}</span>Final Exam` : `<span class="track-eyebrow-ico">${pathIco(path.id)}</span>Path ${path.n} Quiz`}</div>
+            <div class="sec-eyebrow">${quizLabel}</div>
             <h1>${quiz.title}</h1>
           </div>
           <div class="quiz-progress-dots">
@@ -17234,7 +17314,9 @@ function renderQuiz(id){
     const {score,total,pct} = scoreNow();
     const passed = pct >= quiz.passPct;
     const result = {score,total,pct,passed,ts:Date.now(),answers:[...answers]};
-    if(isFinal) STATE.finalQuiz = result; else STATE.quizScores[id] = result;
+    if(isFinal) STATE.finalQuiz = result;
+    else if(isStage) STATE.stageChecks[stageTier] = result;
+    else STATE.quizScores[id] = result;
     saveState();
     checkAchievements();
     finished = true;
@@ -17247,7 +17329,7 @@ function renderQuiz(id){
     const passed = pct >= quiz.passPct;
     // Schedule every wrong answer to come back later. Only for real path
     // quizzes — the Final Exam draws from its own separate bank.
-    if(!isFinal){
+    if(isPath){
       let scheduled = 0;
       answers.forEach((a,i)=>{ if(a !== null && a !== quiz.questions[i].correct){ recordMissedQuestion(id, i); scheduled++; } });
       if(scheduled) saveState();
@@ -17256,7 +17338,7 @@ function renderQuiz(id){
     app.innerHTML = `
       <section class="sec">
         <div class="quiz-result">
-          <div class="sec-eyebrow" data-reveal>${isFinal ? `<span class="track-eyebrow-ico">${cardIco('award')}</span>Final Exam` : `<span class="track-eyebrow-ico">${pathIco(path.id)}</span>Path ${path.n} Quiz`} results</div>
+          <div class="sec-eyebrow" data-reveal>${quizLabel} results</div>
           <div class="quiz-result-ring" data-reveal style="--i:1">
             <svg viewBox="0 0 150 150">
               <circle class="ring-track" cx="75" cy="75" r="${R}"/>
@@ -17264,17 +17346,18 @@ function renderQuiz(id){
             </svg>
             <div class="quiz-result-pct">${pct}%</div>
           </div>
-          <div class="quiz-result-msg" data-reveal style="--i:2">${passed ? (isFinal ? '🎉 You passed the Final Exam!' : '✅ Path quiz passed!') : 'Not quite — review below and try again'}</div>
+          <div class="quiz-result-msg" data-reveal style="--i:2">${passed ? (isFinal ? '🎉 You passed the Final Exam!' : isStage ? `✅ ${escapeHtml(quiz.stage.title)} cleared!` : '✅ Path quiz passed!') : 'Not quite — review below and try again'}</div>
           <p class="sec-lead" data-reveal style="--i:3">You scored ${score} out of ${total} (need ${quiz.passPct}% to pass).</p>
           <div class="hero-btns" data-reveal style="--i:4">
             <button class="btn-amber" id="retakeBtn" type="button">Retake quiz</button>
             ${isFinal
               ? (passed ? `<a class="btn-ghost" href="#/certificate">Get your certificate →</a>` : `<a class="btn-ghost" href="#/progress">Back to progress</a>`)
-              : `<a class="btn-ghost" href="#/lesson/${id}">Back to path</a>`}
+              : isStage ? `<a class="btn-ghost" href="#/course">Back to the course</a>`
+              : (passed && pathCertReady(id) ? `<a class="btn-ghost" href="#/certificate/${id}">Get your path certificate →</a>` : `<a class="btn-ghost" href="#/lesson/${id}">Back to path</a>`)}
           </div>
-          ${!isFinal && score < total ? `
+          ${isPath && score < total ? `
             <p class="tool-note" data-reveal style="--i:4">🔁 The ${total-score} question${total-score===1?'':'s'} you missed ${total-score===1?'has':'have'} been scheduled to come back — <a href="#/quiz/missed">review them here</a> once they're due.</p>` : ''}
-          ${!isFinal && pct === 100 && pathProgress(id).pct < 100 ? `
+          ${isPath && pct === 100 && pathProgress(id).pct < 100 ? `
             <div class="testout-box" data-reveal style="--i:4">
               <div class="testout-t">🎓 Perfect score — already know this path?</div>
               <p>You answered every question correctly. If you've worked with this material before, you can mark all ${pathProgress(id).total} lessons in <b>${escapeHtml(path.title)}</b> as complete and move on.</p>
@@ -17321,17 +17404,49 @@ function renderQuiz(id){
    <canvas> so it can be downloaded as a PNG, printed to PDF via the
    browser's native print dialog, and shared to LinkedIn.
    ============================================================ */
-function certId(name){
+function certId(name, seed){
   let h = 0;
-  const s = name + '|' + (STATE.finalQuiz ? STATE.finalQuiz.ts : '');
+  const s = name + '|' + (seed !== undefined ? seed : (STATE.finalQuiz ? STATE.finalQuiz.ts : ''));
   for(let i=0;i<s.length;i++){ h = ((h<<5)-h + s.charCodeAt(i))|0; }
   return 'KS-' + Math.abs(h).toString(36).toUpperCase().slice(0,6).padStart(6,'0');
+}
+
+/* What a certificate is for. The Final Exam certificate covers the whole
+   course; a path certificate covers one path whose lessons are all done
+   and whose quiz is passed. Everything that differs lives here. */
+function finalCertScope(){
+  const pct = STATE.finalQuiz ? STATE.finalQuiz.pct : 0;
+  return {
+    kind:'final', seed:STATE.finalQuiz ? STATE.finalQuiz.ts : '', slug:'',
+    canvasBody:`has successfully completed the KashSec Academy cybersecurity curriculum — ${PATHS.length} learning paths and ${totalSubLessons()} sub-lessons — and passed the Final Exam with a score of ${pct}%.`,
+    pdfBody:`has completed the KashSec Academy cybersecurity course — ${PATHS.length} learning paths and ` +
+      `${totalSubLessons()} sub-lessons spanning networking, Linux, cryptography, web and network ` +
+      `security, cloud, malware analysis, and governance — and passed the final exam.`,
+    stats:[[`${Object.keys(STATE.completed || {}).length}`,'lessons completed'],[`${PATHS.length}`,'paths'],[`${Object.keys(STATE.labsCompleted || {}).length}`,'labs solved']],
+    tweet:`I just completed the KashSec Academy cybersecurity course — free, self-paced, ${PATHS.length} paths and ${totalSubLessons()}+ lessons. 🎓🛡️`,
+    caption:`I just completed the KashSec Academy cybersecurity course — ${PATHS.length} paths and ${totalSubLessons()} lessons, capped off with the Final Exam. 🎓🛡️\n\nFree, self-paced, and open to anyone starting from zero: https://kashsec.com/\n\n#CyberSecurity #KashSecAcademy #LearningInPublic`
+  };
+}
+function pathCertReady(pathId){
+  const quiz = STATE.quizScores[pathId];
+  return pathProgress(pathId).pct >= 100 && !!(quiz && quiz.passed);
+}
+function pathCertScope(path){
+  const quiz = STATE.quizScores[path.id] || {pct:0, ts:''};
+  return {
+    kind:'path', seed:path.id + '|' + quiz.ts, slug:'-path-' + path.n,
+    canvasBody:`has completed Path ${path.n}: ${path.title} on KashSec Academy — all ${path.subs.length} lessons — and passed the path quiz with a score of ${quiz.pct}%.`,
+    pdfBody:`has completed Path ${path.n}: ${path.title} on KashSec Academy — all ${path.subs.length} lessons — and passed the path quiz.`,
+    stats:[[`${path.subs.length}`,'lessons completed'],[`${quiz.pct}%`,'quiz score'],[`Path ${path.n}`,'of ' + PATHS.length]],
+    tweet:`I just finished "${path.title}" on KashSec Academy — ${path.subs.length} lessons and the path quiz, free and self-paced. 🛡️`,
+    caption:`I just finished "${path.title}" on KashSec Academy: all ${path.subs.length} lessons plus the path quiz. 🛡️\n\nFree, self-paced cybersecurity learning for anyone starting from zero: https://kashsec.com/\n\n#CyberSecurity #KashSecAcademy #LearningInPublic`
+  };
 }
 
 const CERT_SIGNER_NAME = 'KashSec Academy';
 const CERT_SIGNER_TITLE = 'KashSec Academy';
 
-function drawCertificate(canvas, name){
+function drawCertificate(canvas, name, scope = finalCertScope()){
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
   const cx = W/2;
@@ -17436,8 +17551,7 @@ function drawCertificate(canvas, name){
   // Body text
   ctx.fillStyle = '#333c49';
   ctx.font = '400 21px Georgia, serif';
-  const total = totalSubLessons();
-  const bodyLines = wrapText(ctx, `has successfully completed the KashSec Academy cybersecurity curriculum — ${PATHS.length} learning paths and ${total} sub-lessons — and passed the Final Exam with a score of ${STATE.finalQuiz.pct}%.`,
+  const bodyLines = wrapText(ctx, scope.canvasBody,
     cx, nameBaseline+62, W-320, 30);
   const bodyBottom = nameBaseline + 62 + (bodyLines-1)*30;
 
@@ -17472,7 +17586,7 @@ function drawCertificate(canvas, name){
 
   // Cert ID footer
   ctx.textAlign = 'center'; ctx.fillStyle = '#A7ADBB'; ctx.font = '400 13px Menlo, Consolas, monospace';
-  ctx.fillText(`Personal completion record: ${certId(name)}  ·  No public verification`, cx, H-40);
+  ctx.fillText(`Personal completion record: ${certId(name, scope.seed)}  ·  No public verification`, cx, H-40);
 }
 
 /* Branded shareable progress card (dark, on-brand). Drawn on a 1000x525
@@ -17606,7 +17720,7 @@ const PDF_AMBER = [0.84, 0.60, 0.18];
 const PDF_TEAL  = [0.05, 0.55, 0.50];
 const PDF_RULE  = [0.83, 0.85, 0.88];
 
-function buildCertificatePdf(name){
+function buildCertificatePdf(name, scope = finalCertScope()){
   const doc = new KashPDF.Doc({size:'A4L'});   // landscape reads as a certificate
   const W = doc.width(), H = doc.height();
   const mid = W/2;
@@ -17626,20 +17740,9 @@ function buildCertificatePdf(name){
   doc.text(name || 'A KashSec learner', mid, 262, {size:26, bold:true, align:'center', color:PDF_INK});
   doc.line(mid-190, 278, mid+190, 278, PDF_RULE, 1);
 
-  doc.paragraph(
-    `has completed the KashSec Academy cybersecurity course — ${PATHS.length} learning paths and ` +
-    `${totalSubLessons()} sub-lessons spanning networking, Linux, cryptography, web and network ` +
-    `security, cloud, malware analysis, and governance — and passed the final exam.`,
-    mid, 312, 600, {size:12, align:'center', color:PDF_MUTED, leading:19});
+  doc.paragraph(scope.pdfBody, mid, 312, 600, {size:12, align:'center', color:PDF_MUTED, leading:19});
 
-  const done = Object.keys(STATE.completed || {}).length;
-  const labs = Object.keys(STATE.labsCompleted || {}).length;
-  const stats = [
-    [`${done}`, 'lessons completed'],
-    [`${PATHS.length}`, 'paths'],
-    [`${labs}`, 'labs solved'],
-  ];
-  stats.forEach((st, i) => {
+  scope.stats.forEach((st, i) => {
     const x = mid + (i - 1) * 150;
     doc.text(st[0], x, 408, {size:22, bold:true, align:'center', color:PDF_AMBER});
     doc.text(st[1], x, 426, {size:9, align:'center', color:PDF_MUTED});
@@ -17772,7 +17875,8 @@ function buildTranscriptPdf(name){
   return doc;
 }
 
-function renderCertificate(){
+function renderCertificate(pathId){
+  if(pathId) return renderPathCertificate(pathId);
   const passed = !!(STATE.finalQuiz && STATE.finalQuiz.passed);
 
   if(!passed){
@@ -17824,7 +17928,68 @@ function renderCertificate(){
   if(STATE.certName) paintCertOutput(STATE.certName);
 }
 
-function paintCertOutput(name){
+/* One certificate per path: every lesson finished and the path quiz passed. */
+function renderPathCertificate(pathId){
+  const path = findPath(pathId);
+  if(!path) return renderNotFound();
+  const prog = pathProgress(path.id);
+  const quiz = STATE.quizScores[path.id];
+  const hasQuiz = typeof QUIZZES !== 'undefined' && Object.hasOwn(QUIZZES, path.id);
+  const head = `<div class="sec-eyebrow" data-reveal><span class="track-eyebrow-ico">${pathIco(path.id)}</span>Path ${path.n} certificate</div>`;
+  if(!pathCertReady(path.id)){
+    const steps = [
+      {done: prog.pct >= 100, text:`Finish all ${prog.total} lessons`, detail:`${prog.done} of ${prog.total} done`, href:`#/lesson/${path.id}`, cta:'Go to the path'},
+      {done: !!(quiz && quiz.passed), text:'Pass the path quiz', detail: quiz ? `Best so far: ${quiz.pct}%` : 'Not taken yet', href:`#/quiz/${path.id}`, cta: quiz ? 'Retake the quiz' : 'Take the quiz', hide: !hasQuiz}
+    ].filter(st => !st.hide);
+    app.innerHTML = `
+      <section class="sec">
+        <div class="cert-wrap">
+          ${head}
+          <h1 class="cert-title" data-reveal style="--i:1">${escapeHtml(path.title)}</h1>
+          <div class="cert-locked" data-reveal style="--i:2">
+            <div class="lock-ico">${cardIco('lockKey')}</div>
+            <h2 class="cert-locked-title">Two steps to your certificate</h2>
+            <ol class="cert-steps">
+              ${steps.map(st => `<li class="${st.done ? 'is-done' : ''}">
+                <span class="cert-step-mark" aria-hidden="true">${st.done ? '✓' : ''}</span>
+                <span class="cert-step-text"><b>${st.text}</b><small>${st.done ? 'Done' : st.detail}</small></span>
+                ${st.done ? '' : `<a class="btn-ghost sm" href="${st.href}">${st.cta} →</a>`}
+              </li>`).join('')}
+            </ol>
+          </div>
+        </div>
+      </section>`;
+    setupReveal();
+    return;
+  }
+  app.innerHTML = `
+    <section class="sec">
+      <div class="cert-wrap">
+        ${head}
+        <h1 class="cert-title" data-reveal style="--i:1">You finished ${escapeHtml(path.title)}</h1>
+        <p class="sec-lead" data-reveal style="--i:2">Enter your name as you'd like it to appear, then generate your certificate to download or share.</p>
+        <form class="cert-form" id="certForm" data-reveal style="--i:3">
+          <input type="text" id="certNameInput" placeholder="Your full name" maxlength="60" value="${escapeHtml(STATE.certName)}" required aria-label="Your full name">
+          <button class="btn-amber" type="submit">Generate certificate</button>
+        </form>
+        <div id="certOutput"></div>
+      </div>
+    </section>`;
+  setupReveal();
+  const scope = pathCertScope(path);
+  document.getElementById('certForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = document.getElementById('certNameInput').value.trim();
+    if(!name) return;
+    STATE.certName = name;
+    saveState();
+    paintCertOutput(name, scope);
+    fireConfetti({count:120});
+  });
+  if(STATE.certName) paintCertOutput(STATE.certName, scope);
+}
+
+function paintCertOutput(name, scope = finalCertScope()){
   const out = document.getElementById('certOutput');
   out.innerHTML = `
     <div class="cert-canvas-wrap" data-reveal style="--i:4">
@@ -17839,12 +18004,12 @@ function paintCertOutput(name){
     </div>
   `;
   const canvas = document.getElementById('certCanvas');
-  drawCertificate(canvas, name);
+  drawCertificate(canvas, name, scope);
   setupReveal();
 
   document.getElementById('dlPngBtn').addEventListener('click', ()=>{
     const a = document.createElement('a');
-    a.download = `kashsec-certificate-${name.replace(/\s+/g,'-').toLowerCase()}.png`;
+    a.download = `kashsec-certificate${scope.slug}-${name.replace(/\s+/g,'-').toLowerCase()}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
   });
@@ -17866,7 +18031,7 @@ function paintCertOutput(name){
         .replace(/[\u0300-\u036f]/g,'')      // strip combining accents
         .replace(/[^A-Za-z0-9]+/g,'-')
         .replace(/^-+|-+$/g,'').toLowerCase() || 'learner';
-      buildCertificatePdf(name).save(`kashsec-certificate-${slug}.pdf`);
+      buildCertificatePdf(name, scope).save(`kashsec-certificate${scope.slug}-${slug}.pdf`);
     }catch(err){
       alert('Could not build the PDF. The PNG download above still works.');
     }finally{
@@ -17881,12 +18046,12 @@ function paintCertOutput(name){
 
   document.getElementById('twitterBtn').addEventListener('click', ()=>{
     const url = encodeURIComponent(location.href.split('#')[0]);
-    const text = encodeURIComponent(`I just completed the KashSec Academy cybersecurity course — free, self-paced, ${PATHS.length} paths and ${totalSubLessons()}+ lessons. 🎓🛡️`);
+    const text = encodeURIComponent(scope.tweet);
     window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank', 'noopener,noreferrer,width=600,height=600');
   });
 
   document.getElementById('copyCaptionBtn').addEventListener('click', async ()=>{
-    const caption = `I just completed the KashSec Academy cybersecurity course — ${PATHS.length} paths and ${totalSubLessons()} lessons, capped off with the Final Exam. 🎓🛡️\n\nFree, self-paced, and open to anyone starting from zero: https://kashsec.com/\n\n#CyberSecurity #KashSecAcademy #LearningInPublic`;
+    const caption = scope.caption;
     try{
       await navigator.clipboard.writeText(caption);
       const btn = document.getElementById('copyCaptionBtn');
@@ -18976,6 +19141,9 @@ function renderProgressHub(){
     .filter(Boolean);
 
   const continueCtx = STATE.lastVisited ? findSubContext(STATE.lastVisited.pathId, STATE.lastVisited.subId) : null;
+  // Nothing finished yet: lead with how to start instead of a page of zeros.
+  const isFresh = !overall.done && !Object.keys(STATE.labsCompleted || {}).length
+    && !Object.keys(STATE.quizScores || {}).length && !Object.keys(STATE.playgroundCompleted || {}).length;
 
   app.innerHTML = `
     <section class="sec">
@@ -18984,6 +19152,16 @@ function renderProgressHub(){
         <h1>Track everything in one place</h1>
         <p class="sec-lead">Progress, bookmarks, notes, achievements, and your certificate — all saved locally in this browser.</p>
       </div>
+      ${isFresh ? `
+      <div class="hub-welcome" id="hubWelcome" data-reveal>
+        <h2>Nothing here yet, and that's fine</h2>
+        <p>Finish one thing and this page starts filling up: your streak, lessons, labs and badges. Pick any of these to begin.</p>
+        <div class="hub-welcome-grid">
+          <a class="hub-welcome-card" href="#/lesson/00-fresher-basics/what-is-a-computer"><span class="hub-welcome-ico" aria-hidden="true">${cardIco('doc')}</span><b>Read lesson 1</b><small>What is a computer, really? About 7 minutes.</small></a>
+          <a class="hub-welcome-card" href="#/start"><span class="hub-welcome-ico" aria-hidden="true">${cardIco('calendar')}</span><b>Follow the first-week plan</b><small>Seven short days, a lesson and an activity each.</small></a>
+          <a class="hub-welcome-card" href="#/labs/terminal"><span class="hub-welcome-ico" aria-hidden="true">${cardIco('monitor')}</span><b>Try a lab</b><small>A safe Linux terminal right in your browser.</small></a>
+        </div>
+      </div>` : ''}
       ${studyPlannerEntryHtml()}
       ${investigationEntryHtml()}
       <p class="pg-course-link"><a href="#/start">${STATE.learningGuide.updatedAt?'Return to my saved starting route':'Find a starting point that fits me'} →</a></p>
@@ -19049,10 +19227,10 @@ function renderProgressHub(){
       </div>`;
       })()}
 
-      <div class="hub-section" data-reveal style="--i:2">
+      ${isFresh ? '' : `<div class="hub-section" data-reveal style="--i:2">
         <div class="hub-section-head"><h2 class="hub-h">${hubIco('calendar')}Activity</h2></div>
         ${heatmapHtml()}
-      </div>
+      </div>`}
 
       <div class="hub-section" data-reveal style="--i:2">
         <div class="hub-section-head"><h2 class="hub-h">${hubIco('compass')}Learning Playground</h2></div>
@@ -19065,7 +19243,7 @@ function renderProgressHub(){
         ${t}
       </div>` : ''; })()}
 
-      <div class="hub-section" data-reveal style="--i:2">
+      ${isFresh ? '' : `<div class="hub-section" data-reveal style="--i:2">
         <div class="hub-section-head" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
           <h2 class="hub-h">${hubIco('send')}Share your progress</h2>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
@@ -19074,12 +19252,27 @@ function renderProgressHub(){
           </div>
         </div>
         <div class="share-card-wrap"><canvas id="shareCard" width="1000" height="525" aria-label="Your progress card"></canvas></div>
+      </div>`}
+
+      <div class="hub-section" data-reveal style="--i:3">
+        <div class="hub-section-head"><h2 class="hub-h">${hubIco('flag')}Stage checks</h2></div>
+        <div class="stage-badges">
+          ${COURSE_STAGES.map(st=>{ const r = STATE.stageChecks[st.tier]; const ok = !!(r && r.passed);
+            return `<a class="stage-badge${ok ? ' is-passed' : ''}" href="#/quiz/stage-${st.tier}" data-stage-badge="${st.tier}">
+              <span class="stage-badge-step" aria-hidden="true">${ok ? '✓' : st.step}</span>
+              <span><b>${st.title}</b><small>${ok ? `Passed · ${r.pct}%` : r ? `Last try ${r.pct}%` : 'Not taken yet'}</small></span>
+            </a>`; }).join('')}
+        </div>
       </div>
 
       <div class="hub-section" data-reveal style="--i:3">
         <div class="hub-section-head">
-          <h2 class="hub-h">${hubIco('scroll')}Certificate</h2>
+          <h2 class="hub-h">${hubIco('scroll')}Certificates</h2>
         </div>
+        ${PATHS.filter(p=>pathCertReady(p.id)).map(p=>`<a class="hub-list-item" href="#/certificate/${p.id}" data-path-cert="${p.id}">
+          <div><div class="hli-t">Path ${p.n}: ${escapeHtml(p.title)}</div><div class="hli-d">All lessons done and quiz passed (${STATE.quizScores[p.id].pct}%)</div></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>`).join('')}
         ${STATE.finalQuiz && STATE.finalQuiz.passed
           ? `<div class="hub-list-item" style="cursor:default"><div><div class="hli-t">Final Exam passed — ${STATE.finalQuiz.pct}%</div><div class="hli-d">Your certificate is ready</div></div><a class="btn-amber sm" href="#/certificate">View certificate →</a></div>`
           : `<div class="hub-list-item" style="cursor:default"><div><div class="hli-t">Not yet unlocked</div><div class="hli-d">Pass the Final Exam to earn your certificate</div></div><a class="btn-ghost sm" href="#/quiz/final">Take Final Exam →</a></div>`}

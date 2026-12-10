@@ -3534,6 +3534,67 @@ main#app{min-height:calc(100vh - var(--nav-height,66px))}
   .path-group-count{display:none}
 }
 
+/* Stage check row under each course stage */
+.stage-check{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 18px;border:1px dashed var(--line);border-radius:14px;background:var(--surface, transparent)}
+.stage-check-ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb, var(--teal-2, #14b8a6) 14%, transparent);color:var(--teal-2, #14b8a6)}
+.stage-check-ico svg{width:18px;height:18px}
+.stage-check-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.stage-check-text small{color:var(--muted);font-size:.88rem}
+.stage-check.is-passed{border-style:solid;border-color:color-mix(in srgb, var(--teal-2, #14b8a6) 45%, transparent)}
+@media (max-width:600px){.stage-check{flex-wrap:wrap}.stage-check > a{width:100%;text-align:center;justify-content:center}}
+
+/* Path certificate: what is left to do */
+.cert-steps{list-style:none;margin:1.2rem auto 0;padding:0;max-width:34rem;display:flex;flex-direction:column;gap:10px;text-align:left}
+.cert-steps li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.cert-step-mark{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-weight:800;font-size:.85rem}
+.cert-steps li.is-done .cert-step-mark{background:var(--teal-2, #14b8a6);border-color:var(--teal-2, #14b8a6);color:#fff}
+.cert-step-text{flex:1;display:flex;flex-direction:column;gap:2px}
+.cert-step-text small{color:var(--muted)}
+@media (max-width:600px){.cert-steps li{flex-wrap:wrap}.cert-steps li > a{width:100%;text-align:center}}
+.stage-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.stage-badge{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
+.stage-badge:hover{border-color:var(--teal-2)}
+.stage-badge > span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stage-badge small{color:var(--muted);font-size:.82rem}
+.stage-badge-step{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);font-weight:800}
+.stage-badge.is-passed .stage-badge-step{background:var(--grad-brand);border-color:transparent;color:#fff}
+/* Start here: first-week plan */
+.sg-week{margin:2.2rem 0 1.4rem;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.sg-week-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}
+.sg-week-head h2{margin:.2rem 0 .3rem}
+.sg-week-head p{margin:0;color:var(--muted);max-width:40rem}
+.sg-week-count{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:86px;height:86px;border-radius:50%;border:3px solid var(--line);text-align:center}
+.sg-week-count strong{font-size:1.5rem;line-height:1}
+.sg-week-count span{font-size:.72rem;color:var(--muted)}
+.sg-week-days{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sg-day{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg2, transparent)}
+.sg-day.is-today{border-color:var(--amber, #E39A2E);box-shadow:0 0 0 3px color-mix(in srgb, var(--amber, #E39A2E) 18%, transparent)}
+.sg-day.is-done{border-color:color-mix(in srgb, var(--teal-2) 45%, transparent)}
+.sg-day-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sg-day-n{font-family:var(--mono, monospace);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-2)}
+.sg-day-flag{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb, var(--amber, #E39A2E) 18%, transparent);color:var(--amber-ink, inherit)}
+.sg-day h3{margin:.45rem 0 .5rem;font-size:1rem}
+.sg-day ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sg-day ul a{display:flex;flex-direction:column;gap:1px;font-size:.88rem;color:inherit;text-decoration:none}
+.sg-day ul a:hover{color:var(--teal-2)}
+.sg-day ul li.is-done a{opacity:.7}
+.sg-day-kind{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+@media (max-width:600px){.sg-week{padding:18px}.sg-week-count{width:64px;height:64px}.sg-week-count strong{font-size:1.15rem}}
+.sg-week-jump{margin:.9rem 0 0}
+/* Tools page groups reuse the stage headers with an icon instead of a number */
+.tool-group-ico svg{width:20px;height:20px}
+
+/* My Progress before anything is finished */
+.hub-welcome{margin:0 0 1.6rem;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.hub-welcome h2{margin:0 0 .35rem;font-size:1.25rem}
+.hub-welcome > p{margin:0 0 1rem;color:var(--muted)}
+.hub-welcome-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.hub-welcome-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;transition:border-color .2s, transform .2s}
+.hub-welcome-card:hover{border-color:var(--teal-2);transform:translateY(-2px)}
+.hub-welcome-card small{color:var(--muted)}
+.hub-welcome-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;margin-bottom:6px;background:color-mix(in srgb, var(--teal-2) 14%, transparent);color:var(--teal-2)}
+.hub-welcome-ico svg{width:19px;height:19px}
+@media (prefers-reduced-motion: reduce){.hub-welcome-card{transition:none}.hub-welcome-card:hover{transform:none}}
 /* Beginner choice labs: a fake address bar above each case */
 .cl-url{display:flex;align-items:center;gap:8px;margin:.4rem 0 .6rem;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2, var(--surface));font-size:.88rem;overflow-wrap:anywhere}
 .cl-url code{background:none;padding:0;font-size:inherit;word-break:break-all}
