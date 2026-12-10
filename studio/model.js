@@ -3180,8 +3180,8 @@ export function pageCopies() {
     {
       file: 'start/index.html',
       path: '/start/',
-      title: 'Start here · KashSec Academy',
-      description: 'Three questions, then a route made from lessons and labs that already exist. Beginners are not sent to an expert lab.',
+      title: 'Learn cybersecurity from zero: where to start · KashSec',
+      description: 'New to cybersecurity? Answer three questions and get a short route of beginner lessons and hands-on labs. Free, no account, and nothing too advanced to start.',
       heading: 'Start here',
       body: '<p>The start page asks where you are and what you want to explore. You can also add a goal and a time. A complete beginner is sent to an existing lesson, not an expert lab. Choices stay in this browser.</p><p>Goals you can add: not sure, pentest, SOC, AppSec, cloud, AI security, a certification, or GRC.</p><p><a href="/lesson/10-fundamentals/cia-triad.html">Read the CIA lesson</a> · <a href="/lesson/00-fresher-basics/">Computer basics</a></p>'
     }
