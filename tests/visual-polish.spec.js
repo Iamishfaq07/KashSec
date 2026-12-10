@@ -28,6 +28,8 @@ try {
   check((await page.textContent('#ringTxt')).trim() === '0%', 'header progress ring shows 0% for a new learner');
   const feature = await page.locator('.feature-card').first().evaluate(el => [getComputedStyle(el).borderTopWidth, el.hasAttribute('data-spotlight')]);
   check(feature[0] === '0px' && feature[1] === false, `home reasons are a plain list, not hover cards (${feature})`);
+  const route = page.locator('.career-card .career-route').first();
+  check(await route.locator('li a').count() >= 2 && !/^\d+$/.test((await route.locator('li a').first().innerText()).trim()), 'home career cards name the paths in their route, not bare numbers');
   const footCols = await page.locator('.foot-cols > div').evaluateAll(cols => cols.map(c => c.querySelectorAll('a').length));
   check(footCols.length === 4 && Math.max(...footCols) - Math.min(...footCols) <= 3, `footer link columns are balanced (${footCols})`);
 
