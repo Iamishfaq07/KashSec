@@ -2,7 +2,7 @@
 
 Cybersecurity takes practice. You do not need to understand everything on the first try. Start with one short lesson, try one example, and come back to it later.
 
-:::tip START SMALL
+:::tip Start small
 Set aside 15–30 minutes. Read one section, try its example in a safe lab, and write down what you learned. A small routine is easier to keep.
 :::
 
@@ -55,7 +55,7 @@ Use this routine:
 
 You may see a “learning pyramid” that claims people remember fixed percentages of what they read, hear, or do. Those percentages are not a reliable measure of learning. Results depend on the task, prior knowledge, practice, and how understanding is tested. You do not need those numbers to plan useful practice.
 
-:::tip CHECK YOUR UNDERSTANDING
+:::tip Check your understanding
 Explain the idea to a friend, or write a few sentences in your lesson notes. If you get stuck, return to that section and try a smaller example. Needing another attempt is normal.
 :::
 
@@ -89,7 +89,7 @@ Some concrete "stuck" strategies that pros use:
 5. **Take a break and come back.** Fresh eyes catch what tired ones miss.
 6. **Ask for help — but well.** "It doesn't work" is a bad question. "I ran X, expected Y, got Z, error message was W, tried A/B/C" is a great one.
 
-:::note THE RUBBER DUCK
+:::note The rubber duck
 Explaining your problem out loud to a rubber duck (or any inanimate object) works so well that "rubber duck debugging" is a real professional practice. Try it before asking a human.
 :::
 

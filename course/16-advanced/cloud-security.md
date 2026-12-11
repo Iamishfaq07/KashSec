@@ -150,7 +150,7 @@ If you have (or create) a free-tier AWS/Azure/GCP account for learning purposes:
 4. If you're using IMDSv1-compatible instances, research how to enforce IMDSv2 specifically.
 5. Search your own code repositories (even personal projects) for accidentally hardcoded credentials — this is a genuinely valuable habit-building exercise regardless of cloud provider.
 
-:::danger FREE-TIER ACCOUNTS AND COST AWARENESS
+:::danger Free-tier accounts and cost awareness
 Cloud free tiers have usage limits — always monitor your usage and set up billing alerts to avoid unexpected charges while experimenting. Never scan or test cloud infrastructure you don't own or have explicit authorization for, exactly as established throughout this entire course.
 :::
 

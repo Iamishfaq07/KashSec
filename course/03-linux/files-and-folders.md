@@ -67,7 +67,7 @@ rm -r folder            # delete a folder and everything in it
 rm -rf folder           # forceful. Genuinely dangerous. Read on.
 ```
 
-:::danger THE MOST FEARED COMMAND
+:::danger The most feared command
 `rm -rf /` (or `rm -rf ~`) will happily delete everything you have. There is no undo in Linux. Modern shells warn on `/`, but not always on subfolders or scripts using variables that resolve to empty strings.
 
 **Habit:** double-check the target before running `rm -r`, and never run destructive commands as root without pausing.

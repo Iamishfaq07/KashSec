@@ -43,7 +43,7 @@ flowchart TD
 
 Here's the reassuring part: you do **not** need to wipe your laptop and switch to Linux. In the next module you'll run Linux *inside* your existing Windows or Mac, in a window, using virtualization. You keep everything you have and gain a safe Linux playground on top. Best of both worlds.
 
-:::tip WHICH DISTRO SHOULD I USE FOR SECURITY?
+:::tip Which distro should I use for security?
 As a beginner: **Kali Linux** in a VM. Later, some prefer **Parrot** or a custom **Ubuntu** with tools they install themselves. There's no wrong answer — Kali is the friendliest starting point.
 :::
 

@@ -73,7 +73,7 @@ A small set of "well-known" ports are used again and again for the same jobs, ev
 
 You don't need to memorise the whole table — but **`22`, `80`, `443`, and `53`** should become second nature.
 
-:::tip HOW PORTS ARE CATEGORISED
+:::tip How ports are categorised
 Ports 0–1023 are **well-known ports** (assigned by IANA). 1024–49151 are **registered ports**. 49152–65535 are **dynamic/private** ports used for short-lived client-side connections. The service you're scanning nearly always lives in the first range.
 :::
 
@@ -134,7 +134,7 @@ Without looking back, write down what these ports are for:
 
 Then scroll up and check yourself. Repeat until you can do all five instantly — these five come up constantly.
 
-:::lab BONUS: SEE OPEN PORTS ON YOUR OWN MACHINE
+:::lab Bonus: see open ports on your own machine
 On Linux/Mac, run `ss -tulnp` (or `netstat -tulnp` on older systems).
 On Windows, run `netstat -ano`.
 You'll see every port currently *listening* on your own computer. Notice how many services are quietly running — even a fresh laptop usually has several.

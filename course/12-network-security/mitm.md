@@ -105,7 +105,7 @@ You've actually already done this in Path 11.2 — Burp Suite **is** a deliberat
 
 That contrast — trusted vs. untrusted proxy certificate — is the entire mechanism by which HTTPS defeats real-world MITM attacks, made directly visible using a tool you already know how to use.
 
-:::danger AUTHORIZATION REQUIRED
+:::danger Authorization required
 ARP spoofing and MITM techniques against real networks and devices you don't own or lack explicit written authorization for are illegal, exactly as established throughout Path 01 and reinforced in the previous Wi-Fi lesson. Only practise ARP spoofing techniques within your own isolated lab network (Path 03.7's Host-only setup), never against production networks, public Wi-Fi, or any device you don't have clear written authorization to test.
 :::
 
