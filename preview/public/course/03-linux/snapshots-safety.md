@@ -45,7 +45,7 @@ In VirtualBox Manager: select the VM → **Snapshots** panel (top right) → **T
 
 To restore: select a snapshot → **Restore**. You'll lose changes since that snapshot — that's exactly the point.
 
-:::tip NAMING CONVENTION
+:::tip Naming convention
 Use `date-purpose` style names, e.g. `2026-01-15_before-msf-lab`. Future-you will thank present-you when there are 20 snapshots to sort through.
 :::
 
@@ -125,7 +125,7 @@ A few practical habits that save real frustration later: **name snapshots descri
 4. **Don't share folders between host and a testing VM** unless you must.
 5. **Reset target VMs regularly** — they get progressively "dirty" as you attack them.
 
-:::danger DELIBERATELY VULNERABLE VMS ARE ACTUALLY VULNERABLE
+:::danger Deliberately vulnerable VMs are actually vulnerable
 Metasploitable, DVWA, and the like are real machines with real, exploitable flaws. If they touch the internet, they will be attacked by random scanners within minutes and become someone else's foothold. Always keep them on Host-only or Internal.
 :::
 

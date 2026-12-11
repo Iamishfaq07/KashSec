@@ -145,7 +145,7 @@ Modern ORMs (Object-Relational Mappers) use parameterised queries under the hood
 - **WAF (Web Application Firewall)** — can catch and block many common SQLi patterns, though sophisticated attackers routinely find bypasses (never rely on WAF alone).
 - **ORMs used correctly** — but beware of "raw query" escape hatches many ORMs still offer, which reintroduce the exact same risk if used carelessly.
 
-:::danger EVEN "SAFE" ORMS CAN BE MISUSED
+:::danger Even "safe" ORMs can be misused
 ```python
 # Still vulnerable, even using an ORM's raw query feature:
 User.objects.raw(f"SELECT * FROM users WHERE username = '{username}'")

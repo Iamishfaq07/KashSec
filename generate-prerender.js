@@ -128,7 +128,7 @@ const ACTION_PLACEHOLDER = '<div class="reader-actions" data-static-placeholder 
 function staticLessonReader(p, s, lastmod, minutes) {
   const idx = p.subs.findIndex(x => x.id === s.id);
   const updated = /^\d{4}-\d{2}-\d{2}$/.test(lastmod || '')
-    ? ` &nbsp;·&nbsp; <time datetime="${lastmod}">Updated ${new Date(lastmod + 'T00:00:00Z').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'})}</time>` : '';
+    ? `<time datetime="${lastmod}">Updated ${new Date(lastmod + 'T00:00:00Z').toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'})}</time>` : '';
   const practice = LESSON_PRACTICE.some(item => item.lessons.includes(`${p.id}/${s.id}`));
   return article => `  <div class="reader-wrap static-lesson">
     <aside class="sidebar" aria-label="Lessons in this path">
@@ -138,7 +138,7 @@ function staticLessonReader(p, s, lastmod, minutes) {
     </aside>
     <div class="reader">
       <div class="reader-nav-top">
-        <div class="reader-crumb"><a href="/lesson/${p.id}/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path ${p.n}: ${escapeAttr(p.title)}</a> &nbsp;·&nbsp; Sub-lesson ${p.n}.${s.n}${updated} &nbsp;·&nbsp; <span class="read-time">⏱ ~${minutes} min read</span></div>
+        <div class="reader-crumb"><a href="/lesson/${p.id}/"><span class="crumb-ico"><svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>Path ${Number(p.n)}: ${escapeAttr(p.title)}</a>${updated}<span class="read-time">About ${minutes} min read</span></div>
         ${ACTION_PLACEHOLDER}
       </div>
       <div class="lesson-track" aria-hidden="true">

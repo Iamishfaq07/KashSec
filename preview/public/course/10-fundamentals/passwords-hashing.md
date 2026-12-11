@@ -83,7 +83,7 @@ Because the salt is different for every user, an attacker can't use one precompu
 
 **Good news:** bcrypt, scrypt, and argon2 all handle salting **automatically** — you never manually manage it. This is one of many reasons to use a battle-tested library instead of writing your own crypto.
 
-:::danger NEVER ROLL YOUR OWN CRYPTO
+:::danger Never roll your own crypto
 This phrase gets repeated constantly in security for good reason. Cryptography is full of subtle mistakes invisible to non-experts. Always use well-reviewed, standard libraries (bcrypt, argon2, or your language's blessed crypto library) — never invent your own hashing scheme "just to be different."
 :::
 

@@ -76,7 +76,7 @@ This is enormously useful for understanding **unencrypted** protocols — HTTP, 
 
 If you capture traffic to an HTTP (not HTTPS) login form, or a plain FTP login, you will see the **actual username and password in cleartext**, sitting right there in the packet bytes. This single exercise makes Path 02's "why TLS/HTTPS matters" lesson concrete in a way no explanation ever fully achieves — seeing a real password sitting unencrypted in a packet capture is a formative moment for most security learners.
 
-:::danger ONLY CAPTURE YOUR OWN TRAFFIC
+:::danger Only capture your own traffic
 Capturing traffic on a network you don't own or lack authorization to monitor is illegal in most places — exactly the legal boundary from Path 01. Always practise on your own lab traffic, your own home network, or explicitly-provided training captures (like the sample `.pcap` files linked below).
 :::
 

@@ -41,7 +41,7 @@ Recognising that an incident is actually occurring — often via the SIEM alerts
 
 ### The forensic principle: preserve, then analyse — never the reverse
 
-:::danger THE CARDINAL RULE OF DIGITAL FORENSICS
+:::danger The cardinal rule of digital forensics
 Never analyse original evidence directly — always work from a **verified forensic copy**, preserving the original completely untouched. Investigating directly on a live, compromised system risks altering timestamps, overwriting deleted-but-recoverable data, or destroying evidence needed for legal proceedings.
 :::
 

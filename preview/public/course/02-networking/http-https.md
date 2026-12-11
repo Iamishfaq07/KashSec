@@ -6,7 +6,7 @@ This is the protocol you'll spend the most time with, because most modern hackin
 
 HTTP is a simple back-and-forth. Your browser sends a **request** ("please give me this page"), and the server sends back a **response** (the page).
 
-:::tip THE TWO WORDS TO REMEMBER FOREVER
+:::tip The two words to remember forever
 **Request** and **response.** Almost all web hacking is crafting clever requests and studying the responses. Burn these two words into memory.
 :::
 
@@ -65,7 +65,7 @@ You'll watch these constantly during testing:
 | **4xx** | ❌ Your error | **400 Bad Request**, **401 Unauthorized**, **403 Forbidden**, **404 Not Found**, **429 Too Many Requests** |
 | **5xx** | 💥 Server error | **500 Internal Server Error**, 502 Bad Gateway, 503 Service Unavailable |
 
-:::tip 5XX = YOU TOUCHED SOMETHING
+:::tip 5xx = you touched something
 When you see a 500 during testing, it often means the server crashed on your input — a big hint that a bug might live there. 403 says "you're not allowed" (interesting: it means something IS there). 404 usually means "not there at all."
 :::
 
@@ -120,7 +120,7 @@ Plain HTTP sends everything in **plain text**. Remember packets travel shared ro
 
 When you connect over HTTPS, the browser and server perform a **TLS handshake** first: the server presents a **certificate** proving its identity (signed by a trusted Certificate Authority), they agree on a session key, and then all future traffic is encrypted with that key. If the certificate is missing, expired, or from an untrusted CA — the browser shows a scary red warning.
 
-:::danger NEVER CLICK THROUGH CERTIFICATE WARNINGS
+:::danger Never click through certificate warnings
 On a real site, a certificate warning often means someone is trying to intercept your connection (a **man-in-the-middle** attack). Don't click "proceed anyway" on sites where you'll enter passwords or personal data.
 :::
 

@@ -215,7 +215,7 @@ print(f"\nSummary: {len(open_ports)} open ports: {open_ports}")
 
 Notice you already have the shape of a real security tool — a loop, a network operation, exception handling, and a summary. You'll add features throughout Path 04.
 
-:::danger LEGALITY REMINDER
+:::danger Legality reminder
 `127.0.0.1` is your own machine, so this is fine. Scanning any other IP, even briefly, without permission is illegal — see Path 01 lesson 4. Use `scanme.nmap.org` if you want to try against something not yours.
 :::
 

@@ -2,7 +2,7 @@
 
 Time to build your lab. VirtualBox is a free, cross-platform hypervisor from Oracle — the friendliest starting point.
 
-:::warn CHECK VIRTUALIZATION FIRST
+:::warn Check virtualization first
 Before installing, confirm hardware virtualization is enabled in your BIOS/UEFI. On Windows, open Task Manager → Performance → CPU, and look at the bottom for "Virtualization: Enabled." If it says Disabled, you'll need to reboot into BIOS and turn on **Intel VT-x** (Intel) or **AMD-V / SVM** (AMD). Search "how to enable virtualization [your laptop model]" — every model is a bit different.
 :::
 
@@ -16,7 +16,7 @@ Go to [virtualbox.org/wiki/Downloads](https://www.virtualbox.org/wiki/Downloads)
 
 Also download the **Extension Pack** on the same page. It adds USB support and a few niceties.
 
-:::note APPLE SILICON MACS
+:::note Apple Silicon Macs
 VirtualBox on M1/M2/M3 Macs is currently developer-preview and can be flaky. If you're on Apple Silicon, use **UTM** ([mac.getutm.app](https://mac.getutm.app/)) or **VMware Fusion Player** instead. The rest of this path applies the same way.
 :::
 
@@ -95,7 +95,7 @@ If your computed hash doesn't match the one published on virtualbox.org, don't i
 | Kernel driver won't load (Linux) | Secure Boot or missing headers | `sudo apt install linux-headers-$(uname -r)` and disable Secure Boot |
 | Slow VM performance | Not enough RAM assigned or 3D acceleration off | Give VM 4 GB+, enable 3D acceleration |
 
-:::tip WSL2 AND VIRTUALBOX
+:::tip WSL2 and VirtualBox
 On Windows, if you use WSL2 or Docker Desktop, they both use Hyper-V and can clash with VirtualBox. VirtualBox 7 mostly plays nicely but if you hit issues, disable Hyper-V or use VMware Workstation Player instead.
 :::
 

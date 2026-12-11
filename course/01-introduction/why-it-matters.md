@@ -2,7 +2,7 @@
 
 Most beginners quietly believe *"I'm too small to be a target"*, and that single belief is what gets them hacked. This lesson dismantles it, then shows you the two big rewards of learning this subject.
 
-:::tip THE MINDSET SHIFT
+:::tip The mindset shift
 By the end of this lesson you should be able to explain to a family member *why* automated attacks target everyone, not just the "important" people.
 :::
 
@@ -46,7 +46,7 @@ An attacker writes a program **once**, then points it at *millions* of people or
 </svg>
 ~~~
 
-:::warn THE MINDSET SHIFT EVERY BEGINNER NEEDS
+:::warn The mindset shift every beginner needs
 You are **not too small to be attacked**. Automation makes *everyone* a target, all the time. "I'm not important enough" is not protection — it's a comforting myth.
 :::
 
@@ -60,7 +60,7 @@ A fake email or text that looks like it's from your bank, a courier, or a social
 ### 2. Password reuse (credential stuffing)
 You used the same simple password on ten sites. One of those sites gets breached and leaks it. Attackers then try that password on your email, your bank, your shopping accounts — and it works, because you reused it. This is called **credential stuffing**, and it's devastatingly effective.
 
-:::note NUMBER TO REMEMBER
+:::note Number to remember
 Reports like [Verizon's Data Breach Investigations Report](https://www.verizon.com/business/resources/reports/dbir/) consistently show that **stolen credentials are involved in a huge share of confirmed breaches every year** — often the single largest cause.
 :::
 
@@ -126,7 +126,7 @@ There is a genuine, worldwide **shortage of skilled security people**. Reports f
 
 Security roles also span a genuinely wide range of day-to-day work, not just one narrow job description: some people spend their days finding vulnerabilities before attackers do (offensive security — Path 14, Path 15), others defend live systems and investigate incidents as they happen (defensive security — Path 12, Path 16), and others focus on policy, compliance, and risk management for entire organizations. Path 01's next lesson walks through these roles in detail, so you can start forming a sense of which direction genuinely interests you.
 
-:::tip THIS IS BOTH A HOBBY AND A CAREER FOUNDATION
+:::tip This is both a hobby and a career foundation
 Every single skill you learn here is a skill an employer will pay for. You are not just learning to protect yourself — you're laying the first bricks of a serious career.
 :::
 

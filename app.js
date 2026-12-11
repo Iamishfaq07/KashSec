@@ -7797,9 +7797,8 @@ async function renderSubLesson(pathId, subId){
       <div class="reader">
         <div class="reader-nav-top">
           <div class="reader-crumb">
-            <a href="#/lesson/${ctx.path.id}"><span class="crumb-ico">${pathIco(ctx.path.id)}</span>Path ${ctx.path.n}: ${ctx.path.title}</a>
-            &nbsp;·&nbsp; Sub-lesson ${ctx.path.n}.${ctx.sub.n}
-            ${updatedOn ? `&nbsp;·&nbsp; <time datetime="${updatedOn}" title="Date the lesson content last changed; this is not an editorial review date">Updated ${new Date(updatedOn+'T00:00:00Z').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>` : ''}${staticReadTime ? ` &nbsp;·&nbsp; <span class="read-time">${escapeHtml(staticReadTime)}</span>` : ''}
+            <a href="#/lesson/${ctx.path.id}"><span class="crumb-ico">${pathIco(ctx.path.id)}</span>Path ${Number(ctx.path.n)}: ${ctx.path.title}</a>
+            ${updatedOn ? `<time datetime="${updatedOn}" title="Date the lesson content last changed; this is not an editorial review date">Updated ${new Date(updatedOn+'T00:00:00Z').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>` : ''}${staticReadTime ? `<span class="read-time">${escapeHtml(staticReadTime)}</span>` : ''}
           </div>
           <div class="reader-actions">
             <button class="icon-btn ${isBookmarked(pathId,subId)?'active':''}" id="bookmarkBtn" type="button" aria-label="Bookmark this lesson" aria-pressed="${isBookmarked(pathId,subId)}">
@@ -8120,8 +8119,8 @@ async function renderSubLesson(pathId, subId){
       const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
       const crumb = document.querySelector('.reader-crumb');
       const readTime = crumb?.querySelector('.read-time');
-      if(readTime) readTime.textContent = `⏱ ~${mins} min read`;
-      else if(crumb) crumb.insertAdjacentHTML('beforeend', ` &nbsp;·&nbsp; <span class="read-time">⏱ ~${mins} min read</span>`);
+      if(readTime) readTime.textContent = `About ${mins} min read`;
+      else if(crumb) crumb.insertAdjacentHTML('beforeend', `<span class="read-time">About ${mins} min read</span>`);
       buildLessonToc(contentEl);
       enhanceCodeBlocks(contentEl);
       enhanceKeyTerms(contentEl,ctx);
@@ -8314,7 +8313,8 @@ function enrichMarkdown(md){
     // ":::warning" was used in a handful of lessons but only ":::warn" was
     // styled, so those warnings rendered as plain unboxed text.
     if(kind === 'warning') kind = 'warn';
-    const label = (title || defaultLabel(kind)).toUpperCase();
+    const rawLabel = String(title || defaultLabel(kind));
+    const label = rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1);
     const ico = CALLOUT_ICON[kind] ? `<svg class="ct-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CALLOUT_ICON[kind]}</svg>` : '';
     return `<div class="callout ${kind}"><span class="ct-tag">${ico}${label}</span><div class="ct-body">${bodyHtml}</div></div>`;
   });
@@ -9211,10 +9211,23 @@ function linkKeyTermsInText(contentEl){
       btn.dataset.def = pattern.def;
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-label', `${word.nodeValue}: show definition`);
-      word.replaceWith(btn);
+      // A button is an atomic inline box, so a line could break between it
+      // and the punctuation that follows ("network" / "."). Keep them
+      // together in a no-wrap span.
+      const punct = /^[.,;:!?)\]"'’”]+/.exec(rest.nodeValue);
+      if(punct){
+        const after = rest.splitText(punct[0].length);
+        const keep = document.createElement('span');
+        keep.className = 'term-tip-wrap';
+        word.replaceWith(keep);
+        keep.append(btn, rest);
+        text = after;
+      } else {
+        word.replaceWith(btn);
+        text = rest;
+      }
       used.add(pattern.term);
       made++;
-      text = rest;
     }
   }
 }
@@ -9370,7 +9383,7 @@ function pushAdSlots(container){
 }
 
 function defaultLabel(kind){
-  return ({tip:'TIP',warn:'WARNING',danger:'DANGER',lab:'LAB',challenge:'CHALLENGE',note:'NOTE',ai:'USING AI'})[kind] || kind;
+  return ({tip:'Tip',warn:'Warning',danger:'Danger',lab:'Lab',challenge:'Challenge',note:'Note',ai:'Using AI'})[kind] || kind;
 }
 /* One glyph per callout kind, drawn in the tag. The lab and challenge
    labels used emoji for this, which rendered differently on every OS and

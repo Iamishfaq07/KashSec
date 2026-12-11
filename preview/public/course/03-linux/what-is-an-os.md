@@ -38,7 +38,7 @@ Because the OS controls access, **taking control of the OS usually means taking 
 
 When you later hear the phrases "**getting root**" (Linux) or "**getting SYSTEM**" (Windows), it means becoming the all-powerful user the OS answers to.
 
-:::tip THE KEYS METAPHOR
+:::tip The keys metaphor
 Think of the OS as the **building manager who holds every key.** Convince or trick the manager, and every door in the building opens. That's why attackers target it.
 :::
 

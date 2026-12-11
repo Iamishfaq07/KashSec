@@ -587,7 +587,7 @@ a{color:inherit}
 .reader-wrap{max-width:1260px;margin:0 auto;padding:1.4rem clamp(.6rem,3vw,2rem) 3rem;display:grid;grid-template-columns:288px 1fr;gap:1.8rem;align-items:start}
 .sidebar{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto;
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.1rem;overscroll-behavior:contain}
-.sb-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-ink);margin-bottom:.9rem;padding:0 .3rem}
+.sb-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.86rem;font-weight:600;color:var(--text);margin-bottom:.9rem;padding:0 .3rem}
 .sb-close{display:none}
 .sb-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.1rem}
 .sb-list a{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.85rem;padding:.5rem .6rem;border-radius:8px;text-decoration:none;border-left:2px solid transparent}
@@ -600,8 +600,7 @@ a{color:inherit}
 .reader-nav-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
 /* Lesson position track (lessonTrackHTML) */
 .lesson-track{margin:-.4rem 0 1.6rem}
-.lt-label{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-mono);font-size:.68rem;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);margin-bottom:.45rem}
+.lt-label{display:flex;justify-content:space-between;gap:1rem;font-size:.84rem;color:var(--muted);margin-bottom:.45rem;font-variant-numeric:tabular-nums}
 .lt-done{color:var(--teal-ink)}
 .lt-bar{display:flex;gap:3px;height:6px}
 .lt-seg{flex:1;min-width:3px;border-radius:99px;background:var(--line-soft);
@@ -643,7 +642,10 @@ a{color:inherit}
 .notes-actions{display:flex;flex-wrap:wrap;gap:.5rem}
 .notes-actions button{min-height:44px;max-width:100%;white-space:normal}
 .notes-actions button:disabled{opacity:.5;cursor:default}
-.reader-crumb{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;color:var(--teal-ink);line-height:1.5}
+/* Lesson meta line: the path link, then the update date and read time as
+   quiet text. Sentence case in the body face; items wrap as a row. */
+.reader-crumb{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1.1rem;row-gap:.2rem;font-size:.86rem;color:var(--muted);line-height:1.5}
+.reader-crumb a{font-weight:600;color:var(--teal-ink)}
 /* The path link shares the crumb's colour, so a quiet underline is what marks
    it as a link (colour alone is not enough — WCAG 1.4.1). */
 .reader-crumb a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;transition:text-decoration-color .2s var(--ease)}
@@ -691,7 +693,7 @@ a{color:inherit}
 .md tbody tr:last-child td{border-bottom:none}
 .md tbody tr{transition:background .15s var(--ease)}
 .md tbody tr:hover{background:var(--overlay-1)}
-.md th{color:var(--amber-ink);font-family:var(--font-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase}
+.md th{color:var(--text);font-size:.88rem;font-weight:600}
 .md td{color:var(--md-text)}
 .md .table-scroll:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 /* On phones, long cells wrap instead of stretching the table to several
@@ -700,7 +702,7 @@ a{color:inherit}
   .md td{white-space:normal;overflow-wrap:break-word}
 }
 .md details{background:rgba(239,164,58,.06);border:1px solid rgba(239,164,58,.28);border-radius:var(--r);padding:.7rem 1.1rem;margin:0 0 1.3rem}
-.md details summary{cursor:pointer;font-family:var(--font-mono);font-size:.78rem;color:var(--amber-ink);text-transform:uppercase;letter-spacing:.04em;padding:.3rem 0}
+.md details summary{cursor:pointer;font-size:.92rem;font-weight:600;color:var(--amber-ink);padding:.3rem 0}
 .md details[open] summary{margin-bottom:.5rem;border-bottom:1px solid rgba(239,164,58,.2)}
 .md img{max-width:100%;border-radius:8px}
 
@@ -811,7 +813,7 @@ a{color:inherit}
 
 /* ---------- Callout boxes ---------- */
 .callout{display:flex;flex-wrap:wrap;gap:.55rem .8rem;padding:1rem 1.15rem;border-radius:var(--r);margin:0 0 1.3rem;font-size:.95rem;line-height:1.65}
-.callout .ct-tag{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;padding:.24rem .5rem;border-radius:6px;flex-shrink:0;max-width:100%;height:fit-content;margin-top:2px;font-weight:700;display:inline-flex;align-items:center;gap:.35rem;white-space:normal;overflow-wrap:break-word}
+.callout .ct-tag{font-size:.78rem;letter-spacing:0;padding:.24rem .5rem;border-radius:6px;flex-shrink:0;max-width:100%;height:fit-content;margin-top:2px;font-weight:700;display:inline-flex;align-items:center;gap:.35rem;white-space:normal;overflow-wrap:break-word}
 .callout .ct-ico{width:12px;height:12px;flex:none}
 /* A coloured leading edge names the callout kind before the tag is read. */
 .callout{border-left-width:3px!important}
@@ -1366,7 +1368,7 @@ mark{background:rgba(239,164,58,.35);color:var(--text);border-radius:3px;padding
 }
 
 /* ---------- Reading time ---------- */
-.read-time{color:var(--muted);font-size:.78rem;white-space:nowrap}
+.read-time{color:var(--muted);white-space:nowrap}
 
 /* ---------- Lab / tool type-to-filter ---------- */
 .card-filter{display:flex;align-items:center;gap:1rem;margin:0 0 1.4rem;flex-wrap:wrap}
@@ -1416,7 +1418,7 @@ mark{background:rgba(239,164,58,.35);color:var(--text);border-radius:3px;padding
 
 /* ---------- In-page TOC ---------- */
 .toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin:0 0 1.6rem}
-.toc-title{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:.55rem}
+.toc-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:.55rem}
 /* The TOC sits inside .md, whose list rule (display:flex; column; gap)
    silently beat the two-column layout here — so a 13-section lesson opened
    with a single tall column that filled the whole first screen. The .md
@@ -2498,6 +2500,8 @@ label.tool-note{display:block}
 /* Lesson bodies style every <details> as a callout; the TOC already has its own card. */
 .md .toc details{background:none;border:0;border-radius:0;padding:0;margin:0}
 .toc summary.toc-title{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;margin-bottom:0}
+.md .toc summary.toc-title{color:var(--text);font-size:.92rem}
+.term-tip-wrap{white-space:nowrap}
 .toc summary::-webkit-details-marker{display:none}
 .toc summary>span{font-size:1.2rem;transform:rotate(-90deg)}
 .toc details[open] summary{margin-bottom:.55rem}

@@ -310,7 +310,7 @@ const PATH = "26-ai-for-everyone";
     await open(`lesson/${rel}`);
     const tip = p.locator("#content .callout.ai");
     await tip.first().waitFor({ state: "attached" });
-    assert(await tip.count() === 1 && (await tip.locator(".ct-tag").innerText()).includes("USE AI SAFELY HERE"), `${rel} has one Using AI tip`);
+    assert(await tip.count() === 1 && (await tip.locator(".ct-tag").textContent()).includes("Use AI safely here"), `${rel} has one Using AI tip`);
     const links = await tip.locator('a[href^="#/lesson/"], a[href^="#/labs/"]').evaluateAll(as => as.map(a => a.getAttribute("href")));
     assert(links.some(h => h.startsWith(`#/lesson/${PATH}`)), `${rel} links back to AI for Everyone`);
     const bad = await p.evaluate(hrefs => hrefs.filter(h => {

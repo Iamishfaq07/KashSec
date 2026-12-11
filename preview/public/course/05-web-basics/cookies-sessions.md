@@ -168,7 +168,7 @@ Modern browsers also expose:
 
 Congratulations — you've just done a real session-cookie audit.
 
-:::warn ONLY ON YOUR OWN ACCOUNTS
+:::warn Only on your own accounts
 Session cookies are essentially passwords. Never grab or paste someone else's. Only ever experiment with sessions belonging to accounts you own.
 :::
 

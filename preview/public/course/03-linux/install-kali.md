@@ -30,7 +30,7 @@ Get-FileHash kali-linux-*.7z -Algorithm SHA256
 
 Compare the output to the hash on kali.org. Match = good file. Mismatch = re-download.
 
-:::tip WHY WE HASH DOWNLOADS
+:::tip Why we hash downloads
 If an attacker replaced the file on a mirror with a malicious one, the hash would be different. Verifying hashes is a cheap habit that has caught real supply-chain attacks. Do it every time you download tools.
 :::
 

@@ -141,7 +141,7 @@ count = input("How many? ")   # input() ALWAYS returns a string!
 count = int(count)            # convert before doing maths
 ```
 
-:::warn A CLASSIC BEGINNER BUG
+:::warn A classic beginner bug
 `input()` gives you back a string, always. If you try `input("Number: ") + 1`, Python complains it can't add a string to an int. Convert first with `int(...)` or `float(...)`.
 :::
 
