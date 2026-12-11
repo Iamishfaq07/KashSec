@@ -17351,7 +17351,7 @@ function renderQuiz(id){
   if(isPath) id = path.id;
   const quizLabel = isFinal ? `<span class="track-eyebrow-ico">${cardIco('award')}</span>Final Exam`
     : isStage ? `<span class="track-eyebrow-ico">${cardIco('flag')}</span>Stage check`
-    : `<span class="track-eyebrow-ico">${pathIco(path.id)}</span>Path ${path.n} Quiz`;
+    : `<span class="track-eyebrow-ico">${pathIco(path.id)}</span>Path ${Number(path.n)} quiz`;
 
   let qi = 0;
   let answers = new Array(quiz.questions.length).fill(null);
