@@ -5418,38 +5418,42 @@ function renderPathOverview(pathId){
   if(!p) return renderNotFound();
   const prog = pathProgress(p.id);
   const firstUnfinished = p.subs.find(s=>!isComplete(p.id,s.id)) || p.subs[0];
-  const startLabel = prog.done > 0 ? (prog.pct>=100 ? 'Review from the start' : 'Continue') : 'Start Sub-lesson 1';
+  const startLabel = prog.done > 0 ? (prog.pct>=100 ? 'Review from lesson 1' : `Continue with lesson ${firstUnfinished.n}`) : 'Start lesson 1';
+  const levelText = String(p.level || '').replace(/\s*→\s*/g, ' to ');
   const quiz = QUIZZES && QUIZZES[p.id];
   const quizResult = STATE.quizScores[p.id];
   app.innerHTML = `
     <section class="sec">
       <div class="path-overview">
         <div class="po-art" aria-hidden="true"><span class="po-ring"></span><span class="po-ring po-ring-2"></span><span class="po-tile">${pathIco(p.id)}</span></div>
-        <div class="path-tag" data-reveal><span class="path-tag-ico">${pathIco(p.id)}</span>Path ${p.n} · ${p.level}</div>
+        <div class="path-tag" data-reveal><span class="path-tag-ico">${pathIco(p.id)}</span><span>Path ${Number(p.n)} of ${PATHS.length}</span><span class="path-tag-level">${escapeHtml(levelText)}</span></div>
         <h1 data-reveal style="--i:1">${p.title}</h1>
         <p class="lead" data-reveal style="--i:2">${p.desc}</p>
         ${(()=>{ const un = unmetPrereqs(p.id); return un.length ? `
           <div class="prereq-hint" data-reveal style="--i:2">
             <span class="prereq-ico">💡</span>
             <div>
-              <b>Heads up:</b> this path builds on ${un.map(x=>`<a href="#/lesson/${x.id}">Path ${x.n} — ${escapeHtml(x.title)}</a>`).join(' and ')},
+              <b>Heads up:</b> this path builds on ${un.map(x=>`<a href="#/lesson/${x.id}">Path ${Number(x.n)}: ${escapeHtml(x.title)}</a>`).join(' and ')},
               which you haven't started yet. Nothing is locked — but those come first if you get stuck here.
             </div>
           </div>` : ''; })()}
         <div data-reveal style="--i:3">
-          <div class="mini-progress" style="max-width:22rem;margin:0 0 1.4rem">
+          <div class="mini-progress po-progress">
+            <div class="mini-progress-label"><span>${prog.done} of ${prog.total} lessons done</span>${prog.done ? `<span>${prog.pct}%</span>` : ''}</div>
             <div class="mini-progress-track"><div class="mini-progress-fill" style="width:0%" data-pct="${prog.pct}"></div></div>
-            <div class="mini-progress-label"><span>${prog.done}/${prog.total} lessons complete</span><span>${prog.pct}%</span></div>
           </div>
           <div class="hero-btns" style="justify-content:flex-start;margin-bottom:0">
             <a class="btn-amber" href="#/lesson/${p.id}/${firstUnfinished.id}">${startLabel} →</a>
-            ${quiz ? `<a class="btn-ghost" href="#/quiz/${p.id}">${quizResult ? (quizResult.passed?cardIco('check')+'Retake quiz':'Retake quiz') : cardIco('clipboard')+'Take the path quiz'}</a>` : ''}
+            ${quiz ? `<a class="btn-ghost" href="#/quiz/${p.id}">${quizResult ? (quizResult.passed?cardIco('check')+'Retake quiz':'Retake quiz') : cardIco('clipboard')+'Take the quiz'}</a>` : ''}
             <a class="btn-ghost${pathCertReady(p.id) ? ' is-ready' : ''}" href="#/certificate/${p.id}">${cardIco('award')}${pathCertReady(p.id) ? 'Get your path certificate' : 'Path certificate'}</a>
-            <button class="btn-ghost" id="savePathOfflineBtn" type="button">Save path for offline use</button>
-            <button class="btn-ghost" id="downloadPackBtn" type="button">${cardIco('download')}Download offline pack (.zip)</button>
-            <button class="btn-ghost" id="cancelPackBtn" type="button" hidden>Cancel download</button>
           </div>
-          <p class="tool-note path-pack-note">The ZIP includes lesson text${pathPracticeFiles(p.id).length?' and the runnable Python practice file':''}. External websites and VM tools are separate.</p>
+          <div class="po-offline">
+            <span class="po-offline-label">${cardIco('download')}Read it offline</span>
+            <button class="po-link" id="savePathOfflineBtn" type="button">Save on this device</button>
+            <button class="po-link" id="downloadPackBtn" type="button">Download a .zip</button>
+            <button class="po-link" id="cancelPackBtn" type="button" hidden>Cancel download</button>
+          </div>
+          <p class="tool-note path-pack-note">The .zip has the lesson text${pathPracticeFiles(p.id).length?' and the runnable Python practice file':''}. Outside websites and VM tools are not included.</p>
           <p id="offlinePathStatus" class="tool-note" role="status" aria-live="polite"></p>
         </div>
         ${pathGuideHTML(p)}
@@ -5457,7 +5461,7 @@ function renderPathOverview(pathId){
         <h2 class="path-lessons-heading" id="pathLessonsHeading">All ${p.subs.length} lessons</h2>
         <div class="sublesson-grid" aria-labelledby="pathLessonsHeading">
           ${p.subs.map((s,i)=>`
-            <a class="sublesson-card ${isComplete(p.id,s.id)?'is-complete':''}" href="#/lesson/${p.id}/${s.id}" data-reveal style="--i:${i}">
+            <a class="sublesson-card ${isComplete(p.id,s.id)?'is-complete':''}" href="#/lesson/${p.id}/${s.id}">
               <div class="sl-n">${isComplete(p.id,s.id) ? '<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"/></svg>' : p.n+'.'+s.n}</div>
               <div class="sl-body">
                 <div class="sl-t">${s.title}</div>
