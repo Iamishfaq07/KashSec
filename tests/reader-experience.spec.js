@@ -133,6 +133,21 @@ try{
     assert.ok(await page.evaluate(id=>document.getElementById(id).getBoundingClientRect().top<innerHeight,target));
   });
 
+  await test('the active lesson stays in view deep in the path list',async page=>{
+    await page.goto(BASE+'/lesson/02-networking/dns.html');
+    await page.locator('#content[aria-busy="false"]').waitFor();
+    const current=page.locator('#sbNav a[aria-current="page"]');
+    assert.ok(await current.evaluate(link=>{
+      const box=link.getBoundingClientRect();
+      return box.top>=document.querySelector('#sidebar .sb-head').getBoundingClientRect().bottom &&
+        box.bottom<=document.querySelector('#sidebar').getBoundingClientRect().bottom;
+    }));
+    await page.setViewportSize({width:390,height:600});
+    await page.locator('#menuBtn').click();
+    await page.locator('#closeLessonMenuBtn').click();
+    assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'),'false');
+  });
+
   await test('sidebar builds other paths on demand without losing their lesson links',async page=>{
     await open(page);
     assert.ok(await page.locator('#sbNav a').count()<100,'collapsed paths do not create hundreds of unused links');
