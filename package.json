@@ -12,7 +12,7 @@
     "build:search": "node generate-search-index.js",
     "build:feed": "node generate-feed.js",
     "build:prerender": "node generate-prerender.js",
-    "test": "node tests/data-integrity.test.js && npm run test:studio && npm run test:feed && npm run test:canonical && npm run test:cvss && npm run test:threat-studio && npm run test:smoke && npm run test:studio-ui && npm run test:cdn && npm run test:ui && npm run test:offline && npm run test:progress && npm run test:planner && npm run test:investigations && npm run test:playground && npm run test:guide && npm run test:lesson-practice && npm run test:flashcards && npm run test:study-review && npm run test:exam && npm run test:search && npm run test:tasks && npm run test:audit && npm run test:reader && npm run test:path-guides && npm run test:discovery && npm run test:lesson-checks && npm run test:expert && npm run test:seo && npm run test:fuzz && npm run test:web-labs && npm run test:orbit && npm run test:ai-labs && npm run test:career-hub && npm run test:ai-for-everyone && npm run test:ctf-flags && npm run test:lazy-data",
+    "test": "npm run test:data && npm run test:ci-suites && npm run test:studio && npm run test:feed && npm run test:canonical && npm run test:cvss && npm run test:threat-studio && npm run test:smoke && npm run test:studio-ui && npm run test:cdn && npm run test:ui && npm run test:offline && npm run test:progress && npm run test:planner && npm run test:investigations && npm run test:playground && npm run test:guide && npm run test:lesson-practice && npm run test:flashcards && npm run test:study-review && npm run test:exam && npm run test:search && npm run test:tasks && npm run test:audit && npm run test:reader && npm run test:path-guides && npm run test:discovery && npm run test:lesson-checks && npm run test:expert && npm run test:seo && npm run test:fuzz && npm run test:web-labs && npm run test:orbit && npm run test:ai-labs && npm run test:career-hub && npm run test:ai-for-everyone && npm run test:ctf-flags && npm run test:lazy-data",
     "test:studio": "node tests/studio.spec.js && node tests/studio-progress.test.js && node tests/studio-workflows.test.js && npm run test:portfolio-db",
     "test:studio-ui": "node tests/studio-ui.spec.js && node tests/studio-backup.spec.js && node tests/research-workflows.spec.js && node tests/portfolio-publishing.spec.js && node tests/academy-expansion.spec.js && node tests/backlog-workflows.spec.js && node tests/external-practice.spec.js && node tests/free-lesson-labs.spec.js && node tests/lesson-labs.spec.js",
     "review:research-sources": "node scripts/review-research-sources.js",
@@ -31,6 +31,7 @@
     "test:cvss": "node tests/cvss.spec.js",
     "build:hashes": "node generate-lesson-hashes.js",
     "test:threat-studio": "node tests/threat-studio.spec.js",
+    "test:ci-suites": "node tests/ci-suites.test.js",
     "test:data": "node tests/data-integrity.test.js",
     "test:smoke": "node tests/smoke.spec.js",
     "test:cdn": "node tests/cdn-resilience.spec.js && node tests/lesson-resilience.spec.js",
@@ -80,7 +81,7 @@
   "dependencies": {
     "@vercel/analytics": "^1.3.1",
     "@vercel/speed-insights": "^2.0.0",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "sanitize-html": "2.18.1"
   },
   "devDependencies": {

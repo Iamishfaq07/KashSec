@@ -160,30 +160,105 @@ export const LESSON_LAB_PATHS = {
   '26-ai-for-everyone': 'starter-check-ai-answer'
 };
 
-export const LESSON_LAB_EXACT = {
-  '02-networking/dns': 'starter-dns-result',
-  '02-networking/dns-lab': 'starter-dns-result',
-  '02-networking/routing-basics': 'route-change-review',
-  '05-web-basics/http-methods-status-codes': 'http',
-  '05-web-basics/web-caching-basics': 'cache-privacy',
-  '08-cloud-basics/shared-responsibility-model': 'starter-cloud-owner',
-  '10-fundamentals/incident-response-basics': 'evidence-custody',
-  '10-fundamentals/phishing': 'phish',
-  '11-web-security/idor': 'starter-access-decision',
-  '13-mobile-security/insecure-data-storage': 'mobile-storage',
-  '18-ai-security/mcp-tool-authorization': 'starter-agent-approval',
-  '18-ai-security/agentic-ai-risks': 'starter-agent-approval',
-  '18-ai-security/rag-tenant-isolation': 'rag',
-  '18-ai-security/agent-memory-poisoning': 'memory',
-  '21-api-security/authn-authz-apis': 'starter-access-decision',
-  '21-api-security/bola-and-bfla': 'starter-access-decision',
-  '22-devsecops-appsec/sbom-and-software-bill-of-materials': 'vex-evidence-review',
-  '22-devsecops-appsec/threat-modeling-sdlc': 'control-verification',
-  '22-devsecops-appsec/vulnerability-management-and-prioritization': 'risk-triage'
-};
+// Reviewed links describe one outcome practised by an existing exercise.
+const reviewedLinks = [
+  ["00-fresher-basics/files-folders-you", "starter-safe-share", "Choose a sharing boundary for two files in the same folder, then check it as the intended reader."],
+  ["00-fresher-basics/email-basics-and-safety", "phish", "Check sender and message evidence before deciding how to handle a suspicious email."],
+  ["00-fresher-basics/common-tech-scams-for-beginners", "phish", "Spot a request that uses urgency or impersonation and choose how to verify it.", 'skill'],
+  ["01-introduction/cia-triad-explained", "starter-safe-share", "Apply confidentiality by giving students access to a handout while keeping grades private.", 'skill'],
+  ["01-introduction/cybersecurity-laws-and-ethics", "starter-scope", "Use written authorization to decide which system a training assessment may cover."],
+  ["01-introduction/the-golden-rule", "starter-scope", "Check whether a system and its assessment window are explicitly authorized."],
+  ["02-networking/dns", "starter-dns-result", "Separate what a DNS answer confirms from whether the browser can connect."],
+  ["02-networking/dns-lab", "starter-dns-result", "Interpret a lookup result and select the next diagnostic check."],
+  ["02-networking/network-troubleshooting-tools", "network-trace-review", "Find the last successful network step by comparing the address lease, DNS answer, and TCP response."],
+  ["02-networking/practical-packet-lab", "network-trace-review", "Use a synthetic trace to separate connection establishment from a later TLS or application result."],
+  ["02-networking/routing-basics", "route-change-review", "Use a forwarding table to verify which destinations a routing change affects."],
+  ["02-networking/http-https", "http", "Interpret a response status and identify what remains to verify on the server.", 'skill'],
+  ["03-linux/users-permissions", "starter-linux-access", "Read owner, group and other permissions and choose the smallest change that grants access."],
+  ["03-linux/files-and-folders", "starter-linux-access", "Apply the file permission model to a private note and a shared handout.", 'skill'],
+  ["03-linux/linux-forensics-lab", "evidence-custody", "Verify the integrity of a copy and account for each transfer in the evidence log."],
+  ["04-python/dictionaries-and-sets", "starter-python-records", "Read named fields and decide how a missing outcome should affect a log count.", 'skill'],
+  ["04-python/error-handling-exceptions", "starter-python-records", "Choose a separate outcome for incomplete input so a log counter reports valid rows accurately.", 'skill'],
+  ["05-web-basics/cookies-sessions", "session-lifecycle-review", "Check when the server replaces or retires a session during sign-in, privilege change, idle timeout and sign-out."],
+  ["05-web-basics/cookies-sessions-lab", "session-lifecycle-review", "Compare browser cookie removal with evidence that the server rejected a retired session."],
+  ["05-web-basics/http-methods-status-codes", "http", "Interpret the request method and response status in a browser trace."],
+  ["05-web-basics/web-caching-basics", "cache-privacy", "Decide which responses may go into a shared cache and which must remain private."],
+  ["06-crypto-fundamentals/hashing-explained", "starter-check-download", "Compare a file digest against a trusted reference to reason about integrity."],
+  ["06-crypto-fundamentals/digital-signatures-certificates", "starter-check-download", "Separate the evidence a digest match provides from trust in the expected digest.", 'skill'],
+  ["07-windows-security/windows-user-accounts", "starter-windows-groups", "Use group membership to choose who can read a share and who can write to it."],
+  ["07-windows-security/securing-a-windows-machine", "starter-windows-groups", "Verify a least-privilege share with a permitted reader and an outside user.", 'skill'],
+  ["08-cloud-basics/shared-responsibility-model", "starter-cloud-owner", "Assign responsibility for cloud storage permissions to the team that controls them."],
+  ["08-cloud-basics/cloud-storage-basics", "starter-cloud-owner", "Choose who should review access to stored objects and name both access cases to test."],
+  ["08-cloud-basics/cloud-logging-monitoring-basics", "telemetry-gap", "Check that security events reach a collector before interpreting an empty audit query."],
+  ["10-fundamentals/incident-response-basics", "evidence-custody", "Record evidence integrity and check who handled the copy during an incident."],
+  ["10-fundamentals/phishing", "phish", "Compare sender, authentication and requested action across a fictional inbox."],
+  ["10-fundamentals/risk-assessment-lab", "risk-triage", "Rank findings from evidence of likelihood and exposure as well as impact."],
+  ["10-fundamentals/supply-chain-security-basics", "vex-evidence-review", "Use build inventories to decide whether a vulnerable component affects a product build.", 'skill'],
+  ["11-web-security/idor", "starter-access-decision", "Check role and object assignment before granting access to a record."],
+  ["11-web-security/secure-coding-for-web-devs", "control-verification", "Pair blocked and legitimate access cases to verify an authorization fix."],
+  ["12-network-security/ids-ips-siem", "telemetry-gap", "Verify that a monitoring source is sending events before relying on its SIEM results.", 'skill'],
+  ["12-network-security/network-security-monitoring-tools", "telemetry-gap", "Trace events from a source through a collector to confirm ingestion is healthy."],
+  ["13-mobile-security/insecure-data-storage", "mobile-storage", "Make a backup and transfer policy keep private drafts and reusable credentials out of restores."],
+  ["13-mobile-security/mobile-api-security", "starter-access-decision", "Apply object- and action-level authorization to a mobile client's backend requests."],
+  ["14-ethical-hacking/rules-of-engagement-deep-dive", "starter-scope", "Compare a written authorization window and named systems with an unexpected third-party link."],
+  ["14-ethical-hacking/reporting-lab", "evidence-handoff", "Prepare a redacted finding with exact observations and a verification plan another reviewer can follow."],
+  ["15-bug-bounty/hunting-idor", "starter-access-decision", "Check assigned and unassigned synthetic records against the stated authorization policy."],
+  ["15-bug-bounty/scope-and-legal-boundaries", "starter-scope", "Ask for clarification before expanding a written scope to an unlisted service."],
+  ["15-bug-bounty/report-writing", "evidence-handoff", "Separate observation from impact and keep the evidence references reproducible and redacted."],
+  ["16-advanced/dfir", "evidence-custody", "Use a verified working copy and check gaps in its chain of custody."],
+  ["16-advanced/containers-k8s", "k8s", "Review least privilege and immutable image versions for a fictional Kubernetes workload."],
+  ["16-advanced/threat-hunting-lab", "signin-hunt-query", "Turn a sign-in hypothesis into a query with a specific predicate and reviewable output."],
+  ["16-advanced/threat-modeling-lab", "control-verification", "Trace a threat across a trust boundary and use it to design expected allow and deny checks."],
+  ["17-malware-re/static-analysis-deep-dive", "starter-static-triage", "Report a string found in a sample and state what would need runtime evidence to verify."],
+  ["17-malware-re/malware-triage-methodology", "starter-static-triage", "Write a defensible triage handoff with a sample identifier, timestamp and tool version."],
+  ["17-malware-re/sigma-rules-and-detection-engineering", "sigma", "Tune a detection against a known positive and plausible false positives in sample events."],
+  ["18-ai-security/mcp-tool-authorization", "starter-agent-approval", "Enforce the approved action and resource at the tool gateway."],
+  ["18-ai-security/agentic-ai-risks", "starter-agent-approval", "Keep tool actions within the authorization given for the user’s task."],
+  ["18-ai-security/rag-tenant-isolation", "rag", "Check document ownership before allowing retrieved evidence into a tenant’s context."],
+  ["18-ai-security/rag-security-risks", "rag", "Keep retrieval relevance separate from document authorization and instruction trust."],
+  ["18-ai-security/agent-memory-poisoning", "memory", "Check who can create a lasting instruction and which tenant can read it."],
+  ["19-ctf-challenges/ctf-writeup-template", "starter-practice-evidence", "Make a reproducible writeup by recording its evidence, scope and remaining uncertainty."],
+  ["20-career-prep/github-portfolio", "evidence-handoff", "Select redacted evidence and describe a verification someone reviewing your project can repeat.", 'skill'],
+  ["21-api-security/authn-authz-apis", "starter-access-decision", "Check action and object authorization for a user who already has an identity."],
+  ["21-api-security/bola-and-bfla", "starter-access-decision", "Check what each role can do with an assigned record and when to deny the request."],
+  ["21-api-security/oauth2-and-oidc-deep-dive", "oauth", "Review the state, nonce, redirect and scope of a fictional login."],
+  ["22-devsecops-appsec/appsec-fix-verify-lab", "northbridge-closure", "Verify a policy rollout with allowed and denied requests plus the telemetry needed to trust the result."],
+  ["22-devsecops-appsec/cicd-security", "cicd", "Choose where a fork’s checks may run and where repository secrets must remain unavailable."],
+  ["22-devsecops-appsec/secure-code-review", "control-verification", "Add paired regression checks for the authorized path and the tenant boundary."],
+  ["22-devsecops-appsec/security-requirements-asvs", "control-verification", "Turn an object-access requirement into verifiable acceptance checks."],
+  ["22-devsecops-appsec/sbom-and-software-bill-of-materials", "vex-evidence-review", "Compare an impact statement with the inventory of each shipped build."],
+  ["22-devsecops-appsec/threat-modeling-sdlc", "control-verification", "Translate an identified trust-boundary risk into regression checks."],
+  ["22-devsecops-appsec/vulnerability-management-and-prioritization", "risk-triage", "Prioritize findings using exposure and supporting evidence as well as severity."],
+  ["23-grc-compliance/isms-documentation-and-internal-audit", "starter-control-evidence", "Match a control requirement to the records that demonstrate it was carried out."],
+  ["23-grc-compliance/soc2-and-audits", "starter-control-evidence", "Choose evidence of operating effectiveness for the period under review."],
+  ["24-zero-trust/zero-trust-api-security", "starter-access-decision", "Evaluate least-privilege access separately for each action and object."],
+  ["25-ot-ics-security/ics-incident-response", "starter-ot-handoff", "Write a time-stamped handoff and include the operator before intervening in a safety-critical process."],
+  ["26-ai-for-everyone/fixing-bad-answers", "starter-check-ai-answer", "Resolve a conflicting AI answer using a current primary source."],
+  ["26-ai-for-everyone/why-ai-makes-mistakes", "starter-check-ai-answer", "Check an invented or outdated detail before sharing the answer."],
+  ["26-ai-for-everyone/agent-safety", "starter-agent-approval", "Use approval and scope to decide which action a tool may carry out."],
+  ["26-ai-for-everyone/tool-calling", "starter-agent-approval", "Apply the distinction between proposing a tool call and authorizing the application to run it."],
+];
+
+export const REVIEWED_LESSON_PRACTICE = new Map();
+for (const [lessonId, primaryActivityId, outcome, relevance = 'exact'] of reviewedLinks) {
+  if (REVIEWED_LESSON_PRACTICE.has(lessonId)) throw new Error(`Duplicate lesson practice mapping: ${lessonId}`);
+  REVIEWED_LESSON_PRACTICE.set(lessonId, {
+    lessonId, primaryActivityId, outcome, rationale: outcome, relevance, reviewedOn: '2026-12-11',
+    prerequisiteIds: [], secondaryIds: []
+  });
+}
+
+export function lessonPracticeLink(pathId, lessonId) {
+  const key = `${pathId}/${lessonId}`;
+  const reviewed = REVIEWED_LESSON_PRACTICE.get(key);
+  if (reviewed) return reviewed;
+  if (!Object.hasOwn(LESSON_LAB_PATHS, pathId)) return null;
+  return {
+    lessonId: key, primaryActivityId: LESSON_LAB_PATHS[pathId], relevance: 'path',
+    rationale: 'This exercise covers a broader topic from the same learning path.'
+  };
+}
 
 export function lessonLabId(pathId, lessonId) {
-  const key = `${pathId}/${lessonId}`;
-  if (Object.hasOwn(LESSON_LAB_EXACT, key)) return LESSON_LAB_EXACT[key];
-  return Object.hasOwn(LESSON_LAB_PATHS, pathId) ? LESSON_LAB_PATHS[pathId] : '';
+  return lessonPracticeLink(pathId, lessonId)?.primaryActivityId || '';
 }

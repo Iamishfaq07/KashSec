@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -27,9 +27,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check the vendored sanitizer
+        run: cmp vendor/purify.min.js node_modules/dompurify/dist/purify.min.js
+
       - name: Syntax check hand-written JS
         run: |
-          for f in app.js investigations.js playground.js learning-guide.js quizzes.js sync.js ads.js analytics.js lesson-hashes.js; do
+          for f in app.js resource-hub.js changelog.js legal.js investigations.js playground.js learning-guide.js quizzes.js sync.js ads.js analytics.js lesson-hashes.js; do
             [ -f "$f" ] && node --check "$f"
           done
 
@@ -38,6 +41,9 @@ jobs:
       # which is exactly how sw.js and the search index have drifted before.
       - name: Data integrity (committed state)
         run: npm run test:data
+
+      - name: Verify test suite coverage
+        run: npm run test:ci-suites
 
       - name: Studio skills graph, CertLab, research vault, and fix-verify
         run: npm run test:studio
@@ -54,6 +60,28 @@ jobs:
             git --no-pager diff --stat
             exit 1
           fi
+
+      - name: Record build sizes
+        run: |
+          wc -c app.js styles.css studio/model.js studio/ui.js resource-hub.js search-preview.js search-index.js glossary.js | tee "$RUNNER_TEMP/build-sizes.txt"
+          {
+            echo '### Uncompressed build sizes'
+            echo '```'
+            cat "$RUNNER_TEMP/build-sizes.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-sizes
+          path: ${{ runner.temp }}/build-sizes.txt
+
+      - name: Rebuild from an independent checkout
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/kashsec-rebuild" HEAD
+          cd "$RUNNER_TEMP/kashsec-rebuild"
+          npm ci
+          npm run build
+          git diff --exit-code
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
@@ -181,12 +209,12 @@ jobs:
           BASE: http://127.0.0.1:8000
 
   additional-browser-checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        suite: [threat-studio, offline, progress, seo, fuzz, ai-labs, career-hub]
+        suite: [threat-studio, offline, progress, seo, fuzz, ai-labs, career-hub, ai-for-everyone, ctf-flags]
     env:
       BASE: http://127.0.0.1:8000
     steps:
@@ -206,7 +234,7 @@ jobs:
           npm run test:${{ matrix.suite }}
 
   firefox-learning-state:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       BASE: http://127.0.0.1:8000
@@ -229,8 +257,33 @@ jobs:
           node tests/offline-upgrade.spec.js
           node tests/backlog-workflows.spec.js
 
+  webkit-learning-state:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BASE: http://127.0.0.1:8000
+      KASH_BROWSER: webkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - name: Verify navigation, account state, backup and offline upgrades in WebKit
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "$BASE/index.html" -o /dev/null
+          node tests/navigation-refresh.spec.js
+          npm run test:auth-navigation
+          node tests/learner-backup.spec.js
+          node tests/offline-upgrade.spec.js
+
   cloudflare-static-assets:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -247,3 +300,4 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 60 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3001/ -o /dev/null
           node tests/static-assets.test.js
+          BASE=http://127.0.0.1:3001 npm run test:lazy-data

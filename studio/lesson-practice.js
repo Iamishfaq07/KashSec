@@ -3,8 +3,8 @@
 // lesson's path. Shared by the app (dynamic import) and generate-prerender.js
 // so the static lesson pages list the same activities.
 import { EXTERNAL_PRACTICE_TOPICS, EXTERNAL_PRACTICE_PATH } from './external-practice.js';
-import { lessonLabId } from './lesson-labs.js';
-import { labById } from './practice.js';
+import { LESSON_LAB_PATHS, REVIEWED_LESSON_PRACTICE, lessonPracticeLink } from './lesson-labs.js';
+import { labById, practiceRubricVersion } from './practice.js';
 
 // Paths without labs or tools of their own borrow the closest ones, so no
 // lesson ends without something to try.
@@ -84,11 +84,65 @@ export function externalLabsForPath(pathN, limit = 3) {
   return { id: topic.id, label: topic.label, resources, more: `${EXTERNAL_PRACTICE_PATH}?topic=${topic.id}` };
 }
 
-/* The quick lab every lesson already maps to (see lesson-labs.js). Labs
-   answered by choosing options can run inline in the lesson; the rest open
-   in the Studio. */
+const relevanceLabels = { exact: 'Lesson practice', skill: 'Related skill practice', path: 'Related path practice' };
+
 export function quickLabForLesson(pathId, subId) {
-  const lab = labById(lessonLabId(pathId, subId));
+  const link = lessonPracticeLink(pathId, subId);
+  const lab = link && labById(link.primaryActivityId);
   if (!lab) return null;
-  return { id: lab.id, title: lab.title, summary: lab.summary, inline: lab.mode === 'choices' ? lab : null };
+  return {
+    ...link, id: lab.id, title: lab.title, summary: lab.summary, skillId: lab.skillId,
+    label: relevanceLabels[link.relevance], estimatedMinutes: lab.minutes,
+    gradeMode: lab.mode, rubricVersion: practiceRubricVersion(lab),
+    inline: lab.mode === 'choices' && !lab.evidence?.length ? lab : null
+  };
+}
+
+export function validateLessonPractice(paths, skillIds) {
+  const pathIds = new Set(paths.map(path => path.id));
+  const lessonIds = new Set(paths.flatMap(path => path.subs.map(lesson => `${path.id}/${lesson.id}`)));
+  const errors = [];
+  for (const id of pathIds) {
+    if (!Object.hasOwn(LESSON_LAB_PATHS, id)) errors.push(`Missing path practice: ${id}`);
+  }
+  for (const [id, activity] of Object.entries(LESSON_LAB_PATHS)) {
+    if (!pathIds.has(id) || !labById(activity)) errors.push(`Invalid path practice: ${id} → ${activity}`);
+  }
+  for (const [key, link] of REVIEWED_LESSON_PRACTICE) {
+    const lab = labById(link.primaryActivityId);
+    if (!lessonIds.has(key) || !lab || !skillIds.has(lab.skillId) ||
+        !['exact', 'skill'].includes(link.relevance) || !link.outcome.trim() ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(link.reviewedOn) ||
+        !link.prerequisiteIds.every(id => id !== key && lessonIds.has(id)) ||
+        !link.secondaryIds.every(id => id !== link.primaryActivityId && labById(id))) {
+      errors.push(`Invalid reviewed lesson practice: ${key} → ${link.primaryActivityId}`);
+    }
+  }
+  return errors;
+}
+
+export function lessonPracticeCoverageHtml(paths, escape) {
+  const levels = ['exact', 'skill', 'path', 'unavailable'];
+  const totals = { exact: 0, skill: 0, path: 0, unavailable: 0 };
+  const rows = paths.map(path => {
+    const counts = { exact: 0, skill: 0, path: 0, unavailable: 0 };
+    for (const lesson of path.subs) {
+      const level = quickLabForLesson(path.id, lesson.id)?.relevance || 'unavailable';
+      counts[level]++;
+      totals[level]++;
+    }
+    return `<tr><th scope="row"><a href="/lesson/${escape(path.id)}/">${escape(path.title)}</a></th>${levels.map(level => `<td>${counts[level]}</td>`).join('')}</tr>`;
+  });
+  return `<details class="ks-card" id="practice-coverage">
+    <summary>Lesson practice coverage by path</summary>
+    <p>A lesson match exercises a topic from that lesson. A related skill exercise practises one relevant skill. Path practice covers a broader topic from the same path. Lessons can share an exercise.</p>
+    <div class="ks-table-wrap" tabindex="0" role="region" aria-label="Lesson practice coverage">
+      <table class="ks-compare">
+        <caption>Lesson matches and suggestions</caption>
+        <thead><tr><th scope="col">Learning path</th><th scope="col">Lesson</th><th scope="col">Skill</th><th scope="col">Path</th><th scope="col">Unavailable</th></tr></thead>
+        <tbody>${rows.join('')}</tbody>
+        <tfoot><tr><th scope="row">All paths</th>${levels.map(level => `<td>${totals[level]}</td>`).join('')}</tr></tfoot>
+      </table>
+    </div>
+  </details>`;
 }

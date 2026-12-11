@@ -4,7 +4,7 @@ import { LESSON_STARTER_LABS } from './lesson-labs.js';
    No DOM. Secure and vulnerable fixtures are checked by validatePractice(). */
 
 function tally(results) {
-  return { results, passed: results.every(item => item.pass), passedCount: results.filter(item => item.pass).length, total: results.length };
+  return { results, passed: results.length > 0 && results.every(item => item.pass), passedCount: results.filter(item => item.pass).length, total: results.length };
 }
 
 function oauthDecision(policy, item) {
@@ -226,6 +226,52 @@ function checkEvidenceHandoff(input) {
 
 export const PRACTICE_LABS = [
   ...LESSON_STARTER_LABS,
+  {
+    id: 'network-trace-review', title: 'Trace a network connection failure', minutes: 15,
+    summary: 'Compare DHCP settings, a DNS result and a TCP response for two fictional help desk workstations.',
+    skillId: 'networking.dns.resolution', mode: 'choices',
+    preparation: { href: '#/research/kashsec-network-trace-review', title: 'Read the packet evidence writeup' },
+    evidenceTitle: 'Training workstation records',
+    evidence: [
+      { path: 'N1 · 10:00', purpose: 'The training DHCP service acknowledged a lease to Workstation A for 192.0.2.20 with gateway 192.0.2.1 and resolver 192.0.2.53.' },
+      { path: 'N2 · 10:01', purpose: 'The resolver returned the expected address, 198.51.100.12, for desk.example.test.' },
+      { path: 'N3 · 10:01', purpose: 'A sent a TCP connection request to that address on port 443. The trace returned a TCP reset. No TLS negotiation followed.' },
+      { path: 'N4 · 10:01', purpose: 'Workstation B resolved the same address and reached the service from a separate approved segment.' }
+    ],
+    limits: 'These records describe a simulated exchange. The browser does not send packets or connect to a target.',
+    items: [
+      { id: 'lease', prompt: 'Which observation verifies address assignment?', options: [['dns', 'The DNS result in N2'], ['lease', 'The recorded lease acknowledgement and settings in N1'], ['app', 'The other workstation reached the site']], answer: 'lease', why: 'The DHCP acknowledgement reports accepted client configuration. It is separate from resolving a name or reaching a web service.' },
+      { id: 'dns', prompt: 'What does N2 confirm for Workstation A?', options: [['lookup', 'The resolver returned the expected destination address'], ['https', 'The destination accepted HTTPS'], ['route', 'All links between the client and the site are healthy']], answer: 'lookup', why: 'The lookup establishes the returned address. It does not test TCP or TLS.' },
+      { id: 'stage', prompt: 'What is the earliest failed step shown in N3?', options: [['tls', 'Certificate verification'], ['app', 'HTTP response handling'], ['tcp', 'TCP connection establishment']], answer: 'tcp', why: 'The reset occurs during connection establishment. The trace contains no TLS handshake or HTTP response.' },
+      { id: 'scope', prompt: 'What is the best next check using N4?', options: [['segment', 'Compare the TCP path and policy for the two approved segments'], ['dns', 'Replace the resolver for both workstations'], ['cause', 'Close the incident because the service is reachable from one segment']], answer: 'segment', why: 'The paired traces point to a difference worth checking. A reset alone does not identify which system produced it.' },
+      { id: 'verify', prompt: 'Which retest closes this training ticket?', options: [['lease', 'Only confirm the lease is still present'], ['addresses', 'Only confirm the name resolves again'], ['paired', 'Confirm A reaches the intended service after the fix and B still works']], answer: 'paired', why: 'Recheck the step that failed, then verify that a known working path was preserved.' }
+    ],
+    secureInput: { lease: 'lease', dns: 'lookup', stage: 'tcp', scope: 'segment', verify: 'paired' },
+    vulnerableInput: { lease: 'dns', dns: 'https', stage: 'app', scope: 'dns', verify: 'lease' }
+  },
+  {
+    id: 'session-lifecycle-review', title: 'Verify a session lifecycle', minutes: 12,
+    summary: 'Review a fictional sign-in, privilege change, idle timeout and sign-out. Decide which sessions the service should still accept.',
+    skillId: 'appsec.review.trust-boundary', mode: 'choices',
+    preparation: { href: '#/research/kashsec-session-lifecycle', title: 'Read the session verification writeup' },
+    evidenceTitle: 'Training help desk timeline',
+    evidence: [
+      { path: 'E1 · 09:00', purpose: 'Sign-in replaces the anonymous session A with a member session B. Session A is invalidated.' },
+      { path: 'E2 · 09:03', purpose: 'An approved account change upgrades the user to supervisor. The release contract requires a new session C and immediate invalidation of B.' },
+      { path: 'E3 · 09:05', purpose: 'Session C last completed an authenticated request. The service expires sessions after 10 minutes of inactivity.' },
+      { path: 'E4 · 09:20–09:21', purpose: 'A fresh sign-in creates D. At 09:21 the user signs out of D. Sign-out applies to the current session.' }
+    ],
+    limits: 'This browser fixture uses named records and policy decisions. It does not issue session credentials or connect to an authentication service.',
+    items: [
+      { id: 'sign-in', prompt: 'After sign-in, which session can read a member page?', options: [['both', 'A and B'], ['member', 'B only'], ['neither', 'Neither']], answer: 'member', why: 'Sign-in ends the anonymous session and issues an authenticated replacement.' },
+      { id: 'role', prompt: 'At 09:04, which session can perform the supervisor action?', options: [['both', 'B and C'], ['old', 'B only'], ['current', 'C only']], answer: 'current', why: 'A privilege change ends the previous session and authorizes the new role on its replacement.' },
+      { id: 'idle', prompt: 'At 09:16, what should happen when C asks for the member page?', options: [['accept', 'Allow it until the browser closes'], ['deny', 'Deny it and require a fresh sign-in'], ['refresh', 'Extend the session automatically']], answer: 'deny', why: 'Eleven idle minutes exceed the server’s ten-minute policy.' },
+      { id: 'logout', prompt: 'Which observation confirms sign-out revoked D?', options: [['cookie', 'The browser removed the cookie'], ['screen', 'The sign-in screen appeared'], ['rejected', 'The server rejects the signed-out session']], answer: 'rejected', why: 'Browser cleanup helps the user. A server-side denial verifies that the retired session no longer grants access.' },
+      { id: 'retake', prompt: 'Which final test pair protects the expected user experience?', options: [['paired', 'A fresh session can read the member page and D is rejected'], ['deny-only', 'Only D is rejected'], ['allow-only', 'Only the fresh session can read the member page']], answer: 'paired', why: 'Pair a legitimate request with the denied case so a universal denial cannot look like a successful fix.' }
+    ],
+    secureInput: { 'sign-in': 'member', role: 'current', idle: 'deny', logout: 'rejected', retake: 'paired' },
+    vulnerableInput: { 'sign-in': 'both', role: 'both', idle: 'accept', logout: 'screen', retake: 'deny-only' }
+  },
   {
     id: 'route-change-review', title: 'Verify a routing change', minutes: 15,
     summary: 'Read a fictional forwarding table and check that the change leaves neighboring destinations on their original path.',
@@ -701,6 +747,14 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  'network-trace-review': {
+    hint: 'Read the records in order and note the last successful stage before the reset.',
+    debrief: 'Record the healthy lease and lookup, the failed TCP exchange, and the comparison with the second segment. Keep the source of the reset open until you can verify it.'
+  },
+  'session-lifecycle-review': {
+    hint: 'Follow the session IDs in order. For the idle check, compare the request time with the last accepted activity.',
+    debrief: 'Record the build, session state, time and observed decision for each check. A redacted report can name the fixture record without exposing a session value.'
+  },
   'route-change-review': {
     hint: 'Find all matching prefixes for each address. Choose the longest one.',
     debrief: 'These checks show which next hop the table selects. A real change record also needs reachability and return-path checks.'
@@ -793,10 +847,61 @@ function choiceGrade(lab, input = {}) {
   return tally(results);
 }
 
+const failedGrade = status => ({ ...tally([]), status });
+const practiceRecord = value => value !== null && typeof value === 'object' &&
+  [Object.prototype, null].includes(Object.getPrototypeOf(value));
+
+export const practiceRubricVersion = lab => lab.rubricVersion ?? 1;
+
+export function practiceInputRules(lab) {
+  const fields = lab.mode === 'choices' ? lab.items : lab.fields;
+  return new Map((fields || []).map(field => [
+    field.id ?? field.name,
+    field.maxLength
+      ? value => typeof value === 'string' && value.length <= field.maxLength
+      : value => field.options.some(([option]) => option === value)
+  ]));
+}
+
 export function gradeLab(lab, input = {}) {
-  if (!lab) return tally([]);
-  if (lab.mode === 'choices') return choiceGrade(lab, input);
-  return lab.check(input);
+  if (!lab || labById(lab.id) !== lab) return failedGrade('unavailable');
+  if (!practiceRecord(input)) {
+    return failedGrade('invalid-input');
+  }
+  try {
+    const rules = practiceInputRules(lab);
+    if (!rules.size) return failedGrade('invalid-rubric');
+    if (Object.keys(input).length !== rules.size ||
+        ![...rules].every(([key, valid]) => Object.hasOwn(input, key) && valid(input[key]))) {
+      return failedGrade('invalid-input');
+    }
+
+    const { results, output } = lab.mode === 'choices' ? choiceGrade(lab, input) : lab.check(input);
+    if (!Array.isArray(results) || !results.length ||
+        !Array.from(results).every(item => item && typeof item.id === 'string' && item.id &&
+          typeof item.title === 'string' && typeof item.why === 'string' && typeof item.pass === 'boolean') ||
+        new Set(results.map(item => item.id)).size !== results.length ||
+        (output != null && (!Array.isArray(output.columns) || !output.columns.length ||
+          !output.columns.every(column => typeof column === 'string') ||
+          !Array.isArray(output.rows) || !output.rows.every(row => Array.isArray(row) &&
+            row.length === output.columns.length && row.every(cell => typeof cell === 'string'))))) {
+      return failedGrade('invalid-rubric');
+    }
+    return { ...tally(results), status: 'graded', ...(output ? { output } : {}) };
+  } catch {
+    return failedGrade('invalid-rubric');
+  }
+}
+
+export function gradePracticeAttempt(lab, attempt) {
+  if (!practiceRecord(attempt) || attempt.ran !== true || !Object.hasOwn(attempt, 'ran') ||
+      !Object.hasOwn(attempt, 'input') || Object.keys(attempt).some(key => !['ran', 'input', 'rubricVersion'].includes(key))) {
+    return failedGrade('invalid-input');
+  }
+  if (lab && (Object.hasOwn(attempt, 'rubricVersion') ? attempt.rubricVersion : 1) !== practiceRubricVersion(lab)) {
+    return failedGrade('stale-rubric');
+  }
+  return gradeLab(lab, attempt.input);
 }
 
 export function validatePractice() {
@@ -806,7 +911,13 @@ export function validatePractice() {
     if (ids.has(lab.id)) errors.push(`duplicate practice lab ${lab.id}`);
     ids.add(lab.id);
     if (!gradeLab(lab, lab.secureInput).passed) errors.push(`practice lab ${lab.id} secure input does not pass`);
-    if (gradeLab(lab, lab.vulnerableInput).passed) errors.push(`practice lab ${lab.id} vulnerable input unexpectedly passes`);
+    const vulnerable = gradeLab(lab, lab.vulnerableInput);
+    if (vulnerable.status !== 'graded' || vulnerable.passed) {
+      errors.push(`practice lab ${lab.id} must grade and reject its insecure example`);
+    }
+    if (!Number.isSafeInteger(practiceRubricVersion(lab)) || practiceRubricVersion(lab) < 1) {
+      errors.push(`practice lab ${lab.id} has an invalid rubric version`);
+    }
     if (gradeLab(lab, {}).passed) errors.push(`practice lab ${lab.id} passes with no answers`);
     const { hint, debrief } = labCoaching(lab.id);
     if (!hint || !debrief) errors.push(`practice lab ${lab.id} is missing a hint or debrief`);
@@ -833,11 +944,13 @@ export function validatePractice() {
 }
 
 export function practiceEvidence(saved = {}) {
+  if (!practiceRecord(saved)) return [];
   const items = [];
   for (const lab of PRACTICE_LABS) {
+    if (!Object.hasOwn(saved, lab.id)) continue;
     const attempt = saved[lab.id];
-    if (!attempt?.ran) continue;
-    const grade = gradeLab(lab, attempt.input || {});
+    const grade = gradePracticeAttempt(lab, attempt);
+    if (grade.status !== 'graded') continue;
     items.push({
       id: `practice.${lab.id}`,
       title: lab.title,

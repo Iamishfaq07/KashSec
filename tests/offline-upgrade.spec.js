@@ -1,34 +1,47 @@
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
+import { createServer, get } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { chromium, firefox } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 
 const upstream = new URL(process.env.BASE || 'http://127.0.0.1:8000');
+assert.ok(upstream.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(upstream.hostname),
+  'The offline upgrade fixture requires a local HTTP server');
 const worker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
 const previous = worker.replace(/const CACHE_VERSION = '[^']+'/, "const CACHE_VERSION = 'facade-previous-test'");
 assert.notEqual(worker, previous);
 let current = previous;
 let routeUnavailable = false;
-const proxy = createServer(async (request, response) => {
+const proxy = createServer((request, response) => {
   if (routeUnavailable) return response.writeHead(503).end();
   if (request.url === '/sw.js') {
     return response.writeHead(200, { 'Content-Type': 'application/javascript', 'Cache-Control': 'no-store' }).end(current);
   }
-  try {
-    const destination = new URL(request.url, upstream);
-    if (destination.origin !== upstream.origin) return response.writeHead(400).end();
-    const actual = await fetch(destination, { signal: AbortSignal.timeout(10000) });
-    response.writeHead(actual.status, { 'Content-Type': actual.headers.get('content-type') || 'application/octet-stream' });
-    response.end(Buffer.from(await actual.arrayBuffer()));
-  } catch {
-    response.writeHead(502).end();
-  }
+  const path = request.url || '';
+  if (!/^\/(?![/\\])[!-~]*$/.test(path)) return response.writeHead(400).end();
+  // The incoming request supplies only the path. The fixture always connects
+  // to the configured port on loopback and never follows redirects.
+  const forwarded = get({
+    hostname: '127.0.0.1',
+    port: upstream.port || 80,
+    path,
+    signal: AbortSignal.timeout(10000)
+  }, actual => {
+    response.writeHead(actual.statusCode, {
+      'Content-Type': actual.headers['content-type'] || 'application/octet-stream'
+    });
+    actual.on('error', error => response.destroy(error));
+    actual.pipe(response);
+  });
+  forwarded.on('error', error => {
+    if (response.headersSent) response.destroy(error);
+    else response.writeHead(502).end();
+  });
 });
 await new Promise(resolve => proxy.listen(0, '127.0.0.1', resolve));
 const local = new URL(`http://127.0.0.1:${proxy.address().port}`);
 let browser;
 try {
-  browser = process.env.KASH_BROWSER === 'firefox' ? await firefox.launch() :
+  browser = process.env.KASH_BROWSER === 'webkit' ? await webkit.launch() : process.env.KASH_BROWSER === 'firefox' ? await firefox.launch() :
     await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const context = await browser.newContext();
   await context.route('**/*', route => new URL(route.request().url()).origin === local.origin ? route.continue() : route.abort());

@@ -61,7 +61,7 @@ export function publishingControls() {
   return `<details id="ksPortfolioPublishing">
     <summary>Publish an unlisted link</summary>
     <p>Anyone with the link can read or copy the snapshot. It stays online until you revoke it. Other people may keep copies.</p>
-    <p>Publishing requires your KashSec account. Your selected text and alias are shared only after you approve the public preview. <a href="/contact.html">Request account deletion</a>.</p>
+    <p>Publishing requires your KashSec account. Your selected text and alias are shared only after you approve the public preview. To delete your cloud account, choose Open account and then Delete my cloud account. <a href="/contact.html">Contact support</a> if you can’t sign in.</p>
     <div class="ks-filters"><button type="button" data-share-check>Check publishing access</button><button type="button" data-share-auth>Open account</button></div>
     <p role="status" data-share-status></p>
     <div data-share-live hidden>

@@ -1,3 +1,4 @@
+import { lessonPracticeCoverageHtml } from './lesson-practice.js';
 import { LESSON_STARTER_LABS, lessonLabId } from './lesson-labs.js';
 import { externalPracticePage, externalPracticeTopic } from './external-practice.js';
 import { publishingControls, wirePublishing } from './portfolio-share.js';
@@ -12,7 +13,7 @@ import {
   buildStudyPlan, STUDY_PRESETS, securityPlusObjectiveHtml, certWorkspace, certWorkspaceRoute, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
   lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, rescheduleStudyPlan, reviewQueue, scoreTrack, shiftQueue, skillById, skillsForPath, trackById, careerGaps
 } from './model.js';
-import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradeLab, labById, labCoaching } from './practice.js';
+import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradePracticeAttempt, practiceRubricVersion, labById, labCoaching } from './practice.js';
 
 import {
   decodeStudioProgress, encodeStudioBackup, parseStudioBackup,
@@ -104,7 +105,7 @@ function wireMode(root, hash, originLesson) {
         for (const [name, value] of data.entries()) input[name] = String(value);
         const previous = next.practice[form.dataset.lab] || {};
         const changed = JSON.stringify(previous.input || {}) !== JSON.stringify(input);
-        next.practice[form.dataset.lab] = { ran: Boolean(previous.ran) && !changed, input };
+        next.practice[form.dataset.lab] = { ...previous, ran: Boolean(previous.ran) && !changed, input };
       }
       next.studioMode = button.dataset.mode;
       saveState(next);
@@ -1017,7 +1018,7 @@ function renderPracticeHome() {
   const labs = PRACTICE_LABS.filter(lab => !lab.coaching).map(labCard).join('');
   const roadmap = LAB_ROADMAP.map(item => `<li><a href="${esc(item.href)}">${esc(item.title)}</a> — ${esc(item.status)}. ${esc(item.note)}</li>`).join('');
   return shell('Practice labs', 'Graded fixtures in the browser. A pass is not a production test and not a certificate.', '<span>Practice</span>', `
-    <p><a href="/practice/external/">Find external practice by topic</a></p>
+    <p><a href="/practice/external/">Find external practice by topic</a> · <a href="/practice/lesson-lab/">See practice coverage by learning path</a></p>
     <details class="ks-card"><summary>Four-minute starter labs</summary><div class="ks-grid">${LESSON_STARTER_LABS.map(labCard).join('')}</div></details>
     <div class="ks-grid">${labs}</div>
     <section class="ks-card"><h2>The 18-lab set</h2><ol>${roadmap}</ol>
@@ -1091,12 +1092,14 @@ function renderPracticeLab(state, lab, originLesson) {
       ? `<label>${esc(field.label)} <textarea name="${esc(field.name)}" maxlength="${field.maxLength}" rows="4" spellcheck="false">
 ${esc(input[field.name])}</textarea></label>`
       : `<label>${esc(field.label)} <select name="${esc(field.name)}">${field.options.map(([value, label]) => `<option value="${esc(value)}"${input[field.name] === value ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></label>`).join('');
-  const grade = saved.ran ? gradeLab(lab, saved.input || {}) : null;
+  const grade = saved.ran ? gradePracticeAttempt(lab, saved) : null;
   const coaching = labCoaching(lab.id);
   const showHint = state.studioMode === 'guided' || state.studioMode === 'standard' || (grade && !grade.passed);
   const hint = showHint ? `<details class="ks-card"${state.studioMode === 'guided' ? ' open' : ''}><summary>Hint</summary><p>${esc(coaching.hint)}</p></details>` : '<p class="ks-note">Expert hides the hint until a check fails.</p>';
   const debrief = grade?.passed ? `<p>${esc(coaching.debrief)}</p>` : '';
-  const results = grade ? `<p role="status">${grade.passed ? `All ${grade.total} checks passed. This fixture still is not a production system.` : `${grade.passedCount} of ${grade.total} checks match.`}</p>${debrief}<ul>${grade.results.filter(item => !item.pass).map(item => `<li>${esc(item.title)}. ${esc(item.why)}</li>`).join('')}</ul>` : '<p>Run the checks before the expected answers are shown.</p>';
+  const results = grade && grade.status !== 'graded'
+    ? '<p role="status">Run the checks again to verify this attempt against the current lab.</p>'
+    : grade ? `<p role="status">${grade.passed ? `All ${grade.total} checks passed. This fixture still is not a production system.` : `${grade.passedCount} of ${grade.total} checks match.`}</p>${debrief}<ul>${grade.results.filter(item => !item.pass).map(item => `<li>${esc(item.title)}. ${esc(item.why)}</li>`).join('')}</ul>` : '<p>Run the checks before the expected answers are shown.</p>';
   const returnHref = originLesson ? lessonHref({ path: originLesson.path.id, id: originLesson.sub.id }) : '';
   return shell(lab.title, lab.summary, `<a href="#/practice">Practice</a> · <span>${esc(lab.title)}</span>`, `
     ${returnHref ? `<p class="practice-return"><a href="${returnHref}">Back to ${esc(originLesson.sub.title)}</a></p>` : ''}
@@ -1151,7 +1154,7 @@ function downloadText(filename, text, type = 'text/markdown;charset=utf-8') {
   URL.revokeObjectURL(url);
 }
 
-export function renderStudio(root, hash, originLesson = null) {
+export function renderStudio(root, hash, originLesson = null, paths = []) {
   flushStudioDraft();
   pendingWriteup = null;
   const state = loadState();
@@ -1266,7 +1269,7 @@ export function renderStudio(root, hash, originLesson = null) {
     const lab = labById(fromLesson ? related : id);
     if (!lab && fromLesson) {
       title = 'Free browser labs · KashSec Academy';
-      root.innerHTML = shell('Free browser labs', 'Open a lesson to start its suggested activity, or browse the lab collection below.', '<a href="#/practice">Practice</a>', '<p><a href="/lesson/">Choose a lesson</a> · <a href="/practice/">Browse free practice labs</a></p>', false);
+      root.innerHTML = shell('Free browser labs', 'Open a lesson to start its suggested activity, or browse the lab collection below.', '<a href="#/practice">Practice</a>', `<p><a href="/lesson/">Choose a lesson</a> · <a href="/practice/">Browse free practice labs</a></p>${paths.length ? lessonPracticeCoverageHtml(paths, esc) : ''}`, false);
     } else if (!lab) root.innerHTML = shell('Lab not found', 'That practice lab is not in this set.', `<a href="#/practice">Practice</a>`, '<p><a href="#/practice">Back to practice</a></p>');
     else {
       root.innerHTML = renderPracticeLab(state, lab, originLesson);
@@ -1670,7 +1673,7 @@ function wirePractice(root, lab, hash, originLesson) {
       input[name] = maximum ? value.slice(0, maximum) : value;
     }
     const next = loadState();
-    next.practice[lab.id] = { ran: true, input };
+    next.practice[lab.id] = { ran: true, input, rubricVersion: practiceRubricVersion(lab) };
     saveState(next);
     renderStudio(root, hash, originLesson);
     root.querySelector('#ksPracticeResult')?.focus();

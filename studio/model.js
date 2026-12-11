@@ -3,7 +3,7 @@
 
 import { EXTERNAL_PRACTICE_PATH, externalPracticePage } from './external-practice.js';
 
-import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, gradeLab, labById, practiceEvidence } from './practice.js';
+import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, gradePracticeAttempt, labById, practiceEvidence } from './practice.js';
 
 export const STUDIO_VERSION = 1;
 export const VERIFIED_ON = '2026-11-18';
@@ -1020,7 +1020,7 @@ CERT_TRACKS.push({
   id: 'network-plus', certId: 'network-plus', name: 'CompTIA Network+', vendor: 'CompTIA', level: 'Entry',
   purpose: 'Build working knowledge of addressing, forwarding, segmentation, monitoring and troubleshooting.',
   status: 'Starter practice for N10-009. Use the official objectives to check which topics still need more study.',
-  verifiedOn: '2026-12-08',
+  verifiedOn: '2026-12-11',
   official: [
     { label: 'CompTIA Network+ exam information and domain summary', url: 'https://www.comptia.org/en-us/certifications/network/' },
     { label: 'IPv4 router requirements and longest match', url: 'https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.4.3' }
@@ -1038,7 +1038,7 @@ CERT_TRACKS.push({
     depthObjective('netplus.security', networkPlusDomains[3][0], 'Keep an approved service available within a defined boundary', 30, 'networking.segmentation.check',
       '12-network-security', 'network-access-control', '#/lesson/12-network-security/network-segmentation-in-practice', 'Review network boundaries'),
     depthObjective('netplus.troubleshooting', networkPlusDomains[4][0], 'Compare evidence before changing network settings', 30, 'networking.routing.prefix',
-      '02-networking', 'network-troubleshooting-tools', '#/practice/route-change-review', 'Compare before and after route evidence')
+      '02-networking', 'network-troubleshooting-tools', '#/practice/network-trace-review', 'Trace a network connection failure')
   ],
   questions: [
     depthQuestion('netplus.q1', 'netplus.concepts', 'Two routes match a destination. One is /16 and one is /24. Which is more specific?',
@@ -1215,6 +1215,36 @@ for (const track of CERT_TRACKS) {
 }
 
 export const RESEARCH = [
+  {
+    id: 'kashsec-network-trace-review', title: 'Writeup: isolate a failed connection by layer',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/network-trace-review', published: '2026-12-11', checked: '2026-12-11',
+    license: 'Original fictional evidence review.', topics: ['networking', 'operations'],
+    minutes: 10, difficulty: 'foundation', skills: ['networking.dns.resolution'], objectives: ['netplus.troubleshooting'],
+    summary: 'Use a paired trace to distinguish a healthy address lease and lookup from a failed connection.',
+    happened: 'A help desk workstation could not reach its service, while another approved segment could. The team collected address settings, a lookup result and minimal TCP event metadata from each workstation.',
+    evidence: 'N1 records the accepted lease. N2 returns the expected service address. N3 shows a reset before TLS. N4 records a working path from another segment. Together they narrow the failure to connection establishment on the sampled path.',
+    uncertainty: 'The captured metadata does not identify which device sent the reset. It also does not establish that all clients can reach the service.',
+    defensive: 'Use a source on each approved segment and compare the intended policy, destination and connection outcome. Fix the confirmed cause, recheck the failing path and verify that the previously healthy one still works.',
+    check: 'Describe the last successful stage and the first observed failure. Which extra observation would allow you to assign the cause?',
+    portfolio: 'Write a redacted diagnostic note with evidence IDs, the failed stage, the proposed owner, and the paired verification results.',
+    reference: { title: 'RFC 9293, TCP connection establishment and resets', url: 'https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5' }
+  },
+  {
+    id: 'kashsec-session-lifecycle', title: 'Writeup: verify sign-out and session rotation',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/session-lifecycle-review', published: '2026-12-11', checked: '2026-12-11',
+    license: 'Original fictional exercise.', topics: ['appsec', 'testing'],
+    minutes: 10, difficulty: 'core', skills: ['appsec.review.trust-boundary'], objectives: [],
+    summary: 'Turn a help desk session policy into a set of checks for rotation, idle expiry and sign-out.',
+    happened: 'A fictional help desk release changed sign-in and the supervisor workflow. The team checked that the sign-in screen appeared after signing out. The release reviewer asked for a server-side result before approving the change.',
+    evidence: 'E1 covers the anonymous-to-member transition. E2 covers the member-to-supervisor transition. E3 records the last accepted activity. E4 identifies the current session at sign-out. The verification record should pair a retired session with a fresh, legitimate session on the same build.',
+    uncertainty: 'These records cover one browser-facing service. They do not establish how sessions are revoked in an identity provider, other devices, or downstream services.',
+    defensive: 'Observe the previous and replacement session after each privilege change. Check expiry around the policy boundary with a controlled test clock. Check that server-side invalidation takes effect at sign-out and that a fresh sign-in still works.',
+    check: 'Write down the single observation that would convince you the server processed the sign-out. State one other service you would check before making a broader claim.',
+    portfolio: 'Keep a redacted table of evidence ID, scenario, expected decision, observed decision, build and remaining follow-up. Refer to fixture IDs and omit credential values.',
+    reference: { title: 'OWASP Session Management Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html' }
+  },
   {
     id: 'kashsec-route-change-review', title: 'Writeup: verify a narrow routing change',
     kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy', url: '#/practice/route-change-review',
@@ -1413,7 +1443,7 @@ export const RESEARCH = [
       "kind": "curated-external",
       "author": "Jakub Oleksy",
       "publisher": "The GitHub Blog",
-      "url": "https://github.blog/news-insights/company-news/github-availability-report-february-2024/",
+      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-february-2024/",
       "published": "2024-03-13",
       "checked": "2026-11-28",
       "license": "Link and original summary only.",
@@ -1439,7 +1469,7 @@ export const RESEARCH = [
       "kind": "curated-external",
       "author": "Jakub Oleksy",
       "publisher": "The GitHub Blog",
-      "url": "https://github.blog/news-insights/company-news/github-availability-report-april-2024/",
+      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-april-2024/",
       "published": "2024-05-10",
       "checked": "2026-11-28",
       "license": "Link and original summary only.",
@@ -1533,7 +1563,7 @@ export const RESEARCH = [
   {
     id: 'github-october-2018-recovery', title: 'GitHub October 2018 post-incident analysis',
     kind: 'curated-external', author: 'GitHub', publisher: 'The GitHub Blog',
-    url: 'https://github.blog/news-insights/company-news/oct21-post-incident-analysis/',
+    url: 'https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/',
     published: '2018-10-30', checked: '2026-11-28', license: 'Link and original summary only.',
     topics: ['soc', 'cloud'], minutes: 18, difficulty: 'core', skills: ['soc.triage.logs'], objectives: [],
     summary: 'Read how GitHub recovered from divergent database writes after a regional connectivity interruption.',
@@ -1581,7 +1611,7 @@ export const RESEARCH = [
   {
     id: 'github-2022-oauth-integrator-advisory', title: 'GitHub 2022 OAuth integration security advisory',
     kind: 'curated-external', author: 'GitHub', publisher: 'The GitHub Blog',
-    url: 'https://github.blog/news-insights/company-news/security-alert-stolen-oauth-user-tokens/',
+    url: 'https://blog.github.com/news-insights/company-news/security-alert-stolen-oauth-user-tokens/',
     published: '2022-04-15', checked: '2026-11-28', license: 'Link and original summary only.',
     topics: ['identity', 'appsec', 'soc'], minutes: 18, difficulty: 'core', skills: ['appsec.review.trust-boundary'], objectives: [],
     summary: 'Read a disclosed integration incident from the perspective of application ownership, token revocation, and account audit evidence.',
@@ -2643,8 +2673,8 @@ export function northbridgeReport(state = {}) {
     const attempt = state.practice?.[id];
     if (!attempt?.ran) lines.push(`${title}: Not checked.`);
     else {
-      const grade = gradeLab(labById(id), attempt.input);
-      lines.push(`${title}: ${grade.passedCount} of ${grade.total} fixture checks passed.`);
+      const grade = gradePracticeAttempt(labById(id), attempt);
+      lines.push(grade.status === 'graded' ? `${title}: ${grade.passedCount} of ${grade.total} fixture checks passed.` : `${title}: Needs recheck.`);
     }
   }
   lines.push('', 'Residual risk: this browser fixture does not include a real session store, a cloud account, a model provider, or an endpoint agent.');
@@ -2737,8 +2767,9 @@ export function shiftQueue(state = {}) {
   const fromPractice = (id, title, href) => {
     const attempt = practice[id];
     if (!attempt?.ran) return { id, title, href, level: 'not-started' };
-    const grade = gradeLab(labById(id), attempt.input || {});
-    return { id, title, href, level: grade.passed ? 'verified' : 'attempted' };
+    const grade = gradePracticeAttempt(labById(id), attempt);
+    const level = grade.status !== 'graded' ? 'needs recheck' : grade.passed ? 'verified' : 'attempted';
+    return { id, title, href, level };
   };
   const fromDesk = (id, title, href, ran, passed) => ({ id, title, href, level: !ran ? 'not-started' : passed ? 'verified' : 'attempted' });
   return [

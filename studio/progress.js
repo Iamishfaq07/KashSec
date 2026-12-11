@@ -6,7 +6,7 @@ import {
   VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
   SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY
 } from './model.js';
-import { PRACTICE_LABS } from './practice.js';
+import { PRACTICE_LABS, practiceInputRules } from './practice.js';
 import { validWriteup, WRITEUP_COUNT_LIMIT } from './research.js';
 import { readBackupSection } from './learner-backup.js';
 
@@ -163,16 +163,19 @@ export function decodeStudioProgress(raw) {
     const src = object(input.practice, PRACTICE_LABS.map(lab => lab.id));
     for (const lab of PRACTICE_LABS) {
       if (!Object.hasOwn(src, lab.id)) continue;
-      const attempt = object(src[lab.id], ['ran', 'input']);
-      const choices = new Map(lab.mode === 'choices'
-        ? lab.items.map(item => [item.id, item.options.map(option => option[0])])
-        : lab.fields.map(item => [item.name, item.maxLength || item.options.map(option => option[0])]));
-      const values = map(attempt.input, [...choices.keys()], (value, key) => {
-        const rule = choices.get(key);
-        return typeof rule === 'number' ? typeof value === 'string' && value.length <= rule : rule.includes(value);
-      });
-      if (Object.hasOwn(attempt, 'ran') && (!bool(attempt.ran) || (attempt.ran && Object.keys(values).length !== choices.size))) repaired = true;
-      state.practice[lab.id] = { input: values, ran: attempt.ran === true && Object.keys(values).length === choices.size };
+      const attempt = object(src[lab.id], ['ran', 'input', 'rubricVersion']);
+      const rules = practiceInputRules(lab);
+      const values = map(attempt.input, [...rules.keys()], (value, key) => rules.get(key)(value));
+      const complete = rules.size > 0 && Object.keys(values).length === rules.size &&
+        record(attempt.input) && Object.keys(attempt.input).length === rules.size &&
+        Object.keys(attempt).every(key => ['ran', 'input', 'rubricVersion'].includes(key));
+      const saved = { input: values, ran: attempt.ran === true && complete };
+      if (Object.hasOwn(attempt, 'ran') && (!bool(attempt.ran) || (attempt.ran && !complete))) repaired = true;
+      if (Object.hasOwn(attempt, 'rubricVersion')) {
+        field(saved, attempt, 'rubricVersion', value => integer(value, 1, Number.MAX_SAFE_INTEGER));
+        if (!Object.hasOwn(saved, 'rubricVersion')) saved.ran = false;
+      }
+      state.practice[lab.id] = saved;
     }
   }
   if (Object.hasOwn(input, 'writeups')) {
