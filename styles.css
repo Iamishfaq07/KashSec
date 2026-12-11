@@ -767,12 +767,39 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.po-tile,.po-ring{animation:none}}
 @media print{.po-art{display:none!important}}
 .path-overview h1{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:.6rem;letter-spacing:-.03em}
-.path-overview .path-tag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-2);border:1px solid var(--border-strong);background:rgba(63,182,168,.06);padding:.35rem .8rem;border-radius:99px;margin-bottom:1.1rem}
+/* Path header label: which path this is, in plain text, and its level as a
+   small chip. Sentence case to match the section labels. */
+.path-overview .path-tag{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.5rem .6rem;font-size:.9rem;font-weight:600;color:var(--teal-ink);margin-bottom:.9rem}
+.path-overview .path-tag-ico{color:var(--teal-2)}
+.path-tag-level{font-size:.78rem;font-weight:500;color:var(--muted);border:1px solid var(--border-strong);border-radius:99px;padding:.18rem .6rem}
+/* Progress reads as a sentence above its bar, in the body face. */
+.po-progress{max-width:24rem;margin:0 0 1.3rem}
+.po-progress .mini-progress-label{font-family:inherit;font-size:.86rem;color:var(--muted);margin:0 0 .45rem}
+.po-progress .mini-progress-label span:last-child{font-variant-numeric:tabular-nums}
+/* Offline options are secondary: one quiet row of text buttons under the
+   main actions rather than two more full buttons. */
+.po-offline{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.1rem;margin-top:1.1rem;font-size:.9rem;color:var(--muted)}
+.po-offline-label{display:inline-flex;align-items:center;gap:.4rem}
+.po-offline-label .kico{width:15px;height:15px}
+.po-link{background:none;border:0;padding:.55rem 0;min-height:44px;font:inherit;font-weight:600;color:var(--amber-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.po-link:hover{text-decoration-thickness:2px}
+.po-link:disabled{color:var(--muted2);cursor:progress;text-decoration:none}
+.po-link:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px}
+.path-overview .path-pack-note{margin-top:.1rem}
+/* Phones: the main action takes a full row, the two secondary ones share
+   the next, so the header ends before the screen does. */
+@media(max-width:560px){
+  .path-overview .hero-btns{gap:.6rem}
+  .path-overview .hero-btns .btn-amber{flex:1 1 100%;justify-content:center}
+  .path-overview .hero-btns .btn-ghost{flex:1 1 0;min-width:0;justify-content:center;white-space:normal;text-align:center;padding-left:.7rem;padding-right:.7rem}
+  .po-offline{gap:0 .9rem}
+}
 .path-overview .lead{color:var(--muted);font-size:1.08rem;margin-bottom:1.5rem;line-height:1.7}
 .sublesson-grid{display:grid;grid-template-columns:1fr;gap:.7rem;margin-top:1.8rem}
 .sublesson-card{display:flex;align-items:center;gap:1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.05rem 1.25rem;text-decoration:none;color:var(--text);transition:border-color .22s var(--ease),transform .18s var(--ease),background .22s var(--ease)}
 .sublesson-card:hover{border-color:rgba(239,164,58,.4);transform:translateX(5px);background:var(--surface2)}
-.sublesson-card .sl-n{font-family:var(--font-mono);font-size:1.05rem;color:var(--amber-ink);font-weight:700;flex-shrink:0;min-width:2.6rem}
+.sublesson-card .sl-n{font-family:var(--font-mono);font-size:1.05rem;color:var(--amber-ink);font-weight:700;flex-shrink:0;min-width:3.6rem;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.sublesson-card .sl-n{min-width:3.1rem;font-size:.95rem}}
 .sublesson-card .sl-body{flex:1;min-width:0}
 .sublesson-card .sl-t{font-family:var(--font-display);font-weight:600;font-size:1.02rem;margin-bottom:.18rem}
 .sublesson-card .sl-d{color:var(--muted);font-size:.86rem;line-height:1.45}
@@ -857,7 +884,8 @@ a{color:inherit}
 .foot-social{display:flex;gap:.5rem;margin-top:1.1rem}
 .foot-social .icon-btn{color:var(--muted)}
 .foot-social .icon-btn:hover,.foot-social .icon-btn:focus-visible{color:var(--amber-ink);border-color:rgba(239,164,58,.45)}
-.foot-cols h2{font-size:.72rem;font-weight:700;line-height:1.4;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin:0 0 1rem}
+/* Footer column headings in sentence case, like the section labels. */
+.foot-cols h2{font-size:.9rem;font-weight:600;line-height:1.4;font-family:var(--font-sans);letter-spacing:0;color:var(--text);margin:0 0 .8rem}
 .foot-cols a{display:block;color:var(--muted);font-size:.92rem;padding:.3rem 0;text-decoration:none;transition:color .18s var(--ease),transform .18s var(--ease)}
 .foot-cols a:hover{color:var(--amber-ink);transform:translateX(3px)}
 .foot-bottom{max-width:var(--maxw);margin:0 auto;padding:1.3rem clamp(1rem,4vw,3rem);display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted2);border-top:1px solid var(--line-soft);gap:1rem;flex-wrap:wrap}
