@@ -87,7 +87,7 @@ try {
   const popupEvent = context.waitForEvent('page');
   await labsLink.click({modifiers:['Control']});
   const popup = await popupEvent;
-  await popup.waitForURL(BASE + '/labs/', { waitUntil: 'commit' });
+  await popup.waitForURL(BASE + '/labs/', { waitUntil: 'commit', timeout: 30000 });
   // A brand-new tab loads the whole app cold; on a busy CI runner that can
   // take longer than the default 10 seconds.
   await popup.getByRole('heading', { level: 1, name: 'Practise inside the browser' }).waitFor({ timeout: 30000 });
