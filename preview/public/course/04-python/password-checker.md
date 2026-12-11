@@ -235,7 +235,7 @@ This is a **real tool**. It exercises:
 
 A hiring manager scanning your GitHub would recognise this as "someone who writes real Python."
 
-:::tip WHERE THIS FITS IN THE COURSE
+:::tip Where this fits in the course
 Password *storage* — how servers should hash and salt passwords — is Path 10. Password *attacks* — how attackers crack them — are in Paths 10 and 09. This checker is your first bridge from Python into applied security.
 :::
 

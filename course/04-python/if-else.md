@@ -19,7 +19,7 @@ Three things to notice:
 2. The **colon** at the end of the line.
 3. The next lines are **indented** (4 spaces is standard). Python uses indentation, not braces, to group code.
 
-:::warn INDENTATION IS SYNTAX
+:::warn Indentation is syntax
 In Python, indentation isn't cosmetic — it's how the language groups blocks. Mixing tabs and spaces, or unequal indentation, will crash your program with an `IndentationError`. Configure your editor to insert 4 spaces on Tab.
 :::
 

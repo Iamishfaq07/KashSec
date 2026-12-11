@@ -41,7 +41,7 @@ Burp listens on `127.0.0.1:8080` by default. Point Firefox at it:
 2. HTTP Proxy: `127.0.0.1`, Port: `8080`. Check **"Also use this proxy for HTTPS."**
 3. No proxy for: leave blank (or add exceptions later if needed).
 
-:::tip USE A SEPARATE FIREFOX PROFILE FOR TESTING
+:::tip Use a separate Firefox profile for testing
 Run `firefox -P` to create a dedicated "pentesting" profile with the proxy configured, separate from your everyday browsing profile. Keeps your normal browsing fast (no proxy) and your testing setup clean and reusable.
 :::
 

@@ -32,7 +32,7 @@ sudo -i                 # open a root shell (careful!)
 
 Sudo asks for **your own password**, not root's. It's logged in `/var/log/auth.log`, so misuse leaves a trail.
 
-:::tip THE ROOT PROMPT LOOKS DIFFERENT
+:::tip The root prompt looks different
 When you're a normal user, the prompt ends in `$`. When you're root (via `sudo -i` or the root user directly), it ends in `#`. That single character is a constant reminder: **you can do damage right now — be careful.**
 :::
 
@@ -123,7 +123,7 @@ ls -l /usr/bin/passwd
 find / -perm -4000 -type f 2>/dev/null
 ```
 
-:::danger SUID IS A PRIVESC GOLDMINE
+:::danger SUID is a privesc goldmine
 A SUID binary owned by root that has any exploitable behaviour (like an old version, or one that spawns a shell) can turn a low-privileged user into root. This is huge in Path 16. Sites like **GTFOBins** catalogue every abusable SUID binary. Sneak preview: `sudo -l` on a target and see if `find`, `vim`, or `less` are in the list.
 :::
 

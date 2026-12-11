@@ -2,7 +2,7 @@
 
 Before we attack or defend anything, we must understand how computers actually communicate. Networking is the *human body* that a security "doctor" needs to understand. This lesson gives you the mental model that everything else hangs on.
 
-:::tip WHY THIS PATH MATTERS
+:::tip Why this path matters
 Almost every attack you'll ever learn about travels across a network. If networking is fuzzy for you, hacking will feel like magic. Get this clear now and the rest of the course opens up.
 :::
 

@@ -98,7 +98,7 @@ Beyond subdomain hunting, DNS has several attack surfaces:
 - **DoH / DoT** — DNS over HTTPS / TLS; encrypts your queries so ISPs and eavesdroppers can't see them.
 - **DNS filtering** — services like Cloudflare 1.1.1.1 for Families or Quad9 block known-malicious domains at resolution time.
 
-:::tip A REAL SPEED / PRIVACY TIP
+:::tip A real speed / privacy tip
 Change your device's DNS server to **1.1.1.1** (Cloudflare) or **8.8.8.8** (Google) or **9.9.9.9** (Quad9). Usually faster than your ISP's default and often better for privacy.
 :::
 

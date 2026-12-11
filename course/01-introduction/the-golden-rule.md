@@ -1,6 +1,6 @@
 # The golden rule: only touch what you're allowed to
 
-:::danger THE MOST IMPORTANT LESSON IN THE COURSE
+:::danger The most important lesson in the course
 If you forget everything else in Path 01, remember this. Everything you'll learn is genuinely powerful, and power pointed at the wrong target causes real harm and real legal trouble. Read this slowly, twice.
 :::
 
@@ -52,7 +52,7 @@ Different countries have different laws, but nearly every developed country has 
 
 You don't need to memorise these. Just know that **the laws exist everywhere, and they are strict.**
 
-:::warn REAL CASES
+:::warn Real cases
 Teenagers who "just wanted to learn" have been arrested, charged, and — in some cases — jailed. A criminal record follows you for life and, ironically, shuts you out of the very security career you were trying to build. It is never worth it.
 :::
 
@@ -129,7 +129,7 @@ Even from someone who genuinely owns the system and genuinely means it, spoken p
 
 Before running any tool at anything, ask yourself one question:
 
-:::tip THE ONE-QUESTION CHECK
+:::tip The one-question check
 **"Do I own this, or has someone clearly given me permission to test it?"**
 
 If the answer isn't a confident *yes*, stop. Don't touch it. When in doubt, practise on your lab or a training platform. **This one habit will protect you for your entire career.**

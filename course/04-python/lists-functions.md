@@ -252,7 +252,7 @@ if __name__ == "__main__":
 
 Every function has one clear job. Every function has a docstring. This is now a genuinely maintainable script — the shape you'll build every future tool around.
 
-:::tip THE ONE-JOB RULE
+:::tip The one-job rule
 Each function should do *one* thing well. If you can't summarise it in a single sentence, split it into smaller functions. This one habit makes code far cleaner over time.
 :::
 

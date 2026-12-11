@@ -14,7 +14,7 @@ Each number ranges from **0 to 255**, so addresses run from `0.0.0.0` to `255.25
 
 For learning, the four-number style (called **IPv4**) is all you need.
 
-:::note IPV4 VS IPV6
+:::note IPv4 vs IPv6
 Both are in active use — most home networks still use IPv4 internally. If you see an address with colons like `fe80::1`, that's IPv6. You'll meet it more as you progress.
 :::
 
@@ -89,7 +89,7 @@ Most devices on a home network don't have a permanently fixed private IP — ins
 - Addresses ending in `.255` are often **broadcast** addresses (a message to everyone on the local network).
 - `0.0.0.0` can mean "all addresses" in some settings.
 
-:::tip LOCALHOST IS YOUR FRIEND
+:::tip Localhost is your friend
 When you install a web server and visit `http://127.0.0.1` or `http://localhost`, you're testing your own machine. That's how you develop and test safely without touching the internet.
 :::
 

@@ -82,7 +82,7 @@ ls --help     # a shorter usage summary
 
 `man` (short for "manual") is a mini book on every command. Use it constantly. When you finish this lesson, `man man` gets meta and reads you the manual on the manual system.
 
-:::tip THE PROFESSIONAL'S HABIT
+:::tip The professional's habit
 Real hackers spend a huge amount of time reading `man` pages and searching. Being lost is normal — being able to find the answer efficiently is the skill.
 :::
 

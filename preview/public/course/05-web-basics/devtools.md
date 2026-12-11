@@ -59,7 +59,7 @@ The panel you'll live in during Path 11. Shows every request the page makes: met
 
 Filter by type (**XHR/Fetch** to see only API calls), right-click any request → **Copy as cURL** (as you practised last lesson).
 
-:::tip PRESERVE LOG
+:::tip Preserve log
 Enable **Preserve log** at the top of the Network panel before you navigate — otherwise the list clears on every page load, and you'll lose the request that mattered.
 :::
 

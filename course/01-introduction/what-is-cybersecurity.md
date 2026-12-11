@@ -2,7 +2,7 @@
 
 Welcome to your very first sub-lesson. We're going to assume you know **absolutely nothing** about this subject — and that's exactly right. By the end of this short lesson you'll understand what cybersecurity actually is, why it exists, and the handful of ideas everything else in the field is built on.
 
-:::tip WHY THIS LESSON
+:::tip Why this lesson
 Understanding the *shape* of the field before diving into tools makes everything that follows click faster. Take your time here — nothing needs memorising, only understanding.
 :::
 
@@ -73,7 +73,7 @@ Let's unpack each one:
 2. **Systems — the machines.** Your laptop and phone, and the powerful computers called **servers** that quietly run websites, apps, and businesses behind the scenes. If an attacker controls the machine, they usually control the data on it too.
 3. **Access — the rules about who can do what.** Making sure only the right people can open the right doors. A surprising number of real breaches are simply *someone getting access they were never supposed to have* — an employee who sees files they shouldn't, or a stranger who slips into an admin account.
 
-:::note THE CIA TRIAD
+:::note The CIA triad
 A handy shorthand you'll meet in Path 10 is the **CIA triad** — Confidentiality, Integrity, Availability — a more formal way of saying "keep data secret, keep it correct, and keep it available." Just the vocabulary here; we'll unpack it properly later.
 :::
 
@@ -110,7 +110,7 @@ As our valuables moved into computers, a new kind of protection had to be invent
 
 One more idea worth planting early, since it will save you real frustration later: there is no single tool, setting, or product you can buy or install that makes something "secure" once and for all. A locked door can still be picked; a firewall can still be misconfigured; a strong password can still be phished. Security is better understood as an ongoing **process** — a continuous cycle of assessing risk, applying layered defenses (a concept called **defense in depth**, which you'll see formalized throughout later paths), monitoring for problems, and adapting as new threats emerge. Anyone who tells you a single product makes you "hacker-proof" is, at best, oversimplifying.
 
-:::tip REASSURANCE
+:::tip Reassurance
 You do not need to be a genius or a "maths person." Cybersecurity is mostly curiosity, logical thinking, and patience. Every expert you've heard of started exactly where you are now.
 :::
 

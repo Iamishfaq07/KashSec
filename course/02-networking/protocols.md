@@ -8,7 +8,7 @@ Think about a phone call. You both follow unspoken rules: one says "hello" first
 
 A **protocol** is exactly that for computers: an agreed set of rules for how two machines communicate — how they start, what format messages take, how they confirm receipt, and how they end.
 
-:::tip THE ONE RULE
+:::tip The one rule
 **Both machines must use the same protocol.** Just as two people must share a language, a Windows machine speaking HTTP can talk to a Linux server speaking HTTP — but neither can suddenly understand a machine speaking a random invented protocol.
 :::
 
@@ -81,7 +81,7 @@ Examples:
 - **RFC 1035** — DNS
 - **RFC 793** — TCP (superseded by RFC 9293)
 
-:::note YOU DON'T NEED TO MEMORISE PROTOCOLS
+:::note You don't need to memorise protocols
 As a beginner, just **recognise the main ones and know what each is for.** Recognition, not memorisation. That's enough to understand what's happening in any packet capture or scan output.
 :::
 

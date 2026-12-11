@@ -36,7 +36,7 @@ sequenceDiagram
 
 You'll hear these terms constantly. Every TCP connection begins with this ritual.
 
-:::tip WHY A SECURITY LEARNER CARES
+:::tip Why a security learner cares
 Port scanners (like Nmap) work by *starting* this handshake with each port to see which answer — a door that completes the handshake is "open." Attackers can also *abuse* it: flooding a server with endless SYN "hello" requests it must try to answer is an attack called a **SYN flood** (a type of denial-of-service).
 :::
 
@@ -83,7 +83,7 @@ This is why the setup can seem fine but audio glitches: different layers, differ
 
 You'll see these in detail in Path 12.
 
-:::lab TRY IT: SEE A REAL HANDSHAKE
+:::lab Try it: see a real handshake
 Open Wireshark (Path 12 covers install). Start a capture. In a browser, visit `http://example.com`. Stop the capture. Filter for `tcp.flags.syn == 1`. You'll see the three-way handshake in the first three packets — SYN, SYN-ACK, ACK — before the actual HTTP request. Magic made visible.
 :::
 

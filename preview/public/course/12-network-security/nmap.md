@@ -184,7 +184,7 @@ sudo nmap -sV -sC -p- -oA lab-scan 192.168.56.20
 
 If you don't yet have a second VM, run every command in this lesson against `scanme.nmap.org` instead — every technique transfers directly.
 
-:::danger LEGAL BOUNDARY, REINFORCED
+:::danger Legal boundary, reinforced
 Nmap is a completely legal, standard tool — but scanning networks or hosts you don't own or have explicit written authorization for is illegal in most jurisdictions, exactly as established in Path 01. `scanme.nmap.org` and your own lab VMs are always safe; random IPs found online are never fair game.
 :::
 

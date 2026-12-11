@@ -45,7 +45,7 @@ flowchart LR
     style E fill:#3FB6A8,color:#04120f,stroke:#3FB6A8
 ```
 
-:::tip THE GOAL IS COMFORT, NOT MASTERY
+:::tip The goal is comfort, not mastery
 You don't need to become a Linux expert overnight. You need to become **comfortable and unafraid.** Comfort comes from doing the labs, making mistakes in your safe lab, and slowly building muscle memory.
 :::
 

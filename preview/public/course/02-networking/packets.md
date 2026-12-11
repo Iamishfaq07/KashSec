@@ -71,7 +71,7 @@ The **OSI model** has 7 layers; in practice you'll mostly deal with the simpler 
 | 2 | **Data Link** | On-the-wire framing + MAC | Ethernet, Wi-Fi |
 | 1 | **Physical** | The actual signal | Cables, radio waves |
 
-:::tip THE MEMORISATION TRICK
+:::tip The memorisation trick
 Bottom to top: **P**lease **D**o **N**ot **T**ell **S**ecret **P**asswords **A**nymore.
 Physical → Data Link → Network → Transport → Session → Presentation → Application.
 :::
@@ -118,7 +118,7 @@ Because your data is broken into labelled envelopes travelling shared roads:
 - A defender can **inspect** packets to spot ones that look malicious (deep-packet inspection, IDS).
 - Packet-level attacks include **SYN floods, ARP poisoning, DNS spoofing, and packet injection** — all covered later.
 
-:::note THE MOST IMPORTANT LAYERS FOR YOU
+:::note The most important layers for you
 As a security learner, you'll mostly work with:
 - **Layer 2** (MAC, ARP) — Wi-Fi and local network attacks
 - **Layer 3** (IP) — routing, scanning, spoofing

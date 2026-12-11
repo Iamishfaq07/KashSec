@@ -175,7 +175,7 @@ This is a direct, practical extension of Path 04's Python automation skills — 
 
 ## Critical discipline: automated findings still require manual verification
 
-:::danger NEVER SUBMIT UNVERIFIED SCANNER OUTPUT
+:::danger Never submit unverified scanner output
 Recall Path 15.4's explicit warning against "spamming low-quality/automated-scanner output." Nuclei is a phenomenal **discovery** tool but produces false positives, and even true positives often need manual investigation to determine *actual* exploitability and impact before they're submission-ready. Always manually verify every automated finding — confirm it with Burp, understand the real impact, and write a proper PoC — before ever submitting it as a report.
 :::
 

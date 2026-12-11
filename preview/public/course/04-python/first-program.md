@@ -108,7 +108,7 @@ The three most common early errors:
 | `IndentationError` | Your indentation is inconsistent |
 | `ModuleNotFoundError` | You imported a library that isn't installed — try `pip install X` |
 
-:::tip DEBUGGING BY PRINT
+:::tip Debugging by print
 The oldest trick in programming: sprinkle `print()` calls to see what's happening at each step. Not glamorous. Extremely effective. Real professionals do this constantly.
 :::
 
