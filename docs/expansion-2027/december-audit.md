@@ -22,6 +22,20 @@ The site loads the local scripts, SW, CVSS worker, fonts, dynamically created co
 2. Exercise sign-in and callback variants, refresh and account switching, a chart and a Mermaid lesson, Markdown sanitization, PDF/JSON exports, CVSS worker, offline lesson and resources, and published portfolio revocation. Record actual third-party destinations and eliminate stale sources. Replace executable inline handlers where confirmed and document remaining narrowly scoped style allowances.
 3. Approve a tested enforcement candidate with the owner. Preserve HSTS, nosniff, framing restrictions, and privacy boundaries. Compare reports before enabling it. [MDN report-only reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only)
 
+### Verification record
+
+The main implementation was verified at `f7652f8dce5420e296ab0d57e3aa42f85bf82e3c`. Chromium used local Python static hosting for application tests and local Wrangler 4.169.0 for the edge contract. Node was 24.22.3. The disposable SQL test used PGlite. Browser account tests used fixture identities.
+
+| Command or check | Local result |
+| --- | --- |
+| `npm ci && npm run build && git diff --exit-code` | Two clean worktrees reproduced 547 lesson pages, 70 core lab pages and 147 Studio pages. |
+| `npm run test:data`, `npm run test:ci-suites`, `npm run test:studio` | 70 integrity checks, 40 required npm script entries checked, and passing Studio, backup, workflow and disposable portfolio SQL suites. |
+| `ASSET_BASE=http://127.0.0.1:3021 node tests/static-assets.test.js`, `BASE=http://127.0.0.1:3021 npm run test:lazy-data` | 603 runtime assets, direct module content, private-path status, offline grading and evidence, and first-open caching, failure and retry for deferred data. |
+| `npm run test:audit`, `npm run test:seo`, `node tests/lesson-end.spec.js` | All 547 lessons rendered, all 70 core lab routes opened, 843 sitemap URLs matched crawlable canonical metadata, and 12 lesson-end checks passed. |
+| `node tests/free-lesson-labs.spec.js`, `node tests/backlog-workflows.spec.js`, `node tests/portfolio-publishing.spec.js` | Checked practice alignment with and without JS, grading/reloading the new labs, returning to a lesson with notes, and unlisted publishing and revocation. |
+| Targeted Firefox and WebKit | Firefox recovery, combined backup, worker upgrade and lesson practice passed. WebKit refresh-free navigation, auth routing, combined backup and simulated origin loss after a worker upgrade passed. Full WebKit network disconnection for Threat Studio remains open. |
+| `npm --prefix preview test`, `npm --prefix preview run typecheck`, `npm audit`, `npm --prefix preview audit`, `npm run review:research-sources` | Preview passed 64 tests and type checking. Both dependency audits returned zero advisories. The read-only source check returned 200 for 38 of 39 URLs and flagged the remaining CISA URL for review. |
+
 ### Browser profiles
 
 Run `BASE=http://127.0.0.1:8000 node scripts/measure-browser.js` against a Python static server in an isolated checkout. It snapshots the desktop and 390 px phone, on fresh load and after a warm offline reload, for home, a Linux lesson and the resources directory. The mobile profile throttles CPU by 4× and uses 150 ms latency and a 1.6 Mbps downlink. Third-party requests are blocked. Measurements include observed LCP, accumulated layout shifts, long tasks, and same-origin transfer at the route-ready checkpoint. They exclude field INP and production compression. LCP/CLS can still change after the checkpoint. [Web Vitals](https://web.dev/articles/vitals)
