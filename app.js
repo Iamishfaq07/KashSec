@@ -7519,16 +7519,37 @@ function levelTier(level){
    (amber), still to come — with a plain-text count for screen readers. The
    sidebar already offers keyboard navigation to every lesson, so the
    segments are pointer shortcuts only and stay out of the tab order. */
-/* Previous / next as cards. The old buttons truncated long titles to an
-   ellipsis inside a 48%-wide pill; a card has room for the whole title,
-   says which direction it goes, and flags a jump into a new path. */
-function pagerCardHTML(t, dir, curPathId){
-  const newPath = t.pathId !== curPathId;
-  const label = dir === 'next' ? (newPath ? `Next path · ${t.pathN}` : 'Next lesson') : (newPath ? `Previous path · ${t.pathN}` : 'Previous lesson');
-  return `<a class="pager-card ${dir}" href="#/lesson/${t.pathId}/${t.subId}" rel="${dir}">
-    <span class="pc-dir">${dir === 'prev' ? '← ' : ''}${label}${dir === 'next' ? ' →' : ''}</span>
-    <span class="pc-title">${newPath ? `<span class="pc-ico">${pathIco(t.pathId)}</span>` : ''}${t.pathN}.${t.subN} · ${escapeHtml(t.subTitle)}</span>
-  </a>`;
+/* The end of a lesson: one panel that names the next lesson and finishes
+   this one on the way there. It replaced a previous/next card pair plus a
+   separate "Finish & continue" button that did nearly the same thing as the
+   next card. The next title stays a real link (rel=next) for middle-click
+   and no-JS readers; the previous lesson is a quiet text link. */
+function lessonEndHTML(ctx, done){
+  const next = ctx.next, prev = ctx.prev;
+  const prevLink = prev ? `<a class="le-prev" href="#/lesson/${prev.pathId}/${prev.subId}" rel="prev">← Back to ${escapeHtml(prev.subTitle)}</a>` : '';
+  if(!next){
+    return `<section class="lesson-end" aria-labelledby="lessonEndTitle">
+      <p class="le-kicker">Last lesson of the course</p>
+      <h2 class="le-title" id="lessonEndTitle">You have reached the end</h2>
+      <p class="le-desc">Explain the main idea in your own words, then take the final exam when you are ready.</p>
+      <div class="le-actions"><button class="btn-amber" id="finishAndContinue" type="button">Finish lesson ✓</button><a class="btn-ghost" href="#/quiz/final">Final exam</a></div>
+      ${prevLink ? `<div class="le-foot">${prevLink}</div>` : ''}
+    </section>`;
+  }
+  const nextPath = PATHS.find(p=>p.id===next.pathId);
+  const nextSub = nextPath?.subs.find(s=>s.id===next.subId);
+  const newPath = next.pathId !== ctx.path.id;
+  const pos = nextPath ? nextPath.subs.findIndex(s=>s.id===next.subId)+1 : 0;
+  const kicker = newPath
+    ? `Up next: a new path, ${escapeHtml(next.pathTitle)}`
+    : `Up next: lesson ${pos} of ${nextPath.subs.length}`;
+  return `<section class="lesson-end${newPath?' is-new-path':''}" aria-labelledby="lessonEndTitle">
+    <p class="le-kicker">${newPath ? `<span class="le-ico" aria-hidden="true">${pathIco(next.pathId)}</span>` : ''}${kicker}</p>
+    <h2 class="le-title" id="lessonEndTitle"><a class="le-next-link" href="#/lesson/${next.pathId}/${next.subId}" rel="next">${escapeHtml(next.subTitle)}</a></h2>
+    ${nextSub?.desc ? `<p class="le-desc">${escapeHtml(nextSub.desc)}</p>` : ''}
+    <div class="le-actions"><button class="btn-amber" id="finishAndContinue" type="button">${done ? 'Continue →' : 'Finish and continue →'}</button></div>
+    <div class="le-foot"><span class="le-hint">${done ? 'You finished this lesson.' : 'Finishing marks this lesson done before moving on.'}</span>${prevLink}</div>
+  </section>`;
 }
 
 /* "02 → 10 → 12" on a career card named paths without linking to them.
@@ -7866,11 +7887,7 @@ async function renderSubLesson(pathId, subId){
           <button class="lr-btn ${STATE.lessonRatings[lessonKey(pathId,subId)]==='down'?'active':''}" id="lrDown" type="button" aria-pressed="${STATE.lessonRatings[lessonKey(pathId,subId)]==='down'}" aria-label="No, not helpful"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M7 22H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3"/><path d="M7 11l4-8a2.5 2.5 0 0 1 3 3l-1 4h5a2 2 0 0 1 2 2.4l-1.4 6A2 2 0 0 1 16.6 22H7z"/></svg></button>
           <span class="lr-thanks" id="lrThanks">${STATE.lessonRatings[lessonKey(pathId,subId)] ? 'Thanks for the feedback!' : ''}</span>
         </div>
-        <div class="reader-nav">
-          ${ctx.prev ? pagerCardHTML(ctx.prev, 'prev', ctx.path.id) : `<span></span>`}
-          ${ctx.next ? pagerCardHTML(ctx.next, 'next', ctx.path.id) : `<span></span>`}
-        </div>
-        <div class="lesson-finish"><p>Ready to move on? Explain the main idea in your own words, then try any practice steps.</p><button class="btn-amber" id="finishAndContinue" type="button">${ctx.next ? 'Finish & continue →' : 'Finish lesson ✓'}</button></div>
+        ${lessonEndHTML(ctx, isComplete(pathId, subId))}
         <div class="reader-foot">
           <button class="suggest-edit report-mistake-btn" id="reportMistakeBtn" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
@@ -8022,6 +8039,12 @@ async function renderSubLesson(pathId, subId){
     btn.classList.toggle('done', done);
     btn.setAttribute('aria-pressed', done);
     document.getElementById('completeBtnLabel').textContent = done ? 'Completed' : 'Mark complete';
+    if(ctx.next){
+      const finish = document.getElementById('finishAndContinue');
+      if(finish) finish.textContent = done ? 'Continue →' : 'Finish and continue →';
+      const hint = app.querySelector('.lesson-end .le-hint');
+      if(hint) hint.textContent = done ? 'You finished this lesson.' : 'Finishing marks this lesson done before moving on.';
+    }
     if(done){currentReaderReset?.();document.getElementById('readerResume')?.replaceChildren();}
     if(done && !prefersReduced()){ btn.classList.remove('just-done'); void btn.offsetWidth; btn.classList.add('just-done'); }
     refreshLessonTrack(ctx);
@@ -8069,7 +8092,7 @@ async function renderSubLesson(pathId, subId){
   wireProgress(pathId, subId);
   if(ctx.next){
     const warm = ()=>prefetchLesson(ctx.next.pathId, ctx.next.subId);
-    app.querySelectorAll('.pager-card.next, #finishAndContinue').forEach(control=>{
+    app.querySelectorAll('.le-next-link, #finishAndContinue').forEach(control=>{
       control.addEventListener('pointerenter', warm);
       control.addEventListener('focus', warm);
       control.addEventListener('pointerdown', warm, {passive:true});
