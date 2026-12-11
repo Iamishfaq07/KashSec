@@ -821,6 +821,8 @@ function choiceGrade(lab, input = {}) {
 }
 
 const failedGrade = status => ({ ...tally([]), status });
+const practiceRecord = value => value !== null && typeof value === 'object' &&
+  [Object.prototype, null].includes(Object.getPrototypeOf(value));
 
 export const practiceRubricVersion = lab => lab.rubricVersion ?? 1;
 
@@ -836,7 +838,7 @@ export function practiceInputRules(lab) {
 
 export function gradeLab(lab, input = {}) {
   if (!lab || labById(lab.id) !== lab) return failedGrade('unavailable');
-  if (!input || ![Object.prototype, null].includes(Object.getPrototypeOf(input))) {
+  if (!practiceRecord(input)) {
     return failedGrade('invalid-input');
   }
   try {
@@ -865,7 +867,10 @@ export function gradeLab(lab, input = {}) {
 }
 
 export function gradePracticeAttempt(lab, attempt) {
-  if (attempt?.ran !== true) return failedGrade('invalid-input');
+  if (!practiceRecord(attempt) || attempt.ran !== true || !Object.hasOwn(attempt, 'ran') ||
+      !Object.hasOwn(attempt, 'input') || Object.keys(attempt).some(key => !['ran', 'input', 'rubricVersion'].includes(key))) {
+    return failedGrade('invalid-input');
+  }
   if (lab && (Object.hasOwn(attempt, 'rubricVersion') ? attempt.rubricVersion : 1) !== practiceRubricVersion(lab)) {
     return failedGrade('stale-rubric');
   }
@@ -912,8 +917,10 @@ export function validatePractice() {
 }
 
 export function practiceEvidence(saved = {}) {
+  if (!practiceRecord(saved)) return [];
   const items = [];
   for (const lab of PRACTICE_LABS) {
+    if (!Object.hasOwn(saved, lab.id)) continue;
     const attempt = saved[lab.id];
     const grade = gradePracticeAttempt(lab, attempt);
     if (grade.status !== 'graded') continue;

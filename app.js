@@ -2892,7 +2892,7 @@ function renderStudio(hash){
     const lessonKey = hash === '#/practice/lesson-lab' ? new URLSearchParams(location.search).get('from') : '';
     const parts = lessonKey?.split('/') || [];
     const originLesson = parts.length === 2 ? findSubContext(parts[0], parts[1]) : null;
-    mod.renderStudio(app, hash, originLesson);
+    mod.renderStudio(app, hash, originLesson, PATHS);
     currentStudioFlush = mod.flushStudioDraft;
     for(const file of ['ui.js','model.js','practice.js','progress.js','learner-backup.js','calendar.js','research.js','portfolio.js','portfolio-share.js','external-practice.js','lesson-labs.js']){
       cacheOpenedAsset('studio/' + file);
@@ -16546,7 +16546,10 @@ function ensureDataScript(file, ready){
   if(ready()) return Promise.resolve();
   if(dataScriptPromises[file]) return dataScriptPromises[file];
   dataScriptPromises[file] = withTimeout(loadScript(file), 12000, 'Loading ' + file)
-    .then(()=>{ if(!ready()) throw Error('Missing data from ' + file); })
+    .then(()=>{
+      if(!ready()) throw Error('Missing data from ' + file);
+      cacheOpenedAsset(file);
+    })
     .catch(err=>{ delete dataScriptPromises[file]; throw err; });
   return dataScriptPromises[file];
 }

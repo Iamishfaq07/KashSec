@@ -257,6 +257,30 @@ jobs:
           node tests/offline-upgrade.spec.js
           node tests/backlog-workflows.spec.js
 
+  webkit-learning-state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: http://127.0.0.1:8000
+      KASH_BROWSER: webkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - name: Verify navigation, account state and backup in WebKit
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "$BASE/index.html" -o /dev/null
+          node tests/navigation-refresh.spec.js
+          npm run test:auth-navigation
+          node tests/learner-backup.spec.js
+
   cloudflare-static-assets:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -110,6 +110,18 @@ try {
   await page.getByRole('link', { name: 'Read the session verification writeup' }).click();
   await page.getByRole('heading', { level: 1, name: 'Writeup: verify sign-out and session rotation' }).waitFor();
 
+  const noJS = await browser.newContext({ javaScriptEnabled: false });
+  const staticPage = await noJS.newPage();
+  await staticPage.goto(new URL('/practice/lesson-lab/', base).href);
+  const footer = page => page.locator('#practice-coverage tfoot td');
+  const expected = [coverage.exact, coverage.skill, coverage.path, 0].map(String);
+  assert.deepEqual(await footer(staticPage).allTextContents(), expected);
+  await noJS.close();
+  await go('/practice/lesson-lab/');
+  await page.getByText('Lesson practice coverage by path').click();
+  assert.deepEqual(await footer(page).allTextContents(), expected);
+  assert.equal(await page.locator('#practice-coverage tbody tr').count(), paths.length);
+
   for (const source of ['https://example.net/', '03-linux/not-a-lesson']) {
     await go(`/practice/lesson-lab/?from=${encodeURIComponent(source)}`);
     await page.getByRole('heading', { level: 1, name: 'Free browser labs' }).waitFor();

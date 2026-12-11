@@ -1007,6 +1007,6 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), smXml);
 fs.writeFileSync(path.join(ROOT, 'lesson-updated.js'),
   `/* Generated from source history by generate-prerender.js. Content change dates, not editorial review dates. */\nconst LESSON_UPDATED = ${JSON.stringify(lessonUpdated)};\n`);
 
-publishStudio();
+publishStudio(PATHS);
 
 console.log(`Prerender complete: ${written} lesson pages + ${PATHS.length} path overviews + 1 path hub + ${toolsWritten} tools + ${labsWritten} labs + 1 FAQ. sitemap.xml updated (${sitemapUrls.length} URLs).`);

@@ -77,8 +77,6 @@ try {
   await page.goto(`${BASE}/#/changelog`);
   await page.waitForSelector('.changelog .cl-entry');
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-  await page.reload();
-  await page.waitForSelector('.changelog .cl-entry');
   await page.waitForFunction(async () => Boolean(await caches.match('/changelog.js')));
   await offline.setOffline(true);
   await page.reload();

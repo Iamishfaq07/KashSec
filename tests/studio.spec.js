@@ -163,7 +163,9 @@ try {
 const stale = { ran: true, input: oauth.secureInput, rubricVersion: 2 };
 assert.equal(gradePracticeAttempt(oauth, stale).status, 'stale-rubric');
 for (const practice of [
+  null, Object.create({ oauth: { ran: true, input: oauth.secureInput } }),
   { oauth: stale }, { oauth: { ran: 'true', input: oauth.secureInput } },
+  { oauth: { ran: true, input: oauth.secureInput, unexpected: true } },
   { oauth: { ran: true, input: [] } }, { 'retired-lab': { ran: true, input: oauth.secureInput } }
 ]) {
   const state = { practice };

@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { studioPages } from './studio/model.js';
+import { lessonPracticeCoverageHtml } from './studio/lesson-practice.js';
 import { EXPERT_LABS } from './expert-labs.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
@@ -44,7 +45,13 @@ function studioLastmod() {
   }
 }
 
-export function publishStudio() {
+export function publishStudio(paths) {
+  if (!paths) {
+    const source = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+    const catalog = source.match(/const PATHS = (\[[\s\S]*?\n\]);/)?.[1];
+    if (!catalog) throw new Error('Course catalog could not be read');
+    paths = new Function(`return ${catalog}`)();
+  }
   const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const header = index.match(/<header\b[\s\S]*?<\/header>/)?.[0];
   const footer = index.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
@@ -53,6 +60,8 @@ export function publishStudio() {
   const lastmod = studioLastmod();
   const entries = [];
   const pages = studioPages();
+  const coverage = pages.find(page => page.path === '/practice/lesson-lab/');
+  coverage.body += lessonPracticeCoverageHtml(paths, escapeAttr);
   const kinds = { certlab: 'Certification prep', research: 'Research', practice: 'Practice fixture', skills: 'Skill', cybercity: 'Case desk' };
   const discovery = pages.flatMap(page => {
     const [, section, id] = page.path.split('/');

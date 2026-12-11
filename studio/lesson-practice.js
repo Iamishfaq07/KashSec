@@ -120,3 +120,29 @@ export function validateLessonPractice(paths, skillIds) {
   }
   return errors;
 }
+
+export function lessonPracticeCoverageHtml(paths, escape) {
+  const levels = ['exact', 'skill', 'path', 'unavailable'];
+  const totals = { exact: 0, skill: 0, path: 0, unavailable: 0 };
+  const rows = paths.map(path => {
+    const counts = { exact: 0, skill: 0, path: 0, unavailable: 0 };
+    for (const lesson of path.subs) {
+      const level = quickLabForLesson(path.id, lesson.id)?.relevance || 'unavailable';
+      counts[level]++;
+      totals[level]++;
+    }
+    return `<tr><th scope="row"><a href="/lesson/${escape(path.id)}/">${escape(path.title)}</a></th>${levels.map(level => `<td>${counts[level]}</td>`).join('')}</tr>`;
+  });
+  return `<details class="ks-card" id="practice-coverage">
+    <summary>Lesson practice coverage by path</summary>
+    <p>A lesson match exercises a topic from that lesson. A related skill exercise practises one relevant skill. Path practice covers a broader topic from the same path. Lessons can share an exercise.</p>
+    <div class="ks-table-wrap" tabindex="0" role="region" aria-label="Lesson practice coverage">
+      <table class="ks-compare">
+        <caption>Lesson matches and suggestions</caption>
+        <thead><tr><th scope="col">Learning path</th><th scope="col">Lesson</th><th scope="col">Skill</th><th scope="col">Path</th><th scope="col">Unavailable</th></tr></thead>
+        <tbody>${rows.join('')}</tbody>
+        <tfoot><tr><th scope="row">All paths</th>${levels.map(level => `<td>${totals[level]}</td>`).join('')}</tr></tfoot>
+      </table>
+    </div>
+  </details>`;
+}

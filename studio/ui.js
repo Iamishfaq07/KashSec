@@ -1,3 +1,4 @@
+import { lessonPracticeCoverageHtml } from './lesson-practice.js';
 import { LESSON_STARTER_LABS, lessonLabId } from './lesson-labs.js';
 import { externalPracticePage, externalPracticeTopic } from './external-practice.js';
 import { publishingControls, wirePublishing } from './portfolio-share.js';
@@ -1017,7 +1018,7 @@ function renderPracticeHome() {
   const labs = PRACTICE_LABS.filter(lab => !lab.coaching).map(labCard).join('');
   const roadmap = LAB_ROADMAP.map(item => `<li><a href="${esc(item.href)}">${esc(item.title)}</a> — ${esc(item.status)}. ${esc(item.note)}</li>`).join('');
   return shell('Practice labs', 'Graded fixtures in the browser. A pass is not a production test and not a certificate.', '<span>Practice</span>', `
-    <p><a href="/practice/external/">Find external practice by topic</a></p>
+    <p><a href="/practice/external/">Find external practice by topic</a> · <a href="/practice/lesson-lab/">See practice coverage by learning path</a></p>
     <details class="ks-card"><summary>Four-minute starter labs</summary><div class="ks-grid">${LESSON_STARTER_LABS.map(labCard).join('')}</div></details>
     <div class="ks-grid">${labs}</div>
     <section class="ks-card"><h2>The 18-lab set</h2><ol>${roadmap}</ol>
@@ -1153,7 +1154,7 @@ function downloadText(filename, text, type = 'text/markdown;charset=utf-8') {
   URL.revokeObjectURL(url);
 }
 
-export function renderStudio(root, hash, originLesson = null) {
+export function renderStudio(root, hash, originLesson = null, paths = []) {
   flushStudioDraft();
   pendingWriteup = null;
   const state = loadState();
@@ -1268,7 +1269,7 @@ export function renderStudio(root, hash, originLesson = null) {
     const lab = labById(fromLesson ? related : id);
     if (!lab && fromLesson) {
       title = 'Free browser labs · KashSec Academy';
-      root.innerHTML = shell('Free browser labs', 'Open a lesson to start its suggested activity, or browse the lab collection below.', '<a href="#/practice">Practice</a>', '<p><a href="/lesson/">Choose a lesson</a> · <a href="/practice/">Browse free practice labs</a></p>', false);
+      root.innerHTML = shell('Free browser labs', 'Open a lesson to start its suggested activity, or browse the lab collection below.', '<a href="#/practice">Practice</a>', `<p><a href="/lesson/">Choose a lesson</a> · <a href="/practice/">Browse free practice labs</a></p>${paths.length ? lessonPracticeCoverageHtml(paths, esc) : ''}`, false);
     } else if (!lab) root.innerHTML = shell('Lab not found', 'That practice lab is not in this set.', `<a href="#/practice">Practice</a>`, '<p><a href="#/practice">Back to practice</a></p>');
     else {
       root.innerHTML = renderPracticeLab(state, lab, originLesson);
