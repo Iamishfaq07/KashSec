@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -209,7 +209,7 @@ jobs:
           BASE: http://127.0.0.1:8000
 
   additional-browser-checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
@@ -234,7 +234,7 @@ jobs:
           npm run test:${{ matrix.suite }}
 
   firefox-learning-state:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       BASE: http://127.0.0.1:8000
@@ -258,7 +258,7 @@ jobs:
           node tests/backlog-workflows.spec.js
 
   webkit-learning-state:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       BASE: http://127.0.0.1:8000
@@ -283,7 +283,7 @@ jobs:
           node tests/offline-upgrade.spec.js
 
   cloudflare-static-assets:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
