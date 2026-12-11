@@ -56,7 +56,7 @@ The field traditionally sorts hackers by the colour of an imaginary hat, borrowe
 - **Black hat** — the criminals. They break in *without permission* to steal, damage, or spy. This is illegal and can lead to prison. We study how they think so we can defend — we never act like them.
 - **Grey hat** — the murky middle. They might poke at a system without permission but without meaning harm (e.g., finding a flaw and reporting it uninvited). Intentions may be good, but because there was **no permission**, what they do is usually still illegal and risky.
 
-:::warn THE ONE LINE
+:::warn The one line
 The single line separating a white hat from a criminal is **permission**. Same skills, same tools — but the ethical hacker was *invited*. Sub-lesson 1.4 is entirely about this line.
 :::
 
@@ -103,7 +103,7 @@ Let's meet each role briefly. You'll see the full career details in the **[Caree
 ### SOC Analyst
 **SOC** stands for **Security Operations Centre** — a kind of security control room. These analysts watch alerts and network activity in real time, spot attacks as they happen, and respond.
 
-:::tip GREAT FIRST JOB
+:::tip Great first job
 SOC Analyst is one of the most common **first jobs** in security. Entry-friendly, and it gives you a broad view of real-world attacks.
 :::
 
@@ -140,7 +140,7 @@ Salaries vary enormously by country, but a rough shape looks like this:
 | AppSec Engineer | Junior | Solid | Principal at big tech |
 | Cloud Security | Growing | Strong | Very well compensated |
 
-:::note DON'T CHOOSE YET
+:::note Don't choose yet
 You don't have to choose your specialisation now. As you move through this course you'll naturally discover what excites you — breaking things, defending them, investigating them, or building safe ones.
 :::
 

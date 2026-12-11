@@ -95,7 +95,7 @@ Using your home router's admin panel:
 4. If your router supports it, set up a separate guest network and move any smart-home/IoT devices onto it, isolated from your personal computers and phones.
 5. Consider (with your own network, using a USB Wi-Fi adapter that supports monitor mode) trying `airodump-ng wlan0mon` to simply **observe** nearby network names, channels, and encryption types — no attacking, purely passive awareness-building of what's visible in your own environment.
 
-:::danger AUTHORIZATION REQUIRED FOR ANY ACTIVE ATTACK
+:::danger Authorization required for any active attack
 Capturing handshakes, deauthenticating clients, or attempting to crack passwords is only legal against networks you own or have **explicit written authorization** to test — exactly the legal framework from Path 01. Never run these techniques against a neighbour's network, a coffee shop's Wi-Fi, or any network you don't have clear authorization for, even "just to see if it works."
 :::
 

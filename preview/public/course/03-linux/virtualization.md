@@ -75,7 +75,7 @@ You'll frequently hear "containers" (Docker, referenced throughout Path 16's con
 
 Real security professionals *never* run risky tools or open suspicious files on their real machine. They always use a VM. You're about to learn the exact same setup the pros use daily. **Building this lab is a genuine milestone.**
 
-:::tip PICTURE IT
+:::tip Picture it
 A VM is a sealed, transparent box on your desk. You can do anything inside the box — even set off a firework — and your desk stays clean. If the box gets wrecked, you grab a fresh identical box. That safety is what makes fearless learning possible.
 :::
 
