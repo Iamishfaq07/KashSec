@@ -41,10 +41,52 @@ try {
   await page.locator('.lesson-end.is-new-path').waitFor();
   check((await page.locator('.lesson-end .le-kicker').textContent()).includes('a new path, Operating Systems & Linux'), 'the last lesson of a path names the next path');
 
+  const bridgeCase = await page.evaluate(() => {
+    const source = findPath('05-web-basics');
+    const target = findPath('11-web-security');
+    const complete = (path, subs = path.subs) => {
+      for(const sub of subs) STATE.completed[lessonKey(path.id, sub.id)] = Date.now();
+    };
+    complete(findPath('02-networking'));
+    complete(source, source.subs.slice(0, -1));
+    complete(target, target.subs.slice(0, 1));
+    const last = source.subs.at(-1).id;
+    return {hash: `#/lesson/${source.id}/${last}`, href: `#/lesson/${target.id}/${target.subs[1].id}`, last};
+  });
+  await page.evaluate(hash => navigateTo(hash), bridgeCase.hash);
+  const bridge = page.locator('#lessonPathBridge .path-bridge');
+  await bridge.waitFor();
+  check(await bridge.locator('a').getAttribute('href') === bridgeCase.href &&
+    (await bridge.textContent()).includes('last prerequisite'), 'a learner can see a ready downstream path and its first unfinished lesson');
+  await page.locator('#completeBtn').click();
+  check((await bridge.textContent()).includes('You’ve completed'), 'the bridge updates when the learner finishes the path');
+  await page.locator('#completeBtn').click();
+  await page.locator('.notes-panel summary').click();
+  await page.locator('#lessonNotes').fill('Keep my notes when exploring another path.');
+  await bridge.locator('a').click();
+  await page.waitForFunction(href => activeRoute() === href, bridgeCase.href);
+  check(await page.evaluate(id => !isComplete('05-web-basics', id) &&
+    getNote('05-web-basics', id) === 'Keep my notes when exploring another path.', bridgeCase.last),
+    'exploring a path preserves notes and leaves lesson completion to the learner');
+
+  await page.evaluate(hash => {
+    const webSecurity = findPath('11-web-security');
+    for(const sub of webSecurity.subs) STATE.completed[lessonKey(webSecurity.id, sub.id)] = Date.now();
+    STATE.studyPlan.pathId = '21-api-security';
+    navigateTo(hash);
+  }, bridgeCase.hash);
+  await bridge.waitFor();
+  check((await bridge.locator('a').getAttribute('href')).startsWith('#/lesson/21-api-security/'),
+    'the bridge prefers the learner’s saved focus when its prerequisites are ready');
+
   const last = await page.evaluate(() => { const p = PATHS[PATHS.length - 1]; return p.id + '/' + p.subs[p.subs.length - 1].id; });
   await page.evaluate(k => navigateTo('#/lesson/' + k), last);
   await page.locator('.lesson-end a[href="#/quiz/final"]').waitFor();
   check((await page.locator('#finishAndContinue').textContent()).includes('Finish lesson') && await page.locator('.lesson-end a[rel="next"]').count() === 0, 'the last lesson of the course points to the final exam');
+  await page.locator('#finishAndContinue').click();
+  await page.reload();
+  check((await page.locator('#finishAndContinue').textContent()).includes('Lesson finished'),
+    'the last-course completion label is restored from saved progress');
 
   check(errors.length === 0, `no page errors (${errors.join('; ')})`);
   console.log(`Lesson end: ${checks} checks passed`);

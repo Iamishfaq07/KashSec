@@ -116,6 +116,18 @@ try {
   });
   check(await page.locator('.study-lesson').count() === 0 && await page.getByRole('link', {name:'Review flashcards →'}).isVisible(),
     'a completed focus offers review instead of a broken next lesson');
+  check(await page.locator('#studyPlanQueue .path-bridge').count() === 0,
+    'a completed focus skips paths with outstanding prerequisites');
+  await page.evaluate(()=>{
+    for(const id of ['01-introduction','02-networking']){
+      for(const sub of findPath(id).subs) STATE.completed[lessonKey(id,sub.id)]=Date.now();
+    }
+  });
+  await savePlan(page, '02-networking', 2);
+  const bridge = page.locator('#studyPlanQueue .path-bridge a');
+  check((await bridge.getAttribute('href')).startsWith('#/lesson/05-web-basics/') &&
+    await page.getByRole('link', {name:'Review flashcards →'}).isVisible(),
+    'the planner suggests an eligible next path and keeps review available');
   for(const theme of ['dark','light']){
     await page.evaluate(theme=>{STATE.theme=theme;applyTheme();}, theme);
     for(const width of [320,390,768,1280]){
