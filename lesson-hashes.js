@@ -100,7 +100,7 @@ const LESSON_HASHES = {
  "05-web-basics/html-css-js": "21edc31510",
  "05-web-basics/client-vs-server": "f4303192a9",
  "05-web-basics/http-methods-status-codes": "4a1b91aee5",
- "05-web-basics/cookies-sessions": "091a96b6f1",
+ "05-web-basics/cookies-sessions": "9e1ac993bd",
  "05-web-basics/browser-storage-basics": "cef59c3a81",
  "05-web-basics/same-origin-policy-and-cors": "6c363056bc",
  "05-web-basics/apis-json": "9003035909",

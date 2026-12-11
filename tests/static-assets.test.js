@@ -1,12 +1,27 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { studioPages } from '../studio/model.js';
+import { runtimeAssets } from './runtime-assets.js';
 
 // Run against a local Wrangler instance so the asset matcher and edge-style
 // HTML redirects are exercised, rather than Python's unrestricted file server.
 const base = new URL(process.env.ASSET_BASE || 'http://127.0.0.1:3001');
 assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Use a local Wrangler instance');
 const get = path => fetch(new URL(path, base), { signal: AbortSignal.timeout(10000) });
+
+const assets = runtimeAssets();
+for (let index = 0; index < assets.length; index += 16) {
+  await Promise.all(assets.slice(index, index + 16).map(async path => {
+    const response = await get(path);
+    await response.arrayBuffer();
+    assert.equal(response.status, 200, path);
+    const type = response.headers.get('content-type') || '';
+    if (path.endsWith('.js')) assert.match(type, /javascript/i, path);
+    else if (path.endsWith('.css')) assert.match(type, /text\/css/i, path);
+    else if (path !== '/') assert.doesNotMatch(type, /text\/html/i, path);
+  }));
+}
+console.log(`PASS: ${assets.length} discovered runtime assets are served.`);
 
 for (const page of studioPages()) {
   const response = await get(page.path);
@@ -18,6 +33,8 @@ for (const [path, token] of [
   ['/', 'KashSec'], ['/lesson/03-linux/terminal-basics', '<article'],
   ['/practice/', 'Practice'], ['/passport/view/', 'noindex,nofollow,noarchive'], ['/certlab/security-plus/', 'Security+'],
   ['/research/', 'Research'], ['/course/03-linux/terminal-basics.md', '# '],
+  ['/changelog.js', 'const CHANGELOG'], ['/legal.js', 'const LEGAL'],
+  ['/resource-hub.js', 'const RESOURCE_HUB'],
   ['/tasks.js', 'const TASKS'], ['/downloads/expert_security_lab.py', 'import '],
   ['/studio/model.js', 'STUDIO_VERSION'], ['/sw.js', 'CACHE'],
   ['/sitemap.xml', 'kashsec.com'], ['/vendor/marked.min.js', 'marked']
@@ -29,6 +46,7 @@ for (const [path, token] of [
 
 for (const path of [
   '/tasks-source.js', '/generate-tasks.js', '/package-lock.json', '/README.md',
+  '/wrangler.jsonc', '/tip-desk.png', '/tip-mob.png',
   '/supabase/migrations/20261128230000_portfolio.sql',
   '/supabase/migrations/20261130104000_delete_own_account.sql',
   '/scripts/review-research-sources.js',

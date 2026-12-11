@@ -12,7 +12,7 @@ import {
   buildStudyPlan, STUDY_PRESETS, securityPlusObjectiveHtml, certWorkspace, certWorkspaceRoute, coachAnswer, coverage, esc, explainNext, filterEvents, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage,
   lessonHref, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, readinessLabel, researchById, researchKindLabel, rescheduleStudyPlan, reviewQueue, scoreTrack, shiftQueue, skillById, skillsForPath, trackById, careerGaps
 } from './model.js';
-import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradeLab, labById, labCoaching } from './practice.js';
+import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, glossaryById, gradePracticeAttempt, practiceRubricVersion, labById, labCoaching } from './practice.js';
 
 import {
   decodeStudioProgress, encodeStudioBackup, parseStudioBackup,
@@ -104,7 +104,7 @@ function wireMode(root, hash, originLesson) {
         for (const [name, value] of data.entries()) input[name] = String(value);
         const previous = next.practice[form.dataset.lab] || {};
         const changed = JSON.stringify(previous.input || {}) !== JSON.stringify(input);
-        next.practice[form.dataset.lab] = { ran: Boolean(previous.ran) && !changed, input };
+        next.practice[form.dataset.lab] = { ...previous, ran: Boolean(previous.ran) && !changed, input };
       }
       next.studioMode = button.dataset.mode;
       saveState(next);
@@ -1091,12 +1091,14 @@ function renderPracticeLab(state, lab, originLesson) {
       ? `<label>${esc(field.label)} <textarea name="${esc(field.name)}" maxlength="${field.maxLength}" rows="4" spellcheck="false">
 ${esc(input[field.name])}</textarea></label>`
       : `<label>${esc(field.label)} <select name="${esc(field.name)}">${field.options.map(([value, label]) => `<option value="${esc(value)}"${input[field.name] === value ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select></label>`).join('');
-  const grade = saved.ran ? gradeLab(lab, saved.input || {}) : null;
+  const grade = saved.ran ? gradePracticeAttempt(lab, saved) : null;
   const coaching = labCoaching(lab.id);
   const showHint = state.studioMode === 'guided' || state.studioMode === 'standard' || (grade && !grade.passed);
   const hint = showHint ? `<details class="ks-card"${state.studioMode === 'guided' ? ' open' : ''}><summary>Hint</summary><p>${esc(coaching.hint)}</p></details>` : '<p class="ks-note">Expert hides the hint until a check fails.</p>';
   const debrief = grade?.passed ? `<p>${esc(coaching.debrief)}</p>` : '';
-  const results = grade ? `<p role="status">${grade.passed ? `All ${grade.total} checks passed. This fixture still is not a production system.` : `${grade.passedCount} of ${grade.total} checks match.`}</p>${debrief}<ul>${grade.results.filter(item => !item.pass).map(item => `<li>${esc(item.title)}. ${esc(item.why)}</li>`).join('')}</ul>` : '<p>Run the checks before the expected answers are shown.</p>';
+  const results = grade && grade.status !== 'graded'
+    ? '<p role="status">Run the checks again to verify this attempt against the current lab.</p>'
+    : grade ? `<p role="status">${grade.passed ? `All ${grade.total} checks passed. This fixture still is not a production system.` : `${grade.passedCount} of ${grade.total} checks match.`}</p>${debrief}<ul>${grade.results.filter(item => !item.pass).map(item => `<li>${esc(item.title)}. ${esc(item.why)}</li>`).join('')}</ul>` : '<p>Run the checks before the expected answers are shown.</p>';
   const returnHref = originLesson ? lessonHref({ path: originLesson.path.id, id: originLesson.sub.id }) : '';
   return shell(lab.title, lab.summary, `<a href="#/practice">Practice</a> · <span>${esc(lab.title)}</span>`, `
     ${returnHref ? `<p class="practice-return"><a href="${returnHref}">Back to ${esc(originLesson.sub.title)}</a></p>` : ''}
@@ -1670,7 +1672,7 @@ function wirePractice(root, lab, hash, originLesson) {
       input[name] = maximum ? value.slice(0, maximum) : value;
     }
     const next = loadState();
-    next.practice[lab.id] = { ran: true, input };
+    next.practice[lab.id] = { ran: true, input, rubricVersion: practiceRubricVersion(lab) };
     saveState(next);
     renderStudio(root, hash, originLesson);
     root.querySelector('#ksPracticeResult')?.focus();

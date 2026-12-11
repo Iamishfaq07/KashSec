@@ -19,6 +19,22 @@ delete legacy.plans[track.id].weekdays;
 for (const day of legacy.plans[track.id].days) { delete day.activities; delete day.overload; }
 assert.deepEqual(parseStudioBackup(encodeStudioBackup(legacy)), legacy);
 
+const stale = structuredClone(good);
+const firstLab = PRACTICE_LABS[0].id;
+stale.practice[firstLab].rubricVersion = 2;
+assert.deepEqual(parseStudioBackup(encodeStudioBackup(stale)), stale, 'a historical attempt stays in the backup');
+stale.practice[firstLab].rubricVersion = null;
+const invalidRubric = decodeStudioProgress(JSON.stringify({ ...stale, version: 1 }));
+assert.equal(invalidRubric.repaired, true);
+assert.equal(invalidRubric.state.practice[firstLab].ran, false);
+assert.deepEqual(invalidRubric.state.practice[firstLab].input, good.practice[firstLab].input);
+
+const forged = structuredClone(good);
+forged.practice[firstLab].input = { ...forged.practice[firstLab].input, unexpected: true };
+const repairedAttempt = decodeStudioProgress(JSON.stringify({ ...forged, version: 1 }));
+assert.equal(repairedAttempt.state.practice[firstLab].ran, false);
+assert.deepEqual(repairedAttempt.state.practice[firstLab].input, good.practice[firstLab].input);
+
 const malformed = JSON.stringify({
   ...good, version: 1, mastered: ['foundations.cia', '__proto__', {}],
   plans: { [track.id]: { ...plan, days: [{ ...plan.days[0], minutes: [1] }] } },

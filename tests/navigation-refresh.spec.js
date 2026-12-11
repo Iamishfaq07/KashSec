@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import {chromium} from 'playwright';
+import { chromium, webkit } from 'playwright';
 
 /* Show a navigation link the way a user would: the phone menu when the bar
    is collapsed, otherwise the Learn/Practice/Career menu that holds it. */
@@ -13,7 +13,7 @@ async function revealNavLink(page, link) {
 
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8000';
-const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
+const browser = process.env.KASH_BROWSER === 'webkit' ? await webkit.launch() : await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
 let checks = 0;
 const check = (value, message) => { assert.ok(value, message); checks++; };
 async function makeContext(serviceWorkers = 'block') {

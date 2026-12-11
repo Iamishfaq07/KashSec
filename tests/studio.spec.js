@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { validatePractice, gradeLab, labById, practiceEvidence, foundationFor } from '../studio/practice.js';
+import { validatePractice, gradeLab, gradePracticeAttempt, labById, practiceEvidence, foundationFor } from '../studio/practice.js';
+import { portfolioSources } from '../studio/portfolio.js';
 import {
   CERT_TRACKS, PATH_SKILL_LINKS, PENTEST_EXCHANGE, RESEARCH, SECURE_AGENT_POLICY, SECURE_IAM_POLICY, SECURE_INVOICE_POLICY, SKILLS, SOC_EVENTS, VULNERABLE_AGENT_POLICY, VULNERABLE_IAM_POLICY, VULNERABLE_INVOICE_POLICY,
   buildStudyPlan, buildStartRoute, careerGaps, coachAnswer, coverage, esc, explainNext, gradeAgentPolicy, gradeHunt, gradeIamPolicy, gradeInvoicePolicy, gradePentest, gradeTimeline, gradeTriage, localISODate, northbridgeReport, passportEntries, passportJson, passportMarkdown, reviewQueue, scoreTrack, shiftQueue, securityPlusObjectiveHtml, studioPages, summarizeCareerSkills, validateStudio
@@ -133,6 +134,43 @@ assert.match(coachAnswer('invoice', {}).body, /have not run/);
 assert.equal(SKILLS.length > 7, true);
 const oauth = labById('oauth');
 assert.equal(gradeLab(oauth, oauth.secureInput).passed, true);
+for (const unavailable of [undefined, labById('retired-lab'), { ...oauth, check: () => ({ results: [] }) }]) {
+  assert.deepEqual(gradeLab(unavailable, oauth.secureInput), {
+    results: [], total: 0, passedCount: 0, passed: false, status: 'unavailable'
+  });
+}
+for (const input of [null, [], {}, { ...oauth.secureInput, unexpected: true }, Object.create(oauth.secureInput)]) {
+  assert.equal(gradeLab(oauth, input).status, 'invalid-input');
+}
+const brokenRubric = labById('mobile-storage');
+const originalCheck = brokenRubric.check;
+try {
+  for (const check of [
+    () => ({ results: [], passed: true }),
+    () => ({ results: [{ id: 'broken', title: 'Broken', why: '', pass: 'true' }] }),
+    () => ({ ...originalCheck(brokenRubric.secureInput), output: { columns: ['A'], rows: [[{}]] } }),
+    () => { throw new Error('Bad checker'); }
+  ]) {
+    brokenRubric.check = check;
+    const grade = gradeLab(brokenRubric, brokenRubric.secureInput);
+    assert.equal(grade.status, 'invalid-rubric');
+    assert.equal(grade.passed, false);
+  }
+} finally {
+  brokenRubric.check = originalCheck;
+}
+
+const stale = { ran: true, input: oauth.secureInput, rubricVersion: 2 };
+assert.equal(gradePracticeAttempt(oauth, stale).status, 'stale-rubric');
+for (const practice of [
+  { oauth: stale }, { oauth: { ran: 'true', input: oauth.secureInput } },
+  { oauth: { ran: true, input: [] } }, { 'retired-lab': { ran: true, input: oauth.secureInput } }
+]) {
+  const state = { practice };
+  assert.deepEqual(practiceEvidence(practice), []);
+  assert.deepEqual(portfolioSources(state, passportEntries(state)), []);
+}
+
 assert.deepEqual(gradeLab(oauth, { ...oauth.secureInput, redirect: 'prefix' }).results.filter(result => !result.pass).map(result => result.id), ['redirect']);
 assert.equal(practiceEvidence({ oauth: { ran: true, input: oauth.vulnerableInput } })[0].level, 'practiced');
 assert.equal(practiceEvidence({ oauth: { ran: true, input: oauth.secureInput } })[0].level, 'auto-verified');
@@ -190,7 +228,7 @@ const mobile = labById('mobile-storage');
 assert.equal(gradeLab(mobile, mobile.secureInput).passedCount, 7);
 assert.equal(gradeLab(mobile, { ...mobile.secureInput, transfer: 'all' }).passedCount, 5);
 assert.equal(gradeLab(mobile, { ...mobile.secureInput, cloud: 'none' }).passedCount, 6);
-assert.equal(gradeLab(mobile, { ...mobile.secureInput, cloud: 'unknown' }).passedCount, 4);
+assert.equal(gradeLab(mobile, { ...mobile.secureInput, cloud: 'unknown' }).status, 'invalid-input');
 assert.equal(gradeLab(mobile, { ...mobile.secureInput, session: 'credential' }).passedCount, 6);
 assert.equal(summarizeCareerSkills([], new Set()).mapping, 'unmapped');
 assert.equal(summarizeCareerSkills(['unknown.skill'], new Set(['unknown.skill'])).have, 0);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { chromium, firefox } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 
 const upstream = new URL(process.env.BASE || 'http://127.0.0.1:8000');
 const worker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
@@ -28,7 +28,7 @@ await new Promise(resolve => proxy.listen(0, '127.0.0.1', resolve));
 const local = new URL(`http://127.0.0.1:${proxy.address().port}`);
 let browser;
 try {
-  browser = process.env.KASH_BROWSER === 'firefox' ? await firefox.launch() :
+  browser = process.env.KASH_BROWSER === 'webkit' ? await webkit.launch() : process.env.KASH_BROWSER === 'firefox' ? await firefox.launch() :
     await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const context = await browser.newContext();
   await context.route('**/*', route => new URL(route.request().url()).origin === local.origin ? route.continue() : route.abort());

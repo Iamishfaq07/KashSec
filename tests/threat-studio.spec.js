@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 const BASE=process.env.BASE||'http://127.0.0.1:8000';
 const KEY='kashsec_threat_studio_v1';
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+const browser = process.env.KASH_BROWSER === 'webkit' ? await webkit.launch() : await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
 async function context(options={}){
   const c=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce',...options});
   await c.route('**/*',r=>new URL(r.request().url()).origin===new URL(BASE).origin?r.continue():r.abort());

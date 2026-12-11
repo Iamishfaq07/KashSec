@@ -3,7 +3,7 @@
 
 import { EXTERNAL_PRACTICE_PATH, externalPracticePage } from './external-practice.js';
 
-import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, gradeLab, labById, practiceEvidence } from './practice.js';
+import { FOUNDATIONS, GLOSSARY, LAB_ROADMAP, PRACTICE_LABS, gradePracticeAttempt, labById, practiceEvidence } from './practice.js';
 
 export const STUDIO_VERSION = 1;
 export const VERIFIED_ON = '2026-11-18';
@@ -1215,6 +1215,21 @@ for (const track of CERT_TRACKS) {
 }
 
 export const RESEARCH = [
+  {
+    id: 'kashsec-session-lifecycle', title: 'Writeup: verify sign-out and session rotation',
+    kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy',
+    url: '#/practice/session-lifecycle-review', published: '2026-12-11', checked: '2026-12-11',
+    license: 'Original fictional exercise.', topics: ['appsec', 'testing'],
+    minutes: 10, difficulty: 'core', skills: ['appsec.review.trust-boundary'], objectives: [],
+    summary: 'Turn a help desk session policy into a set of checks for rotation, idle expiry and sign-out.',
+    happened: 'A fictional help desk release changed sign-in and the supervisor workflow. The team checked that the sign-in screen appeared after signing out. The release reviewer asked for a server-side result before approving the change.',
+    evidence: 'E1 covers the anonymous-to-member transition. E2 covers the member-to-supervisor transition. E3 records the last accepted activity. E4 identifies the current session at sign-out. The verification record should pair a retired session with a fresh, legitimate session on the same build.',
+    uncertainty: 'These records cover one browser-facing service. They do not establish how sessions are revoked in an identity provider, other devices, or downstream services.',
+    defensive: 'Observe the previous and replacement session after each privilege change. Check expiry around the policy boundary with a controlled test clock. Check that server-side invalidation takes effect at sign-out and that a fresh sign-in still works.',
+    check: 'Write down the single observation that would convince you the server processed the sign-out. State one other service you would check before making a broader claim.',
+    portfolio: 'Keep a redacted table of evidence ID, scenario, expected decision, observed decision, build and remaining follow-up. Refer to fixture IDs and omit credential values.',
+    reference: { title: 'OWASP Session Management Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html' }
+  },
   {
     id: 'kashsec-route-change-review', title: 'Writeup: verify a narrow routing change',
     kind: 'original-kashsec', author: 'KashSec', publisher: 'KashSec Academy', url: '#/practice/route-change-review',
@@ -2643,8 +2658,8 @@ export function northbridgeReport(state = {}) {
     const attempt = state.practice?.[id];
     if (!attempt?.ran) lines.push(`${title}: Not checked.`);
     else {
-      const grade = gradeLab(labById(id), attempt.input);
-      lines.push(`${title}: ${grade.passedCount} of ${grade.total} fixture checks passed.`);
+      const grade = gradePracticeAttempt(labById(id), attempt);
+      lines.push(grade.status === 'graded' ? `${title}: ${grade.passedCount} of ${grade.total} fixture checks passed.` : `${title}: Needs recheck.`);
     }
   }
   lines.push('', 'Residual risk: this browser fixture does not include a real session store, a cloud account, a model provider, or an endpoint agent.');
@@ -2737,8 +2752,9 @@ export function shiftQueue(state = {}) {
   const fromPractice = (id, title, href) => {
     const attempt = practice[id];
     if (!attempt?.ran) return { id, title, href, level: 'not-started' };
-    const grade = gradeLab(labById(id), attempt.input || {});
-    return { id, title, href, level: grade.passed ? 'verified' : 'attempted' };
+    const grade = gradePracticeAttempt(labById(id), attempt);
+    const level = grade.status !== 'graded' ? 'needs recheck' : grade.passed ? 'verified' : 'attempted';
+    return { id, title, href, level };
   };
   const fromDesk = (id, title, href, ran, passed) => ({ id, title, href, level: !ran ? 'not-started' : passed ? 'verified' : 'attempted' });
   return [

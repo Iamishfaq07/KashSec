@@ -178,6 +178,14 @@ Which cookie flag would have prevented JavaScript from stealing the session cook
 <details><summary>Show answer</summary><code>HttpOnly</code>. When set, the cookie is invisible to <code>document.cookie</code> and thus to any JS running on the page.</details>
 :::
 
+## Verify the full session lifecycle
+
+For a browser application with server-side sessions, test four transitions separately. Sign-in and a privilege change should issue a new session ID and invalidate the replaced session. The server should enforce inactivity and absolute limits using its own clock. Sign-out should invalidate the server’s session and clear the browser cookie.
+
+An example acceptance record can use fictional session labels and the observed server decision. After each change, confirm that the current session still works for an expected action and that the retired session is rejected. Use a controlled clock to check both sides of the idle threshold. Do not store raw cookies in a report.
+
+- [Verify a session lifecycle](/practice/session-lifecycle-review/) uses a fictional help desk timeline.
+
 ## Key terms
 
 - **Session** — the concept of "who this browser is right now."

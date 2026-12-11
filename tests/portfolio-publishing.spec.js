@@ -67,6 +67,8 @@ try {
   await owner.goto(new URL('/passport/', base).href);
   const controls = owner.locator('#ksPortfolioPublishing');
   await controls.getByText('Publish an unlisted link', { exact: true }).click();
+  await controls.getByText(/choose Open account and then Delete my cloud account/).waitFor();
+  assert.equal(await controls.getByRole('link', { name: 'Contact support' }).getAttribute('href'), '/contact.html');
   await controls.getByRole('button', { name: 'Check publishing access' }).click();
   await controls.getByText(/Sign in, then check/).waitFor();
   assert.equal(writes, 0);

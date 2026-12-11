@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { chromium, firefox } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { STUDIO_STORAGE_KEY, emptyStudioProgress } from '../studio/progress.js';
 
 const base = new URL(process.env.BASE || 'http://127.0.0.1:8000');
-const browser = process.env.KASH_BROWSER === 'firefox'
+const browser = process.env.KASH_BROWSER === 'webkit' ? await webkit.launch() : process.env.KASH_BROWSER === 'firefox'
   ? await firefox.launch()
   : await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const courseKey = 'kashsec_state_v1';

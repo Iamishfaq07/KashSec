@@ -26,7 +26,7 @@ for (const path of PATHS) for (const sub of path.subs) {
   assert.ok(html.includes('id="lessonLabsHeading">Labs for this lesson</h2>'), `${key} static page has its labs`);
   assert.ok(picks.every(item => html.includes(`href="/${item.kind === 'lab' ? 'labs' : 'tools'}/${item.id}.html"`)), `${key} static page links its labs`);
 }
-check(lessons === 547 || lessons > 500, `all ${lessons} lessons have their own labs, tools and external labs`);
+check(lessons === 547 || lessons > 500, `all ${lessons} lessons offer a lesson, skill, or path exercise and external resources`);
 const pick = (pathId, subId) => {
   const path = PATHS.find(p => p.id === pathId);
   return pickLessonPractice({ path, sub: path.subs.find(s => s.id === subId), labs: LABS, tools: TOOLS }).map(item => item.id);
