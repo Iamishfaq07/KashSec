@@ -500,7 +500,8 @@ a{color:inherit}
 .mini-progress{margin-top:.85rem}
 .mini-progress-track{height:5px;border-radius:99px;background:var(--line-soft);overflow:hidden}
 .mini-progress-fill{height:100%;border-radius:99px;background:var(--grad-brand);transition:width .5s var(--ease)}
-.mini-progress-label{font-size:.8rem;color:var(--muted);margin-top:.4rem;display:flex;justify-content:space-between;gap:1rem;font-variant-numeric:tabular-nums}
+.mini-progress-label{font-size:.8rem;color:var(--muted);margin-top:.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1rem;font-variant-numeric:tabular-nums}
+.mini-progress-label>span{min-width:0;overflow-wrap:anywhere}
 .path-card.is-complete{border-color:rgba(63,182,168,.4)}
 .path-card .path-check{display:none;color:var(--teal-2);flex:none}
 .path-card.is-complete .path-check{display:inline-flex}
@@ -1137,7 +1138,7 @@ body:has(.pomodoro-widget:not([hidden])) .to-top{bottom:5.6rem}
   transition:all .25s var(--ease)}
 .roadmap-node.done .roadmap-dot{background:rgba(63,182,168,.15);border-color:var(--teal);color:var(--teal-2)}
 .roadmap-node.active .roadmap-dot{background:rgba(239,164,58,.15);border-color:var(--amber);color:var(--amber-ink);box-shadow:0 0 0 4px rgba(239,164,58,.14)}
-.roadmap-card{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.3rem;
+.roadmap-card{flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.3rem;
   transition:border-color .2s var(--ease),transform .2s var(--ease)}
 .roadmap-node:hover .roadmap-card{border-color:rgba(239,164,58,.4);transform:translateX(4px)}
 .roadmap-card-title{font-family:var(--font-display);font-weight:600;font-size:1.02rem;margin-bottom:.25rem}
