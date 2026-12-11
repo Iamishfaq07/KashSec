@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { chromium, firefox } from 'playwright';
+import { labById } from '../studio/practice.js';
 
 const base = new URL(process.env.BASE || 'http://127.0.0.1:8000');
 const browser = process.env.KASH_BROWSER === 'firefox' ? await firefox.launch() :
@@ -67,6 +68,18 @@ try {
   await page.locator('#ksQuizResult').getByText('1 of 15 correct.').waitFor();
   await page.reload();
   assert.equal(await prefixAnswer.isChecked(), true);
+
+  await page.getByRole('link', { name: 'Trace a network connection failure' }).click();
+  const trace = labById('network-trace-review');
+  await page.getByRole('heading', { level: 1, name: trace.title }).waitFor();
+  for (const [field, answer] of Object.entries(trace.secureInput)) {
+    await page.locator(`#ksPractice select[name="${field}"]`).selectOption(answer);
+  }
+  await page.getByRole('button', { name: 'Run checks' }).click();
+  await page.getByText(/All 5 checks passed/).waitFor();
+  await page.getByRole('link', { name: 'Read the packet evidence writeup' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Writeup: isolate a failed connection by layer' }).waitFor();
+  await go('/certlab/network-plus/');
 
   await page.getByRole('link', { name: 'Review a synthetic route change' }).click();
   await page.getByRole('heading', { level: 1, name: 'Verify a routing change' }).waitFor();

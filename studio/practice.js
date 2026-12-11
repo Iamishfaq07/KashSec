@@ -227,6 +227,29 @@ function checkEvidenceHandoff(input) {
 export const PRACTICE_LABS = [
   ...LESSON_STARTER_LABS,
   {
+    id: 'network-trace-review', title: 'Trace a network connection failure', minutes: 15,
+    summary: 'Compare DHCP settings, a DNS result and a TCP response for two fictional help desk workstations.',
+    skillId: 'networking.dns.resolution', mode: 'choices',
+    preparation: { href: '#/research/kashsec-network-trace-review', title: 'Read the packet evidence writeup' },
+    evidenceTitle: 'Training workstation records',
+    evidence: [
+      { path: 'N1 · 10:00', purpose: 'The training DHCP service acknowledged a lease to Workstation A for 192.0.2.20 with gateway 192.0.2.1 and resolver 192.0.2.53.' },
+      { path: 'N2 · 10:01', purpose: 'The resolver returned the expected address, 198.51.100.12, for desk.example.test.' },
+      { path: 'N3 · 10:01', purpose: 'A sent a TCP connection request to that address on port 443. The trace returned a TCP reset. No TLS negotiation followed.' },
+      { path: 'N4 · 10:01', purpose: 'Workstation B resolved the same address and reached the service from a separate approved segment.' }
+    ],
+    limits: 'These records describe a simulated exchange. The browser does not send packets or connect to a target.',
+    items: [
+      { id: 'lease', prompt: 'Which observation verifies address assignment?', options: [['dns', 'The DNS result in N2'], ['lease', 'The recorded lease acknowledgement and settings in N1'], ['app', 'The other workstation reached the site']], answer: 'lease', why: 'The DHCP acknowledgement reports accepted client configuration. It is separate from resolving a name or reaching a web service.' },
+      { id: 'dns', prompt: 'What does N2 confirm for Workstation A?', options: [['lookup', 'The resolver returned the expected destination address'], ['https', 'The destination accepted HTTPS'], ['route', 'All links between the client and the site are healthy']], answer: 'lookup', why: 'The lookup establishes the returned address. It does not test TCP or TLS.' },
+      { id: 'stage', prompt: 'What is the earliest failed step shown in N3?', options: [['tls', 'Certificate verification'], ['app', 'HTTP response handling'], ['tcp', 'TCP connection establishment']], answer: 'tcp', why: 'The reset occurs during connection establishment. The trace contains no TLS handshake or HTTP response.' },
+      { id: 'scope', prompt: 'What is the best next check using N4?', options: [['segment', 'Compare the TCP path and policy for the two approved segments'], ['dns', 'Replace the resolver for both workstations'], ['cause', 'Close the incident because the service is reachable from one segment']], answer: 'segment', why: 'The paired traces point to a difference worth checking. A reset alone does not identify which system produced it.' },
+      { id: 'verify', prompt: 'Which retest closes this training ticket?', options: [['lease', 'Only confirm the lease is still present'], ['addresses', 'Only confirm the name resolves again'], ['paired', 'Confirm A reaches the intended service after the fix and B still works']], answer: 'paired', why: 'Recheck the step that failed, then verify that a known working path was preserved.' }
+    ],
+    secureInput: { lease: 'lease', dns: 'lookup', stage: 'tcp', scope: 'segment', verify: 'paired' },
+    vulnerableInput: { lease: 'dns', dns: 'https', stage: 'app', scope: 'dns', verify: 'lease' }
+  },
+  {
     id: 'session-lifecycle-review', title: 'Verify a session lifecycle', minutes: 12,
     summary: 'Review a fictional sign-in, privilege change, idle timeout and sign-out. Decide which sessions the service should still accept.',
     skillId: 'appsec.review.trust-boundary', mode: 'choices',
@@ -724,6 +747,10 @@ export function foundationFor(path, id) {
 }
 
 export const LAB_COACHING = {
+  'network-trace-review': {
+    hint: 'Read the records in order and note the last successful stage before the reset.',
+    debrief: 'Record the healthy lease and lookup, the failed TCP exchange, and the comparison with the second segment. Keep the source of the reset open until you can verify it.'
+  },
   'session-lifecycle-review': {
     hint: 'Follow the session IDs in order. For the idle check, compare the request time with the last accepted activity.',
     debrief: 'Record the build, session state, time and observed decision for each check. A redacted report can name the fixture record without exposing a session value.'

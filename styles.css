@@ -3036,6 +3036,13 @@ label.tool-note{display:block}
 .ks-bridge{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:0 0 1.25rem}
 .ks-compare{width:100%;border-collapse:collapse;font-size:.92rem}
 .ks-compare th,.ks-compare td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:.55rem .45rem}
+#practice-coverage .ks-compare{min-width:18rem}
+#practice-coverage thead th{white-space:nowrap}
+#practice-coverage td,#practice-coverage thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+  #practice-coverage .ks-compare{font-size:.84rem}
+  #practice-coverage th,#practice-coverage td{padding-inline:.25rem}
+}
 .ks-log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:700px){
   .ks-objective{flex-direction:column}

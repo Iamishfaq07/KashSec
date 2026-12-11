@@ -90,6 +90,7 @@ try {
 
   await go('/lesson/02-networking/routing-basics.html');
   await page.locator('#lessonLabs').getByText('Lesson practice', { exact: false }).waitFor();
+  assert.equal(await page.locator('#llQuickForm').count(), 0, 'open the full routing fixture alongside its evidence');
   await page.getByRole('link', { name: 'Start free lab' }).click();
   await page.getByRole('heading', { level: 1, name: 'Verify a routing change' }).waitFor();
   assert.equal(await form.getAttribute('data-lab'), 'route-change-review');

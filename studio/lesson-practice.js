@@ -94,7 +94,7 @@ export function quickLabForLesson(pathId, subId) {
     ...link, id: lab.id, title: lab.title, summary: lab.summary, skillId: lab.skillId,
     label: relevanceLabels[link.relevance], estimatedMinutes: lab.minutes,
     gradeMode: lab.mode, rubricVersion: practiceRubricVersion(lab),
-    inline: lab.mode === 'choices' ? lab : null
+    inline: lab.mode === 'choices' && !lab.evidence?.length ? lab : null
   };
 }
 

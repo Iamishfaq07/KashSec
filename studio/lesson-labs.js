@@ -170,6 +170,8 @@ const reviewedLinks = [
   ["01-introduction/the-golden-rule", "starter-scope", "Check whether a system and its assessment window are explicitly authorized."],
   ["02-networking/dns", "starter-dns-result", "Separate what a DNS answer confirms from whether the browser can connect."],
   ["02-networking/dns-lab", "starter-dns-result", "Interpret a lookup result and select the next diagnostic check."],
+  ["02-networking/network-troubleshooting-tools", "network-trace-review", "Find the last successful network step by comparing the address lease, DNS answer, and TCP response."],
+  ["02-networking/practical-packet-lab", "network-trace-review", "Use a synthetic trace to separate connection establishment from a later TLS or application result."],
   ["02-networking/routing-basics", "route-change-review", "Use a forwarding table to verify which destinations a routing change affects."],
   ["02-networking/http-https", "http", "Interpret a response status and identify what remains to verify on the server.", 'skill'],
   ["03-linux/users-permissions", "starter-linux-access", "Read owner, group and other permissions and choose the smallest change that grants access."],
