@@ -7386,14 +7386,17 @@ function levelTier(level){
    and no-JS readers; the previous lesson is a quiet text link. */
 function lessonEndHTML(ctx, done){
   const next = ctx.next, prev = ctx.prev;
+  const bridge = ctx.subIdx === ctx.path.subs.length - 1
+    ? `<div id="lessonPathBridge">${pathBridgeHTML(ctx.path, ctx.sub.id)}</div>` : '';
   const prevLink = prev ? `<a class="le-prev" href="#/lesson/${prev.pathId}/${prev.subId}" rel="prev">← Back to ${escapeHtml(prev.subTitle)}</a>` : '';
   if(!next){
     return `<section class="lesson-end" aria-labelledby="lessonEndTitle">
       <p class="le-kicker">Last lesson of the course</p>
       <h2 class="le-title" id="lessonEndTitle">You have reached the end</h2>
       <p class="le-desc">Explain the main idea in your own words, then take the final exam when you are ready.</p>
-      <div class="le-actions"><button class="btn-amber" id="finishAndContinue" type="button">Finish lesson ✓</button><a class="btn-ghost" href="#/quiz/final">Final exam</a></div>
+      <div class="le-actions"><button class="btn-amber" id="finishAndContinue" type="button">${done ? 'Lesson finished ✓' : 'Finish lesson ✓'}</button><a class="btn-ghost" href="#/quiz/final">Final exam</a></div>
       ${prevLink ? `<div class="le-foot">${prevLink}</div>` : ''}
+      ${bridge}
     </section>`;
   }
   const nextPath = PATHS.find(p=>p.id===next.pathId);
@@ -7409,7 +7412,20 @@ function lessonEndHTML(ctx, done){
     ${nextSub?.desc ? `<p class="le-desc">${escapeHtml(nextSub.desc)}</p>` : ''}
     <div class="le-actions"><button class="btn-amber" id="finishAndContinue" type="button">${done ? 'Continue →' : 'Finish and continue →'}</button></div>
     <div class="le-foot"><span class="le-hint">${done ? 'You finished this lesson.' : 'Finishing marks this lesson done before moving on.'}</span>${prevLink}</div>
+    ${bridge}
   </section>`;
+}
+
+function refreshLessonEnd(ctx, done){
+  const finish = document.getElementById('finishAndContinue');
+  if(finish){
+    finish.textContent = ctx.next ? (done ? 'Continue →' : 'Finish and continue →')
+      : (done ? 'Lesson finished ✓' : 'Finish lesson ✓');
+  }
+  const hint = app.querySelector('.lesson-end .le-hint');
+  if(hint) hint.textContent = done ? 'You finished this lesson.' : 'Finishing marks this lesson done before moving on.';
+  const bridge = document.getElementById('lessonPathBridge');
+  if(bridge) bridge.innerHTML = pathBridgeHTML(ctx.path, ctx.sub.id);
 }
 
 /* "02 → 10 → 12" on a career card named paths without linking to them.
@@ -7900,12 +7916,7 @@ async function renderSubLesson(pathId, subId){
     btn.classList.toggle('done', done);
     btn.setAttribute('aria-pressed', done);
     document.getElementById('completeBtnLabel').textContent = done ? 'Completed' : 'Mark complete';
-    if(ctx.next){
-      const finish = document.getElementById('finishAndContinue');
-      if(finish) finish.textContent = done ? 'Continue →' : 'Finish and continue →';
-      const hint = app.querySelector('.lesson-end .le-hint');
-      if(hint) hint.textContent = done ? 'You finished this lesson.' : 'Finishing marks this lesson done before moving on.';
-    }
+    refreshLessonEnd(ctx, done);
     if(done){currentReaderReset?.();document.getElementById('readerResume')?.replaceChildren();}
     if(done && !prefersReduced()){ btn.classList.remove('just-done'); void btn.offsetWidth; btn.classList.add('just-done'); }
     refreshLessonTrack(ctx);
@@ -7915,7 +7926,6 @@ async function renderSubLesson(pathId, subId){
   document.getElementById('finishAndContinue').addEventListener('click', ()=>{
     if(!isComplete(pathId, subId)) document.getElementById('completeBtn').click();
     if(ctx.next) navigateTo(`#/lesson/${ctx.next.pathId}/${ctx.next.subId}`);
-    else document.getElementById('finishAndContinue').textContent = 'Lesson finished ✓';
   });
 
   let notesTimer = null;
@@ -18184,6 +18194,32 @@ function unmetPrereqs(pathId){
     .filter(Boolean);
 }
 
+function pathBridgeHTML(source, finalLessonId){
+  const pending = finalLessonId && !isComplete(source.id, finalLessonId);
+  const sourceProgress = pathProgress(source.id);
+  if(sourceProgress.total - sourceProgress.done !== (pending ? 1 : 0)) return '';
+
+  const ready = PATHS.filter(path => {
+    const prerequisites = PATH_PREREQS[path.id];
+    if(!prerequisites?.includes(source.id) || !path.subs.some(sub => !isComplete(path.id, sub.id))) return false;
+    return prerequisites.every(id => {
+      if(id === source.id) return true;
+      const progress = pathProgress(id);
+      return progress.total > 0 && progress.done === progress.total;
+    });
+  });
+  const target = ready.find(path => path.id === STATE.studyPlan.pathId)
+    || ready.find(path => pathProgress(path.id).done > 0)
+    || ready[0];
+  if(!target) return '';
+
+  const next = target.subs.find(sub => !isComplete(target.id, sub.id));
+  const reason = pending ? 'Finishing this lesson will complete its last prerequisite.' : 'You’ve completed the prerequisite paths.';
+  return `<p class="path-bridge"><strong>Build on ${escapeHtml(source.title)}</strong>
+    <span>${reason}</span>
+    <a href="#/lesson/${target.id}/${next.id}">Explore ${escapeHtml(target.title)} · ${escapeHtml(next.title)}</a></p>`;
+}
+
 /* Pace estimate — lessons/day based on when the first lesson was
    completed vs. how many are done now. Needs at least a few days of
    real history and 2+ completions, otherwise there's no signal. */
@@ -18962,7 +18998,7 @@ function renderStudyPlanner(){
       <p class="study-hint">Unfinished lessons in course order. Your queue updates as you mark them complete.</p>
       ${next.length ? `<ol class="study-queue">${next.map((lesson,i)=>`<li><a class="study-lesson" href="#/lesson/${lesson.path.id}/${lesson.sub.id}">
         <span class="study-step" aria-hidden="true">${i+1}</span><span><span class="study-lesson-meta">Path ${lesson.path.n} · ${lesson.path.n}.${lesson.sub.n}</span><strong>${escapeHtml(lesson.sub.title)}</strong></span><span aria-hidden="true">→</span>
-      </a></li>`).join('')}</ol>` : `<div class="study-empty"><p>All lessons in this focus are complete. Choose another path or revisit your key terms.</p><a class="btn-ghost sm" href="#/review?studied=1&amp;size=5${data.focus?'&amp;path='+data.focus.id:''}">Review flashcards →</a></div>`}`;
+      </a></li>`).join('')}</ol>` : `<div class="study-empty"><p>All lessons in this focus are complete. Choose another path or revisit your key terms.</p><a class="btn-ghost sm" href="#/review?studied=1&amp;size=5${data.focus?'&amp;path='+data.focus.id:''}">Review flashcards →</a>${data.focus ? pathBridgeHTML(data.focus) : ''}</div>`}`;
     document.getElementById('studyPlanWeek').innerHTML = `<ol class="study-week">${data.week.map(day=>{
       const label = day.date.toLocaleDateString(undefined,{weekday:'short'});
       const fullDate = day.date.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
@@ -20573,6 +20609,7 @@ if(typeof SupabaseSync !== 'undefined' && SupabaseSync.CONFIGURED){
           complete?.setAttribute('aria-pressed', String(done));
           const label = document.getElementById('completeBtnLabel');
           if(label) label.textContent = done ? 'Completed' : 'Mark complete';
+          refreshLessonEnd(ctx, done);
           const bookmark = document.getElementById('bookmarkBtn');
           const saved = isBookmarked(ctx.path.id, ctx.sub.id);
           bookmark?.classList.toggle('active', saved);
