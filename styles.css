@@ -714,22 +714,28 @@ a{color:inherit}
 .lr-btn:hover{transform:translateY(-2px);border-color:rgba(63,182,168,.4)}
 .lr-btn.active{border-color:var(--amber);background:rgba(239,164,58,.1)}
 .lr-thanks{font-size:.8rem;color:var(--teal-2)}
-.reader-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.6rem;padding-top:1.5rem;border-top:1px solid var(--line-soft);flex-wrap:wrap}
 .reader-nav .btn-ghost,.reader-nav .btn-amber{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pager-card{flex:1 1 16rem;max-width:calc(50% - .5rem);display:flex;flex-direction:column;gap:.35rem;padding:.95rem 1.1rem;
-  border-radius:var(--r);border:1px solid var(--border);background:var(--surface);text-decoration:none;color:var(--text);
-  transition:border-color var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease)}
-.pager-card.next{text-align:right;margin-left:auto;border-color:rgba(239,164,58,.4);
-  background:linear-gradient(135deg,rgba(239,164,58,.08),transparent 60%),var(--surface)}
-.pager-card:hover,.pager-card:focus-visible{border-color:var(--amber);transform:translateY(-2px);box-shadow:var(--shadow-md)}
-.pc-dir{font-size:0.8rem;color:var(--muted2)}
-.pager-card.next .pc-dir{color:var(--amber-ink)}
-.pc-title{font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1.35}
-.pc-ico{display:inline-flex;vertical-align:-.15em;margin-right:.4rem;color:var(--teal-ink)}
-.pc-ico .kico{width:16px;height:16px}
+/* Lesson end panel (lessonEndHTML): the next lesson is the one strong
+   element at the bottom of a lesson; going back is a quiet text link. */
+.lesson-end{margin:2rem 0 1.4rem;padding:1.5rem 1.6rem 1.25rem;border:1px solid rgba(239,164,58,.38);border-radius:var(--r-lg);
+  background:linear-gradient(160deg,rgba(239,164,58,.09),transparent 60%),var(--surface)}
+.lesson-end .le-kicker{display:flex;align-items:center;gap:.45rem;margin:0 0 .35rem;font-size:.88rem;font-weight:600;color:var(--amber-ink)}
+.lesson-end .le-ico{display:inline-flex}
+.lesson-end .le-ico .kico{width:16px;height:16px}
+.lesson-end .le-title{font-family:var(--font-display);font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.25;letter-spacing:-.02em;margin:0 0 .4rem}
+.lesson-end .le-title a{color:var(--text);text-decoration:none}
+.lesson-end .le-title a:hover,.lesson-end .le-title a:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lesson-end .le-desc{color:var(--muted);margin:0 0 1.1rem;max-width:60ch}
+.lesson-end .le-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1rem}
+.lesson-end .le-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1.2rem;padding-top:.9rem;border-top:1px solid var(--line-soft);font-size:.88rem;color:var(--muted)}
+.lesson-end .le-prev{color:var(--muted);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.lesson-end .le-prev:hover,.lesson-end .le-prev:focus-visible{color:var(--text);text-decoration-color:currentColor}
+@media(max-width:560px){
+  .lesson-end{padding:1.2rem 1.1rem 1rem}
+  .lesson-end .le-actions .btn-amber{flex:1 1 100%;justify-content:center}
+  .lesson-end .le-foot{flex-direction:column;align-items:flex-start}
+}
 .sec-cta .btn-amber + .btn-ghost{margin-left:.6rem}
-@media(max-width:640px){.pager-card{max-width:100%}}
-@media(prefers-reduced-motion:reduce){.pager-card{transition:none}.pager-card:hover{transform:none}}
 
 /* ---------- Two-level sidebar ---------- */
 .sb-path{margin-bottom:.25rem}
@@ -2505,8 +2511,6 @@ label.tool-note{display:block}
 }
 
 /* Keep the next learning step close to the end of the reading. */
-.lesson-finish{margin:20px 0;padding:20px;border:1px solid var(--line);border-radius:16px}
-.lesson-finish p{margin:0 0 12px;color:var(--muted);line-height:1.6}
 
 /* Resume stays optional and never scrolls the reader without an explicit action. */
 .reader-resume{margin:0 0 20px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
