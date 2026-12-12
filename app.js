@@ -2110,14 +2110,14 @@ function orbitPrepHTML(campaign, roleSlug = 'cybersecurity-analyst', heading = '
   const items = [
     {href: orbitUrl(`/roles/${slug}`, campaign), name: `${name} interview guide`, what: 'The usual interview stages and practice questions, each with what a good answer covers.'},
     {href: orbitUrl(`/warmup?track=role:${slug}`, campaign), name: 'Practise out loud', what: 'Answer five of those questions aloud and get them checked as you speak. No account.'},
-    {href: orbitUrl('/resume-ai', campaign), name: 'ATS resume score', what: 'A score out of 100 and the keywords a job post wants that your resume is missing. No sign-up for the score.'},
+    {href: orbitUrl('/resume-ai#ats-check', campaign), name: 'ATS resume score', what: 'A score out of 100 and the keywords a job post wants that your resume is missing. No sign-up for the score.'},
     {href: orbitUrl('/interview-questions', campaign), name: 'Company interview guides', what: 'Search a company to see its interview rounds and what interviewers listen for.'}
   ];
   return `
     <section class="orbit-prep" aria-labelledby="orbitPrep-${escapeHtml(campaign)}">
       <div class="orbit-prep-head">
         <h3 id="orbitPrep-${escapeHtml(campaign)}">${cardIco('idcard')}${escapeHtml(heading)}</h3>
-        <p>From Orbit, the job-search site made by the KashSec team. These open in a new tab; nothing from KashSec is shared.</p>
+        <p><a href="#/resume">Build your resume in KashSec</a> or use the Orbit tools below. Orbit opens in a new tab. Your draft stays here.</p>
       </div>
       <div class="cr-res-grid">
         ${items.map(x => `
@@ -2981,6 +2981,7 @@ function route(){
   else if(hash === '#/tools') renderToolsIndex();
   else if(hash.startsWith('#/tools/')) renderTool(hash.slice(8));
   else if(hash === '#/changelog') renderChangelog();
+  else if(hash === '#/resume') renderResume();
   else if(hash === '#/interview') renderInterview();
   else if(hash === '#/labs') renderLabsIndex();
   else if(hash === '#/expert-labs') renderExpertLabsRoute();
@@ -3081,6 +3082,7 @@ function route(){
   else if(hash === '#/weekly') renderWeeklyIndex();
   else if(hash === '#/career-quiz') renderCareerQuiz();
   else if(hash === '#/transcript') renderTranscript();
+  else if(hash === '#/resume/interview') renderMockInterview(resumeInterview());
   else if(hash === '#/interview/mock') renderMockInterview();
   else if(/^#\/certs(?:\/[a-z0-9-]+)?$/.test(hash)) renderCertTracker(hash.split('/')[2]);
   else if(hash === '#/resources') renderResources();
@@ -3152,7 +3154,7 @@ const ROUTE_TITLES = {
   '#/progress':'My progress', '#/glossary':'Cybersecurity glossary', '#/tracks':'Career tracks',
   '#/careers':'Career roadmap', '#/certs':'Certification guide', '#/resources':'Free cybersecurity resources', '#/career-quiz':'Career-fit quiz',
   '#/roadmap':'Career roadmap', '#/review':'Flashcard review', '#/changelog':"What's new",
-  '#/interview':'Mock interview practice', '#/daily':'Daily challenge', '#/daily/ai':'Daily AI practice', '#/certificate':'Your certificate',
+  '#/resume':'Resume builder and ATS check', '#/interview':'Mock interview practice', '#/daily':'Daily challenge', '#/daily/ai':'Daily AI practice', '#/certificate':'Your certificate',
   '#/capstone':'Capstone attack chain', '#/quiz/final':'Final exam', '#/quiz/shuffle':'Shuffle quiz',
   '#/quiz/missed':'Review missed questions', '#/about':'About', '#/contact':'Contact',
   '#/privacy':'Privacy policy', '#/terms':'Terms of use',
@@ -14461,10 +14463,10 @@ const INTERVIEW = [
    above, self-scored (no server, no AI — you judge your own answer
    against the model answer, honestly).
    ============================================================ */
-function renderMockInterview(){
+function renderMockInterview(practice){
   const ALL = INTERVIEW.flatMap(g=>g.qs.map(item=>({cat:g.cat, ...item})));
   const ROUND_SIZE = Math.min(8, ALL.length);
-  const shuffled = [...ALL].sort(()=>Math.random()-0.5).slice(0, ROUND_SIZE);
+  const questions = practice?.questions || [...ALL].sort(()=>Math.random()-0.5).slice(0, ROUND_SIZE);
   let i = 0;
   const results = []; // {verdict: 'nailed'|'partial'|'missed'}
   const TIME_LIMIT = 90;
@@ -14473,19 +14475,19 @@ function renderMockInterview(){
   function renderQuestion(){
     clearInterval(mockInterviewTimer);
     timeLeft = TIME_LIMIT;
-    const item = shuffled[i];
+    const item = questions[i];
     app.innerHTML = `
       <section class="sec">
         <div class="sec-head" data-reveal>
           <div class="sec-eyebrow"><a href="#/interview" style="color:inherit;text-decoration:none">Interview bank</a> · Mock Interview</div>
-          <h1>Question ${i+1} of ${shuffled.length}</h1>
-          <p class="sec-lead">${escapeHtml(item.cat)} · Answer out loud or type it below, then reveal the model answer and score yourself honestly.</p>
+          <h1>Question ${i+1} of ${questions.length}</h1>
+          <p class="sec-lead">${escapeHtml(item.cat)} · Answer out loud or type it below, then reveal ${practice ? 'the checklist' : 'the model answer'} and score yourself honestly.</p>
         </div>
         <div class="mock-wrap" data-reveal style="--i:1">
           <div class="mock-timer" id="mockTimer">⏱ ${TIME_LIMIT}s</div>
           <div class="mock-q">${escapeHtml(item.q)}</div>
           <textarea class="tool-textarea" id="mockAnswer" rows="5" placeholder="Type your answer here (optional — you can just answer out loud)…"></textarea>
-          <div class="tool-btnrow"><button class="btn-amber sm" id="mockReveal" type="button">Reveal model answer →</button></div>
+          <div class="tool-btnrow"><button class="btn-amber sm" id="mockReveal" type="button">${practice ? 'Show answer checklist' : 'Reveal model answer'} →</button></div>
           <div id="mockAnswerArea"></div>
         </div>
       </section>
@@ -14513,7 +14515,7 @@ function renderMockInterview(){
       const score = (verdict)=>{
         results.push({verdict});
         i++;
-        if(i < shuffled.length) renderQuestion(); else renderSummary();
+        if(i < questions.length) renderQuestion(); else renderSummary();
       };
       document.getElementById('mockNailed').addEventListener('click', ()=>score('nailed'));
       document.getElementById('mockPartial').addEventListener('click', ()=>score('partial'));
@@ -14530,13 +14532,13 @@ function renderMockInterview(){
         <div class="sec-head" data-reveal>
           <div class="sec-eyebrow">Mock Interview</div>
           <h1>Round complete</h1>
-          <p class="sec-lead">${nailed}/${shuffled.length} nailed, ${partial} partial, ${missed} missed. Nobody's grading you but you — the point is reps.</p>
+          <p class="sec-lead">${nailed}/${questions.length} nailed, ${partial} partial, ${missed} missed. Nobody's grading you but you — the point is reps.</p>
         </div>
         <div class="hero-btns" data-reveal style="--i:1">
-          <a class="btn-amber" href="#/interview/mock" id="mockRetry">Run another round →</a>
-          <a class="btn-ghost" href="#/interview">Back to the full bank</a>
+          <a class="btn-amber" href="${practice ? '#/resume/interview' : '#/interview/mock'}" id="mockRetry">Run another round →</a>
+          ${practice ? '<a class="btn-ghost" href="#/resume">Return to resume</a>' : '<a class="btn-ghost" href="#/interview">Back to the full bank</a>'}
         </div>
-        <div data-reveal style="--i:2">${orbitPrepHTML('mock-interview', 'cybersecurity-analyst', 'Next: answer out loud and get feedback')}</div>
+        <div data-reveal style="--i:2">${orbitPrepHTML('mock-interview', practice?.slug || 'cybersecurity-analyst', 'Next: answer out loud and get feedback')}</div>
       </section>
     `;
     document.getElementById('mockRetry').addEventListener('click', (e)=>{
@@ -14544,10 +14546,202 @@ function renderMockInterview(){
       route(); // hash unchanged, so force a fresh shuffle
     });
     setupReveal();
-    if(nailed === shuffled.length) fireConfetti({count:120});
+    if(nailed === questions.length) fireConfetti({count:120});
   }
 
   renderQuestion();
+}
+
+// Keep personal details out of learner state, cloud sync and referral links.
+const resumeDraft = {};
+function resumeRole(){
+  return CAREER_ROADMAPS.find(r=>r.id === (resumeDraft.role || STATE.roadmapRole)) || CAREER_ROADMAPS[0];
+}
+
+function resumeInterview(){
+  const role = resumeRole();
+  const experience = resumeDraft.projects?.trim() || resumeDraft.experience?.trim();
+  const skills = resumeTerms([resumeDraft.skills, resumeDraft.projects, resumeDraft.experience].join(' '));
+  const requested = resumeTerms(resumeDraft.job || '');
+  const skill = requested.find(term=>skills.includes(term)) || skills[0];
+  const gap = requested.find(term=>!skills.includes(term));
+  const questions = [
+    {
+      q: experience ? `Your resume mentions “${experience.split('\n')[0].slice(0,140)}”. What did you personally contribute?` :
+        `Which project best prepared you for a ${role.role} position?`,
+      a: 'Describe the problem, distinguish your own work from the team’s, and explain how you checked the result.'
+    },
+    {
+      q: `The ${role.role} role includes this responsibility — ${role.day[0]}. How would you approach it on your first shift?`,
+      a: 'Explain what you would check first, the evidence you would use, and when you would involve a teammate.'
+    },
+    {
+      q: skill ? `Tell me about a time you used ${skill}. What went wrong and how did you know you had fixed it?` :
+        'How would you explain a technical finding to a colleague outside security?',
+      a: 'Give a concrete example. Explain the impact in plain language and describe the evidence behind your conclusion.'
+    },
+    {
+      q: gap ? `The job mentions ${gap}. How would you build or demonstrate that skill?` :
+        `What would you want to learn in your first month as a ${role.role}?`,
+      a: 'Be clear about your starting point. Name one practice task and a measurable way to check your progress.'
+    }
+  ];
+  return {slug: ORBIT_ROLE_FOR_ROADMAP[role.id], questions: questions.map(item=>({...item,cat:role.role}))};
+}
+
+function renderResume(){
+  const sections = [
+    ['name','Full name'], ['contact','Email and contact details'],
+    ['summary','Professional summary'], ['skills','Skills'],
+    ['experience','Experience'], ['projects','Projects and labs'],
+    ['education','Education'], ['certs','Certifications']
+  ];
+  const role = resumeRole();
+  app.innerHTML = `
+    <section class="sec resume-page">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Career</div>
+        <h1>Resume builder</h1>
+        <p class="sec-lead">Build a resume, check it against a job and practise explaining your work. Download your draft before reloading or closing this page.</p>
+      </div>
+      <div class="resume-grid">
+        <div class="resume-panel">
+          <h2>Your details</h2>
+          <label>Target role
+            <select id="resumeRole">${CAREER_ROADMAPS.map(r=>`<option value="${r.id}">${escapeHtml(r.role)}</option>`).join('')}</select>
+          </label>
+          <p id="resumePrompt"></p>
+          ${sections.map(([key,label])=>`<label>${label}
+            ${['name','contact'].includes(key) ? `<input data-draft="${key}" autocomplete="off">` :
+              `<textarea data-draft="${key}" rows="${key==='experience'||key==='projects'?4:2}"></textarea>`}
+          </label>`).join('')}
+          <button type="button" class="btn-ghost" id="resumeClear">Clear draft</button>
+        </div>
+        <div>
+          <section class="resume-panel">
+            <h2>Resume preview</h2>
+            <pre id="resumeText"></pre>
+            <div class="resume-actions">
+              <button class="btn-amber" id="resumeSave">Download .txt</button>
+              <button class="btn-ghost" id="resumePrint">Print or save PDF</button>
+              <button class="btn-ghost" id="resumeCopy">Copy resume</button>
+            </div>
+            <p role="status" id="resumeStatus"></p>
+          </section>
+          <section class="resume-panel">
+            <h2>ATS readiness</h2>
+            <label>Job description
+              <textarea data-draft="job" rows="4" placeholder="Paste the job posting to compare security skills"></textarea>
+            </label>
+            <ul id="resumeChecks"></ul>
+            <div class="resume-actions" id="resumeGaps"></div>
+            <p>For a full score, upload the text file or paste your resume on Orbit. You can also check an existing PDF or Word file. Orbit receives only what you submit there.</p>
+            <div class="resume-actions">
+              <a id="resumeOrbit" class="btn-amber" href="${escapeHtml(orbitUrl('/resume-ai#ats-check','resume-builder'))}" target="_blank" rel="noopener noreferrer" hidden>Copy resume and open Orbit ↗</a>
+              <a class="btn-ghost" href="${escapeHtml(orbitUrl('/resume-ai#ats-check','resume-builder'))}" target="_blank" rel="noopener noreferrer">Open ATS checker ↗</a>
+            </div>
+          </section>
+          <section class="resume-panel">
+            <h2>Interview practice</h2>
+            <p id="resumeQuestion"></p>
+            <div class="resume-actions">
+              <a id="resumeWarmup" class="btn-amber" target="_blank" rel="noopener noreferrer">Practise aloud on Orbit ↗</a>
+              <a class="btn-ghost" href="#/resume/interview">Practise 4 resume questions</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>`;
+  const get = id=>document.getElementById(id);
+  const fields = app.querySelectorAll('[data-draft]');
+  const preview = get('resumeText');
+  const status = get('resumeStatus');
+  const select = get('resumeRole');
+  select.value = role.id;
+  function updateRole(){
+    const target = CAREER_ROADMAPS.find(r=>r.id === select.value);
+    const slug = ORBIT_ROLE_FOR_ROADMAP[target.id] || 'cybersecurity-analyst';
+    get('resumePrompt').textContent = `From the ${target.role} roadmap — ${target.day[0]}. Describe a real example, the tools you used and the outcome.`;
+    get('resumeWarmup').href = orbitUrl('/warmup?track=role:'+slug,'resume-builder');
+    get('resumeQuestion').textContent = `How would you approach this task as a ${target.role}? “${target.day[0]}” Use one example from your experience or labs.`;
+  }
+  function update(){
+    const text = sections.map(([key,label])=>{
+      const value = resumeDraft[key]?.trim();
+      if(!value) return '';
+      return key==='name'||key==='contact' ? value : label+'\n'+value;
+    }).filter(Boolean).join('\n\n');
+    preview.textContent = text || 'Your completed sections will appear here.';
+    get('resumeSave').disabled = get('resumePrint').disabled = get('resumeCopy').disabled = !text;
+    get('resumeOrbit').hidden = !text || !navigator.clipboard;
+    status.textContent = '';
+    const checks = [];
+    if(!resumeDraft.name?.trim()) checks.push('Add your name.');
+    if(!/\S+@\S+\.\S+/.test(resumeDraft.contact || '')) checks.push('Include an email address.');
+    if(!resumeDraft.skills?.trim()) checks.push('List the skills you can demonstrate.');
+    if(!resumeDraft.projects?.trim() && !resumeDraft.experience?.trim()) checks.push('Add a project or work example.');
+    if(!checks.length) checks.push('Name, email, skills and experience or projects are present.');
+    const gaps = get('resumeGaps');
+    gaps.replaceChildren();
+    if(resumeDraft.job?.trim()){
+      const requested = resumeTerms(resumeDraft.job);
+      const present = new Set(resumeTerms(text));
+      const missing = requested.filter(term=>!present.has(term));
+      checks.push(requested.length ? `${requested.length-missing.length} of ${requested.length} recognised security terms found in your resume.` : 'No terms from the security checklist found in this job description.');
+      if(missing.length) checks.push('Missing terms are linked to study paths below. Include only skills you have used.');
+      for(const term of missing){
+        const link = document.createElement('a');
+        link.href = '#/lesson/'+RESUME_KEYWORDS.find(item=>item.kw===term).pathId;
+        link.textContent = term;
+        gaps.append(link);
+      }
+    }
+    get('resumeChecks').replaceChildren(...checks.map(message=>{
+      const li = document.createElement('li');
+      li.textContent = message;
+      return li;
+    }));
+  }
+  for(const field of fields){
+    field.value = resumeDraft[field.dataset.draft] || '';
+    field.addEventListener('input',()=>{
+      resumeDraft[field.dataset.draft] = field.value;
+      update();
+    });
+  }
+  select.onchange = ()=>{
+    resumeDraft.role = select.value;
+    updateRole();
+  };
+  get('resumeClear').onclick = ()=>{
+    if(!confirm('Clear your resume and job description?')) return;
+    for(const field of fields){
+      delete resumeDraft[field.dataset.draft];
+      field.value = '';
+    }
+    update();
+    fields[0].focus();
+  };
+  get('resumePrint').onclick = ()=>window.print();
+  async function copyResume(){
+    try{
+      await navigator.clipboard.writeText(preview.textContent);
+      status.textContent = 'Resume copied. Paste it into the Orbit checker when ready.';
+    }catch{
+      status.textContent = 'Clipboard unavailable. Select the preview to copy it or download the file.';
+    }
+  }
+  get('resumeCopy').onclick = copyResume;
+  get('resumeOrbit').onclick = copyResume;
+  get('resumeSave').onclick = ()=>{
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([preview.textContent],{type:'text/plain;charset=utf-8'}));
+    link.download = 'resume.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 10000);
+  };
+  updateRole();
+  update();
 }
 
 function renderInterview(){
@@ -15252,10 +15446,18 @@ const RESUME_KEYWORDS = [
   {kw:'ctf', pathId:'19-ctf-challenges'}, {kw:'jwt', pathId:'21-api-security'}, {kw:'container', pathId:'16-advanced'},
   {kw:'kubernetes', pathId:'16-advanced'}
 ];
+// Whole words keep short terms such as AWS from matching words like "draws".
+const resumePatterns = RESUME_KEYWORDS.map(({kw})=>({
+  kw, pattern: new RegExp('\\b'+kw.replaceAll(' ', '\\s+')+'\\b','i')
+}));
+function resumeTerms(value){
+  return resumePatterns.filter(({pattern})=>pattern.test(value)).map(({kw})=>kw);
+}
 function toolResumeHelper(el){
   el.innerHTML = `
     <label class="tool-field">Paste a job description<textarea id="rhInput" class="tool-textarea" rows="8" placeholder="Paste the full job posting text here…"></textarea></label>
     <div class="tool-btnrow"><button class="btn-amber sm" id="rhGo" type="button">Analyze</button></div>
+    <p><a href="#/resume">Build a resume and check it against a job →</a></p>
     <div id="rhOut"></div>
     <p class="tool-note">This matches known security keywords against the job text, then checks which ones you already have real progress in — nothing is sent anywhere, it all runs in your browser.</p>
   `;
@@ -19825,7 +20027,7 @@ const menuIcons = {
   '#/glossary':'ledger', '/faq.html':'info', '/labs/':'microscope', '#/daily':'calendar',
   '#/daily/ai':'robot', '/practice.html':'puzzle', '/exam.html':'timer', '/tools/':'toolbox',
   '/shift/':'monitor', '/cybercity/':'folders', '#/roadmap':'compass', '#/certs':'award',
-  '/certlab/':'target', '#/interview':'chat', '#/resources':'package', '/passport/':'idcard'
+  '/certlab/':'target', '#/resume':'idcard', '#/interview':'chat', '#/resources':'package', '/passport/':'idcard'
 };
 navLinks.querySelectorAll('.nav-menu a').forEach(link=>{
   const icon = menuIcons[link.getAttribute('href')] || 'globeArrow';
@@ -20110,7 +20312,7 @@ function getCommands(){
     ['Practice tracks','#/tracks','layers'],['Labs','#/labs','microscope'],['Expert Labs','#/expert-labs','microscope'],['Tools','#/tools','toolbox'],
     ['Practice tasks','#/tasks','check'],['Timed mock exam','#/exam','timer'],['Search','#/search','search'],
     ['Glossary','#/glossary','scroll'],['Flashcards','#/review','folders'],['Daily challenge','#/daily','clock'],
-    ['Interview bank','#/interview','idcard'],['FAQ','#/faq','chat'],
+    ['Resume builder and ATS check','#/resume','idcard'],['Interview bank','#/interview','idcard'],['FAQ','#/faq','chat'],
     ['About KashSec','#/about','info'],['Contact','#/contact','mail'],
     ['Privacy policy','#/privacy','shield'],['Terms of use','#/terms','scale'],
     ['My Progress','#/progress','gauge'],['Changelog','#/changelog','ledger'],['Take the Final Exam','#/quiz/final','flag'],
