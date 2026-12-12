@@ -27,9 +27,12 @@ try {
   check(await end.locator('a[rel="prev"]').getAttribute('href') === '#/lesson/01-introduction/security-mindset-lab', 'going back is a link to the previous lesson');
   check((await page.locator('#finishAndContinue').textContent()).trim() === 'Finish and continue →', 'an unfinished lesson offers Finish and continue');
 
+  const tick = page.locator('#sbNav [aria-current="page"] .sb-complete');
   await page.locator('#completeBtn').click();
+  check(await tick.textContent()==='Completed','sidebar marks the completed lesson');
   check((await page.locator('#finishAndContinue').textContent()).trim() === 'Continue →', 'marking the lesson complete updates the panel button');
   await page.locator('#completeBtn').click();
+  check(await tick.count()===0,'sidebar clears the mark when completion is undone');
   check((await page.locator('#finishAndContinue').textContent()).trim() === 'Finish and continue →', 'unmarking it restores Finish and continue');
 
   await page.locator('#finishAndContinue').click();

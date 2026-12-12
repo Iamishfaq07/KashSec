@@ -3187,72 +3187,18 @@ function afterRender(){
   playRouteTransition();
   animateProgressBars();
   refreshStreakBadge();
-  maybeStartTour();
 }
 
-/* ============================================================
-   First-visit onboarding tour — a short spotlight walkthrough of the
-   features people otherwise never find. Fires once, only on the
-   homepage, only for genuinely new visitors, and is fully skippable.
-   ============================================================ */
-const TOUR_STEPS = [
-  {sel:'#searchBtn',        title:'Search everything',      body:()=>`Press Ctrl/Cmd + K anywhere to search all ${totalSubLessons()} lessons — or jump straight to any tool, lab, or page.`},
-  {sel:'a[href="#/tracks"]',title:'Follow a career track',  body:'Not sure where to start? Tracks give you an ordered path for a specific job — SOC analyst, pentester, GRC, and more.'},
-  {sel:'a[href="/labs/"],a[href="#/labs"]',  title:'Practise in the browser', body:()=>`${LABS.length} hands-on labs — SQL injection, XSS, IDOR, JWT forgery and more. All simulated, all safe, nothing to install.`},
-  {sel:'#progressRingBtn',  title:'Your progress lives here', body:'Everything you complete is saved automatically in this browser. No account needed — but you can sign in to sync across devices.'}
-];
-let tourIndex = 0;
-function maybeStartTour(){
-  // Recovery controls must stay usable even if unreadable state reset the tour.
-  if(STATE.tourSeen || getRecoveryCopy() !== null) return;
-  if(activeRoute() !== '#/') return;
-  // A returning user with real progress shouldn't be tour-bombed.
-  if(Object.keys(STATE.completed).length > 0){ STATE.tourSeen = true; saveState(); return; }
-  if(document.getElementById('tourOverlay')) return;
-  tourIndex = 0;
-  setTimeout(()=>{ if(activeRoute() === '#/' && !STATE.tourSeen) paintTourStep(); }, 700);
-}
-function endTour(){
-  STATE.tourSeen = true;
-  saveState();
-  document.getElementById('tourOverlay')?.remove();
-  document.querySelector('.tour-highlight')?.classList.remove('tour-highlight');
-}
-function paintTourStep(){
-  document.getElementById('tourOverlay')?.remove();
-  document.querySelector('.tour-highlight')?.classList.remove('tour-highlight');
-  const step = TOUR_STEPS[tourIndex];
-  if(!step) return endTour();
-  const target = document.querySelector(step.sel);
-  if(!target){ tourIndex++; return paintTourStep(); } // skip steps whose target isn't on screen
-  target.classList.add('tour-highlight');
-
-  const overlay = document.createElement('div');
-  overlay.id = 'tourOverlay';
-  overlay.className = 'tour-overlay';
-  overlay.innerHTML = `
-    <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
-      <div class="tour-step-count">Step ${tourIndex+1} of ${TOUR_STEPS.length}</div>
-      <h3 id="tourTitle">${escapeHtml(step.title)}</h3>
-      <p>${escapeHtml(typeof step.body === 'function' ? step.body() : step.body)}</p>
-      <div class="tour-actions">
-        <button class="btn-ghost sm" id="tourSkip" type="button">Skip tour</button>
-        <button class="btn-amber sm" id="tourNext" type="button">${tourIndex+1 < TOUR_STEPS.length ? 'Next →' : 'Got it'}</button>
-      </div>
-    </div>`;
-  document.body.appendChild(overlay);
-
-  // Anchor the card near its target, clamped inside the viewport.
-  const card = overlay.querySelector('.tour-card');
-  const r = target.getBoundingClientRect();
-  const top = Math.min(window.innerHeight - card.offsetHeight - 16, r.bottom + 12);
-  const left = Math.max(12, Math.min(window.innerWidth - card.offsetWidth - 12, r.left + r.width/2 - card.offsetWidth/2));
-  card.style.top = Math.max(12, top) + 'px';
-  card.style.left = left + 'px';
-
-  document.getElementById('tourSkip').addEventListener('click', endTour);
-  document.getElementById('tourNext').addEventListener('click', ()=>{ tourIndex++; paintTourStep(); });
-  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) endTour(); });
+/* A repeatable, inline tour keeps first visits and recovery controls unobstructed. */
+function quickGuideHTML(){
+  return `<details class="quick-guide">
+    <summary>Take a quick tour</summary>
+    <button type="button" id="guideSearch">${cardIco('search')}Search lessons and tools <kbd>Ctrl / ⌘ K</kbd></button>
+    <a href="#/tracks">${cardIco('mapPin')}Follow a track for your career goal</a>
+    <a href="#/labs">${cardIco('microscope')}Try a lab in your browser</a>
+    <a href="#/progress">${cardIco('chart')}See your saved progress</a>
+    <p>Progress saves in this browser. Sign in to sync across devices.</p>
+  </details>`;
 }
 
 /* Whole-view fade+slide whenever a route renders. Purely a CSS class
@@ -3519,20 +3465,14 @@ function renderHome(){
   app.innerHTML = `
     <section class="hero home-hero">
       ${heroArtSVG()}
-      <a class="home-ai-promo" href="#/lesson/26-ai-for-everyone" data-reveal>
-        <span class="home-ai-badge">New</span>
-        <span class="home-ai-text"><strong>Learn AI from zero: Claude, ChatGPT &amp; agents</strong>
-          <span>For students who have never used AI. ${(PATHS.find(p=>p.id==='26-ai-for-everyone')||{subs:[]}).subs.length} beginner lessons and ${LABS.filter(l=>l.id.startsWith('ai-')).length} hands-on labs, all free.</span></span>
-        <span class="home-ai-cta">Start learning AI <span aria-hidden="true">→</span></span>
-      </a>
       <div class="home-hero-layout">
         <div class="home-hero-copy">
-          ${continueCtx ? `<div class="eyebrow" data-reveal>Welcome back to KashSec</div>` : ''}
+          <div class="eyebrow" data-reveal>${continueCtx ? 'Welcome back to KashSec' : 'Free • No account needed'}</div>
           <h1 class="home-h1" data-reveal style="--i:1">${continueCtx ? `Keep building your security skills.` : `Learn cybersecurity from zero.`}</h1>
           <p class="hero-sub" data-reveal style="--i:2">
             ${continueCtx
               ? `Pick up with <strong>${escapeHtml(continueCtx.sub.title)}</strong> in ${escapeHtml(continueCtx.path.title)}, or find something new to explore.`
-              : `Short lessons, safe labs that run in your browser, and a clear route from your first lesson to a specialism.`}
+              : `Start with the basics. Build your skills with short lessons and hands-on labs in your browser.`}
           </p>
           <div class="hero-btns" data-reveal style="--i:3">
             ${continueCtx
@@ -3540,17 +3480,31 @@ function renderHome(){
               : `<a class="btn-amber" href="#/lesson/00-fresher-basics/what-is-a-computer">Start lesson 1 <span aria-hidden="true">→</span></a>`}
             <a class="btn-ghost" href="#/start">Find my starting point <span aria-hidden="true">→</span></a>
           </div>
+          <nav class="home-proof" aria-label="Explore KashSec">
+            <a href="#/tracks">${cardIco('layers')}${TRACKS.length} tracks</a>
+            <a href="#/course">${cardIco('book')}${total} lessons</a>
+            <a href="#/labs">${cardIco('microscope')}${LABS.length} labs</a>
+          </nav>
           ${continueCtx ? `<p class="pg-home-link">Prefer to try things first? <a href="#/playground">Try an experiment</a></p>` : heroCheckHTML()}
-          <p class="home-proof">${total} short lessons across ${PATHS.length} paths, and ${LABS.length} labs that run in your browser. Free, with no account needed.</p>
         </div>
         <section class="home-session" data-reveal style="--i:2" aria-labelledby="homeSessionTitle">
-          <div class="home-session-top"><span class="home-session-label">Your learning space</span><span class="home-session-dot" aria-hidden="true"></span></div>
-          <h2 id="homeSessionTitle">What will you work on today?</h2>
-          <p>Choose a way to learn and jump straight in.</p>
+          <div class="home-session-top"><span class="home-session-label">Your learning space</span>${quickGuideHTML()}</div>
+          <h2 id="homeSessionTitle">Today’s activity</h2>
+          <svg class="session-art" viewBox="0 0 360 88" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g opacity=".5">
+              <path d="M18 44h128m68 0h128M46 17h50l15 15h36m66 0h38l15-15h48M54 71h68l15-15h10m66 0h10l15 15h68"/>
+              <path stroke-dasharray="1 7" d="M10 30h69m202 0h69M20 58h86m148 0h86"/>
+              <circle cx="43" cy="17" r="3"/><circle cx="317" cy="17" r="3"/><circle cx="51" cy="71" r="3"/><circle cx="309" cy="71" r="3"/>
+            </g>
+            <path class="session-signal" d="M18 44h128m196 0H214"/>
+            <circle cx="180" cy="44" r="34" stroke-dasharray="2 5"/>
+            <path class="session-shield" d="M180 18l21 8v15q0 18-21 29-21-11-21-29V26z"/>
+            <path d="M169 43l8 8 14-16" stroke-width="3"/>
+          </svg>
           <div class="home-session-choices" role="group" aria-label="Choose a learning activity">
-            <button type="button" data-session="learn" aria-pressed="true">Learn</button>
-            <button type="button" data-session="practice" aria-pressed="false">Practice</button>
-            <button type="button" data-session="review" aria-pressed="false">Review</button>
+            <button type="button" data-session="learn" aria-pressed="true">${cardIco('book')}Learn</button>
+            <button type="button" data-session="practice" aria-pressed="false">${cardIco('microscope')}Practice</button>
+            <button type="button" data-session="review" aria-pressed="false">${cardIco('cards')}Review</button>
           </div>
           <div class="home-session-pick" id="homeSessionPick" aria-live="polite" aria-atomic="true"></div>
           <div class="home-session-progress">
@@ -3560,6 +3514,12 @@ function renderHome(){
           </div>
         </section>
       </div>
+      <a class="home-ai-promo" href="#/lesson/26-ai-for-everyone" data-reveal>
+        <span class="home-ai-badge">New</span>
+        <span class="home-ai-text"><strong>Learn AI from zero: Claude, ChatGPT &amp; agents</strong>
+          <span>For students who have never used AI. ${(PATHS.find(p=>p.id==='26-ai-for-everyone')||{subs:[]}).subs.length} beginner lessons and ${LABS.filter(l=>l.id.startsWith('ai-')).length} hands-on labs, all free.</span></span>
+        <span class="home-ai-cta">Start learning AI <span aria-hidden="true">→</span></span>
+      </a>
       ${next ? `<div class="home-next daily-lesson">
         <span class="daily-tag">Recommended next</span>
         ${next.kind==='weak-quiz'
@@ -3684,14 +3644,18 @@ function renderHome(){
       <div class="sec-cta" data-reveal><a class="btn-ghost" href="#/faq">All FAQs →</a></div>
     </section>
   `;
+  document.getElementById('guideSearch').addEventListener('click', openSearch);
   const sessionChoices = {
-    learn: {label:'Lesson of the day', title:`${daily.pathN}.${daily.subN} · ${daily.subTitle}`, description:`Explore ${daily.pathTitle} with a focused lesson.`, href:`#/lesson/${daily.pathId}/${daily.subId}`, action:'Read the lesson'},
+    learn: {label:'Lesson of the day', title:`${daily.pathN}.${daily.subN} · ${daily.subTitle}`, description:`From ${daily.pathTitle}`, href:`#/lesson/${daily.pathId}/${daily.subId}`, action:'Read the lesson'},
     practice: {label:'Hands-on practice', title:'Spot the signs of phishing', description:'Examine realistic messages and learn to recognize the red flags.', href:'#/labs/phishing', action:'Try the lab'},
-    review: {label:'Review what you know', title:'Review with flashcards', description:'Revisit key terms and check what you remember.', href:'#/review', action:'Open flashcards'}
+    review: {label:'Memory check', title:'Review with flashcards', description:'Revisit key terms and check what you remember.', href:'#/review', action:'Open flashcards'}
   };
   const pick = document.getElementById('homeSessionPick');
   const showSession = key=>{
     const choice = sessionChoices[key];
+    if(pick.childElementCount && pick.animate && !prefersReduced()){
+      pick.animate([{opacity:.65,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});
+    }
     pick.innerHTML = `<span>${choice.label}</span><h3>${escapeHtml(choice.title)}</h3><p>${escapeHtml(choice.description)}</p><a href="${choice.href}">${choice.action} <span aria-hidden="true">→</span></a>`;
     app.querySelectorAll('[data-session]').forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.session===key)));
   };
@@ -3879,15 +3843,13 @@ function renderCourseIndex(){
     <section class="sec">
       <div class="sec-head" data-reveal>
         <div class="sec-eyebrow">The full course</div>
-        <h1>${PATHS.length} paths, ${totalSubLessons()}+ sub-lessons</h1>
-        <p class="sec-lead">Each path is split into short focused sub-lessons. Click a path to see its map.</p>
+        <h1>Choose a learning path</h1>
+        <p class="sec-lead">Explore ${totalSubLessons()} lessons across ${PATHS.length} paths. Choose a path to see its map.</p>
       </div>
-      ${studyPlannerEntryHtml()}
-      <p class="pg-course-link">Not sure where to begin? <a href="#/start">Find my starting point →</a><br>Prefer trying things first? <a href="#/playground">Try the beginner Learning Playground →</a></p>
       <div class="path-finder">
         <label for="pathSearch">Find a path</label>
-        <p id="pathSearchHint">Search topics, lesson titles, or recommended certifications. Try AppSec, ASVS, Linux, or CSSLP.</p>
-        <div><input id="pathSearch" type="search" maxlength="160" autocomplete="off" aria-describedby="pathSearchHint" placeholder="What would you like to learn?"><button type="button" class="btn-ghost sm" id="resetPathFilters">Reset filters</button></div>
+        <p id="pathSearchHint">Search by topic, lesson or certification.</p>
+        <div><input id="pathSearch" type="search" maxlength="160" autocomplete="off" aria-describedby="pathSearchHint" placeholder="Try Linux, AppSec or CSSLP"><button type="button" class="btn-ghost sm" id="resetPathFilters">Reset filters</button></div>
       </div>
       ${(()=>{
         // Level filter. The tier is already on every card (data-tier) and
@@ -3898,6 +3860,10 @@ function renderCourseIndex(){
         return `<div class="tier-filter" role="group" aria-label="Filter paths by level">${tiers.filter(([t])=>count(t) > 0).map(([t,label])=>
           `<button type="button" class="tier-chip" data-tier="${t}" aria-pressed="${t==='all'}">${label}<span>${count(t)}</span></button>`).join('')}</div>`;
       })()}
+      <div id="courseSuggestions">
+        ${studyPlannerEntryHtml()}
+        <p class="pg-course-link"><a href="#/start">Find my starting point →</a> <a href="#/playground">Try the beginner Learning Playground →</a></p>
+      </div>
       <p id="pathSearchStatus" class="path-guide-note" role="status" aria-live="polite" aria-atomic="true"></p>
       <div class="course-journey" id="coursePaths">
         ${COURSE_STAGES.map((stage, si)=>{
@@ -3950,6 +3916,7 @@ function renderCourseIndex(){
     document.getElementById('tierEmpty').hidden = shown > 0;
     document.getElementById('pathSearchStatus').textContent = `${shown} of ${PATHS.length} paths shown.`;
     reset.disabled = !input.value && level==='all';
+    document.getElementById('courseSuggestions').hidden = !reset.disabled;
     if(writeUrl){
       const url = new URL(location.href);
       const q = input.value.trim();
@@ -7805,10 +7772,19 @@ async function renderSubLesson(pathId, subId){
     sidebar.inert = narrowLesson.matches && !mobileOpen;
     menuBtn.setAttribute('aria-expanded', String(mobileOpen));
     menuBtn.setAttribute('aria-label', mobileOpen ? 'Close lesson menu' : 'Open lesson menu');
-    if(mobileOpen) closeMenuBtn.focus();
+    if(mobileOpen) closeMenuBtn.focus({preventScroll:true});
     else if(restoreFocus) menuBtn.focus();
   };
   setLessonMenuOpen(false);
+  // Scroll only the lesson list. Moving the page would lose the reading position.
+  const currentLink = sidebar.querySelector('a[aria-current="page"]');
+  if(currentLink){
+    const bounds = sidebar.getBoundingClientRect();
+    const link = currentLink.getBoundingClientRect();
+    if(link.bottom > bounds.bottom){
+      sidebar.scrollTop = link.top - bounds.top - (sidebar.clientHeight - link.height) / 2;
+    }
+  }
   menuBtn.addEventListener('click', () => setLessonMenuOpen(!sidebar.classList.contains('open')), {signal:menuSignal});
   closeMenuBtn.addEventListener('click', () => setLessonMenuOpen(false, true), {signal:menuSignal});
   sidebar.addEventListener('click', e => {
@@ -7917,6 +7893,7 @@ async function renderSubLesson(pathId, subId){
     btn.setAttribute('aria-pressed', done);
     document.getElementById('completeBtnLabel').textContent = done ? 'Completed' : 'Mark complete';
     refreshLessonEnd(ctx, done);
+    refreshSidebarProgress();
     if(done){currentReaderReset?.();document.getElementById('readerResume')?.replaceChildren();}
     if(done && !prefersReduced()){ btn.classList.remove('just-done'); void btn.offsetWidth; btn.classList.add('just-done'); }
     refreshLessonTrack(ctx);
@@ -8058,12 +8035,24 @@ async function renderSubLesson(pathId, subId){
   await loadLesson();
 }
 
+// Only touch rendered links. Other paths are built lazily when expanded.
+function refreshSidebarProgress(root = document.getElementById('sbNav')){
+  root?.querySelectorAll('[data-lesson-key]').forEach(link=>{
+    const done = !!STATE.completed[link.dataset.lessonKey];
+    if(done && !link.querySelector('.sb-complete')){
+      link.insertAdjacentHTML('beforeend',`<span class="sb-complete">${cardIco('check')}<span class="sr-only">Completed</span></span>`);
+    }else if(!done){
+      link.querySelector('.sb-complete')?.remove();
+    }
+  });
+}
+
 function renderSidebar(activePathId, activeSubId){
   const nav = document.getElementById('sbNav');
   const lessonLinks = p=>`
           <li><a href="#/lesson/${p.id}" class="${(p.id === activePathId) && !activeSubId ? 'active':''}"${(p.id === activePathId) && !activeSubId ? ' aria-current="page"':''}><em>Overview</em></a></li>
           ${p.subs.map(s=>`
-            <li><a href="#/lesson/${p.id}/${s.id}" class="${(p.id === activePathId) && s.id===activeSubId?'active':''}"${(p.id === activePathId) && s.id===activeSubId ? ' aria-current="page"':''}>
+            <li><a href="#/lesson/${p.id}/${s.id}" data-lesson-key="${lessonKey(p.id,s.id)}" class="${(p.id === activePathId) && s.id===activeSubId?'active':''}"${(p.id === activePathId) && s.id===activeSubId ? ' aria-current="page"':''}>
               ${p.n}.${s.n} · ${s.title}
             </a></li>
           `).join('')}`;
@@ -8082,6 +8071,7 @@ function renderSidebar(activePathId, activeSubId){
       </div>
     `;
   }).join('');
+  refreshSidebarProgress(nav);
   // Toggle path expansion on click
   nav.querySelectorAll('.sb-path-head').forEach(btn=>{
     btn.addEventListener('click', e=>{
@@ -8089,6 +8079,7 @@ function renderSidebar(activePathId, activeSubId){
       const list = parent.querySelector('.sb-sublist');
       if(list.dataset.loaded !== 'true'){
         list.innerHTML = lessonLinks(findPath(parent.dataset.pid));
+        refreshSidebarProgress(list);
         list.dataset.loaded = 'true';
       }
       parent.classList.toggle('open');
@@ -9869,7 +9860,7 @@ function renderLabsIndex(){
       <div class="sec-head" data-reveal>
         <div class="sec-eyebrow">Interactive labs</div>
         <h1>Practise inside the browser</h1>
-        <p class="sec-lead">Real security work is hands-on. These labs run entirely client-side — nothing to install, no VMs, no risk of hitting anything you shouldn't.</p>
+        <p class="sec-lead">Choose a lab and practise safely in your browser. Nothing to install.</p>
         <div class="mini-progress" style="max-width:22rem;margin-top:1.2rem">
           <div class="mini-progress-track"><div class="mini-progress-fill" style="width:0%" data-pct="${sb.totalPoints?Math.round(sb.points/sb.totalPoints*100):0}"></div></div>
           <div class="mini-progress-label"><span>${sb.done}/${sb.total} labs solved</span><span>${sb.points}/${sb.totalPoints} points</span></div>
@@ -19741,6 +19732,32 @@ function renderProgressHub(){
 /* Mobile nav */
 const hamb = document.getElementById('hamb');
 const navLinks = document.getElementById('navLinks');
+// Use destinations so reordering a menu never changes a link's icon.
+const menuIcons = {
+  '/lesson/':'book', '#/tracks':'mapPin', '/foundations/':'layers', '#/review':'cards',
+  '#/glossary':'ledger', '/faq.html':'info', '/labs/':'microscope', '#/daily':'calendar',
+  '#/daily/ai':'robot', '/practice.html':'puzzle', '/exam.html':'timer', '/tools/':'toolbox',
+  '/shift/':'monitor', '/cybercity/':'folders', '#/roadmap':'compass', '#/certs':'award',
+  '/certlab/':'target', '#/interview':'chat', '#/resources':'package', '/passport/':'idcard'
+};
+navLinks.querySelectorAll('.nav-menu a').forEach(link=>{
+  const icon = menuIcons[link.getAttribute('href')] || 'globeArrow';
+  link.insertAdjacentHTML('afterbegin',cardIco(icon));
+});
+const menuJumps = document.createElement('div');
+menuJumps.className = 'menu-jumps';
+navLinks.querySelectorAll('.nav-group-btn').forEach(group=>{
+  const menu = document.getElementById(group.getAttribute('aria-controls'));
+  const jump = document.createElement('button');
+  jump.type = 'button';
+  jump.textContent = menu.getAttribute('aria-label');
+  jump.addEventListener('click',()=>{
+    menu.querySelector('a').focus({preventScroll:true});
+    menu.scrollIntoView({block:'start'});
+  });
+  menuJumps.append(jump);
+});
+navLinks.querySelector('.nav-group').before(menuJumps);
 function setMobileMenuOpen(open, restoreFocus = false){
   const collapsed = document.getElementById('siteNav').classList.contains('nav-collapsed');
   open = open && collapsed;
@@ -20619,6 +20636,7 @@ if(typeof SupabaseSync !== 'undefined' && SupabaseSync.CONFIGURED){
           refreshLessonPractice();
         }
       }
+      refreshSidebarProgress();
       currentHomeRefresh?.();
       currentPlannerRefresh?.();
       currentInvestigationRefresh?.();

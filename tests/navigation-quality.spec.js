@@ -177,6 +177,16 @@ try {
   check(await menus.evaluate(() => getComputedStyle(document.getElementById('navLinks')).backgroundColor.match(/[\d.]+/g).length === 3 ||
     Number(getComputedStyle(document.getElementById('navLinks')).backgroundColor.match(/[\d.]+/g)[3]) === 1),
     'the open phone menu has a solid background');
+  check(await menus.locator('.nav-menu a:not(:has(svg.kico[aria-hidden="true"]))').count()===0,
+    'every menu destination has a decorative icon');
+  for(const label of ['Career','Practice','Learn']){
+    await menus.locator('.menu-jumps').getByRole('button',{name:label}).click();
+    check(await menus.evaluate(label=>{
+      const first = document.querySelector('#navMenu'+label+' a');
+      const rect = first.getBoundingClientRect();
+      return document.activeElement === first && rect.top >= 0 && rect.bottom <= innerHeight;
+    },label), label+' shortcut brings its first link into view and focuses it');
+  }
   await menus.close();
   assert.deepEqual(errors, [], 'navigation has no JavaScript errors');
   await context.close();
