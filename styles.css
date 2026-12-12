@@ -3157,6 +3157,22 @@ label.tool-note{display:block}
 .nav.nav-collapsed #navLinks.open .nav-menu .nav-item-ext{border-top:0;margin-top:0;border-radius:9px}
 
 /* Orbit interview-prep block (roadmap roles, interview bank, mock results). */
+.resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-items:start}
+.resume-panel{padding:clamp(1rem,3vw,1.6rem);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow-wrap:anywhere}
+.resume-panel + .resume-panel{margin-top:1.4rem}
+.resume-panel h2{font-size:1.25rem;margin:0 0 1rem}
+.resume-panel label{display:block;font-weight:600;margin-bottom:1rem}
+.resume-panel :is(input,textarea,select){display:block;width:100%;margin-top:.4rem;padding:.75rem;background:var(--bg);color:var(--text);border:1px solid var(--border-strong);border-radius:.6rem;font:400 1rem/1.5 var(--font-sans);resize:vertical}
+.resume-panel :is(p,ul){font-size:.93rem;line-height:1.6;color:var(--muted);margin:0 0 1rem}
+.resume-panel ul{padding-left:1.25rem}
+.resume-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.55 var(--font-sans);margin:0 0 1rem;max-height:55vh;overflow:auto}
+.resume-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+#resumeGaps:not(:empty){margin-bottom:1rem}
+#resumeGaps a{color:var(--teal-ink);text-decoration:underline}
+.resume-actions button:disabled{opacity:.55;cursor:default}
+.resume-panel #resumeStatus{margin:.6rem 0 0}
+.orbit-prep-head a{color:var(--teal-ink);text-decoration:underline}
+@media(max-width:760px){.resume-grid{grid-template-columns:minmax(0,1fr)}}
 .orbit-prep{margin:1.6rem 0 0;padding:1.1rem 1.2rem 1.2rem;border:1px solid var(--border);border-radius:var(--r-lg,16px);background:linear-gradient(180deg,color-mix(in srgb,var(--teal) 7%,var(--surface)),var(--surface));position:relative;overflow:hidden}
 .orbit-prep::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--teal)}
 .cr-page .orbit-prep{margin-left:72px}
