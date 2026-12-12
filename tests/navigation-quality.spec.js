@@ -10,7 +10,7 @@ try {
   const context = await browser.newContext({viewport:{width:1280,height:900}, serviceWorkers:'block'});
   await context.route('**/*', route => new URL(route.request().url()).origin === new URL(BASE).origin
     ? route.continue() : route.abort());
-  await context.addInitScript(() => localStorage.setItem('kashsec_state_v1', JSON.stringify({tourSeen:true})));
+  await context.addInitScript(() => window === window.top && localStorage.setItem('kashsec_state_v1', JSON.stringify({tourSeen:true})));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

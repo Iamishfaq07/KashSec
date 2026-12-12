@@ -2117,7 +2117,7 @@ function orbitPrepHTML(campaign, roleSlug = 'cybersecurity-analyst', heading = '
     <section class="orbit-prep" aria-labelledby="orbitPrep-${escapeHtml(campaign)}">
       <div class="orbit-prep-head">
         <h3 id="orbitPrep-${escapeHtml(campaign)}">${cardIco('idcard')}${escapeHtml(heading)}</h3>
-        <p><a href="#/resume">Build your resume in KashSec</a> or use the Orbit tools below. Orbit opens in a new tab. Your draft stays here.</p>
+        <p><a href="#/resume">Build your resume with Orbit</a> inside KashSec. The links below open in a new tab.</p>
       </div>
       <div class="cr-res-grid">
         ${items.map(x => `
@@ -2909,6 +2909,8 @@ function renderStudio(hash){
 }
 
 function route(){
+  closeOrbitView?.();
+  closeOrbitView = null;
   currentStudioFlush?.();
   currentStudioFlush = null;
   currentExpertCleanup?.();
@@ -2981,9 +2983,9 @@ function route(){
   else if(hash === '#/tools') renderToolsIndex();
   else if(hash.startsWith('#/tools/')) renderTool(hash.slice(8));
   else if(hash === '#/changelog') renderChangelog();
-  else if(hash === '#/resume') renderResume();
-  else if(hash === '#/interview/prep') renderInterviewPrep();
-  else if(hash === '#/interview') renderInterview();
+  else if(Object.hasOwn(orbitViews,hash)) renderOrbitView(orbitViews[hash]);
+  else if(hash === '#/resume/offline') renderResume();
+  else if(hash === '#/interview/bank') renderInterview();
   else if(hash === '#/labs') renderLabsIndex();
   else if(hash === '#/expert-labs') renderExpertLabsRoute();
   else if(hash.startsWith('#/expert-labs/')) renderExpertLabsRoute(hash.slice(14));
@@ -14633,7 +14635,7 @@ function renderMockInterview(practice){
         </div>
         <div class="hero-btns" data-reveal style="--i:1">
           <a class="btn-amber" href="${practice ? '#/resume/interview' : '#/interview/mock'}" id="mockRetry">Run another round →</a>
-          ${practice ? '<a class="btn-ghost" href="#/resume">Return to resume</a>' : '<a class="btn-ghost" href="#/interview">Back to the full bank</a>'}
+          ${practice ? '<a class="btn-ghost" href="#/resume/offline">Return to resume</a>' : '<a class="btn-ghost" href="#/interview/bank">Back to the full bank</a>'}
         </div>
         <div data-reveal style="--i:2">${orbitPrepHTML('mock-interview', practice?.slug || 'cybersecurity-analyst', 'Next: answer out loud and get feedback')}</div>
       </section>
@@ -14841,35 +14843,40 @@ function renderResume(){
   update();
 }
 
-function renderInterviewPrep(){
-  const role = resumeRole();
+// Orbit owns the editor, scoring and question bank. Only the tool name is sent.
+const orbitViews = {
+  '#/resume': {tool:'resume', title:'Resume builder', full:'/resume-ai'},
+  '#/interview/prep': {tool:'practice', title:'Interview prep', full:'/mock'},
+  '#/interview': {tool:'questions', title:'Interview question bank', full:'/interview-questions'}
+};
+let closeOrbitView;
+function renderOrbitView({tool,title,full}){
+  const origin = ORBIT_SITE;
   app.innerHTML = `
-    <section class="sec">
-      <div class="sec-head">
-        <div class="sec-eyebrow">Career</div>
-        <h1>Interview prep</h1>
-        <p class="sec-lead">Choose a practice round. You have 90 seconds per question and can reveal the answer guide whenever you’re ready.</p>
+    <section class="orbit-view">
+      <h1 class="sr-only">${title}</h1>
+      <div class="orbit-toolbar">
+        <span role="status">Loading Orbit…</span>
+        <a href="${escapeHtml(orbitUrl(full,'career-tools'))}" target="_blank" rel="noopener noreferrer">${tool==='practice' ? 'Full AI mock interview' : 'Orbit account'} ↗</a>
       </div>
-      <div class="prep-options">
-        <a class="rh-more-card" href="#/interview/mock">
-          <b>${cardIco('timer')}Timed mock interview</b>
-          <span>Answer eight cybersecurity questions, compare model answers and rate your performance.</span>
-        </a>
-        <a class="rh-more-card" href="#/resume/interview">
-          <b>${cardIco('chat')}${escapeHtml(role.role)} interview</b>
-          <span>Practise four questions about your role, projects and skills. Add a resume and job description to personalise the round.</span>
-        </a>
-        <a class="rh-more-card" href="#/resume">
-          <b>${cardIco('idcard')}Prepare your resume</b>
-          <span>Choose a different role, add your experience and check for missing job keywords.</span>
-        </a>
-        <a class="rh-more-card" href="#/interview">
-          <b>${cardIco('book')}Interview questions</b>
-          <span>Browse by topic and review model answers at your own pace.</span>
-        </a>
-      </div>
-      ${orbitPrepHTML('interview-prep', ORBIT_ROLE_FOR_ROADMAP[role.id], 'Practise aloud with Orbit')}
+      <iframe title="Orbit ${title}" referrerpolicy="no-referrer" allow="${tool==='practice' ? 'microphone https://orbitanswer.com' : "microphone 'none'"}"
+        src="${origin}/embed/kashsec/${tool}"></iframe>
     </section>`;
+  const frame = app.querySelector('.orbit-view iframe');
+  const status = app.querySelector('.orbit-toolbar span');
+  const timeout = setTimeout(()=>{
+    status.textContent = 'Orbit is taking longer than expected. Check your connection or reload.';
+  }, 20000);
+  function ready(event){
+    if(event.origin !== origin || event.source !== frame.contentWindow || event.data !== 'orbit:career-ready') return;
+    clearTimeout(timeout);
+    status.textContent = 'Orbit · '+title;
+  }
+  window.addEventListener('message',ready);
+  closeOrbitView = ()=>{
+    clearTimeout(timeout);
+    window.removeEventListener('message',ready);
+  };
 }
 
 function renderInterview(){

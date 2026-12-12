@@ -12,12 +12,12 @@ let checks = 0;
 try {
   const context = await browser.newContext({viewport: {width: 1280, height: 900}, serviceWorkers: 'block'});
   await context.route('**/*', route => new URL(route.request().url()).origin === new URL(BASE).origin ? route.continue() : route.abort());
-  await context.addInitScript(() => localStorage.setItem('kashsec_state_v1', JSON.stringify({tourSeen: true, completed: {'01-introduction/what-is-cybersecurity': true}})));
+  await context.addInitScript(() => window === window.top && localStorage.setItem('kashsec_state_v1', JSON.stringify({tourSeen: true, completed: {'01-introduction/what-is-cybersecurity': true}})));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const roles = await (async () => { await page.goto(BASE + '/index.html#/roadmap'); await page.waitForTimeout(600); return page.evaluate(() => CAREER_ROADMAPS.map(r => r.id)); })();
-  const routes = [...roles.map(id => `#/roadmap/${id}`), '#/interview'];
+  const routes = [...roles.map(id => `#/roadmap/${id}`), '#/interview/bank'];
   for (const r of routes) {
     await page.goto(BASE + '/index.html' + r);
     await page.locator('.orbit-prep').first().waitFor();
@@ -40,6 +40,17 @@ try {
   assert.equal(cloud, '/roles/devops-engineer', 'cloud roles use the DevOps interview guide'); checks++;
   await page.setViewportSize({width: 360, height: 800});
   await page.locator('.orbit-prep a[href="#/resume"]').click();
+  await page.locator('.orbit-view iframe').waitFor();
+  for(const [label,tool] of [['Resume Builder','resume'],['Interview Prep','practice'],['Interview Questions','questions']]){
+    await page.locator('.career-nav').getByRole('link',{name:label}).click();
+    const frame = page.locator('.orbit-view iframe');
+    await frame.waitFor();
+    assert.equal(await frame.getAttribute('src'), 'https://orbitanswer.com/embed/kashsec/'+tool);
+    assert.equal(await frame.getAttribute('referrerpolicy'), 'no-referrer');
+    assert.equal(new URL(page.url()).origin,new URL(BASE).origin);
+    checks += 3;
+  }
+  await page.goto(BASE + '/index.html#/resume/offline');
   await page.locator('#resumeRole').selectOption('cloud');
   const leaks = [];
   page.on('request', request => {
@@ -79,7 +90,7 @@ try {
     await page.click('#mockReveal');
     await page.click('#mockNailed');
   }
-  await page.click('a[href="#/resume"]:has-text("Return to resume")');
+  await page.click('a[href="#/resume/offline"]:has-text("Return to resume")');
   assert.equal(await page.inputValue('[data-draft="name"]'), 'Example Applicant');
   page.once('dialog', dialog => dialog.accept());
   await page.click('#resumeClear');
