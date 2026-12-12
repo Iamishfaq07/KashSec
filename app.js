@@ -2728,7 +2728,7 @@ function findSubContext(pathId, subId){
 /* --- Router --- */
 function routeFromLocation(){
   if(activeRoute() !== renderedRoute) route();
-  else currentCourseRefresh?.();
+  else currentDirectoryRefresh?.();
 }
 window.addEventListener('hashchange', routeFromLocation);
 window.addEventListener('DOMContentLoaded', routeFromLocation);
@@ -2869,7 +2869,7 @@ let currentInvestigationRefresh = null;
 let currentPlaygroundRefresh = null;
 let currentStartGuideRefresh = null;
 let currentReviewRefresh = null;
-let currentCourseRefresh = null;
+let currentDirectoryRefresh = null;
 let currentHomeRefresh = null;
 let currentPathPackAbort = null;
 const lessonFallbacks = new Map();
@@ -2915,7 +2915,7 @@ function route(){
   currentExpertCleanup = null;
   currentPathPackAbort?.();
   currentPathPackAbort = null;
-  currentCourseRefresh = null;
+  currentDirectoryRefresh = null;
   currentHomeRefresh = null;
   currentReaderFlush?.();
   currentReaderFlush = currentReaderReset = currentReaderUpdate = null;
@@ -3849,7 +3849,14 @@ function renderCourseIndex(){
       <div class="path-finder">
         <label for="pathSearch">Find a path</label>
         <p id="pathSearchHint">Search by topic, lesson or certification.</p>
-        <div><input id="pathSearch" type="search" maxlength="160" autocomplete="off" aria-describedby="pathSearchHint" placeholder="Try Linux, AppSec or CSSLP"><button type="button" class="btn-ghost sm" id="resetPathFilters">Reset filters</button></div>
+        <div>
+          <div class="finder-input">${cardIco('search')}<input id="pathSearch" type="search" maxlength="160" autocomplete="off" aria-describedby="pathSearchHint" placeholder="Try Linux, AppSec or CSSLP"></div>
+          <select id="pathStatus" aria-label="Path progress">
+            <option value="">All progress</option><option value="started">In progress</option>
+            <option value="new">Not started</option><option value="complete">Completed</option>
+          </select>
+          <button type="button" class="btn-ghost sm" id="resetPathFilters">Reset filters</button>
+        </div>
       </div>
       ${(()=>{
         // Level filter. The tier is already on every card (data-tier) and
@@ -3886,6 +3893,7 @@ function renderCourseIndex(){
   const chips = [...app.querySelectorAll('.tier-chip')];
   const input = document.getElementById('pathSearch');
   const reset = document.getElementById('resetPathFilters');
+  const status = document.getElementById('pathStatus');
   const normalize = text=>String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const index = PATHS.map(p=>{
     const guide = PATH_GUIDES.find(g=>g.id===p.id);
@@ -3900,7 +3908,7 @@ function renderCourseIndex(){
     let shown = 0;
     app.querySelectorAll('#coursePaths .path-card').forEach(card=>{
       const record = index.find(p=>p.id===card.dataset.path);
-      const match = (level === 'all' || card.dataset.tier === level) && query.every(term=>record.text.includes(term));
+      const match = (!status.value || status.value === card.dataset.progress) && (level === 'all' || card.dataset.tier === level) && query.every(term=>record.text.includes(term));
       card.classList.toggle('is-filtered', !match);
       const reason = card.querySelector('.path-search-match');
       const lesson = query.length && record.lessons.find(s=>query.every(term=>s.text.includes(term)));
@@ -3911,30 +3919,49 @@ function renderCourseIndex(){
     });
     // A stage whose paths are all filtered out disappears with them.
     app.querySelectorAll('#coursePaths .path-group').forEach(group=>{
-      group.hidden = !group.querySelector('.path-card:not(.is-filtered)');
+      const matches = group.querySelectorAll('.path-card:not(.is-filtered)').length;
+      group.hidden = !matches;
+      group.querySelector('.path-group-count').textContent = matches + (matches === 1 ? ' path' : ' paths');
     });
     document.getElementById('tierEmpty').hidden = shown > 0;
     document.getElementById('pathSearchStatus').textContent = `${shown} of ${PATHS.length} paths shown.`;
-    reset.disabled = !input.value && level==='all';
+    reset.disabled = !input.value && level==='all' && !status.value;
     document.getElementById('courseSuggestions').hidden = !reset.disabled;
     if(writeUrl){
       const url = new URL(location.href);
       const q = input.value.trim();
       if(q) url.searchParams.set('q',q); else url.searchParams.delete('q');
       if(level!=='all') url.searchParams.set('level',level); else url.searchParams.delete('level');
-      history.replaceState(null,'',url);
+      if(status.value) url.searchParams.set('progress',status.value); else url.searchParams.delete('progress');
+      try{ history.replaceState(history.state,'',url); }
+      catch{ /* Keep local results usable when history writes are limited. */ }
     }
   };
-  currentCourseRefresh = ()=>{
-    const params = new URLSearchParams(location.search);
-    input.value = (params.get('q') || '').slice(0,160);
-    level = chips.some(c=>c.dataset.tier===params.get('level')) ? params.get('level') : 'all';
+  currentDirectoryRefresh = (restoreFilters = true)=>{
+    if(restoreFilters){
+      const params = new URLSearchParams(location.search);
+      input.value = (params.get('q') || '').slice(0,160);
+      status.value = params.get('progress') || '';
+      if(status.selectedIndex < 0) status.value = '';
+      level = chips.some(c=>c.dataset.tier===params.get('level')) ? params.get('level') : 'all';
+    }
+    app.querySelectorAll('#coursePaths .path-card').forEach(card=>{
+      const {done,total,pct} = pathProgress(card.dataset.path);
+      card.dataset.progress = !done ? 'new' : done === total ? 'complete' : 'started';
+      card.classList.toggle('is-complete',done === total && total > 0);
+      const meter = card.querySelector('.mini-progress');
+      meter.hidden = !done;
+      const fill = meter.querySelector('.mini-progress-fill');
+      fill.style.width = pct + '%';
+      meter.querySelector('.mini-progress-label').textContent = done + ' of ' + total + ' lessons complete';
+    });
     apply();
   };
-  currentCourseRefresh();
+  currentDirectoryRefresh();
   input.addEventListener('input',()=>apply(true));
   chips.forEach(chip=>chip.addEventListener('click',()=>{level=chip.dataset.tier;apply(true);}));
-  reset.addEventListener('click',()=>{input.value='';level='all';apply(true);input.focus();});
+  status.addEventListener('change',()=>apply(true));
+  reset.addEventListener('click',()=>{input.value='';level='all';status.value='';apply(true);input.focus();});
 }
 
 function pathPracticeFiles(pathId){
@@ -7434,11 +7461,9 @@ function refreshLessonTrack(ctx){
 }
 
 function pathCardHTML(p, i){
-  const prog = pathProgress(p.id);
-  const done = prog.pct >= 100;
   const tier = levelTier(p.level);
   return `
-    <a class="path-card ${done?'is-complete':''}" data-path="${p.id}" data-tier="${tier}" href="#/lesson/${p.id}" data-spotlight data-reveal style="--i:${i%3}">
+    <a class="path-card" data-path="${p.id}" data-tier="${tier}" href="#/lesson/${p.id}" data-spotlight data-reveal style="--i:${i%3}">
       <div class="path-title-row">
         <span class="path-ico">${pathIco(p.id)}</span>
         <div class="path-num">PATH ${p.n}</div>
@@ -7451,14 +7476,12 @@ function pathCardHTML(p, i){
       <p class="path-search-match" hidden></p>
       <div class="path-meta">
         <span class="level-chip" data-tier="${tier}">${p.level}</span>
-        <span>${p.subs.length} sub-lessons</span>
+        <span>${p.subs.length} lessons</span>
       </div>
-      ${prog.done > 0 ? `
-        <div class="mini-progress">
-          <div class="mini-progress-track"><div class="mini-progress-fill" style="width:0%" data-pct="${prog.pct}"></div></div>
-          <div class="mini-progress-label"><span>${prog.done}/${prog.total} done</span><span>${prog.pct}%</span></div>
-        </div>
-      ` : ''}
+      <div class="mini-progress" hidden>
+        <div class="mini-progress-track"><div class="mini-progress-fill"></div></div>
+        <div class="mini-progress-label"></div>
+      </div>
     </a>
   `;
 }
@@ -9808,35 +9831,101 @@ function renderCapstone(){
   setupReveal();
 }
 
-/* Type-to-filter for the lab and tool grids (42 and 32 cards spread over
-   more than a dozen topics — too many for chips). Matches title,
-   description and the paired path, so "jwt", "cloud" or "linux" all work. */
-function cardFilterHTML(kind, total){
-  return `<div class="card-filter">
-    <input type="search" id="cardFilter" class="glossary-search" placeholder="Filter ${kind}… (e.g. jwt, cloud, linux)" aria-label="Filter ${kind}" autocomplete="off" spellcheck="false">
-    <span class="card-filter-count" id="cardFilterCount" role="status" aria-live="polite">${total} ${kind}</span>
-  </div>`;
+/* Keep free text in this history entry, out of URLs and learner sync. */
+function cardFilterHTML(kind, groups){
+  const labs = kind === 'labs';
+  return `<div class="card-filter" role="search" aria-label="Find ${kind}">
+    <div class="finder-input">${cardIco('search')}
+      <input type="search" maxlength="160" id="cardFilter" placeholder="Search ${kind} by topic or path" aria-label="Filter ${kind}" autocomplete="off" spellcheck="false">
+    </div>
+    <select id="cardGroup" aria-label="${labs ? 'Lab stage' : 'Tool category'}">
+      <option value="">${labs ? 'All stages' : 'All categories'}</option>
+      ${groups.map(g=>`<option value="${g.id}">${escapeHtml(g.title)}</option>`).join('')}
+    </select>
+    ${labs ? `<select id="labStatus" aria-label="Lab progress">
+      <option value="">All progress</option><option value="todo">Unsolved</option><option value="done">Solved</option>
+    </select>` : ''}
+    <button type="button" id="resetCards" class="btn-ghost sm">Reset filters</button>
+  </div>
+  <p class="card-filter-count" id="cardFilterCount" role="status"></p>`;
 }
-function wireCardFilter(){
+
+function wireCardFilter(kind){
   const input = document.getElementById('cardFilter');
-  const count = document.getElementById('cardFilterCount');
-  if(!input) return;
-  const cards = [...app.querySelectorAll('.labs-grid .lab-card')];
-  const kind = (input.getAttribute('aria-label') || '').replace(/^Filter /, '');
-  const hay = cards.map(c => c.textContent.toLowerCase());
-  input.addEventListener('input', ()=>{
+  const category = document.getElementById('cardGroup');
+  const status = document.getElementById('labStatus');
+  const reset = document.getElementById('resetCards');
+  const groups = [...app.querySelectorAll('.lab-group')].map(group=>({
+    group, count:group.querySelector('.path-group-count'),
+    items:[...group.querySelectorAll('.lab-card')].map(card=>({card,text:card.textContent.toLowerCase()}))
+  }));
+  const total = groups.reduce((n,g)=>n+g.items.length,0);
+  function apply(){
     const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     let shown = 0;
-    cards.forEach((c, i)=>{
-      const match = terms.every(t => hay[i].includes(t));
-      c.classList.toggle('is-filtered', !match);
-      if(match) shown++;
-    });
-    app.querySelectorAll('.lab-group').forEach(group=>{
-      group.hidden = !group.querySelector('.lab-card:not(.is-filtered)');
-    });
-    count.textContent = terms.length ? `${shown} of ${cards.length} ${kind}` : `${cards.length} ${kind}`;
+    for(const {group,count,items} of groups){
+      const selected = !category.value || category.value === group.dataset.group;
+      let matches = 0, solved = 0;
+      for(const {card,text} of items){
+        const done = card.classList.contains('is-complete');
+        const match = selected && (!status?.value || done === (status.value === 'done')) &&
+          terms.every(t=>text.includes(t));
+        card.classList.toggle('is-filtered', !match);
+        if(match){ matches++; if(done) solved++; }
+      }
+      group.hidden = !matches;
+      count.textContent = status ? `${solved}/${matches} solved` : matches + (matches === 1 ? ' tool' : ' tools');
+      shown += matches;
+    }
+    reset.disabled = !input.value && !category.value && !status?.value;
+    const summary = document.getElementById('cardFilterCount');
+    summary.textContent = !shown ? `No ${kind} match. Try another topic or reset the filters.`
+      : reset.disabled ? `${total} ${kind}` : `${shown} of ${total} ${kind}`;
+    summary.classList.toggle('empty',!shown);
+    if(status) document.getElementById('labSuggestions').hidden = !reset.disabled;
+  }
+  function change(){
+    apply();
+    const finder = {kind,query:input.value,group:category.value,status:status?.value};
+    try{ history.replaceState({...history.state,finder},''); }
+    catch{ /* A browser history write limit must not interrupt filtering. */ }
+  }
+  currentDirectoryRefresh = (restoreFilters = true)=>{
+    if(restoreFilters){
+      const saved = history.state?.finder;
+      const filters = saved?.kind === kind ? saved : {};
+      input.value = String(filters.query || '').slice(0,160);
+      for(const select of [category,status].filter(Boolean)){
+        select.value = (select === category ? filters.group : filters.status) || '';
+        if(select.selectedIndex < 0) select.value = '';
+      }
+    }
+    if(status){
+      const sb = labScoreboard();
+      const meter = document.getElementById('labMeter');
+      meter.querySelector('.mini-progress-fill').style.width = (sb.totalPoints ? Math.round(sb.points/sb.totalPoints*100) : 0) + '%';
+      meter.querySelector('.mini-progress-label').innerHTML = `<span>${sb.done}/${sb.total} labs solved</span><span>${sb.points}/${sb.totalPoints} points</span>`;
+      for(const {items} of groups) for(const {card} of items){
+        const done = !!STATE.labsCompleted[card.dataset.lab];
+        card.classList.toggle('is-complete',done);
+        const badge = card.querySelector('.lab-done-badge');
+        if(done && !badge) card.querySelector('h3').insertAdjacentHTML('beforeend',` <span class="lab-done-badge">${cardIco('check')}Solved</span>`);
+        if(!done) badge?.remove();
+      }
+    }
+    apply();
+  };
+  input.addEventListener('input',change);
+  category.addEventListener('change',change);
+  status?.addEventListener('change',change);
+  reset.addEventListener('click',()=>{
+    input.value = '';
+    category.value = '';
+    if(status) status.value = '';
+    change();
+    input.focus();
   });
+  currentDirectoryRefresh();
 }
 
 /* Labs are grouped by the level of the path they pair with, so a beginner
@@ -9853,53 +9942,50 @@ function labStage(lab){
 }
 function renderLabsIndex(){
   const labs = LABS;
-  const sb = labScoreboard();
   app.innerHTML = `
-    <section class="sec">
+    <section class="sec activity-directory">
       <nav class="lab-collection-tabs" aria-label="Lab collections"><a href="#/labs" aria-current="page">All labs</a><a href="#/expert-labs">Expert Labs <span>New</span></a><a href="/practice/external/">External practice</a></nav>
       <div class="sec-head" data-reveal>
         <div class="sec-eyebrow">Interactive labs</div>
         <h1>Practise inside the browser</h1>
         <p class="sec-lead">Choose a lab and practise safely in your browser. Nothing to install.</p>
-        <div class="mini-progress" style="max-width:22rem;margin-top:1.2rem">
-          <div class="mini-progress-track"><div class="mini-progress-fill" style="width:0%" data-pct="${sb.totalPoints?Math.round(sb.points/sb.totalPoints*100):0}"></div></div>
-          <div class="mini-progress-label"><span>${sb.done}/${sb.total} labs solved</span><span>${sb.points}/${sb.totalPoints} points</span></div>
-        </div>
-        <div class="hero-btns" style="justify-content:flex-start;margin-top:1rem">
-          <a class="btn-amber sm" href="#/capstone"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Try the capstone attack chain →</a>
+        <div class="mini-progress" id="labMeter">
+          <div class="mini-progress-track"><div class="mini-progress-fill"></div></div>
+          <div class="mini-progress-label"></div>
         </div>
       </div>
-      ${investigationEntryHtml()}
-      ${cardFilterHTML('labs', labs.length)}
+      ${cardFilterHTML('labs', LAB_STAGES)}
+      <div id="labSuggestions">
+        <a href="#/investigations">${cardIco('folders')}Open the workbench →</a>
+        <a href="#/capstone">${cardIco('target')}Try the capstone attack chain →</a>
+      </div>
       <div class="course-journey lab-journey">
       ${LAB_STAGES.map(stage=>{
         const group = labs.filter(l => stage.tiers.includes(labStage(l)));
         if(!group.length) return '';
-        const solved = group.filter(l => STATE.labsCompleted[l.id]).length;
+
         return `<section class="path-group lab-group" data-group="${stage.id}" aria-labelledby="labGroup-${stage.id}">
         <header class="path-group-head" data-reveal>
           <span class="path-group-step" aria-hidden="true">${stage.step}</span>
           <div><h2 id="labGroup-${stage.id}">${stage.title}</h2><p>${stage.desc}</p></div>
-          <span class="path-group-count">${solved}/${group.length} solved</span>
+          <span class="path-group-count"></span>
         </header>
       <div class="labs-grid">
-        ${group.map(l=>{
-          const done = !!STATE.labsCompleted[l.id];
-          return `
-          <a class="lab-card ${done?'is-complete':''}" href="#/labs/${l.id}">
+        ${group.map(l=>`
+          <a class="lab-card" data-lab="${l.id}" href="#/labs/${l.id}">
             <div class="lab-ico">${cardIco(l.ico)}</div>
-            <h3>${l.title} ${done?'<span class="lab-done-badge" title="Solved">✅</span>':''}</h3>
+            <h3>${l.title}</h3>
             <p>${escapeHtml(l.desc)}</p>
             <div class="lab-related">Pairs with: <b>${l.related}</b> · ${l.points||10} pts</div>
           </a>
-        `;}).join('')}
+        `).join('')}
       </div>
       </section>`;}).join('')}
       </div>
     </section>
   `;
   setupReveal();
-  wireCardFilter();
+  wireCardFilter('labs');
 }
 
 /* --- Lab 1: terminal simulator ------------------------------ */
@@ -14555,16 +14641,17 @@ function toolGroups(){
   })).filter(g => g.tools.length);
 }
 function renderToolsIndex(){
+  const groups = toolGroups();
   app.innerHTML = `
-    <section class="sec">
+    <section class="sec activity-directory">
       <div class="sec-head" data-reveal>
         <div class="sec-eyebrow">Tools</div>
         <h1>Handy security utilities</h1>
-        <p class="sec-lead">Everyday tools you'll reach for while learning and working — encoders, hashing, JWT, CVSS, subnetting, and more. Everything runs entirely in your browser; nothing you type is ever sent anywhere.</p>
+        <p class="sec-lead">Find a tool by task or topic. Your inputs stay in your browser.</p>
       </div>
-      ${cardFilterHTML('tools', TOOLS.length)}
+      ${cardFilterHTML('tools', groups)}
       <div class="course-journey tool-groups">
-      ${toolGroups().map(group=>`<section class="path-group lab-group" data-group="${group.id}" aria-labelledby="toolGroup-${group.id}">
+      ${groups.map(group=>`<section class="path-group lab-group" data-group="${group.id}" aria-labelledby="toolGroup-${group.id}">
         <header class="path-group-head">
           <span class="path-group-step tool-group-ico" aria-hidden="true">${cardIco(group.ico)}</span>
           <div><h2 id="toolGroup-${group.id}">${group.title}</h2><p>${group.desc}</p></div>
@@ -14585,7 +14672,7 @@ function renderToolsIndex(){
     </section>
   `;
   setupReveal();
-  wireCardFilter();
+  wireCardFilter('tools');
 }
 
 function renderTool(id){
@@ -20638,6 +20725,7 @@ if(typeof SupabaseSync !== 'undefined' && SupabaseSync.CONFIGURED){
       }
       refreshSidebarProgress();
       currentHomeRefresh?.();
+      currentDirectoryRefresh?.(false);
       currentPlannerRefresh?.();
       currentInvestigationRefresh?.();
       currentPlaygroundRefresh?.();

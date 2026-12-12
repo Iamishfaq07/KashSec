@@ -29,6 +29,15 @@ try {
   check(shown.join() === 'network', `filtering hides groups with no matching tools (${shown})`);
   check((await page.locator('#cardFilterCount').textContent()).includes(' of '), 'the count reports the filtered number');
 
+  await page.selectOption('#cardGroup','career');
+  check(await page.locator('.tool-groups .lab-group:not([hidden])').count()===0,'category combines with tool search');
+  await page.fill('#cardFilter','');
+  check(await page.locator('.tool-groups .lab-group:not([hidden])').getAttribute('data-group')==='career',
+    'only the selected tool group remains');
+  await page.reload();
+  check(await page.inputValue('#cardGroup')==='career','the category survives reload');
+  await page.locator('#resetCards').click();
+  check(await page.locator('.tool-groups .lab-card:not(.is-filtered)').count()===total,'reset restores all tools');
   await page.evaluate(() => { location.hash = '#/progress'; });
   await page.locator('#hubWelcome').waitFor();
   const cards = await page.locator('#hubWelcome a').evaluateAll(as => as.map(a => a.getAttribute('href')));

@@ -46,6 +46,26 @@ try {
     await page.waitForFunction(() => !document.getElementById('tierEmpty').hidden);
     check(await page.locator('#coursePaths .path-group:not([hidden])').count() === 0, `${label}: a search with no results hides every stage`);
 
+    await page.locator('#resetPathFilters').click();
+    await page.evaluate(()=>{
+      STATE.completed[lessonKey('02-networking','dns')]=Date.now();
+      STATE.labsCompleted.phishing=Date.now();
+      saveState();
+    });
+    await page.reload();
+    await page.selectOption('#pathStatus','started');
+    const activePaths = page.locator('#coursePaths .path-card:not(.is-filtered)');
+    check(await activePaths.count()===1 && await activePaths.getAttribute('data-path')==='02-networking',
+      label+': in-progress paths reflect saved completion');
+    check((await activePaths.locator('.mini-progress-label').textContent()).startsWith('1 of '),
+      label+': the progress meter reports saved lesson totals');
+    await page.reload();
+    check(await page.inputValue('#pathStatus')==='started',label+': progress filter survives reload');
+    await page.selectOption('#pathStatus','complete');
+    check(await page.locator('#tierEmpty').isVisible(),label+': incomplete paths are excluded from completed results');
+    await page.locator('#resetPathFilters').click();
+    check(await activePaths.count()===all.length,label+': reset clears progress and restores all levels');
+
     // The labs page uses the same stages, keyed off the path each lab pairs with.
     await page.evaluate(() => { location.hash = '#/labs'; });
     await page.locator('.lab-group').first().waitFor();
@@ -59,6 +79,36 @@ try {
     await page.fill('#cardFilter', 'sql injection');
     const shownLabs = await page.locator('.lab-group:not([hidden])').evaluateAll(els => els.map(g => g.dataset.group));
     check(shownLabs.join() === 'core', `${label}: filtering hides lab stages with no matches (${shownLabs})`);
+    await page.fill('#cardFilter','phishing spotter');
+    await page.selectOption('#labStatus','done');
+    await page.selectOption('#cardGroup','core');
+    const results = page.locator('.lab-card:not(.is-filtered)');
+    check(await results.count()===1 && await results.getAttribute('data-lab')==='phishing',
+      label+': stage, saved progress and text combine');
+    check(await results.locator('.lab-done-badge').isVisible() &&
+      await page.locator('.lab-group:not([hidden]) .path-group-count').textContent()==='1/1 solved',
+      label+': solved marks and stage totals describe filtered results');
+    check(!page.url().includes('phishing'),label+': lab filter text stays out of the URL');
+    await page.reload();
+    await page.locator('#cardFilter').waitFor();
+    check(await page.inputValue('#cardFilter')==='phishing spotter' && await page.inputValue('#labStatus')==='done',
+      label+': text and completion selection survive reload');
+    await results.click();
+    await page.waitForURL('**/labs/phishing.html');
+    await page.goBack();
+    await page.locator('#cardFilter').waitFor();
+    check(await page.inputValue('#cardGroup')==='core' && await results.count()===1,
+      label+': Back restores the filtered lab list');
+    await page.selectOption('#labStatus','todo');
+    check(await results.count()===0 && (await page.locator('#cardFilterCount').innerText()).includes('reset'),
+      label+': no matching labs explains recovery');
+    await page.locator('#resetCards').focus();
+    await page.keyboard.press('Enter');
+    check(await results.count()===labGroups.reduce((n,g)=>n+g.cards,0) &&
+      await page.evaluate(()=>document.activeElement.id==='cardFilter'),label+': keyboard reset restores all labs and search focus');
+    await page.selectOption('#labStatus','todo');
+    check(await results.locator('.lab-done-badge').count()===0,label+': unsolved results exclude completed labs');
+    check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+': lab controls fit');
     check(errors.length === 0, `${label}: no page errors (${errors})`);
     await ctx.close();
   }
