@@ -43,6 +43,63 @@ try{
     assert.equal(await visible(page).count(),1);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await visible(page).first().focus();await page.keyboard.press('Enter');await page.waitForURL('**/lesson/22-devsecops-appsec/');
   });
+  await test('every exact lesson title surfaces its canonical reader link on the first page',async page=>{
+    await open(page);
+    const missing=await page.evaluate(()=>{
+      const input=document.getElementById('pathSearch');
+      const missing=[];
+      for(const path of PATHS) for(const sub of path.subs){
+        input.value=sub.title;
+        input.dispatchEvent(new Event('input'));
+        const url=navigationPath(`#/lesson/${path.id}/${sub.id}`);
+        if(!url || ![...document.querySelectorAll('.lesson-match')].some(a=>a.getAttribute('href')===url)){
+          missing.push(sub.title);
+        }
+      }
+      return missing;
+    });
+    assert.deepEqual(missing,[]);
+  });
+  await test('direct results rank title matches, support keyboard paging and restore the chosen lesson on Back',async page=>{
+    await page.setViewportSize({width:320,height:844});
+    await open(page);
+    const input=page.locator('#pathSearch'), links=page.locator('.lesson-match');
+    await input.fill('dns');
+    assert.equal(await links.first().getAttribute('href'),'/lesson/02-networking/dns.html');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await input.press('Enter');
+    assert.ok(await links.first().evaluate(el=>el===document.activeElement));
+    await page.locator('#nextMatches').click();
+    const target=await links.first().getAttribute('href');
+    assert.ok(await links.first().evaluate(el=>el===document.activeElement));
+    await page.keyboard.press('Enter');
+    await page.waitForURL(BASE+target);
+    await page.goBack();
+    await page.waitForFunction(href=>document.activeElement?.getAttribute('href')===href,target);
+    assert.equal(await input.inputValue(),'dns');
+    assert.equal(await links.first().getAttribute('href'),target);
+    await page.locator('#previousMatches').click();
+    assert.equal(await links.first().getAttribute('href'),'/lesson/02-networking/dns.html');
+    await page.locator('#jumpToPaths').click();
+    assert.ok(await visible(page).first().evaluate(el=>el===document.activeElement));
+    await input.fill('no-such-topic-19344');
+    assert.equal(await links.count(),0);
+  });
+  await test('in-progress paths offer the first unfinished lesson and searches respect completion and level',async page=>{
+    await open(page,'?progress=started');
+    const links=page.locator('.lesson-match');
+    assert.equal(await links.count(),1);
+    assert.equal(await links.first().getAttribute('href'),'/lesson/02-networking/routing-basics.html');
+    await page.locator('#pathSearch').fill('dns');
+    assert.match(await links.first().innerText(),/Completed/);
+    await page.locator('.tier-chip[data-tier="advanced"]').click();
+    assert.equal(await links.count(),0);
+    await page.locator('#resetPathFilters').click();
+    assert.ok(await page.locator('#lessonMatches').isHidden());
+    assert.equal(await page.evaluate(()=>Object.keys(STATE.completed).length),2);
+  },()=>localStorage.setItem('kashsec_state_v1',JSON.stringify({completed:{
+    '02-networking/what-is-a-network':1730000000000,'02-networking/dns':1730000000000
+  }})));
   await test('certification planner reports storage failure and keeps filter, focus and the same control',async page=>{
     await page.goto(BASE+'/index.html#/certs');await page.locator('#certPathFilter').selectOption('22-devsecops-appsec');
     await page.evaluate(()=>{window.__select=document.querySelector('[data-cert="csslp"]');const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='kashsec_state_v1')throw new Error('blocked');return set.call(this,k,v);};});

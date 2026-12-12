@@ -442,7 +442,7 @@ a{color:inherit}
 
 /* ---------- Generic card grids ---------- */
 .paths,.careers,.features{display:grid;gap:1.1rem}
-.paths{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.paths{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 /* Closing card on the homepage roadmap; app.js sets how many columns it spans. */
 .paths-cta{display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border-radius:var(--r-lg);
   border:1px solid var(--border-strong);background:linear-gradient(150deg,rgba(239,164,58,.07),transparent 60%),var(--overlay-1)}
@@ -2637,6 +2637,37 @@ label.tool-note{display:block}
 #courseSuggestions .pg-course-link{display:flex;gap:.45rem 1.5rem;flex-wrap:wrap;background:none;border:none;padding:0;margin:1rem 0}
 .path-finder>label{display:block;font-weight:650;font-size:1.05rem}
 .path-finder>p{margin:.45rem 0 .8rem;color:var(--muted);font-size:.88rem;line-height:1.6}
+/* Direct lesson results share the same filters as the path maps. */
+#lessonMatches{margin:1rem 0 2rem;padding:.45rem 1.15rem;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-lg)}
+#lessonMatches header,.match-pages{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+#lessonMatches h2{font:700 1.08rem/1.35 var(--font-display);margin:.55rem 0}
+#lessonMatches button{background:none;color:var(--teal-ink);border:0;min-height:44px;font:600 .87rem var(--font-sans);cursor:pointer}
+#lessonMatches button:disabled{color:var(--muted);cursor:default}
+#lessonMatches button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.lesson-match{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding:.85rem .35rem;color:var(--text);text-decoration:none;border-top:1px solid var(--border);scroll-margin-block:6rem}
+.lesson-match:focus-visible,#coursePaths .path-card:focus-visible{outline:3px solid var(--teal-ink);outline-offset:2px}
+#coursePaths .path-card{scroll-margin-block:6rem}
+.lesson-match:is(:hover,:focus-visible){background:var(--overlay-2)}
+.lesson-match:is(:hover,:focus-visible) strong{color:var(--amber-ink)}
+.lesson-match strong,.lesson-match small{display:block;line-height:1.45;overflow-wrap:anywhere}
+.lesson-match small,.match-pages{font-size:.83rem;color:var(--muted)}
+.match-pages{border-top:1px solid var(--border)}
+.match-icon{display:grid;place-items:center;width:2.35rem;height:2.35rem;border-radius:.7rem;color:var(--teal-ink);background:color-mix(in srgb,var(--teal) 10%,transparent)}
+.match-icon .kico{width:1.2rem;height:1.2rem}
+.match-action{display:flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600;color:var(--teal-ink)}
+.match-action .kico{width:1rem;height:1rem}
+@media(max-width:600px){
+  .sec:has(>.path-finder) .sec-head .sec-lead{display:none}
+  .sec:has(>.path-finder) .sec-head{margin-bottom:.85rem}
+  .sec:has(>.path-finder) .tier-chip{padding:.48rem .65rem}
+  .path-finder{margin:.85rem 0}
+  #lessonMatches{padding:.35rem .8rem}
+  #lessonMatches h2{font-size:1rem}
+  .lesson-match{grid-template-columns:auto minmax(0,1fr);gap:.3rem .65rem;padding:.8rem 0}
+  .match-icon{align-self:start}
+  .match-action{grid-column:2}
+  .lesson-match strong{font-size:.93rem}
+}
 .path-search-match{font-size:.8rem;line-height:1.5;color:var(--amber-ink);margin:.7rem 0 0}
 .path-pack-note{margin:.9rem 0 0;max-width:45rem}
 .cert-plan-save{min-height:1.5em}
