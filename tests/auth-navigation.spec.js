@@ -41,7 +41,7 @@ async function makeContext({ signedIn = true, callback = false, delayMerge = fal
         maybeSingle: async () => {
           window.__mergeStarted = true;
           await mergeReady;
-          return { data: { state: { completed: { '03-linux/terminal-basics': 1730000000000 } } } };
+          return { data: { state: { completed: { '03-linux/terminal-basics': 1730000000000 }, labsCompleted:{phishing:1730000000000} } } };
         },
         upsert: async () => { window.__syncWrites++; return {}; },
         order() { return this; },
@@ -70,6 +70,28 @@ async function waitForSync(page) {
 }
 
 try {
+  for(const [url,query,filter,value,result] of [
+    ['/lesson/','linux','#pathStatus','started','.path-card[data-path="03-linux"]'],
+    ['/labs/','phishing spotter','#labStatus','done','.lab-card[data-lab="phishing"]']
+  ]){
+    const directory = await makeContext({delayMerge:true});
+    const view = await directory.newPage();
+    await view.goto(BASE+url);
+    await view.waitForFunction(()=>window.__mergeStarted);
+    const search = view.locator('#cardFilter,#pathSearch');
+    await search.fill(query);
+    await view.selectOption(filter,value);
+    await search.focus();
+    assert.ok(await view.locator(result).isHidden());
+    await view.evaluate(()=>window.__releaseMerge());
+    await waitForSync(view);
+    await view.locator(result).waitFor();
+    assert.equal(await search.inputValue(),query);
+    assert.equal(await view.inputValue(filter),value);
+    assert.ok(await search.evaluate(el=>document.activeElement===el));
+    await directory.close();
+    checks++;
+  }
   const homeContext = await makeContext({delayMerge:true});
   const homePage = await homeContext.newPage();
   await homePage.goto(BASE+'/');
