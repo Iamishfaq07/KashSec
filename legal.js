@@ -88,6 +88,10 @@ const LEGAL = {
         'There is no tracking pixel, no session recording, no heatmap tool, no fingerprinting script, and no advertising network other than the one named above. Private course work follows the storage and sync options above. Search queries and tool input stay in your browser. Nothing is sold or licensed to a data broker.',
         'The security tools on this site process everything in your browser. Text you paste into an encoder, a hash identifier or a header analyser is not uploaded anywhere.'
       ]},
+      {h:'Orbit career tools', p:[
+        'Resume Builder, Interview Prep and Interview Questions load tools from orbitanswer.com inside KashSec. Orbit receives your browser request when you open a tool. KashSec does not send your course progress or account details to Orbit.',
+        'The resume editor scores your draft in the browser. Using the separate ATS checker sends the file or text you submit to Orbit for analysis. Speaking during practice requires microphone permission. See the <a href="https://orbitanswer.com/privacy" target="_blank" rel="noopener noreferrer">Orbit privacy policy</a>.'
+      ]},
       {h:'Links to other sites', p:[
         'Lessons and career pages link to outside sites, including Orbit (orbitanswer.com), the job-search site made by the same team. These are ordinary links that open in a new tab. Links to Orbit carry a campaign tag (utm_source=kashsec and the page the link was on) so Orbit can count visits from KashSec; nothing else about you, your progress or your account is passed on. Each site you visit has its own privacy policy.'
       ]},
