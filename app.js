@@ -3847,10 +3847,10 @@ function renderCourseIndex(){
         <p class="sec-lead">Explore ${totalSubLessons()} lessons across ${PATHS.length} paths. Choose a path to see its map.</p>
       </div>
       <div class="path-finder">
-        <label for="pathSearch">Find a path</label>
-        <p id="pathSearchHint">Search by topic, lesson or certification.</p>
+        <label for="pathSearch">Find a path or lesson</label>
+        <p id="pathSearchHint">Search topics, lesson titles or certifications.</p>
         <div>
-          <div class="finder-input">${cardIco('search')}<input id="pathSearch" type="search" maxlength="160" autocomplete="off" aria-describedby="pathSearchHint" placeholder="Try Linux, AppSec or CSSLP"></div>
+          <div class="finder-input">${cardIco('search')}<input id="pathSearch" type="search" enterkeyhint="search" maxlength="160" autocomplete="off" aria-describedby="pathSearchHint" placeholder="Try Linux, AppSec or CSSLP"></div>
           <select id="pathStatus" aria-label="Path progress">
             <option value="">All progress</option><option value="started">In progress</option>
             <option value="new">Not started</option><option value="complete">Completed</option>
@@ -3872,6 +3872,18 @@ function renderCourseIndex(){
         <p class="pg-course-link"><a href="#/start">Find my starting point →</a> <a href="#/playground">Try the beginner Learning Playground →</a></p>
       </div>
       <p id="pathSearchStatus" class="path-guide-note" role="status" aria-live="polite" aria-atomic="true"></p>
+      <section id="lessonMatches" aria-labelledby="lessonMatchesHeading" hidden>
+        <header>
+          <h2 id="lessonMatchesHeading" tabindex="-1"></h2>
+          <button type="button" id="jumpToPaths">View paths ↓</button>
+        </header>
+        <div id="lessonMatchLinks"></div>
+        <div class="match-pages" hidden>
+          <button type="button" id="previousMatches" aria-label="Previous lessons">← Previous</button>
+          <span id="matchRange" role="status"></span>
+          <button type="button" id="nextMatches" aria-label="Next lessons">Next →</button>
+        </div>
+      </section>
       <div class="course-journey" id="coursePaths">
         ${COURSE_STAGES.map((stage, si)=>{
           const paths = PATHS.filter(p => levelTier(p.level) === stage.tier);
@@ -3898,25 +3910,101 @@ function renderCourseIndex(){
   const index = PATHS.map(p=>{
     const guide = PATH_GUIDES.find(g=>g.id===p.id);
     const certs = (guide?.certs || []).map(rec=>CERTS.find(c=>c.id===rec.id)).filter(Boolean);
-    const lessons = p.subs.map(s=>({title:s.title,text:normalize(s.title+' '+s.desc)}));
+    const lessons = p.subs.map(sub=>({path:p,sub,title:sub.title,name:normalize(sub.title),text:normalize(sub.title+' '+sub.desc)}));
     return {id:p.id,lessons,certs,text:normalize([p.n,p.title,p.desc,guide?.goal,guide?.artifact,...lessons.map(s=>s.text),...certs.map(c=>c.name+' '+c.org)].join(' '))};
+  });
+  // Use the course metadata already in memory, even offline. Keep direct
+  // links outside path cards so both destinations are keyboard accessible.
+  const panel = document.getElementById('lessonMatches');
+  const links = document.getElementById('lessonMatchLinks');
+  const heading = document.getElementById('lessonMatchesHeading');
+  const previous = document.getElementById('previousMatches');
+  const next = document.getElementById('nextMatches');
+  const pageSize = 4;
+  let results = [], offset = 0;
+  function renderMatches(){
+    panel.hidden = !results.length;
+    offset = Math.max(0, Math.min(offset, Math.floor((results.length-1)/pageSize)*pageSize));
+    if(panel.hidden){
+      if(panel.contains(document.activeElement)) input.focus({preventScroll:true});
+      links.replaceChildren();
+      return;
+    }
+    heading.textContent = input.value.trim() ? 'Matching lessons' : 'Next unfinished lesson in each path';
+    const end = Math.min(offset + pageSize, results.length);
+    const focused = links.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
+    links.innerHTML = results.slice(offset,end).map(({path,sub})=>{
+      const done = isComplete(path.id,sub.id);
+      const href = navigationPath(`#/lesson/${path.id}/${sub.id}`);
+      return `<a class="lesson-match" href="${href}">
+        <span class="match-icon">${pathIco(path.id)}</span>
+        <span><strong>${escapeHtml(sub.title)}</strong>
+          <small>${path.n}.${sub.n} · ${escapeHtml(path.title)}</small></span>
+        <span class="match-action">${done ? cardIco('check')+'Completed' : 'Open'} <span aria-hidden="true">→</span></span>
+      </a>`;
+    }).join('');
+    previous.disabled = offset === 0;
+    next.disabled = end === results.length;
+    panel.querySelector('.match-pages').hidden = results.length <= pageSize;
+    document.getElementById('matchRange').textContent = `${offset+1}–${end} of ${results.length}`;
+    if(focused) ([...links.children].find(a=>a.getAttribute('href')===focused) || heading).focus({preventScroll:true});
+  }
+  function pageMatches(direction){
+    offset += direction * pageSize;
+    renderMatches();
+    try{ history.replaceState({...history.state,lessonOffset:offset,lessonResult:null},''); }
+    catch{ /* Paging still works if history writes are limited. */ }
+    links.firstElementChild.focus();
+  }
+  previous.addEventListener('click',()=>pageMatches(-1));
+  next.addEventListener('click',()=>pageMatches(1));
+  const firstPath = ()=>app.querySelector('#coursePaths .path-card:not(.is-filtered)');
+  document.getElementById('jumpToPaths').addEventListener('click',()=>firstPath()?.focus());
+  input.addEventListener('keydown',event=>{
+    if(event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    (links.firstElementChild || firstPath())?.focus();
+  });
+  // The SPA disables native scroll restoration for the reader. Remember
+  // which result was opened so Back can return to it on a long results page.
+  links.addEventListener('click',event=>{
+    const link = event.target.closest('a');
+    if(!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try{ history.replaceState({...history.state,lessonResult:link.getAttribute('href')},''); }
+    catch{ /* Navigation must work when history writes are limited. */ }
   });
   let level = 'all';
   const apply = (writeUrl = false)=>{
     const query = normalize(input.value).trim().split(/\s+/).filter(Boolean);
     chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.tier===level)));
     let shown = 0;
+    results = [];
+    if(writeUrl) offset = 0;
+    const phrase = query.join(' ');
     app.querySelectorAll('#coursePaths .path-card').forEach(card=>{
       const record = index.find(p=>p.id===card.dataset.path);
       const match = (!status.value || status.value === card.dataset.progress) && (level === 'all' || card.dataset.tier === level) && query.every(term=>record.text.includes(term));
       card.classList.toggle('is-filtered', !match);
       const reason = card.querySelector('.path-search-match');
-      const lesson = query.length && record.lessons.find(s=>query.every(term=>s.text.includes(term)));
+      if(!match) return;
+      const lessons = query.length ? record.lessons.filter(s=>query.every(term=>s.text.includes(term))) : [];
+      for(const lesson of lessons){
+        const score = lesson.name === phrase ? 4 : lesson.name.startsWith(phrase) ? 3 :
+          lesson.name.includes(phrase) ? 2 : query.every(term=>lesson.name.includes(term)) ? 1 : 0;
+        results.push({...lesson,score});
+      }
+      if(!query.length && status.value === 'started'){
+        const unfinished = record.lessons.find(s=>!isComplete(record.id,s.sub.id));
+        if(unfinished) results.push(unfinished);
+      }
+      const lesson = lessons[0];
       const cert = query.length && record.certs.find(c=>query.every(term=>normalize(c.name+' '+c.org).includes(term)));
       reason.textContent = lesson ? `Includes: ${lesson.title}` : cert ? `Related certification: ${cert.name}` : '';
       reason.hidden = !reason.textContent;
-      if(match) shown++;
+      shown++;
     });
+    if(query.length) results.sort((a,b)=>b.score-a.score);
+    renderMatches();
     // A stage whose paths are all filtered out disappears with them.
     app.querySelectorAll('#coursePaths .path-group').forEach(group=>{
       const matches = group.querySelectorAll('.path-card:not(.is-filtered)').length;
@@ -3924,7 +4012,8 @@ function renderCourseIndex(){
       group.querySelector('.path-group-count').textContent = matches + (matches === 1 ? ' path' : ' paths');
     });
     document.getElementById('tierEmpty').hidden = shown > 0;
-    document.getElementById('pathSearchStatus').textContent = `${shown} of ${PATHS.length} paths shown.`;
+    document.getElementById('pathSearchStatus').textContent = `${shown} of ${PATHS.length} paths shown.` +
+      (query.length && results.length ? ` ${results.length} matching lesson${results.length === 1 ? '' : 's'}.` : '');
     reset.disabled = !input.value && level==='all' && !status.value;
     document.getElementById('courseSuggestions').hidden = !reset.disabled;
     if(writeUrl){
@@ -3933,7 +4022,7 @@ function renderCourseIndex(){
       if(q) url.searchParams.set('q',q); else url.searchParams.delete('q');
       if(level!=='all') url.searchParams.set('level',level); else url.searchParams.delete('level');
       if(status.value) url.searchParams.set('progress',status.value); else url.searchParams.delete('progress');
-      try{ history.replaceState(history.state,'',url); }
+      try{ history.replaceState({...history.state,lessonOffset:0,lessonResult:null},'',url); }
       catch{ /* Keep local results usable when history writes are limited. */ }
     }
   };
@@ -3941,6 +4030,8 @@ function renderCourseIndex(){
     if(restoreFilters){
       const params = new URLSearchParams(location.search);
       input.value = (params.get('q') || '').slice(0,160);
+      const saved = history.state?.lessonOffset;
+      offset = Number.isSafeInteger(saved) && saved % pageSize === 0 ? saved : 0;
       status.value = params.get('progress') || '';
       if(status.selectedIndex < 0) status.value = '';
       level = chips.some(c=>c.dataset.tier===params.get('level')) ? params.get('level') : 'all';
@@ -3958,6 +4049,10 @@ function renderCourseIndex(){
     apply();
   };
   currentDirectoryRefresh();
+  const returned = [...links.children].find(a=>a.getAttribute('href')===history.state?.lessonResult);
+  if(returned) requestAnimationFrame(()=>{
+    if(returned.isConnected && !document.activeElement.closest('input,button,a')) returned.focus();
+  });
   input.addEventListener('input',()=>apply(true));
   chips.forEach(chip=>chip.addEventListener('click',()=>{level=chip.dataset.tier;apply(true);}));
   status.addEventListener('change',()=>apply(true));
