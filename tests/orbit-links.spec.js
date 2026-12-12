@@ -68,12 +68,25 @@ try {
   assert.equal(file, await page.textContent('#resumeText'));
   assert.ok(!file.includes('Python'));
   assert.ok(!JSON.stringify(await page.evaluate(() => [localStorage, sessionStorage, STATE])).includes('Example Applicant'));
+  await page.emulateMedia({media: 'print'});
+  assert.ok(await page.isVisible('#resumeText'));
+  assert.ok(await page.isHidden('[data-draft="job"]'));
+  await page.emulateMedia({media: 'screen'});
+  await page.click('a[href="#/resume/interview"]');
+  for(const expected of ['<b>Lab report</b>', 'Cloud', 'aws', 'python']){
+    await page.locator('.mock-q').waitFor();
+    assert.ok((await page.innerText('.mock-q')).toLowerCase().includes(expected.toLowerCase()));
+    await page.click('#mockReveal');
+    await page.click('#mockNailed');
+  }
+  await page.click('a[href="#/resume"]:has-text("Return to resume")');
+  assert.equal(await page.inputValue('[data-draft="name"]'), 'Example Applicant');
   page.once('dialog', dialog => dialog.accept());
   await page.click('#resumeClear');
   assert.ok(await page.isDisabled('#resumeSave'));
   assert.equal(await page.inputValue('[data-draft="job"]'), '');
   assert.deepEqual(leaks, []);
-  checks += 16;
+  checks += 23;
   await page.goto(BASE + '/index.html#/privacy');
   const privacy = await page.locator('#app').innerText();
   assert.ok(privacy.includes('Links to other sites') && privacy.includes('utm_source=kashsec'), 'privacy policy explains the Orbit links and their tag'); checks++;
