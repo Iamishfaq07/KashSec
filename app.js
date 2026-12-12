@@ -2982,6 +2982,7 @@ function route(){
   else if(hash.startsWith('#/tools/')) renderTool(hash.slice(8));
   else if(hash === '#/changelog') renderChangelog();
   else if(hash === '#/resume') renderResume();
+  else if(hash === '#/interview/prep') renderInterviewPrep();
   else if(hash === '#/interview') renderInterview();
   else if(hash === '#/labs') renderLabsIndex();
   else if(hash === '#/expert-labs') renderExpertLabsRoute();
@@ -3154,7 +3155,7 @@ const ROUTE_TITLES = {
   '#/progress':'My progress', '#/glossary':'Cybersecurity glossary', '#/tracks':'Career tracks',
   '#/careers':'Career roadmap', '#/certs':'Certification guide', '#/resources':'Free cybersecurity resources', '#/career-quiz':'Career-fit quiz',
   '#/roadmap':'Career roadmap', '#/review':'Flashcard review', '#/changelog':"What's new",
-  '#/resume':'Resume builder and ATS check', '#/interview':'Mock interview practice', '#/daily':'Daily challenge', '#/daily/ai':'Daily AI practice', '#/certificate':'Your certificate',
+  '#/resume':'Resume builder and ATS check', '#/interview/prep':'Interview prep', '#/interview':'Interview questions', '#/daily':'Daily challenge', '#/daily/ai':'Daily AI practice', '#/certificate':'Your certificate',
   '#/capstone':'Capstone attack chain', '#/quiz/final':'Final exam', '#/quiz/shuffle':'Shuffle quiz',
   '#/quiz/missed':'Review missed questions', '#/about':'About', '#/contact':'Contact',
   '#/privacy':'Privacy policy', '#/terms':'Terms of use',
@@ -3275,11 +3276,12 @@ function fireConfetti(opts){
 
 function updateActiveNav(){
   const hash = activeRoute();
-  document.querySelectorAll('#navLinks a').forEach(a=>{
+  document.querySelectorAll('#navLinks a, .career-nav a').forEach(a=>{
     const raw = a.getAttribute('href') || '';
     const href = raw.startsWith('#') ? raw : raw.startsWith('/') ? hashRouteForPath(new URL(raw,location.origin).pathname) : null;
     if(!href) return;
-    const active = href === hash || (href === '#/course' && hash.startsWith('#/lesson')) || (href === '#/labs' && (hash.startsWith('#/labs/') || hash.startsWith('#/expert-labs'))) || (href === '#/roadmap' && (hash.startsWith('#/roadmap') || hash.startsWith('#/careers'))) || (href.startsWith('#/lesson/') && hash.startsWith(href + '/'));
+    const practising = href === '#/interview/prep' && (hash === '#/interview/mock' || hash === '#/resume/interview');
+    const active = href === hash || practising || (href === '#/course' && hash.startsWith('#/lesson')) || (href === '#/labs' && (hash.startsWith('#/labs/') || hash.startsWith('#/expert-labs'))) || (href === '#/roadmap' && (hash.startsWith('#/roadmap') || hash.startsWith('#/careers'))) || (href.startsWith('#/lesson/') && hash.startsWith(href + '/'));
     a.classList.toggle('active', active);
     if(active) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
@@ -14839,6 +14841,37 @@ function renderResume(){
   update();
 }
 
+function renderInterviewPrep(){
+  const role = resumeRole();
+  app.innerHTML = `
+    <section class="sec">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Career</div>
+        <h1>Interview prep</h1>
+        <p class="sec-lead">Choose a practice round. You have 90 seconds per question and can reveal the answer guide whenever you’re ready.</p>
+      </div>
+      <div class="prep-options">
+        <a class="rh-more-card" href="#/interview/mock">
+          <b>${cardIco('timer')}Timed mock interview</b>
+          <span>Answer eight cybersecurity questions, compare model answers and rate your performance.</span>
+        </a>
+        <a class="rh-more-card" href="#/resume/interview">
+          <b>${cardIco('chat')}${escapeHtml(role.role)} interview</b>
+          <span>Practise four questions about your role, projects and skills. Add a resume and job description to personalise the round.</span>
+        </a>
+        <a class="rh-more-card" href="#/resume">
+          <b>${cardIco('idcard')}Prepare your resume</b>
+          <span>Choose a different role, add your experience and check for missing job keywords.</span>
+        </a>
+        <a class="rh-more-card" href="#/interview">
+          <b>${cardIco('book')}Interview questions</b>
+          <span>Browse by topic and review model answers at your own pace.</span>
+        </a>
+      </div>
+      ${orbitPrepHTML('interview-prep', ORBIT_ROLE_FOR_ROADMAP[role.id], 'Practise aloud with Orbit')}
+    </section>`;
+}
+
 function renderInterview(){
   app.innerHTML = `
     <section class="sec">
@@ -20116,6 +20149,12 @@ function renderProgressHub(){
 /* Mobile nav */
 const hamb = document.getElementById('hamb');
 const navLinks = document.getElementById('navLinks');
+document.getElementById('siteNav').insertAdjacentHTML('afterend', `
+  <nav class="career-nav" aria-label="Career tools">
+    <a href="#/resume">${cardIco('idcard')}Resume Builder</a>
+    <a href="#/interview/prep">${cardIco('timer')}Interview Prep</a>
+    <a href="#/interview">${cardIco('chat')}Interview Questions</a>
+  </nav>`);
 // Use destinations so reordering a menu never changes a link's icon.
 const menuIcons = {
   '/lesson/':'book', '#/tracks':'mapPin', '/foundations/':'layers', '#/review':'cards',
@@ -20155,7 +20194,7 @@ function setMobileMenuOpen(open, restoreFocus = false){
 hamb.addEventListener('click',()=>{
   setMobileMenuOpen(!navLinks.classList.contains('open'));
 });
-document.querySelectorAll('#navLinks a').forEach(a=>{
+document.querySelectorAll('#navLinks a, .career-nav a').forEach(a=>{
   a.addEventListener('click',()=>{
     setMobileMenuOpen(false, a.id === 'accountNavLink');
   });
@@ -20407,7 +20446,7 @@ function getCommands(){
     ['Practice tracks','#/tracks','layers'],['Labs','#/labs','microscope'],['Expert Labs','#/expert-labs','microscope'],['Tools','#/tools','toolbox'],
     ['Practice tasks','#/tasks','check'],['Timed mock exam','#/exam','timer'],['Search','#/search','search'],
     ['Glossary','#/glossary','scroll'],['Flashcards','#/review','folders'],['Daily challenge','#/daily','clock'],
-    ['Resume builder and ATS check','#/resume','idcard'],['Interview bank','#/interview','idcard'],['FAQ','#/faq','chat'],
+    ['Resume builder and ATS check','#/resume','idcard'],['Interview prep','#/interview/prep','timer'],['Interview questions','#/interview','chat'],['FAQ','#/faq','chat'],
     ['About KashSec','#/about','info'],['Contact','#/contact','mail'],
     ['Privacy policy','#/privacy','shield'],['Terms of use','#/terms','scale'],
     ['My Progress','#/progress','gauge'],['Changelog','#/changelog','ledger'],['Take the Final Exam','#/quiz/final','flag'],

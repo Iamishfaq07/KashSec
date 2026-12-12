@@ -187,6 +187,22 @@ try {
       return document.activeElement === first && rect.top >= 0 && rect.bottom <= innerHeight;
     },label), label+' shortcut brings its first link into view and focuses it');
   }
+  await menus.locator('#hamb').click();
+  for(const width of [320, 1280]){
+    await menus.setViewportSize({width,height:800});
+    for(const [label,heading] of [
+      ['Resume Builder','Resume builder'],
+      ['Interview Prep','Interview prep'],
+      ['Interview Questions','Interview question bank']
+    ]){
+      const link = menus.locator('.career-nav').getByRole('link',{name:label});
+      const box = await link.boundingBox();
+      check(box && box.x >= 0 && box.x + box.width <= width && box.y < 150, label+' fits the header at '+width);
+      await link.click();
+      await menus.getByRole('heading',{level:1,name:heading,exact:true}).waitFor();
+      check(await link.getAttribute('aria-current') === 'page', label+' is marked active');
+    }
+  }
   await menus.close();
   assert.deepEqual(errors, [], 'navigation has no JavaScript errors');
   await context.close();
