@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Orbit links: only free pages that work without an account, opened safely,
 // tagged with where they sit, and nothing from KashSec in the URL.
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
@@ -35,8 +36,57 @@ try {
       checks += 6;
     }
   }
-  const cloud = await (async () => { await page.goto(BASE + '/index.html#/roadmap/cloud'); await page.locator('.orbit-prep').waitFor(); return page.$eval('.orbit-prep a', a => new URL(a.href).pathname); })();
+  const cloud = await (async () => { await page.goto(BASE + '/index.html#/roadmap/cloud'); await page.locator('.orbit-prep').waitFor(); return page.$eval('.orbit-prep .orbit-res', a => new URL(a.href).pathname); })();
   assert.equal(cloud, '/roles/devops-engineer', 'cloud roles use the DevOps interview guide'); checks++;
+  await page.setViewportSize({width: 360, height: 800});
+  await page.locator('.orbit-prep a[href="#/resume"]').click();
+  await page.locator('#resumeRole').selectOption('cloud');
+  const leaks = [];
+  page.on('request', request => {
+    if((request.url() + request.postData()).includes('Applicant')) leaks.push(request.url());
+  });
+  await page.fill('[data-draft="name"]', 'Example Applicant');
+  await page.fill('[data-draft="skills"]', 'Linux and AWS');
+  await page.fill('[data-draft="projects"]', '<b>Lab report</b>');
+  await page.fill('[data-draft="job"]', 'AWS, Linux and Python');
+  assert.match(await page.innerText('#resumeChecks'), /2 of 3/);
+  assert.equal(await page.locator('#resumeGaps a').getAttribute('href'), '#/lesson/04-python');
+  assert.deepEqual(await page.evaluate(() => RESUME_KEYWORDS.filter(item=>!findPath(item.pathId))), []);
+  assert.equal(await page.locator('#resumeText b').count(), 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const warmup = new URL(await page.getAttribute('#resumeWarmup','href'));
+  assert.equal(warmup.searchParams.get('track'), 'role:devops-engineer');
+  const ats = new URL(await page.getAttribute('.resume-page a[href*="resume-ai"]','href'));
+  assert.equal(ats.hash, '#ats-check');
+  assert.equal(ats.origin, 'https://orbitanswer.com');
+  assert.ok(!ats.href.includes('Applicant'));
+  const pending = page.waitForEvent('download');
+  await page.click('#resumeSave');
+  const download = await pending;
+  assert.equal(download.suggestedFilename(), 'resume.txt');
+  const file = await readFile(await download.path(), 'utf8');
+  assert.equal(file, await page.textContent('#resumeText'));
+  assert.ok(!file.includes('Python'));
+  assert.ok(!JSON.stringify(await page.evaluate(() => [localStorage, sessionStorage, STATE])).includes('Example Applicant'));
+  await page.emulateMedia({media: 'print'});
+  assert.ok(await page.isVisible('#resumeText'));
+  assert.ok(await page.isHidden('[data-draft="job"]'));
+  await page.emulateMedia({media: 'screen'});
+  await page.click('a[href="#/resume/interview"]');
+  for(const expected of ['<b>Lab report</b>', 'Cloud', 'aws', 'python']){
+    await page.locator('.mock-q').waitFor();
+    assert.ok((await page.innerText('.mock-q')).toLowerCase().includes(expected.toLowerCase()));
+    await page.click('#mockReveal');
+    await page.click('#mockNailed');
+  }
+  await page.click('a[href="#/resume"]:has-text("Return to resume")');
+  assert.equal(await page.inputValue('[data-draft="name"]'), 'Example Applicant');
+  page.once('dialog', dialog => dialog.accept());
+  await page.click('#resumeClear');
+  assert.ok(await page.isDisabled('#resumeSave'));
+  assert.equal(await page.inputValue('[data-draft="job"]'), '');
+  assert.deepEqual(leaks, []);
+  checks += 23;
   await page.goto(BASE + '/index.html#/privacy');
   const privacy = await page.locator('#app').innerText();
   assert.ok(privacy.includes('Links to other sites') && privacy.includes('utm_source=kashsec'), 'privacy policy explains the Orbit links and their tag'); checks++;
